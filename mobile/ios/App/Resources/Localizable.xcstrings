@@ -25473,115 +25473,115 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alarm çalınca bu video oynar; 1 dakika içinde kapatmazsanız alarm sesi de çalar (tarayıcı videoyu kendiliğinden oynatmazsa da). Video YouTube'dan yüklendiği için dış hizmetlere izin gerekir."
+            "value": "Alarm çalınca bu video oynar; 1 dakika içinde kapatmazsanız alarm sesi de çalar (tarayıcı videoyu kendiliğinden oynatmazsa da). Video YouTube'dan yüklendiği için “Harita ve dış veri” grubuna izin gerekir."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "When the alarm rings this video plays; if you don't turn it off within 1 minute, the alarm sound plays too (also if the browser doesn't start the video by itself). The video loads from YouTube, so external services must be allowed."
+            "value": "When the alarm rings this video plays; if you don't turn it off within 1 minute, the alarm sound plays too (also if the browser doesn't start the video by itself). The video loads from YouTube, so “Maps and external data” must be allowed."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beim Klingeln läuft dieses Video; schalten Sie den Wecker nicht innerhalb von 1 Minute aus, ertönt zusätzlich der Weckton (auch wenn der Browser das Video nicht von selbst startet). Das Video wird von YouTube geladen, daher müssen externe Dienste erlaubt sein."
+            "value": "Beim Klingeln läuft dieses Video; schalten Sie den Wecker nicht innerhalb von 1 Minute aus, ertönt zusätzlich der Weckton (auch wenn der Browser das Video nicht von selbst startet). Das Video wird von YouTube geladen, daher muss „Karten und externe Daten“ erlaubt sein."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zəng çalanda bu video oynayır; 1 dəqiqə ərzində söndürməsəniz, zəng səsi də çalır (brauzer videonu özü başlatmasa da). Video YouTube-dan yükləndiyi üçün xarici xidmətlərə icazə lazımdır."
+            "value": "Zəng çalanda bu video oynayır; 1 dəqiqə ərzində söndürməsəniz, zəng səsi də çalır (brauzer videonu özü başlatmasa da). Video YouTube-dan yükləndiyi üçün “Xəritə və xarici məlumatlar” qrupuna icazə lazımdır."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "عند رنين المنبّه يُشغَّل هذا الفيديو؛ وإن لم توقفه خلال دقيقة واحدة يرنّ صوت المنبّه أيضًا (وكذلك إن لم يبدأ المتصفح تشغيل الفيديو تلقائيًا). يُحمَّل الفيديو من YouTube، لذا يلزم السماح بالخدمات الخارجية."
+            "value": "عند رنين المنبّه يُشغَّل هذا الفيديو؛ وإن لم توقفه خلال دقيقة واحدة يرنّ صوت المنبّه أيضًا (وكذلك إن لم يبدأ المتصفح تشغيل الفيديو تلقائيًا). يُحمَّل الفيديو من YouTube، لذا يلزم السماح بمجموعة «الخرائط والبيانات الخارجية»."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saat alarm berbunyi, video ini diputar; jika tidak Anda matikan dalam 1 menit, suara alarm juga berbunyi (juga bila peramban tidak memutar video dengan sendirinya). Video dimuat dari YouTube, jadi layanan eksternal harus diizinkan."
+            "value": "Saat alarm berbunyi, video ini diputar; jika tidak Anda matikan dalam 1 menit, suara alarm juga berbunyi (juga bila peramban tidak memutar video dengan sendirinya). Video dimuat dari YouTube, jadi grup “Peta dan data eksternal” harus diizinkan."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "الارم بجنے پر یہ ویڈیو چلتی ہے؛ اگر آپ 1 منٹ میں اسے بند نہ کریں تو الارم کی آواز بھی بجتی ہے (اگر براؤزر ویڈیو خود نہ چلائے تب بھی)۔ ویڈیو YouTube سے لوڈ ہوتی ہے، اس لیے بیرونی خدمات کی اجازت ضروری ہے۔"
+            "value": "الارم بجنے پر یہ ویڈیو چلتی ہے؛ اگر آپ 1 منٹ میں اسے بند نہ کریں تو الارم کی آواز بھی بجتی ہے (اگر براؤزر ویڈیو خود نہ چلائے تب بھی)۔ ویڈیو YouTube سے لوڈ ہوتی ہے، اس لیے “نقشے اور بیرونی ڈیٹا” کی اجازت ضروری ہے۔"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "هنگام زنگ این ویدیو پخش می‌شود؛ اگر ظرف 1 دقیقه خاموشش نکنید، صدای زنگ هم پخش می‌شود (حتی اگر مرورگر ویدیو را خودبه‌خود پخش نکند). ویدیو از YouTube بارگیری می‌شود، پس اجازهٔ خدمات بیرونی لازم است."
+            "value": "هنگام زنگ این ویدیو پخش می‌شود؛ اگر ظرف 1 دقیقه خاموشش نکنید، صدای زنگ هم پخش می‌شود (حتی اگر مرورگر ویدیو را خودبه‌خود پخش نکند). ویدیو از YouTube بارگیری می‌شود، پس اجازهٔ «نقشه و داده‌های بیرونی» لازم است."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quand l’alarme sonne, cette vidéo se lance ; si vous ne l’arrêtez pas dans la minute, le son de l’alarme retentit aussi (y compris si le navigateur ne lance pas la vidéo tout seul). La vidéo est chargée depuis YouTube : les services externes doivent être autorisés."
+            "value": "Quand l’alarme sonne, cette vidéo se lance ; si vous ne l’arrêtez pas dans la minute, le son de l’alarme retentit aussi (y compris si le navigateur ne lance pas la vidéo tout seul). La vidéo est chargée depuis YouTube : « Cartes et données externes » doit être autorisé."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Когда будильник срабатывает, запускается это видео; если не выключить его в течение 1 минуты, зазвучит и сигнал будильника (в том числе если браузер не запустит видео сам). Видео загружается с YouTube, поэтому нужно разрешить внешние сервисы."
+            "value": "Когда будильник срабатывает, запускается это видео; если не выключить его в течение 1 минуты, зазвучит и сигнал будильника (в том числе если браузер не запустит видео сам). Видео загружается с YouTube, поэтому нужно разрешить «Карты и внешние данные»."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アラームが鳴るとこの動画が再生されます。1分以内に止めないと、アラーム音も鳴ります（ブラウザが動画を自動再生しない場合も同じです）。動画は YouTube から読み込むため、外部サービスの許可が必要です。"
+            "value": "アラームが鳴るとこの動画が再生されます。1分以内に止めないと、アラーム音も鳴ります（ブラウザが動画を自動再生しない場合も同じです）。動画は YouTube から読み込むため、「地図と外部データ」の許可が必要です。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "알람이 울리면 이 동영상이 재생됩니다. 1분 안에 끄지 않으면 알람 소리도 함께 울립니다(브라우저가 동영상을 자동으로 재생하지 않을 때도). 동영상은 YouTube에서 불러오므로 외부 서비스를 허용해야 합니다."
+            "value": "알람이 울리면 이 동영상이 재생됩니다. 1분 안에 끄지 않으면 알람 소리도 함께 울립니다(브라우저가 동영상을 자동으로 재생하지 않을 때도). 동영상은 YouTube에서 불러오므로 '지도 및 외부 데이터'를 허용해야 합니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "闹钟响起时会播放此视频；如果您在 1 分钟内没有关闭，闹钟铃声也会响起（浏览器没有自动播放视频时也是如此）。视频从 YouTube 加载，因此需要允许外部服务。"
+            "value": "闹钟响起时会播放此视频；如果您在 1 分钟内没有关闭，闹钟铃声也会响起（浏览器没有自动播放视频时也是如此）。视频从 YouTube 加载，因此需要允许“地图和外部数据”。"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kapag tumunog ang alarma, tutugtog ang video na ito; kung hindi mo ito papatayin sa loob ng 1 minuto, tutunog din ang alarma (pati kung hindi kusang patugtugin ng browser ang video). Galing sa YouTube ang video, kaya kailangang payagan ang mga panlabas na serbisyo."
+            "value": "Kapag tumunog ang alarma, tutugtog ang video na ito; kung hindi mo ito papatayin sa loob ng 1 minuto, tutunog din ang alarma (pati kung hindi kusang patugtugin ng browser ang video). Galing sa YouTube ang video, kaya kailangang payagan ang “Mapa at panlabas na datos”."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เมื่อนาฬิกาปลุกดัง วิดีโอนี้จะเล่น หากไม่ปิดภายใน 1 นาที เสียงปลุกจะดังด้วย (รวมถึงกรณีที่เบราว์เซอร์ไม่เล่นวิดีโอเอง) วิดีโอโหลดจาก YouTube จึงต้องอนุญาตบริการภายนอก"
+            "value": "เมื่อนาฬิกาปลุกดัง วิดีโอนี้จะเล่น หากไม่ปิดภายใน 1 นาที เสียงปลุกจะดังด้วย (รวมถึงกรณีที่เบราว์เซอร์ไม่เล่นวิดีโอเอง) วิดีโอโหลดจาก YouTube จึงต้องอนุญาตกลุ่ม “แผนที่และข้อมูลภายนอก” "
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuando suena la alarma se reproduce este vídeo; si no lo apaga en 1 minuto, también suena la alarma (y lo mismo si el navegador no inicia el vídeo solo). El vídeo se carga desde YouTube, así que hay que permitir los servicios externos."
+            "value": "Cuando suena la alarma se reproduce este vídeo; si no lo apaga en 1 minuto, también suena la alarma (y lo mismo si el navegador no inicia el vídeo solo). El vídeo se carga desde YouTube, así que hay que permitir «Mapas y datos externos»."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quando o alarme tocar, este vídeo será reproduzido; se você não desligar em 1 minuto, o som do alarme também toca (inclusive se o navegador não iniciar o vídeo sozinho). O vídeo é carregado do YouTube, por isso os serviços externos precisam estar permitidos."
+            "value": "Quando o alarme tocar, este vídeo será reproduzido; se você não desligar em 1 minuto, o som do alarme também toca (inclusive se o navegador não iniciar o vídeo sozinho). O vídeo é carregado do YouTube, por isso “Mapas e dados externos” precisa estar permitido."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अलार्म बजने पर यह वीडियो चलता है; 1 मिनट में बंद न करने पर अलार्म की आवाज़ भी बजती है (ब्राउज़र वीडियो अपने-आप न चलाए तब भी)। वीडियो YouTube से लोड होता है, इसलिए बाहरी सेवाओं की अनुमति ज़रूरी है।"
+            "value": "अलार्म बजने पर यह वीडियो चलता है; 1 मिनट में बंद न करने पर अलार्म की आवाज़ भी बजती है (ब्राउज़र वीडियो अपने-आप न चलाए तब भी)। वीडियो YouTube से लोड होता है, इसलिए “मानचित्र और बाहरी डेटा” की अनुमति ज़रूरी है।"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "অ্যালার্ম বাজলে এই ভিডিও চলে; 1 মিনিটের মধ্যে বন্ধ না করলে অ্যালার্মের শব্দও বাজে (ব্রাউজার নিজে থেকে ভিডিও চালু না করলেও)। ভিডিওটি YouTube থেকে লোড হয়, তাই বাইরের সেবার অনুমতি থাকতে হবে।"
+            "value": "অ্যালার্ম বাজলে এই ভিডিও চলে; 1 মিনিটের মধ্যে বন্ধ না করলে অ্যালার্মের শব্দও বাজে (ব্রাউজার নিজে থেকে ভিডিও চালু না করলেও)। ভিডিওটি YouTube থেকে লোড হয়, তাই “মানচিত্র ও বাইরের ডেটা”-র অনুমতি থাকতে হবে।"
           }
         }
       }
@@ -25711,115 +25711,115 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "YouTube müziği için dış hizmetlere izin verin; izin yoksa alarm kendi sesiyle çalar."
+            "value": "YouTube müziği youtube-nocookie.com'dan yüklenir; izin yoksa alarm kendi sesiyle çalar."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allow external services for YouTube music; without permission the alarm rings with its own sound."
+            "value": "YouTube music loads from youtube-nocookie.com; without permission the alarm rings with its own sound."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erlauben Sie externe Dienste für YouTube-Musik; ohne Zustimmung klingelt der Wecker mit seinem eigenen Ton."
+            "value": "YouTube-Musik wird von youtube-nocookie.com geladen; ohne Erlaubnis klingelt der Wecker mit seinem eigenen Ton."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "YouTube musiqisi üçün xarici xidmətlərə icazə verin; icazə yoxdursa, zəng öz səsi ilə çalır."
+            "value": "YouTube musiqisi youtube-nocookie.com-dan yüklənir; icazə yoxdursa zəng öz səsi ilə çalır."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اسمح بالخدمات الخارجية لموسيقى YouTube؛ ومن دون إذن يرنّ المنبّه بصوته الخاص."
+            "value": "تُحمَّل موسيقى YouTube من youtube-nocookie.com؛ ومن دون إذن يرنّ المنبّه بصوته الخاص."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Izinkan layanan eksternal untuk musik YouTube; tanpa izin, alarm berbunyi dengan suaranya sendiri."
+            "value": "Musik YouTube dimuat dari youtube-nocookie.com; tanpa izin, alarm berbunyi dengan suaranya sendiri."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "YouTube موسیقی کے لیے بیرونی خدمات کی اجازت دیں؛ اجازت نہ ہو تو الارم اپنی آواز سے بجتا ہے۔"
+            "value": "YouTube موسیقی youtube-nocookie.com سے لوڈ ہوتی ہے؛ اجازت کے بغیر الارم اپنی آواز سے بجتا ہے۔"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "برای موسیقی YouTube به خدمات بیرونی اجازه دهید؛ بدون اجازه زنگ با صدای خودش به صدا درمی‌آید."
+            "value": "موسیقی YouTube از youtube-nocookie.com بارگیری می‌شود؛ بدون اجازه زنگ با صدای خودش به صدا درمی‌آید."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Autorisez les services externes pour la musique YouTube ; sans autorisation, l’alarme utilise sa propre sonnerie."
+            "value": "La musique YouTube est chargée depuis youtube-nocookie.com ; sans autorisation, l’alarme sonne avec son propre son."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Разрешите внешние сервисы для музыки YouTube; без разрешения будильник звонит своим звуком."
+            "value": "Музыка YouTube загружается с youtube-nocookie.com; без разрешения будильник звонит своим звуком."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "YouTube の音楽を使うには外部サービスを許可してください。許可しない場合は、標準のアラーム音が鳴ります。"
+            "value": "YouTube の音楽は youtube-nocookie.com から読み込みます。許可がない場合、アラームは自分の音で鳴ります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "YouTube 음악을 쓰려면 외부 서비스를 허용하세요. 허용하지 않으면 알람은 자체 소리로 울립니다."
+            "value": "YouTube 음악은 youtube-nocookie.com에서 불러옵니다. 허용하지 않으면 알람은 자체 소리로 울립니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请允许外部服务以使用 YouTube 音乐；未获允许时，闹钟将使用自带铃声。"
+            "value": "YouTube 音乐从 youtube-nocookie.com 加载；未经许可时，闹钟会用自己的铃声响起。"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Payagan ang mga panlabas na serbisyo para sa musika sa YouTube; kung walang pahintulot, tutunog ang alarma sa sarili nitong tunog."
+            "value": "Nilo-load ang musika sa YouTube mula sa youtube-nocookie.com; kung walang pahintulot, tutunog ang alarma sa sarili nitong tunog."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "โปรดอนุญาตบริการภายนอกสำหรับเพลงจาก YouTube หากไม่อนุญาต นาฬิกาปลุกจะดังด้วยเสียงของตัวเอง"
+            "value": "เพลงจาก YouTube โหลดจาก youtube-nocookie.com หากไม่อนุญาต นาฬิกาปลุกจะดังด้วยเสียงของตัวเอง"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permita los servicios externos para la música de YouTube; sin permiso, la alarma suena con su propio sonido."
+            "value": "La música de YouTube se carga desde youtube-nocookie.com; sin permiso, la alarma suena con su propio sonido."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permita os serviços externos para a música do YouTube; sem permissão, o alarme toca com o próprio som."
+            "value": "A música do YouTube é carregada de youtube-nocookie.com; sem permissão, o alarme toca com o próprio som."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "YouTube संगीत के लिए बाहरी सेवाओं की अनुमति दें; अनुमति के बिना अलार्म अपनी आवाज़ से बजता है।"
+            "value": "YouTube संगीत youtube-nocookie.com से लोड होता है; अनुमति के बिना अलार्म अपनी आवाज़ में बजता है।"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "YouTube গানের জন্য বাইরের সেবার অনুমতি দিন; অনুমতি না থাকলে অ্যালার্ম নিজস্ব শব্দে বাজে।"
+            "value": "YouTube গান youtube-nocookie.com থেকে লোড হয়; অনুমতি না থাকলে অ্যালার্ম নিজের শব্দে বাজে।"
           }
         }
       }
@@ -48430,6 +48430,2148 @@
           "stringUnit": {
             "state": "translated",
             "value": "এই কালগুলো ঐতিহ্য; Saat Tarih কোনো জ্যোতিষ ব্যাখ্যা দেয় না। সময় মিনিট পর্যন্ত পূর্ণ করা হয়।"
+          }
+        }
+      }
+    },
+    "kaaba.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kâbe Canlı Yayın: Mescid-i Haram ve Cuma Hutbesi | Saat Tarih"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaaba Live: Masjid al-Haram Stream and Friday Sermon | Saat Tarih"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaaba live: Heilige Moschee und Freitagspredigt | Saat Tarih"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kəbə canlı: Məscidül-Haramdan yayım və cümə xütbəsi | Saat Tarih"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكعبة مباشر: بث المسجد الحرام وخطبة الجمعة | Saat Tarih"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ka'bah Live: Siaran Masjidil Haram dan Khotbah Jumat | Saat Tarih"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خانہ کعبہ براہِ راست: مسجد الحرام کی نشریات اور خطبۂ جمعہ | Saat Tarih"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کعبه زنده: پخش مسجدالحرام و خطبهٔ نماز جمعه | Saat Tarih"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaaba en direct : Masjid al-Haram et sermon du vendredi | Saat Tarih"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кааба онлайн: Запретная мечеть и пятничная проповедь | Saat Tarih"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カアバ ライブ：マスジド・ハラームの中継と金曜説教 | Saat Tarih"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카바 생중계: 마스지드 알하람 중계와 금요 설교 | Saat Tarih"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "克尔白直播：禁寺直播与聚礼演讲 | Saat Tarih"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaaba Live: Masjid al-Haram at Sermon sa Biyernes | Saat Tarih"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กะอ์บะฮ์สด: ถ่ายทอดสดมัสยิดอัลฮะรอมและคุฏบะฮ์วันศุกร์ | Saat Tarih"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Kaaba en directo: Masjid al-Haram y sermón del viernes | Saat Tarih"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caaba ao vivo: Masjid al-Haram e sermão de sexta-feira | Saat Tarih"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "काबा लाइव: मस्जिद अल-हराम और जुमे का ख़ुत्बा | Saat Tarih"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কাবা লাইভ: মসজিদুল হারামের সরাসরি সম্প্রচার ও জুমার খুতবা | Saat Tarih"
+          }
+        }
+      }
+    },
+    "kaaba.description": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mekke'deki Kâbe ve Mescid-i Haram'dan resmî canlı yayını izleyin, Mekke'deki saati görün, bu haftanın Cuma hutbesini kaynağında okuyun."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch the official live stream from the Kaaba and Masjid al-Haram in Mecca, see the time in Mecca and read this week's Friday sermon at its source."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sehen Sie den offiziellen Livestream von der Kaaba und der Heiligen Moschee in Mekka, die Uhrzeit in Mekka und die Freitagspredigt dieser Woche an ihrer Quelle."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Məkkədəki Kəbə və Məscidül-Haramdan rəsmi canlı yayımı izləyin, Məkkədə saatı görün, bu həftənin cümə xütbəsini mənbəyində oxuyun."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شاهد البث المباشر الرسمي من الكعبة والمسجد الحرام في مكة المكرمة، واعرف الوقت في مكة، واقرأ خطبة الجمعة لهذا الأسبوع من مصدرها."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonton siaran langsung resmi dari Ka'bah dan Masjidil Haram di Makkah, lihat waktu di Makkah, dan baca khotbah Jumat pekan ini dari sumbernya."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مکہ میں خانہ کعبہ اور مسجد الحرام سے سرکاری براہِ راست نشریات دیکھیں، مکہ کا وقت جانیں اور اس ہفتے کا خطبۂ جمعہ اس کے اصل ماخذ پر پڑھیں۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پخش زندهٔ رسمی کعبه و مسجدالحرام در مکه را تماشا کنید، ساعت مکه را ببینید و خطبهٔ جمعهٔ این هفته را در منبع اصلی آن بخوانید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regardez le direct officiel depuis la Kaaba et la Grande Mosquée de La Mecque, voyez l'heure à La Mecque et lisez le sermon du vendredi de la semaine à sa source."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Смотрите официальную прямую трансляцию от Каабы и Запретной мечети в Мекке, узнайте время в Мекке и прочитайте пятничную проповедь этой недели в первоисточнике."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メッカのカアバとマスジド・ハラームからの公式ライブ中継を視聴し、メッカの時刻を確認し、今週の金曜説教を発行元で読めます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메카의 카바와 마스지드 알하람에서 보내는 공식 생중계를 보고, 메카 시각을 확인하고, 이번 주 금요 설교를 원문 출처에서 읽으세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "观看麦加克尔白和禁寺的官方直播，查看麦加时间，并在原始来源阅读本周聚礼（主麻）演讲。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panoorin ang opisyal na live stream mula sa Kaaba at Masjid al-Haram, tingnan ang oras sa Mecca at basahin ang sermon sa Biyernes sa pinagmulan nito."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ชมการถ่ายทอดสดอย่างเป็นทางการจากกะอ์บะฮ์และมัสยิดอัลฮะรอมในมักกะฮ์ ดูเวลาในมักกะฮ์ และอ่านคุฏบะฮ์วันศุกร์ของสัปดาห์นี้จากแหล่งที่มา"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vea la retransmisión oficial en directo desde la Kaaba y la Gran Mezquita de La Meca, consulte la hora en La Meca y lea el sermón del viernes de esta semana en su fuente."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assista à transmissão oficial ao vivo da Caaba e da Grande Mesquita de Meca, veja a hora em Meca e leia o sermão de sexta-feira desta semana na fonte."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मक्का में काबा और मस्जिद अल-हराम का आधिकारिक सीधा प्रसारण देखें, मक्का का समय जानें और इस हफ़्ते का जुमे का ख़ुत्बा उसके मूल स्रोत पर पढ़ें।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মক্কার কাবা ও মসজিদুল হারাম থেকে সরকারি সরাসরি সম্প্রচার দেখুন, মক্কার সময় জানুন এবং এই সপ্তাহের জুমার খুতবা তার মূল উৎসে পড়ুন।"
+          }
+        }
+      }
+    },
+    "kaaba.h1": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kâbe canlı"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaaba live"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaaba live"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kəbə canlı"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكعبة مباشر"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ka'bah live"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خانہ کعبہ براہِ راست"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کعبه زنده"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaaba en direct"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кааба онлайн"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カアバ ライブ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카바 생중계"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "克尔白直播"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaaba live"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กะอ์บะฮ์สด"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Kaaba en directo"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caaba ao vivo"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "काबा लाइव"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কাবা লাইভ"
+          }
+        }
+      }
+    },
+    "kaaba.lead": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mekke'deki Mescid-i Haram'dan resmî canlı yayın, Mekke'de saat ve bu haftanın Cuma hutbesini nerede okuyacağınız."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The official live stream from Masjid al-Haram in Mecca, the time in Mecca and where to read this week's Friday sermon."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der offizielle Livestream aus der Heiligen Moschee (al-Masdschid al-Haram) in Mekka, die Uhrzeit in Mekka und wo Sie die Freitagspredigt dieser Woche lesen."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Məkkədəki Məscidül-Haramdan rəsmi canlı yayım, Məkkədə saat və bu həftənin cümə xütbəsini harada oxuyacağınız."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البث المباشر الرسمي من المسجد الحرام في مكة المكرمة، والوقت في مكة، وأين تقرأ خطبة الجمعة لهذا الأسبوع."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siaran langsung resmi dari Masjidil Haram di Makkah, waktu di Makkah, dan tempat membaca khotbah Jumat pekan ini."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مکہ کی مسجد الحرام سے سرکاری براہِ راست نشریات، مکہ کا وقت اور اس ہفتے کا خطبۂ جمعہ کہاں پڑھیں۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پخش زندهٔ رسمی مسجدالحرام در مکه، ساعت مکه و اینکه خطبهٔ جمعهٔ این هفته را کجا بخوانید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le direct officiel depuis la Grande Mosquée de La Mecque (Masjid al-Haram), l'heure à La Mecque et où lire le sermon du vendredi de cette semaine."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Официальная прямая трансляция из Запретной мечети (аль-Масджид аль-Харам) в Мекке, время в Мекке и где прочитать пятничную проповедь этой недели."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メッカのマスジド・ハラームからの公式ライブ中継、メッカの時刻、今週の金曜説教を読める場所。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메카 마스지드 알하람의 공식 생중계, 메카 시각, 이번 주 금요 설교를 읽을 수 있는 곳."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "麦加禁寺的官方直播、麦加时间，以及本周聚礼演讲的阅读来源。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ang opisyal na live stream mula sa Masjid al-Haram sa Mecca, ang oras sa Mecca at kung saan babasahin ang sermon sa Biyernes ngayong linggo."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การถ่ายทอดสดอย่างเป็นทางการจากมัสยิดอัลฮะรอมในมักกะฮ์ เวลาในมักกะฮ์ และที่อ่านคุฏบะฮ์วันศุกร์ของสัปดาห์นี้"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La retransmisión oficial en directo desde la Gran Mezquita de La Meca (Masjid al-Haram), la hora en La Meca y dónde leer el sermón del viernes de esta semana."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A transmissão oficial ao vivo da Grande Mesquita de Meca (Masjid al-Haram), a hora em Meca e onde ler o sermão de sexta-feira desta semana."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मक्का की मस्जिद अल-हराम से आधिकारिक सीधा प्रसारण, मक्का का समय और इस हफ़्ते का जुमे का ख़ुत्बा कहाँ पढ़ें।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মক্কার মসজিদুল হারাম থেকে সরকারি সরাসরি সম্প্রচার, মক্কার সময় এবং এই সপ্তাহের জুমার খুতবা কোথায় পড়বেন।"
+          }
+        }
+      }
+    },
+    "kaaba.search": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kabe canlı kâbe canlı yayın mekke canlı mescid-i haram canlı izle cuma hutbesi bu haftanın hutbesi diyanet hutbe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kaaba live mecca live makkah live masjid al haram live stream friday sermon khutbah this week diyanet"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kaaba live mekka live heilige moschee livestream masjid al haram freitagspredigt khutba diyanet"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kəbə canlı kabe canlı yayım məkkə canlı məscidül-haram canlı izlə cümə xütbəsi diyanət xütbə"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكعبة مباشر بث مباشر مكة المسجد الحرام مباشر خطبة الجمعة خطبة هذا الأسبوع ديانت kaaba live"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kabah live kakbah live makkah live masjidil haram live streaming khotbah jumat khutbah jumat diyanet"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خانہ کعبہ لائیو مکہ لائیو مسجد الحرام براہ راست خطبہ جمعہ kaaba live makkah live"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کعبه زنده پخش زنده مکه مسجدالحرام زنده خطبه نماز جمعه kaaba live makkah live"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kaaba en direct la mecque direct masjid al haram live sermon du vendredi khoutba diyanet"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "кааба онлайн мекка прямой эфир запретная мечеть трансляция пятничная проповедь хутба diyanet"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カアバ ライブ メッカ 中継 マスジド・ハラーム 生中継 金曜説教 フトバ kaaba live"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카바 생중계 메카 생중계 마스지드 알하람 라이브 금요 설교 쿠트바 kaaba live"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "克尔白直播 天房直播 麦加直播 禁寺直播 主麻演讲 聚礼 呼图白 kaaba live"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kaaba live mecca live masjid al haram live stream sermon sa biyernes khutbah jumu'ah diyanet"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กะอ์บะฮ์สด ถ่ายทอดสดมักกะฮ์ มัสยิดอัลฮะรอม สด คุฏบะฮ์วันศุกร์ kaaba live"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kaaba en directo la meca en vivo masjid al haram directo sermón del viernes jutba diyanet"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "caaba ao vivo kaaba ao vivo meca ao vivo masjid al haram transmissão sermão de sexta khutbah diyanet"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "काबा लाइव मक्का लाइव मस्जिद अल हराम सीधा प्रसारण जुमे का ख़ुत्बा kaaba live makkah live"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কাবা লাইভ মক্কা লাইভ মসজিদুল হারাম সরাসরি জুমার খুতবা kaaba live makkah live"
+          }
+        }
+      }
+    },
+    "kaaba.liveHeading": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mescid-i Haram'dan canlı"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live from Masjid al-Haram"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live aus der Heiligen Moschee"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Məscidül-Haramdan canlı"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مباشر من المسجد الحرام"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langsung dari Masjidil Haram"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسجد الحرام سے براہِ راست"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زنده از مسجدالحرام"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En direct de Masjid al-Haram"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прямой эфир из Запретной мечети"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マスジド・ハラームから生中継"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마스지드 알하람 생중계"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "禁寺现场直播"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live mula sa Masjid al-Haram"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สดจากมัสยิดอัลฮะรอม"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En directo desde Masjid al-Haram"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ao vivo de Masjid al-Haram"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मस्जिद अल-हराम से सीधा"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মসজিদুল হারাম থেকে সরাসরি"
+          }
+        }
+      }
+    },
+    "kaaba.blocked": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canlı yayın YouTube'dan (youtube-nocookie.com) yüklenir; bu sırada IP adresiniz YouTube'a ulaşır."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The live stream loads from YouTube (youtube-nocookie.com); your IP address then reaches YouTube."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Livestream wird von YouTube (youtube-nocookie.com) geladen; dabei erreicht Ihre IP-Adresse YouTube."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canlı yayım YouTube-dan (youtube-nocookie.com) yüklənir; bu zaman IP ünvanınız YouTube-a çatır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُحمَّل البث المباشر من يوتيوب (youtube-nocookie.com)، فيصل عنوان IP الخاص بك إلى يوتيوب."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siaran langsung dimuat dari YouTube (youtube-nocookie.com); alamat IP Anda pun sampai ke YouTube."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "براہِ راست نشریات یوٹیوب (youtube-nocookie.com) سے لوڈ ہوتی ہیں؛ اس دوران آپ کا IP پتہ یوٹیوب تک پہنچتا ہے۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پخش زنده از یوتیوب (youtube-nocookie.com) بارگیری می‌شود؛ در این هنگام نشانی IP شما به یوتیوب می‌رسد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le direct est chargé depuis YouTube (youtube-nocookie.com) ; votre adresse IP parvient alors à YouTube."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Трансляция загружается с YouTube (youtube-nocookie.com); при этом ваш IP-адрес попадает к YouTube."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブ中継は YouTube（youtube-nocookie.com）から読み込まれ、その際に IP アドレスが YouTube に届きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "생중계는 YouTube(youtube-nocookie.com)에서 불러오며, 이때 IP 주소가 YouTube에 전달됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直播从 YouTube（youtube-nocookie.com）加载，此时您的 IP 地址会传到 YouTube。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ang live stream ay nilo-load mula sa YouTube (youtube-nocookie.com); umaabot noon sa YouTube ang iyong IP address."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การถ่ายทอดสดโหลดจาก YouTube (youtube-nocookie.com) ขณะนั้นที่อยู่ IP ของคุณจะไปถึง YouTube"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La retransmisión se carga desde YouTube (youtube-nocookie.com); su dirección IP llega entonces a YouTube."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A transmissão é carregada do YouTube (youtube-nocookie.com); seu endereço IP chega então ao YouTube."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सीधा प्रसारण YouTube (youtube-nocookie.com) से लोड होता है; तब आपका IP पता YouTube तक पहुँचता है।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সরাসরি সম্প্রচার YouTube (youtube-nocookie.com) থেকে লোড হয়; তখন আপনার IP ঠিকানা YouTube-এ পৌঁছায়।"
+          }
+        }
+      }
+    },
+    "kaaba.show": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canlı yayını göster"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the live stream"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Livestream anzeigen"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canlı yayımı göstər"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اعرض البث المباشر"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan siaran langsung"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "براہِ راست نشریات دکھائیں"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نمایش پخش زنده"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le direct"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показать трансляцию"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブ中継を表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "생중계 보기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示直播"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ipakita ang live stream"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงการถ่ายทอดสด"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar el directo"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar a transmissão"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सीधा प्रसारण दिखाएँ"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সরাসরি সম্প্রচার দেখান"
+          }
+        }
+      }
+    },
+    "kaaba.source": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayın: Suudi Arabistan Yayın Kurumu'nun KSA Qur'an TV kanalı, YouTube'da. Görüntü YouTube'dan doğrudan tarayıcınıza gelir, sunucumuzdan geçmez."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stream: KSA Qur'an TV of the Saudi Broadcasting Authority, on YouTube. The video comes straight from YouTube to your browser, not through our server."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stream: KSA Qur'an TV der saudi-arabischen Rundfunkbehörde, auf YouTube. Das Video kommt direkt von YouTube in Ihren Browser, nicht über unseren Server."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayım: Səudiyyə Ərəbistanı Yayım Qurumunun KSA Qur'an TV kanalı, YouTube-da. Görüntü YouTube-dan birbaşa brauzerinizə gəlir, serverimizdən keçmir."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البث: قناة القرآن الكريم التابعة لهيئة الإذاعة والتلفزيون السعودية، على يوتيوب. يصل الفيديو من يوتيوب إلى متصفحك مباشرة ولا يمر عبر خادمنا."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siaran: KSA Qur'an TV milik Otoritas Penyiaran Saudi, di YouTube. Video datang langsung dari YouTube ke peramban Anda, tidak melalui server kami."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نشریات: سعودی براڈکاسٹنگ اتھارٹی کا KSA Qur'an TV چینل، یوٹیوب پر۔ ویڈیو یوٹیوب سے سیدھی آپ کے براؤزر میں آتی ہے، ہمارے سرور سے نہیں گزرتی۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پخش: شبکهٔ KSA Qur'an TV سازمان صداوسیمای عربستان سعودی، در یوتیوب. ویدیو مستقیم از یوتیوب به مرورگر شما می‌آید و از سرور ما نمی‌گذرد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diffusion : KSA Qur'an TV de l'Autorité saoudienne de radiodiffusion, sur YouTube. La vidéo arrive directement de YouTube dans votre navigateur, sans passer par notre serveur."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Трансляция: канал KSA Qur'an TV Саудовского управления радиовещания, на YouTube. Видео идёт с YouTube прямо в ваш браузер, а не через наш сервер."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中継：サウジ放送庁の KSA Qur'an TV（YouTube）。映像は YouTube からブラウザーに直接届き、当サイトのサーバーを通りません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "중계: 사우디 방송청의 KSA Qur'an TV, YouTube. 영상은 YouTube에서 브라우저로 바로 오며 저희 서버를 거치지 않습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直播：沙特广播局的 KSA Qur'an TV，在 YouTube 上。视频直接从 YouTube 传到您的浏览器，不经过我们的服务器。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stream: KSA Qur'an TV ng Saudi Broadcasting Authority, sa YouTube. Diretso mula sa YouTube papunta sa iyong browser ang video, hindi dumadaan sa aming server."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การถ่ายทอด: ช่อง KSA Qur'an TV ขององค์การกระจายเสียงซาอุดีอาระเบีย บน YouTube วิดีโอมาจาก YouTube ถึงเบราว์เซอร์ของคุณโดยตรง ไม่ผ่านเซิร์ฟเวอร์ของเรา"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retransmisión: KSA Qur'an TV de la Autoridad Saudí de Radiodifusión, en YouTube. El vídeo llega directamente de YouTube a su navegador, sin pasar por nuestro servidor."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transmissão: KSA Qur'an TV da Autoridade Saudita de Radiodifusão, no YouTube. O vídeo vem direto do YouTube para o seu navegador, sem passar pelo nosso servidor."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रसारण: सऊदी प्रसारण प्राधिकरण का KSA Qur'an TV, YouTube पर। वीडियो YouTube से सीधे आपके ब्राउज़र में आता है, हमारे सर्वर से होकर नहीं।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সম্প্রচার: সৌদি সম্প্রচার কর্তৃপক্ষের KSA Qur'an TV, YouTube-এ। ভিডিও YouTube থেকে সরাসরি আপনার ব্রাউজারে আসে, আমাদের সার্ভার দিয়ে যায় না।"
+          }
+        }
+      }
+    },
+    "kaaba.ytLink": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube'da aç"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open on YouTube"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf YouTube öffnen"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube-da aç"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح في يوتيوب"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka di YouTube"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یوٹیوب پر کھولیں"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "باز کردن در یوتیوب"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir sur YouTube"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть на YouTube"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube で開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube에서 열기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 YouTube 打开"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buksan sa YouTube"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดใน YouTube"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir en YouTube"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir no YouTube"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube पर खोलें"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube-এ খুলুন"
+          }
+        }
+      }
+    },
+    "kaaba.offline": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayın oynamıyorsa kanal bir süre yayın dışında olabilir; biraz sonra yeniden deneyin ya da YouTube'da açın."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the stream does not play, the channel may be off air for a while; try again later or open it on YouTube."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn der Stream nicht läuft, sendet der Kanal vielleicht gerade nicht; versuchen Sie es später noch einmal oder öffnen Sie ihn auf YouTube."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayım oynamırsa, kanal bir müddət efirdə olmaya bilər; bir az sonra yenidən cəhd edin və ya YouTube-da açın."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إذا لم يعمل البث فقد تكون القناة متوقفة مؤقتًا؛ حاول بعد قليل أو افتحها في يوتيوب."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jika siaran tidak berjalan, saluran mungkin sedang tidak mengudara; coba lagi nanti atau buka di YouTube."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اگر نشریات نہیں چل رہیں تو ممکن ہے چینل کچھ دیر کے لیے بند ہو؛ تھوڑی دیر بعد دوبارہ کوشش کریں یا یوٹیوب پر کھولیں۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اگر پخش اجرا نمی‌شود، شاید شبکه مدتی روی آنتن نباشد؛ کمی بعد دوباره امتحان کنید یا آن را در یوتیوب باز کنید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si le direct ne démarre pas, la chaîne est peut-être hors antenne un moment ; réessayez plus tard ou ouvrez-la sur YouTube."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если трансляция не идёт, канал, возможно, временно не в эфире; попробуйте позже или откройте его на YouTube."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中継が再生されない場合、チャンネルが一時的に放送していない可能性があります。しばらくしてから再度お試しいただくか、YouTube で開いてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "중계가 재생되지 않으면 채널이 잠시 방송을 쉬고 있을 수 있습니다. 잠시 후 다시 시도하거나 YouTube에서 여세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果直播无法播放，频道可能暂时停播；请稍后再试，或在 YouTube 上打开。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kung hindi tumutugtog ang stream, maaaring wala sa ere ang channel sandali; subukan muli mamaya o buksan ito sa YouTube."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หากการถ่ายทอดไม่เล่น ช่องอาจหยุดออกอากาศชั่วคราว ลองใหม่ภายหลังหรือเปิดใน YouTube"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si el directo no se reproduce, puede que el canal esté un rato fuera del aire; inténtelo más tarde o ábralo en YouTube."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se a transmissão não tocar, o canal pode estar fora do ar por um tempo; tente de novo mais tarde ou abra no YouTube."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अगर प्रसारण नहीं चल रहा, तो हो सकता है चैनल कुछ देर के लिए बंद हो; थोड़ी देर बाद फिर कोशिश करें या YouTube पर खोलें।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সম্প্রচার না চললে চ্যানেলটি হয়তো কিছুক্ষণ বন্ধ আছে; একটু পরে আবার চেষ্টা করুন বা YouTube-এ খুলুন।"
+          }
+        }
+      }
+    },
+    "kaaba.meccaTime": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mekke'de saat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time in Mecca"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uhrzeit in Mekka"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Məkkədə saat"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوقت في مكة المكرمة"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waktu di Makkah"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مکہ میں وقت"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ساعت مکه"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure à La Mecque"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Время в Мекке"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メッカの時刻"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메카 시각"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "麦加时间"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oras sa Mecca"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เวลาในมักกะฮ์"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora en La Meca"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora em Meca"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मक्का में समय"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মক্কায় সময়"
+          }
+        }
+      }
+    },
+    "kaaba.fridayHeading": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuma hutbesi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friday sermon"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freitagspredigt"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cümə xütbəsi"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطبة الجمعة"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khotbah Jumat"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطبۂ جمعہ"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطبهٔ نماز جمعه"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sermon du vendredi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пятничная проповедь"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "金曜説教"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "금요 설교"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聚礼演讲"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sermon sa Biyernes"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คุฏบะฮ์วันศุกร์"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sermón del viernes"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sermão de sexta-feira"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जुमे का ख़ुत्बा"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "জুমার খুতবা"
+          }
+        }
+      }
+    },
+    "kaaba.khutbaText": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diyanet İşleri Başkanlığı, Türkiye'deki camilerde okunacak Cuma hutbesini her hafta Türkçe, İngilizce ve Arapça yayımlar. Metni kopyalamıyoruz; Diyanet'in kendi sayfasında okuyun."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Türkiye's Presidency of Religious Affairs (Diyanet) publishes the Friday sermon read in mosques in Türkiye each week, in Turkish, English and Arabic. We do not copy the text; read it on Diyanet's own page."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das türkische Präsidium für Religionsangelegenheiten (Diyanet) veröffentlicht jede Woche die Freitagspredigt für die Moscheen in der Türkei auf Türkisch, Englisch und Arabisch. Wir kopieren den Text nicht; lesen Sie ihn auf der Seite der Diyanet."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Türkiyə Diyanət İşləri Başqanlığı Türkiyədəki məscidlərdə oxunacaq cümə xütbəsini hər həftə türk, ingilis və ərəb dillərində dərc edir. Mətni köçürmürük; onu Diyanətin öz səhifəsində oxuyun."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنشر رئاسة الشؤون الدينية التركية (ديانت) كل أسبوع خطبة الجمعة التي تُلقى في مساجد تركيا بالتركية والإنجليزية والعربية. لا ننسخ النص؛ اقرأه في صفحة ديانت نفسها."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direktorat Urusan Agama Turki (Diyanet) setiap pekan menerbitkan khotbah Jumat yang dibacakan di masjid-masjid Turki dalam bahasa Turki, Inggris, dan Arab. Kami tidak menyalin teksnya; bacalah di halaman Diyanet sendiri."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترکی کا ادارۂ مذہبی امور (دیانت) ہر ہفتے ترکی کی مساجد میں پڑھا جانے والا خطبۂ جمعہ ترکی، انگریزی اور عربی میں شائع کرتا ہے۔ ہم متن نقل نہیں کرتے؛ اسے دیانت کے اپنے صفحے پر پڑھیں۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ریاست امور دینی ترکیه (دیانت) هر هفته خطبهٔ جمعه‌ای را که در مساجد ترکیه خوانده می‌شود به ترکی، انگلیسی و عربی منتشر می‌کند. ما متن را رونویسی نمی‌کنیم؛ آن را در صفحهٔ خود دیانت بخوانید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Présidence des affaires religieuses de Turquie (Diyanet) publie chaque semaine le sermon du vendredi lu dans les mosquées de Turquie, en turc, en anglais et en arabe. Nous ne recopions pas le texte ; lisez-le sur la page de la Diyanet."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Управление по делам религии Турции (Diyanet) каждую неделю публикует пятничную проповедь для мечетей Турции на турецком, английском и арабском. Мы не копируем текст; читайте его на странице самого Diyanet."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トルコ宗務庁（ディヤーネット）は、トルコのモスクで読まれる金曜説教を毎週トルコ語、英語、アラビア語で公開しています。本文は転載しません。ディヤーネットのページでお読みください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "튀르키예 종교청(디야넷)은 튀르키예 모스크에서 읽는 금요 설교를 매주 튀르키예어, 영어, 아랍어로 공개합니다. 본문은 옮겨 싣지 않으니 디야넷의 페이지에서 읽으세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "土耳其宗教事务局（迪亚内特）每周以土耳其语、英语和阿拉伯语发布土耳其各清真寺宣读的聚礼演讲。我们不转载全文，请在迪亚内特的页面阅读。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inilalathala linggu-linggo ng Panguluhan ng mga Gawaing Panrelihiyon ng Türkiye (Diyanet) ang sermon sa Biyernes na binabasa sa mga moske sa Türkiye, sa Turkish, Ingles at Arabic. Hindi namin kinokopya ang teksto; basahin ito sa sariling pahina ng Diyanet."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สำนักงานกิจการศาสนาตุรกี (ดียาเนต) เผยแพร่คุฏบะฮ์วันศุกร์ที่อ่านในมัสยิดทั่วตุรกีทุกสัปดาห์เป็นภาษาตุรกี อังกฤษ และอาหรับ เราไม่คัดลอกเนื้อความ โปรดอ่านที่หน้าของดียาเนตเอง"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Presidencia de Asuntos Religiosos de Turquía (Diyanet) publica cada semana el sermón del viernes que se lee en las mezquitas de Turquía, en turco, inglés y árabe. No copiamos el texto; léalo en la propia página de Diyanet."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Presidência de Assuntos Religiosos da Turquia (Diyanet) publica toda semana o sermão de sexta-feira lido nas mesquitas da Turquia, em turco, inglês e árabe. Não copiamos o texto; leia-o na própria página da Diyanet."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुर्किये का धार्मिक मामलों का निदेशालय (दियानत) तुर्किये की मस्जिदों में पढ़ा जाने वाला जुमे का ख़ुत्बा हर हफ़्ते तुर्की, अंग्रेज़ी और अरबी में प्रकाशित करता है। हम पाठ की नक़ल नहीं करते; इसे दियानत के अपने पेज पर पढ़ें।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "তুরস্কের ধর্মবিষয়ক অধিদপ্তর (দিয়ানেত) তুরস্কের মসজিদে পড়া জুমার খুতবা প্রতি সপ্তাহে তুর্কি, ইংরেজি ও আরবিতে প্রকাশ করে। আমরা লেখাটি নকল করি না; দিয়ানেতের নিজের পাতায় পড়ুন।"
+          }
+        }
+      }
+    },
+    "kaaba.khutbaLink": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu haftanın hutbesi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This week's sermon"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Predigt dieser Woche"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu həftənin xütbəsi"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطبة هذا الأسبوع"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khotbah pekan ini"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اس ہفتے کا خطبہ"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطبهٔ این هفته"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sermon de la semaine"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проповедь этой недели"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今週の説教"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이번 주 설교"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本周演讲"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sermon ngayong linggo"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คุฏบะฮ์สัปดาห์นี้"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sermón de esta semana"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sermão desta semana"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस हफ़्ते का ख़ुत्बा"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এই সপ্তাহের খুতবা"
+          }
+        }
+      }
+    },
+    "kaaba.khutbaOther": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer diller"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other languages"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere Sprachen"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digər dillər"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لغات أخرى"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bahasa lain"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دوسری زبانیں"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زبان‌های دیگر"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres langues"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Другие языки"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ほかの言語"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 언어"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他语言"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ibang wika"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภาษาอื่น"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otros idiomas"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outros idiomas"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरी भाषाएँ"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অন্য ভাষা"
+          }
+        }
+      }
+    },
+    "kaaba.khutbaArchive": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hutbe arşivi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sermon archive (Turkish)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Predigtarchiv (Türkisch)"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xütbə arxivi (türkcə)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرشيف الخطب (بالتركية)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arsip khotbah (bahasa Turki)"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطبات کا ذخیرہ (ترکی)"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بایگانی خطبه‌ها (ترکی)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archives des sermons (turc)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Архив проповедей (на турецком)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "説教アーカイブ（トルコ語）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설교 보관함(튀르키예어)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "演讲存档（土耳其语）"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkibo ng mga sermon (Turkish)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คลังคุฏบะฮ์ (ภาษาตุรกี)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivo de sermones (turco)"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arquivo de sermões (turco)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ख़ुत्बों का संग्रह (तुर्की)"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "খুতবার সংগ্রহ (তুর্কি)"
+          }
+        }
+      }
+    },
+    "kaaba.meccaKhutba": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuma günleri Mescid-i Haram'daki hutbe ve Cuma namazı yukarıdaki canlı yayında izlenir; hutbe Arapçadır."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On Fridays the sermon and Friday prayer at Masjid al-Haram are shown on the live stream above; the sermon is in Arabic."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freitags werden Predigt und Freitagsgebet in der Heiligen Moschee im Livestream oben übertragen; die Predigt ist auf Arabisch."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cümə günləri Məscidül-Haramdakı xütbə və cümə namazı yuxarıdakı canlı yayımda izlənilir; xütbə ərəbcədir."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في أيام الجمعة تُبث خطبة الجمعة وصلاتها في المسجد الحرام في البث المباشر أعلاه؛ والخطبة بالعربية."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pada hari Jumat, khotbah dan salat Jumat di Masjidil Haram tampil di siaran langsung di atas; khotbahnya berbahasa Arab."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جمعہ کے دن مسجد الحرام کا خطبہ اور نمازِ جمعہ اوپر کی براہِ راست نشریات میں دکھائے جاتے ہیں؛ خطبہ عربی میں ہوتا ہے۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "روزهای جمعه خطبه و نماز جمعهٔ مسجدالحرام در پخش زندهٔ بالا دیده می‌شود؛ خطبه به عربی است."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le vendredi, le sermon et la prière du vendredi à Masjid al-Haram sont diffusés dans le direct ci-dessus ; le sermon est en arabe."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По пятницам проповедь и пятничный намаз в Запретной мечети идут в трансляции выше; проповедь на арабском."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "金曜日には、マスジド・ハラームでの説教と金曜礼拝が上のライブ中継で見られます。説教はアラビア語です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "금요일에는 마스지드 알하람의 설교와 금요 예배를 위 생중계에서 볼 수 있습니다. 설교는 아랍어입니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每逢星期五，禁寺的演讲和聚礼在上方直播中播出；演讲用阿拉伯语。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuwing Biyernes, ipinapakita sa live stream sa itaas ang sermon at ang pagdarasal sa Biyernes sa Masjid al-Haram; nasa Arabic ang sermon."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ทุกวันศุกร์ คุฏบะฮ์และการละหมาดวันศุกร์ที่มัสยิดอัลฮะรอมจะปรากฏในการถ่ายทอดสดด้านบน คุฏบะฮ์เป็นภาษาอาหรับ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los viernes, el sermón y la oración del viernes en Masjid al-Haram se ven en el directo de arriba; el sermón es en árabe."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Às sextas-feiras, o sermão e a oração de sexta em Masjid al-Haram aparecem na transmissão acima; o sermão é em árabe."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जुमे के दिन मस्जिद अल-हराम का ख़ुत्बा और जुमे की नमाज़ ऊपर के सीधे प्रसारण में दिखते हैं; ख़ुत्बा अरबी में होता है।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "জুমার দিনে মসজিদুল হারামের খুতবা ও জুমার নামাজ ওপরের সরাসরি সম্প্রচারে দেখা যায়; খুতবা আরবিতে।"
           }
         }
       }

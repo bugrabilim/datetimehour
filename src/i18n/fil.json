@@ -360,7 +360,7 @@
     "title": "Patakaran sa Privacy at Cookies | Saat Tarih",
     "description": "Anong datos ang pinoproseso ng Saat Tarih, paano ginagamit ang cookies at local storage, ang Umami statistics, ang email list at ang iyong karapatan sa ilalim ng KVKK.",
     "h1": "Patakaran sa privacy at cookies",
-    "lead": "Ipinapaliwanag ng pahinang ito kung anong datos ang pinoproseso kapag ginagamit mo ang Saat Tarih, bakit, at ano ang iyong mga karapatan. Ang kailangan lang ang kinokolekta ng site; walang ad, opsyonal ang account, at iisang kailangang cookie lang ang inilalagay para tandaan ang inyong pinili sa cookie; tumatakbo lang ang statistics at mga panlabas na serbisyo kapag pinayagan mo.",
+    "lead": "Ipinapaliwanag ng pahinang ito kung anong datos ang pinoproseso kapag ginagamit mo ang Saat Tarih, bakit, at ano ang iyong mga karapatan. Ang kailangan lang ang kinokolekta ng site; walang ad, opsyonal ang account, at iisang kailangang cookie lang ang inilalagay para tandaan ang inyong pinili sa cookie; tumatakbo lang ang statistics at ang “Mapa at panlabas na datos” kapag pinayagan mo.",
     "sections": [
       {
         "id": "controller",
@@ -375,10 +375,11 @@
         "ul": [
           "**Oras at petsa:** Ang oras at time zone ng iyong device ay binabasa at kinakalkula lang sa iyong browser. Hindi ito ipinapadala sa server o sine-save.",
           "**Lokasyon (oras ng pagdarasal):** Kung pipindutin mo ang \"Gamitin ang aking lokasyon\" sa pahina ng oras ng pagdarasal, ginagamit ng browser ang iyong lokasyon sa device mo lang para kalkulahin ang mga oras. Hindi ipinapadala sa server ang coordinates at hindi isinasama sa statistics; nananatili ang huli mong pinili sa local storage ng browser.",
-          "**Lagay ng panahon (panlabas na serbisyo, may pahintulot):** Kung pinayagan mo ang mga panlabas na serbisyo sa cookie preferences, ipinapadala ng pahina ng panahon at ng mga istilo ng orasan na may panahon ang tantiyang coordinates ng napili mong lalawigan o lokasyon (mga 1 km) nang direkta mula sa browser papunta sa Open-Meteo (api.open-meteo.com, air-quality-api.open-meteo.com), na nagbibigay ng datos; nakakarating din sa Open-Meteo ang iyong IP address. Kung walang pahintulot, walang ginagawang request at isang maikling paalala ang ipinapakita sa halip. Hindi nakikita o sine-save ng server ng Saat Tarih ang coordinates na ito; ang sariling mga tuntunin sa privacy ng Open-Meteo ang umiiral. Ang forecast ng ulap sa pahinang Liwanag sa litrato ay kinukuha rin sa Open-Meteo, sa parehong pahintulot at parehong tinatayang coordinates (dalawang decimal).",
-          "**Mapa (globo, panlabas na serbisyo, may pahintulot):** Kung pinayagan mo ang mga panlabas na serbisyo sa cookie preferences at nag-zoom ka sa globo sa home page lampas sa isang antas, direktang dina-download sa iyong browser ang mga tile ng mapa mula sa server ng OpenStreetMap (tile.openstreetmap.org); kasabay nito, nakakarating sa OpenStreetMap Foundation ang iyong IP address at ang mga address ng tile ng lugar na tinitingnan mo. Kung walang pahintulot, o habang naka-zoom out ang globo, hindi ginagawa ang request na ito. Hindi ito nakikita ng server ng Saat Tarih; ang sariling mga tuntunin sa privacy ng OpenStreetMap ang umiiral.",
-          "**Qibla at kalapit na mga masjid:** Kinakalkula sa iyong browser ang direksyon ng qibla, layo at oras ng qibla. Para sa compass, binabasa lang sa browser ang orientation sensor ng telepono (humihingi ng pahintulot ang iPhone) at hindi ito ipinapadala kahit saan. Kung pipindutin mo ang \"Ipakita ang mga masjid\" at pinayagan mo ang mga panlabas na serbisyo, ang coordinates ng napiling lugar na ni-round sa dalawang decimal (mga 1 km) ay ipinapadala mula sa browser sa serbisyong Overpass (overpass-api.de), na naghahatid ng datos ng OpenStreetMap; nakakarating din dito ang iyong IP address. Hindi nakikita ng server ng Saat Tarih ang coordinates na ito.",
-          "**Musika ng alarma (YouTube, panlabas na serbisyo, may pahintulot):** Kung nagdagdag ka ng link sa YouTube sa isang alarma sa tool ng alarma at pinayagan mo ang mga panlabas na serbisyo, kapag tumunog ang alarma, ilo-load sa iyong browser ang video gamit ang player ng YouTube sa privacy-enhanced mode (youtube-nocookie.com); kasabay nito, nakakarating sa Google (YouTube) ang iyong IP address at ang ID ng video, at maaaring mag-imbak ang player ng sarili nitong datos sa iyong browser. Nananatili lang ang link sa browser na ito, kasama ng iyong alarma. Kung walang pahintulot, hindi ilo-load ang player at tutunog ang alarma sa sarili nitong tunog. Hindi ito nakikita ng server ng Saat Tarih; ang sariling mga tuntunin sa privacy ng YouTube (Google) ang umiiral.",
+          "**Lagay ng panahon (mapa at panlabas na datos, may pahintulot):** Kung pinayagan mo ang “Mapa at panlabas na datos” sa cookie preferences, ipinapadala ng pahina ng panahon at ng mga istilo ng orasan na may panahon ang tantiyang coordinates ng napili mong lalawigan o lokasyon (mga 1 km) nang direkta mula sa browser papunta sa Open-Meteo (api.open-meteo.com, air-quality-api.open-meteo.com), na nagbibigay ng datos; nakakarating din sa Open-Meteo ang iyong IP address. Kung walang pahintulot, walang ginagawang request at isang maikling paalala ang ipinapakita sa halip. Hindi nakikita o sine-save ng server ng Saat Tarih ang coordinates na ito; ang sariling mga tuntunin sa privacy ng Open-Meteo ang umiiral. Ang forecast ng ulap sa pahinang Liwanag sa litrato ay kinukuha rin sa Open-Meteo, sa parehong pahintulot at parehong tinatayang coordinates (dalawang decimal).",
+          "**Mapa (globo, mapa at panlabas na datos, may pahintulot):** Kung pinayagan mo ang “Mapa at panlabas na datos” sa cookie preferences at nag-zoom ka sa globo sa home page lampas sa isang antas, direktang dina-download sa iyong browser ang mga tile ng mapa mula sa server ng OpenStreetMap (tile.openstreetmap.org); kasabay nito, nakakarating sa OpenStreetMap Foundation ang iyong IP address at ang mga address ng tile ng lugar na tinitingnan mo. Kung walang pahintulot, o habang naka-zoom out ang globo, hindi ginagawa ang request na ito. Hindi ito nakikita ng server ng Saat Tarih; ang sariling mga tuntunin sa privacy ng OpenStreetMap ang umiiral.",
+          "**Qibla at kalapit na mga masjid:** Kinakalkula sa iyong browser ang direksyon ng qibla, layo at oras ng qibla. Para sa compass, binabasa lang sa browser ang orientation sensor ng telepono (humihingi ng pahintulot ang iPhone) at hindi ito ipinapadala kahit saan. Kung pipindutin mo ang \"Ipakita ang mga masjid\" at pinayagan mo ang “Mapa at panlabas na datos”, ang coordinates ng napiling lugar na ni-round sa dalawang decimal (mga 1 km) ay ipinapadala mula sa browser sa serbisyong Overpass (overpass-api.de), na naghahatid ng datos ng OpenStreetMap; nakakarating din dito ang iyong IP address. Hindi nakikita ng server ng Saat Tarih ang coordinates na ito.",
+          "**Musika ng alarma (YouTube, mapa at panlabas na datos, may pahintulot):** Kung nagdagdag ka ng link sa YouTube sa isang alarma sa tool ng alarma at pinayagan mo ang “Mapa at panlabas na datos”, kapag tumunog ang alarma, ilo-load sa iyong browser ang video gamit ang player ng YouTube sa privacy-enhanced mode (youtube-nocookie.com); kasabay nito, nakakarating sa Google (YouTube) ang iyong IP address at ang ID ng video, at maaaring mag-imbak ang player ng sarili nitong datos sa iyong browser. Nananatili lang ang link sa browser na ito, kasama ng iyong alarma. Kung walang pahintulot, hindi ilo-load ang player at tutunog ang alarma sa sarili nitong tunog. Hindi ito nakikita ng server ng Saat Tarih; ang sariling mga tuntunin sa privacy ng YouTube (Google) ang umiiral.",
+          "**Live stream ng Kaaba (YouTube, mapa at panlabas na datos, may pahintulot):** Kapag pinayagan mo ang grupong “Mapa at panlabas na datos”, nilo-load ng pahinang Kaaba live ang opisyal na stream gamit ang privacy-enhanced na player ng YouTube (youtube-nocookie.com); umaabot noon sa Google (YouTube) ang iyong IP address, at maaaring mag-imbak ang player ng sarili nitong datos sa iyong browser. Kung walang pahintulot, hindi nilo-load ang player. Hindi nakikita ng server ng Saat Tarih ang stream; umiiral ang sariling mga tuntunin sa privacy ng YouTube (Google).",
           "**Botohan sa miting:** Nasa bahagi ng link pagkatapos ng tandang # ang pamagat ng botohan, ang mga mungkahing oras, ang mga pangalan ng nag-organisa at mga kalahok at ang kanilang mga sagot; hindi ipinapadala ng mga browser ang bahaging iyon sa server, kaya hindi ito nakikita ng server ng Saat Tarih at ng statistics. Nakikita ito ng sinumang padalhan mo ng link (sa mensahe o email). Sa browser na ito lang naiimbak ang mga botohan at sagot na nakikita mo, sa key na sth-polls.",
           "**Form ng email list:** Ang email address na inilagay mo, ang pahintulot na ibinigay mo sa button na \"Pumapayag ako\" sa bintanang lumalabas, ang napiling wika at ang pahina ng form ay pinoproseso ng shared list service ng Bumba Group (bumbagroup.com). Double opt-in ang pagsali: hindi ka idaragdag hangga't hindi mo pinipindot ang link sa email ng kumpirmasyon, at bawat email ay may link para mag-unsubscribe sa isang click. Tingnan ang [shared na paunawa sa privacy](https://bumbagroup.com/liste/aydinlatma?dil=en) para sa detalye.",
           "**Server logs:** Ang server na nagho-host ng site ay nagtatago ng karaniwang access log para sa bawat request, kasama ang IP address, impormasyon ng browser, ang hiniling na pahina at ang oras. Ginagamit lang ang mga log na ito para sa seguridad at pag-aayos ng problema, hindi para gumawa ng profile ng tao.",
@@ -407,6 +408,7 @@
           "**Apple Watch, Siri at Lock Screen:** Kinakalkula ng Apple Watch app ang oras ng pagdarasal sa relo; kapag napili ang \"Lugar mula sa iPhone\", ang pangalan at coordinates ng napiling lugar ay ipinapadala mula sa iPhone papunta sa relo (WatchConnectivity ng Apple) at hindi sa iba pang lugar; kung napili ang \"Aking lokasyon\" sa relo, sa relo lang ginagamit ang lokasyon. Tumatakbo sa telepono ang mga aksyon ng Siri at Shortcuts (timer, alarma, full-screen na orasan, susunod na dasal, petsa); pinoproseso ng Apple ang mga voice request. Ginagawa sa telepono ang Live Activities sa Lock Screen (mga counter, susunod na dasal).",
           "**Camera, tulog at focus:** Para mabasa ang QR code o barcode ng gawaing pampatay ng alarma, bubukas lang ang camera habang sine-save mo ang code at habang pinapatay mo ang alarma (hihingi ng pahintulot sa unang beses); pinoproseso sa device ang larawan, hindi sine-save at hindi ipinapadala, at ang nabasang halaga lang ang itinatago sa device kasama ng alarma. Ginagamit lang ng mga gawaing pag-alog at paghakbang ang motion sensor habang bukas ang screen ng gawain; hindi itinatala ang mga hakbang. Nananatili sa device ang kasaysayan ng pomodoro (araw, minuto, pangalan ng gawain) at ang iskedyul ng tulog; ginagawa sa device ang ingay ng pomodoro at mga tunog pantulog. Matalinong alarma: kung sisimulan mo ang session sa screen ng Tulog, binabasa ang motion sensor (accelerometer) sa window ng matalinong alarma at maagang tutunog ang alarma kapag may senyales ng mababaw na tulog; nananatili lang sa memory ang data ng galaw at hindi sine-save o ipinapadala. Walang sleep tracking (mga yugto ng tulog, recording) at hindi ginagamit ang mikropono para sa tulog. Ang larawan sa gawain na paghahanap ng bagay (kinikilala ng Apple Vision), ang larawan sa qibla camera view at ang mikropono sa gawain na pagbasa nang malakas (on-device speech recognition lang) ay ginagamit lang habang bukas ang screen na iyon; lahat ay pinoproseso sa device, hindi sine-save at hindi ipinapadala. Naka-save sa device ang disenyo ng compass at mga paboritong masjid at, kung naka-on ang iCloud sync, sini-sync sa sarili mong mga device.",
           "**Pagsamba:** Ang iyong bookmark sa Quran, laki ng teksto, bilang ng dhikr, tracker ng dasal at pag-aayuno (mga nagawang dasal, bilang ng qada (mga pambawi), mga araw na nag-ayuno) at ang mga halagang inilagay mo sa zakat calculator ay sa device lang nananatili; hindi ipinapadala kahit saan at hindi ginagamit para sa statistics o badges. Kasama na sa app ang teksto ng Quran at mga du'a. Kapag pinindot mo ang link papunta sa site ng Diyanet para sa salin sa Turkish, bubukas ang site na iyon sa iyong browser. Ikaw mismo ang naglalagay ng presyo ng ginto para sa zakat; hindi kumukuha ng presyo ang app.",
+          "**Live stream ng Kaaba:** Kapag pinindot mo ang “Ipakita ang live stream” sa screen na Pagsamba › Kaaba live, nilo-load ang opisyal na stream gamit ang privacy-enhanced na player ng YouTube (youtube-nocookie.com); umaabot noon sa Google (YouTube) ang iyong IP address. Kung hindi mo pipindutin, walang nilo-load; nasa device lang ang pinili mo. Binubuksan ng mga link ng sermon sa Biyernes ang pahina ng Diyanet sa browser.",
           "**iCloud sync:** Kung naka-on ang \"I-sync sa iCloud\" sa Settings (default), sini-sync sa pamamagitan ng iCloud key-value storage ng Apple ang mga setting, orasan ng mundo, countdown, naka-save na lugar, mga tala ng pomodoro at tulog at mga tala ng pagsamba sa mga iPhone, iPad at Mac na naka-sign in sa iisang Apple Account. Nananatili ang datos na ito sa iyong iCloud account sa ilalim ng mga tuntunin ng Apple; hindi namin ito ma-access at hindi ito nakakarating sa aming mga server. Hindi sini-sync ang lokasyon, alarma, tumatakbong timer, setting ng notification, badges at mga larawan. Kapag pinatay ang switch, titigil ang pag-sync sa device na iyon.",
           "**Health, journal sa umaga, larawan ng alarma at lumulutang na orasan:** Kung i-o-on mo ang \"I-save sa Apple Health\", isusulat sa Health app bilang workout (uri, simula, tagal) ang bawat natapos na interval workout; hindi binabasa ng app ang iyong health data at walang server na napupuntahan ng datos na ito. Ang journal sa umaga (mood, tulog, intensyon, tala) ay sa iyong mga device lang nananatili (sa mga device ng iyong Apple Account kung naka-on ang iCloud sync). Para sa gawaing alarma na may larawan, hindi sine-save ang larawan; isang maliit na buod lang (72 halaga ng kulay-abo) ang itinatago sa telepono para sa paghahambing. Nananatili rin sa telepono ang iyong paraan ng pagkalkula, mga alarma sa oras ng pagdarasal (iOS 26+) at mga button sa Control Center. Ang lumulutang na orasan ay isang picture-in-picture na bintana; walang tunog at walang ipinapadalang datos.",
           "**Alarma na may musika, paalala ayon sa lokasyon at kalendaryo, focus blocking, Mac, Apple TV at Vision Pro:** Para sa tunog ng alarma, isinusulat sa sound file sa telepono ang 30-segundong bahagi ng kantang pinili mo mula sa music library o Files; hindi ipinapadala kahit saan ang kanta (hinihingi lang ang access sa music library kapag pumipili ka). Para sa mga paalala ayon sa lokasyon, ang iPhone mismo ang nakakaalam ng pagdating at pag-alis; nananatili sa telepono ang lugar ng paalala at galing sa Apple ang mapa. Kapag nagtakda ka ng alarma para sa event sa kalendaryo, ang pamagat at oras lang ng event na iyon ang ginagamit. Gumagamit ang focus blocking ng Screen Time framework ng Apple; ang mga app at website na pinili mo ay mga naka-encrypt na token ng Apple at hindi makikita ng app kung ano ang mga ito. Kinakalkula ng mga app para sa Mac, Apple TV at Vision Pro ang oras ng pagdarasal sa device; kung papayagan mo ang lokasyon, sa device lang ito ginagamit para hanapin ang pinakamalapit na lalawigan. Habang tumutunog ang alarm na may gawain, hinaharangan ng parehong framework ang pagbura ng app at pinapayagan ulit kapag tapos na ang gawain; gumagana lang ito kung nagbigay ka ng pahintulot sa Screen Time.",
@@ -432,6 +434,7 @@
           "**Wear OS na relo at shortcuts:** Kinakalkula ng Wear OS app ang oras ng pagdarasal sa relo; kung napili ang \"Aking lokasyon\", sa relo lang ginagamit ang tantiyang lokasyon at hindi ipinapadala kahit saan. Ang mga timer at alarma na itinakda ng Assistant o ng ibang app sa Saat Tarih ay sa telepono lang naka-save; ginagawa sa telepono ang screen saver at mga notification ng tumatakbong counter.",
           "**Camera, tulog at focus:** Binabasa ng code scanner ng Google (Google Play services) ang QR code o barcode ng gawaing pampatay ng alarma: hindi humihingi ng pahintulot sa camera ang app at hindi nito nakikita ang larawan; ang nabasang halaga lang ang itinatago sa telepono kasama ng alarma. Ginagamit lang ng mga gawaing pag-alog at paghakbang ang accelerometer habang bukas ang screen ng alarma; hindi itinatala ang mga hakbang. Nananatili sa telepono ang kasaysayan ng pomodoro (araw, minuto, pangalan ng gawain) at ang iskedyul ng tulog; ginagawa sa telepono ang ingay ng pomodoro at mga tunog pantulog (may foreground service para tumugtog kahit patay ang screen, at may \"Itigil ang tunog\" sa notification). Matalinong alarma: kung sisimulan mo ang session sa screen ng Tulog, binabasa ang motion sensor (accelerometer) sa window ng matalinong alarma at maagang tutunog ang alarma kapag may senyales ng mababaw na tulog; nananatili lang sa memory ang data ng galaw at hindi sine-save o ipinapadala. Walang sleep tracking (mga yugto ng tulog, recording) at hindi ginagamit ang mikropono para sa tulog. Tumatakbo ang session bilang foreground service (may \"Itigil\" sa notification). Kung magdaragdag ka ng link ng Spotify o YouTube sa alarma, bubukas ang link sa app na iyon kapag tumunog ang alarma; binubuksan lang ng app ang link at walang access sa musika. Sa gawain na paghahanap ng bagay, ang maliit na larawan mula sa system camera ay kinikilala sa telepono ng image labeling model ng Google Play services; sa gawain na pagbasa nang malakas, ang mikropono (hinihingi ang pahintulot sa gawain) ay ginagamit lang sa on-device speech recognition ng Android, at kung wala ito, typing task ang gagamitin. Hindi sine-save o ipinapadala ang larawan at tunog. Naka-save sa telepono ang disenyo ng compass at mga paboritong masjid at, kung naka-on ang Android backup, kasama ng mga setting sa backup ng iyong Google account.",
           "**Pagsamba:** Ang iyong bookmark sa Quran, laki ng teksto, bilang ng dhikr, tracker ng dasal at pag-aayuno (mga nagawang dasal, bilang ng qada (mga pambawi), mga araw na nag-ayuno) at ang mga halagang inilagay mo sa zakat calculator ay sa telepono lang nananatili; hindi ipinapadala kahit saan at hindi ginagamit para sa statistics o badges. Kasama na sa app ang teksto ng Quran at mga du'a. Kapag pinindot mo ang link papunta sa site ng Diyanet para sa salin sa Turkish, bubukas ang site na iyon sa iyong browser. Ikaw mismo ang naglalagay ng presyo ng ginto para sa zakat; hindi kumukuha ng presyo ang app.",
+          "**Live stream ng Kaaba:** Kapag pinindot mo ang “Ipakita ang live stream” sa screen na Pagsamba › Kaaba live, nilo-load ang opisyal na stream gamit ang privacy-enhanced na player ng YouTube (youtube-nocookie.com); umaabot noon sa Google (YouTube) ang iyong IP address. Kung hindi mo pipindutin, walang nilo-load; nasa device lang ang pinili mo. Binubuksan ng mga link ng sermon sa Biyernes ang pahina ng Diyanet sa browser.",
           "**Health, journal sa umaga, larawan ng alarma, pagpapatahimik at lumulutang na orasan:** Kung i-o-on mo ang \"I-save sa Health Connect\", pahintulot lang sa pagsulat ng ehersisyo ang hinihingi at isusulat bilang exercise session (uri, simula, tagal) ang bawat natapos na interval workout; hindi binabasa ng app ang iyong health data. Sa telepono lang (at sa Google backup ng telepono) nananatili ang journal sa umaga. Para sa gawaing alarma na may larawan, kinukunan ang larawan gamit ang sariling camera ng telepono (walang hinihinging pahintulot sa camera) at hindi ito sine-save; isang maliit na buod lang ang itinatago. Ginagamit lang ang access sa Do Not Disturb para sa \"Patahimikin sa oras ng pagdarasal\" kung i-o-on mo ito at ibibigay sa mga setting ng telepono. Gumagamit ang lumulutang na orasan ng pahintulot na \"Display over other apps\"; wala itong binabasa sa screen at orasan lang ang iginuguhit. Gumagamit ang widgets at Quick Settings tiles ng sariling mga counter ng app.",
           "**Paalala ayon sa lokasyon at kalendaryo, focus blocking at Android TV:** Kung magdadagdag ka ng paalala ayon sa lokasyon, hinihingi ang eksaktong lokasyon at access na \"Allow all the time\"; ang geofencing ng Google Play services ang nakakaalam ng pagdating at pag-alis, nananatili sa telepono ang lugar ng paalala at hindi ipinapadala ng app ang iyong lokasyon kahit saan. Kapag nagtakda ka ng alarma para sa event sa kalendaryo, ang pamagat at oras lang ng event na iyon ang ginagamit. Kung ibibigay mo ang usage access para sa focus blocking, babasahin ng app sa telepono ang pangalan ng app na nasa harapan isang beses bawat segundo, sa oras lang ng trabaho sa pomodoro; hindi ito sine-save o ipinapadala. Ginagamit ng screen ng Android TV ang lugar na napili sa app.",
           "**Timer sa pag-aaral at laro sa paggising:** Sa telepono lang naiimbak ang mga asignatura at sesyon ng timer sa pag-aaral (tagal, bilang ng tanong, tala) at ang mga tala ng laro sa paggising (araw, oras ng paggising at alarm, bilang ng snooze) at hindi ipinapadala kahit saan (kasama sa Google backup ng telepono). Sa telepono din naiimbak ang wika ng app at ang napiling dial."
@@ -465,7 +468,7 @@
         "id": "cookies",
         "h": "Cookies at storage ng browser",
         "p": [
-          "Isang kailangang cookie lang ang inilalagay ng Saat Tarih: ang inyong pinili sa cookie banner (bumba-cerez), para hindi na ulit lumabas ang banner sa mga page ng account (hesap.time.bumba.tr). Sa una mong pagbisita, isang banner sa ibaba ng pahina ang humihingi ng pahintulot mo para sa statistics ng pagbisita (Umami) at mga panlabas na serbisyo (Open-Meteo, OpenStreetMap, YouTube); parehong naka-off hangga't hindi mo pinapayagan. Mapapalitan mo ang iyong pinili anumang oras sa link na \"Cookie preferences\" sa menu ng mga setting. Para matandaan ang iyong mga pinili, ginagamit namin ang local storage (localStorage) ng iyong browser; kabilang ang mga item na ito sa kinakailangang grupo, nananatili sa iyong device at hindi ipinapadala sa server. Mabubura mo ang mga ito anumang oras sa mga setting ng browser. Shared na patakaran sa cookies ng Bumba Group: [bumbagroup.com/cerez-politikasi](https://bumbagroup.com/cerez-politikasi?dil=en)."
+          "Isang kailangang cookie lang ang inilalagay ng Saat Tarih: ang inyong pinili sa cookie banner (bumba-cerez), para hindi na ulit lumabas ang banner sa mga page ng account (hesap.time.bumba.tr). Sa una mong pagbisita, isang banner sa ibaba ng pahina ang humihingi ng pahintulot mo para sa statistics ng pagbisita (Umami) at “Mapa at panlabas na datos” (Open-Meteo, OpenStreetMap, YouTube); parehong naka-off hangga't hindi mo pinapayagan. Mapapalitan mo ang iyong pinili anumang oras sa link na \"Cookie preferences\" sa menu ng mga setting. Para matandaan ang iyong mga pinili, ginagamit namin ang local storage (localStorage) ng iyong browser; kabilang ang mga item na ito sa kinakailangang grupo, nananatili sa iyong device at hindi ipinapadala sa server. Mabubura mo ang mga ito anumang oras sa mga setting ng browser. Shared na patakaran sa cookies ng Bumba Group: [bumbagroup.com/cerez-politikasi](https://bumbagroup.com/cerez-politikasi?dil=en)."
         ],
         "table": {
           "head": [
@@ -476,7 +479,7 @@
           "rows": [
             [
               "bumba-cerez",
-              "Tinatandaan ang iyong pinili sa cookie banner (statistics at panlabas na serbisyo) at ang bersyon ng patakaran.",
+              "Tinatandaan ang iyong pinili sa cookie banner (statistics, mapa at panlabas na datos) at ang bersyon ng patakaran.",
               "Sa local storage hanggang burahin ninyo; bilang cookie, 1 taon"
             ],
             [
@@ -602,7 +605,7 @@
         "h": "Mga legal na batayan",
         "ul": [
           "Email list: ang iyong tahasang pahintulot (KVKK art. 5/1). Mababawi mo ito anumang oras gamit ang unsubscribe link sa bawat email.",
-          "Statistics ng pagbisita (Umami) at mga panlabas na serbisyo (Open-Meteo, OpenStreetMap, YouTube): ang tahasang pahintulot na ibinigay mo sa cookie banner (KVKK art. 5/1). Kapag pinayagan mo ang mga panlabas na serbisyo, nakakarating ang iyong IP address sa mga provider na ito, na maaaring nasa ibang bansa; sakop din ito ng iyong pahintulot. Mababawi mo ito gamit ang link na \"Cookie preferences\".",
+          "Statistics ng pagbisita (Umami) at “Mapa at panlabas na datos” (Open-Meteo, OpenStreetMap, YouTube): ang tahasang pahintulot na ibinigay mo sa cookie banner (KVKK art. 5/1). Kapag pinayagan mo ang “Mapa at panlabas na datos”, nakakarating ang iyong IP address sa mga provider na ito, na maaaring nasa ibang bansa; sakop din ito ng iyong pahintulot. Mababawi mo ito gamit ang link na \"Cookie preferences\".",
           "Server logs: ang lehitimong interes naming panatilihing ligtas at gumagana ang site (KVKK art. 5/2-f).",
           "Ang iyong mga kagustuhan: lehitimong interes (KVKK art. 5/2-f); sa iyong device lang nananatili ang datos."
         ]
@@ -944,6 +947,10 @@
           "name": "Qibla",
           "desc": "Compass, anggulo ng qibla, oras ng qibla at kalapit na mga masjid."
         },
+        "kaaba": {
+          "name": "Kaaba live",
+          "desc": "Opisyal na live stream mula sa Masjid al-Haram at sermon sa Biyernes."
+        },
         "bridge": {
           "name": "Mahahabang weekend",
           "desc": "Ilang araw na pahinga sa ilang araw na leave: mga holiday at weekend sa Türkiye."
@@ -1200,9 +1207,9 @@
         "soft": "Malumanay"
       },
       "ytLabel": "Musika sa YouTube (opsyonal)",
-      "ytNote": "Kapag tumunog ang alarma, tutugtog ang video na ito; kung hindi mo ito papatayin sa loob ng 1 minuto, tutunog din ang alarma (pati kung hindi kusang patugtugin ng browser ang video). Galing sa YouTube ang video, kaya kailangang payagan ang mga panlabas na serbisyo.",
+      "ytNote": "Kapag tumunog ang alarma, tutugtog ang video na ito; kung hindi mo ito papatayin sa loob ng 1 minuto, tutunog din ang alarma (pati kung hindi kusang patugtugin ng browser ang video). Galing sa YouTube ang video, kaya kailangang payagan ang “Mapa at panlabas na datos”.",
       "ytInvalid": "Hindi ito link sa YouTube.",
-      "ytBlocked": "Payagan ang mga panlabas na serbisyo para sa musika sa YouTube; kung walang pahintulot, tutunog ang alarma sa sarili nitong tunog.",
+      "ytBlocked": "Nilo-load ang musika sa YouTube mula sa youtube-nocookie.com; kung walang pahintulot, tutunog ang alarma sa sarili nitong tunog.",
       "spotifyNote": "Hindi kusang tumutugtog ang Spotify sa browser; magagamit mo ang Spotify bilang musika ng alarma sa Android app.",
       "snoozeLabel": "Snooze",
       "snoozeMin": "{n} min",
@@ -2391,7 +2398,7 @@
   },
   "consent": {
     "barLabel": "Pagpili sa cookies",
-    "barText": "Nananatili sa browser na ito ang mga setting mo. Kung papayag ka, binibilang ng Umami ang pagbisita, at mula sa panlabas na serbisyo ang panahon, mapa at musika.",
+    "barText": "Nasa browser na ito ang iyong mga setting. Kapag pumayag ka, bibilangin ng Umami ang pagbisita at ilo-load ang mapa at panlabas na datos (Open-Meteo, OSM, YouTube).",
     "accept": "Tanggapin",
     "reject": "Tanggihan",
     "prefs": "Mga kagustuhan",
@@ -2403,15 +2410,19 @@
     "alwaysOn": "Laging naka-on",
     "stats": "Statistics",
     "statsText": "Binibilang ng Umami ang mga pagbisita sa pahina at ilang aksyon (browser, device, wika, at ang bansa at lungsod mula sa IP address; hindi sine-save ang IP). Walang cookies na ginagamit. Naka-off bilang default.",
-    "ext": "Mga panlabas na serbisyo",
-    "extText": "Ilo-load ang panahon mula sa Open-Meteo (api.open-meteo.com, air-quality-api.open-meteo.com), ang mapa ng naka-zoom na globo mula sa OpenStreetMap (tile.openstreetmap.org), kalapit na mga masjid mula sa serbisyong Overpass ng OpenStreetMap (overpass-api.de), at ang musika sa YouTube na idinagdag mo sa alarma mula sa YouTube (youtube-nocookie.com); nakakarating sa mga serbisyong ito ang iyong IP address. Naka-off bilang default.",
+    "ext": "Mapa at panlabas na datos",
+    "extText": "Lagay ng panahon at pagtataya ng ulap (Open-Meteo), mapa ng globo at mga kalapit na moske (OpenStreetMap), musika ng alarma at live stream ng Kaaba (YouTube): api.open-meteo.com, air-quality-api.open-meteo.com, tile.openstreetmap.org, overpass-api.de, www.youtube-nocookie.com. Umaabot noon sa mga server na ito ang iyong IP address. Nakapatay bilang default.",
     "save": "I-save ang pinili",
     "footerLink": "Cookie preferences",
     "privacy": "Privacy",
-    "wxBlocked": "Galing sa Open-Meteo ang panahon; payagan ang mga panlabas na serbisyo para maipakita ito.",
+    "wxBlocked": "Nilo-load ang lagay ng panahon mula sa Open-Meteo (api.open-meteo.com); umaabot noon doon ang iyong IP address.",
     "allow": "Payagan",
-    "mqBlocked": "Galing sa OpenStreetMap (Overpass) ang kalapit na mga masjid; payagan ang mga panlabas na serbisyo para maipakita ang mga ito.",
-    "mapBlocked": "Galing sa OpenStreetMap ang malapitang mapa; payagan ang mga panlabas na serbisyo para maipakita ito."
+    "showWeather": "Ipakita ang lagay ng panahon",
+    "showMap": "Ipakita ang mapa",
+    "showClouds": "Ipakita ang pagtataya ng ulap",
+    "allowYoutube": "Payagan ang musika sa YouTube",
+    "mqBlocked": "Nilo-load ang mga kalapit na moske mula sa serbisyong Overpass ng OpenStreetMap (overpass-api.de); umaabot noon doon ang iyong IP address.",
+    "mapBlocked": "Nilo-load ang malapitang mapa mula sa OpenStreetMap (tile.openstreetmap.org); umaabot noon doon ang iyong IP address."
   },
   "qibla": {
     "title": "Direksyon ng Qibla: Compass, Anggulo at Oras | Saat Tarih",
@@ -2468,6 +2479,40 @@
       }
     ],
     "cardinals": "H S T K"
+  },
+  "kaaba": {
+    "title": "Kaaba Live: Masjid al-Haram at Sermon sa Biyernes | Saat Tarih",
+    "description": "Panoorin ang opisyal na live stream mula sa Kaaba at Masjid al-Haram, tingnan ang oras sa Mecca at basahin ang sermon sa Biyernes sa pinagmulan nito.",
+    "h1": "Kaaba live",
+    "lead": "Ang opisyal na live stream mula sa Masjid al-Haram sa Mecca, ang oras sa Mecca at kung saan babasahin ang sermon sa Biyernes ngayong linggo.",
+    "search": "kaaba live mecca live masjid al haram live stream sermon sa biyernes khutbah jumu'ah diyanet",
+    "liveHeading": "Live mula sa Masjid al-Haram",
+    "blocked": "Ang live stream ay nilo-load mula sa YouTube (youtube-nocookie.com); umaabot noon sa YouTube ang iyong IP address.",
+    "show": "Ipakita ang live stream",
+    "source": "Stream: KSA Qur'an TV ng Saudi Broadcasting Authority, sa YouTube. Diretso mula sa YouTube papunta sa iyong browser ang video, hindi dumadaan sa aming server.",
+    "ytLink": "Buksan sa YouTube",
+    "offline": "Kung hindi tumutugtog ang stream, maaaring wala sa ere ang channel sandali; subukan muli mamaya o buksan ito sa YouTube.",
+    "meccaTime": "Oras sa Mecca",
+    "fridayHeading": "Sermon sa Biyernes",
+    "khutbaText": "Inilalathala linggu-linggo ng Panguluhan ng mga Gawaing Panrelihiyon ng Türkiye (Diyanet) ang sermon sa Biyernes na binabasa sa mga moske sa Türkiye, sa Turkish, Ingles at Arabic. Hindi namin kinokopya ang teksto; basahin ito sa sariling pahina ng Diyanet.",
+    "khutbaLink": "Sermon ngayong linggo",
+    "khutbaOther": "Ibang wika",
+    "khutbaArchive": "Arkibo ng mga sermon (Turkish)",
+    "meccaKhutba": "Tuwing Biyernes, ipinapakita sa live stream sa itaas ang sermon at ang pagdarasal sa Biyernes sa Masjid al-Haram; nasa Arabic ang sermon.",
+    "faq": [
+      {
+        "q": "Sa inyo ba ang live stream na ito?",
+        "a": "Hindi. Ito ang opisyal na YouTube channel ng Saudi Broadcasting Authority (KSA Qur'an TV); ipinapakita lang ng pahinang ito ang player ng YouTube. Hindi dumadaan sa server ng Saat Tarih ang larawan at tunog."
+      },
+      {
+        "q": "Bakit humihingi ng pahintulot ang live stream?",
+        "a": "Nilo-load ang player mula sa YouTube (youtube-nocookie.com), kaya umaabot sa YouTube ang iyong IP address. Kaya nilo-load lang ito kapag pinayagan mo ang grupong “Mapa at panlabas na datos”; mababago mo ang pinili mo anumang oras sa Mga kagustuhan sa cookie."
+      },
+      {
+        "q": "Saan ko mababasa ang sermon sa Biyernes ngayong linggo?",
+        "a": "Inilalathala ng Panguluhan ng mga Gawaing Panrelihiyon ng Türkiye (Diyanet) sa sarili nitong site ang sermong binabasa sa mga moske sa Türkiye, sa Turkish, Ingles at Arabic; nasa pahinang ito ang mga link. Nasa Arabic ang sermon sa Biyernes sa Mecca at ipinapakita ito sa live stream."
+      }
+    ]
   },
   "bridge": {
     "title": "Planner ng mahabang weekend sa Türkiye: leave at pahinga | Saat Tarih",
@@ -3203,7 +3248,7 @@
     "tipBest": "Pinakamataas ang {p} bandang {time} ({deg}°).",
     "graphHeading": "Taas ng mga planeta ngayong gabi",
     "graphCaption": "Pahalang na aksis ang oras, patayo ang taas mula sa abot-tanaw; ang madilim na guhit ay ganap na dilim.",
-    "cloudNote": "Galing sa Open-Meteo ang ulap at ipinapakita lang kung pinayagan mo ang mga panlabas na serbisyo.",
+    "cloudNote": "Galing sa Open-Meteo ang ulap at ipinapakita lang kung pinayagan mo ang “Mapa at panlabas na datos”.",
     "constellations": "Mga konstelasyon",
     "play": "I-play",
     "pause": "I-pause",
@@ -3417,7 +3462,7 @@
     "why": "Ang mga ulap sa gitna at mataas ang humuhuli ng kulay; ang mababang ulap sa abot-tanaw at ulan ay tumatakip sa Araw; malinis pero payak ang maaliwalas na langit. Tantiya ito, hindi garantiya.",
     "loading": "Kinukuha ang forecast ng ulap…",
     "error": "Hindi makuha ang forecast ng ulap. Pakisubukang muli mamaya.",
-    "blocked": "Ang forecast ng ulap ay mula sa Open-Meteo; payagan ang mga panlabas na serbisyo para maipakita ito.",
+    "blocked": "Nilo-load ang pagtataya ng ulap mula sa Open-Meteo (api.open-meteo.com); umaabot noon doon ang iyong IP address.",
     "attribution": "Forecast ng ulap: Open-Meteo.com (CC BY 4.0)",
     "weekHeading": "Liwanag sa loob ng 7 araw",
     "colGoldenAm": "Golden hour sa umaga",

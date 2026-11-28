@@ -472,7 +472,7 @@
       ytNote.textContent = r === false ? P.ytInvalid : r === "spotify" ? P.spotifyNote : r && !allowed ? P.ytBlocked + " " : P.ytNote;
       ytNote.classList.toggle("is-err", r === false || r === "spotify");
       if (r && r !== "spotify" && !allowed) {
-        var b = doc.createElement("button"); b.type = "button"; b.className = "btn btn-sm"; b.textContent = (S.T.wx && S.T.wx.allow) || "OK";
+        var b = doc.createElement("button"); b.type = "button"; b.className = "btn btn-sm"; b.textContent = ytNote.getAttribute("data-allow") || "OK";
         b.setAttribute("data-consent-allow-ext", ""); ytNote.appendChild(b);
       }
     }

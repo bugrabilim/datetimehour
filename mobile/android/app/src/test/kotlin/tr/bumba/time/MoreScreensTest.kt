@@ -374,6 +374,17 @@ class MoreScreensTest {
     }
 
     /** Panchang ve Rahu Kaal (10 Kasım 2026, Hindistan araştırması #9): dünya yeri (Mumbai) seçili, Hintçe */
+    /** Kâbe canlı (28 Kasım 2026): oynatıcı dokunmadan yüklenmez; hutbe bağlantısı dile göre */
+    @Test fun kaaba() {
+        Kaaba.allowed = false
+        shot("tr-kabe-canli", "tr-h1400dp") { KaabaScreen {} }
+        shot("ar-kabe-canli-koyu", "ar-h1400dp", dark = true) { KaabaScreen {} }
+        assertEquals("tr", Kaaba.main("az").id)
+        assertEquals("ar", Kaaba.main("ur").id)
+        assertEquals("en", Kaaba.main("bn").id)
+        assertTrue(!Kaaba.allowed)
+    }
+
     @Test fun panchang() {
         val mumbai = WorldPlace.search("Mumbai").first()
         assertEquals("Asia/Kolkata", mumbai.zone.id)

@@ -294,7 +294,7 @@
     "title": "Privacy and Cookie Policy | Saat Tarih",
     "description": "What data Saat Tarih processes, how cookies and local storage are used, Umami statistics, the email list and your rights under Turkish data protection law (KVKK).",
     "h1": "Privacy and cookie policy",
-    "lead": "This page explains which data is processed when you use Saat Tarih, why, and what your rights are. The site only collects what it needs; there are no ads, an account is optional, and only one necessary cookie is set to remember your cookie choice; statistics and external services only run with your permission.",
+    "lead": "This page explains which data is processed when you use Saat Tarih, why, and what your rights are. The site only collects what it needs; there are no ads, an account is optional, and only one necessary cookie is set to remember your cookie choice; statistics and “Maps and external data” only run with your permission.",
     "sections": [
       {
         "id": "controller",
@@ -309,10 +309,11 @@
         "ul": [
           "**Time and date:** Your device's time and time zone are read and calculated only in your browser. They are not sent to a server or stored.",
           "**Location (prayer times):** If you press \"Use my location\" on the prayer times page, your browser uses your location only on your device to calculate the times. The coordinates are not sent to the server or included in statistics; your last choice stays in your browser's local storage.",
-          "**Weather (external service, with permission):** If you have allowed external services in the cookie preferences, the weather page and the clock styles with weather send the approximate coordinates of the province or location you chose (to about 1 km) straight from your browser to Open-Meteo (api.open-meteo.com, air-quality-api.open-meteo.com), which provides the data; your IP address also reaches Open-Meteo. Without permission no request is made and a short note is shown instead. The Saat Tarih server does not see or store these coordinates; Open-Meteo's own privacy terms apply. The cloud forecast on the photo light page is also loaded from Open-Meteo with the same permission and the same approximate coordinates (two decimals).",
-          "**Map (globe, external service, with permission):** If you have allowed external services in the cookie preferences and you zoom the globe on the home page beyond a certain level, map tiles are downloaded straight to your browser from OpenStreetMap's server (tile.openstreetmap.org); your IP address and the tile addresses of the area you are looking at then reach the OpenStreetMap Foundation. Without permission, or while the globe is zoomed out, this request is not made. The Saat Tarih server does not see them; OpenStreetMap's own privacy terms apply.",
-          "**Qibla and nearby mosques:** The qibla direction, distance and qibla time are calculated in your browser. For the compass, your phone's orientation sensor is read only in the browser (iPhone asks for permission) and is never sent anywhere. If you tap \"Show mosques\" and have allowed external services, the selected place's coordinates rounded to two decimals (about 1 km) are sent from your browser to the Overpass service (overpass-api.de), which serves OpenStreetMap data; your IP address also reaches this service. The Saat Tarih server does not see these coordinates.",
-          "**Alarm music (YouTube, external service, with permission):** If you add a YouTube link to an alarm in the alarm tool and have allowed external services, when the alarm rings the video is loaded into your browser with YouTube's privacy-enhanced player (youtube-nocookie.com); your IP address and the video's ID then reach Google (YouTube), and the player may store its own data in your browser. The link stays only in this browser, with your alarm. Without permission the player is not loaded and the alarm rings with its own sound. The Saat Tarih server does not see these; YouTube's (Google's) own privacy terms apply.",
+          "**Weather (maps and external data, with permission):** If you have allowed “Maps and external data” in the cookie preferences, the weather page and the clock styles with weather send the approximate coordinates of the province or location you chose (to about 1 km) straight from your browser to Open-Meteo (api.open-meteo.com, air-quality-api.open-meteo.com), which provides the data; your IP address also reaches Open-Meteo. Without permission no request is made and a short note is shown instead. The Saat Tarih server does not see or store these coordinates; Open-Meteo's own privacy terms apply. The cloud forecast on the photo light page is also loaded from Open-Meteo with the same permission and the same approximate coordinates (two decimals).",
+          "**Map (globe, maps and external data, with permission):** If you have allowed “Maps and external data” in the cookie preferences and you zoom the globe on the home page beyond a certain level, map tiles are downloaded straight to your browser from OpenStreetMap's server (tile.openstreetmap.org); your IP address and the tile addresses of the area you are looking at then reach the OpenStreetMap Foundation. Without permission, or while the globe is zoomed out, this request is not made. The Saat Tarih server does not see them; OpenStreetMap's own privacy terms apply.",
+          "**Qibla and nearby mosques:** The qibla direction, distance and qibla time are calculated in your browser. For the compass, your phone's orientation sensor is read only in the browser (iPhone asks for permission) and is never sent anywhere. If you tap \"Show mosques\" and have allowed “Maps and external data”, the selected place's coordinates rounded to two decimals (about 1 km) are sent from your browser to the Overpass service (overpass-api.de), which serves OpenStreetMap data; your IP address also reaches this service. The Saat Tarih server does not see these coordinates.",
+          "**Alarm music (YouTube, maps and external data, with permission):** If you add a YouTube link to an alarm in the alarm tool and have allowed “Maps and external data”, when the alarm rings the video is loaded into your browser with YouTube's privacy-enhanced player (youtube-nocookie.com); your IP address and the video's ID then reach Google (YouTube), and the player may store its own data in your browser. The link stays only in this browser, with your alarm. Without permission the player is not loaded and the alarm rings with its own sound. The Saat Tarih server does not see these; YouTube's (Google's) own privacy terms apply.",
+          "**Kaaba live stream (YouTube, maps and external data, with permission):** If you allow the “Maps and external data” group, the Kaaba live page loads the official stream with YouTube's privacy-enhanced player (youtube-nocookie.com); your IP address then reaches Google (YouTube), and the player may store its own data in your browser. Without permission the player is not loaded. The Saat Tarih server does not see the stream; YouTube's (Google's) own privacy terms apply.",
           "**Meeting poll:** The poll's title, candidate times, the names of the organizer and participants and their replies are kept in the part of the link after the # sign; browsers don't send that part to the server, so the Saat Tarih server and statistics don't see them. Whoever you share the link with (by message or email) can see it. The polls and replies you see are kept only in this browser, under the sth-polls key.",
           "**Email list form:** The email address you enter, the consent you give with the \"I agree\" button in the window that opens, the selected language and the page of the form are processed by Bumba Group's shared list service (bumbagroup.com). Sign-up uses double opt-in: you are not added until you click the link in the confirmation email, and every email contains a one-click unsubscribe link. See the [shared privacy notice](https://bumbagroup.com/liste/aydinlatma?dil=en) for details.",
           "**Server logs:** The server that hosts the site keeps a standard access log for each request, with the IP address, browser information, the requested page and the time. These logs are used only for security and troubleshooting, not to build profiles of people.",
@@ -341,6 +342,7 @@
           "**Apple Watch, Siri and the Lock Screen:** The Apple Watch app calculates prayer times on the watch; when \"Place from iPhone\" is selected, the selected place's name and coordinates are sent from the iPhone to the watch (Apple's WatchConnectivity) and nowhere else; if \"My location\" is selected on the watch, the location is used only on the watch. Siri and Shortcuts actions (timer, alarm, full-screen clock, next prayer, date) run on the phone; Apple processes voice requests. Live Activities on the Lock Screen (counters, next prayer) are created on the phone.",
           "**Camera, sleep and focus:** To read the QR code or barcode of an alarm's dismiss task, the camera opens only while you save the code and while you turn the alarm off (permission is asked the first time); the image is processed on the device, not stored and not sent, and only the value read is kept on the device with the alarm. The shake and steps tasks use the motion sensor only while the task screen is open; steps are not recorded. Pomodoro history (day, minutes, task name) and the sleep schedule stay on the device; pomodoro noise and sleep sounds are generated on the device. Smart alarm: if you start a session on the Sleep screen, the motion sensor (accelerometer) is read during the alarm's smart alarm window and the alarm rings early when signs of light sleep appear; the motion data is kept only in memory and is not saved or sent. There is no sleep tracking (sleep stages, recordings) and the microphone is not used for sleep. The photo taken in the find-an-object task (recognised with Apple Vision), the image in the qibla camera view and the microphone in the read-aloud task (on-device speech recognition only) are used only while that screen is open; all are processed on the device, not stored and not sent. The qibla compass design and favourite mosques are stored on the device and, if iCloud sync is on, synced between your own devices.",
           "**Worship:** Your Quran bookmark, text size, dhikr counts, prayer and fasting tracker (prayed times, make-up counts, fasted days) and the amounts you enter in the zakat calculator stay only on the device; they are not sent anywhere and are not used for statistics or badges. The Quran text and prayers are bundled in the app. When you tap the link to the Diyanet translation site, that site opens in your browser. You type the gold price for zakat yourself; the app does not fetch prices.",
+          "**Kaaba live stream:** If you tap “Show the live stream” on the Worship › Kaaba live screen, the official stream loads with YouTube's privacy-enhanced player (youtube-nocookie.com); your IP address then reaches Google (YouTube). If you don't tap it, nothing loads; your choice stays only on the device. The Friday sermon links open Diyanet's page in the browser.",
           "**iCloud sync:** If \"Sync with iCloud\" in Settings is on (the default), settings, world clocks, countdowns, saved places, pomodoro and sleep records and worship records are synced through Apple's iCloud key-value storage with the iPhone, iPad and Mac signed in to the same Apple Account. This data stays in your iCloud account under Apple's terms; we cannot access it and it never reaches our servers. Location, alarms, running timers, notification settings, badges and photos are not synced. Turning the switch off stops syncing on that device.",
           "**Health, morning journal, alarm photo and floating clock:** If you turn on \"Save to Apple Health\", each finished interval workout is written to the Health app as a workout (type, start, duration); the app does not read your health data and this data goes to no server. The morning journal (mood, sleep, intention, note) stays on your devices only (on the devices of your Apple Account if iCloud sync is on). For the photo alarm task the photo is not stored; only a tiny summary (72 grey values) is kept on the phone for comparison. Your calculation method, prayer-time alarms (iOS 26+) and Control Center buttons stay on the phone. The floating clock is a picture-in-picture window; it plays no sound and sends no data.",
           "**Music alarms, location and calendar reminders, focus blocking, Mac, Apple TV and Vision Pro:** For an alarm sound, a 30-second part of the song you choose from your music library or Files is written to a sound file on the phone; the song is not sent anywhere (access to your music library is requested only when you choose). For location reminders, iPhone itself detects arrivals and departures; the reminder's place stays on the phone and the map comes from Apple. When you set an alarm for a calendar event, only that event's title and time are used. Focus blocking uses Apple's Screen Time framework; the apps and websites you choose are Apple's encrypted tokens and the app cannot see what they are. The Mac, Apple TV and Vision Pro apps calculate prayer times on the device; if you allow location, it is used only on the device to find the nearest province. While an alarm with a dismiss task is ringing, deleting the app is blocked through the same framework and allowed again once the task is done; this works only if you have granted Screen Time permission.",
@@ -366,6 +368,7 @@
           "**Wear OS watch and shortcuts:** The Wear OS app calculates prayer times on the watch; if \"My location\" is selected, the approximate location is used only on the watch and sent nowhere. Timers and alarms that the Assistant or other apps set in Time & Date are stored only on the phone; the screen saver and running-counter notifications are created on the phone.",
           "**Camera, sleep and focus:** The QR code or barcode of an alarm's dismiss task is read by Google's code scanner (Google Play services): the app does not ask for camera permission and never sees the image; only the value read is kept on the phone with the alarm. The shake and steps tasks use the accelerometer only while the alarm screen is open; steps are not recorded. Pomodoro history (day, minutes, task name) and the sleep schedule stay on the phone; pomodoro noise and sleep sounds are generated on the phone (a foreground service lets them play with the screen off, with \"Stop sound\" in the notification). Smart alarm: if you start a session on the Sleep screen, the motion sensor (accelerometer) is read during the alarm's smart alarm window and the alarm rings early when signs of light sleep appear; the motion data is kept only in memory and is not saved or sent. There is no sleep tracking (sleep stages, recordings) and the microphone is not used for sleep. The session runs as a foreground service (with \"Stop\" in the notification). If you add a Spotify or YouTube link to an alarm, the link opens in that app when the alarm rings; the app only opens the link and has no access to the music. In the find-an-object task, the small photo taken with the system camera is recognised on the phone by Google Play services' image labelling model; in the read-aloud task the microphone (permission asked in the task) is used only with Android's on-device speech recognition, and without it the typing task is used instead. Images and audio are not stored or sent. The qibla compass design and favourite mosques are stored on the phone and, if Android backup is on, included with your settings in your Google account backup.",
           "**Worship:** Your Quran bookmark, text size, dhikr counts, prayer and fasting tracker (prayed times, make-up counts, fasted days) and the amounts you enter in the zakat calculator stay only on the phone; they are not sent anywhere and are not used for statistics or badges. The Quran text and prayers are bundled in the app. When you tap the link to the Diyanet translation site, that site opens in your browser. You type the gold price for zakat yourself; the app does not fetch prices.",
+          "**Kaaba live stream:** If you tap “Show the live stream” on the Worship › Kaaba live screen, the official stream loads with YouTube's privacy-enhanced player (youtube-nocookie.com); your IP address then reaches Google (YouTube). If you don't tap it, nothing loads; your choice stays only on the device. The Friday sermon links open Diyanet's page in the browser.",
           "**Health, morning journal, alarm photo, silencing and floating clock:** If you turn on \"Save to Health Connect\", only the permission to write exercise is requested and each finished interval workout is written as an exercise session (type, start, duration); the app does not read your health data. The morning journal stays on the phone only (and in the phone's Google backup). For the photo alarm task the photo is taken with the phone's own camera (no camera permission is requested) and is not stored; only a tiny summary is kept. Do Not Disturb access for \"Silence the phone at prayer time\" is used only if you turn it on and grant it in the phone's settings. The floating clock uses the \"Display over other apps\" permission; it reads nothing on the screen and only draws the clock. Widgets and Quick Settings tiles use the app's own counters.",
           "**Location and calendar reminders, focus blocking and Android TV:** If you add a location reminder, precise and \"Allow all the time\" location access is requested; Google Play services' geofencing detects arrivals and departures, the reminder's place stays on the phone and the app does not send your location anywhere. When you set an alarm for a calendar event, only that event's title and time are used. If you grant usage access for focus blocking, the app reads the name of the app in front once a second on the phone, only during pomodoro work time; this is not stored or sent. The Android TV screen uses the place selected in the app.",
           "**Study timer and wake-up game:** Subjects and sessions in the study timer (duration, question count, note) and the wake-up game's records (day, wake-up and alarm time, number of snoozes) stay on the phone and are never sent anywhere (they are included in the phone's Google backup). The app language and dial choice are also stored on the phone."
@@ -399,7 +402,7 @@
         "id": "cookies",
         "h": "Cookies and browser storage",
         "p": [
-          "Saat Tarih sets only one necessary cookie: your choice in the cookie banner (bumba-cerez), so the banner does not appear a second time on the account pages (hesap.time.bumba.tr). On your first visit a banner at the bottom of the page asks for your permission for visit statistics (Umami) and external services (Open-Meteo, OpenStreetMap, YouTube); both stay off until you allow them. You can change your choice at any time with the \"Cookie preferences\" link in the settings menu. To remember your choices we use your browser's local storage (localStorage); these items are in the necessary group, stay on your device and are not sent to a server. You can delete them at any time in your browser settings. Bumba Group's shared cookie policy: [bumbagroup.com/cerez-politikasi](https://bumbagroup.com/cerez-politikasi?dil=en)."
+          "Saat Tarih sets only one necessary cookie: your choice in the cookie banner (bumba-cerez), so the banner does not appear a second time on the account pages (hesap.time.bumba.tr). On your first visit a banner at the bottom of the page asks for your permission for visit statistics (Umami) and “Maps and external data” (Open-Meteo, OpenStreetMap, YouTube); both stay off until you allow them. You can change your choice at any time with the \"Cookie preferences\" link in the settings menu. To remember your choices we use your browser's local storage (localStorage); these items are in the necessary group, stay on your device and are not sent to a server. You can delete them at any time in your browser settings. Bumba Group's shared cookie policy: [bumbagroup.com/cerez-politikasi](https://bumbagroup.com/cerez-politikasi?dil=en)."
         ],
         "table": {
           "head": [
@@ -410,7 +413,7 @@
           "rows": [
             [
               "bumba-cerez",
-              "Remembers your choice in the cookie banner (statistics and external services) and the policy version.",
+              "Remembers your choice in the cookie banner (statistics, maps and external data) and the policy version.",
               "In local storage until you delete it; as a cookie, 1 year"
             ],
             [
@@ -536,7 +539,7 @@
         "h": "Legal bases",
         "ul": [
           "Email list: your explicit consent (KVKK art. 5/1). You can withdraw it at any time with the unsubscribe link in each email.",
-          "Visit statistics (Umami) and external services (Open-Meteo, OpenStreetMap, YouTube): the explicit consent you give in the cookie banner (KVKK art. 5/1). When you allow external services your IP address reaches these providers, which may be abroad; your consent covers this too. You can withdraw it with the \"Cookie preferences\" link.",
+          "Visit statistics (Umami) and “Maps and external data” (Open-Meteo, OpenStreetMap, YouTube): the explicit consent you give in the cookie banner (KVKK art. 5/1). When you allow “Maps and external data” your IP address reaches these providers, which may be abroad; your consent covers this too. You can withdraw it with the \"Cookie preferences\" link.",
           "Server logs: our legitimate interest in keeping the site secure and working (KVKK art. 5/2-f).",
           "Your preferences: legitimate interest (KVKK art. 5/2-f); the data stays only on your device."
         ]
@@ -878,6 +881,10 @@
           "name": "Qibla",
           "desc": "Compass, qibla angle, qibla time and nearby mosques."
         },
+        "kaaba": {
+          "name": "Kaaba live",
+          "desc": "Official live stream from Masjid al-Haram and the Friday sermon."
+        },
         "bridge": {
           "name": "Long weekends",
           "desc": "How many days off for how much leave: Turkey's holidays and weekends."
@@ -1134,9 +1141,9 @@
         "soft": "Soft"
       },
       "ytLabel": "YouTube music (optional)",
-      "ytNote": "When the alarm rings this video plays; if you don't turn it off within 1 minute, the alarm sound plays too (also if the browser doesn't start the video by itself). The video loads from YouTube, so external services must be allowed.",
+      "ytNote": "When the alarm rings this video plays; if you don't turn it off within 1 minute, the alarm sound plays too (also if the browser doesn't start the video by itself). The video loads from YouTube, so “Maps and external data” must be allowed.",
       "ytInvalid": "This is not a YouTube link.",
-      "ytBlocked": "Allow external services for YouTube music; without permission the alarm rings with its own sound.",
+      "ytBlocked": "YouTube music loads from youtube-nocookie.com; without permission the alarm rings with its own sound.",
       "spotifyNote": "Spotify doesn't start by itself in the browser; you can use Spotify as alarm music in the Android app.",
       "snoozeLabel": "Snooze",
       "snoozeMin": "{n} min",
@@ -2325,7 +2332,7 @@
   },
   "consent": {
     "barLabel": "Cookie choice",
-    "barText": "Your settings stay in this browser. With your consent, visits are counted with Umami, and weather, maps and music load from external services.",
+    "barText": "Your settings stay in this browser. With your consent, visits are counted with Umami and maps and external data (Open-Meteo, OpenStreetMap, YouTube) load.",
     "accept": "Accept",
     "reject": "Reject",
     "prefs": "Preferences",
@@ -2337,15 +2344,19 @@
     "alwaysOn": "Always on",
     "stats": "Statistics",
     "statsText": "Umami counts page visits and a few actions (browser, device, language, and the country and city derived from the IP address; the IP is not stored). No cookies are used. Off by default.",
-    "ext": "External services",
-    "extText": "The weather is loaded from Open-Meteo (api.open-meteo.com, air-quality-api.open-meteo.com), the map on the zoomed globe from OpenStreetMap (tile.openstreetmap.org), nearby mosques from OpenStreetMap's Overpass service (overpass-api.de) and YouTube music you add to an alarm from YouTube (youtube-nocookie.com); your IP address reaches these services. Off by default.",
+    "ext": "Maps and external data",
+    "extText": "Weather and cloud forecast (Open-Meteo), the globe's map and nearby mosques (OpenStreetMap), alarm music and the Kaaba live stream (YouTube): api.open-meteo.com, air-quality-api.open-meteo.com, tile.openstreetmap.org, overpass-api.de, www.youtube-nocookie.com. Your IP address then reaches these servers. Off by default.",
     "save": "Save choice",
     "footerLink": "Cookie preferences",
     "privacy": "Privacy",
-    "wxBlocked": "The weather loads from Open-Meteo; allow external services to show it.",
+    "wxBlocked": "The weather loads from Open-Meteo (api.open-meteo.com); your IP address then reaches it.",
     "allow": "Allow",
-    "mqBlocked": "Nearby mosques are loaded from OpenStreetMap (Overpass); allow external services to show them.",
-    "mapBlocked": "The close-up map loads from OpenStreetMap; allow external services to show it."
+    "showWeather": "Show the weather",
+    "showMap": "Show the map",
+    "showClouds": "Show the cloud forecast",
+    "allowYoutube": "Allow YouTube music",
+    "mqBlocked": "Nearby mosques load from OpenStreetMap's Overpass service (overpass-api.de); your IP address then reaches it.",
+    "mapBlocked": "The close-up map loads from OpenStreetMap (tile.openstreetmap.org); your IP address then reaches it."
   },
   "qibla": {
     "title": "Qibla Direction: Compass, Qibla Angle and Qibla Time | Saat Tarih",
@@ -2402,6 +2413,40 @@
       }
     ],
     "cardinals": "N E S W"
+  },
+  "kaaba": {
+    "title": "Kaaba Live: Masjid al-Haram Stream and Friday Sermon | Saat Tarih",
+    "description": "Watch the official live stream from the Kaaba and Masjid al-Haram in Mecca, see the time in Mecca and read this week's Friday sermon at its source.",
+    "h1": "Kaaba live",
+    "lead": "The official live stream from Masjid al-Haram in Mecca, the time in Mecca and where to read this week's Friday sermon.",
+    "search": "kaaba live mecca live makkah live masjid al haram live stream friday sermon khutbah this week diyanet",
+    "liveHeading": "Live from Masjid al-Haram",
+    "blocked": "The live stream loads from YouTube (youtube-nocookie.com); your IP address then reaches YouTube.",
+    "show": "Show the live stream",
+    "source": "Stream: KSA Qur'an TV of the Saudi Broadcasting Authority, on YouTube. The video comes straight from YouTube to your browser, not through our server.",
+    "ytLink": "Open on YouTube",
+    "offline": "If the stream does not play, the channel may be off air for a while; try again later or open it on YouTube.",
+    "meccaTime": "Time in Mecca",
+    "fridayHeading": "Friday sermon",
+    "khutbaText": "Türkiye's Presidency of Religious Affairs (Diyanet) publishes the Friday sermon read in mosques in Türkiye each week, in Turkish, English and Arabic. We do not copy the text; read it on Diyanet's own page.",
+    "khutbaLink": "This week's sermon",
+    "khutbaOther": "Other languages",
+    "khutbaArchive": "Sermon archive (Turkish)",
+    "meccaKhutba": "On Fridays the sermon and Friday prayer at Masjid al-Haram are shown on the live stream above; the sermon is in Arabic.",
+    "faq": [
+      {
+        "q": "Is this live stream yours?",
+        "a": "No. It is the official YouTube channel of the Saudi Broadcasting Authority (KSA Qur'an TV); this page only shows YouTube's player. The video and sound do not pass through Saat Tarih's server."
+      },
+      {
+        "q": "Why does the live stream ask for permission?",
+        "a": "The player loads from YouTube (youtube-nocookie.com), so your IP address reaches YouTube. That is why it loads only after you allow the “Maps and external data” group; you can change your choice at any time in Cookie preferences."
+      },
+      {
+        "q": "Where can I read this week's Friday sermon?",
+        "a": "Türkiye's Presidency of Religious Affairs (Diyanet) publishes the sermon read in mosques in Türkiye on its own site in Turkish, English and Arabic; the links are on this page. The Friday sermon in Mecca is in Arabic and is shown on the live stream."
+      }
+    ]
   },
   "bridge": {
     "title": "Long weekend planner for Turkey: leave days vs days off | Saat Tarih",
@@ -3137,7 +3182,7 @@
     "tipBest": "{p} is highest around {time} ({deg}°).",
     "graphHeading": "Planet altitudes tonight",
     "graphCaption": "Horizontal axis: time; vertical axis: height above the horizon; the dark band is full darkness.",
-    "cloudNote": "Cloud cover comes from Open-Meteo and is shown only if you allowed external services.",
+    "cloudNote": "Cloud cover comes from Open-Meteo and is shown only if you allowed “Maps and external data”.",
     "constellations": "Constellations",
     "play": "Play",
     "pause": "Pause",
@@ -3351,7 +3396,7 @@
     "why": "Mid and high clouds catch the colours; low cloud on the horizon and rain hide the Sun; a clear sky is clean but plain. This is an estimate, not a guarantee.",
     "loading": "Loading the cloud forecast…",
     "error": "The cloud forecast could not be loaded. Please try again later.",
-    "blocked": "The cloud forecast is loaded from Open-Meteo; allow external services to show it.",
+    "blocked": "The cloud forecast loads from Open-Meteo (api.open-meteo.com); your IP address then reaches it.",
     "attribution": "Cloud forecast: Open-Meteo.com (CC BY 4.0)",
     "weekHeading": "Light for 7 days",
     "colGoldenAm": "Morning golden hour",

@@ -1081,6 +1081,14 @@ html[dir="rtl"] .tl-axis, html[dir="rtl"] .tl-items { direction: ltr; }
 .faq-privacy a { color: var(--muted); font-size: 0.95rem; }
 
 /* Kıble (30 Ekim 2026): pusula kadranı telefonun yönüyle döner, iğne kıbleyi gösterir; hizalanınca vurgu rengi */
+.kb { margin-top: 1rem; }
+.kb h2 { margin: 0 0 0.75rem; font-size: 1.35rem; }
+.kb-player { position: relative; width: 100%; max-width: 56rem; aspect-ratio: 16 / 9; margin: 0 0 0.75rem; border-radius: 14px; background: var(--surface2); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.kb-player.is-live { background: #000; }
+.kb-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.kb-ph { max-width: 32rem; margin: 0; padding: 1rem; text-align: center; }
+.kb .qb-facts { margin-inline: 0; }
+.kb .qb-facts dd[data-live] { font-size: 1.6rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
 .qb { margin-top: 1rem; text-align: center; }
 .qb-place { margin: 0 0 0.5rem; font-size: 1.35rem; }
 .qb-dial { width: min(21rem, 86vw); margin: 0 auto; }

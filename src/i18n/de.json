@@ -321,7 +321,7 @@
     "title": "Datenschutzerklärung und Cookie-Richtlinie | Saat Tarih",
     "description": "Welche Daten Saat Tarih verarbeitet, Cookies und lokaler Speicher, Umami-Statistik, E-Mail-Liste und Ihre Rechte nach türkischem Datenschutzrecht (KVKK).",
     "h1": "Datenschutzerklärung und Cookie-Richtlinie",
-    "lead": "Hier erklären wir, welche Daten bei der Nutzung von Saat Tarih verarbeitet werden, warum und welche Rechte Sie haben. Die Website erhebt nur das Nötige; es gibt keine Werbung, ein Konto ist freiwillig, und nur ein notwendiges Cookie speichert Ihre Cookie-Auswahl; Statistik und externe Dienste laufen nur mit Ihrer Zustimmung.",
+    "lead": "Hier erklären wir, welche Daten bei der Nutzung von Saat Tarih verarbeitet werden, warum und welche Rechte Sie haben. Die Website erhebt nur das Nötige; es gibt keine Werbung, ein Konto ist freiwillig, und nur ein notwendiges Cookie speichert Ihre Cookie-Auswahl; Statistik sowie Karten und externe Daten laufen nur mit Ihrer Zustimmung.",
     "sections": [
       {
         "id": "controller",
@@ -336,10 +336,11 @@
         "ul": [
           "**Uhrzeit und Datum:** Uhrzeit und Zeitzone Ihres Geräts werden ausschließlich in Ihrem Browser gelesen und verarbeitet. Sie werden weder an einen Server gesendet noch gespeichert.",
           "**Standort (Gebetszeiten):** Wenn Sie auf der Seite der Gebetszeiten „Meinen Standort verwenden“ wählen, nutzt Ihr Browser Ihren Standort nur auf Ihrem Gerät zur Berechnung. Die Koordinaten werden weder an den Server gesendet noch in Statistiken erfasst; Ihre letzte Auswahl bleibt im lokalen Speicher Ihres Browsers.",
-          "**Wetter (externer Dienst, mit Zustimmung):** Wenn Sie in den Cookie-Einstellungen externe Dienste erlaubt haben, senden die Wetterseite und die Uhrstile mit Wetter die ungefähren Koordinaten der gewählten Provinz oder Ihres Standorts (auf etwa 1 km genau) direkt aus Ihrem Browser an Open-Meteo (api.open-meteo.com, air-quality-api.open-meteo.com), das die Daten liefert; dabei erreicht auch Ihre IP-Adresse Open-Meteo. Ohne Zustimmung wird keine Anfrage gestellt, stattdessen erscheint ein Hinweis. Der Server von Saat Tarih sieht und speichert diese Koordinaten nicht; es gelten die Datenschutzbedingungen von Open-Meteo. Auch die Wolkenvorhersage auf der Seite „Fotolicht“ wird mit derselben Erlaubnis und denselben ungefähren Koordinaten (zwei Nachkommastellen) von Open-Meteo geladen.",
-          "**Karte (Globus, externer Dienst, mit Zustimmung):** Wenn Sie in den Cookie-Einstellungen externe Dienste erlaubt haben und den Globus auf der Startseite über eine bestimmte Stufe hinaus vergrößern, werden Kartenkacheln direkt vom Server von OpenStreetMap (tile.openstreetmap.org) in Ihren Browser geladen; dabei erreichen Ihre IP-Adresse und die Kacheladressen des betrachteten Gebiets die OpenStreetMap Foundation. Ohne Zustimmung oder bei verkleinertem Globus wird diese Anfrage nicht gestellt. Der Server von Saat Tarih sieht diese Daten nicht; es gelten die Datenschutzbedingungen von OpenStreetMap.",
-          "**Qibla und Moscheen in der Nähe:** Qibla-Richtung, Entfernung und Qibla-Zeit werden in Ihrem Browser berechnet. Für den Kompass wird der Lagesensor Ihres Telefons nur im Browser gelesen (das iPhone fragt nach Erlaubnis) und nirgendwohin gesendet. Wenn Sie auf „Moscheen anzeigen“ tippen und externe Dienste erlaubt haben, werden die auf zwei Dezimalstellen gerundeten Koordinaten des gewählten Ortes (etwa 1 km) von Ihrem Browser an den Overpass-Dienst (overpass-api.de) gesendet, der OpenStreetMap-Daten bereitstellt; dabei erreicht auch Ihre IP-Adresse diesen Dienst. Der Server von Saat Tarih sieht diese Koordinaten nicht.",
-          "**Weckermusik (YouTube, externer Dienst, mit Zustimmung):** Wenn Sie im Wecker-Werkzeug einem Wecker einen YouTube-Link hinzufügen und externe Dienste erlaubt haben, wird das Video beim Klingeln mit dem Player im erweiterten Datenschutzmodus von YouTube (youtube-nocookie.com) in Ihren Browser geladen; dabei erreichen Ihre IP-Adresse und die Kennung des Videos Google (YouTube), und der Player kann eigene Daten in Ihrem Browser speichern. Der Link bleibt nur in diesem Browser, zusammen mit Ihrem Wecker. Ohne Zustimmung wird der Player nicht geladen und der Wecker klingelt mit seinem eigenen Ton. Der Server von Saat Tarih sieht diese Daten nicht; es gelten die Datenschutzbestimmungen von YouTube (Google).",
+          "**Wetter (Karten und externe Daten, mit Zustimmung):** Wenn Sie in den Cookie-Einstellungen „Karten und externe Daten“ erlaubt haben, senden die Wetterseite und die Uhrstile mit Wetter die ungefähren Koordinaten der gewählten Provinz oder Ihres Standorts (auf etwa 1 km genau) direkt aus Ihrem Browser an Open-Meteo (api.open-meteo.com, air-quality-api.open-meteo.com), das die Daten liefert; dabei erreicht auch Ihre IP-Adresse Open-Meteo. Ohne Zustimmung wird keine Anfrage gestellt, stattdessen erscheint ein Hinweis. Der Server von Saat Tarih sieht und speichert diese Koordinaten nicht; es gelten die Datenschutzbedingungen von Open-Meteo. Auch die Wolkenvorhersage auf der Seite „Fotolicht“ wird mit derselben Erlaubnis und denselben ungefähren Koordinaten (zwei Nachkommastellen) von Open-Meteo geladen.",
+          "**Karte (Globus, Karten und externe Daten, mit Zustimmung):** Wenn Sie in den Cookie-Einstellungen „Karten und externe Daten“ erlaubt haben und den Globus auf der Startseite über eine bestimmte Stufe hinaus vergrößern, werden Kartenkacheln direkt vom Server von OpenStreetMap (tile.openstreetmap.org) in Ihren Browser geladen; dabei erreichen Ihre IP-Adresse und die Kacheladressen des betrachteten Gebiets die OpenStreetMap Foundation. Ohne Zustimmung oder bei verkleinertem Globus wird diese Anfrage nicht gestellt. Der Server von Saat Tarih sieht diese Daten nicht; es gelten die Datenschutzbedingungen von OpenStreetMap.",
+          "**Qibla und Moscheen in der Nähe:** Qibla-Richtung, Entfernung und Qibla-Zeit werden in Ihrem Browser berechnet. Für den Kompass wird der Lagesensor Ihres Telefons nur im Browser gelesen (das iPhone fragt nach Erlaubnis) und nirgendwohin gesendet. Wenn Sie auf „Moscheen anzeigen“ tippen und „Karten und externe Daten“ erlaubt haben, werden die auf zwei Dezimalstellen gerundeten Koordinaten des gewählten Ortes (etwa 1 km) von Ihrem Browser an den Overpass-Dienst (overpass-api.de) gesendet, der OpenStreetMap-Daten bereitstellt; dabei erreicht auch Ihre IP-Adresse diesen Dienst. Der Server von Saat Tarih sieht diese Koordinaten nicht.",
+          "**Weckermusik (YouTube, Karten und externe Daten, mit Zustimmung):** Wenn Sie im Wecker-Werkzeug einem Wecker einen YouTube-Link hinzufügen und „Karten und externe Daten“ erlaubt haben, wird das Video beim Klingeln mit dem Player im erweiterten Datenschutzmodus von YouTube (youtube-nocookie.com) in Ihren Browser geladen; dabei erreichen Ihre IP-Adresse und die Kennung des Videos Google (YouTube), und der Player kann eigene Daten in Ihrem Browser speichern. Der Link bleibt nur in diesem Browser, zusammen mit Ihrem Wecker. Ohne Zustimmung wird der Player nicht geladen und der Wecker klingelt mit seinem eigenen Ton. Der Server von Saat Tarih sieht diese Daten nicht; es gelten die Datenschutzbestimmungen von YouTube (Google).",
+          "**Kaaba-Livestream (YouTube, Karten und externe Daten, mit Erlaubnis):** Wenn Sie die Gruppe „Karten und externe Daten“ erlauben, lädt die Seite „Kaaba live“ den offiziellen Stream mit dem datenschutzfreundlichen Player von YouTube (youtube-nocookie.com); dabei erreicht Ihre IP-Adresse Google (YouTube), und der Player kann eigene Daten in Ihrem Browser speichern. Ohne Erlaubnis wird der Player nicht geladen. Der Server von Saat Tarih sieht den Stream nicht; es gelten die Datenschutzbedingungen von YouTube (Google).",
           "**Terminumfrage:** Titel, Terminvorschläge, die Namen von Organisator und Teilnehmern und ihre Antworten stehen im Teil des Links nach dem #-Zeichen; Browser senden diesen Teil nicht an den Server, daher sehen der Server von Saat Tarih und die Statistik sie nicht. Wer den Link (per Nachricht oder E-Mail) erhält, kann diese Angaben sehen. Die Umfragen und Antworten, die Sie sehen, werden nur in diesem Browser unter dem Schlüssel sth-polls gespeichert.",
           "**Formular der E-Mail-Liste:** Die eingegebene E-Mail-Adresse, die mit der Schaltfläche „Ich stimme zu“ im sich öffnenden Fenster erteilte Einwilligung, die gewählte Sprache und die Seite des Formulars werden vom gemeinsamen Listendienst der Bumba Group (bumbagroup.com) verarbeitet. Die Anmeldung erfolgt per Double-Opt-in: Sie werden erst in die Liste aufgenommen, wenn Sie auf den Link in der Bestätigungs-E-Mail klicken; jede E-Mail enthält einen Link zur Abmeldung mit einem Klick. Einzelheiten finden Sie im [gemeinsamen Datenschutzhinweis](https://bumbagroup.com/liste/aydinlatma?dil=en).",
           "**Serverprotokolle:** Der Server, auf dem die Website betrieben wird, führt für jede Anfrage ein übliches Zugriffsprotokoll mit IP-Adresse, Browserinformationen, aufgerufener Seite und Zeitpunkt. Diese Protokolle dienen ausschließlich der Sicherheit und der Fehlerbehebung, nicht der Erstellung von Personenprofilen.",
@@ -368,6 +369,7 @@
           "**Apple Watch, Siri und Sperrbildschirm:** Die Apple-Watch-App berechnet die Gebetszeiten auf der Uhr; ist „Ort vom iPhone“ gewählt, werden Name und Koordinaten des gewählten Ortes vom iPhone an die Uhr gesendet (Apples WatchConnectivity) und nirgendwohin sonst; wählen Sie auf der Uhr „Mein Standort“, wird der Standort nur auf der Uhr verwendet. Aktionen für Siri und Kurzbefehle (Timer, Wecker, Vollbilduhr, nächstes Gebet, Datum) laufen auf dem Telefon; Sprachanfragen verarbeitet Apple. Live-Aktivitäten auf dem Sperrbildschirm (Zähler, nächstes Gebet) entstehen auf dem Telefon.",
           "**Kamera, Schlaf und Fokus:** Zum Lesen des QR-Codes oder Barcodes einer Wecker-Aufgabe öffnet sich die Kamera nur, während Sie den Code speichern und den Wecker ausschalten (die Berechtigung wird beim ersten Mal erfragt); das Bild wird auf dem Gerät verarbeitet, nicht gespeichert und nicht gesendet, nur der gelesene Wert bleibt mit dem Wecker auf dem Gerät. Die Aufgaben Schütteln und Gehen nutzen den Bewegungssensor nur bei geöffnetem Aufgabenbildschirm; Schritte werden nicht gespeichert. Pomodoro-Verlauf (Tag, Minuten, Aufgabe) und Schlafplan bleiben auf dem Gerät; Pomodoro-Rauschen und Schlafgeräusche werden auf dem Gerät erzeugt. Intelligenter Wecker: Wenn Sie im Bildschirm Schlaf eine Sitzung starten, wird im Zeitfenster des intelligenten Weckers der Bewegungssensor (Beschleunigungssensor) gelesen, und der Wecker klingelt früher, sobald Anzeichen für leichten Schlaf erkennbar sind; die Bewegungsdaten bleiben nur im Speicher und werden weder gespeichert noch gesendet. Es gibt keine Schlafaufzeichnung (Schlafphasen, Aufnahmen), das Mikrofon wird für den Schlaf nicht verwendet. Das Foto der Aufgabe „Gegenstand finden“ (erkannt mit Apple Vision), das Bild der Qibla-Kameraansicht und das Mikrofon der Vorleseaufgabe (nur Spracherkennung auf dem Gerät) werden nur bei geöffnetem Bildschirm verwendet; alles wird auf dem Gerät verarbeitet, nicht gespeichert und nicht gesendet. Kompassdesign und Lieblingsmoscheen werden auf dem Gerät gespeichert und bei aktivem iCloud-Abgleich zwischen Ihren eigenen Geräten abgeglichen.",
           "**Glaubenspraxis:** Ihr Koran-Lesezeichen, die Schriftgröße, Dhikr-Zählungen, das Gebets- und Fastenprotokoll (verrichtete Gebete, Anzahl der Nachholungen, Fastentage) und die Beträge im Zakat-Rechner bleiben nur auf dem Gerät; sie werden nirgendwohin gesendet und nicht für Statistiken oder Abzeichen verwendet. Korantext und Bittgebete sind in der App enthalten. Tippen Sie auf den Link zur türkischen Koranübersetzung des Diyanet, öffnet sich diese Seite im Browser. Den Goldpreis für die Zakat geben Sie selbst ein; die App ruft keine Preise ab.",
+          "**Kaaba-Livestream:** Wenn Sie auf dem Bildschirm Gebet › Kaaba live auf „Livestream anzeigen“ tippen, wird der offizielle Stream mit dem datenschutzfreundlichen Player von YouTube (youtube-nocookie.com) geladen; dabei erreicht Ihre IP-Adresse Google (YouTube). Ohne Tippen wird nichts geladen; Ihre Wahl bleibt nur auf dem Gerät. Die Links zur Freitagspredigt öffnen die Seite der Diyanet im Browser.",
           "**iCloud-Synchronisierung:** Ist „Mit iCloud synchronisieren“ in den Einstellungen aktiv (Standard), werden Einstellungen, Weltuhren, Countdowns, gespeicherte Orte, Pomodoro- und Schlafdaten sowie Einträge zur Glaubenspraxis über Apples iCloud-Schlüssel-Wert-Speicher mit iPhone, iPad und Mac desselben Apple-Accounts abgeglichen. Diese Daten liegen in Ihrem iCloud-Account und unterliegen Apples Bedingungen; wir haben keinen Zugriff, und sie erreichen unsere Server nie. Standort, Wecker, laufende Timer, Mitteilungseinstellungen, Abzeichen und Fotos werden nicht synchronisiert. Wird der Schalter ausgeschaltet, synchronisiert dieses Gerät nicht mehr.",
           "**Health, Morgentagebuch, Weckerfoto und schwebende Uhr:** Wenn Sie „In Apple Health sichern“ einschalten, wird jedes beendete Intervalltraining als Training (Art, Beginn, Dauer) in Health eingetragen; die App liest Ihre Gesundheitsdaten nicht, und diese Daten gehen an keinen Server. Das Morgentagebuch (Stimmung, Schlaf, Vorsatz, Notiz) bleibt nur auf Ihren Geräten (bei aktivierter iCloud-Synchronisierung auf den Geräten Ihres Apple-Accounts). Bei der Foto-Weckaufgabe wird das Foto nicht gespeichert; zum Vergleich wird nur eine sehr kleine Zusammenfassung (72 Grauwerte) auf dem Telefon behalten. Gewählte Berechnungsmethode, Gebetszeit-Wecker (iOS 26+) und Kontrollzentrum-Tasten bleiben auf dem Telefon. Die schwebende Uhr ist ein Bild-in-Bild-Fenster; sie gibt keinen Ton wieder und sendet keine Daten.",
           "**Musikwecker, Orts- und Kalendererinnerungen, Fokussperre, Mac, Apple TV und Vision Pro:** Für einen Weckton wird ein 30-Sekunden-Ausschnitt des Titels, den Sie aus der Musikmediathek oder aus Dateien wählen, auf dem Telefon als Tondatei gespeichert; der Titel wird nirgendwohin gesendet (Zugriff auf die Mediathek wird nur bei der Auswahl erfragt). Bei Ortserinnerungen erkennt das iPhone selbst Ankunft und Verlassen; der Ort der Erinnerung bleibt auf dem Telefon, die Karte stammt von Apple. Beim Wecker für einen Kalendertermin werden nur Titel und Zeit dieses Termins verwendet. Die Fokussperre nutzt Apples Bildschirmzeit; die gewählten Apps und Websites sind verschlüsselte Apple-Token, die App sieht nicht, welche es sind. Die Apps für Mac, Apple TV und Vision Pro berechnen die Gebetszeiten auf dem Gerät; erlauben Sie den Standort, wird er nur auf dem Gerät verwendet, um die nächste Provinz zu finden. Während ein Wecker mit Aufgabe klingelt, wird das Löschen der App über dieselbe Schnittstelle verhindert und nach Erledigung der Aufgabe wieder erlaubt; das funktioniert nur, wenn Sie die Bildschirmzeit-Berechtigung erteilt haben.",
@@ -393,6 +395,7 @@
           "**Wear-OS-Uhr und Verknüpfungen:** Die Wear-OS-App berechnet die Gebetszeiten auf der Uhr; ist „Mein Standort“ gewählt, wird der ungefähre Standort nur auf der Uhr verwendet und nirgendwohin gesendet. Timer und Wecker, die der Assistant oder andere Apps in Saat Tarih stellen, werden nur auf dem Telefon gespeichert; Bildschirmschoner und Mitteilungen laufender Zähler entstehen auf dem Telefon.",
           "**Kamera, Schlaf und Fokus:** Den QR-Code oder Barcode einer Wecker-Aufgabe liest der Code-Scanner von Google (Google-Play-Dienste): Die App fragt nicht nach der Kameraberechtigung und sieht das Bild nicht; nur der gelesene Wert bleibt mit dem Wecker auf dem Telefon. Die Aufgaben Schütteln und Gehen nutzen den Beschleunigungssensor nur bei geöffnetem Weckerbildschirm; Schritte werden nicht gespeichert. Pomodoro-Verlauf (Tag, Minuten, Aufgabe) und Schlafplan bleiben auf dem Telefon; Pomodoro-Rauschen und Schlafgeräusche werden auf dem Telefon erzeugt (ein Vordergrunddienst lässt sie bei ausgeschaltetem Bildschirm weiterlaufen, mit „Ton stoppen“ in der Mitteilung). Intelligenter Wecker: Wenn Sie im Bildschirm Schlaf eine Sitzung starten, wird im Zeitfenster des intelligenten Weckers der Bewegungssensor (Beschleunigungssensor) gelesen, und der Wecker klingelt früher, sobald Anzeichen für leichten Schlaf erkennbar sind; die Bewegungsdaten bleiben nur im Speicher und werden weder gespeichert noch gesendet. Es gibt keine Schlafaufzeichnung (Schlafphasen, Aufnahmen), das Mikrofon wird für den Schlaf nicht verwendet. Die Sitzung läuft als Vordergrunddienst (mit „Beenden“ in der Mitteilung). Wenn Sie einem Wecker einen Spotify- oder YouTube-Link hinzufügen, öffnet sich der Link beim Klingeln in dieser App; die App öffnet nur den Link und hat keinen Zugriff auf die Musik. Bei „Gegenstand finden“ wird das kleine Foto der Systemkamera mit dem Bildbeschriftungsmodell der Google-Play-Dienste auf dem Telefon erkannt; bei der Vorleseaufgabe wird das Mikrofon (Berechtigung in der Aufgabe) nur mit der Spracherkennung auf dem Gerät genutzt, sonst folgt die Tippaufgabe. Bild und Ton werden weder gespeichert noch gesendet. Kompassdesign und Lieblingsmoscheen werden auf dem Telefon gespeichert und bei aktiver Android-Sicherung mit den Einstellungen in Ihrer Google-Kontosicherung gesichert.",
           "**Glaubenspraxis:** Ihr Koran-Lesezeichen, die Schriftgröße, Dhikr-Zählungen, das Gebets- und Fastenprotokoll (verrichtete Gebete, Anzahl der Nachholungen, Fastentage) und die Beträge im Zakat-Rechner bleiben nur auf dem Telefon; sie werden nirgendwohin gesendet und nicht für Statistiken oder Abzeichen verwendet. Korantext und Bittgebete sind in der App enthalten. Tippen Sie auf den Link zur türkischen Koranübersetzung des Diyanet, öffnet sich diese Seite im Browser. Den Goldpreis für die Zakat geben Sie selbst ein; die App ruft keine Preise ab.",
+          "**Kaaba-Livestream:** Wenn Sie auf dem Bildschirm Gebet › Kaaba live auf „Livestream anzeigen“ tippen, wird der offizielle Stream mit dem datenschutzfreundlichen Player von YouTube (youtube-nocookie.com) geladen; dabei erreicht Ihre IP-Adresse Google (YouTube). Ohne Tippen wird nichts geladen; Ihre Wahl bleibt nur auf dem Gerät. Die Links zur Freitagspredigt öffnen die Seite der Diyanet im Browser.",
           "**Health, Morgentagebuch, Weckerfoto, Stummschalten und schwebende Uhr:** Wenn Sie „In Health Connect sichern“ einschalten, wird nur die Berechtigung zum Schreiben von Training angefragt, und jedes beendete Intervalltraining wird als Trainingseinheit (Art, Beginn, Dauer) eingetragen; die App liest Ihre Gesundheitsdaten nicht. Das Morgentagebuch bleibt nur auf dem Telefon (und in seiner Google-Sicherung). Bei der Foto-Weckaufgabe wird das Foto mit der Kamera des Telefons aufgenommen (keine Kameraberechtigung) und nicht gespeichert; nur eine sehr kleine Zusammenfassung bleibt. Der Zugriff auf „Bitte nicht stören“ für „Zur Gebetszeit stummschalten“ wird nur genutzt, wenn Sie es einschalten und in den Telefoneinstellungen erlauben. Die schwebende Uhr nutzt die Berechtigung „Über anderen Apps einblenden“; sie liest nichts vom Bildschirm und zeichnet nur die Uhr. Widgets und Kacheln der Schnelleinstellungen nutzen die eigenen Zähler der App.",
           "**Orts- und Kalendererinnerungen, Fokussperre und Android TV:** Fügen Sie eine Ortserinnerung hinzu, wird der Zugriff auf den genauen Standort mit „Immer zulassen“ angefragt; das Geofencing der Google-Play-Dienste erkennt Ankunft und Verlassen, der Ort der Erinnerung bleibt auf dem Telefon und die App sendet Ihren Standort nirgendwohin. Beim Wecker für einen Kalendertermin werden nur Titel und Zeit dieses Termins verwendet. Erteilen Sie für die Fokussperre den Nutzungszugriff, liest die App nur während der Pomodoro-Arbeitszeit einmal pro Sekunde auf dem Telefon den Namen der App im Vordergrund; das wird weder gespeichert noch gesendet. Der Android-TV-Bildschirm nutzt den in der App gewählten Ort.",
           "**Lernzeit und Aufwachspiel:** Fächer und Sitzungen der Lernzeit (Dauer, Anzahl der Fragen, Notiz) sowie die Einträge des Aufwachspiels (Tag, Aufsteh- und Weckzeit, Anzahl der Schlummervorgänge) bleiben auf dem Telefon und werden nirgendwohin gesendet (sie sind Teil der Google-Sicherung des Telefons). App-Sprache und Zifferblatt werden ebenfalls auf dem Telefon gespeichert."
@@ -426,7 +429,7 @@
         "id": "cookies",
         "h": "Cookies und Browser-Speicher",
         "p": [
-          "Saat Tarih setzt nur ein notwendiges Cookie: Ihre Auswahl im Cookie-Banner (bumba-cerez), damit das Banner auf den Kontoseiten (hesap.time.bumba.tr) nicht noch einmal erscheint. Beim ersten Besuch fragt ein Banner unten auf der Seite nach Ihrer Zustimmung zur Besuchsstatistik (Umami) und zu externen Diensten (Open-Meteo, OpenStreetMap, YouTube); beides bleibt aus, bis Sie zustimmen. Sie können Ihre Wahl jederzeit über den Link „Cookie-Einstellungen“ im Einstellungsmenü ändern. Um Ihre Einstellungen zu speichern, nutzen wir den lokalen Speicher Ihres Browsers (localStorage); diese Einträge gehören zur notwendigen Gruppe, bleiben auf Ihrem Gerät und werden nicht an einen Server gesendet. Sie können sie jederzeit in den Browsereinstellungen löschen. Gemeinsame Cookie-Richtlinie der Bumba Group: [bumbagroup.com/cerez-politikasi](https://bumbagroup.com/cerez-politikasi?dil=en)."
+          "Saat Tarih setzt nur ein notwendiges Cookie: Ihre Auswahl im Cookie-Banner (bumba-cerez), damit das Banner auf den Kontoseiten (hesap.time.bumba.tr) nicht noch einmal erscheint. Beim ersten Besuch fragt ein Banner unten auf der Seite nach Ihrer Zustimmung zur Besuchsstatistik (Umami) und zu „Karten und externe Daten“ (Open-Meteo, OpenStreetMap, YouTube); beides bleibt aus, bis Sie zustimmen. Sie können Ihre Wahl jederzeit über den Link „Cookie-Einstellungen“ im Einstellungsmenü ändern. Um Ihre Einstellungen zu speichern, nutzen wir den lokalen Speicher Ihres Browsers (localStorage); diese Einträge gehören zur notwendigen Gruppe, bleiben auf Ihrem Gerät und werden nicht an einen Server gesendet. Sie können sie jederzeit in den Browsereinstellungen löschen. Gemeinsame Cookie-Richtlinie der Bumba Group: [bumbagroup.com/cerez-politikasi](https://bumbagroup.com/cerez-politikasi?dil=en)."
         ],
         "table": {
           "head": [
@@ -437,7 +440,7 @@
           "rows": [
             [
               "bumba-cerez",
-              "Speichert Ihre Wahl im Cookie-Banner (Statistik und externe Dienste) und die Version der Richtlinie.",
+              "Speichert Ihre Wahl im Cookie-Banner (Statistik, Karten und externe Daten) und die Version der Richtlinie.",
               "Im lokalen Speicher bis zur Löschung durch Sie; als Cookie 1 Jahr"
             ],
             [
@@ -563,7 +566,7 @@
         "h": "Rechtsgrundlagen",
         "ul": [
           "E-Mail-Liste: Ihre ausdrückliche Einwilligung (KVKK Art. 5/1). Sie können sie jederzeit über den Abmeldelink in jeder E-Mail widerrufen.",
-          "Besuchsstatistik (Umami) und externe Dienste (Open-Meteo, OpenStreetMap, YouTube): Ihre im Cookie-Banner erteilte ausdrückliche Einwilligung (KVKK Art. 5/1). Wenn Sie externe Dienste erlauben, erreicht Ihre IP-Adresse diese möglicherweise im Ausland ansässigen Anbieter; Ihre Einwilligung umfasst auch dies. Widerruf über den Link „Cookie-Einstellungen“.",
+          "Besuchsstatistik (Umami) und „Karten und externe Daten“ (Open-Meteo, OpenStreetMap, YouTube): Ihre im Cookie-Banner erteilte ausdrückliche Einwilligung (KVKK Art. 5/1). Wenn Sie „Karten und externe Daten“ erlauben, erreicht Ihre IP-Adresse diese möglicherweise im Ausland ansässigen Anbieter; Ihre Einwilligung umfasst auch dies. Widerruf über den Link „Cookie-Einstellungen“.",
           "Serverprotokolle: unser berechtigtes Interesse, die Website sicher und funktionsfähig zu halten (KVKK Art. 5/2-f).",
           "Ihre Einstellungen: berechtigtes Interesse (KVKK Art. 5/2-f); die Daten bleiben nur auf Ihrem Gerät."
         ]
@@ -905,6 +908,10 @@
           "name": "Qibla",
           "desc": "Kompass, Qibla-Winkel, Qibla-Zeit und Moscheen in der Nähe."
         },
+        "kaaba": {
+          "name": "Kaaba live",
+          "desc": "Offizieller Livestream aus der Heiligen Moschee und die Freitagspredigt."
+        },
         "bridge": {
           "name": "Brückentage",
           "desc": "Wie viele freie Tage für wie viel Urlaub: Feiertage in der Türkei."
@@ -1161,9 +1168,9 @@
         "soft": "Sanft"
       },
       "ytLabel": "YouTube-Musik (optional)",
-      "ytNote": "Beim Klingeln läuft dieses Video; schalten Sie den Wecker nicht innerhalb von 1 Minute aus, ertönt zusätzlich der Weckton (auch wenn der Browser das Video nicht von selbst startet). Das Video wird von YouTube geladen, daher müssen externe Dienste erlaubt sein.",
+      "ytNote": "Beim Klingeln läuft dieses Video; schalten Sie den Wecker nicht innerhalb von 1 Minute aus, ertönt zusätzlich der Weckton (auch wenn der Browser das Video nicht von selbst startet). Das Video wird von YouTube geladen, daher muss „Karten und externe Daten“ erlaubt sein.",
       "ytInvalid": "Das ist kein YouTube-Link.",
-      "ytBlocked": "Erlauben Sie externe Dienste für YouTube-Musik; ohne Zustimmung klingelt der Wecker mit seinem eigenen Ton.",
+      "ytBlocked": "YouTube-Musik wird von youtube-nocookie.com geladen; ohne Erlaubnis klingelt der Wecker mit seinem eigenen Ton.",
       "spotifyNote": "Spotify startet im Browser nicht von selbst; in der Android-App können Sie Spotify als Weckermusik verwenden.",
       "snoozeLabel": "Schlummern",
       "snoozeMin": "{n} Min.",
@@ -2352,7 +2359,7 @@
   },
   "consent": {
     "barLabel": "Cookie-Auswahl",
-    "barText": "Ihre Einstellungen bleiben in diesem Browser. Mit Ihrer Zustimmung zählt Umami Besuche; Wetter, Karten und Musik kommen von externen Diensten.",
+    "barText": "Ihre Einstellungen bleiben in diesem Browser. Mit Zustimmung zählt Umami Besuche und Karten und externe Daten (Open-Meteo, OpenStreetMap, YouTube) laden.",
     "accept": "Akzeptieren",
     "reject": "Ablehnen",
     "prefs": "Einstellungen",
@@ -2364,15 +2371,19 @@
     "alwaysOn": "Immer aktiv",
     "stats": "Statistik",
     "statsText": "Umami zählt Seitenaufrufe und einige Aktionen (Browser, Gerät, Sprache sowie aus der IP-Adresse abgeleitetes Land und Stadt; die IP wird nicht gespeichert). Es werden keine Cookies verwendet. Standardmäßig aus.",
-    "ext": "Externe Dienste",
-    "extText": "Das Wetter wird von Open-Meteo (api.open-meteo.com, air-quality-api.open-meteo.com), die Karte des vergrößerten Globus von OpenStreetMap (tile.openstreetmap.org), Moscheen in der Nähe vom Overpass-Dienst von OpenStreetMap (overpass-api.de) und YouTube-Musik, die Sie einem Wecker hinzufügen, von YouTube (youtube-nocookie.com) geladen; dabei erreicht Ihre IP-Adresse diese Dienste. Standardmäßig aus.",
+    "ext": "Karten und externe Daten",
+    "extText": "Wetter und Wolkenvorhersage (Open-Meteo), Karte des Globus und Moscheen in der Nähe (OpenStreetMap), Weckmusik und Kaaba-Livestream (YouTube): api.open-meteo.com, air-quality-api.open-meteo.com, tile.openstreetmap.org, overpass-api.de, www.youtube-nocookie.com. Dabei erreicht Ihre IP-Adresse diese Server. Standardmäßig aus.",
     "save": "Auswahl speichern",
     "footerLink": "Cookie-Einstellungen",
     "privacy": "Datenschutz",
-    "wxBlocked": "Das Wetter wird von Open-Meteo geladen; erlauben Sie externe Dienste, um es anzuzeigen.",
+    "wxBlocked": "Das Wetter wird von Open-Meteo (api.open-meteo.com) geladen; dabei erreicht Ihre IP-Adresse diesen Dienst.",
     "allow": "Erlauben",
-    "mqBlocked": "Moscheen in der Nähe werden von OpenStreetMap (Overpass) geladen; erlauben Sie externe Dienste, um sie anzuzeigen.",
-    "mapBlocked": "Die Detailkarte wird von OpenStreetMap geladen; erlauben Sie externe Dienste, um sie anzuzeigen."
+    "showWeather": "Wetter anzeigen",
+    "showMap": "Karte anzeigen",
+    "showClouds": "Wolkenvorhersage anzeigen",
+    "allowYoutube": "YouTube-Musik erlauben",
+    "mqBlocked": "Moscheen in der Nähe werden vom Overpass-Dienst von OpenStreetMap (overpass-api.de) geladen; dabei erreicht Ihre IP-Adresse diesen Dienst.",
+    "mapBlocked": "Die Detailkarte wird von OpenStreetMap (tile.openstreetmap.org) geladen; dabei erreicht Ihre IP-Adresse diesen Dienst."
   },
   "qibla": {
     "title": "Qibla-Richtung: Kompass, Qibla-Winkel und Qibla-Zeit | Saat Tarih",
@@ -2429,6 +2440,40 @@
       }
     ],
     "cardinals": "N O S W"
+  },
+  "kaaba": {
+    "title": "Kaaba live: Heilige Moschee und Freitagspredigt | Saat Tarih",
+    "description": "Sehen Sie den offiziellen Livestream von der Kaaba und der Heiligen Moschee in Mekka, die Uhrzeit in Mekka und die Freitagspredigt dieser Woche an ihrer Quelle.",
+    "h1": "Kaaba live",
+    "lead": "Der offizielle Livestream aus der Heiligen Moschee (al-Masdschid al-Haram) in Mekka, die Uhrzeit in Mekka und wo Sie die Freitagspredigt dieser Woche lesen.",
+    "search": "kaaba live mekka live heilige moschee livestream masjid al haram freitagspredigt khutba diyanet",
+    "liveHeading": "Live aus der Heiligen Moschee",
+    "blocked": "Der Livestream wird von YouTube (youtube-nocookie.com) geladen; dabei erreicht Ihre IP-Adresse YouTube.",
+    "show": "Livestream anzeigen",
+    "source": "Stream: KSA Qur'an TV der saudi-arabischen Rundfunkbehörde, auf YouTube. Das Video kommt direkt von YouTube in Ihren Browser, nicht über unseren Server.",
+    "ytLink": "Auf YouTube öffnen",
+    "offline": "Wenn der Stream nicht läuft, sendet der Kanal vielleicht gerade nicht; versuchen Sie es später noch einmal oder öffnen Sie ihn auf YouTube.",
+    "meccaTime": "Uhrzeit in Mekka",
+    "fridayHeading": "Freitagspredigt",
+    "khutbaText": "Das türkische Präsidium für Religionsangelegenheiten (Diyanet) veröffentlicht jede Woche die Freitagspredigt für die Moscheen in der Türkei auf Türkisch, Englisch und Arabisch. Wir kopieren den Text nicht; lesen Sie ihn auf der Seite der Diyanet.",
+    "khutbaLink": "Predigt dieser Woche",
+    "khutbaOther": "Weitere Sprachen",
+    "khutbaArchive": "Predigtarchiv (Türkisch)",
+    "meccaKhutba": "Freitags werden Predigt und Freitagsgebet in der Heiligen Moschee im Livestream oben übertragen; die Predigt ist auf Arabisch.",
+    "faq": [
+      {
+        "q": "Ist das Ihr Livestream?",
+        "a": "Nein. Es ist der offizielle YouTube-Kanal der saudi-arabischen Rundfunkbehörde (KSA Qur'an TV); diese Seite zeigt nur den Player von YouTube. Bild und Ton laufen nicht über den Server von Saat Tarih."
+      },
+      {
+        "q": "Warum fragt der Livestream nach einer Erlaubnis?",
+        "a": "Der Player wird von YouTube (youtube-nocookie.com) geladen, deshalb erreicht Ihre IP-Adresse YouTube. Er lädt daher nur, wenn Sie die Gruppe „Karten und externe Daten“ erlauben; Ihre Wahl ändern Sie jederzeit unter Cookie-Einstellungen."
+      },
+      {
+        "q": "Wo lese ich die Freitagspredigt dieser Woche?",
+        "a": "Das türkische Präsidium für Religionsangelegenheiten (Diyanet) veröffentlicht die Predigt für die Moscheen in der Türkei auf seiner Website auf Türkisch, Englisch und Arabisch; die Links stehen auf dieser Seite. Die Freitagspredigt in Mekka ist auf Arabisch und läuft im Livestream."
+      }
+    ]
   },
   "bridge": {
     "title": "Brückentage-Planer Türkei: mit wenig Urlaub lange frei | Saat Tarih",
@@ -3164,7 +3209,7 @@
     "tipBest": "{p} steht gegen {time} am höchsten ({deg}°).",
     "graphHeading": "Planetenhöhen heute Nacht",
     "graphCaption": "Waagerecht die Uhrzeit, senkrecht die Höhe über dem Horizont; der dunkle Bereich ist volle Dunkelheit.",
-    "cloudNote": "Die Bewölkung stammt von Open-Meteo und wird nur angezeigt, wenn Sie externe Dienste erlaubt haben.",
+    "cloudNote": "Die Bewölkung stammt von Open-Meteo und wird nur angezeigt, wenn Sie „Karten und externe Daten“ erlaubt haben.",
     "constellations": "Sternbilder",
     "play": "Abspielen",
     "pause": "Anhalten",
@@ -3378,7 +3423,7 @@
     "why": "Mittelhohe und hohe Wolken fangen die Farben ein; tiefe Wolken am Horizont und Regen verdecken die Sonne; ein klarer Himmel ist sauber, aber schlicht. Das ist eine Schätzung, keine Garantie.",
     "loading": "Wolkenvorhersage wird geladen…",
     "error": "Die Wolkenvorhersage konnte nicht geladen werden. Bitte versuchen Sie es später erneut.",
-    "blocked": "Die Wolkenvorhersage wird von Open-Meteo geladen; erlauben Sie externe Dienste, um sie anzuzeigen.",
+    "blocked": "Die Wolkenvorhersage wird von Open-Meteo (api.open-meteo.com) geladen; dabei erreicht Ihre IP-Adresse diesen Dienst.",
     "attribution": "Wolkenvorhersage: Open-Meteo.com (CC BY 4.0)",
     "weekHeading": "Licht für 7 Tage",
     "colGoldenAm": "Goldene Stunde morgens",

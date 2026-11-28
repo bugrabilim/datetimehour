@@ -104,6 +104,7 @@ for (const [name, from] of [
   ["prayer.js", "js/prayer.js"],
   ["wmm.js", "js/wmm.js"],
   ["qibla.js", "js/qibla.js"],
+  ["kaaba.js", "js/kaaba.js"],
   ["sky-calc.js", "js/sky-calc.js"],
   ["sky.js", "js/sky.js"],
   ["moon-render.js", "js/moon-render.js"],
@@ -405,7 +406,7 @@ function faqHtml(items, headingId) {
 /* Menüde "Namaz vakitleri" bu dillerde ikinci, diğerlerinde sonda (9 Kasım 2026, sahibin kararı; Müslüman olmayanlar raporu A6).
    Uygulamalardaki ilk kurulum soru sırasıyla aynı dil grubu. Sayfalar ve adresler aynı kalır. */
 const PRAYER_FIRST_LANGS = new Set(["tr", "ar", "id", "ur", "fa", "bn"]);
-const FAQ_ORDER = ["general", "world", "diff", "converter", "planner", "poll", "calendar", "bridge", "countdowns", "stopwatch", "countdown", "alarm", "pomodoro", "week", "tz", "zones", "dst", "tzn", "unix", "worldHol", "datecalc", "timeCalc", "daysUntil", "hijriConv", "interval", "chess", "metronome", "talking", "zodiac", "sleepCalc", "examTimer", "classroom", "embed", "prayer", "qibla", "zakat", "retire", "nature", "sky", "photo", "panchang", "otd", "weather"];
+const FAQ_ORDER = ["general", "world", "diff", "converter", "planner", "poll", "calendar", "bridge", "countdowns", "stopwatch", "countdown", "alarm", "pomodoro", "week", "tz", "zones", "dst", "tzn", "unix", "worldHol", "datecalc", "timeCalc", "daysUntil", "hijriConv", "interval", "chess", "metronome", "talking", "zodiac", "sleepCalc", "examTimer", "classroom", "embed", "prayer", "qibla", "kaaba", "zakat", "retire", "nature", "sky", "photo", "panchang", "otd", "weather"];
 const FAQ_GROUPS = {};
 function addFaq(lang, id, title, href, items) {
   const m = (FAQ_GROUPS[lang] ||= new Map());
@@ -793,7 +794,7 @@ function buildHome(lang) {
       <canvas class="globe-gl" aria-hidden="true"></canvas>
       <canvas class="globe-fx" role="img" aria-label="${esc(h.globeLabel)}"></canvas>
       <a class="globe-attr" data-globe-attr href="https://www.openstreetmap.org/copyright" rel="noopener" hidden>© OpenStreetMap contributors</a>
-      <p class="globe-consent consent-ph" data-globe-consent hidden>${esc(t.consent.mapBlocked)} <button type="button" class="btn btn-sm" data-consent-allow-ext>${esc(t.consent.allow)}</button></p>
+      <p class="globe-consent consent-ph" data-globe-consent hidden>${esc(t.consent.mapBlocked)} <button type="button" class="btn btn-sm" data-consent-allow-ext>${esc(t.consent.showMap)}</button></p>
       <noscript><p class="meta globe-noscript">${esc(h.globeCaption)}</p></noscript>
     </div>
     <dialog class="info-dialog" id="globe-info" aria-labelledby="globe-info-title">
@@ -1240,7 +1241,7 @@ ${ringBanner(tt, "countdown")}`;
     <div class="field"><label for="al-snooze">${esc(s.snoozeLabel)}</label><select id="al-snooze" data-al-snooze>${[5, 10, 15, 20, 30].map((n) => `<option value="${n}">${esc(tpl(s.snoozeMin, { n }))}</option>`).join("")}</select></div>
     <div class="field grow"><label for="al-yt">${esc(s.ytLabel)}</label><input id="al-yt" type="url" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=…" data-al-yt></div>
   </div>
-  <p class="meta al-yt-note" data-al-yt-note>${esc(s.ytNote)}</p>
+  <p class="meta al-yt-note" data-al-yt-note data-allow="${esc(I[lang].consent.allowYoutube)}">${esc(s.ytNote)}</p>
   <button class="btn" type="submit">${esc(s.add)}</button>
 </form>
 <h2 class="tool-h2">${esc(s.listHeading)}</h2>
@@ -1389,6 +1390,7 @@ const TOOL_ART = {
   dst: svgArt('<circle cx="30" cy="30" r="10" class="af"/><path d="M30 12v4M30 44v4M12 30h4M44 30h4M17 17l3 3M40 40l3 3M17 43l3-3M40 20l3-3"/><path d="M72 18a14 14 0 1 0 10 24 12 12 0 0 1-10-24z" class="af"/><path d="M50 52h20m-5-5 5 5-5 5"/>'),
   unix: svgArt('<rect x="12" y="14" width="72" height="36" rx="6" class="af"/><path d="M24 26v12M30 26h6v12h-6zM44 26v12M50 26h6v12h-6zM64 26v12M70 26h6v12h-6z"/>'),
   bridge: svgArt('<path d="M8 46h80M14 46V30M82 46V30M14 30c10 0 18-10 34-10s24 10 34 10M30 46V26M48 46V20M66 46V26" class="af"/><path d="M8 54h80"/>'),
+  kaaba: svgArt('<path d="M30 22l18-8 18 8v28l-18 8-18-8z" class="af"/><path d="M30 22l18 8 18-8M48 30v28M30 30l18 8 18-8"/><path d="M14 58h68"/>'),
   qibla: svgArt('<circle cx="48" cy="34" r="24" class="af"/><path d="M48 6v6M48 56v6M20 34h-6M82 34h-6M48 34l12-14-4 18z"/><rect x="62" y="12" width="10" height="10" rx="1"/>'),
   zakat: svgArt('<ellipse cx="34" cy="46" rx="18" ry="6" class="af"/><path d="M16 46v-8c0 3 8 6 18 6s18-3 18-6v8M16 38v-8c0 3 8 6 18 6s18-3 18-6v8M16 30c0-3 8-6 18-6s18 3 18 6"/><path d="M62 18h20M62 30h20M72 12v24M64 44l16 12M80 44 64 56"/>'),
   api: svgArt('<rect x="14" y="12" width="68" height="44" rx="6" class="af"/><path d="M34 26l-8 8 8 8M62 26l8 8-8 8M52 22l-8 24"/>'),
@@ -1420,7 +1422,7 @@ function buildToolsHub(lang) {
   ];
   /* Kart: görsel + araç adı; kartın tamamı bağlantıdır. Menüde bağlantısı olan sayfalar (takvim, dünya saatleri) burada yok. */
   const card = (k) => `<li class="tool-card"><a href="${ROUTES[lang][k]}"><span class="tool-art" aria-hidden="true">${TOOL_ART[k]}</span><span class="tool-name">${esc(k === "retire" ? RETIRE.cardName : k === "panchang" ? t.panchang.h1 : h.cards[k].name)}</span></a></li>`;
-  const cards = [...TOOL_KEYS, "interval", "examTimer", "classroom", "chess", "metronome", "talking", "sleepCalc", "converter", "planner", "poll", "datecalc", "timeCalc", "daysUntil", "hijriConv", "diff", "zones", "dst", "tzn", "unix", "bridge", "worldHol", "qibla", "zakat", ...(lang === "tr" ? ["retire"] : []), "sky", "photo", "panchang", "otd", "zodiac", "embed", "api", ...INFO_KEYS].map(card).join("");
+  const cards = [...TOOL_KEYS, "interval", "examTimer", "classroom", "chess", "metronome", "talking", "sleepCalc", "converter", "planner", "poll", "datecalc", "timeCalc", "daysUntil", "hijriConv", "diff", "zones", "dst", "tzn", "unix", "bridge", "worldHol", "qibla", "kaaba", "zakat", ...(lang === "tr" ? ["retire"] : []), "sky", "photo", "panchang", "otd", "zodiac", "embed", "api", ...INFO_KEYS].map(card).join("");
   const body = `<section class="hero">
   <div class="wrap">
     <h1>${esc(h.h1)}</h1>
@@ -1540,7 +1542,7 @@ extendRoutes({
   tr: { hijriConv: "/hicri-takvim-cevirici/", timeCalc: "/saat-hesaplama/", daysUntil: "/kac-gun-kaldi/", interval: "/aralik-zamanlayici/", chess: "/satranc-saati/", metronome: "/metronom/", talking: "/konusan-saat/", zodiac: "/burc-hesaplama/" },
   en: { hijriConv: "/en/hijri-converter/", timeCalc: "/en/time-calculator/", daysUntil: "/en/days-until/", interval: "/en/interval-timer/", chess: "/en/chess-clock/", metronome: "/en/metronome/", talking: "/en/talking-clock/", zodiac: "/en/zodiac-sign/" },
 });
-extendRoutes({ tr: { prayer: "/namaz-vakitleri/", nature: "/mevsimler/", weather: "/hava-durumu/", qibla: "/kible/", zakat: "/zekat-hesaplama/", api: "/gelistiriciler/", bridge: "/kopru-tatil/", zones: "/saat-dilimleri/", dst: "/yaz-saati/", unix: "/unix-zaman-damgasi/", worldHol: "/resmi-tatiller/" }, en: { prayer: "/en/prayer-times/", nature: "/en/seasons/", weather: "/en/weather/", qibla: "/en/qibla/", zakat: "/en/zakat-calculator/", api: "/en/developers/", bridge: "/en/long-weekends/", zones: "/en/time-zones/", dst: "/en/daylight-saving-time/", unix: "/en/unix-time/", worldHol: "/en/public-holidays/" } });
+extendRoutes({ tr: { prayer: "/namaz-vakitleri/", nature: "/mevsimler/", weather: "/hava-durumu/", qibla: "/kible/", kaaba: "/kabe-canli/", zakat: "/zekat-hesaplama/", api: "/gelistiriciler/", bridge: "/kopru-tatil/", zones: "/saat-dilimleri/", dst: "/yaz-saati/", unix: "/unix-zaman-damgasi/", worldHol: "/resmi-tatiller/" }, en: { prayer: "/en/prayer-times/", nature: "/en/seasons/", weather: "/en/weather/", qibla: "/en/qibla/", kaaba: "/en/kaaba-live/", zakat: "/en/zakat-calculator/", api: "/en/developers/", bridge: "/en/long-weekends/", zones: "/en/time-zones/", dst: "/en/daylight-saving-time/", unix: "/en/unix-time/", worldHol: "/en/public-holidays/" } });
 extendRoutes({ tr: { sky: "/gece-gokyuzu/", otd: "/tarihte-bugun/" }, en: { sky: "/en/night-sky/", otd: "/en/on-this-day/" } });
 extendRoutes({ tr: { tzn: "/saat-dilimi-haberleri/" }, en: { tzn: "/en/time-zone-news/" } });
 extendRoutes({ tr: { poll: "/toplanti-oylamasi/" }, en: { poll: "/en/meeting-poll/" } });
@@ -2198,7 +2200,7 @@ const RAMADANS = readJson("src/data/holidays.json").ramadans.filter((r) => r.to)
 // Bayramın ilk günleri (Ramazan ve Kurban; bayram namazı satırı için, 2. analiz #56)
 const BAYRAM_DAYS = HOL_YEARS.flatMap((y) => YEAR_DATA[y].events.filter((e) => e.key === "rb1" || e.key === "kb1").map((e) => e.date));
 const prayerClient = (s) => ({ pl: placeClient(s), pr: { nextIn: s.nextIn, monthHeading: s.monthHeading, tableCaption: s.tableCaption, names: s.names, mActive: s.method.active, mNames: s.method.names, mRegion: s.method.region, hanafi: s.method.hanafiShort, bayram: s.bayram, bayramTomorrow: s.bayramTomorrow, bayramNote: s.bayramNote, bayramDays: BAYRAM_DAYS, ezani: s.ezani }, im: { ramadans: RAMADANS, heading: s.imHeading, title: s.imTitle, alt: s.imAlt, day: s.imDay, date: s.imDate, sahur: s.imSahur, iftar: s.imIftar, note: s.imNote, brand: s.imBrand, file: s.imFile, names: s.names, rowImsak: s.method.rowImsak } });
-const weatherClient = (t) => { const w = t.weather; return { feelsLike: w.feelsLike, humidity: w.humidity, wind: w.wind, windFrom: w.windFrom, rainChance: w.rainChance, loading: w.loading, error: w.error, codes: w.codes, compass: w.compass, fsNeed: t.client.fsWeatherNeed, fsLink: t.client.fsWeatherLink, fsFail: t.client.fsWeatherFail, consent: t.consent.wxBlocked, allow: t.consent.allow }; };
+const weatherClient = (t) => { const w = t.weather; return { feelsLike: w.feelsLike, humidity: w.humidity, wind: w.wind, windFrom: w.windFrom, rainChance: w.rainChance, loading: w.loading, error: w.error, codes: w.codes, compass: w.compass, fsNeed: t.client.fsWeatherNeed, fsLink: t.client.fsWeatherLink, fsFail: t.client.fsWeatherFail, consent: t.consent.wxBlocked, allow: t.consent.showWeather }; };
 
 /* ---------- Saat dilimi kısaltmaları, yaz saati değişimleri, Unix zamanı (30 Ekim 2026, rakip analizi #25) ----------
    Kısaltma adları ICU'dan (Node Intl, temsilci dilim + ay: kış/yaz), TRT elle (ICU'da adı yok). Canlı saat sabit ofsetli
@@ -2962,8 +2964,49 @@ function buildQibla(lang) {
     <p class="meta">${esc(s.method)}</p>
   </div>
 </section>`;
-  const qb = { timeNote: s.timeNote, noTime: s.noTime, rashdulNote: s.rashdulNote, rashdulNight: s.rashdulNight, aligned: s.aligned, turn: s.turn, waiting: s.waiting, noCompass: s.noCompass, denied: s.denied, atKaaba: s.atKaaba, mosquesLoading: s.mosquesLoading, mosquesNone: s.mosquesNone, mosquesError: s.mosquesError, mosqueUnnamed: s.mosqueUnnamed, mapsQuery: s.mapsQuery, km: s.km, m: s.m, blocked: t.consent.mqBlocked, allow: t.consent.allow };
+  const qb = { timeNote: s.timeNote, noTime: s.noTime, rashdulNote: s.rashdulNote, rashdulNight: s.rashdulNight, aligned: s.aligned, turn: s.turn, waiting: s.waiting, noCompass: s.noCompass, denied: s.denied, atKaaba: s.atKaaba, mosquesLoading: s.mosquesLoading, mosquesNone: s.mosquesNone, mosquesError: s.mosquesError, mosqueUnnamed: s.mosqueUnnamed, mapsQuery: s.mapsQuery, km: s.km, m: s.m, blocked: t.consent.mqBlocked, allow: s.mosquesShow };
   return simplePage(lang, "qibla", { title: s.title, description: s.description, h1: s.h1, lead: s.lead, trail, bodyInner: { hero, sections }, faq: s.faq, faqGroup: { id: "qibla", title: s.h1 }, scripts: ["place.js", "prayer-calc.js", "wmm.js", "qibla.js"], clientExtra: { t: { pl: placeClient(t.prayer), qb } }, nav: "prayer", searchK: s.search, needsPlace: true, extraLd: [webAppLd(lang, s.h1, ROUTES[lang].qibla, s.description)] });
+}
+
+/* Kâbe canlı (28 Kasım 2026, patronun isteği: "Kâbe'den canlı yayın, yük bizde olmasın, Cuma hutbeleri olsun"): Suudi Yayın
+   Kurumu'nun resmî KSA Qur'an TV kanalı YouTube'un gelişmiş gizlilik oynatıcısıyla, yalnız "Harita ve dış veri" izniyle (kaaba.js);
+   görüntü YouTube'dan doğrudan tarayıcıya gelir. Cuma hutbesi: Diyanet'in kendi sayfasına bağlantı (metin kopyalanmaz, çevrilmez). */
+const KAABA_CHANNEL = "UCos52azQNBgW63_9uDJoPDA";
+const KHUTBA_BASE = "https://dinhizmetleri.diyanet.gov.tr/kategoriler/yayinlarimiz/hutbeler/";
+const KHUTBA = [
+  { id: "tr", name: "Türkçe", url: KHUTBA_BASE + "t%C3%BCrk%C3%A7e" },
+  { id: "en", name: "English", url: KHUTBA_BASE + "english-(ingilizce)" },
+  { id: "ar", name: "العربية", url: KHUTBA_BASE + "%D8%B9%D8%B1%D8%A8%D9%8A-(arap%C3%A7a)" },
+];
+const KHUTBA_ARCHIVE = KHUTBA_BASE + "hutbe-ar%C5%9Fivi";
+function buildKaaba(lang) {
+  const t = I[lang];
+  const s = t.kaaba;
+  const trail = [{ name: t.ui.home, path: ROUTES[lang].home }, { name: s.h1, path: ROUTES[lang].kaaba }];
+  const yt = `https://www.youtube.com/channel/${KAABA_CHANNEL}/live`;
+  const hero = `<section class="kb" data-kaaba data-kb-channel="${KAABA_CHANNEL}" aria-labelledby="kb-h">
+      <h2 id="kb-h">${esc(s.liveHeading)}</h2>
+      <div class="kb-player" data-kb-player>
+        <p class="meta consent-ph kb-ph" data-kb-ph>${esc(s.blocked)} <button type="button" class="btn btn-sm" data-consent-allow-ext>${esc(s.show)}</button></p>
+      </div>
+      <noscript><p class="meta">${esc(t.ui.noscript)} <a href="${yt}" target="_blank" rel="noopener">${esc(s.ytLink)}</a></p></noscript>
+      <p class="meta">${esc(s.source)} <a href="${yt}" target="_blank" rel="noopener">${esc(s.ytLink)}</a></p>
+      <p class="meta">${esc(s.offline)}</p>
+      <dl class="qb-facts"><div class="fact"><dt>${esc(s.meccaTime)}</dt><dd data-live="time" data-tz="Asia/Riyadh">--:--</dd></div></dl>
+    </section>`;
+  const mainId = lang === "tr" || lang === "az" ? "tr" : ["ar", "ur", "fa"].includes(lang) ? "ar" : "en";
+  const main = KHUTBA.find((k) => k.id === mainId);
+  const other = KHUTBA.filter((k) => k.id !== mainId).map((k) => `<a href="${k.url}" hreflang="${k.id}" lang="${k.id}" target="_blank" rel="noopener">${esc(k.name)}</a>`).join(" · ");
+  const sections = `<section class="section" aria-labelledby="kb-fr-h">
+  <div class="wrap">
+    <h2 id="kb-fr-h">${esc(s.fridayHeading)}</h2>
+    <p>${esc(s.khutbaText)}</p>
+    <p><a class="btn" href="${main.url}" hreflang="${main.id}" target="_blank" rel="noopener">${esc(s.khutbaLink)} (${esc(main.name)})</a></p>
+    <p class="meta">${esc(s.khutbaOther)}: ${other} · <a href="${KHUTBA_ARCHIVE}" hreflang="tr" target="_blank" rel="noopener">${esc(s.khutbaArchive)}</a></p>
+    <p>${esc(s.meccaKhutba)}</p>
+  </div>
+</section>`;
+  return simplePage(lang, "kaaba", { title: s.title, description: s.description, h1: s.h1, lead: s.lead, trail, bodyInner: { hero, sections }, faq: s.faq, faqGroup: { id: "kaaba", title: s.h1 }, scripts: ["kaaba.js"], clientExtra: { t: { kb: { title: s.h1 } } }, nav: "prayer", searchK: s.search });
 }
 
 /* Gece gökyüzü (30 Ekim 2026, rakip analizi listesi #87): bu gece görünen gezegenler (sky-calc.js, JPL yaklaşık
@@ -3088,7 +3131,7 @@ function buildPhoto(lang) {
     <h2 id="ph-fc-h">${esc(s.fcHeading)}</h2>
     <p class="meta">${esc(s.fcLead)}</p>
     <p class="meta ph-fc-state" data-ph-fc-state role="status" aria-live="polite" hidden></p>
-    <p class="meta consent-ph" data-ph-consent hidden>${esc(s.blocked)} <button type="button" class="btn btn-ghost btn-sm" data-consent-allow-ext>${esc(t.consent.allow)}</button></p>
+    <p class="meta consent-ph" data-ph-consent hidden>${esc(s.blocked)} <button type="button" class="btn btn-ghost btn-sm" data-consent-allow-ext>${esc(t.consent.showClouds)}</button></p>
     <div class="table-wrap" data-ph-fc-box hidden><table class="events-table ph-fc"><caption class="sr-only">${esc(s.fcHeading)}</caption><thead><tr><th scope="col">${esc(s.colDay)}</th><th scope="col">${esc(s.sunrise)}</th><th scope="col">${esc(s.sunset)}</th></tr></thead><tbody data-ph-fc></tbody></table></div>
     <p class="meta">${esc(s.why)}</p>
     <p class="meta">${esc(s.attribution)}</p>
@@ -3360,7 +3403,7 @@ ${sections}
 
 const built = [];
 for (const lang of LANGS) {
-  built.push(buildHome(lang), buildWorld(lang), buildToolsHub(lang), ...TOOL_KEYS.map((k) => buildTool(lang, k)), ...TIMER_PRESETS.map((m) => buildTimerPreset(lang, m)), ...ALARM_PRESETS.map((t) => buildAlarmPreset(lang, t)), buildWeek(lang), buildTz(lang), buildConverter(lang), buildPlanner(lang), buildPoll(lang), buildDateCalc(lang), buildEmbedGen(lang), buildPrayerHub(lang), ...PROVINCES.map((pr) => buildPrayerCity(lang, pr)), buildQibla(lang), buildZakat(lang), buildSky(lang), buildPhoto(lang), buildPanchang(lang), buildOtd(lang), ...(lang === "tr" ? [buildRetire()] : []), ...MORE_KEYS.map((k) => buildMore(lang, k)), buildApi(lang), buildBridge(lang), buildZonesHub(lang), ...TZ_ABBRS.map((z) => buildZone(lang, z)), buildDst(lang), buildTzNews(lang), buildUnix(lang), buildWorldHolHub(lang), ...WCC.map((cc) => buildWorldHol(lang, cc)), buildNature(lang), buildWeather(lang), buildPairHub(lang), ...PAIR_CITIES.map((c) => buildPair(lang, c)), ...CDP.map((x) => buildCdp(lang, x)), buildPrivacy(lang), ...CITIES.map((c) => buildCity(lang, c)));
+  built.push(buildHome(lang), buildWorld(lang), buildToolsHub(lang), ...TOOL_KEYS.map((k) => buildTool(lang, k)), ...TIMER_PRESETS.map((m) => buildTimerPreset(lang, m)), ...ALARM_PRESETS.map((t) => buildAlarmPreset(lang, t)), buildWeek(lang), buildTz(lang), buildConverter(lang), buildPlanner(lang), buildPoll(lang), buildDateCalc(lang), buildEmbedGen(lang), buildPrayerHub(lang), ...PROVINCES.map((pr) => buildPrayerCity(lang, pr)), buildQibla(lang), buildKaaba(lang), buildZakat(lang), buildSky(lang), buildPhoto(lang), buildPanchang(lang), buildOtd(lang), ...(lang === "tr" ? [buildRetire()] : []), ...MORE_KEYS.map((k) => buildMore(lang, k)), buildApi(lang), buildBridge(lang), buildZonesHub(lang), ...TZ_ABBRS.map((z) => buildZone(lang, z)), buildDst(lang), buildTzNews(lang), buildUnix(lang), buildWorldHolHub(lang), ...WCC.map((cc) => buildWorldHol(lang, cc)), buildNature(lang), buildWeather(lang), buildPairHub(lang), ...PAIR_CITIES.map((c) => buildPair(lang, c)), ...CDP.map((x) => buildCdp(lang, x)), buildPrivacy(lang), ...CITIES.map((c) => buildCity(lang, c)));
   built.push(...HOL_YEARS.map((y) => buildCalendarYear(lang, y)), buildCalendarYear(lang, BUILD_YEAR, { index: true }));
   if (lang === "tr") built.push(...PROVINCES.flatMap((pr) => districtsOf(pr).map(buildPrayerDistrict)));
   built.push(buildFaq(lang)); // en sonda: diğer sayfaların SSS'leri toplanmış olur
