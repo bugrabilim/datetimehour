@@ -2971,7 +2971,15 @@ function buildQibla(lang) {
 /* Kâbe canlı (28 Kasım 2026, patronun isteği: "Kâbe'den canlı yayın, yük bizde olmasın, Cuma hutbeleri olsun"): Suudi Yayın
    Kurumu'nun resmî KSA Qur'an TV kanalı YouTube'un gelişmiş gizlilik oynatıcısıyla, yalnız "Harita ve dış veri" izniyle (kaaba.js);
    görüntü YouTube'dan doğrudan tarayıcıya gelir. Cuma hutbesi: Diyanet'in kendi sayfasına bağlantı (metin kopyalanmaz, çevrilmez). */
-const KAABA_CHANNEL = "UCos52azQNBgW63_9uDJoPDA";
+/* YouTube kanal adresiyle gömmeyi (embed/live_stream?channel=) oynatmıyor ("Bu video kullanılamıyor", 28 Kasım 2026 canlıda
+   görüldü): yayının video kimliği src/data/kaaba.json'da; yayın yeniden başlarsa node scripts/fetch-kaaba-live.mjs. */
+const KAABA = JSON.parse(fs.readFileSync("src/data/kaaba.json", "utf8"));
+const KAABA_CHANNEL = KAABA.channel;
+const KAABA_EMBED = `https://www.youtube-nocookie.com/embed/${KAABA.video}?rel=0&playsinline=1`;
+/* Uygulamaların oynatıcı sayfası (betiksiz, dizinlenmez): uygulamalar bunu açar, video kimliği değişince yeni uygulama sürümü
+   gerekmez. YouTube yönlendiren (Referer) ister; sayfa sitenin kendi adresinde olduğu için gider. */
+write("kabe-canli/oynatici/index.html", `<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Kaaba live</title><link rel="stylesheet" href="/assets/kaaba-player.css"></head><body><iframe src="${KAABA_EMBED}" title="Kaaba live" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></body></html>\n`);
+write("assets/kaaba-player.css", "html,body{margin:0;height:100%;background:#000}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}\n");
 const KHUTBA_BASE = "https://dinhizmetleri.diyanet.gov.tr/kategoriler/yayinlarimiz/hutbeler/";
 const KHUTBA = [
   { id: "tr", name: "Türkçe", url: KHUTBA_BASE + "t%C3%BCrk%C3%A7e" },
@@ -2984,7 +2992,7 @@ function buildKaaba(lang) {
   const s = t.kaaba;
   const trail = [{ name: t.ui.home, path: ROUTES[lang].home }, { name: s.h1, path: ROUTES[lang].kaaba }];
   const yt = `https://www.youtube.com/channel/${KAABA_CHANNEL}/live`;
-  const hero = `<section class="kb" data-kaaba data-kb-channel="${KAABA_CHANNEL}" aria-labelledby="kb-h">
+  const hero = `<section class="kb" data-kaaba data-kb-src="${esc(KAABA_EMBED)}" aria-labelledby="kb-h">
       <h2 id="kb-h">${esc(s.liveHeading)}</h2>
       <div class="kb-player" data-kb-player>
         <p class="meta consent-ph kb-ph" data-kb-ph>${esc(s.blocked)} <button type="button" class="btn btn-sm" data-consent-allow-ext>${esc(s.show)}</button></p>

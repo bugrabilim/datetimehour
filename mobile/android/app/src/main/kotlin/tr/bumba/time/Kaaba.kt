@@ -42,7 +42,7 @@ import java.time.ZoneId
  * Kâbe canlı (28 Kasım 2026, patronun isteği: "Kâbe'den canlı yayın, yük bizde olmasın, Cuma hutbeleri olsun"; sitedeki
  * /kabe-canli/ sayfası ve iOS KaabaView ile aynı). Suudi Yayın Kurumu'nun resmî KSA Qur'an TV kanalı YouTube'un gelişmiş
  * gizlilik oynatıcısıyla (youtube-nocookie.com); oynatıcı ancak "Canlı yayını göster"e dokununca yüklenir (kaaba.ok, telefonda
- * kalır), görüntü YouTube'dan doğrudan gelir. Cuma hutbesi: Diyanet'in kendi sayfası (metin kopyalanmaz).
+ * kalır), görüntü YouTube'dan doğrudan gelir. Oynatıcı sitedeki /kabe-canli/oynatici/ sayfasında (video kimliği orada güncellenir). Cuma hutbesi: Diyanet'in kendi sayfası (metin kopyalanmaz).
  */
 object Kaaba {
     const val CHANNEL = "UCos52azQNBgW63_9uDJoPDA"
@@ -62,11 +62,9 @@ object Kaaba {
     /** Arayüz diline göre ilk hutbe sayfası: tr/az Türkçe, ar/ur/fa Arapça, öbürleri İngilizce */
     fun main(lang: String): Khutba = KHUTBA[if (lang in setOf("tr", "az")) 0 else if (lang in setOf("ar", "ur", "fa")) 2 else 1]
 
-    /** Oynatıcı sayfası: YouTube gömmeleri yönlendiren (Referer) ister; sayfa sitenin adresiyle yüklenir */
-    fun html(lang: String) = """<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>html,body{margin:0;height:100%;background:#000}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style></head>
-<body><iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel=$CHANNEL&rel=0&playsinline=1&hl=$lang"
-allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></body></html>"""
+    /** Oynatıcı sayfası sitede (betiksiz, dizinlenmez): YouTube kanal adresiyle gömmeyi oynatmadığı için video kimliğiyle gömer;
+     *  yayın yeniden başlayıp kimlik değişince uygulama güncellemesi gerekmez (src/data/kaaba.json, site yayınıyla) */
+    const val PLAYER = "https://time.bumba.tr/kabe-canli/oynatici/"
 
     var allowed: Boolean
         get() = Prefs.store.getBoolean("kaaba.ok", false)
@@ -84,7 +82,7 @@ private fun KaabaPlayer(lang: String) {
                 settings.domStorageEnabled = true
                 settings.mediaPlaybackRequiresUserGesture = true
                 webChromeClient = WebChromeClient()
-                loadDataWithBaseURL("https://time.bumba.tr/", Kaaba.html(lang), "text/html", "utf-8", null)
+                loadUrl(Kaaba.PLAYER)
             }
         },
         onRelease = { it.destroy() },

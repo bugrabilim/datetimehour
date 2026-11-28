@@ -168,7 +168,8 @@ Sitedeki gizlilik sayfasının "Android uygulaması" bölümüyle aynı olmalı:
   beyanına girer (aynı amaç).
 - Takvim etkinlikleri, fotoğraflar, rozetler, pomodoro geçmişi, uyku planı ve tercihler telefondan çıkmaz: "toplanmaz".
 - Kâbe canlı (28 Kasım 2026): İbadet › Kâbe canlı ekranında "Canlı yayını göster"e dokununca Suudi Yayın Kurumu'nun
-  resmî YouTube kanalı WebView'de YouTube'un gelişmiş gizlilik oynatıcısıyla (youtube-nocookie.com) açılır; uygulama
+  resmî YouTube yayını WebView'de sitedeki oynatıcı sayfasıyla (time.bumba.tr/kabe-canli/oynatici/, YouTube'un gelişmiş gizlilik
+  oynatıcısı youtube-nocookie.com) açılır; uygulama
   YouTube SDK'sı içermez, veri bize gelmez ("toplanmaz"). Yayın içeriği YouTube'dan gelir; Play'in "Kullanıcı tarafından
   oluşturulan içerik" ya da "Medya" beyanı gerekmez (resmî yayıncının kendi kanalı, uygulama içinde arama ya da yükleme yok).
 - İbadet kayıtları (Kur'an'da kaldığım yer, zikir sayıları, namaz/oruç takibi, zekât tutarları) telefondan çıkmaz:
