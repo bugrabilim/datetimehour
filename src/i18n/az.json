@@ -294,7 +294,7 @@
     "title": "Məxfilik və kuki siyasəti | Saat Tarih",
     "description": "Saat Tarih-in emal etdiyi məlumatlar, kuki və yerli yaddaş istifadəsi, Umami statistikası, e-poçt siyahısı və KVKK (Türkiyə) üzrə hüquqlarınız.",
     "h1": "Məxfilik və kuki siyasəti",
-    "lead": "Burada Saat Tarih-dən istifadə edərkən hansı məlumatların nə üçün emal olunduğunu və hüquqlarınızı izah edirik. Sayt yalnız lazım olanı toplayır; reklam yoxdur, hesab könüllüdür, yalnız kuki seçiminizi saxlayan bir zəruri kuki qoyulur; statistika və xarici xidmətlər yalnız icazənizlə işləyir.",
+    "lead": "Burada Saat Tarih-dən istifadə edərkən hansı məlumatların nə üçün emal olunduğunu və hüquqlarınızı izah edirik. Sayt yalnız lazım olanı toplayır; reklam yoxdur, hesab könüllüdür, yalnız kuki seçiminizi saxlayan bir zəruri kuki qoyulur; statistika, xəritə və xarici məlumatlar yalnız icazənizlə işləyir.",
     "sections": [
       {
         "id": "controller",
@@ -309,10 +309,11 @@
         "ul": [
           "**Saat və tarix:** Cihazınızın saatı və saat qurşağı yalnız brauzerinizdə oxunur və hesablanır. Bu məlumatlar serverə göndərilmir və saxlanılmır.",
           "**Məkan (namaz vaxtları):** Namaz vaxtları səhifəsində “Məkanımı istifadə et” seçsəniz, brauzeriniz məkanınızı yalnız cihazınızda vaxtların hesablanması üçün istifadə edir. Koordinatlar serverə göndərilmir və statistikaya düşmür; son seçiminiz brauzerinizin yerli yaddaşında qalır.",
-          "**Hava proqnozu (xarici xidmət, icazə ilə):** Kuki seçimlərində xarici xidmətlərə icazə vermisinizsə, hava proqnozu səhifəsi və hava proqnozlu saat modelləri seçdiyiniz vilayətin və ya yerinizin təxmini koordinatlarını (təxminən 1 km dəqiqliklə) brauzerinizdən birbaşa məlumatı təqdim edən Open-Meteo-ya (api.open-meteo.com, air-quality-api.open-meteo.com) göndərir; bu zaman IP ünvanınız da Open-Meteo-ya çatır. İcazə yoxdursa sorğu edilmir, əvəzində qısa izah göstərilir. Saat Tarih serveri bu koordinatları görmür və saxlamır; Open-Meteo-nun öz məxfilik şərtləri tətbiq olunur. Foto işığı səhifəsindəki bulud proqnozu da eyni icazə ilə və eyni təxmini koordinatlarla (iki onluq) Open-Meteo-dan alınır.",
-          "**Xəritə (kürə, xarici xidmət, icazə ilə):** Kuki seçimlərində xarici xidmətlərə icazə vermisinizsə və ana səhifədəki kürəni müəyyən səviyyədən çox yaxınlaşdırırsınızsa, xəritə kafelləri OpenStreetMap serverindən (tile.openstreetmap.org) birbaşa brauzerinizə yüklənir; bu zaman IP ünvanınız və baxdığınız ərazinin kafel ünvanları OpenStreetMap Fonduna çatır. İcazə yoxdursa və ya kürə uzaqdadırsa bu sorğu edilmir. Saat Tarih serveri bunları görmür; OpenStreetMap-in öz məxfilik şərtləri tətbiq olunur.",
-          "**Qiblə və yaxınlıqdakı məscidlər:** Qiblə istiqaməti, məsafə və qiblə saatı brauzerinizdə hesablanır. Kompas üçün telefonunuzun istiqamət sensoru yalnız brauzerdə oxunur (iPhone icazə soruşur) və heç yerə göndərilmir. \"Məscidləri göstər\" desəniz və xarici xidmətlərə icazə vermisinizsə, seçilmiş yerin iki onluq rəqəmə qədər yuvarlaqlaşdırılmış koordinatları (təxminən 1 km) brauzerinizdən OpenStreetMap məlumatını təqdim edən Overpass xidmətinə (overpass-api.de) göndərilir; bu zaman IP ünvanınız da bu xidmətə çatır. Saat Tarih serveri bu koordinatları görmür.",
-          "**Zəng musiqisi (YouTube, xarici xidmət, icazə ilə):** Zəngli saat alətində bir zəngə YouTube keçidi əlavə etmisinizsə və xarici xidmətlərə icazə vermisinizsə, zəng çalanda video YouTube-un genişləndirilmiş məxfilik rejimli pleyeri ilə (youtube-nocookie.com) brauzerinizə yüklənir; bu zaman IP ünvanınız və videonun identifikatoru Google-a (YouTube) çatır, pleyer də brauzerinizdə öz məlumatlarını saxlaya bilər. Keçid yalnız bu brauzerdə, zənginizlə birlikdə qalır. İcazə yoxdursa, pleyer yüklənmir və zəng öz səsi ilə çalır. Saat Tarih serveri bunları görmür; YouTube-un (Google) öz məxfilik şərtləri tətbiq olunur.",
+          "**Hava proqnozu (xəritə və xarici məlumatlar, icazə ilə):** Kuki seçimlərində “Xəritə və xarici məlumatlar” qrupuna icazə vermisinizsə, hava proqnozu səhifəsi və hava proqnozlu saat modelləri seçdiyiniz vilayətin və ya yerinizin təxmini koordinatlarını (təxminən 1 km dəqiqliklə) brauzerinizdən birbaşa məlumatı təqdim edən Open-Meteo-ya (api.open-meteo.com, air-quality-api.open-meteo.com) göndərir; bu zaman IP ünvanınız da Open-Meteo-ya çatır. İcazə yoxdursa sorğu edilmir, əvəzində qısa izah göstərilir. Saat Tarih serveri bu koordinatları görmür və saxlamır; Open-Meteo-nun öz məxfilik şərtləri tətbiq olunur. Foto işığı səhifəsindəki bulud proqnozu da eyni icazə ilə və eyni təxmini koordinatlarla (iki onluq) Open-Meteo-dan alınır.",
+          "**Xəritə (kürə, xəritə və xarici məlumatlar, icazə ilə):** Kuki seçimlərində “Xəritə və xarici məlumatlar” qrupuna icazə vermisinizsə və ana səhifədəki kürəni müəyyən səviyyədən çox yaxınlaşdırırsınızsa, xəritə kafelləri OpenStreetMap serverindən (tile.openstreetmap.org) birbaşa brauzerinizə yüklənir; bu zaman IP ünvanınız və baxdığınız ərazinin kafel ünvanları OpenStreetMap Fonduna çatır. İcazə yoxdursa və ya kürə uzaqdadırsa bu sorğu edilmir. Saat Tarih serveri bunları görmür; OpenStreetMap-in öz məxfilik şərtləri tətbiq olunur.",
+          "**Qiblə və yaxınlıqdakı məscidlər:** Qiblə istiqaməti, məsafə və qiblə saatı brauzerinizdə hesablanır. Kompas üçün telefonunuzun istiqamət sensoru yalnız brauzerdə oxunur (iPhone icazə soruşur) və heç yerə göndərilmir. \"Məscidləri göstər\" desəniz və “Xəritə və xarici məlumatlar” qrupuna icazə vermisinizsə, seçilmiş yerin iki onluq rəqəmə qədər yuvarlaqlaşdırılmış koordinatları (təxminən 1 km) brauzerinizdən OpenStreetMap məlumatını təqdim edən Overpass xidmətinə (overpass-api.de) göndərilir; bu zaman IP ünvanınız da bu xidmətə çatır. Saat Tarih serveri bu koordinatları görmür.",
+          "**Zəng musiqisi (YouTube, xəritə və xarici məlumatlar, icazə ilə):** Zəngli saat alətində bir zəngə YouTube keçidi əlavə etmisinizsə və “Xəritə və xarici məlumatlar” qrupuna icazə vermisinizsə, zəng çalanda video YouTube-un genişləndirilmiş məxfilik rejimli pleyeri ilə (youtube-nocookie.com) brauzerinizə yüklənir; bu zaman IP ünvanınız və videonun identifikatoru Google-a (YouTube) çatır, pleyer də brauzerinizdə öz məlumatlarını saxlaya bilər. Keçid yalnız bu brauzerdə, zənginizlə birlikdə qalır. İcazə yoxdursa, pleyer yüklənmir və zəng öz səsi ilə çalır. Saat Tarih serveri bunları görmür; YouTube-un (Google) öz məxfilik şərtləri tətbiq olunur.",
+          "**Kəbə canlı yayımı (YouTube, xəritə və xarici məlumatlar, icazə ilə):** “Xəritə və xarici məlumatlar” qrupuna icazə versəniz, Kəbə canlı səhifəsi rəsmi yayımı YouTube-un məxfilik rejimli oynadıcısı ilə (youtube-nocookie.com) yükləyir; bu zaman IP ünvanınız Google-a (YouTube) çatır və oynadıcı brauzerinizdə öz məlumatını saxlaya bilər. İcazə yoxdursa oynadıcı yüklənmir. Saat Tarihin serveri yayımı görmür; YouTube-un (Google-un) öz məxfilik şərtləri tətbiq olunur.",
           "**Görüş səsverməsi:** Səsvermənin başlığı, namizəd saatları, təşkilatçının və iştirakçıların adları və cavabları keçidin # işarəsindən sonrakı hissəsində olur; brauzerlər bu hissəni serverə göndərmir, buna görə Saat Tarih serveri və statistika bunları görmür. Keçidi kiminlə paylaşsanız (mesaj və ya e-poçtla), onlar görür. Gördüyünüz səsvermələr və cavablar yalnız bu brauzerdə, sth-polls açarında saxlanılır.",
           "**E-poçt siyahısı forması:** Formaya yazdığınız e-poçt ünvanı, açılan pəncərədəki \"Razıyam\" düyməsi ilə verdiyiniz razılıq, seçilmiş dil və formanın olduğu səhifə Bumba Group-un ortaq siyahı xidməti (bumbagroup.com) tərəfindən emal olunur. Qeydiyyat ikiqat təsdiqlidir: təsdiq e-poçtundakı keçidə klikləməsəniz siyahıya əlavə olunmursunuz; hər e-poçtda bir kliklə çıxış keçidi var. Ətraflı: [ortaq məlumatlandırma mətni](https://bumbagroup.com/liste/aydinlatma?dil=en).",
           "**Server jurnalları:** Saytı yerləşdirən server hər sorğu üçün IP ünvanı, brauzer məlumatları, sorğulanan səhifə və vaxtdan ibarət standart giriş jurnalı aparır. Bu jurnallar insanların profilini yaratmaq üçün deyil, yalnız təhlükəsizlik və nasazlıqların aradan qaldırılması üçün istifadə olunur.",
@@ -399,7 +400,7 @@
         "id": "cookies",
         "h": "Kukilər və brauzer yaddaşı",
         "p": [
-          "Saat Tarih yalnız bir zəruri kuki qoyur: kuki bannerindəki seçiminiz (bumba-cerez), hesab səhifələrində (hesap.time.bumba.tr) banner ikinci dəfə çıxmasın deyə. İlk ziyarətinizdə səhifənin altındakı banner ziyarət statistikası (Umami) və xarici xidmətlər (Open-Meteo, OpenStreetMap, YouTube) üçün icazənizi soruşur; ikisi də siz icazə verənə qədər bağlıdır. Seçiminizi istənilən vaxt ayarlar menyusundakı \"Kuki seçimləri\" keçidi ilə dəyişə bilərsiniz. Seçimlərinizi yadda saxlamaq üçün brauzerinizin yerli yaddaşından (localStorage) istifadə edirik; bunlar zəruri qrupdadır, yalnız cihazınızda qalır və serverə göndərilmir. Brauzer ayarlarından istənilən vaxt silə bilərsiniz. Bumba Group-un ortaq kuki siyasəti: [bumbagroup.com/cerez-politikasi](https://bumbagroup.com/cerez-politikasi?dil=en)."
+          "Saat Tarih yalnız bir zəruri kuki qoyur: kuki bannerindəki seçiminiz (bumba-cerez), hesab səhifələrində (hesap.time.bumba.tr) banner ikinci dəfə çıxmasın deyə. İlk ziyarətinizdə səhifənin altındakı banner ziyarət statistikası (Umami) və “Xəritə və xarici məlumatlar” (Open-Meteo, OpenStreetMap, YouTube) üçün icazənizi soruşur; ikisi də siz icazə verənə qədər bağlıdır. Seçiminizi istənilən vaxt ayarlar menyusundakı \"Kuki seçimləri\" keçidi ilə dəyişə bilərsiniz. Seçimlərinizi yadda saxlamaq üçün brauzerinizin yerli yaddaşından (localStorage) istifadə edirik; bunlar zəruri qrupdadır, yalnız cihazınızda qalır və serverə göndərilmir. Brauzer ayarlarından istənilən vaxt silə bilərsiniz. Bumba Group-un ortaq kuki siyasəti: [bumbagroup.com/cerez-politikasi](https://bumbagroup.com/cerez-politikasi?dil=en)."
         ],
         "table": {
           "head": [
@@ -410,7 +411,7 @@
           "rows": [
             [
               "bumba-cerez",
-              "Kuki bannerindəki seçiminizi (statistika və xarici xidmətlər) və siyasətin versiyasını yadda saxlayır.",
+              "Kuki bannerindəki seçiminizi (statistika, xəritə və xarici məlumatlar) və siyasətin versiyasını yadda saxlayır.",
               "Yerli yaddaşda siz silənədək; kukidə 1 il"
             ],
             [
@@ -536,7 +537,7 @@
         "h": "Hüquqi əsaslar",
         "ul": [
           "E-poçt siyahısı: açıq razılığınız (KVKK m. 5/1). Razılığınızı istənilən vaxt e-poçtdakı çıxış keçidi ilə geri götürə bilərsiniz.",
-          "Ziyarət statistikası (Umami) və xarici xidmətlər (Open-Meteo, OpenStreetMap, YouTube): kuki bannerində verdiyiniz açıq razılıq (KVKK m. 5/1). Xarici xidmətlərə icazə verdikdə IP ünvanınız xaricdə ola bilən bu xidmət təminatçılarına çatır; razılığınız bunu da əhatə edir. Razılığınızı \"Kuki seçimləri\" keçidi ilə geri götürə bilərsiniz.",
+          "Ziyarət statistikası (Umami) və “Xəritə və xarici məlumatlar” (Open-Meteo, OpenStreetMap, YouTube): kuki bannerində verdiyiniz açıq razılıq (KVKK m. 5/1). “Xəritə və xarici məlumatlar” qrupuna icazə verdikdə IP ünvanınız xaricdə ola bilən bu xidmət təminatçılarına çatır; razılığınız bunu da əhatə edir. Razılığınızı \"Kuki seçimləri\" keçidi ilə geri götürə bilərsiniz.",
           "Server jurnalları: saytı təhlükəsiz və işlək saxlamaq üçün qanuni marağımız (KVKK m. 5/2-f).",
           "Seçimləriniz: qanuni maraq (KVKK m. 5/2-f); məlumat yalnız cihazınızda qalır."
         ]
@@ -878,6 +879,10 @@
           "name": "Qiblə",
           "desc": "Kompas, qiblə bucağı, qiblə saatı və yaxınlıqdakı məscidlər."
         },
+        "kaaba": {
+          "name": "Kəbə canlı",
+          "desc": "Məscidül-Haramdan rəsmi canlı yayım və cümə xütbəsi."
+        },
         "bridge": {
           "name": "Körpü tətil",
           "desc": "Neçə gün məzuniyyətlə neçə gün tətil: Türkiyənin bayramları və həftə sonları."
@@ -1134,9 +1139,9 @@
         "soft": "Yumşaq"
       },
       "ytLabel": "YouTube musiqisi (istəyə bağlı)",
-      "ytNote": "Zəng çalanda bu video oynayır; 1 dəqiqə ərzində söndürməsəniz, zəng səsi də çalır (brauzer videonu özü başlatmasa da). Video YouTube-dan yükləndiyi üçün xarici xidmətlərə icazə lazımdır.",
+      "ytNote": "Zəng çalanda bu video oynayır; 1 dəqiqə ərzində söndürməsəniz, zəng səsi də çalır (brauzer videonu özü başlatmasa da). Video YouTube-dan yükləndiyi üçün “Xəritə və xarici məlumatlar” qrupuna icazə lazımdır.",
       "ytInvalid": "Bu YouTube keçidi deyil.",
-      "ytBlocked": "YouTube musiqisi üçün xarici xidmətlərə icazə verin; icazə yoxdursa, zəng öz səsi ilə çalır.",
+      "ytBlocked": "YouTube musiqisi youtube-nocookie.com-dan yüklənir; icazə yoxdursa zəng öz səsi ilə çalır.",
       "spotifyNote": "Spotify brauzerdə özü başlamır; Spotify-ı zəng musiqisi kimi Android tətbiqində istifadə edə bilərsiniz.",
       "snoozeLabel": "Təxirə salma",
       "snoozeMin": "{n} dəq",
@@ -2325,7 +2330,7 @@
   },
   "consent": {
     "barLabel": "Kuki seçimi",
-    "barText": "Ayarlarınız yalnız bu brauzerdə qalır. İcazənizlə ziyarətlər Umami ilə sayılır; hava, xəritə və musiqi xarici xidmətlərdən yüklənir.",
+    "barText": "Ayarlarınız yalnız bu brauzerdə qalır. İcazənizlə ziyarətlər Umami ilə sayılır, xəritə və xarici məlumatlar (Open-Meteo, OpenStreetMap, YouTube) yüklənir.",
     "accept": "Qəbul et",
     "reject": "İmtina et",
     "prefs": "Seçimlər",
@@ -2337,15 +2342,19 @@
     "alwaysOn": "Həmişə açıq",
     "stats": "Statistika",
     "statsText": "Umami səhifə baxışlarını və bir neçə əməliyyatı sayır (brauzer, cihaz, dil və IP ünvanından çıxarılan ölkə və şəhər; IP saxlanılmır). Kuki istifadə olunmur. Standart olaraq bağlıdır.",
-    "ext": "Xarici xidmətlər",
-    "extText": "Hava Open-Meteo-dan (api.open-meteo.com, air-quality-api.open-meteo.com), böyüdülmüş kürədəki xəritə OpenStreetMap-dən (tile.openstreetmap.org), yaxınlıqdakı məscidlər OpenStreetMap-in Overpass xidmətindən (overpass-api.de), zəngə əlavə etdiyiniz YouTube musiqisi YouTube-dan (youtube-nocookie.com) yüklənir; bu zaman IP ünvanınız bu xidmətlərə çatır. Standart olaraq bağlıdır.",
+    "ext": "Xəritə və xarici məlumatlar",
+    "extText": "Hava proqnozu və bulud proqnozu (Open-Meteo), kürədəki xəritə və yaxınlıqdakı məscidlər (OpenStreetMap), zəng musiqisi və Kəbə canlı yayımı (YouTube): api.open-meteo.com, air-quality-api.open-meteo.com, tile.openstreetmap.org, overpass-api.de, www.youtube-nocookie.com. Bu zaman IP ünvanınız bu serverlərə çatır. Standart olaraq bağlıdır.",
     "save": "Seçimi saxla",
     "footerLink": "Kuki seçimləri",
     "privacy": "Məxfilik",
-    "wxBlocked": "Hava proqnozu Open-Meteo-dan yüklənir; göstərmək üçün xarici xidmətlərə icazə verin.",
+    "wxBlocked": "Hava proqnozu Open-Meteo-dan (api.open-meteo.com) yüklənir; bu zaman IP ünvanınız oraya çatır.",
     "allow": "İcazə ver",
-    "mqBlocked": "Yaxınlıqdakı məscidlər OpenStreetMap-dən (Overpass) yüklənir; göstərmək üçün xarici xidmətlərə icazə verin.",
-    "mapBlocked": "Yaxın xəritə OpenStreetMap-dən yüklənir; göstərmək üçün xarici xidmətlərə icazə verin."
+    "showWeather": "Hava proqnozunu göstər",
+    "showMap": "Xəritəni göstər",
+    "showClouds": "Bulud proqnozunu göstər",
+    "allowYoutube": "YouTube musiqisinə icazə ver",
+    "mqBlocked": "Yaxınlıqdakı məscidlər OpenStreetMap-in Overpass xidmətindən (overpass-api.de) yüklənir; bu zaman IP ünvanınız oraya çatır.",
+    "mapBlocked": "Yaxın xəritə OpenStreetMap-dən (tile.openstreetmap.org) yüklənir; bu zaman IP ünvanınız oraya çatır."
   },
   "qibla": {
     "title": "Qiblə istiqaməti: kompas, qiblə bucağı və qiblə saatı | Saat Tarih",
@@ -2402,6 +2411,40 @@
       }
     ],
     "cardinals": "Şm Şr C Q"
+  },
+  "kaaba": {
+    "title": "Kəbə canlı: Məscidül-Haramdan yayım və cümə xütbəsi | Saat Tarih",
+    "description": "Məkkədəki Kəbə və Məscidül-Haramdan rəsmi canlı yayımı izləyin, Məkkədə saatı görün, bu həftənin cümə xütbəsini mənbəyində oxuyun.",
+    "h1": "Kəbə canlı",
+    "lead": "Məkkədəki Məscidül-Haramdan rəsmi canlı yayım, Məkkədə saat və bu həftənin cümə xütbəsini harada oxuyacağınız.",
+    "search": "kəbə canlı kabe canlı yayım məkkə canlı məscidül-haram canlı izlə cümə xütbəsi diyanət xütbə",
+    "liveHeading": "Məscidül-Haramdan canlı",
+    "blocked": "Canlı yayım YouTube-dan (youtube-nocookie.com) yüklənir; bu zaman IP ünvanınız YouTube-a çatır.",
+    "show": "Canlı yayımı göstər",
+    "source": "Yayım: Səudiyyə Ərəbistanı Yayım Qurumunun KSA Qur'an TV kanalı, YouTube-da. Görüntü YouTube-dan birbaşa brauzerinizə gəlir, serverimizdən keçmir.",
+    "ytLink": "YouTube-da aç",
+    "offline": "Yayım oynamırsa, kanal bir müddət efirdə olmaya bilər; bir az sonra yenidən cəhd edin və ya YouTube-da açın.",
+    "meccaTime": "Məkkədə saat",
+    "fridayHeading": "Cümə xütbəsi",
+    "khutbaText": "Türkiyə Diyanət İşləri Başqanlığı Türkiyədəki məscidlərdə oxunacaq cümə xütbəsini hər həftə türk, ingilis və ərəb dillərində dərc edir. Mətni köçürmürük; onu Diyanətin öz səhifəsində oxuyun.",
+    "khutbaLink": "Bu həftənin xütbəsi",
+    "khutbaOther": "Digər dillər",
+    "khutbaArchive": "Xütbə arxivi (türkcə)",
+    "meccaKhutba": "Cümə günləri Məscidül-Haramdakı xütbə və cümə namazı yuxarıdakı canlı yayımda izlənilir; xütbə ərəbcədir.",
+    "faq": [
+      {
+        "q": "Bu canlı yayım sizindir?",
+        "a": "Xeyr. Bu, Səudiyyə Ərəbistanı Yayım Qurumunun YouTube-dakı rəsmi kanalıdır (KSA Qur'an TV); bu səhifə yalnız YouTube-un oynadıcısını göstərir. Görüntü və səs Saat Tarihin serverindən keçmir."
+      },
+      {
+        "q": "Canlı yayım niyə icazə istəyir?",
+        "a": "Oynadıcı YouTube-dan (youtube-nocookie.com) yükləndiyi üçün IP ünvanınız YouTube-a çatır. Ona görə yalnız “Xəritə və xarici məlumatlar” qrupuna icazə verdikdə yüklənir; seçiminizi istənilən vaxt Kuki seçimlərindən dəyişirsiniz."
+      },
+      {
+        "q": "Bu həftənin cümə xütbəsini harada oxuyum?",
+        "a": "Türkiyə Diyanət İşləri Başqanlığı Türkiyədəki məscidlərdə oxunan xütbəni öz saytında türk, ingilis və ərəb dillərində dərc edir; keçidlər bu səhifədədir. Məkkədəki cümə xütbəsi ərəbcədir və canlı yayımda izlənilir."
+      }
+    ]
   },
   "bridge": {
     "title": "Körpü tətili planlayıcısı: məzuniyyət və bayram günləri | Saat Tarih",
@@ -3137,7 +3180,7 @@
     "tipBest": "{p} ən yüksəkdə {time} radələrində ({deg}°).",
     "graphHeading": "Bu gecə planetlərin hündürlüyü",
     "graphCaption": "Üfüqi ox saat, şaquli ox üfüqdən hündürlük; tünd zolaq tam qaranlıqdır.",
-    "cloudNote": "Buludluluq Open-Meteo-dan gəlir; yalnız xarici xidmətlərə icazə vermisinizsə göstərilir.",
+    "cloudNote": "Buludluluq Open-Meteo-dan gəlir; yalnız “Xəritə və xarici məlumatlar” qrupuna icazə vermisinizsə göstərilir.",
     "constellations": "Bürclər",
     "play": "Oynat",
     "pause": "Dayandır",
@@ -3351,7 +3394,7 @@
     "why": "Rəngləri orta və yüksək buludlar tutur; üfüqdəki alçaq bulud və yağış Günəşi örtür; açıq səma təmiz, amma sadə olur. Bu, zəmanət deyil, proqnozdur.",
     "loading": "Bulud proqnozu yüklənir…",
     "error": "Bulud proqnozu alınmadı. Zəhmət olmasa, sonra yenidən cəhd edin.",
-    "blocked": "Bulud proqnozu Open-Meteo-dan yüklənir; göstərmək üçün xarici xidmətlərə icazə verin.",
+    "blocked": "Bulud proqnozu Open-Meteo-dan (api.open-meteo.com) yüklənir; bu zaman IP ünvanınız oraya çatır.",
     "attribution": "Bulud proqnozu: Open-Meteo.com (CC BY 4.0)",
     "weekHeading": "7 günlük işıq",
     "colGoldenAm": "Səhər qızıl saatı",

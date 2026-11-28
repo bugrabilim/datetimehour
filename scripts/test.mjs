@@ -769,6 +769,17 @@ for (const l of LANGS) {
       check(["sunrise", "sunset", "rahu", "yamaganda", "gulika", "abhijit", "brahma"].every((x) => h.includes(`data-pc="${x}"`)) && (h.match(/<tbody data-pc-week>([\s\S]*?)<\/tbody>/) || ["", ""])[1].split("<tr>").length - 1 === 7, `panchang: alanlar ya da 7 günlük tablo eksik (/${f}/)`);
       check(/data-pc-hindu>[^<]*20\d\d/.test(h), `panchang: Hindu takvimi satırı yok (/${f}/)`);
     }
+    /* Kâbe canlı (28 Kasım 2026): oynatıcı HTML'de yok, yalnız izinle kaaba.js ekler; hutbe Diyanet'in sayfasına bağlanır. */
+    const KB = { tr: ["kabe-canli", "t%C3%BCrk%C3%A7e"], en: ["en/kaaba-live", "english-(ingilizce)"], ar: ["ar/kaaba-live", "%D8%B9%D8%B1%D8%A8%D9%8A-(arap%C3%A7a)"], az: ["az/kaaba-live", "t%C3%BCrk%C3%A7e"], bn: ["bn/kaaba-live", "english-(ingilizce)"] };
+    for (const [l, [f, main]] of Object.entries(KB)) {
+      const pth = path.join(DIST, f, "index.html");
+      const h = fs.existsSync(pth) ? fs.readFileSync(pth, "utf8") : "";
+      check(/data-kaaba\b/.test(h) && /data-kb-channel="UCos52azQNBgW63_9uDJoPDA"/.test(h) && /kaaba\.js/.test(h) && !/<iframe/.test(h), `kâbe canlı: sayfa eksik ya da oynatıcı izinsiz HTML'de (/${f}/)`);
+      check(/data-kb-ph>[^<]*youtube-nocookie\.com[^<]*<button[^>]*data-consent-allow-ext/.test(h), `kâbe canlı: yer tutucu ya da izin düğmesi yok (/${f}/)`);
+      check(new RegExp(`class="btn" href="https://dinhizmetleri\\.diyanet\\.gov\\.tr/kategoriler/yayinlarimiz/hutbeler/${main.replace(/[()]/g, "\\$&")}"`).test(h) && /hutbe-ar%C5%9Fivi/.test(h), `kâbe canlı: ${l} için hutbe bağlantısı yanlış (/${f}/)`);
+      check(/data-live="time" data-tz="Asia\/Riyadh"/.test(h), `kâbe canlı: Mekke saati yok (/${f}/)`);
+    }
+    check(/href="\/kabe-canli\/"/.test(fs.readFileSync(path.join(DIST, "araclar/index.html"), "utf8")) && /id="kaaba"/.test(fs.readFileSync(path.join(DIST, "sss/index.html"), "utf8")), "kâbe canlı: araçlar kartı ya da SSS grubu yok");
     check(/href="\/panchang\/"/.test(fs.readFileSync(path.join(DIST, "araclar/index.html"), "utf8")) && /id="panchang"/.test(fs.readFileSync(path.join(DIST, "sss/index.html"), "utf8")), "panchang: araçlar kartı ya da SSS grubu yok");
     // Konum penceresinde dünya araması: alan, 31 şehir verisi
     const home = fs.readFileSync(path.join(DIST, "en/index.html"), "utf8");
@@ -851,6 +862,11 @@ for (const l of LANGS) {
     const ph2 = fs.readFileSync(path.join(DIST, "toplanti-planlayici/index.html"), "utf8");
     check(/data-outlook/.test(ph2) && /data-gmail/.test(ph2) && /data-copytext/.test(ph2), "toplantı planlayıcı: Outlook, Gmail ve metin kopyalama");
     for (const l of LANGS) check(dict[l].get("consent.barText").length <= 170, `çerez bandı metni kısa olmalı (${l})`);
+    /* Standart 5.47 (madde 14): grup adı "Harita ve dış veri" / "Maps and external data", sunucular tek satırda, yer tutucuda yere özgü düğme. */
+    check(dict.tr.get("consent.ext") === "Harita ve dış veri" && dict.en.get("consent.ext") === "Maps and external data", "çerez: grup adı standart 5.47'deki gibi değil");
+    for (const l of LANGS) check(["api.open-meteo.com", "tile.openstreetmap.org", "overpass-api.de", "www.youtube-nocookie.com"].every((h) => dict[l].get("consent.extText").includes(h)), `çerez: tercihlerde sunucular eksik (${l})`);
+    { const h = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
+      check(/data-globe-consent[^>]*>[^<]*<button[^>]*data-consent-allow-ext>Haritayı göster</.test(h), "çerez: kürede yere özgü düğme yok"); }
     const nh = fs.readFileSync(path.join(DIST, "mevsimler/index.html"), "utf8");
     check(/data-n-ring/.test(nh) && /data-n-tw="civil"/.test(nh) && /data-n-tw="astro"/.test(nh) && /data-n-ym\b/.test(nh) && /data-n-ymwheel/.test(nh), "mevsimler: alacakaranlık, ışık halkası, yılın dolunayları");
     check(/data-pr-ezani/.test(fs.readFileSync(path.join(DIST, "namaz-vakitleri/istanbul/index.html"), "utf8")), "namaz il sayfası: ezani saat");

@@ -321,7 +321,7 @@
     "title": "Politique de confidentialité et de cookies | Saat Tarih",
     "description": "Données traitées par Saat Tarih : cookies, stockage local, statistiques Umami, liste de diffusion et vos droits selon la loi turque sur les données (KVKK).",
     "h1": "Politique de confidentialité et de cookies",
-    "lead": "Cette page explique quelles données sont traitées lorsque vous utilisez Saat Tarih, pourquoi, et quels sont vos droits. Le site ne collecte que le nécessaire : pas de publicité, un compte facultatif et un seul cookie nécessaire, qui retient votre choix de cookies ; les statistiques et les services externes ne fonctionnent qu’avec votre autorisation.",
+    "lead": "Cette page explique quelles données sont traitées lorsque vous utilisez Saat Tarih, pourquoi, et quels sont vos droits. Le site ne collecte que le nécessaire : pas de publicité, un compte facultatif et un seul cookie nécessaire, qui retient votre choix de cookies ; les statistiques ainsi que les cartes et données externes ne fonctionnent qu’avec votre autorisation.",
     "sections": [
       {
         "id": "controller",
@@ -336,10 +336,11 @@
         "ul": [
           "**Heure et date :** l’heure et le fuseau horaire de votre appareil sont lus et calculés uniquement dans votre navigateur. Ils ne sont ni envoyés à un serveur ni conservés.",
           "**Lieu (heures de prière) :** si vous appuyez sur « Utiliser ma position » sur la page des heures de prière, votre navigateur utilise votre position uniquement sur votre appareil pour calculer les heures. Les coordonnées ne sont ni envoyées au serveur ni incluses dans les statistiques ; votre dernier choix reste dans le stockage local de votre navigateur.",
-          "**Météo (service externe, avec autorisation) :** si vous avez autorisé les services externes dans les préférences de cookies, la page météo et les styles d’horloge avec météo envoient les coordonnées approximatives de la province ou du lieu choisi (à environ 1 km près) directement depuis votre navigateur à Open-Meteo (api.open-meteo.com, air-quality-api.open-meteo.com), qui fournit les données ; votre adresse IP parvient aussi à Open-Meteo. Sans autorisation, aucune requête n’est faite et une courte note s’affiche à la place. Le serveur de Saat Tarih ne voit ni ne conserve ces coordonnées ; les conditions de confidentialité d’Open-Meteo s’appliquent. La prévision des nuages de la page Lumière photo est elle aussi chargée depuis Open-Meteo, avec la même autorisation et les mêmes coordonnées approximatives (deux décimales).",
-          "**Carte (globe, service externe, avec autorisation) :** si vous avez autorisé les services externes dans les préférences de cookies et que vous zoomez sur le globe de la page d’accueil au-delà d’un certain niveau, les tuiles de la carte sont téléchargées directement dans votre navigateur depuis le serveur d’OpenStreetMap (tile.openstreetmap.org) ; votre adresse IP et les adresses des tuiles de la zone que vous regardez parviennent alors à la Fondation OpenStreetMap. Sans autorisation, ou tant que le globe est dézoomé, cette requête n’est pas faite. Le serveur de Saat Tarih ne les voit pas ; les conditions de confidentialité d’OpenStreetMap s’appliquent.",
-          "**Qibla et mosquées proches :** la direction de la qibla, la distance et l’heure de la qibla sont calculées dans votre navigateur. Pour la boussole, le capteur d’orientation de votre téléphone est lu uniquement dans le navigateur (l’iPhone demande l’autorisation) et n’est jamais transmis. Si vous appuyez sur « Afficher les mosquées » et avez autorisé les services externes, les coordonnées du lieu choisi arrondies à deux décimales (environ 1 km) sont envoyées depuis votre navigateur au service Overpass (overpass-api.de), qui fournit les données OpenStreetMap ; votre adresse IP parvient aussi à ce service. Le serveur de Saat Tarih ne voit pas ces coordonnées.",
-          "**Musique de réveil (YouTube, service externe, avec autorisation) :** si vous ajoutez un lien YouTube à une alarme dans l’outil de réveil et avez autorisé les services externes, la vidéo est chargée dans votre navigateur quand l’alarme sonne, avec le lecteur en mode confidentialité renforcée de YouTube (youtube-nocookie.com) ; votre adresse IP et l’identifiant de la vidéo parviennent alors à Google (YouTube), et le lecteur peut enregistrer ses propres données dans votre navigateur. Le lien reste uniquement dans ce navigateur, avec votre alarme. Sans autorisation, le lecteur n’est pas chargé et l’alarme sonne avec son propre son. Le serveur de Saat Tarih ne voit pas ces données ; les conditions de confidentialité de YouTube (Google) s’appliquent.",
+          "**Météo (cartes et données externes, avec autorisation) :** si vous avez autorisé « Cartes et données externes » dans les préférences de cookies, la page météo et les styles d’horloge avec météo envoient les coordonnées approximatives de la province ou du lieu choisi (à environ 1 km près) directement depuis votre navigateur à Open-Meteo (api.open-meteo.com, air-quality-api.open-meteo.com), qui fournit les données ; votre adresse IP parvient aussi à Open-Meteo. Sans autorisation, aucune requête n’est faite et une courte note s’affiche à la place. Le serveur de Saat Tarih ne voit ni ne conserve ces coordonnées ; les conditions de confidentialité d’Open-Meteo s’appliquent. La prévision des nuages de la page Lumière photo est elle aussi chargée depuis Open-Meteo, avec la même autorisation et les mêmes coordonnées approximatives (deux décimales).",
+          "**Carte (globe, cartes et données externes, avec autorisation) :** si vous avez autorisé « Cartes et données externes » dans les préférences de cookies et que vous zoomez sur le globe de la page d’accueil au-delà d’un certain niveau, les tuiles de la carte sont téléchargées directement dans votre navigateur depuis le serveur d’OpenStreetMap (tile.openstreetmap.org) ; votre adresse IP et les adresses des tuiles de la zone que vous regardez parviennent alors à la Fondation OpenStreetMap. Sans autorisation, ou tant que le globe est dézoomé, cette requête n’est pas faite. Le serveur de Saat Tarih ne les voit pas ; les conditions de confidentialité d’OpenStreetMap s’appliquent.",
+          "**Qibla et mosquées proches :** la direction de la qibla, la distance et l’heure de la qibla sont calculées dans votre navigateur. Pour la boussole, le capteur d’orientation de votre téléphone est lu uniquement dans le navigateur (l’iPhone demande l’autorisation) et n’est jamais transmis. Si vous appuyez sur « Afficher les mosquées » et avez autorisé « Cartes et données externes », les coordonnées du lieu choisi arrondies à deux décimales (environ 1 km) sont envoyées depuis votre navigateur au service Overpass (overpass-api.de), qui fournit les données OpenStreetMap ; votre adresse IP parvient aussi à ce service. Le serveur de Saat Tarih ne voit pas ces coordonnées.",
+          "**Musique de réveil (YouTube, cartes et données externes, avec autorisation) :** si vous ajoutez un lien YouTube à une alarme dans l’outil de réveil et avez autorisé « Cartes et données externes », la vidéo est chargée dans votre navigateur quand l’alarme sonne, avec le lecteur en mode confidentialité renforcée de YouTube (youtube-nocookie.com) ; votre adresse IP et l’identifiant de la vidéo parviennent alors à Google (YouTube), et le lecteur peut enregistrer ses propres données dans votre navigateur. Le lien reste uniquement dans ce navigateur, avec votre alarme. Sans autorisation, le lecteur n’est pas chargé et l’alarme sonne avec son propre son. Le serveur de Saat Tarih ne voit pas ces données ; les conditions de confidentialité de YouTube (Google) s’appliquent.",
+          "**Direct de la Kaaba (YouTube, cartes et données externes, avec autorisation) :** si vous autorisez le groupe « Cartes et données externes », la page Kaaba en direct charge la diffusion officielle avec le lecteur à confidentialité renforcée de YouTube (youtube-nocookie.com) ; votre adresse IP parvient alors à Google (YouTube), et le lecteur peut enregistrer ses propres données dans votre navigateur. Sans autorisation, le lecteur n'est pas chargé. Le serveur de Saat Tarih ne voit pas la diffusion ; les conditions de confidentialité de YouTube (Google) s'appliquent.",
           "**Sondage de réunion :** le titre du sondage, les créneaux, les noms de l’organisateur et des participants et leurs réponses se trouvent dans la partie du lien après le signe # ; les navigateurs n’envoient pas cette partie au serveur, donc le serveur de Saat Tarih et les statistiques ne les voient pas. Toute personne à qui vous transmettez le lien (par message ou e-mail) peut le voir. Les sondages et réponses que vous voyez sont conservés uniquement dans ce navigateur, sous la clé sth-polls.",
           "**Formulaire de la liste de diffusion :** l’adresse e-mail saisie, le consentement donné avec le bouton « J’accepte » dans la fenêtre qui s’ouvre, la langue choisie et la page du formulaire sont traités par le service de liste partagé de Bumba Group (bumbagroup.com). L’inscription se fait par double confirmation : vous n’êtes ajouté qu’après avoir cliqué sur le lien de l’e-mail de confirmation, et chaque e-mail contient un lien de désinscription en un clic. Pour plus de détails, consultez la [notice d’information commune](https://bumbagroup.com/liste/aydinlatma?dil=en).",
           "**Journaux du serveur :** le serveur qui héberge le site tient un journal d’accès standard pour chaque requête, avec l’adresse IP, les informations du navigateur, la page demandée et l’heure. Ces journaux servent uniquement à la sécurité et au dépannage, jamais au profilage des personnes.",
@@ -426,7 +427,7 @@
         "id": "cookies",
         "h": "Cookies et stockage du navigateur",
         "p": [
-          "Saat Tarih ne dépose qu’un seul cookie nécessaire : votre choix dans le bandeau cookies (bumba-cerez), pour que le bandeau ne réapparaisse pas sur les pages du compte (hesap.time.bumba.tr). Lors de votre première visite, un bandeau en bas de page vous demande l’autorisation pour les statistiques de visite (Umami) et les services externes (Open-Meteo, OpenStreetMap, YouTube) ; les deux restent désactivés tant que vous ne les autorisez pas. Vous pouvez modifier votre choix à tout moment avec le lien « Préférences de cookies » du menu des paramètres. Pour mémoriser vos choix, nous utilisons le stockage local de votre navigateur (localStorage) ; ces éléments font partie du groupe nécessaire, restent sur votre appareil et ne sont pas envoyés à un serveur. Vous pouvez les supprimer à tout moment dans les réglages du navigateur. Politique de cookies partagée de Bumba Group : [bumbagroup.com/cerez-politikasi](https://bumbagroup.com/cerez-politikasi?dil=en)."
+          "Saat Tarih ne dépose qu’un seul cookie nécessaire : votre choix dans le bandeau cookies (bumba-cerez), pour que le bandeau ne réapparaisse pas sur les pages du compte (hesap.time.bumba.tr). Lors de votre première visite, un bandeau en bas de page vous demande l’autorisation pour les statistiques de visite (Umami) et « Cartes et données externes » (Open-Meteo, OpenStreetMap, YouTube) ; les deux restent désactivés tant que vous ne les autorisez pas. Vous pouvez modifier votre choix à tout moment avec le lien « Préférences de cookies » du menu des paramètres. Pour mémoriser vos choix, nous utilisons le stockage local de votre navigateur (localStorage) ; ces éléments font partie du groupe nécessaire, restent sur votre appareil et ne sont pas envoyés à un serveur. Vous pouvez les supprimer à tout moment dans les réglages du navigateur. Politique de cookies partagée de Bumba Group : [bumbagroup.com/cerez-politikasi](https://bumbagroup.com/cerez-politikasi?dil=en)."
         ],
         "table": {
           "head": [
@@ -437,7 +438,7 @@
           "rows": [
             [
               "bumba-cerez",
-              "Mémorise votre choix dans le bandeau de cookies (statistiques et services externes) et la version de la politique.",
+              "Mémorise votre choix dans le bandeau de cookies (statistiques, cartes et données externes) et la version de la politique.",
               "Dans le stockage local jusqu’à ce que vous le supprimiez ; en cookie, 1 an"
             ],
             [
@@ -563,7 +564,7 @@
         "h": "Bases juridiques",
         "ul": [
           "Liste de diffusion : votre consentement explicite (KVKK art. 5/1). Vous pouvez le retirer à tout moment avec le lien de désinscription de chaque e-mail.",
-          "Statistiques de visite (Umami) et services externes (Open-Meteo, OpenStreetMap, YouTube) : le consentement explicite donné dans le bandeau de cookies (KVKK art. 5/1). Lorsque vous autorisez les services externes, votre adresse IP parvient à ces prestataires, qui peuvent se trouver à l’étranger ; votre consentement couvre aussi ce point. Vous pouvez le retirer avec le lien « Préférences de cookies ».",
+          "Statistiques de visite (Umami) et « Cartes et données externes » (Open-Meteo, OpenStreetMap, YouTube) : le consentement explicite donné dans le bandeau de cookies (KVKK art. 5/1). Lorsque vous autorisez « Cartes et données externes », votre adresse IP parvient à ces prestataires, qui peuvent se trouver à l’étranger ; votre consentement couvre aussi ce point. Vous pouvez le retirer avec le lien « Préférences de cookies ».",
           "Journaux du serveur : notre intérêt légitime à maintenir le site sûr et fonctionnel (KVKK art. 5/2-f).",
           "Vos préférences : intérêt légitime (KVKK art. 5/2-f) ; les données restent uniquement sur votre appareil."
         ]
@@ -919,6 +920,10 @@
           "name": "Qibla",
           "desc": "Boussole, angle et heure de la qibla, mosquées proches."
         },
+        "kaaba": {
+          "name": "Kaaba en direct",
+          "desc": "Direct officiel depuis Masjid al-Haram et sermon du vendredi."
+        },
         "bridge": {
           "name": "Ponts et longs week-ends",
           "desc": "Combien de jours libres pour combien de congés : fêtes et week-ends en Turquie."
@@ -1175,9 +1180,9 @@
         "soft": "Doux"
       },
       "ytLabel": "Musique YouTube (facultatif)",
-      "ytNote": "Quand l’alarme sonne, cette vidéo se lance ; si vous ne l’arrêtez pas dans la minute, le son de l’alarme retentit aussi (y compris si le navigateur ne lance pas la vidéo tout seul). La vidéo est chargée depuis YouTube : les services externes doivent être autorisés.",
+      "ytNote": "Quand l’alarme sonne, cette vidéo se lance ; si vous ne l’arrêtez pas dans la minute, le son de l’alarme retentit aussi (y compris si le navigateur ne lance pas la vidéo tout seul). La vidéo est chargée depuis YouTube : « Cartes et données externes » doit être autorisé.",
       "ytInvalid": "Ce n’est pas un lien YouTube.",
-      "ytBlocked": "Autorisez les services externes pour la musique YouTube ; sans autorisation, l’alarme utilise sa propre sonnerie.",
+      "ytBlocked": "La musique YouTube est chargée depuis youtube-nocookie.com ; sans autorisation, l’alarme sonne avec son propre son.",
       "spotifyNote": "Spotify ne démarre pas tout seul dans le navigateur ; vous pouvez utiliser Spotify comme musique de réveil dans l’application Android.",
       "snoozeLabel": "Répétition",
       "snoozeMin": "{n} min",
@@ -2366,7 +2371,7 @@
   },
   "consent": {
     "barLabel": "Choix des cookies",
-    "barText": "Vos réglages restent dans ce navigateur. Avec votre accord, les visites sont comptées avec Umami ; météo, cartes et musique viennent de services externes.",
+    "barText": "Vos réglages restent dans ce navigateur. Avec votre accord, Umami compte les visites et les cartes et données externes (Open-Meteo, OpenStreetMap, YouTube) se chargent.",
     "accept": "Accepter",
     "reject": "Refuser",
     "prefs": "Préférences",
@@ -2378,15 +2383,19 @@
     "alwaysOn": "Toujours actifs",
     "stats": "Statistiques",
     "statsText": "Umami compte les visites de pages et quelques actions (navigateur, appareil, langue, ainsi que le pays et la ville déduits de l’adresse IP ; l’IP n’est pas conservée). Aucun cookie n’est utilisé. Désactivé par défaut.",
-    "ext": "Services externes",
-    "extText": "La météo est chargée depuis Open-Meteo (api.open-meteo.com, air-quality-api.open-meteo.com), la carte du globe zoomé depuis OpenStreetMap (tile.openstreetmap.org), les mosquées proches depuis le service Overpass d’OpenStreetMap (overpass-api.de) et la musique YouTube ajoutée à une alarme depuis YouTube (youtube-nocookie.com) ; votre adresse IP parvient à ces services. Désactivé par défaut.",
+    "ext": "Cartes et données externes",
+    "extText": "Météo et prévision des nuages (Open-Meteo), carte du globe et mosquées proches (OpenStreetMap), musique de réveil et direct de la Kaaba (YouTube) : api.open-meteo.com, air-quality-api.open-meteo.com, tile.openstreetmap.org, overpass-api.de, www.youtube-nocookie.com. Votre adresse IP parvient alors à ces serveurs. Désactivé par défaut.",
     "save": "Enregistrer le choix",
     "footerLink": "Préférences de cookies",
     "privacy": "Confidentialité",
-    "wxBlocked": "La météo est chargée depuis Open-Meteo ; autorisez les services externes pour l’afficher.",
+    "wxBlocked": "La météo est chargée depuis Open-Meteo (api.open-meteo.com) ; votre adresse IP lui parvient alors.",
     "allow": "Autoriser",
-    "mqBlocked": "Les mosquées proches sont chargées depuis OpenStreetMap (Overpass) ; autorisez les services externes pour les afficher.",
-    "mapBlocked": "La carte rapprochée est chargée depuis OpenStreetMap ; autorisez les services externes pour l’afficher."
+    "showWeather": "Afficher la météo",
+    "showMap": "Afficher la carte",
+    "showClouds": "Afficher la prévision des nuages",
+    "allowYoutube": "Autoriser la musique YouTube",
+    "mqBlocked": "Les mosquées proches sont chargées depuis le service Overpass d'OpenStreetMap (overpass-api.de) ; votre adresse IP lui parvient alors.",
+    "mapBlocked": "La carte rapprochée est chargée depuis OpenStreetMap (tile.openstreetmap.org) ; votre adresse IP lui parvient alors."
   },
   "qibla": {
     "title": "Direction de la qibla : boussole, angle et heure | Saat Tarih",
@@ -2443,6 +2452,40 @@
       }
     ],
     "cardinals": "N E S O"
+  },
+  "kaaba": {
+    "title": "Kaaba en direct : Masjid al-Haram et sermon du vendredi | Saat Tarih",
+    "description": "Regardez le direct officiel depuis la Kaaba et la Grande Mosquée de La Mecque, voyez l'heure à La Mecque et lisez le sermon du vendredi de la semaine à sa source.",
+    "h1": "Kaaba en direct",
+    "lead": "Le direct officiel depuis la Grande Mosquée de La Mecque (Masjid al-Haram), l'heure à La Mecque et où lire le sermon du vendredi de cette semaine.",
+    "search": "kaaba en direct la mecque direct masjid al haram live sermon du vendredi khoutba diyanet",
+    "liveHeading": "En direct de Masjid al-Haram",
+    "blocked": "Le direct est chargé depuis YouTube (youtube-nocookie.com) ; votre adresse IP parvient alors à YouTube.",
+    "show": "Afficher le direct",
+    "source": "Diffusion : KSA Qur'an TV de l'Autorité saoudienne de radiodiffusion, sur YouTube. La vidéo arrive directement de YouTube dans votre navigateur, sans passer par notre serveur.",
+    "ytLink": "Ouvrir sur YouTube",
+    "offline": "Si le direct ne démarre pas, la chaîne est peut-être hors antenne un moment ; réessayez plus tard ou ouvrez-la sur YouTube.",
+    "meccaTime": "Heure à La Mecque",
+    "fridayHeading": "Sermon du vendredi",
+    "khutbaText": "La Présidence des affaires religieuses de Turquie (Diyanet) publie chaque semaine le sermon du vendredi lu dans les mosquées de Turquie, en turc, en anglais et en arabe. Nous ne recopions pas le texte ; lisez-le sur la page de la Diyanet.",
+    "khutbaLink": "Sermon de la semaine",
+    "khutbaOther": "Autres langues",
+    "khutbaArchive": "Archives des sermons (turc)",
+    "meccaKhutba": "Le vendredi, le sermon et la prière du vendredi à Masjid al-Haram sont diffusés dans le direct ci-dessus ; le sermon est en arabe.",
+    "faq": [
+      {
+        "q": "Ce direct est-il le vôtre ?",
+        "a": "Non. C'est la chaîne YouTube officielle de l'Autorité saoudienne de radiodiffusion (KSA Qur'an TV) ; cette page affiche seulement le lecteur de YouTube. L'image et le son ne passent pas par le serveur de Saat Tarih."
+      },
+      {
+        "q": "Pourquoi le direct demande-t-il une autorisation ?",
+        "a": "Le lecteur est chargé depuis YouTube (youtube-nocookie.com), donc votre adresse IP parvient à YouTube. Il ne se charge donc qu'après votre accord pour le groupe « Cartes et données externes » ; vous changez votre choix à tout moment dans les préférences de cookies."
+      },
+      {
+        "q": "Où lire le sermon du vendredi de cette semaine ?",
+        "a": "La Présidence des affaires religieuses de Turquie (Diyanet) publie le sermon lu dans les mosquées de Turquie sur son site, en turc, en anglais et en arabe ; les liens sont sur cette page. Le sermon du vendredi à La Mecque est en arabe et passe dans le direct."
+      }
+    ]
   },
   "bridge": {
     "title": "Ponts en Turquie : jours de congé et jours libres | Saat Tarih",
@@ -3178,7 +3221,7 @@
     "tipBest": "{p} est au plus haut vers {time} ({deg}°).",
     "graphHeading": "Hauteur des planètes cette nuit",
     "graphCaption": "Axe horizontal : l'heure ; axe vertical : la hauteur au-dessus de l'horizon ; la bande sombre est la nuit noire.",
-    "cloudNote": "La nébulosité vient d'Open-Meteo et ne s'affiche que si vous avez autorisé les services externes.",
+    "cloudNote": "La nébulosité vient d'Open-Meteo et ne s'affiche que si vous avez autorisé « Cartes et données externes ».",
     "constellations": "Constellations",
     "play": "Lecture",
     "pause": "Pause",
@@ -3392,7 +3435,7 @@
     "why": "Les nuages moyens et hauts captent les couleurs ; les nuages bas à l’horizon et la pluie cachent le Soleil ; un ciel dégagé est net mais sobre. C’est une estimation, pas une garantie.",
     "loading": "Chargement de la prévision des nuages…",
     "error": "La prévision des nuages n’a pas pu être chargée. Veuillez réessayer plus tard.",
-    "blocked": "La prévision des nuages est chargée depuis Open-Meteo ; autorisez les services externes pour l’afficher.",
+    "blocked": "La prévision des nuages est chargée depuis Open-Meteo (api.open-meteo.com) ; votre adresse IP lui parvient alors.",
     "attribution": "Prévision des nuages : Open-Meteo.com (CC BY 4.0)",
     "weekHeading": "Lumière sur 7 jours",
     "colGoldenAm": "Heure dorée du matin",
