@@ -24,6 +24,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.Air
 import androidx.compose.material.icons.filled.Stars
 import androidx.compose.material.icons.filled.Elderly
@@ -186,6 +187,7 @@ object AllPrefs {
         AllEntry("circles", "circle.title", Icons.Filled.Groups, AllCat.FAITH, Tab.PRAYER, route = "circles", words = "circle.kindZikir circle.kindHatim"),
         AllEntry("duas", "dua.title", Icons.Filled.VolunteerActivism, AllCat.FAITH, Tab.PRAYER, route = "duas"),
         AllEntry("esma", "esma.title", Icons.Filled.AutoAwesome, AllCat.FAITH, Tab.PRAYER, route = "esma"),
+        AllEntry("kaaba", "kaaba.h1", Icons.Filled.LiveTv, AllCat.FAITH, Tab.PRAYER, route = "kaaba", words = "kaaba.fridayHeading kaaba.liveHeading"),
         AllEntry("hadith", "hadith.title", Icons.Filled.FormatQuote, AllCat.FAITH, Tab.PRAYER, route = "hadith"),
         AllEntry("guide", "guide.title", Icons.Filled.SelfImprovement, AllCat.FAITH, Tab.PRAYER, route = "guide"),
         AllEntry("reldays", "relday.title", Icons.Filled.Event, AllCat.FAITH, Tab.PRAYER, route = "reldays"),
@@ -210,7 +212,7 @@ object AllPrefs {
         "planner" to "people", "journal" to "notebook", "bridge" to "bridge", "retire" to "beach",
         "weather" to "sun_cloud", "world" to "globe", "seasons" to "leaf", "moon" to "moon", "sky" to "telescope",
         "sunpath" to "sunset", "photo" to "aperture", "panchang" to "sunrise", "zodiac" to "milkyway", "prayer" to "mosque", "qibla" to "compass", "quran" to "book",
-        "zikir" to "beads", "track" to "checklist", "circles" to "people", "groups" to "people", "duas" to "hands", "esma" to "sparkles", "hadith" to "scroll",
+        "zikir" to "beads", "track" to "checklist", "circles" to "people", "groups" to "people", "duas" to "hands", "esma" to "sparkles", "kaaba" to "kaaba", "hadith" to "scroll",
         "guide" to "guide", "reldays" to "star_crescent", "greet" to "love_letter", "greetN" to "party", "zakat" to "coin",
         "settings" to "gear", "badges" to "medal",
         "appearance" to "clock", "color" to "palette", "dials" to "dial", "widgets" to "widgets", "homeItems" to "homeitems",

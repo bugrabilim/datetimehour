@@ -63,6 +63,8 @@ const SITE_PATHS = [
   "panchang.h1", "panchang.hindu", "panchang.hinduNote", "panchang.hinduNone", "panchang.avoid", "panchang.good", "panchang.rahu",
   "panchang.yama", "panchang.gulika", "panchang.abhijit", "panchang.brahma", "panchang.wed", "panchang.polar", "panchang.week",
   "panchang.defsHeading", "panchang.note",
+  // Kâbe canlı ve Cuma hutbesi (28 Kasım 2026): uygulamadaki ekran sitedeki metinlerle
+  "kaaba.*",
   "weather.h1", "weather.now", "weather.feelsLike", "weather.humidity", "weather.wind", "weather.precipitation", "weather.uv",
   "weather.hourlyHeading", "weather.dailyHeading", "weather.loading", "weather.error", "weather.retry", "weather.pressure",
   "weather.codes.*", "weather.attribution", "weather.sunrise", "weather.sunset",

@@ -1162,6 +1162,7 @@ struct WorshipLinks: View {
         VStack(alignment: .leading, spacing: 10) {
             // İki tonlu simgeler (8 Kasım 2026, DUOTONE.md): Tümü'ndeki adlarla aynı, altın
             link(L("qibla.link"), "compass") { QiblaView() }
+            link(L("kaaba.h1"), "kaaba") { KaabaView() }
             link(L("quran.title"), "book") { QuranView() }
             link(L("dua.title"), "hands") { DuasView() }
             link(L("esma.title"), "sparkles") { EsmaView() }

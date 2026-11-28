@@ -113,6 +113,8 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         // Kutlama kartları (nötr vesileler; 10 Kasım 2026)
         "greetN" -> GreetingScreen(neutral = true) { onRoute(null) }
         "esma" -> EsmaScreen { onRoute(null) }
+        // Kâbe canlı ve Cuma hutbesi (28 Kasım 2026)
+        "kaaba" -> KaabaScreen { onRoute(null) }
         "hadith" -> HadithScreen { onRoute(null) }
         "guide" -> PrayerGuideScreen({ onRoute(null) }) { onRoute("duas") }
         "leaf" -> CalendarLeafScreen { onRoute(null) }

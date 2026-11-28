@@ -144,6 +144,8 @@ enum ToolRoute: Hashable {
     case qibla, quran, duas, zikir, track, zakat, reldays, greet, esma, hadith, guide, leaf, moon, sky, sunpath, photo
     // Panchang ve Rahu Kaal (10 Kasım 2026, Hindistan araştırması #9); kutlama kartları (nötr vesileler)
     case panchang, greetN
+    // Kâbe canlı ve Cuma hutbesi (28 Kasım 2026)
+    case kaaba
     case appearance, color, dials, widgets, homeItems, features, notifications, language, shareQr
     // Hesap (üyelik aşama 1, 10 Kasım 2026) ve halkalar (aşama 2b, 15 Kasım 2026)
     case account, circles, groups
@@ -190,6 +192,7 @@ final class Router {
         // Fotoğraf ışığı bildirimi (9 Kasım 2026)
         case "photo": tab = .tools; toolsPath = [.photo]
         case "panchang": tab = .tools; toolsPath = [.panchang]
+        case "kaaba": tab = .tools; toolsPath = [.kaaba]
         case "alarm": tab = .tools; toolsPath = [.alarm]
         case "prayer": tab = .prayer
         // Kilit ekranındaki ve Dynamic Island'daki hava etkinliği
@@ -551,7 +554,7 @@ enum DebugScreen: String, Identifiable {
          privacy, about, list, globe, google, badges, notifications, morning, moon, look, features, qibla, mosques, night, sleep,
          wake, quran, sura, duas, zikir, track, zakat, esma, hadith, guide, leaf, method, journal, planner, breath, reldays, greet,
          qr, colors, wall, study, wakegame, language, dials, chess, metronome, talking, zodiac, timecalc, bridge, retire, exam, classroom, permissions,
-         photo, account, widgets, panchang
+         photo, account, widgets, panchang, kaaba
     var id: String { rawValue }
 
     @MainActor @ViewBuilder var view: some View {
@@ -595,6 +598,7 @@ enum DebugScreen: String, Identifiable {
         // Özel ürün sayfası görselleri (15 Kasım 2026)
         case .widgets: WidgetGalleryView()
         case .panchang: PanchangView()
+        case .kaaba: KaabaView()
         case .planner: MeetingPlannerView()
         case .world: WorldClockView()
         case .weather: WeatherView()

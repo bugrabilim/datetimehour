@@ -77,6 +77,7 @@ fun PrayerScreen() {
         "reldays" -> { BackHandler { page = null }; ReligiousDaysScreen { page = null }; return }
         "greet" -> { BackHandler { page = null }; GreetingScreen { page = null }; return }
         "esma" -> { BackHandler { page = null }; EsmaScreen { page = null }; return }
+        "kaaba" -> { BackHandler { page = null }; KaabaScreen { page = null }; return }
         "hadith" -> { BackHandler { page = null }; HadithScreen { page = null }; return }
         "guide" -> { BackHandler { page = null }; PrayerGuideScreen({ page = null }) { page = "duas" }; return }
         // İbadet sayfası (2. analiz #199): bütün ibadet bölümleri tek listede
@@ -217,6 +218,7 @@ private fun WorshipHub(onBack: () -> Unit, open: (String) -> Unit) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             LinkCard("compass", L("qibla.link")) { open("qibla") }
+            LinkCard("kaaba", L("kaaba.h1")) { open("kaaba") }
             LinkCard("book", L("quran.title")) { open("quran") }
             LinkCard("hands", L("dua.title")) { open("duas") }
             LinkCard("sparkles", L("esma.title")) { open("esma") }

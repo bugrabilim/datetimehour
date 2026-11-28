@@ -99,6 +99,8 @@ enum AllPrefs {
         AllEntry(id: "track", titleKey: "track.title", icon: "checkmark.circle", cat: .faith, feature: .prayer, route: .track),
         AllEntry(id: "duas", titleKey: "dua.title", icon: "hands.sparkles", cat: .faith, feature: .prayer, route: .duas),
         AllEntry(id: "esma", titleKey: "esma.title", icon: "sparkles", cat: .faith, feature: .prayer, route: .esma),
+        AllEntry(id: "kaaba", titleKey: "kaaba.h1", icon: "play.rectangle", cat: .faith, feature: .prayer, route: .kaaba,
+                 words: ["kaaba.fridayHeading", "kaaba.liveHeading"]),
         AllEntry(id: "hadith", titleKey: "hadith.title", icon: "quote.opening", cat: .faith, feature: .prayer, route: .hadith),
         AllEntry(id: "guide", titleKey: "guide.title", icon: "figure.mind.and.body", cat: .faith, feature: .prayer, route: .guide),
         AllEntry(id: "reldays", titleKey: "relday.title", icon: "calendar.badge.exclamationmark", cat: .faith, feature: .prayer, route: .reldays),
@@ -387,6 +389,7 @@ extension ToolRoute {
         case .sunpath: SunPathView()
         case .photo: PhotoLightView()
         case .panchang: PanchangView()
+        case .kaaba: KaabaView()
         case .greetN: GreetingView(neutral: true)
         case .chess: ChessClockView()
         case .metronome: MetronomeView()
