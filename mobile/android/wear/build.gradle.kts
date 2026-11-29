@@ -16,12 +16,27 @@ android {
         applicationId = "tr.bumba.time"
         minSdk = 30
         targetSdk = 36
-        versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
+        // Telefonla aynı Play kaydında: sürüm numaraları çakışmasın diye saat paketi 100.000.000 üstünde
+        versionCode = 100_000_000 + (System.getenv("VERSION_CODE") ?: "1").toInt()
         versionName = "1.0"
+    }
+
+    // Play'e yükleme imzası: yalnız android-release.yml'de (UPLOAD_KEYSTORE, UPLOAD_KEY_PASSWORD); yoksa imzasız
+    val uploadStore = System.getenv("UPLOAD_KEYSTORE")
+    signingConfigs {
+        if (uploadStore != null) {
+            create("upload") {
+                storeFile = file(uploadStore)
+                storePassword = System.getenv("UPLOAD_KEY_PASSWORD")
+                keyAlias = "upload"
+                keyPassword = System.getenv("UPLOAD_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
+            if (uploadStore != null) signingConfig = signingConfigs.getByName("upload")
             isMinifyEnabled = false
         }
     }
