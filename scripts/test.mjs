@@ -31,6 +31,11 @@ const pagesInfo = [];
 for (const f of htmlFiles) {
   const h = fs.readFileSync(f, "utf8");
   const name = rel(f);
+  // Kâbe canlı: uygulamaların açtığı yalın oynatıcı sayfası (site iskeleti yok, betiksiz, noindex)
+  if (name === "/kabe-canli/oynatici/index.html") {
+    check(/<meta name="robots" content="noindex">/.test(h) && /<iframe src="https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?/.test(h) && !/<script/.test(h) && !/\sstyle="/.test(h), "kâbe canlı: oynatıcı sayfası hatalı");
+    continue;
+  }
   // Hata sayfaları ve halka daveti (/davet/, üyelik aşama 2c): bütün diller bir arada, noindex
   const err = name === "/404.html" || name === "/500.html" || name === "/davet/index.html";
   const noidx = /<meta name="robots" content="noindex/.test(h);
@@ -774,7 +779,7 @@ for (const l of LANGS) {
     for (const [l, [f, main]] of Object.entries(KB)) {
       const pth = path.join(DIST, f, "index.html");
       const h = fs.existsSync(pth) ? fs.readFileSync(pth, "utf8") : "";
-      check(/data-kaaba\b/.test(h) && /data-kb-channel="UCos52azQNBgW63_9uDJoPDA"/.test(h) && /kaaba\.js/.test(h) && !/<iframe/.test(h), `kâbe canlı: sayfa eksik ya da oynatıcı izinsiz HTML'de (/${f}/)`);
+      check(/data-kaaba\b/.test(h) && /data-kb-src="https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?/.test(h) && /kaaba\.js/.test(h) && !/<iframe/.test(h), `kâbe canlı: sayfa eksik ya da oynatıcı izinsiz HTML'de (/${f}/)`);
       check(/data-kb-ph>[^<]*youtube-nocookie\.com[^<]*<button[^>]*data-consent-allow-ext/.test(h), `kâbe canlı: yer tutucu ya da izin düğmesi yok (/${f}/)`);
       check(new RegExp(`class="btn" href="https://dinhizmetleri\\.diyanet\\.gov\\.tr/kategoriler/yayinlarimiz/hutbeler/${main.replace(/[()]/g, "\\$&")}"`).test(h) && /hutbe-ar%C5%9Fivi/.test(h), `kâbe canlı: ${l} için hutbe bağlantısı yanlış (/${f}/)`);
       check(/data-live="time" data-tz="Asia\/Riyadh"/.test(h), `kâbe canlı: Mekke saati yok (/${f}/)`);

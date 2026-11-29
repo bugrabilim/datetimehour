@@ -1,0 +1,6 @@
+{
+  "note": "Kâbe canlı: Suudi Yayın Kurumu'nun KSA Qur'an TV kanalındaki 24 saatlik Mekke yayını. YouTube, kanal adresiyle gömmeyi (embed/live_stream?channel=) artık oynatmıyor; yayının video kimliği gerekir. Yayın yeniden başlarsa kimlik değişir: node scripts/fetch-kaaba-live.mjs",
+  "channel": "UCos52azQNBgW63_9uDJoPDA",
+  "video": "IsJTAdC3-Jw",
+  "checked": "2026-11-28"
+}
