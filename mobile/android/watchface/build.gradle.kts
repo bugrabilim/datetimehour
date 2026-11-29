@@ -17,9 +17,24 @@ android {
         versionName = "1.0"
     }
 
+    // Play'e yükleme imzası: yalnız android-release.yml'de (UPLOAD_KEYSTORE, UPLOAD_KEY_PASSWORD); yoksa imzasız
+    val uploadStore = System.getenv("UPLOAD_KEYSTORE")
+    signingConfigs {
+        if (uploadStore != null) {
+            create("upload") {
+                storeFile = file(uploadStore)
+                storePassword = System.getenv("UPLOAD_KEY_PASSWORD")
+                keyAlias = "upload"
+                keyPassword = System.getenv("UPLOAD_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            isMinifyEnabled = false
+            if (uploadStore != null) signingConfig = signingConfigs.getByName("upload")
+            // Kodsuz kadranda paket dex içeremez (minSdk 33 kuralı); R8 kullanılmayan R sınıflarını atar, dex çıkmaz
+            isMinifyEnabled = true
         }
     }
 }

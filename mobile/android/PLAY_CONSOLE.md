@@ -277,3 +277,21 @@ Gizlilik politikası adresi: https://time.bumba.tr/gizlilik/ (İngilizce: https:
   Form faktörleri'nde **Android TV** eklenir; TV için en az bir ekran görüntüsü (1920×1080; CI `tr-tv.png` örneği) ve
   320×180 banner istenir, TV incelemesi ayrıca yapılır.
 - Veri güvenliği: konum hatırlatıcısının yeri ve odak engeli için okunan uygulama adı cihazdan çıkmaz ("toplanmaz").
+
+## 8. Yayın paketi ve ilk yükleme (29 Kasım 2026)
+
+Hesap: kişisel, sahibi bilgi@bumbagroup.com, geliştirici adı "Bumba Group" (CLAUDE.md › 31 Ekim kararları madde 2).
+İmzalı paketler `.github/workflows/android-release.yml` ("Android yayın paketi") ile üretilir; yalnız elle, her
+çalıştırma patrona sorulur. Play'e yükleme yapmaz, paketler artifact olarak iner (`android-play-paketleri-<N>`).
+
+- **Yükleme anahtarı:** Play App Signing açık kalır (uygulama imza anahtarını Google üretir ve saklar); bizim
+  anahtarımız yalnız yükleme anahtarıdır. Kaybolursa Play Console › Uygulama bütünlüğü'nden sıfırlanır.
+  Anahtar bir kez `anahtar` işiyle üretilir (geliştirme dalından çalıştırılır, ana dala yazmaz), GitHub gizli
+  değişkeni `ANDROID_UPLOAD_PASSPHRASE` (en az 32 rastgele karakter; patron Settings › Secrets and variables ›
+  Actions'tan ekler, ayrıca kendi parola yöneticisinde saklar) ile AES-256 şifrelenip
+  `mobile/android/upload-key.p12.enc` olarak depoya yazılır. Anahtarın şifresiz hâli hiçbir yere yazılmaz.
+- **Paketler:** `paket` işi: telefon/tablet (`tr.bumba.time`, sürüm kodu çalıştırma numarası), Wear OS (aynı paket
+  adı, sürüm kodu 100.000.000 + çalıştırma numarası; Play'de aynı uygulamanın Wear OS form faktörü), saat kadranı
+  (`tr.bumba.time.watchface`, ayrı uygulama; kodsuz paket dex içeremediği için R8 açık).
+- **İlk yükleme (elle):** Play Console › Uygulama oluştur → Test › Kapalı test › yeni sürüm → `app-release.aab`.
+  Kişisel hesapta üretime geçmeden önce kapalı testte en az 12 kişi 14 gün kesintisiz kalır.
