@@ -13,7 +13,7 @@ yetkileriyle birlikte.
 
 1. https://developer.apple.com/contact/request/family-controls-distribution adresine Apple Developer hesabıyla girin
    (hesap sahibi olmak gerekir; yönetici yetkisi yetmeyebilir).
-2. Uygulama: **Saat Tarih**, Bundle ID **tr.bumba.time**, Team ID **3J9XN2P93D**. Uzantı yok (yalnız ana uygulama).
+2. Uygulama: **Saat Tarih**, Bundle ID **tr.bumba.time**, Team ID hesabınki (Apple Developer › Membership). Uzantı yok (yalnız ana uygulama).
 3. Açıklama alanına yapıştırın (4 Kasım 2026: alarm sürerken silme engeli de eklendi, 2. analiz #46):
 
 > Saat Tarih is a clock, prayer times and productivity app. It uses Family Controls with individual authorization
