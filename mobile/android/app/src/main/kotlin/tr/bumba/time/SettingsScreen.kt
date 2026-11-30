@@ -43,6 +43,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -65,6 +66,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
@@ -400,56 +402,82 @@ internal fun privacyUrl(): String {
     return "https://time.bumba.tr" + if (l == "tr") "/gizlilik/" else "/$l/privacy/"
 }
 
-/** Ortak Bumba listesine katılım (sitedeki formla aynı alanlar; onay anahtarı kapalı gelir) */
+/** Ortak Bumba listesine katılım talebi (standart 5.43, madde 6: onay kutusu ve aydınlatma bağlantısı yok,
+ *  açık rıza ilk e-postadaki onay bağlantısıyla; cevap beklenmeden "Katılım talebiniz alındı", hata gelirse adres geri yazılır) */
 @Composable
 private fun ListSignup() {
-    val context = LocalContext.current
     var email by rememberSaveable { mutableStateOf("") }
-    var consent by rememberSaveable { mutableStateOf(false) }
-    var sending by remember { mutableStateOf(false) }
-    var result by remember { mutableStateOf<Boolean?>(null) }
+    var received by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var shownAt by remember { mutableStateOf(0L) }
     val scope = rememberCoroutineScope()
-    val lang = if (Strings.lang in listOf("tr", "en")) Strings.lang else "en"
+    LaunchedEffect(shownAt) {
+        if (shownAt == 0L) return@LaunchedEffect
+        delay(10_000)
+        received = false
+    }
     AppCard {
-        SectionTitle(L("list.heading"))
-        Text(L("list.lead"), color = Theme.c.text, fontSize = 14.sp)
-        OutlinedTextField(email, { email = it.trim() }, Modifier.fillMaxWidth(), label = { Text(L("list.emailLabel")) },
-            singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(L("list.consentText"), Modifier.weight(1f), color = Theme.c.text, fontSize = 13.sp)
-            SoftSwitch(consent, { consent = it }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-        }
-        Text(L("list.readNote"), Modifier.clickable {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://bumbagroup.com/liste/aydinlatma" + if (lang == "tr") "" else "?dil=en")))
-        }, color = Theme.c.accent, fontSize = 13.sp)
-        RoundButton(L("list.submit"), true, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            if (!consent || !email.contains("@") || sending) return@RoundButton
-            sending = true
-            scope.launch {
-                result = withContext(Dispatchers.IO) { joinList(email, lang) }
-                sending = false
-                if (result == true) { email = ""; consent = false }
+        SectionTitle(L("list.label"))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.weight(1f)) {
+                if (received) {
+                    Text(L("list.received"), Modifier.fillMaxWidth().clickable { received = false }.padding(vertical = 14.dp),
+                        color = Theme.c.ok, fontSize = 15.sp)
+                } else {
+                    OutlinedTextField(email, { email = it.trim(); error = null }, Modifier.fillMaxWidth(),
+                        placeholder = { Text(L("list.placeholder")) }, singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email))
+                }
+            }
+            RoundButton(L("list.submit"), true, Modifier.heightIn(min = 48.dp)) {
+                val address = email.trim()
+                if (!ListForm.valid(address)) { received = false; error = L("list.badEmail"); return@RoundButton }
+                error = null
+                email = ""
+                received = true
+                shownAt = System.currentTimeMillis()
+                scope.launch {
+                    val res = withContext(Dispatchers.IO) { ListForm.join(address) }
+                    if (res != "tamam") {
+                        received = false
+                        email = address
+                        error = L(if (res == "gecersiz-eposta") "list.badEmail" else "list.sendFail")
+                    }
+                }
             }
         }
-        result?.let { Text(L(if (it) "list.ok" else "list.err"), color = if (it) Theme.c.ok else Theme.c.err, fontSize = 13.sp) }
-        Text(L("list.popupText"), color = Theme.c.muted, fontSize = 11.sp)
+        error?.let { Text(it, color = Theme.c.err, fontSize = 13.sp) }
     }
 }
 
-/** Servis sonuçta dönüş adresine yönlendirir: "#liste-tamam" ya da "#liste-hata" */
-private fun joinList(email: String, lang: String): Boolean = runCatching {
-    val source = "https://time.bumba.tr/android"
-    val body = mapOf("site" to "saat-tarih", "eposta" to email, "dil" to lang, "riza" to "on",
-        "kaynak" to source, "donus" to source, "web_sitesi" to "")
-        .entries.joinToString("&") { "${it.key}=${URLEncoder.encode(it.value, "UTF-8")}" }
-    val c = URL("https://bumbagroup.com/api/liste/katil").openConnection() as HttpURLConnection
-    c.instanceFollowRedirects = false
-    c.requestMethod = "POST"
-    c.doOutput = true
-    c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
-    c.outputStream.use { it.write(body.toByteArray()) }
-    c.responseCode
-    val ok = (c.getHeaderField("Location") ?: "").endsWith("#liste-tamam")
-    c.disconnect()
-    ok
-}.getOrDefault(false)
+/** Liste servisinin isteği (sitedeki `main.js` `listForm` ile aynı alanlar; `riza` ve `donus` yok) */
+internal object ListForm {
+    private val pattern = Regex("^[^\\s@<>\"',;]+@[^\\s@<>\"',;]+\\.[^\\s@<>\"',;]{2,}$")
+
+    fun valid(email: String) = email.length <= 254 && pattern.matches(email)
+
+    fun fields(email: String): Map<String, String> {
+        val lang = if (Strings.lang == "tr") "tr" else "en"
+        val privacy = "https://time.bumba.tr" + if (lang == "tr") "/gizlilik/" else "/en/privacy/"
+        return mapOf("site" to "saat-tarih", "eposta" to email, "dil" to lang, "gizlilik" to privacy,
+            "kaynak" to "https://time.bumba.tr/android", "web_sitesi" to "")
+    }
+
+    /** Servisin `durum` cevabı ("tamam", "gecersiz-eposta", …); bağlantı yoksa "hata" */
+    fun join(email: String): String = runCatching {
+        val body = fields(email).entries.joinToString("&") { "${it.key}=${URLEncoder.encode(it.value, "UTF-8")}" }
+        val c = URL("https://bumbagroup.com/api/liste/katil").openConnection() as HttpURLConnection
+        c.instanceFollowRedirects = false
+        c.requestMethod = "POST"
+        c.doOutput = true
+        c.connectTimeout = 15_000
+        c.readTimeout = 15_000
+        c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
+        c.setRequestProperty("Accept", "application/json")
+        c.outputStream.use { it.write(body.toByteArray()) }
+        val stream = if (c.responseCode < 400) c.inputStream else c.errorStream
+        val text = stream?.bufferedReader()?.use { it.readText() } ?: ""
+        c.disconnect()
+        org.json.JSONObject(text).optString("durum", "hata")
+    }.getOrDefault("hata")
+}
