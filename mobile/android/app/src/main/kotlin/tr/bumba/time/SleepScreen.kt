@@ -125,6 +125,15 @@ object SleepPlan {
  * Uyku alışkanlıkları (2. analiz #49; iOS'taki SleepPlan.habits ile aynı): yatmadan 8 sa önce kafein, 1 sa önce ekran,
  * 30 dk önce akşam rutini. Yalnız uyku planı açıkken; günler kalkış günleri.
  */
+/**
+ * Her alışkanlığın 30 metni var; gün sırayla değişir, 30 gün içinde aynısı gelmez (17, 30'la aralarında asal).
+ * iOS'taki SleepPlan.habitVariant ile aynı formül.
+ */
+fun habitVariant(kind: String, epochDay: Long): Int {
+    val seed = when (kind) { "scr" -> 11L; "rou" -> 23L; else -> 0L }
+    return Math.floorMod(epochDay * 17 + seed, 30L).toInt() + 1
+}
+
 fun SleepPlan.habits(now: Instant, count: Int, zone: ZoneId = ZoneId.systemDefault()): List<FeatureNotifier.Planned> {
     if (!on || days.isEmpty()) return emptyList()
     val today = now.atZone(zone).toLocalDate()
@@ -135,7 +144,7 @@ fun SleepPlan.habits(now: Instant, count: Int, zone: ZoneId = ZoneId.systemDefau
         val bed = day.atTime(w / 60, w % 60).atZone(zone).toInstant().minusSeconds(d * 60L)
         listOf(Triple("caf", 8 * 60, "habit.caffeine"), Triple("scr", 60, "habit.screen"), Triple("rou", 30, "habit.routine")).mapNotNull { (k, before, key) ->
             val at = bed.minusSeconds(before * 60L)
-            if (at.isAfter(now)) FeatureNotifier.Planned("habits-$k-$day", at, L(key), L("notify.cat.habits"), Tab.TOOLS) else null
+            if (at.isAfter(now)) FeatureNotifier.Planned("habits-$k-$day", at, L("$key.${habitVariant(k, day.toEpochDay())}"), L("notify.cat.habits"), Tab.TOOLS) else null
         }
     }
 }

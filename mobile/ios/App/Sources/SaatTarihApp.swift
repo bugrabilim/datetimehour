@@ -192,6 +192,12 @@ final class Router {
         // Fotoğraf ışığı bildirimi (9 Kasım 2026)
         case "photo": tab = .tools; toolsPath = [.photo]
         case "panchang": tab = .tools; toolsPath = [.panchang]
+        // Bildirimlerden (NotificationRoute)
+        case "seasons": tab = .seasons
+        case "moon": tab = .tools; toolsPath = [.moon]
+        case "sky": tab = .tools; toolsPath = [.sky]
+        case "qibla": tab = .tools; toolsPath = [.qibla]
+        case "sleep": tab = .tools; toolsPath = [.sleep]
         case "kaaba": tab = .tools; toolsPath = [.kaaba]
         case "alarm": tab = .tools; toolsPath = [.alarm]
         case "prayer": tab = .prayer

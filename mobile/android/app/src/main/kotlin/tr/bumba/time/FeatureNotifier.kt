@@ -477,15 +477,29 @@ object FeatureNotifier {
         return "${Fmt.longDate(z.toLocalDate())} · ${Fmt.hm(at, place.zone)}"
     }
 
-    /** Bildirimi gösterir; dokununca ilgili sekme açılır */
+    private val TOOL_ROUTES = listOf("photo", "sleep", "sky", "moon", "qibla", "timer", "alarm")
+
+    /** Bildirim kimliğinden Tümü'deki ekran; yoksa yalnız sekme açılır */
+    fun toolRoute(id: String): String? = when (id.substringBefore('-')) {
+        "photo" -> "photo"
+        "bed", "habits" -> "sleep"
+        "sky" -> "sky"
+        "moon" -> "moon"
+        "rashdul" -> "qibla"
+        "cd" -> "timer"
+        "alarmpre", "prealarm" -> "alarm"
+        else -> null
+    }
+
+    /** Bildirimi gösterir; dokununca ilgili sekme ya da ekran açılır */
     fun deliver(context: Context, id: String, title: String, body: String, tab: Int, silent: Boolean = false) {
         if (!PrayerNotifier.notificationsAllowed(context)) return
-        // Fotoğraf ışığı bildirimi kendi ekranını açar (Tümü › Fotoğraf ışığı)
-        val photo = id.startsWith("photo-")
+        // Bildirim kendi ekranını açar (uyku → Uyku, fotoğraf → Fotoğraf ışığı …; iOS NotificationRoute ile aynı)
+        val tool = toolRoute(id)
         val open = PendingIntent.getActivity(
-            context, if (photo) 290 else 200 + tab,
-            Intent(context, MainActivity::class.java).putExtra("startTab", tab)
-                .apply { if (photo) putExtra("tool", "photo") }
+            context, if (tool != null) 290 + TOOL_ROUTES.indexOf(tool) else 200 + tab,
+            Intent(context, MainActivity::class.java).putExtra("startTab", if (tool != null) Tab.TOOLS.ordinal else tab)
+                .apply { if (tool != null) putExtra("tool", tool) }
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
