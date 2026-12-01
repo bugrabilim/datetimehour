@@ -207,11 +207,11 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
             }
             return
         }
-        // Fotoğraf ışığı bildirimine dokununca Fotoğraf ışığı ekranı açılır (Android'deki gibi)
+        // Bildirime dokununca geldiği ekran açılır (hava → Hava, takvim → Takvim, uyku → Uyku …; Android'deki gibi)
         if response.actionIdentifier == UNNotificationDefaultActionIdentifier,
-           response.notification.request.identifier.hasPrefix(FeatureNotifier.featurePrefix + "photo-") {
+           let path = NotificationRoute.path(for: response.notification.request.identifier) {
             Task { @MainActor in
-                Router.shared.handle(URL(string: "saattarih://photo")!)
+                Router.shared.handle(URL(string: "saattarih://\(path)")!)
                 completionHandler()
             }
             return
@@ -227,6 +227,33 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         completionHandler([.banner, .list, .sound])
+    }
+}
+
+/// Bildirim kimliğinden açılacak ekran (saattarih://<yol>; `Router.handle`). Bilinmeyen kimlikte uygulama yalnız açılır.
+enum NotificationRoute {
+    static func path(for identifier: String) -> String? {
+        var id = identifier
+        if id.hasPrefix("snooze-") { id.removeFirst("snooze-".count) }
+        if id.hasPrefix(FeatureNotifier.featurePrefix) { id.removeFirst(FeatureNotifier.featurePrefix.count) }
+        if id == "reopen" { return "prayer" }
+        let head = id.split(separator: "-").first.map(String.init) ?? id
+        switch head {
+        case "prayer", "fast", "fri": return "prayer"
+        case "rashdul": return "qibla"
+        case "weather": return "weather"
+        case "cal", "daily", "isbat": return "calendar"
+        case "season", "sunrise", "sunset", "goldenam", "goldenpm", "noon", "dawn", "dusk": return "seasons"
+        case "moon": return "moon"
+        case "sky": return "sky"
+        case "photo": return "photo"
+        case "dst", "wdst": return "world"
+        case "hourly": return "clock"
+        case "bed", "habits": return "sleep"
+        case "cd", "timer": return "timer"
+        case "alarm", "alarmpre", "prealarm": return "alarm"
+        default: return nil
+        }
     }
 }
 

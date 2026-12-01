@@ -16,6 +16,16 @@ import java.time.Instant
 class FeatureNotifierTest {
     private val context get() = RuntimeEnvironment.getApplication()
 
+    @Test fun tapOpensItsScreen() {
+        // Bildirime dokununca geldiği ekran: araçtakiler Tümü'nden o sayfaya
+        assertEquals("sleep", FeatureNotifier.toolRoute("habits-caf-2026-12-01"))
+        assertEquals("sleep", FeatureNotifier.toolRoute("bed-3"))
+        assertEquals("photo", FeatureNotifier.toolRoute("photo-pmGold-2026-12-01"))
+        assertEquals("moon", FeatureNotifier.toolRoute("moon-full-1"))
+        assertEquals("qibla", FeatureNotifier.toolRoute("rashdul-1"))
+        assertEquals(null, FeatureNotifier.toolRoute("weather-2026-12-01"))
+    }
+
     @Test fun defaultsAndToggles() = runBlocking {
         FeaturePrefs.set(NotifyFeature.WEATHER, false)
         val now = Instant.parse("2026-10-30T10:00:00Z")

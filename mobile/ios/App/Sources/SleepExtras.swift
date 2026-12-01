@@ -127,6 +127,15 @@ enum SleepPlanAlarm {
 }
 
 extension SleepPlan {
+    /// Her alışkanlığın 30 metni var; gün sırayla değişir, 30 gün içinde aynısı gelmez (Android'deki habitVariant ile aynı)
+    static func habitVariant(_ kind: String, _ day: Date) -> Int {
+        let seed = kind == "scr" ? 11 : kind == "rou" ? 23 : 0
+        var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "UTC")!
+        let comps = Calendar.current.dateComponents([.year, .month, .day], from: day)
+        let epochDay = c.dateComponents([.day], from: Date(timeIntervalSince1970: 0), to: c.date(from: comps)!).day!
+        return ((epochDay * 17 + seed) % 30 + 30) % 30 + 1
+    }
+
     /// Uyku alışkanlıkları (2. analiz #49): yatmadan 8 sa önce kafein, 1 sa önce ekran, 30 dk önce akşam rutini
     @MainActor static func habits(now: Date, days count: Int) -> [PlannedNotification] {
         guard on, !days.isEmpty else { return [] }
@@ -140,7 +149,7 @@ extension SleepPlan {
                 let at = bed.addingTimeInterval(-Double(before) * 60)
                 guard at > now else { return nil }
                 return PlannedNotification(id: "\(FeatureNotifier.featurePrefix)habits-\(k)-\(BadgeStore.day(day))", fireAt: at,
-                                           title: L(key), body: L("notify.cat.habits"))
+                                           title: L("\(key).\(habitVariant(k, day))"), body: L("notify.cat.habits"))
             }
         }
     }

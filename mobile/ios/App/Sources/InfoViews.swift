@@ -404,104 +404,111 @@ enum SiteLinks {
 
 // MARK: E-posta listesi
 
-/// Ortak Bumba listesine katılım (sitedeki formla aynı alanlar). Onay kutusu işaretli gelmez; ortak servis
-/// onay e-postası gönderir. Adres yalnız bu gönderimde kullanılır, uygulamada saklanmaz.
+/// Ortak Bumba listesine katılım talebi (standart 5.43, madde 6): onay kutusu ve aydınlatma bağlantısı yok, açık rıza
+/// ilk e-postadaki onay bağlantısıyla verilir. Adres yalnız bu gönderimde kullanılır, uygulamada saklanmaz.
 struct ListSignupView: View {
     var body: some View {
         Form { ListSignupSection() }
             .themedBackground()
-            .navigationTitle(L("list.heading"))
+            .navigationTitle(L("list.label"))
             .navigationBarTitleDisplayMode(.large)
     }
 }
 
-/// Liste formu (Hakkında sayfasında): adres alanı, onay anahtarı, aydınlatma bağlantısı ve gönder
+/// Liste formu (Hakkında sayfasında): tek satırda adres alanı ve "Katıl"; cevap beklenmeden "Katılım talebiniz alındı"
+/// (10 sn ya da dokununca gider), hata gelirse adres geri yazılır
 struct ListSignupSection: View {
     @State private var email = ""
-    @State private var consent = false
-    @State private var sending = false
-    @State private var result: Bool?
+    @State private var received = false
+    @State private var error: String?
+    @State private var shownAt = Date.distantPast
 
     var body: some View {
         Section {
-            Text(L("list.lead")).font(.subheadline)
-            TextField(L("list.emailLabel"), text: $email)
-                .keyboardType(.emailAddress)
-                .textContentType(.emailAddress)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .submitLabel(.send)
-                .onSubmit { if canSend { Task { await send() } } }
-            Toggle(isOn: $consent) {
-                Text(L("list.consentText")).font(.subheadline)
-            }
-            .tint(Theme.accent)
-            Link(L("list.readNote"), destination: ListService.noteURL)
-                .font(.subheadline)
-                .tint(Theme.accent)
-            Button {
-                Task { await send() }
-            } label: {
-                HStack {
-                    Text(L("list.submit")).font(.headline)
-                    if sending { Spacer(); ProgressView() }
+            HStack(spacing: 8) {
+                if received {
+                    Text(L("list.received"))
+                        .foregroundStyle(Theme.ok)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                        .onTapGesture { received = false }
+                } else {
+                    TextField(L("list.placeholder"), text: $email)
+                        .keyboardType(.emailAddress)
+                        .textContentType(.emailAddress)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .submitLabel(.send)
+                        .onSubmit { submit() }
+                        .onChange(of: email) { _, _ in error = nil }
+                        .accessibilityLabel(L("list.label"))
                 }
+                Button(L("list.submit")) { submit() }
+                    .font(.headline)
+                    .buttonStyle(.borderless)
+                    .tint(Theme.accent)
+                    .fixedSize()
             }
-            .disabled(!canSend)
-            .tint(Theme.accent)
-            if let result {
-                Label(L(result ? "list.ok" : "list.err"), systemImage: result ? "checkmark.circle" : "exclamationmark.triangle")
-                    .foregroundStyle(result ? Theme.ok : Theme.err)
+            if let error {
+                Text(error).font(.subheadline).foregroundStyle(Theme.err)
             }
         } header: {
-            Text(L("list.heading"))
-        } footer: {
-            Text(L("list.popupText"))
+            Text(L("list.label"))
         }
     }
 
-    private var canSend: Bool { consent && email.contains("@") && !sending }
-
-    private func send() async {
-        sending = true
-        result = await ListService.join(email: email.trimmingCharacters(in: .whitespaces))
-        sending = false
-        if result == true { email = ""; consent = false }
+    private func submit() {
+        let address = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard ListService.valid(address) else { received = false; error = L("list.badEmail"); return }
+        error = nil
+        email = ""
+        received = true
+        let stamp = Date()
+        shownAt = stamp
+        Task {
+            let res = await ListService.join(email: address)
+            if res != "tamam" {
+                received = false
+                email = address
+                error = L(res == "gecersiz-eposta" ? "list.badEmail" : "list.sendFail")
+            }
+        }
+        Task {
+            try? await Task.sleep(nanoseconds: 10_000_000_000)
+            if shownAt == stamp { received = false }
+        }
     }
 }
 
 enum ListService {
-    /// Ortak servisin bildiği diller (sitedeki LIST_LANGS); diğerlerinde İngilizce
-    private static let langs = ["tr", "en"]
-    private static var lang: String { langs.contains(AppLocale.code) ? AppLocale.code : "en" }
+    /// Ortak servisin bildiği diller; diğerlerinde İngilizce
+    private static var lang: String { AppLocale.code == "tr" ? "tr" : "en" }
 
-    static var noteURL: URL {
-        URL(string: "https://bumbagroup.com/liste/aydinlatma" + (lang == "tr" ? "" : "?dil=en"))!
+    /// Servisle aynı kalıp (en çok 254 karakter)
+    static func valid(_ email: String) -> Bool {
+        email.count <= 254 && email.range(of: #"^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$"#, options: .regularExpression) != nil
     }
 
-    /// Servis sonuçta dönüş adresine yönlendirir: "#liste-tamam" ya da "#liste-hata"
-    static func join(email: String) async -> Bool {
+    /// Sitedeki `main.js` `listForm` ile aynı alanlar (`riza` ve `donus` yok); servisin `durum` cevabı döner
+    static func join(email: String) async -> String {
         var req = URLRequest(url: URL(string: "https://bumbagroup.com/api/liste/katil")!)
         req.httpMethod = "POST"
+        req.timeoutInterval = 15
         req.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
-        let source = "https://time.bumba.tr/ios"
-        let fields = ["site": "saat-tarih", "eposta": email, "dil": lang, "riza": "on",
-                      "kaynak": source, "donus": source, "web_sitesi": ""]
+        req.setValue("application/json", forHTTPHeaderField: "Accept")
+        let privacy = "https://time.bumba.tr" + (lang == "tr" ? "/gizlilik/" : "/en/privacy/")
+        let fields = ["site": "saat-tarih", "eposta": email, "dil": lang, "gizlilik": privacy,
+                      "kaynak": "https://time.bumba.tr/ios", "web_sitesi": ""]
         var allowed = CharacterSet.alphanumerics
         allowed.insert(charactersIn: "-._*")
         req.httpBody = fields.map { k, v in
             "\(k)=\(v.addingPercentEncoding(withAllowedCharacters: allowed) ?? "")"
         }.joined(separator: "&").data(using: .utf8)
-        let session = URLSession(configuration: .ephemeral, delegate: NoRedirect(), delegateQueue: nil)
+        let session = URLSession(configuration: .ephemeral)
         defer { session.finishTasksAndInvalidate() }
-        guard let (_, response) = try? await session.data(for: req),
-              let http = response as? HTTPURLResponse else { return false }
-        let location = http.value(forHTTPHeaderField: "Location") ?? ""
-        return location.hasSuffix("#liste-tamam")
-    }
-
-    private final class NoRedirect: NSObject, URLSessionTaskDelegate {
-        func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
-                        newRequest request: URLRequest) async -> URLRequest? { nil }
+        guard let (data, _) = try? await session.data(for: req),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let durum = obj["durum"] as? String else { return "hata" }
+        return durum
     }
 }

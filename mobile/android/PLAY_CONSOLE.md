@@ -280,7 +280,8 @@ Gizlilik politikası adresi: https://time.bumba.tr/gizlilik/ (İngilizce: https:
 
 ## 8. Yayın paketi ve ilk yükleme (29 Kasım 2026)
 
-Hesap: kişisel, sahibi bilgi@bumbagroup.com, geliştirici adı "Bumba Group" (CLAUDE.md › 31 Ekim kararları madde 2).
+Hesap: Bumba'nın ortak kişisel hesabı, geliştirici adı "Bumba Group" (standart 5.48 "Mağaza hesapları"; hesap e-postası,
+kimlikleri ve satıcı bilgileri depoya yazılmaz).
 İmzalı paketler `.github/workflows/android-release.yml` ("Android yayın paketi") ile üretilir; yalnız elle, her
 çalıştırma patrona sorulur. Play'e yükleme yapmaz, paketler artifact olarak iner (`android-play-paketleri-<N>`).
 
@@ -295,3 +296,30 @@ Hesap: kişisel, sahibi bilgi@bumbagroup.com, geliştirici adı "Bumba Group" (C
   (`tr.bumba.time.watchface`, ayrı uygulama; kodsuz paket dex içeremediği için R8 açık).
 - **İlk yükleme (elle):** Play Console › Uygulama oluştur → Test › Kapalı test › yeni sürüm → `app-release.aab`.
   Kişisel hesapta üretime geçmeden önce kapalı testte en az 12 kişi 14 gün kesintisiz kalır.
+
+## 9. Uygulama içeriği (App content) kontrol listesi (30 Kasım 2026, standart 5.48)
+
+Play Console › Uygulama içeriği'ndeki bölümler, ilk kapalı test sürümünden önce hepsi doldurulur:
+
+- **Gizlilik politikası:** https://time.bumba.tr/en/privacy/ (Türkçe https://time.bumba.tr/gizlilik/; "Android
+  uygulaması" bölümü).
+- **Reklamlar:** uygulamada reklam yok.
+- **Uygulama erişimi (App access):** uygulamanın tamamı girişsiz kullanılır; yalnız halkalar ve gruplar hesap ister.
+  "Bazı işlevler kısıtlı" seçilir, deneme hesabının e-posta ve şifresi yalnız Play Console'a girilir (depoya ve sohbete
+  yazılmaz; hesap gerçek sunucuda, e-postası doğrulanmış, içinde bir halka ve bir grup olur; App Store'daki deneme
+  hesabıyla aynı olabilir).
+- **Hedef kitle ve içerik:** uygulama çocuklara yönelik değil. Öneri: yaş grupları 13 ve üstü (davetli gruplarda
+  kullanıcı adları olduğu için 13 altı seçilmez, Aileler politikasına girilmez); seçim gönderimde patrona sorulur.
+- **İçerik derecelendirmesi (IARC):** şiddet, cinsellik, kumar, uyuşturucu yok; kullanıcı etkileşimi **Evet**
+  (4. bölüm, UGC), konum paylaşımı **Hayır**, dijital satın alma yok.
+- **Veri güvenliği:** 4. bölüm; gizlilik sayfasıyla aynı.
+- **Hesap silme:** uygulama içi yol Ayarlar › Hesap › Hesabı sil; giriş istemeden açılan adres
+  https://bumbagroup.com/en/hesap-silme/saat-tarih. Silinmeyip saklananlar ve nedeni: sunucu yedeklerinde en çok 30
+  gün (sonra kendiliğinden silinir), öbür Bumba ürünlerindeki hesaplar ayrıdır, telefondaki veriler uygulama
+  silinince gider.
+- **Haber uygulaması:** değil. **Devlet uygulaması:** değil. **Finans özellikleri:** yok (zekât hesaplayıcısı yalnız
+  hesap yapar, ödeme yok). **Sağlık:** Health Connect'e yalnız yazma (6. bölüm), sağlık uygulaması değil.
+- **İzin beyanları ve videolar:** 1–3, 6 ve 7. bölümler; videolar patronun Android telefonunda çekilir (her biri
+  30 sn civarı, YouTube'da liste dışı).
+- **Mağaza sayfası:** `mobile/android/fastlane/metadata/android/` (23 dil; Play'de telif alanı yok).
+

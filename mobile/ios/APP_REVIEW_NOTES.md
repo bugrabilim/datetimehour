@@ -63,4 +63,4 @@ No regulated services. Prayer times are informational; the app says official tim
 8. SHARED CIRCLES AND GROUPS (account required)
 Invite-only (code or link), up to 30 people; no public list, feed or chat. User text is only group, city and display names and alarm labels. Creating or joining means accepting the community rules (linked there). Names are filtered; Report on every name, Block on every member; 3 reports hide a name; each report emails us a link to hide it and remove its author from all circles and groups. Reports are reviewed as soon as possible; try with the demo account.
 
-Developer: Bugra Bilim - bilgi@bumbagroup.com - https://time.bumba.tr
+Developer: Bumba Group - bilgi@bumbagroup.com - https://time.bumba.tr

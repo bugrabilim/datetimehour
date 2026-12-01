@@ -29,7 +29,8 @@ jobs:
       contents: write
     steps:
       - name: Dal denetimi
-        if: github.ref_name == github.event.repository.default_branch
+        # main yayın dalıdır (Coolify izler); depo varsayılan dalı geliştirme dalı olduğu için adla denetlenir
+        if: github.ref_name == 'main'
         run: |
           echo "Anahtar ana dala yazılmaz; iş akışını geliştirme dalından çalıştırın."
           exit 1
