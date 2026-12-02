@@ -59,18 +59,19 @@ export function nextNine(now, tz) {
 }
 
 const hdInstances = new Map();
-function holidaysFor(country) {
+export function holidaysFor(country) {
   if (!hdInstances.has(country)) {
     let h = null;
     try { h = new (holidaysLib())(country); } catch {}
-    hdInstances.set(country, h && { h, langs: h.getLanguages() });
+    hdInstances.set(country, h && { h, langs: [...h.getLanguages()] });
   }
   return hdInstances.get(country);
 }
-/* getHolidays(yıl, dil) örneğin dil listesinin başına dili ekler ve listeyi büyütür; örnek önbellekte durduğu için her
-   çağrıdan sonra ilk liste geri yazılır (yoksa liste her gün uzar ve varsayılan dil kayar) */
-function holidaysIn(entry, year, lang) {
-  try { return entry.h.getHolidays(year, lang) || []; } finally { entry.h.setLanguages(entry.langs); }
+/* getHolidays(yıl, dil) örneğin dil listesinin başına dili ekler ve listeyi büyütür; getLanguages() kopya değil o iç
+   listeyi döndürür. Örnek önbellekte durduğu için ilk liste kopya olarak saklanır ve her çağrıdan sonra kopyası geri
+   yazılır (yoksa liste her gün uzar ve varsayılan dil kayar) */
+export function holidaysIn(entry, year, lang) {
+  try { return entry.h.getHolidays(year, lang) || []; } finally { entry.h.setLanguages([...entry.langs]); }
 }
 const hdCache = new Map();
 function countryHolidays(country, year, lang) {
