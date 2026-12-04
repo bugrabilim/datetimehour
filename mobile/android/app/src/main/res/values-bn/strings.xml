@@ -4348,5 +4348,13 @@
     <string name="watch_countdown_name">কাউন্টডাউন</string>
     <string name="watch_countdown_desc">ফোন থেকে আপনার সবচেয়ে কাছের কাউন্টডাউন।</string>
     <string name="watch_countdown_none">কোনো কাউন্টডাউন নেই</string>
+    <string name="onboard_promise_1">কোনো বিজ্ঞাপন নেই</string>
+    <string name="onboard_promise_2">কোনো খরচ নেই</string>
+    <string name="onboard_promise_3">সদস্যপদ বাধ্যতামূলক নয়</string>
+    <string name="onboard_promise_4">কোনো কুকি নেই</string>
+    <string name="onboard_promise_5">কোনো ট্র্যাকিং নেই</string>
+    <string name="onboard_promise_free">সম্পূর্ণ বিনামূল্যে</string>
+    <string name="onboard_promise_public">জনসেবা</string>
+    <string name="onboard_startNow">এখনই শুরু করুন</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

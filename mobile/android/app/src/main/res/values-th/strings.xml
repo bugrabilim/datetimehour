@@ -4348,5 +4348,13 @@
     <string name="watch_countdown_name">นับถอยหลัง</string>
     <string name="watch_countdown_desc">การนับถอยหลังที่ใกล้ที่สุดจากโทรศัพท์ของคุณ</string>
     <string name="watch_countdown_none">ไม่มีการนับถอยหลัง</string>
+    <string name="onboard_promise_1">ไม่มีโฆษณา</string>
+    <string name="onboard_promise_2">ไม่มีค่าใช้จ่าย</string>
+    <string name="onboard_promise_3">ไม่ต้องสมัครสมาชิก</string>
+    <string name="onboard_promise_4">ไม่มีคุกกี้</string>
+    <string name="onboard_promise_5">ไม่มีการติดตาม</string>
+    <string name="onboard_promise_free">ฟรีทั้งหมด</string>
+    <string name="onboard_promise_public">บริการเพื่อสาธารณะ</string>
+    <string name="onboard_startNow">เริ่มเลย</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

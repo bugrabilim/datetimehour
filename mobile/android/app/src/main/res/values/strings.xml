@@ -4348,5 +4348,13 @@
     <string name="watch_countdown_name">Countdown</string>
     <string name="watch_countdown_desc">Your nearest countdown from your phone.</string>
     <string name="watch_countdown_none">No countdown</string>
+    <string name="onboard_promise_1">NO ADS</string>
+    <string name="onboard_promise_2">NO FEES</string>
+    <string name="onboard_promise_3">NO SIGN-UP NEEDED</string>
+    <string name="onboard_promise_4">NO COOKIES</string>
+    <string name="onboard_promise_5">NO TRACKING</string>
+    <string name="onboard_promise_free">COMPLETELY FREE</string>
+    <string name="onboard_promise_public">A public service</string>
+    <string name="onboard_startNow">Start now</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

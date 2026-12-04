@@ -4348,5 +4348,13 @@
     <string name="watch_countdown_name">Compte à rebours</string>
     <string name="watch_countdown_desc">Votre compte à rebours le plus proche, depuis le téléphone.</string>
     <string name="watch_countdown_none">Aucun compte à rebours</string>
+    <string name="onboard_promise_1">SANS PUBLICITÉ</string>
+    <string name="onboard_promise_2">SANS FRAIS</string>
+    <string name="onboard_promise_3">SANS INSCRIPTION OBLIGATOIRE</string>
+    <string name="onboard_promise_4">SANS COOKIES</string>
+    <string name="onboard_promise_5">SANS PISTAGE</string>
+    <string name="onboard_promise_free">ENTIÈREMENT GRATUIT</string>
+    <string name="onboard_promise_public">Un service pour tous</string>
+    <string name="onboard_startNow">Commencer maintenant</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

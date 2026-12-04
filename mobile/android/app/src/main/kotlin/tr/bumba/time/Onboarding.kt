@@ -119,10 +119,10 @@ object Onboarding {
     /** Özellik turu (başka neler var sorusuna Evet denince); Vakitler turu yalnız bu dillerde */
     val TOURS: List<String> get() = listOf("alarm") + (if (prayerFirst) listOf("prayer") else emptyList()) +
         listOf("weather", "tools", "look", "widgets")
-    /** Sayfa kimlikleri (testler ve CI başlangıç sayfasını sayıyla verir; Vakitler'i soran dillerde: 0 hoş geldiniz,
-     *  1 kurulum, 2–6 sorular, 7 özet, 8 "başka neler var", 9–10 ipuçları, 11–16 özellik turu, 17 son sayfa "Diğer her şey
-     *  Tümü'nde"; diğer dillerde 4 soru ve 5 tur: 2–5 sorular, 6 özet, 7 "başka neler var", 8–9 ipuçları, 10–14 tur, 15 son) */
-    val PAGES: List<String> get() = listOf("welcome", "setup") + QUESTIONS.map { "q:" + Features.id(it) } +
+    /** Sayfa kimlikleri (testler ve CI başlangıç sayfasını sayıyla verir; Vakitler'i soran dillerde: 0 söz sayfası,
+     *  1 hoş geldiniz, 2 kurulum, 3–7 sorular, 8 özet, 9–10 ipuçları, 11–16 özellik turu, 17 son sayfa "Diğer her şey
+     *  Tümü'nde"; diğer dillerde 4 soru ve 5 tur: 3–6 sorular, 7 özet, 8–9 ipuçları, 10–14 tur, 15 son) */
+    val PAGES: List<String> get() = listOf("promise", "welcome", "setup") + QUESTIONS.map { "q:" + Features.id(it) } +
         listOf("summary", "tip:swipe", "tip:full") + TOURS.map { "tour:$it" } + listOf("tip:all")
     val SUMMARY: Int get() = PAGES.indexOf("summary")
 
@@ -167,10 +167,10 @@ object Onboarding {
         Prefs.store.edit().putBoolean(KEY, true).apply()
     }
 
-    /** Alt çubuktaki "Kuruluma devam et": hoş geldiniz sayfası atlanır, kurulum sayfasından başlar */
+    /** Alt çubuktaki "Kuruluma devam et": söz ve hoş geldiniz sayfaları atlanır, kurulum sayfasından başlar */
     fun resumeSetup() {
         answers.clear()
-        startPage = 1
+        startPage = PAGES.indexOf("setup")
         before = null
         pending = true
         Prefs.store.edit().putBoolean(KEY, true).apply()
@@ -244,6 +244,22 @@ object Onboarding {
         pending = false
     }
 
+    /** "Hemen başla"da dile göre hazır düzen: Vakitler'i başta soran dillerde Vakitler, Hava, Takvim; diğerlerinde Hava,
+     *  Takvim, Dünya (4 Aralık 2026, patronun kararı, soru 49). Alt çubuğa bu sırayla girer. */
+    val QUICK: List<Tab> get() = if (prayerFirst) listOf(Tab.PRAYER, Tab.WEATHER, Tab.CALENDAR) else listOf(Tab.WEATHER, Tab.CALENDAR, Tab.WORLD)
+
+    /**
+     * Söz sayfasındaki "Hemen başla" (4 Aralık 2026): sorular sorulmadan dile göre hazır düzen; öbür sorulan özellikler kapalı
+     * ve bildirimleri kapalı başlar (Bitir'deki kurallarla). Eski kullanıcıda (güncellemede açılan tanıtım) seçimi değişmez.
+     */
+    fun quickStart() {
+        if (fresh) {
+            for (t in QUESTIONS) if (t !in QUICK) answer(t, false)
+            for (t in QUICK) answer(t, true)
+        }
+        finish()
+    }
+
     /** Ayarların izi: geçildiği andaki ayarlarla karşılaştırılır */
     private fun signature(): String {
         val all = Prefs.store.all
@@ -295,13 +311,14 @@ fun OnboardingScreen(startPage: Int = Onboarding.startPage, onDone: () -> Unit) 
             }
             Spacer(Modifier.weight(1f))
             // "Geç" baştan itibaren: sorular bitmeden geçilirse yalnız Saat açık kalır; özetten sonra son sayfaya gider
-            if (page < last) TextButton(onClick = { if (page < Onboarding.SUMMARY) Onboarding.skip() else go(last) }) {
+            if (page < last && id != "promise") TextButton(onClick = { if (page < Onboarding.SUMMARY) Onboarding.skip() else go(last) }) {
                 Text(L("onboard.skip"), color = Theme.c.muted, fontWeight = FontWeight.SemiBold)
             }
         }
         HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth(), userScrollEnabled = false) { p ->
             val pid = pages[p]
             when {
+                pid == "promise" -> PromisePage()
                 pid == "welcome" -> WelcomePage()
                 pid == "setup" -> SetupPage()
                 pid.startsWith("q:") -> {
@@ -339,6 +356,16 @@ fun OnboardingScreen(startPage: Int = Onboarding.startPage, onDone: () -> Unit) 
                     }
                 }
             }
+            // Söz sayfası (4 Aralık 2026, patronun isteği): tanıtıma devam ya da dile göre hazır düzenle hemen başla
+            id == "promise" -> Column(bottom, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                RoundButton(L("onboard.continueTour"), true, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { go(page + 1) }
+                RoundButton(L("onboard.startNow"), false, Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                    val prayer = Onboarding.fresh && Tab.PRAYER in Onboarding.QUICK
+                    Onboarding.quickStart()
+                    if (prayer) askNotifyNow()
+                    onDone()
+                }
+            }
             // "Uygulamanız hazır" (sahibin isteği, 15 Kasım 2026): Başla ya da tanıtıma devam (ipuçları ve özellik turu)
             id == "summary" -> Column(bottom, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 RoundButton(L("onboard.start"), true, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { onDone() }
@@ -349,6 +376,40 @@ fun OnboardingScreen(startPage: Int = Onboarding.startPage, onDone: () -> Unit) 
                 RoundButton(L(label), true, bottom.heightIn(min = 52.dp)) { if (page < last) go(page + 1) else onDone() }
             }
         }
+    }
+}
+
+/**
+ * Söz sayfası (4 Aralık 2026, patronun isteği; mağaza görsellerindeki ilk sayfayla aynı söz, "Üyelik şart değil"): saat ve
+ * ad, beş madde kâğıt satırlarda, altta "Tamamen ücretsiz" ve "Halka hizmet". Tanıtımın ilk sayfası.
+ */
+@Composable
+private fun PromisePage() = BoxWithConstraints(Modifier.fillMaxSize()) {
+    val c = maxHeight < 600.dp
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 28.dp, vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(if (c) 8.dp else 12.dp, Alignment.CenterVertically),
+    ) {
+        val now = rememberNow().atZone(java.time.ZoneId.systemDefault())
+        AnalogClock(now, Modifier.size(if (c) 48.dp else 72.dp))
+        Text(L("app.displayName"), color = Theme.c.text, fontSize = 22.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Column(Modifier.fillMaxWidth().padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(if (c) 6.dp else 8.dp)) {
+            for (i in 1..5) Row(
+                Modifier.fillMaxWidth().paper(Theme.c.surface, 16).padding(horizontal = 16.dp, vertical = if (c) 9.dp else 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Box(Modifier.size(26.dp).background(Theme.c.accent, CircleShape), contentAlignment = Alignment.Center) {
+                    Text("✓", color = Theme.c.onAccent, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                }
+                Text(L("onboard.promise.$i"), color = Theme.c.text, fontSize = if (c) 15.sp else 17.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+        Text(L("onboard.promise.free"), color = Theme.c.accent, fontSize = if (c) 20.sp else 23.sp, lineHeight = 28.sp,
+            fontFamily = AppFonts.heading, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 4.dp).semantics { heading() })
+        Text(L("onboard.promise.public"), color = Theme.c.muted, fontSize = 16.sp, textAlign = TextAlign.Center)
     }
 }
 

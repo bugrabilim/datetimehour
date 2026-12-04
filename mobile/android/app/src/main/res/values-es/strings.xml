@@ -4348,5 +4348,13 @@
     <string name="watch_countdown_name">Cuenta atrás</string>
     <string name="watch_countdown_desc">Su cuenta atrás más cercana, desde el teléfono.</string>
     <string name="watch_countdown_none">Sin cuenta atrás</string>
+    <string name="onboard_promise_1">SIN ANUNCIOS</string>
+    <string name="onboard_promise_2">SIN COSTE</string>
+    <string name="onboard_promise_3">SIN REGISTRO OBLIGATORIO</string>
+    <string name="onboard_promise_4">SIN COOKIES</string>
+    <string name="onboard_promise_5">SIN RASTREO</string>
+    <string name="onboard_promise_free">TOTALMENTE GRATIS</string>
+    <string name="onboard_promise_public">Un servicio para todos</string>
+    <string name="onboard_startNow">Empezar ya</string>
     <string name="app_name">Hora y Fecha</string>
 </resources>

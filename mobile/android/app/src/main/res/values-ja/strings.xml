@@ -4348,5 +4348,13 @@
     <string name="watch_countdown_name">カウントダウン</string>
     <string name="watch_countdown_desc">スマートフォンのカウントダウンのうち一番近いもの。</string>
     <string name="watch_countdown_none">カウントダウンなし</string>
+    <string name="onboard_promise_1">広告なし</string>
+    <string name="onboard_promise_2">料金なし</string>
+    <string name="onboard_promise_3">会員登録不要</string>
+    <string name="onboard_promise_4">Cookieなし</string>
+    <string name="onboard_promise_5">トラッキングなし</string>
+    <string name="onboard_promise_free">完全無料</string>
+    <string name="onboard_promise_public">みんなのためのサービス</string>
+    <string name="onboard_startNow">すぐに始める</string>
     <string name="app_name">時刻と日付</string>
 </resources>

@@ -4348,5 +4348,13 @@
     <string name="watch_countdown_name">Contagem regressiva</string>
     <string name="watch_countdown_desc">Sua contagem regressiva mais próxima, do celular.</string>
     <string name="watch_countdown_none">Nenhuma contagem</string>
+    <string name="onboard_promise_1">SEM ANÚNCIOS</string>
+    <string name="onboard_promise_2">SEM CUSTO</string>
+    <string name="onboard_promise_3">SEM CADASTRO OBRIGATÓRIO</string>
+    <string name="onboard_promise_4">SEM COOKIES</string>
+    <string name="onboard_promise_5">SEM RASTREAMENTO</string>
+    <string name="onboard_promise_free">TOTALMENTE GRATUITO</string>
+    <string name="onboard_promise_public">Um serviço para todos</string>
+    <string name="onboard_startNow">Começar agora</string>
     <string name="app_name">Hora e Data</string>
 </resources>

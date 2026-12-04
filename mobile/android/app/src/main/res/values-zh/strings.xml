@@ -4348,5 +4348,13 @@
     <string name="watch_countdown_name">倒计时</string>
     <string name="watch_countdown_desc">手机上离现在最近的倒计时。</string>
     <string name="watch_countdown_none">没有倒计时</string>
+    <string name="onboard_promise_1">无广告</string>
+    <string name="onboard_promise_2">无费用</string>
+    <string name="onboard_promise_3">无需注册</string>
+    <string name="onboard_promise_4">无 Cookie</string>
+    <string name="onboard_promise_5">无追踪</string>
+    <string name="onboard_promise_free">完全免费</string>
+    <string name="onboard_promise_public">公益服务</string>
+    <string name="onboard_startNow">立即开始</string>
     <string name="app_name">时间与日期</string>
 </resources>

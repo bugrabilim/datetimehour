@@ -4348,5 +4348,13 @@
     <string name="watch_countdown_name">카운트다운</string>
     <string name="watch_countdown_desc">휴대폰에 있는 가장 가까운 카운트다운.</string>
     <string name="watch_countdown_none">카운트다운 없음</string>
+    <string name="onboard_promise_1">광고 없음</string>
+    <string name="onboard_promise_2">요금 없음</string>
+    <string name="onboard_promise_3">회원가입 필요 없음</string>
+    <string name="onboard_promise_4">쿠키 없음</string>
+    <string name="onboard_promise_5">추적 없음</string>
+    <string name="onboard_promise_free">완전 무료</string>
+    <string name="onboard_promise_public">모두를 위한 공공 서비스</string>
+    <string name="onboard_startNow">바로 시작</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

@@ -4348,5 +4348,13 @@
     <string name="watch_countdown_name">العد التنازلي</string>
     <string name="watch_countdown_desc">أقرب عدّ تنازلي لديك من هاتفك.</string>
     <string name="watch_countdown_none">لا عدّ تنازلي</string>
+    <string name="onboard_promise_1">بلا إعلانات</string>
+    <string name="onboard_promise_2">بلا رسوم</string>
+    <string name="onboard_promise_3">التسجيل غير مطلوب</string>
+    <string name="onboard_promise_4">بلا ملفات كوكيز</string>
+    <string name="onboard_promise_5">بلا تتبّع</string>
+    <string name="onboard_promise_free">مجاني بالكامل</string>
+    <string name="onboard_promise_public">خدمة عامة</string>
+    <string name="onboard_startNow">ابدأ الآن</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

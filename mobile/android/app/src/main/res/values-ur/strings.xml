@@ -4348,5 +4348,13 @@
     <string name="watch_countdown_name">الٹی گنتی</string>
     <string name="watch_countdown_desc">فون پر آپ کی سب سے قریبی الٹی گنتی۔</string>
     <string name="watch_countdown_none">کوئی الٹی گنتی نہیں</string>
+    <string name="onboard_promise_1">کوئی اشتہار نہیں</string>
+    <string name="onboard_promise_2">کوئی فیس نہیں</string>
+    <string name="onboard_promise_3">رکنیت ضروری نہیں</string>
+    <string name="onboard_promise_4">کوئی کوکی نہیں</string>
+    <string name="onboard_promise_5">کوئی ٹریکنگ نہیں</string>
+    <string name="onboard_promise_free">مکمل طور پر مفت</string>
+    <string name="onboard_promise_public">عوامی خدمت</string>
+    <string name="onboard_startNow">ابھی شروع کریں</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

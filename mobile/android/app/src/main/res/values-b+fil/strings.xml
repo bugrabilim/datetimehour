@@ -4348,5 +4348,13 @@
     <string name="watch_countdown_name">Countdown</string>
     <string name="watch_countdown_desc">Ang pinakamalapit mong countdown mula sa telepono.</string>
     <string name="watch_countdown_none">Walang countdown</string>
+    <string name="onboard_promise_1">WALANG ADS</string>
+    <string name="onboard_promise_2">WALANG BAYAD</string>
+    <string name="onboard_promise_3">HINDI KAILANGANG MAG-SIGN UP</string>
+    <string name="onboard_promise_4">WALANG COOKIES</string>
+    <string name="onboard_promise_5">WALANG TRACKING</string>
+    <string name="onboard_promise_free">LIBRENG-LIBRE</string>
+    <string name="onboard_promise_public">Serbisyo para sa lahat</string>
+    <string name="onboard_startNow">Magsimula na</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

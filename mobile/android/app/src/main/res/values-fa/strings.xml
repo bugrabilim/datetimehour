@@ -4348,5 +4348,13 @@
     <string name="watch_countdown_name">شمارش معکوس</string>
     <string name="watch_countdown_desc">نزدیک‌ترین شمارش معکوس شما از گوشی.</string>
     <string name="watch_countdown_none">شمارش معکوسی نیست</string>
+    <string name="onboard_promise_1">بدون تبلیغات</string>
+    <string name="onboard_promise_2">بدون هزینه</string>
+    <string name="onboard_promise_3">عضویت لازم نیست</string>
+    <string name="onboard_promise_4">بدون کوکی</string>
+    <string name="onboard_promise_5">بدون ردیابی</string>
+    <string name="onboard_promise_free">کاملاً رایگان</string>
+    <string name="onboard_promise_public">خدمتی همگانی</string>
+    <string name="onboard_startNow">همین حالا شروع کنید</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

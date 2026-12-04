@@ -44,10 +44,10 @@ enum Onboarding {
     static let questions: [AppTab] = prayerFirst ? askable : askable.filter { $0 != .prayer }
     /// Özellik turu ("başka neler var" sorusuna Evet denince); Vakitler turu yalnız bu dillerde
     static let tours = ["alarm"] + (prayerFirst ? ["prayer"] : []) + ["weather", "tools", "look", "widgets"]
-    /// Sayfa kimlikleri (CI -onboardPage N; Vakitler'i soran dillerde: 0 hoş geldiniz, 1 kurulum, 2–6 sorular, 7 özet,
-    /// 8 "başka neler var", 9–10 ipuçları, 11–16 özellik turu, 17 son sayfa "Diğer her şey Tümü'nde"; diğer dillerde 4 soru
-    /// ve 5 tur: 2–5 sorular, 6 özet, 7 "başka neler var", 8–9 ipuçları, 10–14 tur, 15 son)
-    static let pages: [String] = ["welcome", "setup"] + questions.map { "q:" + $0.key } +
+    /// Sayfa kimlikleri (CI -onboardPage N; Vakitler'i soran dillerde: 0 söz sayfası, 1 hoş geldiniz, 2 kurulum, 3–7 sorular,
+    /// 8 özet, 9–10 ipuçları, 11–16 özellik turu, 17 son sayfa "Diğer her şey Tümü'nde"; diğer dillerde 4 soru ve 5 tur:
+    /// 3–6 sorular, 7 özet, 8–9 ipuçları, 10–14 tur, 15 son)
+    static let pages: [String] = ["promise", "welcome", "setup"] + questions.map { "q:" + $0.key } +
         ["summary", "tip:swipe", "tip:full"] + tours.map { "tour:" + $0 } + ["tip:all"]
     static let summary = pages.firstIndex(of: "summary")!
 
@@ -64,8 +64,22 @@ enum Onboarding {
     static let replayNote = Notification.Name("onboard.replay")
     static func replay() { open(at: 0) }
 
-    /// Alt çubuktaki "Kuruluma devam et": hoş geldiniz sayfası atlanır, kurulum sayfasından başlar
-    static func resumeSetup() { open(at: 1) }
+    /// Alt çubuktaki "Kuruluma devam et": söz ve hoş geldiniz sayfaları atlanır, kurulum sayfasından başlar
+    static func resumeSetup() { open(at: pages.firstIndex(of: "setup") ?? 2) }
+
+    /// "Hemen başla"da dile göre hazır düzen (4 Aralık 2026, patronun kararı, soru 49): Vakitler'i başta soran dillerde
+    /// Vakitler, Hava, Takvim; diğerlerinde Hava, Takvim, Dünya. Android ile aynı.
+    static var quick: [AppTab] { prayerFirst ? [.prayer, .weather, .calendar] : [.weather, .calendar, .world] }
+
+    /// Söz sayfasındaki "Hemen başla": sorular sorulmadan hazır düzen; öbür sorulan özellikler ve bildirimleri kapalı başlar.
+    /// Eski kullanıcıda (güncellemede açılan tanıtım) seçimi değişmez.
+    static func quickStart() {
+        if fresh {
+            for t in questions where !quick.contains(t) { answer(t, false) }
+            for t in quick { answer(t, true) }
+        }
+        finish()
+    }
 
     private static func open(at page: Int) {
         answers = [:]
@@ -229,7 +243,7 @@ struct OnboardingView: View {
                 }
                 Spacer()
                 // "Geç" baştan itibaren: sorular bitmeden geçilirse yalnız Saat açık kalır; özetten sonra son sayfaya gider
-                if page < last {
+                if page < last, id != "promise" {
                     Button(L("onboard.skip")) {
                         if page < Onboarding.summary {
                             Onboarding.skip()
@@ -299,6 +313,17 @@ struct OnboardingView: View {
                 RoundButton(title: (shown == false ? "✓ " : "") + L("onboard.no")) { reply(t, false) }
                 RoundButton(title: (shown == true ? "✓ " : "") + L("onboard.yes"), prominent: true) { reply(t, true) }
             }
+        } else if id == "promise" {
+            // Söz sayfası (4 Aralık 2026, patronun isteği): tanıtıma devam ya da dile göre hazır düzenle hemen başla
+            VStack(spacing: 8) {
+                RoundButton(title: L("onboard.continueTour"), prominent: true) { go(page + 1) }
+                RoundButton(title: L("onboard.startNow")) {
+                    let prayer = Onboarding.fresh && Onboarding.quick.contains(.prayer)
+                    Onboarding.quickStart()
+                    if prayer { Task { await PrayerNotifier.askNow() } }
+                    done()
+                }
+            }
         } else if id == "summary" {
             // "Uygulamanız hazır" (sahibin isteği, 15 Kasım 2026): Başla ya da tanıtıma devam (ipuçları ve özellik turu)
             VStack(spacing: 8) {
@@ -331,7 +356,9 @@ struct OnboardingView: View {
 
     @ViewBuilder private func pageView(_ p: Int) -> some View {
         let pid = Onboarding.pages[p]
-        if pid == "welcome" {
+        if pid == "promise" {
+            promise
+        } else if pid == "welcome" {
             welcome
         } else if pid == "setup" {
             setup
@@ -360,6 +387,40 @@ struct OnboardingView: View {
         case "tools": ["metronome", "tomato", "knight"]
         case "look": ["sparkles", "palette", "clock"]
         default: ["sun_cloud", "clock", Onboarding.prayerShown ? "star_crescent" : "moon"]
+        }
+    }
+
+    /// Söz sayfası (4 Aralık 2026; mağaza görsellerindeki ilk sayfayla aynı söz, "Üyelik şart değil"): saat ve ad, beş madde,
+    /// "Tamamen ücretsiz" ve "Halka hizmet". Sığmazsa kayar.
+    private var promise: some View {
+        ScrollView {
+            VStack(spacing: 12) {
+                TimelineView(.periodic(from: .now, by: 1)) { ctx in
+                    AnalogClock(date: ctx.date, showSeconds: true).frame(width: 72, height: 72)
+                }
+                .accessibilityHidden(true)
+                Text(L("app.displayName")).font(.title2.weight(.bold)).foregroundStyle(Theme.text).multilineTextAlignment(.center)
+                VStack(spacing: 8) {
+                    ForEach(1...5, id: \.self) { i in
+                        HStack(spacing: 12) {
+                            Image(systemName: "checkmark").font(.system(size: 13, weight: .bold)).foregroundStyle(Theme.onAccent)
+                                .frame(width: 26, height: 26).background(Theme.accent, in: Circle())
+                                .accessibilityHidden(true)
+                            Text(L("onboard.promise.\(i)")).font(.body.weight(.bold)).foregroundStyle(Theme.text)
+                            Spacer(minLength: 0)
+                        }
+                        .card(padding: 12)
+                    }
+                }
+                Text(L("onboard.promise.free"))
+                    .font(AppFonts.serif ? .custom("Literata-SemiBold", size: 23, relativeTo: .title2) : .system(size: 22, weight: .semibold))
+                    .foregroundStyle(Theme.accent).multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
+                Text(L("onboard.promise.public")).font(.body).foregroundStyle(Theme.muted)
+            }
+            .padding(.horizontal, 28)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity)
         }
     }
 

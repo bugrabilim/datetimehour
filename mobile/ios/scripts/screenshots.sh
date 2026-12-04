@@ -37,24 +37,27 @@ shoot ar ar_SA light ar-acik
 FEAT="" shoot tr tr_TR light tr-ilk-acilis
 FEAT="prayer,weather" shoot tr tr_TR light tr-iki-ozellik -startTab 5
 # İlk kurulum sihirbazı (2. analiz #4; 5 Kasım 2026'dan beri sorulu): yalnız yeni kurulumda ve tanıtımın yeni sürümünü
-# görmemiş eski kullanıcıda açılır, burada açıkça istenir. Sayfalar: 0 hoş geldiniz, 1 güven + konum ve bildirim, 2–6 sorular,
-# 7 özet, 8 "başka neler var", 9–10 ipuçları, 11–16 özellik turu, 17 "Diğer her şey Tümü'nde"
-FEAT="" shoot tr tr_TR light tr-kurulum -onboard.pending "<true/>" -onboard.fresh "<true/>" -onboardPage "<integer>0</integer>"
-FEAT="" shoot tr tr_TR light tr-kurulum-guven -onboard.pending "<true/>" -onboard.fresh "<true/>" -onboardPage "<integer>1</integer>"
-FEAT="" shoot tr tr_TR light tr-kurulum-soru -onboard.pending "<true/>" -onboard.fresh "<true/>" -onboardPage "<integer>2</integer>"
-# Vakitler'i sormayan dillerde (en) 4 soru ve 5 tur, namaz geçmez: 2 hava sorusu, 14 widget turu (9 Kasım 2026)
-FEAT="" shoot en en_US light en-kurulum -onboard.pending "<true/>" -onboard.fresh "<true/>" -onboardPage "<integer>0</integer>"
-FEAT="" shoot en en_US light en-kurulum-soru-hava -onboard.pending "<true/>" -onboard.fresh "<true/>" -onboardPage "<integer>2</integer>"
-FEAT="" shoot en en_US light en-kurulum-tur-widget -onboard.pending "<true/>" -onboard.fresh "<true/>" -onboardPage "<integer>13</integer>"
-FEAT="" shoot ar ar_SA light ar-kurulum-soru -onboard.pending "<true/>" -onboard.fresh "<true/>" -onboardPage "<integer>6</integer>"
-FEAT="prayer,weather,calendar,tools" shoot tr tr_TR light tr-kurulum-ozet -onboard.pending "<true/>" -onboardPage "<integer>7</integer>"
-FEAT="" shoot tr tr_TR light tr-kurulum-kaydir -onboard.pending "<true/>" -onboardPage "<integer>8</integer>"
-FEAT="" shoot tr tr_TR dark tr-kurulum-tam-ekran -onboard.pending "<true/>" -onboardPage "<integer>9</integer>"
-FEAT="" shoot tr tr_TR light tr-kurulum-tur-alarm -onboard.pending "<true/>" -onboardPage "<integer>10</integer>"
-FEAT="" shoot tr tr_TR light tr-kurulum-tur-vakit -onboard.pending "<true/>" -onboardPage "<integer>11</integer>"
-FEAT="" shoot ar ar_SA light ar-kurulum-tur-widget -onboard.pending "<true/>" -onboardPage "<integer>15</integer>"
-FEAT="" shoot tr tr_TR light tr-kurulum-tumu -onboard.pending "<true/>" -onboardPage "<integer>16</integer>"
-FEAT="" shoot ar ar_SA light ar-kurulum-tumu -onboard.pending "<true/>" -onboardPage "<integer>16</integer>"
+# görmemiş eski kullanıcıda açılır, burada açıkça istenir. Sayfalar: 0 söz sayfası, 1 hoş geldiniz, 2 güven + konum ve bildirim,
+# 3–7 sorular, 8 özet, 9–10 ipuçları, 11–16 özellik turu, 17 "Diğer her şey Tümü'nde"
+# Söz sayfası (4 Aralık 2026): tanıtımın ilk sayfası (0)
+FEAT="" shoot tr tr_TR light tr-kurulum-soz -onboard.pending "<true/>" -onboard.fresh "<true/>" -onboardPage "<integer>0</integer>"
+FEAT="" shoot ar ar_SA dark ar-kurulum-soz -onboard.pending "<true/>" -onboard.fresh "<true/>" -onboardPage "<integer>0</integer>"
+FEAT="" shoot tr tr_TR light tr-kurulum -onboard.pending "<true/>" -onboard.fresh "<true/>" -onboardPage "<integer>1</integer>"
+FEAT="" shoot tr tr_TR light tr-kurulum-guven -onboard.pending "<true/>" -onboard.fresh "<true/>" -onboardPage "<integer>2</integer>"
+FEAT="" shoot tr tr_TR light tr-kurulum-soru -onboard.pending "<true/>" -onboard.fresh "<true/>" -onboardPage "<integer>3</integer>"
+# Vakitler'i sormayan dillerde (en) 4 soru ve 5 tur, namaz geçmez: 3 hava sorusu, 14 widget turu (9 Kasım 2026)
+FEAT="" shoot en en_US light en-kurulum -onboard.pending "<true/>" -onboard.fresh "<true/>" -onboardPage "<integer>1</integer>"
+FEAT="" shoot en en_US light en-kurulum-soru-hava -onboard.pending "<true/>" -onboard.fresh "<true/>" -onboardPage "<integer>3</integer>"
+FEAT="" shoot en en_US light en-kurulum-tur-widget -onboard.pending "<true/>" -onboard.fresh "<true/>" -onboardPage "<integer>14</integer>"
+FEAT="" shoot ar ar_SA light ar-kurulum-soru -onboard.pending "<true/>" -onboard.fresh "<true/>" -onboardPage "<integer>7</integer>"
+FEAT="prayer,weather,calendar,tools" shoot tr tr_TR light tr-kurulum-ozet -onboard.pending "<true/>" -onboardPage "<integer>8</integer>"
+FEAT="" shoot tr tr_TR light tr-kurulum-kaydir -onboard.pending "<true/>" -onboardPage "<integer>9</integer>"
+FEAT="" shoot tr tr_TR dark tr-kurulum-tam-ekran -onboard.pending "<true/>" -onboardPage "<integer>10</integer>"
+FEAT="" shoot tr tr_TR light tr-kurulum-tur-alarm -onboard.pending "<true/>" -onboardPage "<integer>11</integer>"
+FEAT="" shoot tr tr_TR light tr-kurulum-tur-vakit -onboard.pending "<true/>" -onboardPage "<integer>12</integer>"
+FEAT="" shoot ar ar_SA light ar-kurulum-tur-widget -onboard.pending "<true/>" -onboardPage "<integer>16</integer>"
+FEAT="" shoot tr tr_TR light tr-kurulum-tumu -onboard.pending "<true/>" -onboardPage "<integer>17</integer>"
+FEAT="" shoot ar ar_SA light ar-kurulum-tumu -onboard.pending "<true/>" -onboardPage "<integer>17</integer>"
 # Kurulumu geçen yeni kullanıcı: Saat, ortada "Kuruluma devam et", sağda Tümü
 FEAT="" shoot tr tr_TR light tr-kuruluma-devam -onboard.resume "<true/>"
 # İzinler sayfası (5 Kasım 2026): durum, ne için, telefonun ayarlarına bağlantı

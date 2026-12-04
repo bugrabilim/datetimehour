@@ -4348,5 +4348,13 @@
     <string name="watch_countdown_name">उलटी गिनती</string>
     <string name="watch_countdown_desc">फ़ोन से आपकी सबसे नज़दीकी उलटी गिनती।</string>
     <string name="watch_countdown_none">कोई उलटी गिनती नहीं</string>
+    <string name="onboard_promise_1">कोई विज्ञापन नहीं</string>
+    <string name="onboard_promise_2">कोई शुल्क नहीं</string>
+    <string name="onboard_promise_3">सदस्यता ज़रूरी नहीं</string>
+    <string name="onboard_promise_4">कोई कुकी नहीं</string>
+    <string name="onboard_promise_5">कोई ट्रैकिंग नहीं</string>
+    <string name="onboard_promise_free">पूरी तरह मुफ़्त</string>
+    <string name="onboard_promise_public">जनसेवा</string>
+    <string name="onboard_startNow">अभी शुरू करें</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

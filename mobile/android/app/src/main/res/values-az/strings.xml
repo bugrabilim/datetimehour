@@ -4348,5 +4348,13 @@
     <string name="watch_countdown_name">Geri sayım</string>
     <string name="watch_countdown_desc">Telefondakı geri sayımlarınızın ən yaxını.</string>
     <string name="watch_countdown_none">Geri sayım yoxdur</string>
+    <string name="onboard_promise_1">REKLAM YOXDUR</string>
+    <string name="onboard_promise_2">ÖDƏNİŞ YOXDUR</string>
+    <string name="onboard_promise_3">ÜZVLÜK ŞƏRT DEYİL</string>
+    <string name="onboard_promise_4">KUKİ YOXDUR</string>
+    <string name="onboard_promise_5">İZLƏMƏ YOXDUR</string>
+    <string name="onboard_promise_free">TAMAMİLƏ PULSUZ</string>
+    <string name="onboard_promise_public">İctimai xidmət</string>
+    <string name="onboard_startNow">Dərhal başla</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

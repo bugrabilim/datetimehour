@@ -4348,5 +4348,13 @@
     <string name="watch_countdown_name">Hitung mundur</string>
     <string name="watch_countdown_desc">Hitung mundur terdekat dari ponsel Anda.</string>
     <string name="watch_countdown_none">Tidak ada hitung mundur</string>
+    <string name="onboard_promise_1">TANPA IKLAN</string>
+    <string name="onboard_promise_2">TANPA BIAYA</string>
+    <string name="onboard_promise_3">TIDAK WAJIB DAFTAR</string>
+    <string name="onboard_promise_4">TANPA COOKIE</string>
+    <string name="onboard_promise_5">TANPA PELACAKAN</string>
+    <string name="onboard_promise_free">SEPENUHNYA GRATIS</string>
+    <string name="onboard_promise_public">Layanan untuk publik</string>
+    <string name="onboard_startNow">Mulai sekarang</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

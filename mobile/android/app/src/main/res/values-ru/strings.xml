@@ -4348,5 +4348,13 @@
     <string name="watch_countdown_name">Обратный отсчёт</string>
     <string name="watch_countdown_desc">Ближайший обратный отсчёт с вашего телефона.</string>
     <string name="watch_countdown_none">Нет обратного отсчёта</string>
+    <string name="onboard_promise_1">БЕЗ РЕКЛАМЫ</string>
+    <string name="onboard_promise_2">БЕЗ ОПЛАТЫ</string>
+    <string name="onboard_promise_3">РЕГИСТРАЦИЯ НЕ НУЖНА</string>
+    <string name="onboard_promise_4">БЕЗ COOKIE</string>
+    <string name="onboard_promise_5">БЕЗ ОТСЛЕЖИВАНИЯ</string>
+    <string name="onboard_promise_free">ПОЛНОСТЬЮ БЕСПЛАТНО</string>
+    <string name="onboard_promise_public">Для общего блага</string>
+    <string name="onboard_startNow">Начать сразу</string>
     <string name="app_name">Время и дата</string>
 </resources>
