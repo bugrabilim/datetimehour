@@ -214,6 +214,17 @@ def membership_declarations(aid, version="1.1"):
     print("Elle kalanlar: deneme hesabı (Sign-In Information) ve Uygulama Gizliliği")
 
 
+def review_detail(aid):
+    """İnceleme bilgisi: deneme hesabı işaretli mi, ad/şifre dolu mu (değerler yazılmaz), not uzunluğu."""
+    print("--- İnceleme bilgisi ---")
+    for v in call("GET", f"/apps/{aid}/appStoreVersions?filter[platform]=IOS&limit=3")["data"]:
+        d = call("GET", f"/appStoreVersions/{v['id']}/appStoreReviewDetail").get("data") or {}
+        a = d.get("attributes") or {}
+        print(f"Sürüm {v['attributes'].get('versionString')}: demoAccountRequired={a.get('demoAccountRequired')} "
+              f"ad={'dolu' if a.get('demoAccountName') else 'boş'} şifre={'dolu' if a.get('demoAccountPassword') else 'boş'} "
+              f"not={len(a.get('notes') or '')} karakter")
+
+
 if __name__ == "__main__":
     action = sys.argv[1] if len(sys.argv) > 1 else "durum"
     aid = app_id()
@@ -228,4 +239,5 @@ if __name__ == "__main__":
     status(aid)
     age_rating(aid)
     version_age(aid)
+    review_detail(aid)
     beta_groups(aid)
