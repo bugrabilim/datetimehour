@@ -316,13 +316,14 @@ struct OnboardingView: View {
         } else if id == "promise" {
             // Söz sayfası (4 Aralık 2026, patronun isteği): tanıtıma devam ya da dile göre hazır düzenle hemen başla
             VStack(spacing: 8) {
-                RoundButton(title: L("onboard.continueTour"), prominent: true) { go(page + 1) }
-                RoundButton(title: L("onboard.startNow")) {
+                // Renkli düğme "Hemen başla" (patronun isteği, 4 Aralık 2026)
+                RoundButton(title: L("onboard.startNow"), prominent: true) {
                     let prayer = Onboarding.fresh && Onboarding.quick.contains(.prayer)
                     Onboarding.quickStart()
                     if prayer { Task { await PrayerNotifier.askNow() } }
                     done()
                 }
+                RoundButton(title: L("onboard.continueTour")) { go(page + 1) }
             }
         } else if id == "summary" {
             // "Uygulamanız hazır" (sahibin isteği, 15 Kasım 2026): Başla ya da tanıtıma devam (ipuçları ve özellik turu)
@@ -400,6 +401,7 @@ struct OnboardingView: View {
                 }
                 .accessibilityHidden(true)
                 Text(L("app.displayName")).font(.title2.weight(.bold)).foregroundStyle(Theme.text).multilineTextAlignment(.center)
+                    .padding(.bottom, 12)
                 VStack(spacing: 8) {
                     ForEach(1...5, id: \.self) { i in
                         HStack(spacing: 12) {
@@ -415,6 +417,7 @@ struct OnboardingView: View {
                 Text(L("onboard.promise.free"))
                     .font(AppFonts.serif ? .custom("Literata-SemiBold", size: 23, relativeTo: .title2) : .system(size: 22, weight: .semibold))
                     .foregroundStyle(Theme.accent).multilineTextAlignment(.center)
+                    .padding(.top, 18)
                     .accessibilityAddTraits(.isHeader)
                 Text(L("onboard.promise.public")).font(.body).foregroundStyle(Theme.muted)
             }

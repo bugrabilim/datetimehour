@@ -358,13 +358,14 @@ fun OnboardingScreen(startPage: Int = Onboarding.startPage, onDone: () -> Unit) 
             }
             // Söz sayfası (4 Aralık 2026, patronun isteği): tanıtıma devam ya da dile göre hazır düzenle hemen başla
             id == "promise" -> Column(bottom, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                RoundButton(L("onboard.continueTour"), true, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { go(page + 1) }
-                RoundButton(L("onboard.startNow"), false, Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                // Renkli düğme "Hemen başla" (patronun isteği, 4 Aralık 2026)
+                RoundButton(L("onboard.startNow"), true, Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                     val prayer = Onboarding.fresh && Tab.PRAYER in Onboarding.QUICK
                     Onboarding.quickStart()
                     if (prayer) askNotifyNow()
                     onDone()
                 }
+                RoundButton(L("onboard.continueTour"), false, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { go(page + 1) }
             }
             // "Uygulamanız hazır" (sahibin isteği, 15 Kasım 2026): Başla ya da tanıtıma devam (ipuçları ve özellik turu)
             id == "summary" -> Column(bottom, verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -394,7 +395,8 @@ private fun PromisePage() = BoxWithConstraints(Modifier.fillMaxSize()) {
         val now = rememberNow().atZone(java.time.ZoneId.systemDefault())
         AnalogClock(now, Modifier.size(if (c) 48.dp else 72.dp))
         Text(L("app.displayName"), color = Theme.c.text, fontSize = 22.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-        Column(Modifier.fillMaxWidth().padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(if (c) 6.dp else 8.dp)) {
+        // Saat ve ad maddelerden biraz ayrık (yukarıda) dursun
+        Column(Modifier.fillMaxWidth().padding(top = if (c) 10.dp else 24.dp), verticalArrangement = Arrangement.spacedBy(if (c) 6.dp else 8.dp)) {
             for (i in 1..5) Row(
                 Modifier.fillMaxWidth().paper(Theme.c.surface, 16).padding(horizontal = 16.dp, vertical = if (c) 9.dp else 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -408,7 +410,7 @@ private fun PromisePage() = BoxWithConstraints(Modifier.fillMaxSize()) {
         }
         Text(L("onboard.promise.free"), color = Theme.c.accent, fontSize = if (c) 20.sp else 23.sp, lineHeight = 28.sp,
             fontFamily = AppFonts.heading, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 4.dp).semantics { heading() })
+            modifier = Modifier.padding(top = if (c) 10.dp else 22.dp).semantics { heading() })
         Text(L("onboard.promise.public"), color = Theme.c.muted, fontSize = 16.sp, textAlign = TextAlign.Center)
     }
 }
