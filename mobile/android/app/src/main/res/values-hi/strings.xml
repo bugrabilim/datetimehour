@@ -4338,5 +4338,15 @@
     <string name="notify_cat_hourly_speakNoteAndroid">फ़ोन की आवाज़ में बोला जाता है; फ़ोन साइलेंट या वाइब्रेट पर हो तो कुछ नहीं बोला जाता। मौसम उस घंटे का पूर्वानुमान है (Open-Meteo)।</string>
     <string name="notify_n_hourlyWeather">%1$s, %2$s</string>
     <string name="notify_spoken_hourlyWeather">%1$s। %2$s।</string>
+    <string name="watch_clockWeather_name">समय, तारीख़ और मौसम</string>
+    <string name="watch_clockWeather_desc">समय, आज की तारीख़ और चुनी गई जगह का मौसम।</string>
+    <string name="watch_date_name">तारीख़ और दिन</string>
+    <string name="watch_date_desc">आज की तारीख़ और हफ़्ते का दिन।</string>
+    <string name="watch_alarm_name">अगला अलार्म</string>
+    <string name="watch_alarm_desc">फ़ोन पर इस ऐप से लगाए गए अलार्मों में से अगला।</string>
+    <string name="watch_alarm_none">कोई अलार्म नहीं</string>
+    <string name="watch_countdown_name">उलटी गिनती</string>
+    <string name="watch_countdown_desc">फ़ोन से आपकी सबसे नज़दीकी उलटी गिनती।</string>
+    <string name="watch_countdown_none">कोई उलटी गिनती नहीं</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

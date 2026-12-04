@@ -171,5 +171,15 @@
     <string name="watch_tap">Tippen</string>
     <string name="desk_pomoDone">Arbeitsphase beendet – Zeit für eine Pause.</string>
     <string name="desk_breakDone">Pause vorbei.</string>
+    <string name="watch_clockWeather_name">Uhrzeit, Datum &amp; Wetter</string>
+    <string name="watch_clockWeather_desc">Uhrzeit, heutiges Datum und das Wetter an Ihrem Ort.</string>
+    <string name="watch_date_name">Datum und Wochentag</string>
+    <string name="watch_date_desc">Das heutige Datum und der Wochentag.</string>
+    <string name="watch_alarm_name">Nächster Wecker</string>
+    <string name="watch_alarm_desc">Der nächste der Wecker, die Sie mit dieser App auf dem Telefon gestellt haben.</string>
+    <string name="watch_alarm_none">Kein Wecker</string>
+    <string name="watch_countdown_name">Countdown</string>
+    <string name="watch_countdown_desc">Ihr nächster Countdown vom Telefon.</string>
+    <string name="watch_countdown_none">Kein Countdown</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

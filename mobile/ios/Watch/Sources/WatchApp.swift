@@ -1,5 +1,6 @@
 import SwiftUI
 import SaatCore
+import WatchConnectivity
 
 /// Apple Watch uygulaması (rakip analizi #6): saat ve tarih (miladi + hicri), sıradaki vakit ve kalan süre, bugünün
 /// vakitleri, yer seçimi (iPhone'daki yer, saatin konumu ya da 81 il). Hesap telefondakiyle aynı çekirdekten (SaatCore),
@@ -10,6 +11,11 @@ struct SaatTarihWatchApp: App {
 
     var body: some Scene {
         WindowGroup { WatchHome() }
+            // iPhone'dan veri gelince saat uygulaması arka planda uyandırılır (alarm, geri sayım komplikasyonları)
+            .backgroundTask(.watchConnectivity) {
+                PhonePlace.shared.activate()
+                for _ in 0..<20 where WCSession.default.hasContentPending { try? await Task.sleep(for: .milliseconds(500)) }
+            }
     }
 }
 

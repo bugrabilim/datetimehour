@@ -171,5 +171,15 @@
     <string name="watch_tap">চাপুন</string>
     <string name="desk_pomoDone">কাজের সেশন শেষ — এখন বিরতির সময়।</string>
     <string name="desk_breakDone">বিরতি শেষ।</string>
+    <string name="watch_clockWeather_name">সময়, তারিখ ও আবহাওয়া</string>
+    <string name="watch_clockWeather_desc">সময়, আজকের তারিখ ও নির্বাচিত জায়গার আবহাওয়া।</string>
+    <string name="watch_date_name">তারিখ ও দিন</string>
+    <string name="watch_date_desc">আজকের তারিখ ও সপ্তাহের দিন।</string>
+    <string name="watch_alarm_name">পরবর্তী অ্যালার্ম</string>
+    <string name="watch_alarm_desc">ফোনে এই অ্যাপ দিয়ে সেট করা অ্যালার্মগুলোর পরেরটি।</string>
+    <string name="watch_alarm_none">কোনো অ্যালার্ম নেই</string>
+    <string name="watch_countdown_name">কাউন্টডাউন</string>
+    <string name="watch_countdown_desc">ফোন থেকে আপনার সবচেয়ে কাছের কাউন্টডাউন।</string>
+    <string name="watch_countdown_none">কোনো কাউন্টডাউন নেই</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

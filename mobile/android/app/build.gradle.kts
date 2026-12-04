@@ -88,6 +88,7 @@ dependencies {
     implementation(libs.code.scanner)
     implementation(libs.image.labeling)
     implementation(libs.play.location)
+    implementation(libs.play.wearable)
     implementation(libs.health.connect)
     implementation(libs.zxing.core)
     debugImplementation(libs.compose.ui.tooling)

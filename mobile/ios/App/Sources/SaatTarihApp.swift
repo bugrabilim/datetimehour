@@ -65,6 +65,7 @@ struct SaatTarihApp: App {
                 LiveActivities.sync()
                 Task { await LiveActivities.refreshWeather() }
                 Self.publishWidgetSky()
+                WatchSync.shared.refresh() // saat: sıradaki alarm ve geri sayım (geçenler düşer)
             } else if phase == .background {
                 BackgroundRefresh.schedule()
                 Self.publishWidgetSky()

@@ -171,5 +171,15 @@
     <string name="watch_tap">Tap</string>
     <string name="desk_pomoDone">Work session done — time for a break.</string>
     <string name="desk_breakDone">Break is over.</string>
+    <string name="watch_clockWeather_name">Time, date &amp; weather</string>
+    <string name="watch_clockWeather_desc">The time, today\'s date and the weather for your place.</string>
+    <string name="watch_date_name">Date and day</string>
+    <string name="watch_date_desc">Today\'s date and the day of the week.</string>
+    <string name="watch_alarm_name">Next alarm</string>
+    <string name="watch_alarm_desc">The next of the alarms you set with this app on your phone.</string>
+    <string name="watch_alarm_none">No alarm</string>
+    <string name="watch_countdown_name">Countdown</string>
+    <string name="watch_countdown_desc">Your nearest countdown from your phone.</string>
+    <string name="watch_countdown_none">No countdown</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

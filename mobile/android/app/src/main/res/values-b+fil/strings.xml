@@ -4338,5 +4338,15 @@
     <string name="notify_cat_hourly_speakNoteAndroid">Sinasabi sa boses ng telepono; walang sinasabi kapag naka-silent o vibrate ang telepono. Ang panahon ay forecast para sa oras na iyon (Open-Meteo).</string>
     <string name="notify_n_hourlyWeather">%1$s, %2$s</string>
     <string name="notify_spoken_hourlyWeather">%1$s. %2$s.</string>
+    <string name="watch_clockWeather_name">Oras, petsa at panahon</string>
+    <string name="watch_clockWeather_desc">Ang oras, petsa ngayon at panahon sa napiling lugar.</string>
+    <string name="watch_date_name">Petsa at araw</string>
+    <string name="watch_date_desc">Ang petsa ngayon at araw ng linggo.</string>
+    <string name="watch_alarm_name">Susunod na alarm</string>
+    <string name="watch_alarm_desc">Ang susunod sa mga alarm na itinakda mo sa app na ito sa telepono.</string>
+    <string name="watch_alarm_none">Walang alarm</string>
+    <string name="watch_countdown_name">Countdown</string>
+    <string name="watch_countdown_desc">Ang pinakamalapit mong countdown mula sa telepono.</string>
+    <string name="watch_countdown_none">Walang countdown</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

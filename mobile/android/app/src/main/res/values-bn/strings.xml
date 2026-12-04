@@ -4338,5 +4338,15 @@
     <string name="notify_cat_hourly_speakNoteAndroid">ফোনের কণ্ঠে বলা হয়; ফোন নীরব বা ভাইব্রেশনে থাকলে কিছু বলা হয় না। আবহাওয়া হলো সেই ঘণ্টার পূর্বাভাস (Open-Meteo)।</string>
     <string name="notify_n_hourlyWeather">%1$s, %2$s</string>
     <string name="notify_spoken_hourlyWeather">%1$s। %2$s।</string>
+    <string name="watch_clockWeather_name">সময়, তারিখ ও আবহাওয়া</string>
+    <string name="watch_clockWeather_desc">সময়, আজকের তারিখ ও নির্বাচিত জায়গার আবহাওয়া।</string>
+    <string name="watch_date_name">তারিখ ও দিন</string>
+    <string name="watch_date_desc">আজকের তারিখ ও সপ্তাহের দিন।</string>
+    <string name="watch_alarm_name">পরবর্তী অ্যালার্ম</string>
+    <string name="watch_alarm_desc">ফোনে এই অ্যাপ দিয়ে সেট করা অ্যালার্মগুলোর পরেরটি।</string>
+    <string name="watch_alarm_none">কোনো অ্যালার্ম নেই</string>
+    <string name="watch_countdown_name">কাউন্টডাউন</string>
+    <string name="watch_countdown_desc">ফোন থেকে আপনার সবচেয়ে কাছের কাউন্টডাউন।</string>
+    <string name="watch_countdown_none">কোনো কাউন্টডাউন নেই</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

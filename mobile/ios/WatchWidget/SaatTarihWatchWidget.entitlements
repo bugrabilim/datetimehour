@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- Apple Watch yetkileri. App Group (4 Aralık 2026): iPhone'dan gelen sıradaki alarmlar ve geri sayımlar saat uygulamasından
+     komplikasyonlara bu grupla geçer (Watch/Sources/PhoneShared.swift). TestFlight iş akışı bu dosyayla geçici imzalar. -->
+<dict>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.tr.bumba.time</string>
+	</array>
+</dict>
+</plist>

@@ -171,5 +171,15 @@
     <string name="watch_tap">แตะ</string>
     <string name="desk_pomoDone">ทำงานเสร็จแล้ว ได้เวลาพัก</string>
     <string name="desk_breakDone">หมดเวลาพัก</string>
+    <string name="watch_clockWeather_name">เวลา วันที่ และอากาศ</string>
+    <string name="watch_clockWeather_desc">เวลา วันที่วันนี้ และอากาศของสถานที่ที่เลือก</string>
+    <string name="watch_date_name">วันที่และวัน</string>
+    <string name="watch_date_desc">วันที่วันนี้และวันในสัปดาห์</string>
+    <string name="watch_alarm_name">นาฬิกาปลุกถัดไป</string>
+    <string name="watch_alarm_desc">นาฬิกาปลุกถัดไปที่คุณตั้งด้วยแอปนี้บนโทรศัพท์</string>
+    <string name="watch_alarm_none">ไม่มีนาฬิกาปลุก</string>
+    <string name="watch_countdown_name">นับถอยหลัง</string>
+    <string name="watch_countdown_desc">การนับถอยหลังที่ใกล้ที่สุดจากโทรศัพท์ของคุณ</string>
+    <string name="watch_countdown_none">ไม่มีการนับถอยหลัง</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

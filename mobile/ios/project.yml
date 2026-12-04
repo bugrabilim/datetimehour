@@ -212,6 +212,7 @@ targets:
       base:
         PRODUCT_NAME: SaatTarihWatch
         PRODUCT_BUNDLE_IDENTIFIER: tr.bumba.time.watchkitapp
+        CODE_SIGN_ENTITLEMENTS: Watch/SaatTarihWatch.entitlements
         DEVELOPMENT_TEAM: 3J9XN2P93D
         CODE_SIGN_STYLE: Automatic
         SWIFT_VERSION: "5.0"
@@ -220,7 +221,8 @@ targets:
         SKIP_INSTALL: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
-  # Apple Watch komplikasyonları (WidgetKit): sıradaki vakit ve hicri tarih
+  # Apple Watch komplikasyonları (WidgetKit): sıradaki vakit, hicri tarih, hava, Ay, saat + tarih + hava, tarih ve gün,
+  # sıradaki alarm ve geri sayım (son ikisi iPhone'dan App Group ile)
   SaatTarihWatchWidget:
     type: app-extension
     platform: watchOS
@@ -228,6 +230,7 @@ targets:
     sources:
       - path: WatchWidget/Sources
       - path: Widget/Sources/ProvinceIntent.swift
+      - path: Watch/Sources/PhoneShared.swift
       - path: App/Sources/Province.swift
       - path: App/Sources/Schedule.swift
       - path: App/Sources/Location.swift
@@ -254,6 +257,7 @@ targets:
       base:
         PRODUCT_NAME: SaatTarihWatchWidget
         PRODUCT_BUNDLE_IDENTIFIER: tr.bumba.time.watchkitapp.widget
+        CODE_SIGN_ENTITLEMENTS: WatchWidget/SaatTarihWatchWidget.entitlements
         DEVELOPMENT_TEAM: 3J9XN2P93D
         CODE_SIGN_STYLE: Automatic
         SWIFT_VERSION: "5.0"

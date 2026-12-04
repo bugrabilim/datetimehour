@@ -4338,5 +4338,15 @@
     <string name="notify_cat_hourly_speakNoteAndroid">端末の音声で読み上げます。マナーモードやバイブ中は読み上げません。天気はその時刻の予報です（Open-Meteo）。</string>
     <string name="notify_n_hourlyWeather">%1$s、%2$s</string>
     <string name="notify_spoken_hourlyWeather">%1$s。%2$s。</string>
+    <string name="watch_clockWeather_name">時刻・日付・天気</string>
+    <string name="watch_clockWeather_desc">時刻、今日の日付、選んだ場所の天気。</string>
+    <string name="watch_date_name">日付と曜日</string>
+    <string name="watch_date_desc">今日の日付と曜日。</string>
+    <string name="watch_alarm_name">次のアラーム</string>
+    <string name="watch_alarm_desc">スマートフォンでこのアプリに設定したアラームのうち次のもの。</string>
+    <string name="watch_alarm_none">アラームなし</string>
+    <string name="watch_countdown_name">カウントダウン</string>
+    <string name="watch_countdown_desc">スマートフォンのカウントダウンのうち一番近いもの。</string>
+    <string name="watch_countdown_none">カウントダウンなし</string>
     <string name="app_name">時刻と日付</string>
 </resources>

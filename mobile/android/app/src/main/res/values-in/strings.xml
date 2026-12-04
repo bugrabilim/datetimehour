@@ -4338,5 +4338,15 @@
     <string name="notify_cat_hourly_speakNoteAndroid">Diucapkan dengan suara ponsel; tidak ada yang diucapkan saat ponsel senyap atau bergetar. Cuaca adalah prakiraan untuk jam tersebut (Open-Meteo).</string>
     <string name="notify_n_hourlyWeather">%1$s, %2$s</string>
     <string name="notify_spoken_hourlyWeather">%1$s. %2$s.</string>
+    <string name="watch_clockWeather_name">Jam, tanggal &amp; cuaca</string>
+    <string name="watch_clockWeather_desc">Jam, tanggal hari ini, dan cuaca di tempat Anda.</string>
+    <string name="watch_date_name">Tanggal &amp; hari</string>
+    <string name="watch_date_desc">Tanggal hari ini dan hari dalam seminggu.</string>
+    <string name="watch_alarm_name">Alarm berikutnya</string>
+    <string name="watch_alarm_desc">Alarm berikutnya yang Anda pasang dengan aplikasi ini di ponsel.</string>
+    <string name="watch_alarm_none">Tidak ada alarm</string>
+    <string name="watch_countdown_name">Hitung mundur</string>
+    <string name="watch_countdown_desc">Hitung mundur terdekat dari ponsel Anda.</string>
+    <string name="watch_countdown_none">Tidak ada hitung mundur</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

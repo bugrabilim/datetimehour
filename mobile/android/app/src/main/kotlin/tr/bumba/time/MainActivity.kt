@@ -101,6 +101,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         BadgeStore.appOpened()
+        WearSync.push() // saat komplikasyonları (sıradaki alarm, geri sayım)
         // Girişliyse kayıtlar ve rozetler hesapla eşitlenir (madde 7 ve 13; sahibin kararı S1)
         if (Account.signedIn) lifecycleScopeLaunchSync()
         AccentPalette.initDynamic(this) // duvar kâğıdı değişmiş olabilir (Material You)

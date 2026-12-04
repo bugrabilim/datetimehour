@@ -4338,5 +4338,15 @@
     <string name="notify_cat_hourly_speakNoteAndroid">يُنطق بصوت الهاتف، ولا يُنطق شيء والهاتف صامت أو على الاهتزاز. الطقس هو توقع تلك الساعة (Open-Meteo).</string>
     <string name="notify_n_hourlyWeather">%1$s، %2$s</string>
     <string name="notify_spoken_hourlyWeather">%1$s. %2$s.</string>
+    <string name="watch_clockWeather_name">الوقت والتاريخ والطقس</string>
+    <string name="watch_clockWeather_desc">الوقت وتاريخ اليوم وطقس المكان المختار.</string>
+    <string name="watch_date_name">التاريخ واليوم</string>
+    <string name="watch_date_desc">تاريخ اليوم ويوم الأسبوع.</string>
+    <string name="watch_alarm_name">المنبه التالي</string>
+    <string name="watch_alarm_desc">التالي من المنبهات التي ضبطتها بهذا التطبيق على هاتفك.</string>
+    <string name="watch_alarm_none">لا منبه</string>
+    <string name="watch_countdown_name">العد التنازلي</string>
+    <string name="watch_countdown_desc">أقرب عدّ تنازلي لديك من هاتفك.</string>
+    <string name="watch_countdown_none">لا عدّ تنازلي</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

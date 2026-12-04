@@ -138,6 +138,7 @@ data class CountdownItem(
 
         fun save(items: List<CountdownItem>) {
             Prefs.store.edit().putString(KEY, JSONArray(items.map { it.toJson() }).toString()).apply()
+            WearSync.push()
         }
 
         /** En yakın gelecek hedef (widget) */

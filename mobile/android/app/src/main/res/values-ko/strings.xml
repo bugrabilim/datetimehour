@@ -4338,5 +4338,15 @@
     <string name="notify_cat_hourly_speakNoteAndroid">휴대폰 음성으로 읽어 줍니다. 무음 또는 진동 모드에서는 읽지 않습니다. 날씨는 그 시각의 예보입니다(Open-Meteo).</string>
     <string name="notify_n_hourlyWeather">%1$s, %2$s</string>
     <string name="notify_spoken_hourlyWeather">%1$s. %2$s.</string>
+    <string name="watch_clockWeather_name">시간, 날짜, 날씨</string>
+    <string name="watch_clockWeather_desc">시간, 오늘 날짜, 선택한 장소의 날씨.</string>
+    <string name="watch_date_name">날짜와 요일</string>
+    <string name="watch_date_desc">오늘 날짜와 요일.</string>
+    <string name="watch_alarm_name">다음 알람</string>
+    <string name="watch_alarm_desc">휴대폰에서 이 앱으로 설정한 알람 중 다음 알람.</string>
+    <string name="watch_alarm_none">알람 없음</string>
+    <string name="watch_countdown_name">카운트다운</string>
+    <string name="watch_countdown_desc">휴대폰에 있는 가장 가까운 카운트다운.</string>
+    <string name="watch_countdown_none">카운트다운 없음</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

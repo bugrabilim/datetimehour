@@ -4338,5 +4338,15 @@
     <string name="notify_cat_hourly_speakNoteAndroid">Annoncé avec la voix du téléphone ; rien n\'est annoncé en mode silencieux ou vibreur. La météo est la prévision pour cette heure (Open-Meteo).</string>
     <string name="notify_n_hourlyWeather">%1$s, %2$s</string>
     <string name="notify_spoken_hourlyWeather">%1$s. %2$s.</string>
+    <string name="watch_clockWeather_name">Heure, date et météo</string>
+    <string name="watch_clockWeather_desc">L\'heure, la date du jour et la météo de votre lieu.</string>
+    <string name="watch_date_name">Date et jour</string>
+    <string name="watch_date_desc">La date du jour et le jour de la semaine.</string>
+    <string name="watch_alarm_name">Prochaine alarme</string>
+    <string name="watch_alarm_desc">La prochaine des alarmes réglées avec cette appli sur votre téléphone.</string>
+    <string name="watch_alarm_none">Aucune alarme</string>
+    <string name="watch_countdown_name">Compte à rebours</string>
+    <string name="watch_countdown_desc">Votre compte à rebours le plus proche, depuis le téléphone.</string>
+    <string name="watch_countdown_none">Aucun compte à rebours</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

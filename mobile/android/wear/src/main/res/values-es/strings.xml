@@ -171,5 +171,15 @@
     <string name="watch_tap">Toque</string>
     <string name="desk_pomoDone">Sesión de trabajo terminada: es hora de descansar.</string>
     <string name="desk_breakDone">Se acabó la pausa.</string>
+    <string name="watch_clockWeather_name">Hora, fecha y tiempo</string>
+    <string name="watch_clockWeather_desc">La hora, la fecha de hoy y el tiempo de su lugar.</string>
+    <string name="watch_date_name">Fecha y día</string>
+    <string name="watch_date_desc">La fecha de hoy y el día de la semana.</string>
+    <string name="watch_alarm_name">Próxima alarma</string>
+    <string name="watch_alarm_desc">La próxima de las alarmas que puso con esta app en el teléfono.</string>
+    <string name="watch_alarm_none">Sin alarma</string>
+    <string name="watch_countdown_name">Cuenta atrás</string>
+    <string name="watch_countdown_desc">Su cuenta atrás más cercana, desde el teléfono.</string>
+    <string name="watch_countdown_none">Sin cuenta atrás</string>
     <string name="app_name">Hora y Fecha</string>
 </resources>

@@ -455,6 +455,7 @@ object AlarmScheduler {
         Prefs.store.edit().putStringSet("alarms.scheduled", items.filter { it.enabled }.map { it.id }.toSet()).apply()
         AlarmPre.sync(c, items, known)
         PreAlarm.sync(c, items, known)
+        WearSync.push()
     }
 
     /** Tek seferlik çalma (zamanlayıcı, pomodoro, erteleme) */

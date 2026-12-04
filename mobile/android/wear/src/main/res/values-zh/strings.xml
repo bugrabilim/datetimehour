@@ -171,5 +171,15 @@
     <string name="watch_tap">轻点</string>
     <string name="desk_pomoDone">工作结束，该休息了。</string>
     <string name="desk_breakDone">休息结束。</string>
+    <string name="watch_clockWeather_name">时间、日期和天气</string>
+    <string name="watch_clockWeather_desc">时间、今天的日期和所选地点的天气。</string>
+    <string name="watch_date_name">日期和星期</string>
+    <string name="watch_date_desc">今天的日期和星期几。</string>
+    <string name="watch_alarm_name">下一个闹钟</string>
+    <string name="watch_alarm_desc">您在手机上用本应用设置的下一个闹钟。</string>
+    <string name="watch_alarm_none">没有闹钟</string>
+    <string name="watch_countdown_name">倒计时</string>
+    <string name="watch_countdown_desc">手机上离现在最近的倒计时。</string>
+    <string name="watch_countdown_none">没有倒计时</string>
     <string name="app_name">时间与日期</string>
 </resources>
