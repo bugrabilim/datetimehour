@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       islem:
-        description: "durum: yalnız oku · yeniden-gonder: reddedilen öğeyi çözüldü işaretle ve yeniden incelemeye yolla · urun-sayfalari: özel ürün sayfalarını oku · urun-sayfalari-gonder: taslak sayfaları incelemeye gönder (sahibin onayıyla)"
+        description: "durum: yalnız oku · yeniden-gonder: reddedilen öğeyi çözüldü işaretle ve yeniden incelemeye yolla · urun-sayfalari: özel ürün sayfalarını oku · urun-sayfalari-gonder: taslak sayfaları incelemeye gönder (sahibin onayıyla) · uyelik-beyan: 1.1 taslağında yaş beyanı ve inceleme notu (gönderilmez)"
         type: choice
-        options: [durum, yeniden-gonder, urun-sayfalari, urun-sayfalari-gonder]
+        options: [durum, yeniden-gonder, urun-sayfalari, urun-sayfalari-gonder, uyelik-beyan]
         default: durum
 
 permissions:

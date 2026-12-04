@@ -158,6 +158,62 @@ def resubmit(aid):
         print(f"Gönderim {s['id']} yeniden incelemeye yollandı: state={r['data']['attributes'].get('state')}")
 
 
+def membership_declarations(aid, version="1.1"):
+    """Üyelik aşama 2 (halkalar, gruplar) için 1.1'in App Store bilgileri: sürüm taslağı yoksa açılır (gönderilmez),
+    yeni uygulama bilgisinin yaş beyanında Kullanıcı içeriği evet, Mesajlaşma ve sohbet hayır yazılır ve İnceleme
+    notu APP_REVIEW_NOTES.md'den girilir. İletişim bilgileri 1.0'dan kopyalanır, ekrana yazılmaz. Deneme hesabı ve
+    Uygulama Gizliliği App Store Connect'in web sayfasında elle girilir (API anahtarıyla yazılamaz, sır depoya girmez)."""
+    import time
+    print(f"--- Üyelik beyanları ({version}) ---")
+    vs = call("GET", f"/apps/{aid}/appStoreVersions?filter[platform]=IOS&limit=10")["data"]
+    ver = next((v for v in vs if v["attributes"].get("versionString") == version), None)
+    if ver is None:
+        ver = call("POST", "/appStoreVersions", {"data": {"type": "appStoreVersions",
+            "attributes": {"versionString": version, "platform": "IOS", "releaseType": "AFTER_APPROVAL"},
+            "relationships": {"app": {"data": {"type": "apps", "id": aid}}}}})["data"]
+        print(f"Sürüm {version} taslağı açıldı ({ver['id']}); incelemeye gönderilmedi")
+    else:
+        print(f"Sürüm {version} zaten var: {ver['attributes'].get('appStoreState')}")
+    info = None
+    for _ in range(10):
+        infos = call("GET", f"/apps/{aid}/appInfos?limit=10")["data"]
+        info = next((i for i in infos if (i["attributes"].get("state") or "") not in
+                     ("READY_FOR_DISTRIBUTION", "REPLACED_WITH_NEW_INFO")), None)
+        if info:
+            break
+        time.sleep(3)
+    if not info:
+        sys.exit("Düzenlenebilir uygulama bilgisi bulunamadı")
+    decl = call("GET", f"/appInfos/{info['id']}/ageRatingDeclaration")["data"]
+    call("PATCH", f"/ageRatingDeclarations/{decl['id']}", {"data": {"type": "ageRatingDeclarations",
+         "id": decl["id"], "attributes": {"userGeneratedContent": True, "messagingAndChat": False}}})
+    print(f"Yaş beyanı ({info['id']}): userGeneratedContent=True, messagingAndChat=False")
+    here = os.path.dirname(os.path.abspath(__file__))
+    notes = open(os.path.join(here, "..", "APP_REVIEW_NOTES.md"), encoding="utf-8").read().split("\n---\n", 1)[1].strip()
+    if len(notes) > 4000:
+        sys.exit(f"İnceleme notu {len(notes)} karakter, 4000'i aşıyor")
+    contact = {}
+    old = next((v for v in vs if v["attributes"].get("versionString") != version
+                and v["attributes"].get("appStoreState") == "READY_FOR_SALE"), None)
+    if old:
+        d = call("GET", f"/appStoreVersions/{old['id']}/appStoreReviewDetail").get("data") or {}
+        contact = {k: v for k, v in (d.get("attributes") or {}).items()
+                   if k in ("contactFirstName", "contactLastName", "contactPhone", "contactEmail") and v}
+    cur = call("GET", f"/appStoreVersions/{ver['id']}/appStoreReviewDetail").get("data")
+    attrs = {"notes": notes}
+    if cur:
+        have = cur.get("attributes") or {}
+        attrs.update({k: v for k, v in contact.items() if not have.get(k)})
+        call("PATCH", f"/appStoreReviewDetails/{cur['id']}",
+             {"data": {"type": "appStoreReviewDetails", "id": cur["id"], "attributes": attrs}})
+    else:
+        attrs.update(contact)
+        call("POST", "/appStoreReviewDetails", {"data": {"type": "appStoreReviewDetails", "attributes": attrs,
+             "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver["id"]}}}}})
+    print(f"İnceleme notu yazıldı ({len(notes)} karakter); iletişim alanı kopyalandı: {len(contact)}/4")
+    print("Elle kalanlar: deneme hesabı (Sign-In Information) ve Uygulama Gizliliği")
+
+
 if __name__ == "__main__":
     action = sys.argv[1] if len(sys.argv) > 1 else "durum"
     aid = app_id()
@@ -165,6 +221,9 @@ if __name__ == "__main__":
     print(f"Uygulama Apple kimliği: {aid} · https://apps.apple.com/app/id{aid}")
     if action == "yeniden-gonder":
         resubmit(aid)
+        print("--- güncel durum ---")
+    if action == "uyelik-beyan":
+        membership_declarations(aid)
         print("--- güncel durum ---")
     status(aid)
     age_rating(aid)
