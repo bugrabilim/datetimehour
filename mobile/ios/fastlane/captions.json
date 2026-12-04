@@ -1,5 +1,5 @@
 {
-  "_not": "Mağaza görsellerinin başlıkları (2. analiz #33, 3 Kasım 2026; 9 Kasım 2026'da ülkeye göre vitrin). Anahtar: ekran (dosya adındaki NN- ve ipad- önekinden sonrası), dil: [başlık, alt satır]. frame-screenshots.mjs kullanır; fastlane klasörünün başlık dili oradaki LANG tablosunda (en-GB, en-AU, en-CA → en; fr-CA → fr; es-MX → es; pt-PT → pt; ur-PK → ur; bn-BD → bn). Müslüman vitrini dilleri (tr, ar, id, ms, ur) saat ve takvim başlığında vakitleri ve dini günleri anar; diğer diller nötrdür (store-screenshots.sh'taki görsel içeriğiyle aynı). Rakamlar her dilde Latin. Özel ürün sayfalarının ekranları (kadranlar, widgetlar, planlayici, panchang, takvimler, kopru; 15 Kasım 2026) şimdilik tr, en, de, ar'da (custom-pages.json).",
+  "_not": "Mağaza görsellerinin başlıkları (2. analiz #33, 3 Kasım 2026; 9 Kasım 2026'da ülkeye göre vitrin). Anahtar: ekran (dosya adındaki NN- ve ipad- önekinden sonrası), dil: [başlık, alt satır]. frame-screenshots.mjs kullanır; fastlane klasörünün başlık dili oradaki LANG tablosunda (en-GB, en-AU, en-CA → en; fr-CA → fr; es-MX → es; pt-PT → pt; ur-PK → ur; bn-BD → bn). Müslüman vitrini dilleri (tr, ar, id, ms, ur) saat ve takvim başlığında vakitleri ve dini günleri anar; diğer diller nötrdür (store-screenshots.sh'taki görsel içeriğiyle aynı). Rakamlar her dilde Latin. Özel ürün sayfalarının ekranları (kadranlar, widgetlar, planlayici, panchang, takvimler, kopru; 15 Kasım 2026) şimdilik tr, en, de, ar'da (custom-pages.json). \"soz\" (4 Aralık 2026, patronun isteği): her görsel setinin başındaki söz sayfası (00-soz / ipad-00-soz; Play için --play): beş satır, büyük alt satır, küçük alt satır; az, fa ve fil yalnız Play için.",
   "saat": {
     "tr": ["Saat, tarih ve vakit", "21 saat modeli, tam ekran ve gece modu"],
     "en": ["Clock and date at a glance", "21 clock styles, 25 dials and widgets"],
@@ -195,5 +195,28 @@
     "en": ["Long weekend planner", "The longest break for the fewest days off"],
     "de": ["Brückentage-Planer", "Die längste Auszeit mit den wenigsten Urlaubstagen"],
     "ar": ["مخطط العطلات الطويلة", "أطول عطلة بأقل أيام إجازة"]
+  },
+  "soz": {
+    "tr": ["REKLAM YOK", "ÜCRET YOK", "ÜYELİK ŞART DEĞİL", "ÇEREZ YOK", "TAKİP YOK", "TAMAMEN ÜCRETSİZ", "Halka hizmet"],
+    "en": ["NO ADS", "NO FEES", "NO SIGN-UP NEEDED", "NO COOKIES", "NO TRACKING", "COMPLETELY FREE", "A public service"],
+    "de": ["KEINE WERBUNG", "KEINE KOSTEN", "KEIN KONTO NÖTIG", "KEINE COOKIES", "KEIN TRACKING", "KOMPLETT KOSTENLOS", "Ein Dienst für alle"],
+    "ar": ["بلا إعلانات", "بلا رسوم", "التسجيل غير مطلوب", "بلا ملفات كوكيز", "بلا تتبّع", "مجاني بالكامل", "خدمة عامة"],
+    "fr": ["SANS PUBLICITÉ", "SANS FRAIS", "SANS INSCRIPTION OBLIGATOIRE", "SANS COOKIES", "SANS PISTAGE", "ENTIÈREMENT GRATUIT", "Un service pour tous"],
+    "ru": ["БЕЗ РЕКЛАМЫ", "БЕЗ ОПЛАТЫ", "РЕГИСТРАЦИЯ НЕ НУЖНА", "БЕЗ COOKIE", "БЕЗ ОТСЛЕЖИВАНИЯ", "ПОЛНОСТЬЮ БЕСПЛАТНО", "Для общего блага"],
+    "id": ["TANPA IKLAN", "TANPA BIAYA", "TIDAK WAJIB DAFTAR", "TANPA COOKIE", "TANPA PELACAKAN", "SEPENUHNYA GRATIS", "Layanan untuk publik"],
+    "ja": ["広告なし", "料金なし", "会員登録不要", "Cookieなし", "トラッキングなし", "完全無料", "みんなのためのサービス"],
+    "ko": ["광고 없음", "요금 없음", "회원가입 필요 없음", "쿠키 없음", "추적 없음", "완전 무료", "모두를 위한 공공 서비스"],
+    "zh": ["无广告", "无费用", "无需注册", "无 Cookie", "无追踪", "完全免费", "公益服务"],
+    "zh-Hant": ["無廣告", "無費用", "無需註冊", "無 Cookie", "無追蹤", "完全免費", "公益服務"],
+    "th": ["ไม่มีโฆษณา", "ไม่มีค่าใช้จ่าย", "ไม่ต้องสมัครสมาชิก", "ไม่มีคุกกี้", "ไม่มีการติดตาม", "ฟรีทั้งหมด", "บริการเพื่อสาธารณะ"],
+    "es": ["SIN ANUNCIOS", "SIN COSTE", "SIN REGISTRO OBLIGATORIO", "SIN COOKIES", "SIN RASTREO", "TOTALMENTE GRATIS", "Un servicio para todos"],
+    "pt": ["SEM ANÚNCIOS", "SEM CUSTO", "SEM CADASTRO OBRIGATÓRIO", "SEM COOKIES", "SEM RASTREAMENTO", "TOTALMENTE GRATUITO", "Um serviço para todos"],
+    "hi": ["कोई विज्ञापन नहीं", "कोई शुल्क नहीं", "सदस्यता ज़रूरी नहीं", "कोई कुकी नहीं", "कोई ट्रैकिंग नहीं", "पूरी तरह मुफ़्त", "जनसेवा"],
+    "ms": ["TIADA IKLAN", "TIADA BAYARAN", "TIDAK PERLU DAFTAR", "TIADA KUKI", "TIADA PENJEJAKAN", "PERCUMA SEPENUHNYA", "Perkhidmatan untuk semua"],
+    "ur": ["کوئی اشتہار نہیں", "کوئی فیس نہیں", "رکنیت ضروری نہیں", "کوئی کوکی نہیں", "کوئی ٹریکنگ نہیں", "مکمل طور پر مفت", "عوامی خدمت"],
+    "bn": ["কোনো বিজ্ঞাপন নেই", "কোনো খরচ নেই", "সদস্যপদ বাধ্যতামূলক নয়", "কোনো কুকি নেই", "কোনো ট্র্যাকিং নেই", "সম্পূর্ণ বিনামূল্যে", "জনসেবা"],
+    "az": ["REKLAM YOXDUR", "ÖDƏNİŞ YOXDUR", "ÜZVLÜK ŞƏRT DEYİL", "KUKİ YOXDUR", "İZLƏMƏ YOXDUR", "TAMAMİLƏ PULSUZ", "İctimai xidmət"],
+    "fa": ["بدون تبلیغات", "بدون هزینه", "عضویت لازم نیست", "بدون کوکی", "بدون ردیابی", "کاملاً رایگان", "خدمتی همگانی"],
+    "fil": ["WALANG ADS", "WALANG BAYAD", "HINDI KAILANGANG MAG-SIGN UP", "WALANG COOKIES", "WALANG TRACKING", "LIBRENG-LIBRE", "Serbisyo para sa lahat"]
   }
 }

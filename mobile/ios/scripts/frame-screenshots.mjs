@@ -6,13 +6,18 @@
 //
 // Kullanım: node frame-screenshots.mjs <ham klasör> <çıktı klasörü>
 //   Klasör yapısı: <dil>/NN-ad.png, <dil>/ipad-NN-ad.png (store-screenshots.sh çıktısı). Başlıklar fastlane/captions.json.
+//   Her klasörün başına söz sayfası da yazılır (00-soz.png, iPad'de ipad-00-soz.png; 4 Aralık 2026, patronun isteği: reklam,
+//   ücret, zorunlu üyelik, çerez, takip yok; tamamen ücretsiz, halka hizmet). Metinler captions.json "soz".
+// Google Play: node frame-screenshots.mjs --play <çıktı klasörü>  →  <Play dili>/images/{phoneScreenshots,sevenInchScreenshots,
+//   tenInchScreenshots}/00-soz.png (fastlane supply klasör yapısı; Play Console'a elle de yüklenebilir).
 // Tarayıcı: yerelde "playwright" (Chromium), CI'da (macOS) "playwright-core" + sistemdeki Google Chrome (PW_DIR, CHROME_PATH).
 import { readFileSync, readdirSync, mkdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { createRequire } from "node:module";
 
-const [IN, OUT] = process.argv.slice(2);
-if (!IN || !OUT) { console.error("Kullanım: frame-screenshots.mjs <ham klasör> <çıktı klasörü>"); process.exit(2); }
+const PLAY = process.argv[2] === "--play";
+const [IN, OUT] = PLAY ? [null, process.argv[3]] : process.argv.slice(2);
+if ((!PLAY && !IN) || !OUT) { console.error("Kullanım: frame-screenshots.mjs <ham klasör> <çıktı klasörü> | --play <çıktı klasörü>"); process.exit(2); }
 const HERE = dirname(new URL(import.meta.url).pathname);
 const CAPTIONS = JSON.parse(readFileSync(join(HERE, "../fastlane/captions.json"), "utf8"));
 // fastlane klasörü → başlık dili (captions.json'daki dil). Bölgesel sürümler ana dilin başlığını kullanır; Malayca (ms),
@@ -22,6 +27,14 @@ const LANG = {
   ru: "ru", id: "id", ja: "ja", ko: "ko", "zh-Hans": "zh", "zh-Hant": "zh-Hant", th: "th", "es-ES": "es", "es-MX": "es",
   "pt-BR": "pt", "pt-PT": "pt", hi: "hi", ms: "ms", "ur-PK": "ur", "bn-BD": "bn",
 };
+// Google Play dil klasörü (mobile/android/fastlane/metadata/android) → söz metninin dili
+const PLAY_LANG = {
+  ar: "ar", "az-AZ": "az", "bn-BD": "bn", "de-DE": "de", "en-GB": "en", "en-US": "en", "es-419": "es", "es-ES": "es", fa: "fa",
+  fil: "fil", "fr-FR": "fr", "hi-IN": "hi", id: "id", "ja-JP": "ja", "ko-KR": "ko", ms: "ms", "ms-MY": "ms", "pt-BR": "pt",
+  "ru-RU": "ru", th: "th", "tr-TR": "tr", ur: "ur", "zh-CN": "zh",
+};
+// Play görsel ölçüleri: telefon 9:16, 7 ve 10 inç tablet
+const PLAY_SIZES = { phoneScreenshots: [1080, 1920], sevenInchScreenshots: [1200, 1920], tenInchScreenshots: [1600, 2560] };
 const HTML_LANG = { zh: "zh-Hans", pt: "pt-BR" };
 const RTL = new Set(["ar", "ur", "fa"]);
 
@@ -98,6 +111,45 @@ function page({ w, h, img, lang, title, sub, kind }) {
   <body><header><h1>${esc(title)}</h1><p>${esc(sub)}</p></header><div class="stage">${scene}${device}</div><script>${fit}</script></body></html>`;
 }
 
+/** Söz sayfası: simge, beş onaylı satır, büyük ve küçük alt satır (captions.json "soz": [5 satır, büyük, küçük]) */
+const ICON = readFileSync(join(HERE, "../../../src/assets/favicon.svg"), "utf8").replace(/<\?xml[^>]*>/, "");
+function promisePage({ w, h, lang, t }) {
+  const base = Math.min(w, h * 0.5);
+  const dir = RTL.has(lang) ? "rtl" : "ltr";
+  const rows = t.slice(0, 5).map((r) => `<li><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#4E7A3A" stroke-width="3.2"
+    stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>${esc(r)}</span></li>`).join("");
+  const css = `
+  :root { --b: ${base}px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: ${w}px; height: ${h}px; overflow: hidden; }
+  body { font-family: ${fontsFor(lang)}; -webkit-font-smoothing: antialiased; color: #2B2520; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: calc(var(--b) * 0.11);
+    background: radial-gradient(120% 60% at 50% 0%, #fdf3df 0%, rgba(253,243,223,0) 60%), #f7f4ee; }
+  .icon svg { display: block; width: calc(var(--b) * 0.17); height: calc(var(--b) * 0.17); border-radius: 22%;
+    box-shadow: 0 calc(var(--b) * 0.012) calc(var(--b) * 0.04) rgba(120,80,30,.18); }
+  ul { list-style: none; width: min(${w}px - var(--b) * 0.16, var(--b) * 0.9); display: flex; flex-direction: column; gap: calc(var(--b) * 0.04); }
+  li { display: flex; align-items: center; gap: calc(var(--b) * 0.05); background: #FFFBF4; border-radius: calc(var(--b) * 0.045);
+    padding: calc(var(--b) * 0.042) calc(var(--b) * 0.05); font-size: calc(var(--b) * 0.068); line-height: 1.15; font-weight: 800;
+    letter-spacing: -0.01em; box-shadow: 0 calc(var(--b) * 0.008) calc(var(--b) * 0.03) rgba(120,80,30,.08); }
+  .ok { flex: none; width: calc(var(--b) * 0.085); height: calc(var(--b) * 0.085); border-radius: 50%; background: #E9F1E4;
+    display: grid; place-items: center; }
+  .ok svg { width: 58%; height: 58%; }
+  .foot { text-align: center; padding: 0 calc(var(--b) * 0.06); }
+  .foot b { display: block; font-size: calc(var(--b) * 0.082); line-height: 1.12; font-weight: 800; color: #9A3C0B; letter-spacing: -0.01em; }
+  .foot span { display: block; margin-top: calc(var(--b) * 0.022); font-size: calc(var(--b) * 0.05); font-weight: 500; color: #6b6458; }
+  `;
+  return `<!doctype html><html lang="${HTML_LANG[lang] || lang}" dir="${dir}"><head><meta charset="utf-8"><style>${css}</style></head>
+  <body><div class="icon">${ICON}</div><ul>${rows}</ul><div class="foot"><b>${esc(t[5])}</b><span>${esc(t[6])}</span></div></body></html>`;
+}
+async function renderPromise(path, w, h, lang) {
+  const t = CAPTIONS.soz?.[lang];
+  if (!t || t.length !== 7) throw new Error(`captions.json'da "soz.${lang}" yok ya da 7 öğe değil`);
+  await pg.setViewportSize({ width: w, height: h });
+  await pg.setContent(promisePage({ w, h, lang, t }), { waitUntil: "load" });
+  await pg.evaluate(() => document.fonts.ready);
+  await pg.screenshot({ path, type: "png" });
+}
+
 // Komodin sahnesi: telefon standın üstünde, alt kısmı komodinin üst yüzeyine oturur
 function nightCss(base) {
   return `
@@ -128,13 +180,31 @@ const browser = await pw.chromium.launch({ executablePath: chromePath() });
 const ctx = await browser.newContext({ deviceScaleFactor: 1 });
 const pg = await ctx.newPage();
 let n = 0;
-for (const folder of readdirSync(IN).sort()) {
+if (PLAY) {
+  for (const [folder, lang] of Object.entries(PLAY_LANG)) {
+    for (const [kind, [w, h]] of Object.entries(PLAY_SIZES)) {
+      const d = join(OUT, folder, "images", kind);
+      mkdirSync(d, { recursive: true });
+      await renderPromise(join(d, "00-soz.png"), w, h, lang);
+      n++;
+    }
+  }
+}
+for (const folder of PLAY ? [] : readdirSync(IN).sort()) {
   const dir = join(IN, folder);
   if (!statSync(dir).isDirectory()) continue;
   const lang = LANG[folder];
   if (!lang) { console.warn(`${folder}: başlık dili tanımlı değil, atlandı`); continue; }
   mkdirSync(join(OUT, folder), { recursive: true });
-  for (const file of readdirSync(dir).filter((f) => f.endsWith(".png")).sort()) {
+  const files = readdirSync(dir).filter((f) => f.endsWith(".png") && !/(^|-)00-soz\.png$/.test(f)).sort();
+  // Söz sayfası her setin ilk görseli: aynı klasördeki ilk telefon ve iPad görüntüsünün ölçüsüyle
+  for (const [first, name] of [[files.find((f) => !f.startsWith("ipad-")), "00-soz.png"], [files.find((f) => f.startsWith("ipad-")), "ipad-00-soz.png"]]) {
+    if (!first) continue;
+    const { w, h } = pngSize(join(dir, first));
+    await renderPromise(join(OUT, folder, name), w, h, lang);
+    n++;
+  }
+  for (const file of files) {
     const key = file.replace(/^ipad-/, "").replace(/^\d+-/, "").replace(/\.png$/, "");
     const cap = CAPTIONS[key]?.[lang];
     if (!cap) throw new Error(`${folder}/${file}: captions.json'da "${key}.${lang}" yok`);
