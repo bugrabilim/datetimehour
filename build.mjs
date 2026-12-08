@@ -851,6 +851,7 @@ function buildWorld(lang) {
     <p class="lead">${esc(tpl(w.lead, { n: WORLD_DEFAULT.length }))}</p>
     <noscript><p class="meta">${esc(t.ui.noscript)}</p></noscript>
     <div data-world="line"><ul class="tl-static">${rows}</ul></div>
+    <p class="meta world-dst-note">${esc(w.dstNote)}</p>
   </div>
 </section>`;
   const ld = [...baseLd(lang), webPageLd(lang, pagePath, w.title, w.description), breadcrumbLd(trail)];

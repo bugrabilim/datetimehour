@@ -323,7 +323,8 @@
     "reset": "Restaurar o padrão",
     "empty": "Nenhuma cidade selecionada.",
     "select": "Escolher…",
-    "done": "Pronto"
+    "done": "Pronto",
+    "dstNote": "As mudanças de horário de verão são aplicadas automaticamente."
   },
   "city": {
     "title": "Hora atual em {name} ({country}) | Saat Tarih",

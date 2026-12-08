@@ -284,7 +284,8 @@
     "reset": "Zurücksetzen",
     "empty": "Keine Stadt ausgewählt.",
     "select": "Auswählen …",
-    "done": "Fertig"
+    "done": "Fertig",
+    "dstNote": "Sommerzeitumstellungen werden automatisch berücksichtigt."
   },
   "city": {
     "title": "Aktuelle Uhrzeit in {name} ({country}) | Saat Tarih",

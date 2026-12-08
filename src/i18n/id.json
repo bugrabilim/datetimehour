@@ -257,7 +257,8 @@
     "reset": "Kembalikan ke bawaan",
     "empty": "Belum ada kota yang dipilih.",
     "select": "Pilih…",
-    "done": "Selesai"
+    "done": "Selesai",
+    "dstNote": "Perubahan waktu musim panas diterapkan secara otomatis."
   },
   "city": {
     "title": "Waktu Saat Ini di {name} ({country}) | Saat Tarih",

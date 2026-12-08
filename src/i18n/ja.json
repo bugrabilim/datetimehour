@@ -257,7 +257,8 @@
     "reset": "初期設定に戻す",
     "empty": "都市が選ばれていません。",
     "select": "選択…",
-    "done": "完了"
+    "done": "完了",
+    "dstNote": "夏時間の切り替えは自動で反映されます。"
   },
   "city": {
     "title": "{name}（{country}）の現在時刻 | Saat Tarih",

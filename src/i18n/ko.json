@@ -283,7 +283,8 @@
     "reset": "기본값으로 되돌리기",
     "empty": "선택한 도시가 없습니다.",
     "select": "선택…",
-    "done": "완료"
+    "done": "완료",
+    "dstNote": "서머타임 변경은 자동으로 반영됩니다."
   },
   "city": {
     "title": "{name}({country}) 현재 시간 | Saat Tarih",

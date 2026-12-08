@@ -283,7 +283,8 @@
     "reset": "恢复默认",
     "empty": "未选择城市。",
     "select": "选择…",
-    "done": "完成"
+    "done": "完成",
+    "dstNote": "夏令时的变化会自动应用。"
   },
   "city": {
     "title": "{name}（{country}）当前时间 | Saat Tarih",

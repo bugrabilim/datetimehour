@@ -257,7 +257,8 @@
     "reset": "Varsayılana dön",
     "empty": "Hiç şehir seçilmedi.",
     "select": "Seçin…",
-    "done": "Bitti"
+    "done": "Bitti",
+    "dstNote": "Yaz saati geçişleri otomatik hesaplanır."
   },
   "city": {
     "title": "{loc} Saat Kaç? {name} Yerel Saati | Saat Tarih",

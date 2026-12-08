@@ -323,7 +323,8 @@
     "reset": "Ibalik sa default",
     "empty": "Walang napiling lungsod.",
     "select": "Pumili…",
-    "done": "Tapos na"
+    "done": "Tapos na",
+    "dstNote": "Awtomatikong inilalapat ang pagbabago ng daylight saving."
   },
   "city": {
     "title": "Kasalukuyang Oras sa {name} ({country}) | Saat Tarih",

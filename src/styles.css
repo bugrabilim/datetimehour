@@ -1640,3 +1640,6 @@ html[dir="rtl"] .share-end .share-pop { transform: translateX(50%); }
   .title-row .share-btn { padding: 0; }
 }
 @media print { .share { display: none; } }
+
+/* Dünya saatleri: yaz saati notu görünür (8 Aralık 2026, patronun kararı, soru 85) */
+.world-dst-note { margin-top: 1rem; text-align: center; }

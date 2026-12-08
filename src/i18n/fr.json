@@ -284,7 +284,8 @@
     "reset": "Rétablir la liste par défaut",
     "empty": "Aucune ville choisie.",
     "select": "Choisir…",
-    "done": "Terminé"
+    "done": "Terminé",
+    "dstNote": "Les changements d’heure sont appliqués automatiquement."
   },
   "city": {
     "title": "Heure actuelle à {name} ({country}) | Saat Tarih",

@@ -257,7 +257,8 @@
     "reset": "Reset to default",
     "empty": "No cities selected.",
     "select": "Select…",
-    "done": "Done"
+    "done": "Done",
+    "dstNote": "Daylight saving changes are applied automatically."
   },
   "city": {
     "title": "Current Time in {name} ({country}) | Saat Tarih",

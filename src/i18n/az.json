@@ -257,7 +257,8 @@
     "reset": "İlkin vəziyyətə qaytar",
     "empty": "Heç bir şəhər seçilməyib.",
     "select": "Seçin…",
-    "done": "Hazır"
+    "done": "Hazır",
+    "dstNote": "Yay vaxtına keçidlər avtomatik nəzərə alınır."
   },
   "city": {
     "title": "{name} ({country}): saat neçədir? | Saat Tarih",
