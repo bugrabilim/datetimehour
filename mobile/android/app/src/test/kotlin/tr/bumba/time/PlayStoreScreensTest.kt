@@ -51,6 +51,8 @@ class PlayStoreScreensTest {
         Prefs.saveAccent("amber")
         Prefs.saveUnits("metric")
         Prefs.saveProvince("istanbul")
+        // 12 saat yalnız ABD İngilizcesi, Filipince ve Hintçede (Robolectric'in öntanımı 12 saat)
+        Prefs.saveH12(q in listOf("en-rUS", "b+fil+PH", "hi-rIN"))
         Features.save(all)
     }
 
