@@ -331,3 +331,11 @@ değil, çerez yok, takip yok; tamamen ücretsiz, halka hizmet" (23 Play dilinde
 sevenInchScreenshots,tenInchScreenshots}/00-soz.png` (1080×1920, 1200×1920, 1600×2560). Play Console › Ana mağaza girişi'nde
 her dilde ilk görsel olarak yüklenir; diğer ekran görüntüleri arkasından gelir. "Üyelik yok" yazılmaz (üyelik isteğe bağlı,
 halkalar ve gruplar üyelik ister; patronun onayı "Üyelik şart değil").
+
+## 11. Mağaza ekran görüntüleri ve öne çıkan görsel (8 Aralık 2026, patronun kararı, soru 84: bütün diller)
+Her Play dilinde 8 telefon görseli (1080×1920: önce söz sayfası, sonra 7 ekran; App Store'daki sırayla, Vakitler'i başta
+soran dillerde Vakitler ikinci, diğerlerinde sonda) ve öne çıkan görsel (1024×500; simge, mağaza adı, söz satırları).
+Üretmek için: `./gradlew :app:testDebugUnitTest --tests '*PlayStoreScreensTest*' -Pplay.shots` (ham ekranlar
+`app/build/screens/play/<Play dili>/`), sonra `node mobile/ios/scripts/frame-screenshots.mjs --play-shots
+mobile/android/app/build/screens/play <çıktı>` → `<çıktı>/<Play dili>/images/{phoneScreenshots/*.png,featureGraphic.png}`.
+Görseller depoya girmez; Play Console › Ana mağaza girişi'nde her dilde elle yüklenir. Az, fa, fil başlıkları makine çevirisi.

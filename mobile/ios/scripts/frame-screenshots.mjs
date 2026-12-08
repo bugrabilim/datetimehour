@@ -64,7 +64,7 @@ const FONTS = `-apple-system, "SF Pro Display", "Helvetica Neue", "Geeza Pro", "
 const fontsFor = (lang) => (lang === "zh-Hant" ? FONTS.replace('"PingFang SC"', '"PingFang TC", "PingFang HK", "PingFang SC"') : FONTS);
 
 /** Bir görselin HTML'i. kind: "phone" | "tablet" | "night" */
-function page({ w, h, img, lang, title, sub, kind }) {
+function page({ w, h, img, lang, title, sub, kind, island = true }) {
   const base = Math.min(w, h * 0.46);
   const night = kind === "night";
   const tablet = kind === "tablet";
@@ -96,7 +96,7 @@ function page({ w, h, img, lang, title, sub, kind }) {
   .island { position: absolute; top: 1.25%; left: 50%; transform: translateX(-50%); width: 29%; border-radius: 99px; background: #000; }
   ${night ? nightCss(base) : ""}
   `;
-  const device = `<div class="device"><div class="screen"><img src="data:image/png;base64,${img.data.toString("base64")}" alt="">${tablet ? "" : '<div class="island"></div>'}</div></div>`;
+  const device = `<div class="device"><div class="screen"><img src="data:image/png;base64,${img.data.toString("base64")}" alt="">${tablet || !island ? "" : '<div class="island"></div>'}</div></div>`;
   const scene = night ? `<div class="lamp"><div class="glow"></div><div class="shade"></div><div class="stem"></div><div class="foot"></div></div>
     <div class="books"><i></i><i></i><i></i></div><div class="table"></div><div class="stand"></div>` : "";
   const fit = `(() => {
@@ -227,7 +227,7 @@ if (PLAY_SHOTS) {
       if (!cap) throw new Error(`${folder}/${file}: captions.json'da "${key}.${lang}" yok`);
       const img = pngSize(join(IN, folder, file));
       await pg.setViewportSize({ width: w, height: h });
-      await pg.setContent(page({ w, h, img, lang, title: cap[0], sub: cap[1], kind: key === "gece" ? "night" : "phone" }), { waitUntil: "load" });
+      await pg.setContent(page({ w, h, img, lang, title: cap[0], sub: cap[1], kind: key === "gece" ? "night" : "phone", island: false }), { waitUntil: "load" });
       await pg.evaluate(() => document.fonts.ready);
       await pg.screenshot({ path: join(d, file), type: "png" });
       n++;
