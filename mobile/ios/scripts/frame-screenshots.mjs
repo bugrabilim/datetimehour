@@ -16,8 +16,11 @@ import { join, dirname } from "node:path";
 import { createRequire } from "node:module";
 
 const PLAY = process.argv[2] === "--play";
-const [IN, OUT] = PLAY ? [null, process.argv[3]] : process.argv.slice(2);
-if ((!PLAY && !IN) || !OUT) { console.error("Kullanım: frame-screenshots.mjs <ham klasör> <çıktı klasörü> | --play <çıktı klasörü>"); process.exit(2); }
+// Google Play ekran görüntüleri (8 Aralık 2026, soru 84): --play-shots <ham> <çıktı>; ham klasör Android'in PlayStoreScreensTest
+// çıktısı (<Play dili>/0N-<başlık>.png) → <çıktı>/<Play dili>/images/phoneScreenshots/ (söz sayfası önde) ve featureGraphic.png
+const PLAY_SHOTS = process.argv[2] === "--play-shots";
+const [IN, OUT] = PLAY ? [null, process.argv[3]] : PLAY_SHOTS ? process.argv.slice(3) : process.argv.slice(2);
+if ((!PLAY && !IN) || !OUT) { console.error("Kullanım: frame-screenshots.mjs <ham klasör> <çıktı klasörü> | --play <çıktı klasörü> | --play-shots <ham> <çıktı>"); process.exit(2); }
 const HERE = dirname(new URL(import.meta.url).pathname);
 const CAPTIONS = JSON.parse(readFileSync(join(HERE, "../fastlane/captions.json"), "utf8"));
 // fastlane klasörü → başlık dili (captions.json'daki dil). Bölgesel sürümler ana dilin başlığını kullanır; Malayca (ms),
@@ -190,7 +193,54 @@ if (PLAY) {
     }
   }
 }
-for (const folder of PLAY ? [] : readdirSync(IN).sort()) {
+/** Play öne çıkan görseli (1024×500): simge, mağaza adı (title.txt), söz satırları */
+function featurePage({ lang, title, t }) {
+  const dir = RTL.has(lang) ? "rtl" : "ltr";
+  const css = `
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1024px; height: 500px; overflow: hidden; }
+  body { font-family: ${fontsFor(lang)}; -webkit-font-smoothing: antialiased; color: #2B2520; display: flex; align-items: center;
+    gap: 44px; padding: 0 64px; background: radial-gradient(90% 120% at 15% 0%, #fdf3df 0%, rgba(253,243,223,0) 60%), #f7f4ee; }
+  .icon svg { display: block; width: 190px; height: 190px; border-radius: 22%; box-shadow: 0 10px 30px rgba(120,80,30,.2); }
+  h1 { font-size: 50px; line-height: 1.1; font-weight: 800; letter-spacing: -0.01em; }
+  .rows { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .rows span { background: #FFFBF4; border-radius: 99px; padding: 8px 16px; font-size: 22px; font-weight: 700; box-shadow: 0 2px 10px rgba(120,80,30,.08); }
+  b { display: block; margin-top: 22px; font-size: 30px; font-weight: 800; color: #9A3C0B; }
+  `;
+  const rows = [t[0], t[1], t[2], t[4]].map((r) => `<span>${esc(r)}</span>`).join("");
+  return `<!doctype html><html lang="${HTML_LANG[lang] || lang}" dir="${dir}"><head><meta charset="utf-8"><style>${css}</style></head>
+  <body><div class="icon">${ICON}</div><div><h1>${esc(title)}</h1><div class="rows">${rows}</div><b>${esc(t[5])}</b></div></body></html>`;
+}
+if (PLAY_SHOTS) {
+  const META = join(HERE, "../../android/fastlane/metadata/android");
+  for (const folder of readdirSync(IN).sort()) {
+    const lang = PLAY_LANG[folder];
+    if (!lang || !statSync(join(IN, folder)).isDirectory()) { console.warn(`${folder}: Play dili değil, atlandı`); continue; }
+    const d = join(OUT, folder, "images", "phoneScreenshots");
+    mkdirSync(d, { recursive: true });
+    const [w, h] = PLAY_SIZES.phoneScreenshots;
+    await renderPromise(join(d, "00-soz.png"), w, h, lang);
+    n++;
+    for (const file of readdirSync(join(IN, folder)).filter((f) => /^\d+-.+\.png$/.test(f)).sort()) {
+      const key = file.replace(/^\d+-/, "").replace(/\.png$/, "");
+      const cap = CAPTIONS[key]?.[lang];
+      if (!cap) throw new Error(`${folder}/${file}: captions.json'da "${key}.${lang}" yok`);
+      const img = pngSize(join(IN, folder, file));
+      await pg.setViewportSize({ width: w, height: h });
+      await pg.setContent(page({ w, h, img, lang, title: cap[0], sub: cap[1], kind: key === "gece" ? "night" : "phone" }), { waitUntil: "load" });
+      await pg.evaluate(() => document.fonts.ready);
+      await pg.screenshot({ path: join(d, file), type: "png" });
+      n++;
+    }
+    const title = readFileSync(join(META, folder, "title.txt"), "utf8").trim();
+    await pg.setViewportSize({ width: 1024, height: 500 });
+    await pg.setContent(featurePage({ lang, title, t: CAPTIONS.soz[lang] }), { waitUntil: "load" });
+    await pg.evaluate(() => document.fonts.ready);
+    await pg.screenshot({ path: join(OUT, folder, "images", "featureGraphic.png"), type: "png" });
+    n++;
+  }
+}
+for (const folder of PLAY || PLAY_SHOTS ? [] : readdirSync(IN).sort()) {
   const dir = join(IN, folder);
   if (!statSync(dir).isDirectory()) continue;
   const lang = LANG[folder];

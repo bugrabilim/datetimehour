@@ -61,6 +61,8 @@ android {
             all {
                 it.systemProperty("roborazzi.test.record", "true")
                 it.systemProperty("screens.dir", layout.buildDirectory.dir("screens").get().asFile.path)
+                // Play mağaza görselleri yalnız istenince (PlayStoreScreensTest): -Pplay.shots
+                if (project.hasProperty("play.shots")) it.systemProperty("play.shots", "1")
                 it.maxHeapSize = "2g"
                 // Robolectric'in Android kitaplıkları Maven Central yerine Google'ın Central aynasından: CI'da Central
                 // zaman zaman bağlantı hatası/429 veriyor (31 Ekim 2026, 15 test sınıfı indirme hatasıyla düştü)

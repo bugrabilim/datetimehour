@@ -18,7 +18,10 @@
     "ms": ["Jam, tarikh dan waktu solat", "21 gaya jam, skrin penuh dan mod malam"],
     "ur": ["گھڑی، تاریخ اور نماز کے اوقات", "21 طرح کی گھڑیاں، فل اسکرین اور رات کا موڈ"],
     "bn": ["এক নজরে সময় ও তারিখ", "21টি ঘড়ির ধরন, 25টি ডায়াল ও উইজেট"],
-    "zh-Hant": ["時間與日期，一目了然", "21 種時鐘樣式、25 款錶盤和小工具"]
+    "zh-Hant": ["時間與日期，一目了然", "21 種時鐘樣式、25 款錶盤和小工具"],
+    "az": ["Saat, tarix və namaz vaxtı", "21 saat modeli, tam ekran və gecə rejimi"],
+    "fa": ["ساعت، تاریخ و اوقات شرعی", "21 مدل ساعت، تمام‌صفحه و حالت شب"],
+    "fil": ["Oras at petsa sa isang tingin", "21 estilo ng orasan, 25 dial at mga widget"]
   },
   "vakitler": {
     "tr": ["Namaz vakitleri", "Diyanet yöntemiyle 81 il ve 973 ilçe, kıble pusulası"],
@@ -38,7 +41,10 @@
     "ms": ["Waktu solat", "14 kaedah pengiraan, dengan kompas kiblat"],
     "ur": ["نماز کے اوقات", "کراچی سمیت 14 طریقے، قبلہ نما کے ساتھ"],
     "bn": ["নামাজের সময়", "দিয়ানেত ও আরও 13টি পদ্ধতি, কিবলা কম্পাস সহ"],
-    "zh-Hant": ["禮拜時間", "迪亞內特算法及另外 13 種，附朝拜方向指南針"]
+    "zh-Hant": ["禮拜時間", "迪亞內特算法及另外 13 種，附朝拜方向指南針"],
+    "az": ["Namaz vaxtları", "Diyanət üsulu və daha 13 üsul, qiblə kompası"],
+    "fa": ["اوقات شرعی", "روش دیانت و 13 روش دیگر، با قبله‌نما"],
+    "fil": ["Oras ng pagdarasal", "Paraang Diyanet at 13 pa, may Qibla compass"]
   },
   "takvim": {
     "tr": ["Tatiller ve dini günler", "Arife yarım günleri, hicri tarih ve takviminiz"],
@@ -58,7 +64,10 @@
     "ms": ["Cuti umum dan hari kebesaran Islam", "Tarikh Hijrah dan kalendar anda di satu tempat"],
     "ur": ["تعطیلات اور دینی ایام", "ہجری تاریخ اور آپ کا کیلنڈر ایک ساتھ"],
     "bn": ["ক্যালেন্ডার ও ছুটির দিন", "32টি দেশের সরকারি ছুটি, আপনার নিজের ক্যালেন্ডারের পাশে"],
-    "zh-Hant": ["日曆與假期", "32 個國家的公眾假期，與您的日曆並列"]
+    "zh-Hant": ["日曆與假期", "32 個國家的公眾假期，與您的日曆並列"],
+    "az": ["Bayramlar və dini günlər", "Hicri tarix və öz təqviminiz bir yerdə"],
+    "fa": ["تعطیلات و مناسبت‌های دینی", "تاریخ قمری در کنار تقویم خودتان"],
+    "fil": ["Kalendaryo at mga holiday", "Mga pista opisyal ng 32 bansa, katabi ng sarili mong kalendaryo"]
   },
   "dunya": {
     "tr": ["Dünya saatleri", "Dönen dünyada şehirler, gündüz ve gece"],
@@ -78,7 +87,10 @@
     "ms": ["Jam dunia", "Bandar di atas glob yang berputar, siang dan malam"],
     "ur": ["عالمی گھڑی", "گھومتے گلوب پر شہر، دن اور رات"],
     "bn": ["বিশ্ব ঘড়ি", "ঘূর্ণায়মান গ্লোবে শহর, দিন ও রাত"],
-    "zh-Hant": ["世界時鐘", "旋轉地球上的城市，晝夜一目了然"]
+    "zh-Hant": ["世界時鐘", "旋轉地球上的城市，晝夜一目了然"],
+    "az": ["Dünya saatləri", "Fırlanan yer kürəsində şəhərlər, gecə və gündüz"],
+    "fa": ["ساعت جهانی", "شهرها روی کره‌ای چرخان، شب و روز"],
+    "fil": ["Orasan ng mundo", "Mga lungsod sa umiikot na globo, araw at gabi"]
   },
   "araclar": {
     "tr": ["Alarm, zamanlayıcı, pomodoro", "Reklamsız ve ücretsiz, hesap gerekmez"],
@@ -98,7 +110,10 @@
     "ms": ["Penggera, pemasa, pomodoro", "Percuma, tanpa iklan, tanpa akaun"],
     "ur": ["الارم، ٹائمر، پومودورو", "مفت، بغیر اشتہار، بغیر اکاؤنٹ"],
     "bn": ["অ্যালার্ম, টাইমার, পোমোডোরো", "বিনামূল্যে, বিজ্ঞাপন নেই, অ্যাকাউন্ট লাগে না"],
-    "zh-Hant": ["鬧鐘、計時器、番茄鐘", "免費、無廣告、無需帳號"]
+    "zh-Hant": ["鬧鐘、計時器、番茄鐘", "免費、無廣告、無需帳號"],
+    "az": ["Zəngli saat, taymer, pomodoro", "Pulsuz, reklamsız, hesab tələb olunmur"],
+    "fa": ["زنگ، تایمر، پومودورو", "رایگان، بدون تبلیغ، بدون نیاز به حساب"],
+    "fil": ["Alarm, timer, pomodoro", "Libre, walang ad, hindi kailangan ng account"]
   },
   "imsakiye": {
     "tr": ["Ramazan imsakiyesi", "Konumunuza göre, paylaşılabilir görsel"],
@@ -118,7 +133,10 @@
     "ms": ["Jadual imsakiah Ramadan", "Mengikut lokasi anda, sedia untuk dikongsi"],
     "ur": ["رمضان کا نظام الاوقات", "آپ کے مقام کے مطابق، شیئر کے لیے تیار"],
     "bn": ["রমজানের সময়সূচি", "আপনার অবস্থান অনুযায়ী, শেয়ার করার জন্য প্রস্তুত"],
-    "zh-Hant": ["齋月時間表", "依您的位置產生，可直接分享"]
+    "zh-Hant": ["齋月時間表", "依您的位置產生，可直接分享"],
+    "az": ["Ramazan imsakiyyəsi", "Məkanınıza görə, paylaşmağa hazır"],
+    "fa": ["جدول اوقات رمضان", "برای مکان شما، آمادهٔ اشتراک‌گذاری"],
+    "fil": ["Iskedyul ng Ramadan", "Para sa iyong lokasyon, handang ibahagi"]
   },
   "gece": {
     "tr": ["Gece modu", "Kısık kırmızı saat, komodinde göz almaz"],
@@ -138,7 +156,10 @@
     "ms": ["Mod malam", "Jam merah malap untuk tepi katil"],
     "ur": ["رات کا موڈ", "سرہانے کے لیے مدھم سرخ گھڑی"],
     "bn": ["রাতের মোড", "বিছানার পাশে মৃদু লাল ঘড়ি"],
-    "zh-Hant": ["夜間模式", "床頭櫃上的暗紅色時鐘，不刺眼"]
+    "zh-Hant": ["夜間模式", "床頭櫃上的暗紅色時鐘，不刺眼"],
+    "az": ["Gecə rejimi", "Komodin üçün sönük qırmızı saat"],
+    "fa": ["حالت شب", "ساعتی قرمز و کم‌نور برای کنار تخت"],
+    "fil": ["Night mode", "Madilim na pulang orasan para sa tabi ng kama"]
   },
   "uyku": {
     "tr": ["Uyku ve yumuşak uyanış", "Yatma hatırlatması, uyku sesleri ve akıllı alarm"],
@@ -158,7 +179,10 @@
     "ms": ["Tidur lena, bangun dengan tenang", "Peringatan waktu tidur, bunyi tidur dan penggera pintar"],
     "ur": ["پُرسکون نیند، نرم بیداری", "سونے کی یاددہانی، نیند کی آوازیں اور اسمارٹ الارم"],
     "bn": ["ভালো ঘুম, আলতো করে জাগা", "ঘুমের সময়ের রিমাইন্ডার, ঘুমের শব্দ ও স্মার্ট অ্যালার্ম"],
-    "zh-Hant": ["睡個好覺，輕柔醒來", "就寢提醒、助眠聲音和智慧鬧鐘"]
+    "zh-Hant": ["睡個好覺，輕柔醒來", "就寢提醒、助眠聲音和智慧鬧鐘"],
+    "az": ["Rahat yuxu, yumşaq oyanış", "Yatma xatırlatması, yuxu səsləri və ağıllı zəngli saat"],
+    "fa": ["خواب آرام، بیداری نرم", "یادآور خواب، صداهای خواب و زنگ هوشمند"],
+    "fil": ["Mahimbing na tulog, banayad na gising", "Paalala sa pagtulog, tunog ng tulog at smart alarm"]
   },
   "kadranlar": {
     "tr": ["25 kadran", "Klasik, Roma, dalgıç, İznik çini ve fazlası"],
