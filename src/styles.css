@@ -194,6 +194,9 @@ a:hover { text-decoration-thickness: 2px; }
     background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); max-height: calc(100svh - 4rem); overflow-y: auto; overscroll-behavior: contain; }
   .js .menu { display: none; }
   .js .menu.is-open { display: flex; }
+  /* Sütun kaydırılmaz: uzun menü ekrandan taşan ikinci sütuna bölünmesin, panel kendi içinde kaysın */
+  .menu { flex-wrap: nowrap; }
+  .menu > * { flex-shrink: 0; }
   .nav { flex-direction: column; }
   .nav a { padding: 0.7rem 0.9rem; }
 }
