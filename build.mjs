@@ -634,8 +634,8 @@ ${canonical ? `<link rel="canonical" href="${canonical}">` : ""}
 ${alternates}
 <meta name="robots" content="${p.noindex ? (p.error ? "noindex,nofollow" : "noindex,follow") : "index,follow,max-image-preview:large,max-snippet:-1"}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f4ee">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11141a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eaf1f8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1726">
 <meta http-equiv="Content-Security-Policy" content="${esc(CSP)}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 ${og}
@@ -3634,8 +3634,8 @@ write(
       start_url: "/",
       scope: "/",
       display: "standalone",
-      background_color: "#f7f4ee",
-      theme_color: "#11141a",
+      background_color: "#eaf1f8",
+      theme_color: "#0f1726",
       icons: [
         { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
         { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
