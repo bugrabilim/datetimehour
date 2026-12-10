@@ -1,24 +1,25 @@
-/* Saat Tarih: tüm renkler tek merkezden (token) gelir. Açık: "kâğıt", koyu: "gece". */
+/* Saat Tarih: tüm renkler tek merkezden (token) gelir. Açık: "sabah göğü", koyu: "gece" (renk panosu, öneri A, 10 Aralık 2026). */
 :root {
   --s-spring: #8cc86b; --s-summer: #f3c242; --s-autumn: #eb9a5a; --s-winter: #8dbfe6;
   color-scheme: light;
-  --bg: #f6f0e4;
-  --surface: #fffbf4;
-  --surface-2: #ede4d3;
-  --text: #2b2520;
-  --muted: #6a5f55;
-  --border: #e2d6c1;
+  --bg: #eaf1f8;
+  --surface: #ffffff;
+  --surface-2: #dce7f2;
+  --text: #172434;
+  --muted: #4c5b6d;
+  --border: #c9d6e4;
+  --field-line: #7a8ba0;
   --accent: #9a3f00;
   --present-go: #1e7a46; --present-warn: #8a5a00; --present-stop: #b3261e;
-  --accent-ink: #fff8ef;
-  --accent-soft: #f3e1cc;
+  --accent-ink: #ffffff;
+  --accent-soft: #f6dcd3;
   --focus: #1a5fd0;
-  --ramadan: #dcebe1;
+  --ramadan: #d6ecdf;
   --ok: #2e6a39;
   --ok-bg: #e2f3e8;
   --err: #a3311b;
   --err-bg: #fbe7e7;
-  --shadow: 0 1px 2px rgb(74 52 30 / 0.06), 0 6px 18px rgb(74 52 30 / 0.07);
+  --shadow: 0 1px 2px rgb(23 36 52 / 0.06), 0 6px 18px rgb(23 36 52 / 0.08);
   --radius: 22px;
   --maxw: 68rem;
   --globe-ocean: #7fb6dc; --globe-land: #8fbf6a; --globe-ocean-night: #1c2f4d; --globe-land-night: #2c3d33;
@@ -28,17 +29,18 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #14151c;
-    --surface: #1d1e27;
-    --surface-2: #272834;
-    --text: #f1eadf;
-    --muted: #b4aa9b;
-    --border: #343542;
+    --bg: #0f1726;
+    --surface: #141e30;
+    --surface-2: #1f2c43;
+    --text: #edf2f8;
+    --muted: #a9b6c7;
+    --border: #2d3b54;
+    --field-line: #6a7c98;
     --accent: #f2a65a;
     --accent-ink: #1a1410;
-    --accent-soft: #3b2a1c;
+    --accent-soft: #3b2a22;
     --focus: #7db2ff;
-    --ramadan: #1f3a2c;
+    --ramadan: #17332a;
     --ok: #8fd3a0;
     --ok-bg: #16301f;
     --err: #ff9f8a;
@@ -51,17 +53,18 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #14151c;
-  --surface: #1d1e27;
-  --surface-2: #272834;
-  --text: #f1eadf;
-  --muted: #b4aa9b;
-  --border: #343542;
+  --bg: #0f1726;
+  --surface: #141e30;
+  --surface-2: #1f2c43;
+  --text: #edf2f8;
+  --muted: #a9b6c7;
+  --border: #2d3b54;
+  --field-line: #6a7c98;
   --accent: #f2a65a;
   --accent-ink: #1a1410;
-  --accent-soft: #3b2a1c;
+  --accent-soft: #3b2a22;
   --focus: #7db2ff;
-  --ramadan: #1f3a2c;
+  --ramadan: #17332a;
   --ok: #8fd3a0;
   --ok-bg: #16301f;
   --err: #ff9f8a;
@@ -168,7 +171,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .set-item:hover { background: var(--surface-2); }
 .set-item svg { width: 1.2rem; height: 1.2rem; flex: none; }
-.set-select { flex: 1; min-height: 2.25rem; padding: 0 0.5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; }
+.set-select { flex: 1; min-height: 2.25rem; padding: 0 0.5rem; border: 1px solid var(--field-line); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; }
 .set-langrow { cursor: default; }
 .set-lang { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.5rem 0.4rem 0.3rem; margin-top: 0.2rem; border-top: 1px solid var(--border); }
 .set-lang a { padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.9rem; }
@@ -516,7 +519,7 @@ tbody th a { color: var(--text); }
 .field label { font-weight: 600; }
 input[type="email"], input[type="search"], input[type="url"], input[type="number"], input[type="time"], input[type="text"], input[type="password"], input[type="datetime-local"], input[type="date"], select {
   width: 100%; min-height: 2.9rem; padding: 0 0.9rem; font: inherit; color: var(--text);
-  background: var(--bg); border: 1px solid var(--muted); border-radius: 10px;
+  background: var(--bg); border: 1px solid var(--field-line); border-radius: 10px;
 }
 .check { display: flex; gap: 0.6rem; align-items: flex-start; margin-bottom: 1rem; font-size: 0.95rem; }
 .check input { width: 1.25rem; height: 1.25rem; margin-top: 0.2rem; flex: none; accent-color: var(--accent); }
@@ -1465,7 +1468,7 @@ html[dir="rtl"] .diff-bar { transform: scaleX(-1); }
 
 /* Gece modu / ışıkları kapat (2. analiz #182): saat sahnesi olan sayfalarda siyah zemin, kısık kırmızı (uygulamalardaki gece moduyla aynı ton) */
 html[data-cnight] body:has([data-carousel]) {
-  --bg: #000; --surface: #000; --surface-2: #0b0202; --text: #e0301e; --muted: #b82016; --border: #2c0906;
+  --bg: #000; --surface: #000; --surface-2: #0b0202; --text: #e0301e; --muted: #b82016; --border: #2c0906; --field-line: #b82016;
   --accent: #b82016; --accent-ink: #000; --accent-soft: #1a0503; --focus: #e0301e; --clock-ink: #e0301e;
   background: #000; color: var(--text); color-scheme: dark;
 }
@@ -1498,7 +1501,7 @@ html[data-cnight] body:has([data-carousel]) img, html[data-cnight] body:has([dat
 .cl-counter .cl-val { font-size: clamp(2.2rem, 8vw, 4rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
 .cl-counter .cl-btns { display: flex; justify-content: center; gap: 0.5rem; }
 .cl-counter .cl-btns button { min-width: 3rem; min-height: 3rem; font-size: 1.4rem; }
-.cl-names textarea { width: 100%; min-height: 8rem; font: inherit; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 0.6rem; background: var(--bg); color: var(--text); resize: vertical; }
+.cl-names textarea { width: 100%; min-height: 8rem; font: inherit; padding: 0.6rem 0.75rem; border: 1px solid var(--field-line); border-radius: 0.6rem; background: var(--bg); color: var(--text); resize: vertical; }
 .mt-ex .ex-name { margin: 0; font-size: clamp(1.4rem, 4vw, 2.6rem); font-weight: 700; text-align: center; }
 .mt-ex .ex-room { margin: 0; text-align: center; font-size: 1.1rem; }
 .mt-ex .ex-ends, .mt-ex .ex-clock { margin: 0.2rem 0; text-align: center; font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }

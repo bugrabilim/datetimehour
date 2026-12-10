@@ -80,17 +80,17 @@ export function render(kind, lang, vars = {}, cfg = {}) {
   const footer = celebrate ? t.footerCelebrate : t.footer;
   const dir = RTL.has(l) ? "rtl" : "ltr";
   const html = `<!doctype html><html lang="${l}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(subject)}</title></head>
-<body style="margin:0;padding:0;background:#f6f0e4;color:#2b2520;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f0e4"><tr><td align="center" style="padding:28px 14px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fffbf4;border-radius:18px"><tr><td style="padding:28px 26px" dir="${dir}">
-<p style="margin:0 0 6px;font-size:13px;color:#6a5f55">${PRODUCT_NAME} · time.bumba.tr</p>
+<body style="margin:0;padding:0;background:#eaf1f8;color:#172434;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eaf1f8"><tr><td align="center" style="padding:28px 14px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:18px"><tr><td style="padding:28px 26px" dir="${dir}">
+<p style="margin:0 0 6px;font-size:13px;color:#4c5b6d">${PRODUCT_NAME} · time.bumba.tr</p>
 <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3">${esc(subject)}</h1>
 <p style="margin:0 0 22px;font-size:16px;line-height:1.55">${esc(body)}</p>
 ${button ? `<p style="margin:0 0 22px"><a href="${esc(vars.url)}" style="display:inline-block;background:#9a3f00;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:12px">${esc(button)}</a></p>
-<p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:#6a5f55;word-break:break-all">${esc(vars.url)}</p>` : ""}
-${ignore ? `<p style="margin:0 0 12px;font-size:14px;line-height:1.5;color:#6a5f55">${esc(ignore)}</p>` : ""}
-<p style="margin:18px 0 0;font-size:12px;line-height:1.5;color:#6a5f55">${esc(footer)}</p>
-${unsubUrl ? `<p style="margin:10px 0 0;font-size:12px"><a href="${esc(unsubUrl)}" style="color:#6a5f55">${esc(t.unsubscribe)}</a></p>` : ""}
+<p style="margin:0 0 18px;font-size:13px;line-height:1.5;color:#4c5b6d;word-break:break-all">${esc(vars.url)}</p>` : ""}
+${ignore ? `<p style="margin:0 0 12px;font-size:14px;line-height:1.5;color:#4c5b6d">${esc(ignore)}</p>` : ""}
+<p style="margin:18px 0 0;font-size:12px;line-height:1.5;color:#4c5b6d">${esc(footer)}</p>
+${unsubUrl ? `<p style="margin:10px 0 0;font-size:12px"><a href="${esc(unsubUrl)}" style="color:#4c5b6d">${esc(t.unsubscribe)}</a></p>` : ""}
 </td></tr></table></td></tr></table></body></html>`;
   const text = [subject, "", body, button ? `\n${button}: ${vars.url}` : "", ignore ? `\n${ignore}` : "", "", footer, unsubUrl ? `${t.unsubscribe}: ${unsubUrl}` : ""]
     .join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
