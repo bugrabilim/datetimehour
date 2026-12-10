@@ -334,7 +334,8 @@ enum FeatureNotifier {
             // Kapsayıcı takvimlerin çok günlü olayları yalnız ilk gününde (her gün yinelenmesin)
             let names = calEvents(day).filter { !$0.type.hasPrefix("cal:") || $0.date == day.iso }.map(\.name).filter { seen.insert($0).inserted }
             guard !names.isEmpty else { return nil }
-            let fire = day.noon(in: .current).addingTimeInterval(-3 * 3600)
+            // Kandil, bayram gibi tebrik kartı olan günlerde sabah erken (07.00, hava özetinden önce; 10 Aralık 2026, patronun isteği)
+            let fire = day.noon(in: .current).addingTimeInterval(Greetings.occasionOn(day) != nil ? -5 * 3600 : -3 * 3600)
             return PlannedNotification(id: "\(featurePrefix)cal-\(day.iso)", fireAt: fire,
                                        title: names.joined(separator: " · "), body: T("notify.n.today", Fmt.day(day)))
         }

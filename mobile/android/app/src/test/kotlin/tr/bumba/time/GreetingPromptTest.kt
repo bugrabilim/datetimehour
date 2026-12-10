@@ -22,6 +22,11 @@ class GreetingPromptTest {
         assertNull(Greetings.occasionOn(LocalDate.of(2026, 12, 11)))
         assertEquals("greet", FeatureNotifier.toolRoute("cal-2026-12-10"))
         assertNull(FeatureNotifier.toolRoute("cal-2026-12-11"))
+        // Özel gün bildirimi sabah 07.00'de, sıradan günün 09.00'da
+        val plan = kotlinx.coroutines.runBlocking { FeatureNotifier.plan(RuntimeEnvironment.getApplication(), java.time.Instant.parse("2026-12-09T20:00:00Z")) }
+            .filter { it.id.startsWith("cal-") }
+        val kandil = plan.first { it.id == "cal-2026-12-10" }
+        assertEquals(7, kandil.at.atZone(java.time.ZoneId.systemDefault()).hour)
         // Vakitler kapalıyken dini gün sorulmaz, bildirim takvimi açar
         Features.save(Features.OPTIONAL.toSet() - Tab.PRAYER)
         assertNull(Greetings.occasionOn(LocalDate.of(2026, 12, 10)))
