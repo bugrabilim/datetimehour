@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">تکان برای برگرداندن</string>
     <string name="zikir_delete">حذف ذکر</string>
     <string name="greet_title">کارت تبریک</string>
+    <string name="greet_prompt_text">می‌خواهید برای عزیزانتان کارت تبریک بفرستید؟</string>
+    <string name="greet_prompt_make">ساختن کارت</string>
     <string name="greet_cuma">جمعه مبارک</string>
     <string name="greet_ramadan">رمضان مبارک</string>
     <string name="greet_rb">عید فطر مبارک</string>

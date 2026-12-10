@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">Chacoalhar para desfazer</string>
     <string name="zikir_delete">Apagar dhikr</string>
     <string name="greet_title">Cartões de felicitação</string>
+    <string name="greet_prompt_text">Quer enviar um cartão de felicitações para as pessoas queridas?</string>
+    <string name="greet_prompt_make">Criar cartão</string>
     <string name="greet_cuma">Jumu’ah Mubarak</string>
     <string name="greet_ramadan">Ramadã Mubarak</string>
     <string name="greet_rb">Eid al-Fitr Mubarak</string>

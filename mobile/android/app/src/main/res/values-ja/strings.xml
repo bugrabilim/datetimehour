@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">振って戻す</string>
     <string name="zikir_delete">ズィクルを削除</string>
     <string name="greet_title">グリーティングカード</string>
+    <string name="greet_prompt_text">大切な人にグリーティングカードを送りますか？</string>
+    <string name="greet_prompt_make">カードを作る</string>
     <string name="greet_cuma">祝福の金曜日を</string>
     <string name="greet_ramadan">ラマダン・ムバーラク</string>
     <string name="greet_rb">イード・アル＝フィトル・ムバーラク</string>

@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">वापस लेने के लिए हिलाएँ</string>
     <string name="zikir_delete">ज़िक्र हटाएँ</string>
     <string name="greet_title">बधाई कार्ड</string>
+    <string name="greet_prompt_text">क्या आप अपने प्रियजनों को शुभकामना कार्ड भेजना चाहेंगे?</string>
+    <string name="greet_prompt_make">कार्ड बनाएं</string>
     <string name="greet_cuma">जुमा मुबारक</string>
     <string name="greet_ramadan">रमज़ान मुबारक</string>
     <string name="greet_rb">ईद-उल-फ़ित्र मुबारक</string>

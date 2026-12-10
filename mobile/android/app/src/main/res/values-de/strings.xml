@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">Schütteln zum Zurücknehmen</string>
     <string name="zikir_delete">Dhikr löschen</string>
     <string name="greet_title">Grußkarten</string>
+    <string name="greet_prompt_text">Möchten Sie Ihren Liebsten eine Grußkarte senden?</string>
+    <string name="greet_prompt_make">Karte erstellen</string>
     <string name="greet_cuma">Gesegneten Freitag</string>
     <string name="greet_ramadan">Gesegneten Ramadan</string>
     <string name="greet_rb">Gesegnetes Fest des Fastenbrechens</string>

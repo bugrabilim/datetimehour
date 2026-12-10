@@ -477,7 +477,7 @@ object FeatureNotifier {
         return "${Fmt.longDate(z.toLocalDate())} · ${Fmt.hm(at, place.zone)}"
     }
 
-    private val TOOL_ROUTES = listOf("photo", "sleep", "sky", "moon", "qibla", "timer", "alarm")
+    private val TOOL_ROUTES = listOf("photo", "sleep", "sky", "moon", "qibla", "timer", "alarm", "greet")
 
     /** Bildirim kimliğinden Tümü'deki ekran; yoksa yalnız sekme açılır */
     fun toolRoute(id: String): String? = when (id.substringBefore('-')) {
@@ -488,6 +488,8 @@ object FeatureNotifier {
         "rashdul" -> "qibla"
         "cd" -> "timer"
         "alarmpre", "prealarm" -> "alarm"
+        // Tebrik kartı olan özel gün (kandil, bayram…): bildirim tebrik kartını açar (10 Aralık 2026, patronun isteği)
+        "cal" -> runCatching { LocalDate.parse(id.removePrefix("cal-")) }.getOrNull()?.let { if (Greetings.occasionOn(it) != null) "greet" else null }
         else -> null
     }
 

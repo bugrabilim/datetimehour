@@ -193,6 +193,8 @@ final class Router {
         // Fotoğraf ışığı bildirimi (9 Kasım 2026)
         case "photo": tab = .tools; toolsPath = [.photo]
         case "panchang": tab = .tools; toolsPath = [.panchang]
+        // Özel gün bildirimi ya da açılıştaki soru: tebrik kartları
+        case "greet": Greetings.markPrompted(); tab = .tools; toolsPath = [.greet]
         // Bildirimlerden (NotificationRoute)
         case "seasons": tab = .seasons
         case "moon": tab = .tools; toolsPath = [.moon]
@@ -282,6 +284,8 @@ struct RootView: View {
     private var readable: CGFloat { UIDevice.current.userInterfaceIdiom == .pad && hsc == .regular ? 900 : .infinity }
     /// Alarm son iki saatte çaldıysa açılışta günaydın kartı (MorningCheck)
     @State private var morning = false
+    /// Özel günde (kandil, bayram…) ilk açılışta tebrik kartı sorusu (10 Aralık 2026, patronun isteği)
+    @State private var greetPrompt: String?
     /// Görevli alarm durduruldu: görev ekranı (çözülmeden kapanmaz; WakeTasks)
     @State private var checking = false
     @State private var checkUntil = Date()
@@ -354,7 +358,16 @@ struct RootView: View {
             } else if MorningCheck.due() {
                 morning = true
             }
+            // Bildirimden gelindiyse önce yönlendirme işlensin (sorulmaz); kısa gecikme
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(800))
+                if !morning, wakeTask == nil, !checking, let o = Greetings.promptDue() { greetPrompt = o.name }
+            }
         }
+        .alert(greetPrompt ?? "", isPresented: Binding(get: { greetPrompt != nil }, set: { if !$0 { greetPrompt = nil } })) {
+            Button(L("greet.prompt.make")) { greetPrompt = nil; router.sheet = nil; router.handle(URL(string: "saattarih://greet")!) }
+            Button(L("perm.notNow"), role: .cancel) { greetPrompt = nil }
+        } message: { Text(L("greet.prompt.text")) }
         .fullScreenCover(isPresented: $checking) {
             WakeCheckView(deadline: checkUntil, onAwake: {
                 WakeTasks.awake()

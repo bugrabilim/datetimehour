@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">هزّ للتراجع</string>
     <string name="zikir_delete">احذف الذكر</string>
     <string name="greet_title">بطاقات التهنئة</string>
+    <string name="greet_prompt_text">هل تودّ إرسال بطاقة تهنئة إلى أحبّائك؟</string>
+    <string name="greet_prompt_make">إعداد بطاقة</string>
     <string name="greet_cuma">جمعة مباركة</string>
     <string name="greet_ramadan">رمضان مبارك</string>
     <string name="greet_rb">عيد فطر مبارك</string>

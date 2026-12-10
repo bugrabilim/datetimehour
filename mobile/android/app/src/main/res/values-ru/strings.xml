@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">Встряхнуть — отменить</string>
     <string name="zikir_delete">Удалить зикр</string>
     <string name="greet_title">Открытки</string>
+    <string name="greet_prompt_text">Хотите отправить поздравительную открытку близким?</string>
+    <string name="greet_prompt_make">Создать открытку</string>
     <string name="greet_cuma">Благословенной пятницы</string>
     <string name="greet_ramadan">Благословенного Рамадана</string>
     <string name="greet_rb">С праздником Ураза-байрам</string>

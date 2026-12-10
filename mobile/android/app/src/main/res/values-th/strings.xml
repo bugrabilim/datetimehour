@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">เขย่าเพื่อย้อน</string>
     <string name="zikir_delete">ลบซิกิร</string>
     <string name="greet_title">การ์ดอวยพร</string>
+    <string name="greet_prompt_text">อยากส่งการ์ดอวยพรให้คนที่คุณรักไหม</string>
+    <string name="greet_prompt_make">สร้างการ์ด</string>
     <string name="greet_cuma">ขอให้วันศุกร์มีความจำเริญ</string>
     <string name="greet_ramadan">รอมฎอนมุบาร็อก</string>
     <string name="greet_rb">อีดิลฟิฏริมุบาร็อก</string>

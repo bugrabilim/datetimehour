@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">摇一摇撤销</string>
     <string name="zikir_delete">删除赞念</string>
     <string name="greet_title">贺卡</string>
+    <string name="greet_prompt_text">要给亲友发送一张祝福卡吗？</string>
+    <string name="greet_prompt_make">制作卡片</string>
     <string name="greet_cuma">主麻吉庆</string>
     <string name="greet_ramadan">斋月吉庆</string>
     <string name="greet_rb">开斋节吉庆</string>

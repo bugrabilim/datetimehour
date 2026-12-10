@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">Goyang untuk membatalkan</string>
     <string name="zikir_delete">Hapus zikir</string>
     <string name="greet_title">Kartu ucapan</string>
+    <string name="greet_prompt_text">Ingin mengirim kartu ucapan kepada orang-orang terkasih?</string>
+    <string name="greet_prompt_make">Buat kartu</string>
     <string name="greet_cuma">Jumat Berkah</string>
     <string name="greet_ramadan">Ramadan Mubarak</string>
     <string name="greet_rb">Selamat Idul Fitri</string>

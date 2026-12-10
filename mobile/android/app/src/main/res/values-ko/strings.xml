@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">흔들어 되돌리기</string>
     <string name="zikir_delete">디크르 삭제</string>
     <string name="greet_title">축하 카드</string>
+    <string name="greet_prompt_text">소중한 사람들에게 축하 카드를 보내시겠어요?</string>
+    <string name="greet_prompt_make">카드 만들기</string>
     <string name="greet_cuma">축복받은 금요일 되세요</string>
     <string name="greet_ramadan">축복받은 라마단 되세요</string>
     <string name="greet_rb">이드 알피트르를 축하합니다</string>

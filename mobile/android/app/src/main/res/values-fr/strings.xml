@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">Secouer pour annuler</string>
     <string name="zikir_delete">Supprimer le dhikr</string>
     <string name="greet_title">Cartes de vœux</string>
+    <string name="greet_prompt_text">Voulez-vous envoyer une carte de vœux à vos proches ?</string>
+    <string name="greet_prompt_make">Créer une carte</string>
     <string name="greet_cuma">Joumou’a moubarak</string>
     <string name="greet_ramadan">Ramadan moubarak</string>
     <string name="greet_rb">Aïd el-Fitr moubarak</string>

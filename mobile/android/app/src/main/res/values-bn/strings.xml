@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">ঝাঁকিয়ে ফেরত নিন</string>
     <string name="zikir_delete">জিকির মুছুন</string>
     <string name="greet_title">শুভেচ্ছা কার্ড</string>
+    <string name="greet_prompt_text">প্রিয়জনদের একটি শুভেচ্ছা কার্ড পাঠাতে চান?</string>
+    <string name="greet_prompt_make">কার্ড তৈরি করুন</string>
     <string name="greet_cuma">জুমা মোবারক</string>
     <string name="greet_ramadan">রমজান মোবারক</string>
     <string name="greet_rb">ঈদুল ফিতর মোবারক</string>

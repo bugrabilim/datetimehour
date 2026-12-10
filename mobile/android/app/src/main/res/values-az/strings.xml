@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">Silkələyəndə geri al</string>
     <string name="zikir_delete">Zikri sil</string>
     <string name="greet_title">Təbrik kartları</string>
+    <string name="greet_prompt_text">Sevdiklərinizə təbrik kartı göndərmək istəyirsiniz?</string>
+    <string name="greet_prompt_make">Kart hazırla</string>
     <string name="greet_cuma">Mübarək Cümə</string>
     <string name="greet_ramadan">Mübarək Ramazan</string>
     <string name="greet_rb">Ramazan bayramınız mübarək olsun</string>

@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">Iyugyog para bawiin</string>
     <string name="zikir_delete">Burahin ang dhikr</string>
     <string name="greet_title">Mga greeting card</string>
+    <string name="greet_prompt_text">Gusto mo bang magpadala ng greeting card sa mga mahal mo?</string>
+    <string name="greet_prompt_make">Gumawa ng card</string>
     <string name="greet_cuma">Pinagpalang Biyernes</string>
     <string name="greet_ramadan">Pinagpalang Ramadan</string>
     <string name="greet_rb">Maligayang Eid al-Fitr</string>

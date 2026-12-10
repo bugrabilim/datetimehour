@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">ہلانے پر واپس</string>
     <string name="zikir_delete">ذکر حذف کریں</string>
     <string name="greet_title">مبارکباد کارڈ</string>
+    <string name="greet_prompt_text">کیا آپ اپنے پیاروں کو مبارک باد کا کارڈ بھیجنا چاہیں گے؟</string>
+    <string name="greet_prompt_make">کارڈ بنائیں</string>
     <string name="greet_cuma">جمعہ مبارک</string>
     <string name="greet_ramadan">رمضان مبارک</string>
     <string name="greet_rb">عید الفطر مبارک</string>

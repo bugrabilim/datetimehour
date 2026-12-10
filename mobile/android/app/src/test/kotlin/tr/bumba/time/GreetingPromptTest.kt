@@ -1,0 +1,30 @@
+package tr.bumba.time
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import java.time.LocalDate
+
+/** Özel günde tebrik kartı (10 Aralık 2026, patronun isteği): bildirim kartı açar, ilk açılışta bir kez sorulur */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class GreetingPromptTest {
+    @Test fun occasionAndNotificationRoute() {
+        RuntimeEnvironment.setQualifiers("+tr")
+        Features.save(Features.OPTIONAL.toSet())
+        // 10 Aralık 2026 Regaib Kandili; 20 Mart 2026 Ramazan Bayramı 1. günü; 11 Aralık sıradan gün
+        assertEquals("kandil", Greetings.occasionOn(LocalDate.of(2026, 12, 10))?.first)
+        assertEquals("rb", Greetings.occasionOn(LocalDate.of(2026, 3, 20))?.first)
+        assertNull(Greetings.occasionOn(LocalDate.of(2026, 12, 11)))
+        assertEquals("greet", FeatureNotifier.toolRoute("cal-2026-12-10"))
+        assertNull(FeatureNotifier.toolRoute("cal-2026-12-11"))
+        // Vakitler kapalıyken dini gün sorulmaz, bildirim takvimi açar
+        Features.save(Features.OPTIONAL.toSet() - Tab.PRAYER)
+        assertNull(Greetings.occasionOn(LocalDate.of(2026, 12, 10)))
+        assertNull(FeatureNotifier.toolRoute("cal-2026-12-10"))
+    }
+}
