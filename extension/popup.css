@@ -1,11 +1,11 @@
-/* Saat Tarih eklentisi: sitedeki renk token'ları (açık "kâğıt", koyu "gece") */
+/* Saat Tarih eklentisi: sitedeki renk token'ları (açık "sabah göğü", koyu "gece") */
 :root {
   color-scheme: light dark;
-  --bg: #f7f4ee; --surface: #ffffff; --surface-2: #efebe2; --text: #1b1f27; --muted: #565c68;
-  --border: #d6cfbf; --accent: #9a3f00; --accent-soft: #f6e5d6;
+  --bg: #eaf1f8; --surface: #ffffff; --surface-2: #dce7f2; --text: #172434; --muted: #4c5b6d;
+  --border: #c9d6e4; --accent: #9a3f00; --accent-soft: #f6dcd3;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #11141a; --surface: #1a1e26; --surface-2: #232834; --text: #eef0f4; --muted: #a5acb9; --border: #343b49; --accent: #f2a65a; --accent-soft: #3a2b1d; }
+  :root { --bg: #0f1726; --surface: #141e30; --surface-2: #1f2c43; --text: #edf2f8; --muted: #a9b6c7; --border: #2d3b54; --accent: #f2a65a; --accent-soft: #3b2a22; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; width: 320px; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }

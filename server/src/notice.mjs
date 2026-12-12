@@ -47,12 +47,12 @@ export function renderNotice(lang) {
     return `<p style="margin:0 0 14px;font-size:16px;line-height:1.55">${html}</p>`;
   };
   const html = `<!doctype html><html lang="${l}" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t.subject)}</title></head>
-<body style="margin:0;padding:0;background:#f6f0e4;color:#2b2520;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f0e4"><tr><td align="center" style="padding:28px 14px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fffbf4;border-radius:18px"><tr><td style="padding:28px 26px">
+<body style="margin:0;padding:0;background:#eaf1f8;color:#172434;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eaf1f8"><tr><td align="center" style="padding:28px 14px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:18px"><tr><td style="padding:28px 26px">
 <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3">${esc(t.subject)}</h1>
 ${paras.map(p).join("\n")}
-<p style="margin:18px 0 0;font-size:12px;line-height:1.5;color:#6a5f55">${footer.map(esc).join("<br>")}</p>
+<p style="margin:18px 0 0;font-size:12px;line-height:1.5;color:#4c5b6d">${footer.map(esc).join("<br>")}</p>
 </td></tr></table></td></tr></table></body></html>`;
   return { subject: t.subject, text, html };
 }
