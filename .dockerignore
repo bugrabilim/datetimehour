@@ -1,11 +1,13 @@
 .git
-node_modules
+**/node_modules
 dist
 *.md
 .github
 mobile
 extension
 dist-extension
-server
-# Ayarlar menüsündeki "Hesap" bağlantısının adı üyelik sunucusunun metinlerinden (build.mjs ACCOUNT_UI)
-!server/i18n/account.json
+# Üyelik sunucusu tek kapsülde (Dockerfile "server" aşaması); testleri ve yerel betikleri imaja girmez
+server/test
+server/scripts
+server/Dockerfile
+play-gorselleri.zip

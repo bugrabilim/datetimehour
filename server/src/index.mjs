@@ -71,6 +71,8 @@ export async function createApp(cfg, { pool, mailer, center, fetchImpl } = {}) {
   }
 
   pool ||= new pg.Pool({ connectionString: cfg.databaseUrl, max: 10 });
+  // Veritabanı kısa süre kapanınca boştaki bağlantının hatası süreci düşürmesin (tek kapsül, 12 Aralık 2026)
+  pool.on("error", (e) => console.error("[veritabanı]", e?.message || e));
   mailer ||= createMailer(cfg);
   center ||= createCenter(cfg, fetchImpl);
   // Kayıttaki onay cümlesi merkezden (standart 5.20); testlerde sahte merkez
@@ -541,9 +543,29 @@ export async function createApp(cfg, { pool, mailer, center, fetchImpl } = {}) {
 /* Doğrudan çalıştırma */
 if (import.meta.url === `file://${process.argv[1]}`) {
   const cfg = loadConfig();
-  const app = await createApp(cfg);
-  app.server.listen(cfg.port, () => console.log(`Saat Tarih üyelik sunucusu :${cfg.port}${app.closed ? " (üyelik kapalı)" : ""}`));
-  const stop = () => app.close().finally(() => process.exit(0));
+  // Port hemen açılır: /canli veritabanına gitmez (kapsülün sağlık denetimi; tek kapsül, 12 Aralık 2026). Uygulama
+  // veritabanı yokken kurulamazsa (göç, yönetici hesabı) süreç düşmez, artan aralıkla (en çok 60 sn) yeniden denenir;
+  // o sürede öbür istekler 503 alır.
+  let app = null;
+  let handler = null;
+  const front = http.createServer((req, res) => {
+    if (req.url === "/canli") { res.writeHead(200, { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" }); return res.end("ok"); }
+    if (handler) return handler(req, res);
+    res.writeHead(503, { "content-type": "text/plain; charset=utf-8", "retry-after": "10" });
+    res.end("Başlatılıyor / Starting");
+  });
+  front.listen(cfg.port, () => console.log(`Saat Tarih üyelik sunucusu :${cfg.port}`));
+  const stop = () => Promise.resolve(app?.close()).catch(() => {}).finally(() => front.close(() => process.exit(0)));
   process.on("SIGTERM", stop);
   process.on("SIGINT", stop);
+  for (let wait = 2; !app; wait = Math.min(60, wait * 2)) {
+    try {
+      app = await createApp(cfg);
+      handler = app.server.listeners("request")[0];
+      console.log(`Saat Tarih üyelik sunucusu hazır${app.closed ? " (üyelik kapalı)" : ""}`);
+    } catch (e) {
+      console.error(`[başlangıç] ${e?.message || e}; ${wait} sn sonra yeniden`);
+      await new Promise((r) => setTimeout(r, wait * 1000));
+    }
+  }
 }
