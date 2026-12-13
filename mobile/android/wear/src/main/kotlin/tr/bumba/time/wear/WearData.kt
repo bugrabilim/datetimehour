@@ -20,6 +20,7 @@ class WearApp : Application() {
     override fun onCreate() {
         super.onCreate()
         Wear.init(this)
+        PhoneData.fetch(this) // telefondaki uygulamanın son verisi (alarm, geri sayım)
     }
 }
 

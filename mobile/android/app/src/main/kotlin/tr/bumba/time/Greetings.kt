@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -107,6 +108,22 @@ object Greetings {
             else -> "cuma"
         }
     }
+
+    /** O gün tebrik kartı olan dini gün mü (10 Aralık 2026, patronun isteği): kandil, bayram günleri, Ramazan'ın ilk günü,
+     *  hicri yılbaşı. Vakitler kapalıysa (dini günler gösterilmiyor) null. Sonuç: vesile ve günün adı. Cuma her hafta
+     *  olduğu için sorulmaz (kart Tebrik kartları'nda). */
+    fun occasionOn(day: LocalDate): Pair<String, String>? {
+        if (!Features.isOn(Tab.PRAYER)) return null
+        val e = AppData.events[day].orEmpty().firstOrNull { it.key in OCCASION_KEYS } ?: return null
+        return OCCASION_KEYS.getValue(e.key) to e.name
+    }
+    private val OCCASION_KEYS = mapOf(
+        "regaib" to "kandil", "mirac" to "kandil", "berat" to "kandil", "kadir" to "kandil", "mawlid" to "kandil",
+        "rb1" to "rb", "rb2" to "rb", "rb3" to "rb", "kb1" to "kb", "kb2" to "kb", "kb3" to "kb", "kb4" to "kb",
+        "ramadanStart" to "ramadan", "hijri" to "hijri",
+    )
+    /** Özel günde uygulama o gün ilk açılınca bir kez sorulur (bildirimden karta gelindiyse sorulmaz) */
+    const val PROMPT_KEY = "greet.prompted"
 
     fun render(occasion: String, style: String, pattern: String, message: String, today: LocalDate, size: Int = 1080): Bitmap {
         val b = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
@@ -365,4 +382,26 @@ fun GreetingScreen(neutral: Boolean = false, onBack: () -> Unit) {
 private fun Chip(title: String, on: Boolean, onClick: () -> Unit) {
     Text(title, Modifier.background(if (on) Theme.c.accent else Theme.c.surface2, RoundedCornerShape(50)).clickable(onClick = onClick)
         .padding(horizontal = 14.dp, vertical = 8.dp), color = if (on) Color.White else Theme.c.text, fontSize = 14.sp)
+}
+
+/** Özel günde ilk açılışta: "Bugün Regaib Kandili. Sevdiklerinize tebrik kartı göndermek ister misiniz?" (günde bir kez) */
+@Composable
+fun GreetingPromptOnce() {
+    var occasion by remember { mutableStateOf<Pair<String, String>?>(null) }
+    LaunchedEffect(Unit) {
+        val today = LocalDate.now()
+        val sp = Prefs.store
+        if (Onboarding.pending || sp.getString(Greetings.PROMPT_KEY, null) == today.toString()) return@LaunchedEffect
+        val o = Greetings.occasionOn(today) ?: return@LaunchedEffect
+        sp.edit().putString(Greetings.PROMPT_KEY, today.toString()).apply()
+        if (Nav.toolsRoute != "greet") occasion = o
+    }
+    val o = occasion ?: return
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = { occasion = null },
+        title = { Text(o.second) },
+        text = { Text(L("greet.prompt.text")) },
+        confirmButton = { androidx.compose.material3.TextButton({ occasion = null; Nav.overlay = null; Nav.tool("greet") }) { Text(L("greet.prompt.make")) } },
+        dismissButton = { androidx.compose.material3.TextButton({ occasion = null }) { Text(L("perm.notNow")) } },
+    )
 }

@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">Shake to undo</string>
     <string name="zikir_delete">Delete dhikr</string>
     <string name="greet_title">Greeting cards</string>
+    <string name="greet_prompt_text">Would you like to send a greeting card to your loved ones?</string>
+    <string name="greet_prompt_make">Make a card</string>
     <string name="greet_cuma">Jumu’ah Mubarak</string>
     <string name="greet_ramadan">Ramadan Mubarak</string>
     <string name="greet_rb">Eid al-Fitr Mubarak</string>
@@ -4338,5 +4340,23 @@
     <string name="notify_cat_hourly_speakNoteAndroid">Spoken in the phone\'s voice; nothing is spoken while the phone is on silent or vibrate. The weather is the forecast for that hour (Open-Meteo).</string>
     <string name="notify_n_hourlyWeather">%1$s, %2$s</string>
     <string name="notify_spoken_hourlyWeather">%1$s. %2$s.</string>
+    <string name="watch_clockWeather_name">Time, date &amp; weather</string>
+    <string name="watch_clockWeather_desc">The time, today\'s date and the weather for your place.</string>
+    <string name="watch_date_name">Date and day</string>
+    <string name="watch_date_desc">Today\'s date and the day of the week.</string>
+    <string name="watch_alarm_name">Next alarm</string>
+    <string name="watch_alarm_desc">The next of the alarms you set with this app on your phone.</string>
+    <string name="watch_alarm_none">No alarm</string>
+    <string name="watch_countdown_name">Countdown</string>
+    <string name="watch_countdown_desc">Your nearest countdown from your phone.</string>
+    <string name="watch_countdown_none">No countdown</string>
+    <string name="onboard_promise_1">NO ADS</string>
+    <string name="onboard_promise_2">NO FEES</string>
+    <string name="onboard_promise_3">NO SIGN-UP NEEDED</string>
+    <string name="onboard_promise_4">NO COOKIES</string>
+    <string name="onboard_promise_5">NO TRACKING</string>
+    <string name="onboard_promise_free">COMPLETELY FREE</string>
+    <string name="onboard_promise_public">A public service</string>
+    <string name="onboard_startNow">Start now</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

@@ -76,7 +76,7 @@ class OnboardingTest {
         // "Kuruluma devam et": hoş geldiniz atlanır, kurulum sayfasından açılır
         Onboarding.resumeSetup()
         assertTrue(Onboarding.pending)
-        assertEquals(1, Onboarding.startPage)
+        assertEquals(2, Onboarding.startPage)
         assertEquals(null, Onboarding.shown(Tab.PRAYER))
         Onboarding.skip()
         shadowOf(Looper.getMainLooper()).idle()
@@ -101,12 +101,35 @@ class OnboardingTest {
         assertFalse(Onboarding.resume)
     }
 
+    /** Söz sayfasındaki "Hemen başla" (4 Aralık 2026, soru 49): dile göre hazır düzen, öbürlerinin bildirimi kapalı */
+    @Test fun quickStartByLanguage() {
+        org.robolectric.RuntimeEnvironment.setQualifiers("+tr")
+        Prefs.store.edit().clear().commit()
+        Features.save(emptySet())
+        Onboarding.load(fresh = true)
+        assertEquals("promise", Onboarding.PAGES[0])
+        Onboarding.quickStart()
+        assertFalse(Onboarding.pending)
+        assertEquals(listOf(Tab.CLOCK, Tab.PRAYER, Tab.WEATHER, Tab.CALENDAR, Tab.TOOLS), Features.barTabs())
+        assertFalse(Features.isOn(Tab.WORLD))
+        assertFalse(Prefs.store.getBoolean("notify.seasons", true))
+        assertFalse(Onboarding.resume)
+        org.robolectric.RuntimeEnvironment.setQualifiers("+en")
+        Prefs.store.edit().clear().commit()
+        Features.save(emptySet())
+        Onboarding.load(fresh = true)
+        Onboarding.quickStart()
+        assertFalse(Features.isOn(Tab.PRAYER))
+        assertTrue(Features.isOn(Tab.WORLD))
+        assertFalse(Prefs.store.getBoolean(NotifyPrefs.ENABLED, true))
+    }
+
     /** Vakitler sorusu dil grubuna göre (9 Kasım 2026, sahibin kararı): tr, ar, id, ur, fa başta, diğer dillerde sonda */
     @Test fun prayerQuestionOrderByLanguage() {
         for (l in listOf("tr", "ar", "in", "ur", "fa", "bn")) {
             org.robolectric.RuntimeEnvironment.setQualifiers("+$l")
             assertEquals(l, Tab.PRAYER, Onboarding.QUESTIONS.first())
-            assertEquals(l, "q:prayer", Onboarding.PAGES[2])
+            assertEquals(l, "q:prayer", Onboarding.PAGES[3])
         }
         // Diğer dillerde tanıtımda vakit/namaz hiç geçmez (9 Kasım 2026, sahibin kararı): soru ve tur yok
         for (l in listOf("en", "de", "ja", "hi", "es", "ru")) {
@@ -114,9 +137,9 @@ class OnboardingTest {
             assertFalse(l, Tab.PRAYER in Onboarding.QUESTIONS)
             assertFalse(l, "tour:prayer" in Onboarding.PAGES)
             assertEquals(l, 4, Onboarding.QUESTIONS.size)
-            assertEquals(l, "q:weather", Onboarding.PAGES[2])
-            assertEquals(l, 6, Onboarding.SUMMARY)
-            assertEquals(l, 15, Onboarding.PAGES.size)
+            assertEquals(l, "q:weather", Onboarding.PAGES[3])
+            assertEquals(l, 7, Onboarding.SUMMARY)
+            assertEquals(l, 16, Onboarding.PAGES.size)
         }
     }
 

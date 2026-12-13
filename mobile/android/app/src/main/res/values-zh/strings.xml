@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">摇一摇撤销</string>
     <string name="zikir_delete">删除赞念</string>
     <string name="greet_title">贺卡</string>
+    <string name="greet_prompt_text">要给亲友发送一张祝福卡吗？</string>
+    <string name="greet_prompt_make">制作卡片</string>
     <string name="greet_cuma">主麻吉庆</string>
     <string name="greet_ramadan">斋月吉庆</string>
     <string name="greet_rb">开斋节吉庆</string>
@@ -4338,5 +4340,23 @@
     <string name="notify_cat_hourly_speakNoteAndroid">用手机语音播报；静音或振动时不播报。天气为该时刻的预报（Open-Meteo）。</string>
     <string name="notify_n_hourlyWeather">%1$s，%2$s</string>
     <string name="notify_spoken_hourlyWeather">%1$s。%2$s。</string>
+    <string name="watch_clockWeather_name">时间、日期和天气</string>
+    <string name="watch_clockWeather_desc">时间、今天的日期和所选地点的天气。</string>
+    <string name="watch_date_name">日期和星期</string>
+    <string name="watch_date_desc">今天的日期和星期几。</string>
+    <string name="watch_alarm_name">下一个闹钟</string>
+    <string name="watch_alarm_desc">您在手机上用本应用设置的下一个闹钟。</string>
+    <string name="watch_alarm_none">没有闹钟</string>
+    <string name="watch_countdown_name">倒计时</string>
+    <string name="watch_countdown_desc">手机上离现在最近的倒计时。</string>
+    <string name="watch_countdown_none">没有倒计时</string>
+    <string name="onboard_promise_1">无广告</string>
+    <string name="onboard_promise_2">无费用</string>
+    <string name="onboard_promise_3">无需注册</string>
+    <string name="onboard_promise_4">无 Cookie</string>
+    <string name="onboard_promise_5">无追踪</string>
+    <string name="onboard_promise_free">完全免费</string>
+    <string name="onboard_promise_public">公益服务</string>
+    <string name="onboard_startNow">立即开始</string>
     <string name="app_name">时间与日期</string>
 </resources>

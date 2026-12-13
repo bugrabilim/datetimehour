@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">振って戻す</string>
     <string name="zikir_delete">ズィクルを削除</string>
     <string name="greet_title">グリーティングカード</string>
+    <string name="greet_prompt_text">大切な人にグリーティングカードを送りますか？</string>
+    <string name="greet_prompt_make">カードを作る</string>
     <string name="greet_cuma">祝福の金曜日を</string>
     <string name="greet_ramadan">ラマダン・ムバーラク</string>
     <string name="greet_rb">イード・アル＝フィトル・ムバーラク</string>
@@ -4338,5 +4340,23 @@
     <string name="notify_cat_hourly_speakNoteAndroid">端末の音声で読み上げます。マナーモードやバイブ中は読み上げません。天気はその時刻の予報です（Open-Meteo）。</string>
     <string name="notify_n_hourlyWeather">%1$s、%2$s</string>
     <string name="notify_spoken_hourlyWeather">%1$s。%2$s。</string>
+    <string name="watch_clockWeather_name">時刻・日付・天気</string>
+    <string name="watch_clockWeather_desc">時刻、今日の日付、選んだ場所の天気。</string>
+    <string name="watch_date_name">日付と曜日</string>
+    <string name="watch_date_desc">今日の日付と曜日。</string>
+    <string name="watch_alarm_name">次のアラーム</string>
+    <string name="watch_alarm_desc">スマートフォンでこのアプリに設定したアラームのうち次のもの。</string>
+    <string name="watch_alarm_none">アラームなし</string>
+    <string name="watch_countdown_name">カウントダウン</string>
+    <string name="watch_countdown_desc">スマートフォンのカウントダウンのうち一番近いもの。</string>
+    <string name="watch_countdown_none">カウントダウンなし</string>
+    <string name="onboard_promise_1">広告なし</string>
+    <string name="onboard_promise_2">料金なし</string>
+    <string name="onboard_promise_3">会員登録不要</string>
+    <string name="onboard_promise_4">Cookieなし</string>
+    <string name="onboard_promise_5">トラッキングなし</string>
+    <string name="onboard_promise_free">完全無料</string>
+    <string name="onboard_promise_public">みんなのためのサービス</string>
+    <string name="onboard_startNow">すぐに始める</string>
     <string name="app_name">時刻と日付</string>
 </resources>

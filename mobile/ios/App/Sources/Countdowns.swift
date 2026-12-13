@@ -61,6 +61,7 @@ struct CountdownItem: Codable, Identifiable, Equatable {
 
     static func save(_ items: [CountdownItem]) {
         UserDefaults.standard.set(try? JSONEncoder().encode(items), forKey: "countdowns")
+        WatchSync.shared.refresh() // saat komplikasyonu: en yakın geri sayım
     }
 
     /// Hatırlatmalar: bir gün önce 09.00 ve hedef anında (60 gün içinde)

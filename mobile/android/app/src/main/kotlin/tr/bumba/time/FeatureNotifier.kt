@@ -243,7 +243,9 @@ object FeatureNotifier {
             // Kapsayıcı takvimlerin çok günlü olayları yalnız ilk gününde (her gün yinelenmesin)
             val names = calEvents(day).filter { !it.type.startsWith("cal:") || it.date == day }.map { it.name }.distinct()
             if (names.isEmpty()) return@mapNotNull null
-            Planned("cal-$day", day.atTime(9, 0).atZone(zone).toInstant(), names.joinToString(" · "),
+            // Kandil, bayram gibi tebrik kartı olan günlerde sabah erken (07.00, hava özetinden önce; 10 Aralık 2026, patronun isteği)
+            val hour = if (Greetings.occasionOn(day) != null) 7 else 9
+            Planned("cal-$day", day.atTime(hour, 0).atZone(zone).toInstant(), names.joinToString(" · "),
                 T("notify.n.today", Fmt.longDate(day)), NotifyFeature.CALENDAR.tab)
         }
     }
@@ -477,7 +479,7 @@ object FeatureNotifier {
         return "${Fmt.longDate(z.toLocalDate())} · ${Fmt.hm(at, place.zone)}"
     }
 
-    private val TOOL_ROUTES = listOf("photo", "sleep", "sky", "moon", "qibla", "timer", "alarm")
+    private val TOOL_ROUTES = listOf("photo", "sleep", "sky", "moon", "qibla", "timer", "alarm", "greet")
 
     /** Bildirim kimliğinden Tümü'deki ekran; yoksa yalnız sekme açılır */
     fun toolRoute(id: String): String? = when (id.substringBefore('-')) {
@@ -488,6 +490,8 @@ object FeatureNotifier {
         "rashdul" -> "qibla"
         "cd" -> "timer"
         "alarmpre", "prealarm" -> "alarm"
+        // Tebrik kartı olan özel gün (kandil, bayram…): bildirim tebrik kartını açar (10 Aralık 2026, patronun isteği)
+        "cal" -> runCatching { LocalDate.parse(id.removePrefix("cal-")) }.getOrNull()?.let { if (Greetings.occasionOn(it) != null) "greet" else null }
         else -> null
     }
 

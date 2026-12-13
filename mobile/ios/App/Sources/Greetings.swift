@@ -52,6 +52,30 @@ enum Greetings {
         (today.month == 12 && today.day >= 20) || (today.month == 1 && today.day <= 7) ? "newyear" : "birthday"
     }
 
+    /// O gün tebrik kartı olan dini gün mü (10 Aralık 2026, patronun isteği): kandil, bayram günleri, Ramazan'ın ilk günü,
+    /// hicri yılbaşı. Vakitler kapalıysa nil. Sonuç: vesile ve günün adı. Cuma her hafta olduğu için sorulmaz (Android'deki gibi).
+    static func occasionOn(_ day: CalendarDay) -> (occasion: String, name: String)? {
+        guard Features.isOn(.prayer) else { return nil }
+        guard let e = CalendarData.shared.events(on: day).first(where: { occasionKeys[$0.key] != nil }) else { return nil }
+        return (occasionKeys[e.key]!, e.name)
+    }
+    private static let occasionKeys: [String: String] = [
+        "regaib": "kandil", "mirac": "kandil", "berat": "kandil", "kadir": "kandil", "mawlid": "kandil",
+        "rb1": "rb", "rb2": "rb", "rb3": "rb", "kb1": "kb", "kb2": "kb", "kb3": "kb", "kb4": "kb",
+        "ramadanStart": "ramadan", "hijri": "hijri",
+    ]
+    /// Özel günde uygulama o gün ilk açılınca bir kez sorulur; bildirimden karta gelindiyse sorulmaz
+    static let promptKey = "greet.prompted"
+    static func markPrompted() { UserDefaults.standard.set(CalendarDay(Date()).iso, forKey: promptKey) }
+    /// Bugün sorulacak özel gün (sorulduysa ya da kurulum sürüyorsa nil); çağrınca işaretler
+    @MainActor static func promptDue() -> (occasion: String, name: String)? {
+        let today = CalendarDay(Date())
+        guard !Onboarding.pending, UserDefaults.standard.string(forKey: promptKey) != today.iso,
+              let o = occasionOn(today) else { return nil }
+        markPrompted()
+        return o
+    }
+
     /// Bugüne en uygun vesile: yakın bayram/kandil/hicri yılbaşı/Ramazan, yoksa Cuma
     static func suggest(_ today: CalendarDay) -> String {
         func near(_ keys: Set<String>, _ days: Int) -> Bool {

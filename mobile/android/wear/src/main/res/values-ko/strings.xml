@@ -171,5 +171,15 @@
     <string name="watch_tap">탭하세요</string>
     <string name="desk_pomoDone">작업 끝, 휴식 시간입니다.</string>
     <string name="desk_breakDone">휴식 끝.</string>
+    <string name="watch_clockWeather_name">시간, 날짜, 날씨</string>
+    <string name="watch_clockWeather_desc">시간, 오늘 날짜, 선택한 장소의 날씨.</string>
+    <string name="watch_date_name">날짜와 요일</string>
+    <string name="watch_date_desc">오늘 날짜와 요일.</string>
+    <string name="watch_alarm_name">다음 알람</string>
+    <string name="watch_alarm_desc">휴대폰에서 이 앱으로 설정한 알람 중 다음 알람.</string>
+    <string name="watch_alarm_none">알람 없음</string>
+    <string name="watch_countdown_name">카운트다운</string>
+    <string name="watch_countdown_desc">휴대폰에 있는 가장 가까운 카운트다운.</string>
+    <string name="watch_countdown_none">카운트다운 없음</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

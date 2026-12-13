@@ -393,6 +393,7 @@ struct AlarmItem: Codable, Identifiable, Hashable {
     static func save(_ items: [AlarmItem]) {
         UserDefaults.standard.set(try? JSONEncoder().encode(items), forKey: storeKey)
         AlarmMusic.cleanup(keeping: items)
+        WatchSync.shared.refresh() // saat komplikasyonu: sıradaki alarm
     }
 }
 

@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">Agitar para deshacer</string>
     <string name="zikir_delete">Borrar dhikr</string>
     <string name="greet_title">Tarjetas de felicitación</string>
+    <string name="greet_prompt_text">¿Quiere enviar una tarjeta de felicitación a sus seres queridos?</string>
+    <string name="greet_prompt_make">Crear tarjeta</string>
     <string name="greet_cuma">Yumu\'a Mubarak</string>
     <string name="greet_ramadan">Ramadán Mubarak</string>
     <string name="greet_rb">Eid al-Fitr Mubarak</string>
@@ -4338,5 +4340,23 @@
     <string name="notify_cat_hourly_speakNoteAndroid">Se dice con la voz del teléfono; no se dice nada con el teléfono en silencio o vibración. El tiempo es la previsión para esa hora (Open-Meteo).</string>
     <string name="notify_n_hourlyWeather">%1$s, %2$s</string>
     <string name="notify_spoken_hourlyWeather">%1$s. %2$s.</string>
+    <string name="watch_clockWeather_name">Hora, fecha y tiempo</string>
+    <string name="watch_clockWeather_desc">La hora, la fecha de hoy y el tiempo de su lugar.</string>
+    <string name="watch_date_name">Fecha y día</string>
+    <string name="watch_date_desc">La fecha de hoy y el día de la semana.</string>
+    <string name="watch_alarm_name">Próxima alarma</string>
+    <string name="watch_alarm_desc">La próxima de las alarmas que puso con esta app en el teléfono.</string>
+    <string name="watch_alarm_none">Sin alarma</string>
+    <string name="watch_countdown_name">Cuenta atrás</string>
+    <string name="watch_countdown_desc">Su cuenta atrás más cercana, desde el teléfono.</string>
+    <string name="watch_countdown_none">Sin cuenta atrás</string>
+    <string name="onboard_promise_1">SIN ANUNCIOS</string>
+    <string name="onboard_promise_2">SIN COSTE</string>
+    <string name="onboard_promise_3">SIN REGISTRO OBLIGATORIO</string>
+    <string name="onboard_promise_4">SIN COOKIES</string>
+    <string name="onboard_promise_5">SIN RASTREO</string>
+    <string name="onboard_promise_free">TOTALMENTE GRATIS</string>
+    <string name="onboard_promise_public">Un servicio para todos</string>
+    <string name="onboard_startNow">Empezar ya</string>
     <string name="app_name">Hora y Fecha</string>
 </resources>

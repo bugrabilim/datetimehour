@@ -171,5 +171,15 @@
     <string name="watch_tap">टैप करें</string>
     <string name="desk_pomoDone">काम का सत्र पूरा — ब्रेक का समय।</string>
     <string name="desk_breakDone">ब्रेक ख़त्म हुआ।</string>
+    <string name="watch_clockWeather_name">समय, तारीख़ और मौसम</string>
+    <string name="watch_clockWeather_desc">समय, आज की तारीख़ और चुनी गई जगह का मौसम।</string>
+    <string name="watch_date_name">तारीख़ और दिन</string>
+    <string name="watch_date_desc">आज की तारीख़ और हफ़्ते का दिन।</string>
+    <string name="watch_alarm_name">अगला अलार्म</string>
+    <string name="watch_alarm_desc">फ़ोन पर इस ऐप से लगाए गए अलार्मों में से अगला।</string>
+    <string name="watch_alarm_none">कोई अलार्म नहीं</string>
+    <string name="watch_countdown_name">उलटी गिनती</string>
+    <string name="watch_countdown_desc">फ़ोन से आपकी सबसे नज़दीकी उलटी गिनती।</string>
+    <string name="watch_countdown_none">कोई उलटी गिनती नहीं</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

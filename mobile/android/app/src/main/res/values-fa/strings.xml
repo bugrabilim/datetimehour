@@ -3190,6 +3190,8 @@
     <string name="zikir_shakeUndo">تکان برای برگرداندن</string>
     <string name="zikir_delete">حذف ذکر</string>
     <string name="greet_title">کارت تبریک</string>
+    <string name="greet_prompt_text">می‌خواهید برای عزیزانتان کارت تبریک بفرستید؟</string>
+    <string name="greet_prompt_make">ساختن کارت</string>
     <string name="greet_cuma">جمعه مبارک</string>
     <string name="greet_ramadan">رمضان مبارک</string>
     <string name="greet_rb">عید فطر مبارک</string>
@@ -4338,5 +4340,23 @@
     <string name="notify_cat_hourly_speakNoteAndroid">با صدای گوشی گفته می‌شود؛ وقتی گوشی بی‌صدا یا روی لرزش است چیزی گفته نمی‌شود. آب‌وهوا پیش‌بینی همان ساعت است (Open-Meteo).</string>
     <string name="notify_n_hourlyWeather">%1$s، %2$s</string>
     <string name="notify_spoken_hourlyWeather">%1$s. %2$s.</string>
+    <string name="watch_clockWeather_name">ساعت، تاریخ و هوا</string>
+    <string name="watch_clockWeather_desc">ساعت، تاریخ امروز و هوای مکان انتخاب‌شده.</string>
+    <string name="watch_date_name">تاریخ و روز</string>
+    <string name="watch_date_desc">تاریخ امروز و روز هفته.</string>
+    <string name="watch_alarm_name">هشدار بعدی</string>
+    <string name="watch_alarm_desc">بعدی از هشدارهایی که با این برنامه در گوشی تنظیم کرده‌اید.</string>
+    <string name="watch_alarm_none">هشداری نیست</string>
+    <string name="watch_countdown_name">شمارش معکوس</string>
+    <string name="watch_countdown_desc">نزدیک‌ترین شمارش معکوس شما از گوشی.</string>
+    <string name="watch_countdown_none">شمارش معکوسی نیست</string>
+    <string name="onboard_promise_1">بدون تبلیغات</string>
+    <string name="onboard_promise_2">بدون هزینه</string>
+    <string name="onboard_promise_3">عضویت لازم نیست</string>
+    <string name="onboard_promise_4">بدون کوکی</string>
+    <string name="onboard_promise_5">بدون ردیابی</string>
+    <string name="onboard_promise_free">کاملاً رایگان</string>
+    <string name="onboard_promise_public">خدمتی همگانی</string>
+    <string name="onboard_startNow">همین حالا شروع کنید</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

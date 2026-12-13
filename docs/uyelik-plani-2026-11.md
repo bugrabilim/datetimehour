@@ -235,7 +235,8 @@ hesabı açılana kadar yalnız kodda.
   (App Functionality, kimlikle bağlantılı), Sensitive Info (dini inanç: zikir/hatim halkası; App Functionality,
   bağlantılı), Coarse Location (anonim hava bildirimi; App Functionality, bağlantılı: kayıt 24 saat hesapla tutulur),
   izleme yok; **App Review notu** 8. bölüm (`APP_REVIEW_NOTES.md`) ve Sign-In Information'da deneme hesabı; (5) Play:
-  veri güvenliği ve içerik derecelendirmesi (`PLAY_CONSOLE.md` 4).
+  veri güvenliği ve içerik derecelendirmesi (`PLAY_CONSOLE.md` 4). **4 Aralık 2026:** (4)'ün API'yle yazılabilen kısmı yapıldı (`ios-review.yml` `uyelik-beyan`: 1.1
+  taslağı, yaş beyanı, inceleme notu); deneme hesabı, Uygulama Gizliliği ve web'de yaş derecelendirmesini kaydetmek patronda.
 
 ### Açık rıza metni (sahip 15 Kasım 2026'da onayladı: "tüm önerilerin uygun")
 "Zikir ve hatim halkasına katılmanız dini inancınızla ilgili bilgi (KVKK m. 6, özel nitelikli kişisel veri)

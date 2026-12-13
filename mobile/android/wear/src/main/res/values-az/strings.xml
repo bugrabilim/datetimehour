@@ -171,5 +171,15 @@
     <string name="watch_tap">Toxunun</string>
     <string name="desk_pomoDone">İş bitdi, fasilə vaxtıdır.</string>
     <string name="desk_breakDone">Fasilə bitdi.</string>
+    <string name="watch_clockWeather_name">Saat, tarix və hava</string>
+    <string name="watch_clockWeather_desc">Saat, bugünkü tarix və seçilmiş yerin havası.</string>
+    <string name="watch_date_name">Tarix və gün</string>
+    <string name="watch_date_desc">Bugünkü tarix və həftənin günü.</string>
+    <string name="watch_alarm_name">Növbəti zəngli saat</string>
+    <string name="watch_alarm_desc">Telefonunuzda bu tətbiqlə qurduğunuz zəngli saatlardan növbəti.</string>
+    <string name="watch_alarm_none">Zəngli saat yoxdur</string>
+    <string name="watch_countdown_name">Geri sayım</string>
+    <string name="watch_countdown_desc">Telefondakı geri sayımlarınızın ən yaxını.</string>
+    <string name="watch_countdown_none">Geri sayım yoxdur</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

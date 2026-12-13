@@ -1,6 +1,7 @@
 import Foundation
 import SaatCore
 import WatchConnectivity
+import WidgetKit
 
 /// iPhone'daki yer (WatchConnectivity uygulama bağlamı: ad, enlem, boylam, saat dilimi). iPhone uygulaması yer değişince
 /// ve öne gelince gönderir (App/Sources/WatchSync.swift); son gelen saatte saklanır, iPhone yanında olmasa da kullanılır.
@@ -45,7 +46,9 @@ final class PhonePlace: NSObject, ObservableObject, WCSessionDelegate {
     }
 
     private func apply(_ c: [String: Any]) {
-        guard !c.isEmpty, let p = Self.decode(c) else { return }
+        guard !c.isEmpty else { return }
+        applyState(c)
+        guard let p = Self.decode(c) else { return }
         UserDefaults.standard.set(c, forKey: storeKey)
         let w = Self.decodeWorld(c)
         DispatchQueue.main.async { self.place = p; self.world = w }
@@ -57,5 +60,18 @@ final class PhonePlace: NSObject, ObservableObject, WCSessionDelegate {
 
     func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
         apply(applicationContext)
+    }
+
+    /// Komplikasyon için öncelikli gönderim (transferCurrentComplicationUserInfo)
+    func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any]) {
+        applyState(userInfo)
+    }
+
+    /// Sıradaki alarmlar ve geri sayımlar: App Group'a yazılır, komplikasyonlar yenilenir
+    private func applyState(_ c: [String: Any]) {
+        guard c["alarms"] != nil || c["cds"] != nil else { return }
+        PhoneShared.save(alarms: c["alarms"], cds: c["cds"])
+        WidgetCenter.shared.reloadTimelines(ofKind: "watch-next-alarm")
+        WidgetCenter.shared.reloadTimelines(ofKind: "watch-countdown")
     }
 }

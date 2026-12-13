@@ -171,5 +171,15 @@
     <string name="watch_tap">Dokunun</string>
     <string name="desk_pomoDone">Çalışma bitti, mola zamanı.</string>
     <string name="desk_breakDone">Mola bitti.</string>
+    <string name="watch_clockWeather_name">Saat, tarih ve hava</string>
+    <string name="watch_clockWeather_desc">Saat, bugünün tarihi ve seçili yerin havası.</string>
+    <string name="watch_date_name">Tarih ve gün</string>
+    <string name="watch_date_desc">Bugünün tarihi ve haftanın günü.</string>
+    <string name="watch_alarm_name">Sıradaki alarm</string>
+    <string name="watch_alarm_desc">Telefonunuzda bu uygulamayla kurduğunuz alarmlardan sıradaki.</string>
+    <string name="watch_alarm_none">Alarm yok</string>
+    <string name="watch_countdown_name">Geri sayım</string>
+    <string name="watch_countdown_desc">Telefondaki geri sayımlarınızın en yakını.</string>
+    <string name="watch_countdown_none">Geri sayım yok</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

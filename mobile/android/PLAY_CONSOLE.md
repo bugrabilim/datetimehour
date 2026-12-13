@@ -323,3 +323,19 @@ Play Console › Uygulama içeriği'ndeki bölümler, ilk kapalı test sürümü
   30 sn civarı, YouTube'da liste dışı).
 - **Mağaza sayfası:** `mobile/android/fastlane/metadata/android/` (23 dil; Play'de telif alanı yok).
 
+
+## 10. Mağaza görsellerinde ilk sıra: söz sayfası (4 Aralık 2026, patronun isteği)
+Her dil sürümünde telefon, 7 inç ve 10 inç tablet ekran görüntülerinin **ilki** söz sayfasıdır: "Reklam yok, ücret yok, üyelik şart
+değil, çerez yok, takip yok; tamamen ücretsiz, halka hizmet" (23 Play dilinde; metinler `mobile/ios/fastlane/captions.json` "soz").
+Üretmek için: `node mobile/ios/scripts/frame-screenshots.mjs --play <klasör>` → `<Play dili>/images/{phoneScreenshots,
+sevenInchScreenshots,tenInchScreenshots}/00-soz.png` (1080×1920, 1200×1920, 1600×2560). Play Console › Ana mağaza girişi'nde
+her dilde ilk görsel olarak yüklenir; diğer ekran görüntüleri arkasından gelir. "Üyelik yok" yazılmaz (üyelik isteğe bağlı,
+halkalar ve gruplar üyelik ister; patronun onayı "Üyelik şart değil").
+
+## 11. Mağaza ekran görüntüleri ve öne çıkan görsel (8 Aralık 2026, patronun kararı, soru 84: bütün diller)
+Her Play dilinde 8 telefon görseli (1080×1920: önce söz sayfası, sonra 7 ekran; App Store'daki sırayla, Vakitler'i başta
+soran dillerde Vakitler ikinci, diğerlerinde sonda) ve öne çıkan görsel (1024×500; simge, mağaza adı, söz satırları).
+Üretmek için: `./gradlew :app:testDebugUnitTest --tests '*PlayStoreScreensTest*' -Pplay.shots` (ham ekranlar
+`app/build/screens/play/<Play dili>/`), sonra `node mobile/ios/scripts/frame-screenshots.mjs --play-shots
+mobile/android/app/build/screens/play <çıktı>` → `<çıktı>/<Play dili>/images/{phoneScreenshots/*.png,featureGraphic.png}`.
+Görseller depoya girmez; Play Console › Ana mağaza girişi'nde her dilde elle yüklenir. Az, fa, fil başlıkları makine çevirisi.

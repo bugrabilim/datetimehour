@@ -13,6 +13,10 @@ struct SaatTarihWatchWidgets: WidgetBundle {
         WatchHijriWidget()
         WatchWeatherWidget()
         WatchMoonWidget()
+        WatchClockWeatherWidget()
+        WatchDateWidget()
+        WatchAlarmWidget()
+        WatchCountdownWidget()
     }
 }
 

@@ -73,7 +73,7 @@
   }
   function emit() {
     var p = current();
-    label(p);
+    label(saved());
     listeners.forEach(function (cb) { cb(p); });
     try { window.dispatchEvent(new CustomEvent("sth-place", { detail: p })); } catch (e) {}
   }
@@ -196,7 +196,8 @@
   });
 
   window.sthPlace = { use: use, attach: function (root, cb) { use(cb); }, saved: saved, current: current, open: open };
-  label(current());
+  /* Etikette yalnız kullanıcının seçtiği yer: seçim yoksa öntanımlı il yazılmaz (Londra'daki kişiye "Istanbul" görünmesin) */
+  label(saved());
   var sv0 = read();
   if (sv0 && sv0.kind === "geo" && !sv0.name && isFinite(sv0.lat) && isFinite(sv0.lon)) resolveName(sv0.lat, sv0.lon, function (nm) { write(geoPlace(sv0.lat, sv0.lon, nm)); emit(); });
   /* Konuma bağlı sayfada henüz seçim yoksa bir kez sor */

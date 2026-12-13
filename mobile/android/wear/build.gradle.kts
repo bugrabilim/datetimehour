@@ -83,6 +83,7 @@ dependencies {
     implementation(libs.wear.protolayout)
     implementation(libs.wear.complications)
     implementation(libs.concurrent.futures)
+    implementation(libs.play.wearable)
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)
     testImplementation(libs.junit)
