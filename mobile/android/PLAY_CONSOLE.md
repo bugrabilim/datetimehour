@@ -377,3 +377,12 @@ geçmeden "Değişiklikleri kaydet" açılmaz.
 - Sonra Kaydet › Sonraki › Özet › "Derecelendirmeleri uygula".
 - Sonuç (20 Aralık 2026): her bölgede "tüm yaşlar" (ClassInd L, ESRB Everyone, PEGI 3, USK 0, IARC 3+, Rusya ve Güney
   Kore 3+), etkileşimli öğe "Kullanıcı Etkileşimi". Güney Kore'deki GRAC uyarısı yalnız oyunlar içindir.
+
+**12.6 Veri güvenliği CSV'si:** Play Console › Veri güvenliği › "CSV'ye aktar" boş şablonu verir (her soru ve cevabın
+`PSL_…` kimliği; seçilen satırda "Response value" `true`, metin cevaplarda metin). Saat Tarih'in doldurulmuş hâli
+`mobile/android/play-data-safety.csv` (4. bölümle aynı: Ad, E-posta, Kullanıcı kimlikleri, Siyasi görüş veya dini inanç,
+Yaklaşık konum, Kullanıcı tarafından oluşturulan diğer içerikler; hepsi toplanır, paylaşılmaz, kısa süreli değil,
+isteğe bağlı; aktarımda şifreli; hesap e-posta + şifre; Bumba ortak üyeliği "uygulama dışında oluşturulan hesap";
+hesap silme ve veri silme adresleri). "CSV'den içe aktar" ile yüklenir, Önizleme'de denetlenip kaydedilir. Başka
+uygulamada önce o uygulamanın kendi şablonu alınır (soru listesi değişebilir), bu dosya örnek olarak kullanılır.
+Veri türü değişirse (yeni izin, yeni sunucuya giden veri) CSV ve 4. bölüm birlikte güncellenir.
