@@ -339,3 +339,39 @@ soran dillerde Vakitler ikinci, diğerlerinde sonda) ve öne çıkan görsel (10
 `app/build/screens/play/<Play dili>/`), sonra `node mobile/ios/scripts/frame-screenshots.mjs --play-shots
 mobile/android/app/build/screens/play <çıktı>` → `<çıktı>/<Play dili>/images/{phoneScreenshots/*.png,featureGraphic.png}`.
 Görseller depoya girmez; Play Console › Ana mağaza girişi'nde her dilde elle yüklenir. Az, fa, fil başlıkları makine çevirisi.
+
+## 12. Play Console ekranları, gerçek sırasıyla (20 Aralık 2026, patronun isteği: "not al, başka uygulamada da doğru yönlendir")
+Patronun ekran görüntülerinden; Play Console Türkçe arayüzündeki soru metinleri ve Saat Tarih'in cevabı. Başka Bumba
+uygulamasında aynı sıra izlenir, cevap o uygulamanın özelliklerine göre verilir.
+
+**12.1 Uygulama oluştur formu** (paket adı ve imzalama artık burada): Uygulama adı · **Paket adı** (`tr.bumba.time`;
+"Müsaitlik durumunu kontrol edin" ile denetlenir, sonradan değişmez) · Varsayılan dil · Uygulama veya oyun · Ücretsiz
+veya ücretli · bilgi kutusu "Otomatik korumadan yararlanırsınız" (seçim yok) · Beyanlar: Geliştirici Program
+Politikaları, **Play Uygulama İmzalama Hizmet Şartları**, ABD ihracat yasaları (üçü işaretlenir).
+
+**12.2 Kontrol paneli sırası:** Dahili test (kilitsiz, inceleme yok) · "Uygulamanızın kurulumunu tamamlayın":
+Gizlilik politikası, Oturum açma bilgileri, Reklam, İçerik derecelendirme, Hedef kitle, Veri güvenliği, Resmî kurum
+uygulamaları, Finans ile ilgili özellikler, Sağlık, Tüccar durumu, Kategori ve iletişim, Mağaza girişi · Kapalı test
+(kurulum bitene kadar kilitli) · Üretim. Dahili test kapalı testin ön koşulu değildir; dahili teste yüklenen paket
+kapalı testte "Kitaplıktan ekle" ile yeniden seçilir.
+
+**12.3 Test kullanıcı listesi:** adres üst kutuya yazılır ve **Enter**'a basılır; alttaki "E-posta adresleri" kutusuna
+geçmeden "Değişiklikleri kaydet" açılmaz.
+
+**12.4 Oturum açma bilgileri:** sıradan bir **deneme üyesi** (yönetici hesabı bilgi@bumbagroup.com değil); adres ve
+şifre yalnız bu ekrana; "Diğer bilgiler" İngilizce.
+
+**12.5 İçerik derecelendirmesi** (kategori "Diğer Tüm Uygulama Türleri"):
+- İndirilen uygulama: paket derecelendirmeye konu içerik barındırıyor mu → Hayır.
+- Kullanıcı içeriğinin paylaşılması: kullanıcılar sesli/metin/resim yoluyla etkileşebiliyor mu → **Evet** (halka, grup,
+  görünen ad) · içeriğin asıl kaynağı kullanıcı içeriği mi → Hayır · çıplaklık paylaşımı → Hayır · sansürsüz gerçek
+  şiddet → Hayır · engelleme özelliği → Evet · bildirme özelliği → Evet · sohbet denetleniyor mu → Evet (sohbet yok;
+  adlar süzgeçten geçer, bildirimler incelenir) · etkileşimler yalnız davet edilenlerle sınırlanabiliyor mu → Evet.
+- Online içerik: indirmenin parçası olmayan, uygulamadan erişilen içeriği öne çıkarıyor mu (Netflix filmleri, Spotify
+  şarkıları, haber makaleleri örneği) → Saat Tarih'te Hayır seçildi (Kâbe canlı yayını resmî yayıncının tek kanalı,
+  katalog değil; hava ve harita veridir).
+- Yaş kısıtlamasına tabi ürünler (sigara, alkol, silah, kumar) → Hayır.
+- Çeşitli: gerçek ve tam konumu diğer kullanıcılarla paylaşıyor mu → Hayır · dijital ürün satın alma → Hayır · nakit
+  ödül, hediye kartı, kripto, NFT → Hayır · web tarayıcısı ya da arama motoru mu → Hayır · esas olarak haber ya da
+  eğitim ürünü mü → Hayır.
+- Sonra Kaydet › Sonraki › Özet › "Derecelendirmeleri uygula".
