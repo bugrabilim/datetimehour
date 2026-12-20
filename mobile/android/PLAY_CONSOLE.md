@@ -375,3 +375,5 @@ geçmeden "Değişiklikleri kaydet" açılmaz.
   ödül, hediye kartı, kripto, NFT → Hayır · web tarayıcısı ya da arama motoru mu → Hayır · esas olarak haber ya da
   eğitim ürünü mü → Hayır.
 - Sonra Kaydet › Sonraki › Özet › "Derecelendirmeleri uygula".
+- Sonuç (20 Aralık 2026): her bölgede "tüm yaşlar" (ClassInd L, ESRB Everyone, PEGI 3, USK 0, IARC 3+, Rusya ve Güney
+  Kore 3+), etkileşimli öğe "Kullanıcı Etkileşimi". Güney Kore'deki GRAC uyarısı yalnız oyunlar içindir.
