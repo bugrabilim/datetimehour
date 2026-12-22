@@ -30,9 +30,7 @@ rec_stop() {
     adb pull "$f" "$OUT/parts/" >/dev/null && echo "file '$(basename "$f")'" >> "$OUT/parts/$REC_NAME.txt"
     adb shell rm "$f"
   done
-  (cd "$OUT/parts" && ffmpeg -loglevel error -y -f concat -safe 0 -i "$REC_NAME.txt" -c:v libx264 -pix_fmt yuv420p -crf 23 \
-    -vf "scale=720:-2" "../$1.mp4")
-  ls -la "$OUT/$1.mp4"
+  ls -la "$OUT/parts"
 }
 # Tercihleri yazar (uygulama kapalıyken). $1: ek XML satırları
 prefs() {
@@ -52,7 +50,9 @@ prefs() {
   # İlk kurulum işareti: yoksa uygulama notify.asked'i siler (Prefs.clearRestoredDeviceKeys)
   adb shell "run-as $PKG sh -c 'mkdir -p no_backup && touch no_backup/installed'"
 }
-open_tool() { adb shell am start -W -n $PKG/.MainActivity --ei startTab 6 --es tool "$1" >/dev/null; sleep 3; }
+open_tool() { adb shell am force-stop $PKG; adb shell am start -W -n $PKG/.MainActivity --ei startTab 6 --es tool "$1" >/dev/null; sleep 3; }
+resume_app() { adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3; }
+top() { for i in 1 2 3; do adb shell input swipe 540 700 540 1900 300; sleep 0.5; done; }
 # Saat:dakika, cihazın yerel saatiyle, şimdiden $1 saniye sonrasının bir sonraki tam dakikası
 alarm_at() {
   local t=$(( $(adb shell date +%s | tr -d '\r') + $1 + 59 ))
@@ -72,17 +72,18 @@ prefs '<string name="hiit.cfg">5,12,6,3</string>'
 rec_start su
 open_tool timer; shot timer
 tap "Interval"; sleep 2; shot interval
-tap "Start" 4; sleep 7; shot hiit-running
+tap "Start" 4; sleep 1; top; sleep 6; shot hiit-running
 adb shell input keyevent KEYCODE_HOME; sleep 2
 adb shell cmd statusbar expand-notifications; sleep 14; shot hiit-notif
 adb shell cmd statusbar collapse; sleep 1
-open_tool timer; sleep 2
+resume_app; top
 tap "Pause" 4; sleep 3; shot hiit-paused
 open_tool appearance
-tap "Show floating clock" 10; sleep 3; shot float-on
+tap "Show floating clock" 16; sleep 3; shot float-on
 adb shell input keyevent KEYCODE_HOME; sleep 5; shot float-home
 adb shell cmd statusbar expand-notifications; sleep 3
-tap "Hide floating clock" 0; sleep 3; shot float-off
+if ! python3 "$HERE/uitap.py" tap "Hide floating clock" 0; then adb shell cmd statusbar collapse; resume_app; tap "Hide floating clock" 16; fi
+sleep 3; shot float-off
 adb shell cmd statusbar collapse; sleep 2
 rec_stop special-use
 
@@ -94,17 +95,22 @@ open_tool sleep; shot sleep
 tap "Play" 10; sleep 6; shot sleep-playing
 adb shell input keyevent KEYCODE_HOME; sleep 2
 adb shell cmd statusbar expand-notifications; sleep 8; shot sound-notif
-tap "Stop sound" 0; sleep 2
-adb shell cmd statusbar collapse; sleep 1
+if ! python3 "$HERE/uitap.py" tap "Stop sound" 0; then adb shell cmd statusbar collapse; resume_app; tap "Stop" 10; fi
+sleep 2; adb shell cmd statusbar collapse; sleep 1
 open_tool alarm; sleep 3; shot alarm-list
 # Ekranı kilitle: tam ekran alarm yalnız kilitli ekranda açılır
+adb shell dumpsys alarm | grep -i -A3 "tr.bumba.time" > "$OUT/alarms-dump.txt" || true
 adb shell input keyevent KEYCODE_SLEEP
-until [ "$(adb shell date +%H:%M | tr -d '\r')" = "$AT" ]; do sleep 2; done
-sleep 25; shot alarm-ringing
+for i in $(seq 1 60); do
+  sleep 3
+  if adb shell dumpsys activity activities | grep -q "AlarmActivity"; then break; fi
+done
+sleep 20; shot alarm-ringing
 python3 "$HERE/uitap.py" swipe "Slide to stop" 0 || shot alarm-swipe-miss
 sleep 4
 rec_stop media-playback
 
+if [ "${PARCA:-hepsi}" != "hepsi" ]; then adb logcat -d > "$OUT/logcat.txt"; ls -la "$OUT"; exit 0; fi
 # 3) Sağlık: akıllı alarm (pencerede hareket algılayıcı, hafif uykuda erken çalar)
 AT=$(alarm_at 690); H=${AT%:*}; M=${AT#*:}
 prefs "<string name=\"alarms\">[{&quot;id&quot;:&quot;demo-smart&quot;,&quot;hour&quot;:$((10#$H)),&quot;minute&quot;:$((10#$M)),&quot;label&quot;:&quot;Wake up&quot;,&quot;days&quot;:[],&quot;enabled&quot;:true,&quot;smart&quot;:10}]</string>"
@@ -136,5 +142,5 @@ sleep 12; shot smart-ringing
 python3 "$HERE/uitap.py" swipe "Slide to stop" 0 || shot smart-swipe-miss
 sleep 4
 rec_stop health-b
-(cd "$OUT" && printf "file 'health-a.mp4'\nfile 'health-b.mp4'\n" > h.txt && ffmpeg -loglevel error -y -f concat -safe 0 -i h.txt -c copy health.mp4)
 ls -la "$OUT"
+adb logcat -d > "$OUT/logcat.txt"

@@ -17,8 +17,14 @@ def adb(*a):
 
 
 def find(label):
-    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
-    xml = adb("shell", "cat", "/sdcard/ui.xml")
+    xml = ""
+    for _ in range(3):
+        adb("shell", "rm", "-f", "/sdcard/ui.xml")
+        adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+        xml = adb("shell", "cat", "/sdcard/ui.xml")
+        if "<hierarchy" in xml:
+            break
+        time.sleep(1)
     if "<hierarchy" not in xml:
         return None
     root = ET.fromstring(xml[xml.index("<hierarchy"):])

@@ -4,6 +4,12 @@ name: Android Play videoları
 # (mobil derleme kuralı). Videolar artifact olarak yüklenir; YouTube'a yükleme bu iş akışında yok.
 on:
   workflow_dispatch:
+    inputs:
+      parca:
+        description: "Hangi videolar"
+        type: choice
+        options: [hepsi, ozel-medya]
+        default: hepsi
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -37,7 +43,7 @@ jobs:
           profile: pixel_6
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: bash mobile/android/scripts/play-videos.sh
+          script: PARCA=${{ inputs.parca }} bash mobile/android/scripts/play-videos.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
