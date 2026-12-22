@@ -403,3 +403,8 @@ rahatlama, zihinsel netlik** (nefes egzersizi); Tıp ve araştırma maddeleri bo
 "Satıcı durumunuz bu uygulama için geçerli mi" → Saat Tarih'te **Evet** (hesap düzeyindeki karar, soru 13; "Hayır" AEA ve
 BK kullanıcılarına tüketici koruma yasalarının bu uygulamada geçerli olmadığını bildirir). Hizmet Şartları URL'si
 (isteğe bağlı, dünyada herkese açık, giriş istemeyen HTML sayfası): https://bumbagroup.com/en/uyelik-sozlesmesi.
+
+**12.10 Mağaza ayarları:** kategori Araçlar; "Etiketleri yönet" (en çok 5, "Filtre ekle" ile aranır; "Saat ve alarm"
+tek etiket). Saat Tarih (20 Aralık 2026): Saat ve alarm, Takvim, Hava durumu, Dini metin, Uyku. İletişim e-postası
+bilgi@bumbagroup.com, web sitesi https://time.bumba.tr, telefon boş. "Harici pazarlama" (Google Play dışında tanıtım)
+işaretli kalır.
