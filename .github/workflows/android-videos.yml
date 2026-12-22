@@ -8,7 +8,7 @@ on:
       parca:
         description: "Hangi videolar"
         type: choice
-        options: [hepsi, ozel-medya]
+        options: [hepsi, ozel-medya, medya]
         default: hepsi
 
 concurrency:

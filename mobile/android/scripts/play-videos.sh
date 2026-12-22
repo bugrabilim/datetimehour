@@ -16,7 +16,7 @@ now_ms() { echo $(( $(adb shell date +%s | tr -d '\r') * 1000 )); }
 rec_start() {
   REC_NAME=$1; REC_N=0
   ( while [ ! -f "$OUT/stop-$REC_NAME" ]; do
-      REC_N=$((REC_N + 1)); adb shell screenrecord --bit-rate 6000000 --time-limit 180 "/sdcard/$REC_NAME-$REC_N.mp4"
+      REC_N=$((REC_N + 1)); adb shell screenrecord --bit-rate 6000000 --time-limit 180 "/sdcard/$REC_NAME-$REC_N.mp4"; sleep 1
     done ) &
   REC_PID=$!
   sleep 1
@@ -67,6 +67,7 @@ adb shell settings put system screen_off_timeout 1800000
 adb shell svc power stayon true
 adb shell cmd uimode night no
 
+if [ "${PARCA:-hepsi}" != "medya" ]; then
 # 1) Özel kullanım: aralık antrenmanı (sesli duyurular, kilitli ekranda sürer) ve yüzen saat
 prefs '<string name="hiit.cfg">5,12,6,3</string>'
 rec_start su
@@ -86,10 +87,10 @@ if ! python3 "$HERE/uitap.py" tap "Hide floating clock" 0; then adb shell cmd st
 sleep 3; shot float-off
 adb shell cmd statusbar collapse; sleep 2
 rec_stop special-use
+fi
 
 # 2) Medya oynatma: uyku sesleri (ekran kapalıyken sürer) ve kademeli alarm sesi
-AT=$(alarm_at 75); H=${AT%:*}; M=${AT#*:}
-prefs "<string name=\"alarms\">[{&quot;id&quot;:&quot;demo-rise&quot;,&quot;hour&quot;:$((10#$H)),&quot;minute&quot;:$((10#$M)),&quot;label&quot;:&quot;Wake up&quot;,&quot;days&quot;:[],&quot;enabled&quot;:true,&quot;rise&quot;:true}]</string><string name=\"sleep.noise\">rain</string><int name=\"sleep.timer\" value=\"15\" />"
+prefs "<string name=\"sleep.noise\">rain</string><int name=\"sleep.timer\" value=\"15\" />"
 rec_start mp
 open_tool sleep; shot sleep
 tap "Play" 10; sleep 6; shot sleep-playing
@@ -97,6 +98,8 @@ adb shell input keyevent KEYCODE_HOME; sleep 2
 adb shell cmd statusbar expand-notifications; sleep 8; shot sound-notif
 if ! python3 "$HERE/uitap.py" tap "Stop sound" 0; then adb shell cmd statusbar collapse; resume_app; tap "Stop" 10; fi
 sleep 2; adb shell cmd statusbar collapse; sleep 1
+AT=$(alarm_at 50); H=${AT%:*}; M=${AT#*:}
+prefs "<string name=\"alarms\">[{&quot;id&quot;:&quot;demo-rise&quot;,&quot;hour&quot;:$((10#$H)),&quot;minute&quot;:$((10#$M)),&quot;label&quot;:&quot;Wake up&quot;,&quot;days&quot;:[],&quot;enabled&quot;:true,&quot;rise&quot;:true}]</string>"
 open_tool alarm; sleep 3; shot alarm-list
 # Ekranı kilitle: tam ekran alarm yalnız kilitli ekranda açılır
 adb shell dumpsys alarm | grep -i -A3 "tr.bumba.time" > "$OUT/alarms-dump.txt" || true
