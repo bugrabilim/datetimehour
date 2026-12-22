@@ -382,7 +382,7 @@ geçmeden "Değişiklikleri kaydet" açılmaz.
 `PSL_…` kimliği; seçilen satırda "Response value" `true`, metin cevaplarda metin). Saat Tarih'in doldurulmuş hâli
 `mobile/android/play-data-safety.csv` (4. bölümle aynı: Ad, E-posta, Kullanıcı kimlikleri, Siyasi görüş veya dini inanç,
 Yaklaşık konum, Kullanıcı tarafından oluşturulan diğer içerikler; hepsi toplanır, paylaşılmaz, kısa süreli değil,
-isteğe bağlı; aktarımda şifreli; hesap e-posta + şifre; Bumba ortak üyeliği "uygulama dışında oluşturulan hesap";
+isteğe bağlı; aktarımda şifreli; hesap e-posta + şifre; "uygulama dışında oluşturulan hesap" sorusu boş bırakılır (uygulamada hesap açılabildiği için Play bu soruya cevap kabul etmiyor: "PSL_HAS_OUTSIDE_APP_ACCOUNTS sorusuna yanıt veremezsiniz");
 hesap silme ve veri silme adresleri). "CSV'den içe aktar" ile yüklenir, Önizleme'de denetlenip kaydedilir. Başka
 uygulamada önce o uygulamanın kendi şablonu alınır (soru listesi değişebilir), bu dosya örnek olarak kullanılır.
 Veri türü değişirse (yeni izin, yeni sunucuya giden veri) CSV ve 4. bölüm birlikte güncellenir.

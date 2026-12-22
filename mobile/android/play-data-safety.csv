@@ -16,11 +16,11 @@ PSL_DATA_DELETION_URL,,https://hesap.time.bumba.tr/hesap?sekme=veri,MAYBE_REQUIR
 PSL_DATA_COLLECTION_COMPLIES_FAMILY_POLICY,,,OPTIONAL,Yalnızca uygulamanızın hedef yaş grubunda çocukların bulunduğunu belirttiyseniz veya Aileler İçin programına kaydolduysanız bu soruyu cevaplayın. Yukarıdaki durumlardan herhangi biri geçerliyse Google Play Aile Politikası'na (https://support.google.com/googleplay/android-developer/answer/9893335) uymanız gerekmektedir. Bu taahhüdünüzü mağaza girişinizdeki Veri Güvenliği bölümünde kullanıcılarla paylaşmak istiyor musunuz?
 PSL_INDEPENDENTLY_VALIDATED,,false,OPTIONAL,"Uygulamanız, Mobil Uygulama Güvenlik Değerlendirmesi (MASA) çerçevesine göre bağımsız bir güvenlik incelemesini başarıyla tamamladı mı? Yalnızca inceleme olumlu sonuçlandıysa ""evet"" yanıtını verin."
 PSL_UPI_BADGE_OPT_IN,,,OPTIONAL,Bu rozeti mağaza girişinizde göstermek istiyor musunuz?
-PSL_HAS_OUTSIDE_APP_ACCOUNTS,,true,OPTIONAL,"Kullanıcılar, uygulama dışında oluşturulan hesaplarla uygulamanıza giriş yapabilir mi?"
+PSL_HAS_OUTSIDE_APP_ACCOUNTS,,,OPTIONAL,"Kullanıcılar, uygulama dışında oluşturulan hesaplarla uygulamanıza giriş yapabilir mi?"
 PSL_OUTSIDE_APP_ACCOUNT_TYPES,PSL_LOGIN_WITH_OUTSIDE_APP_ID,,MULTIPLE_CHOICE,"Bu hesaplar nasıl oluşturulur?/Uygulama dışında kimlik belirleme (ör. SIM bağlama, hizmet aboneliği)"
 PSL_OUTSIDE_APP_ACCOUNT_TYPES,PSL_LOGIN_THROUGH_EMPLOYMENT_OR_ENTERPRISE_ACCOUNT,,MULTIPLE_CHOICE,Bu hesaplar nasıl oluşturulur?/İş yerinden alınan veya kurumsal hesaplar aracılığıyla
-PSL_OUTSIDE_APP_ACCOUNT_TYPES,PSL_OUTSIDE_APP_ACCOUNT_TYPE_OTHER,true,MULTIPLE_CHOICE,Bu hesaplar nasıl oluşturulur?/Diğer
-PSL_OUTSIDE_APP_ACCOUNT_TYPE_SPECIFY,,Bumba Group shared membership: an account opened in another Bumba Group product (or on the web at hesap.time.bumba.tr) can sign in with the same email address and password.,MAYBE_REQUIRED,Bu hesapların nasıl oluşturulduğunu açıklayın
+PSL_OUTSIDE_APP_ACCOUNT_TYPES,PSL_OUTSIDE_APP_ACCOUNT_TYPE_OTHER,,MULTIPLE_CHOICE,Bu hesaplar nasıl oluşturulur?/Diğer
+PSL_OUTSIDE_APP_ACCOUNT_TYPE_SPECIFY,,,MAYBE_REQUIRED,Bu hesapların nasıl oluşturulduğunu açıklayın
 PSL_DATA_TYPES_PERSONAL,PSL_NAME,true,MULTIPLE_CHOICE,Kişisel bilgiler/Ad
 PSL_DATA_TYPES_PERSONAL,PSL_EMAIL,true,MULTIPLE_CHOICE,Kişisel bilgiler/E-posta adresi
 PSL_DATA_TYPES_PERSONAL,PSL_USER_ACCOUNT,true,MULTIPLE_CHOICE,Kişisel bilgiler/Kullanıcı kimlikleri
