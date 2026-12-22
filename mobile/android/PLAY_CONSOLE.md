@@ -408,3 +408,9 @@ BK kullanıcılarına tüketici koruma yasalarının bu uygulamada geçerli olma
 tek etiket). Saat Tarih (20 Aralık 2026): Saat ve alarm, Takvim, Hava durumu, Dini metin, Uyku. İletişim e-postası
 bilgi@bumbagroup.com, web sitesi https://time.bumba.tr, telefon boş. "Harici pazarlama" (Google Play dışında tanıtım)
 işaretli kalır.
+
+**12.11 Varsayılan mağaza girişi** (Büyüt › Mağaza girişleri): dil seçici (varsayılan tr-TR; diğer diller "Yapay zeka ile
+çevirileri içe aktarın" ya da elle), Yaygın metin öğeleri (ad 30, kısa açıklama 80, tam açıklama 4000), Yaygın görsel
+öğeler (simge 512×512 PNG/JPEG ≤1 MB, özellik grafiği 1024×500 ≤15 MB, YouTube videosu isteğe bağlı), Telefon öğeleri
+(2–8 ekran görüntüsü, 9:16; tanıtım için kenarı ≥1080 en az 4), katlanabilir cihaz, tablet, masaüstü ve Android XR
+bölümleri isteğe bağlı. Kaynaklar: `fastlane/metadata/android/<dil>/`, `marka/ikon-512.png`, 11. bölümdeki görseller.
