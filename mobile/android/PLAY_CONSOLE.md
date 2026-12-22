@@ -420,3 +420,5 @@ nüfusun çoğunlukta olduğu dillerde (ar, id, ur, fa, az, ms, bn) ad namaz vak
 vb.), kısa açıklama namaz, ezan, kıble, Kur'an ve hava durumuyla başlar; tam açıklamada "Namaz vakitleri, Kur'an ve
 kıble" ile "Hava durumu" bölümleri ilk sırada. Öbür dillerde nötr ad kalır. Bütün dillerde "hesap yok" yerine "üyelik
 şart değil" anlamı.
+Uygulama adı her dilde App Store'daki adın aynısıdır (22 Aralık 2026, patronun kararı); App Store'da olmayan dillerde
+(fa, az, fil) Play'e özgü ad kalır. App Store'daki ad değişirse Play `title.txt` de değişir.
