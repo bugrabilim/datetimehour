@@ -398,3 +398,8 @@ uygulamada en az bir sağlık özelliği seçilmek zorunda (yoksa izin manifestt
 (11 madde), İnsan odaklı araştırmalar, Diğer. Saat Tarih: **Aktivite ve fitness** (aralık antrenmanı, Health
 Connect'e yazma), **Uyku yönetimi** (uyku planı, yatma hatırlatması, akıllı alarm, uyku sesleri), **Stres yönetimi,
 rahatlama, zihinsel netlik** (nefes egzersizi); Tıp ve araştırma maddeleri boş.
+
+**12.9 Uygulama düzeyinde tacirlik durumu ve Hizmet Şartları:** hesaptaki satıcı (tacir) beyanı uygulamaya devralınır;
+"Satıcı durumunuz bu uygulama için geçerli mi" → Saat Tarih'te **Evet** (hesap düzeyindeki karar, soru 13; "Hayır" AEA ve
+BK kullanıcılarına tüketici koruma yasalarının bu uygulamada geçerli olmadığını bildirir). Hizmet Şartları URL'si
+(isteğe bağlı, dünyada herkese açık, giriş istemeyen HTML sayfası): https://bumbagroup.com/en/uyelik-sozlesmesi.
