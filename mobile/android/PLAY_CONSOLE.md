@@ -386,3 +386,8 @@ isteğe bağlı; aktarımda şifreli; hesap e-posta + şifre; "uygulama dışın
 hesap silme ve veri silme adresleri). "CSV'den içe aktar" ile yüklenir, Önizleme'de denetlenip kaydedilir. Başka
 uygulamada önce o uygulamanın kendi şablonu alınır (soru listesi değişebilir), bu dosya örnek olarak kullanılır.
 Veri türü değişirse (yeni izin, yeni sunucuya giden veri) CSV ve 4. bölüm birlikte güncellenir.
+
+**12.7 Finans ile ilgili özellikler:** liste (bankacılık ve krediler, ödemeler ve para transferi, satın alma
+sözleşmeleri, alım satım ve fonlar, destek hizmetleri, diğer) ya da en alttaki "Uygulamamda finans ile ilgili özellik
+sağlanmıyor". Saat Tarih: yalnız en alttaki (zekât hesaplayıcısı ödeme almaz, yalnız hesap yapar); ikinci adım
+"Dokümanlar" bu seçimde istenmez.
