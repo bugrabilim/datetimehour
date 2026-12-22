@@ -1,4 +1,4 @@
-Heure & Date réunit l'horloge, les widgets, le réveil, la météo, le calendrier et des dizaines d'outils du quotidien dans une app claire. Sans compte, sans publicité, sans suivi.
+Heure & Date réunit l'horloge, les widgets, le réveil, la météo, le calendrier et des dizaines d'outils du quotidien dans une app claire. Compte facultatif, sans publicité, sans suivi.
 
 Réglée pour vous
 • Quelques questions rapides au premier lancement ; la barre du bas se construit avec les sections que vous voulez

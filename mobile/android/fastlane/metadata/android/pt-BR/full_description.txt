@@ -1,4 +1,4 @@
-Hora e Data reúne relógio, widgets, alarmes, clima, calendário e dezenas de ferramentas do dia a dia em um app simples. Sem conta, sem anúncios e sem rastreamento.
+Hora e Data reúne relógio, widgets, alarmes, clima, calendário e dezenas de ferramentas do dia a dia em um app simples. Conta opcional, sem anúncios e sem rastreamento.
 
 Feito para você
 • Algumas perguntas rápidas na primeira abertura; a barra inferior é montada com as seções que você quiser
