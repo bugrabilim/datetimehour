@@ -414,3 +414,9 @@ işaretli kalır.
 öğeler (simge 512×512 PNG/JPEG ≤1 MB, özellik grafiği 1024×500 ≤15 MB, YouTube videosu isteğe bağlı), Telefon öğeleri
 (2–8 ekran görüntüsü, 9:16; tanıtım için kenarı ≥1080 en az 4), katlanabilir cihaz, tablet, masaüstü ve Android XR
 bölümleri isteğe bağlı. Kaynaklar: `fastlane/metadata/android/<dil>/`, `marka/ikon-512.png`, 11. bölümdeki görseller.
+
+**12.12 Mağaza metinleri (22 Aralık 2026, patronun kararı, soru 92):** Play'in varsayılan dili Türkçe. Türkçe ve Müslüman
+nüfusun çoğunlukta olduğu dillerde (ar, id, ur, fa, az, ms, bn) ad namaz vakitleriyle ("Saat Tarih: Namaz Vakitleri"
+vb.), kısa açıklama namaz, ezan, kıble, Kur'an ve hava durumuyla başlar; tam açıklamada "Namaz vakitleri, Kur'an ve
+kıble" ile "Hava durumu" bölümleri ilk sırada. Öbür dillerde nötr ad kalır. Bütün dillerde "hesap yok" yerine "üyelik
+şart değil" anlamı.
