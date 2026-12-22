@@ -1,4 +1,15 @@
-Jam & Tanggal menyatukan jam, widget, alarm, cuaca, kalender, dan puluhan alat sehari-hari dalam satu aplikasi yang rapi. Akun tidak wajib, tanpa iklan, tanpa pelacakan.
+Jam & Tanggal menyatukan jadwal salat dan azan, kiblat, Al-Qur'an, cuaca, jam, widget, alarm, kalender, dan puluhan alat sehari-hari dalam satu aplikasi yang rapi. Akun tidak wajib, tanpa iklan, tanpa pelacakan.
+
+Jadwal salat, Al-Qur'an, dan kiblat
+• Jadwal salat di mana saja dengan 14 metode perhitungan dan Asar Hanafi; seluruh 81 provinsi dan 973 distrik di Turki
+• Notifikasi dengan azan, alarm waktu salat, mode senyap saat waktu salat, jadwal imsakiyah Ramadan
+• Kompas kiblat dan masjid terdekat
+• Al-Qur'an berbahasa Arab, doa, Asmaul Husna, penghitung tasbih, pencatat salat dan puasa, kalkulator zakat, kartu ucapan
+
+Cuaca
+• Prakiraan per jam dan 14 hari, kualitas udara dan serbuk sari, perbandingan tiga model cuaca
+• Layar yang bergerak mengikuti cuaca: hujan, salju, awan, angin, dan petir
+• Ringkasan cuaca pagi dan notifikasi cuaca opsional
 
 Disiapkan untuk Anda
 • Beberapa pertanyaan singkat saat pertama dibuka; bilah bawah disusun dari bagian yang Anda inginkan
@@ -17,11 +28,6 @@ Alarm, tidur, dan fokus
 • Pomodoro dengan statistik dan daftar tugas, pengatur waktu belajar, pemblokiran aplikasi saat fokus
 • Latihan interval dengan panduan suara, bahkan saat layar mati; simpan latihan ke Health Connect
 
-Cuaca
-• Prakiraan per jam dan 14 hari, kualitas udara dan serbuk sari, perbandingan tiga model cuaca
-• Layar yang bergerak mengikuti cuaca: hujan, salju, awan, angin, dan petir
-• Ringkasan cuaca pagi dan notifikasi cuaca opsional
-
 Kalender
 • Tampilan bulan, minggu, hari, agenda, dan tahun berdampingan dengan kalender di ponsel Anda
 • Hari libur resmi di 31 negara dan hari istimewa
@@ -36,12 +42,6 @@ Langit dan musim
 • Matahari terbit dan terbenam, golden hour dan blue hour, bulan terbit dan terbenam, kalender bulan
 • Gerhana dengan peta, langit malam dengan planet dan bintang, notifikasi peristiwa langit
 • Musim dijelaskan untuk anak-anak
-
-Jadwal salat dan kiblat
-• Jadwal salat di mana saja dengan 14 metode perhitungan dan Asar Hanafi; seluruh 81 provinsi dan 973 distrik di Turki
-• Notifikasi dengan azan, alarm waktu salat, mode senyap saat waktu salat, jadwal imsakiyah Ramadan
-• Kompas kiblat dan masjid terdekat
-• Al-Qur'an berbahasa Arab, doa, Asmaul Husna, penghitung tasbih, pencatat salat dan puasa, kalkulator zakat, kartu ucapan
 
 Privasi
 Lokasi Anda tetap di ponsel. Hanya untuk cuaca dan masjid terdekat, lokasi perkiraan dikirim ke layanan terkait (Open-Meteo, OpenStreetMap), tidak pernah identitas Anda. Lihat dan matikan setiap izin di Pengaturan › Izin.
