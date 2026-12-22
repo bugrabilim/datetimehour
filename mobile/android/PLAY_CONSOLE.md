@@ -391,3 +391,10 @@ Veri türü değişirse (yeni izin, yeni sunucuya giden veri) CSV ve 4. bölüm 
 sözleşmeleri, alım satım ve fonlar, destek hizmetleri, diğer) ya da en alttaki "Uygulamamda finans ile ilgili özellik
 sağlanmıyor". Saat Tarih: yalnız en alttaki (zekât hesaplayıcısı ödeme almaz, yalnız hesap yapar); ikinci adım
 "Dokümanlar" bu seçimde istenmez.
+
+**12.8 Sağlık uygulamaları** (iki adım: özellikler, bölgesel koşullar): Health Connect izni (`WRITE_EXERCISE`) olan
+uygulamada en az bir sağlık özelliği seçilmek zorunda (yoksa izin manifestten kaldırılmalı). Gruplar: Sağlık ve fitness
+(aktivite ve fitness, beslenme ve kilo, âdet takibi, uyku yönetimi, stres yönetimi/rahatlama/zihinsel netlik), Tıp
+(11 madde), İnsan odaklı araştırmalar, Diğer. Saat Tarih: **Aktivite ve fitness** (aralık antrenmanı, Health
+Connect'e yazma), **Uyku yönetimi** (uyku planı, yatma hatırlatması, akıllı alarm, uyku sesleri), **Stres yönetimi,
+rahatlama, zihinsel netlik** (nefes egzersizi); Tıp ve araştırma maddeleri boş.
