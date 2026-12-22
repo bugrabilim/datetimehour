@@ -422,3 +422,11 @@ kıble" ile "Hava durumu" bölümleri ilk sırada. Öbür dillerde nötr ad kal�
 şart değil" anlamı.
 Uygulama adı her dilde App Store'daki adın aynısıdır (22 Aralık 2026, patronun kararı); App Store'da olmayan dillerde
 (fa, az, fil) Play'e özgü ad kalır. App Store'daki ad değişirse Play `title.txt` de değişir.
+
+**12.13 Kapalı test sürümü ve beyanlar (22 Aralık 2026):** Kapalı test › Ülke seç (bütün ülkeler, sayfanın altındaki
+Kaydet şart) › Test kullanıcıları (Google Grubu da olur; geri bildirim `bilgi@bumbagroup.com`) › Yeni sürüm (Kitaplıktan
+ekle, sürüm 4). Önizlemede iki beyan istendi: **Tam ekran intent** (temel işlev "Çalar saat", ön izin "Evet") ve **Ön plan
+hizmeti izinleri** (Sağlık › Diğer, Medya oynatma › Medya oynatma, Özel kullanım › Diğer; her biri video bağlantısı +
+açıklama; açıklamalar 1–1f'de). Videolar emülatörde `android-videos.yml` (`scripts/play-videos.sh`, yalnız elle) ile
+çekildi, Bumba Group YouTube kanalına liste dışı yüklendi. Çekimde bulunan hata: kademeli sesli alarmın bildirimi
+`setSilent` yüzünden kilitli ekranda tam ekran açılmıyordu (düzeltildi; sürüm 4'te var, sonraki pakette düzelir).
