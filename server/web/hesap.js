@@ -88,8 +88,29 @@
     });
   })();
 
+  /* ---- Demo vitrini: hesapsız, salt okunur örnek hesap (uygulamalardaki "Demoyu gez"in karşılığı). Okumalar
+     şablondan cevaplanır, yazmalar sunucuya gitmez ve "demoda kaydedilmez" iletisiyle reddedilir. ---- */
+  function demoReply(path, method) {
+    const day = (n) => new Date(Date.now() - n * 864e5).toISOString();
+    const ymd = (n) => day(n).slice(0, 10);
+    if (path === "/api/auth/sign-out") { location.href = "/giris?dil=" + lang; return { status: 200, data: {} }; }
+    if (method !== "GET" && path !== "/v1/uyelik/durum") return { status: 403, data: { hata: "demo" } };
+    const R = {
+      "/v1/uyelik/durum": {},
+      "/v1/hesap": { eposta: "demo@example.com", uyeNo: 10042, uyelikTarihi: day(120), tema: "system", saatDilimi: "", kutlama: true, silmeIstegi: null,
+        profil: { ad: "Deniz", soyad: "Ay", takmaAd: "deniz", sehir: "", meslek: "", hakkimda: "", sosyal: [], gorunurluk: { acik: true, alanlar: ["takmaAd"] } } },
+      "/api/auth/list-sessions": [{ token: "demo-1", client: "", createdAt: day(0), updatedAt: day(0) }, { token: "demo-2", client: "ios", createdAt: day(30), updatedAt: day(1) }],
+      "/api/auth/get-session": { session: { token: "demo-1" } },
+      "/v1/uyelik/urunler": { urunler: [{ site: "saat-tarih", ad: "Saat Tarih", acik: true }] },
+      "/v1/rozetler": { rozetler: ["renk", "saniye", "ilk-model", "tam-ekran", "takvim", "kronometre"].map((id, i) => ({ id, gun: ymd(100 - i * 15) })) },
+      "/v1/kayitlar": { kayitlar: { "zikir.total": { v: "1250" }, "world": { v: "" }, "features": { v: "" } } },
+    };
+    return path in R ? { status: 200, data: R[path] } : { status: 404, data: null };
+  }
+
   /* ---- İstekler ---- */
   async function call(path, body, method = "POST") {
+    if (D.demo) return demoReply(path, method);
     let r;
     try {
       r = await fetch(path, { method, credentials: "same-origin", headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
@@ -107,6 +128,7 @@
     if (c === "EMAIL_NOT_VERIFIED") return t["err.unverified"];
     if (c === "CENTER_DOWN") return t["err.signupDown"];
     if (c === "BANNED_USER") return t["err.suspended"];
+    if (c === "demo") return t.demoReadOnly;
     if (c === "WEAK_PASSWORD" || c === "PASSWORD_TOO_SHORT" || c === "PASSWORD_TOO_LONG") return t["err.password"];
     if (c === "EMAIL_TAKEN" || c === "USER_ALREADY_EXISTS" || c === "eposta-alinmis") return t["err.emailTaken"];
     if (c === "INVALID_PASSWORD" || c === "sifre") return t["err.wrongPassword"];
@@ -344,6 +366,12 @@
     $$("[data-signout]").forEach((b) => b.addEventListener("click", async () => { await call("/api/auth/sign-out", {}); location.href = "/giris?dil=" + lang; }));
     if (await choiceGate(A)) return;
     tabs();
+    if (D.demo) $$("[data-signout]").forEach((b) => { b.hidden = true; });
+    if (D.demo) $$('a[href="/v1/verilerim"]').forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (a.nextElementSibling && a.nextElementSibling.classList.contains("msg")) return;
+      const m = document.createElement("p"); m.className = "msg"; m.setAttribute("role", "status"); m.textContent = t.demoReadOnly; a.after(m);
+    }));
 
     // 1. Profil
     const pf = $('[data-form="profile"]');

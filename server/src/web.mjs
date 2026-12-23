@@ -120,7 +120,10 @@ ${footer(lang, cfg, res.req?.url)}
 
     if (p === "/") return go(user ? "/hesap" : "/giris");
     if ((p === "/giris" || p === "/kayit") && user && !url.searchParams.has("adim")) return go("/hesap");
-    if (p === "/hesap" && !user) return go("/giris");
+    // Demo vitrini (23 Aralık 2026, patronun isteği; uygulamalardaki "Demoyu gez"in web karşılığı): hesapsız, örnek
+    // bilgilerle salt okunur hesap sayfası; istekler hesap.js'te şablondan cevaplanır, sunucuya yazma gitmez.
+    const demo = p === "/hesap" && !user && url.searchParams.get("demo") === "1";
+    if (p === "/hesap" && !user && !demo) return go("/giris");
 
     const pw = `<div class="pw-rule" data-pw-rule><p>${esc(t.pwRuleTitle)}</p><ul>${["pwLen", "pwDigit", "pwCase", "pwSymbol"].map((k) => `<li data-rule="${k}">${esc(t[k])}</li>`).join("")}</ul></div>`;
 
@@ -143,7 +146,8 @@ ${footer(lang, cfg, res.req?.url)}
 <div data-msg></div><button type="submit" class="primary">${esc(t.signIn)}</button></form>
 <p><button type="button" class="link" data-show="forgot">${esc(t.forgot)}</button></p>
 <form data-form="forgot" hidden novalidate><p>${esc(t.forgotLead)}</p><label>${esc(t.email)}<input type="email" name="email" autocomplete="email" required></label><div data-msg></div><button type="submit">${esc(t.forgotSend)}</button></form>
-<p class="muted">${esc(t.noAccount)} <a href="/kayit?dil=${lang}">${esc(t.signUp)}</a></p>`) });
+<p class="muted">${esc(t.noAccount)} <a href="/kayit?dil=${lang}">${esc(t.signUp)}</a></p>
+<p><a class="button" href="/hesap?demo=1&amp;dil=${lang}">${esc(t.demoButton)}</a></p><p class="muted">${esc(t.demoNote)}</p>`) });
       return true;
     }
     if (p === "/kayit") {
@@ -276,7 +280,8 @@ ${token ? `<form data-form="reset" novalidate><label>${esc(t.newPassword)}<input
       const panel = (id, inner) => `<section class="tabpanel${id === tab ? " on" : ""}" id="tab-${id}" data-tab="${id}" role="tabpanel" aria-labelledby="tl-${id}">
 <h2 class="acc-head"><button type="button" data-acc="${id}" aria-expanded="${id === tab}" aria-controls="tb-${id}">${esc(tabTitle[id])}</button></h2>
 <div class="tab-body" id="tb-${id}">${inner}${legalP}</div></section>`;
-      const body = `<h1>${esc(t.title)}</h1>
+      const demoBar = demo ? `<div class="msg ok" role="status"><strong>${esc(t.demoOn)}</strong> · ${esc(t.demoReadOnly)} <a href="/giris?dil=${lang}">${esc(t.demoExit)}</a></div>` : "";
+      const body = `<h1>${esc(t.title)}</h1>${demoBar}
 <section class="card" data-choice hidden aria-live="polite"><h2>${esc(t.mergedTitle)}</h2><p data-choice-text></p><div class="choices" data-choice-buttons></div><p class="muted">${esc(t.mergedNote)}</p><div data-msg></div><p><button type="button" data-signout>${esc(t.signOut)}</button></p></section>
 <div data-account><p class="row"><button type="button" data-signout>${esc(t.signOut)}</button></p>
 <nav class="tabs" role="tablist" aria-label="${esc(t.title)}">${TABS.map((id) => `<a role="tab" id="tl-${id}" href="/hesap?sekme=${id}&amp;dil=${lang}" data-tab-link="${id}" aria-controls="tab-${id}" aria-selected="${id === tab}"${id === tab ? "" : ' tabindex="-1"'}>${esc(tabTitle[id])}</a>`).join("")}</nav>
@@ -317,7 +322,7 @@ ${sec("sil", 10, t.delete, `<p><a href="/hesap?sekme=veri&amp;dil=${lang}#verile
 `)}
 ${panel("rozetler", `<section class="card" id="rozetler"><h3>${esc(t.badgesTitle)}</h3><p class="muted">${esc(t.badgesNote)}</p><div data-badges></div></section><section class="card" id="kayitlar"><h3>${esc(t.recordsTitle)}</h3><p class="muted">${esc(t.recordsNote)}</p><div data-records></div></section>`)}
 </div>`;
-      page(res, { ...base, title: t.title, data: { ...base.data, countries: COUNTRIES, social: SOCIAL, badgeNames: BADGE_NAMES[lang] || BADGE_NAMES.en }, body });
+      page(res, { ...base, title: t.title, data: { ...base.data, countries: COUNTRIES, social: SOCIAL, badgeNames: BADGE_NAMES[lang] || BADGE_NAMES.en, demo }, body });
       return true;
     }
     return false;
