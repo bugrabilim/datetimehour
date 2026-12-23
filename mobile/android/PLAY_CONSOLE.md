@@ -434,4 +434,6 @@ Yayın özetinde ayrıca **Reklam kimliği beyanı** istendi (Android 13+ hedefl
 izni ve kitaplığı yok). Video bağlantıları: Sağlık `wa17fmdyYCA`, Medya oynatma `bq3_FIZ4qJM`, Özel kullanım `s9wOYIK-Gl4`
 (YouTube, liste dışı; Upload-Post'un ortak YouTube kotası dolunca yükleme ertesi gün 08:00 UTC'den sonra kendiliğinden
 yapıldı). 23 Aralık 2026'da patronun onayıyla (soru 101) "17 değişikliği incelemeye gönder"e basıldı; kapalı test
-sürüm 4 incelemede. Onaylanınca katılım bağlantısı test kullanıcılarına gönderilir, 14 gün sayacı başlar.
+sürüm 4 aynı gün onaylandı (bildirim "Uygulama güncellemesi yayınlandı" = kapalı test açıldı). Katılım bağlantısı:
+Kapalı test › Alpha › Test kullanıcıları › en altta "Web'de katılın" › Bağlantıyı kopyala; gruba tek e-postayla
+gönderilir (bağlantıyı açan hesap telefondaki Play hesabıyla aynı olmalı). 14 gün 12+ katılımcıyla sayılır.
