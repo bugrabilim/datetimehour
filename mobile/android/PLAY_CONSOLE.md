@@ -430,3 +430,8 @@ hizmeti izinleri** (Sağlık › Diğer, Medya oynatma › Medya oynatma, Özel 
 açıklama; açıklamalar 1–1f'de). Videolar emülatörde `android-videos.yml` (`scripts/play-videos.sh`, yalnız elle) ile
 çekildi, Bumba Group YouTube kanalına liste dışı yüklendi. Çekimde bulunan hata: kademeli sesli alarmın bildirimi
 `setSilent` yüzünden kilitli ekranda tam ekran açılmıyordu (düzeltildi; sürüm 4'te var, sonraki pakette düzelir).
+Yayın özetinde ayrıca **Reklam kimliği beyanı** istendi (Android 13+ hedefleyen her uygulama; bizde "Hayır", reklam kimliği
+izni ve kitaplığı yok). Video bağlantıları: Sağlık `wa17fmdyYCA`, Medya oynatma `bq3_FIZ4qJM`, Özel kullanım `s9wOYIK-Gl4`
+(YouTube, liste dışı; Upload-Post'un ortak YouTube kotası dolunca yükleme ertesi gün 08:00 UTC'den sonra kendiliğinden
+yapıldı). 23 Aralık 2026'da patronun onayıyla (soru 101) "17 değişikliği incelemeye gönder"e basıldı; kapalı test
+sürüm 4 incelemede. Onaylanınca katılım bağlantısı test kullanıcılarına gönderilir, 14 gün sayacı başlar.
