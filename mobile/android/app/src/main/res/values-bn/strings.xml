@@ -1994,6 +1994,11 @@
     <string name="account_rules4">রিপোর্ট যত দ্রুত সম্ভব পর্যালোচনা করা হয়। নিয়ম ভাঙা কনটেন্ট সরিয়ে দেওয়া হয়; লেখককে সব চক্র ও গ্রুপ থেকে বের করে দেওয়া হয় এবং তিনি নতুন কোনোটিতে যোগ দিতে পারেন না।</string>
     <string name="account_rulesAgree">চক্র বা গ্রুপ তৈরি করে বা তাতে যোগ দিয়ে আপনি এই নিয়মগুলো মেনে নিচ্ছেন।</string>
     <string name="account_banned">কমিউনিটির নিয়ম ভাঙার কারণে আপনি চক্র বা গ্রুপে যোগ দিতে পারবেন না। ভুল হয়েছে মনে হলে “সমস্যা জানান” থেকে আমাদের লিখুন।</string>
+    <string name="account_demoButton">ডেমো দেখুন</string>
+    <string name="account_demoOn">আপনি ডেমোতে আছেন</string>
+    <string name="account_demoExit">ডেমো থেকে বের হন</string>
+    <string name="account_demoReadOnly">ডেমোতে পরিবর্তন সংরক্ষিত হয় না।</string>
+    <string name="account_demoNote">নমুনা তথ্য দিয়ে অ্যাকাউন্ট পাতাটি ঘুরে দেখুন। অ্যাকাউন্ট লাগবে না, কিছুই সংরক্ষিত হয় না।</string>
     <string name="common_done">হয়ে গেছে</string>
     <string name="notify_heading">নামাজের সময়ের নোটিফিকেশন</string>
     <string name="notify_enable">নামাজের সময়ে আমাকে জানান</string>

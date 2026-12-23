@@ -1994,6 +1994,11 @@
     <string name="account_rules4">举报会尽快处理。违反规则的内容会被删除，发布者会被移出所有圈子和群组，且不能再加入新的。</string>
     <string name="account_rulesAgree">创建或加入圈子、群组即表示你同意这些规则。</string>
     <string name="account_banned">由于你违反了社区规则，无法加入圈子或群组。如果你认为这是误判，请通过“报告问题”联系我们。</string>
+    <string name="account_demoButton">浏览演示</string>
+    <string name="account_demoOn">正在浏览演示</string>
+    <string name="account_demoExit">退出演示</string>
+    <string name="account_demoReadOnly">演示中不会保存更改。</string>
+    <string name="account_demoNote">用示例数据浏览账户页面。无需账户，不会保存任何内容。</string>
     <string name="common_done">完成</string>
     <string name="notify_heading">礼拜时间通知</string>
     <string name="notify_enable">礼拜时间提醒我</string>

@@ -1994,6 +1994,11 @@
     <string name="account_rules4">Les signalements sont examinés dans les meilleurs délais. Le contenu qui enfreint les règles est supprimé ; son auteur est retiré de tous les cercles et groupes et ne peut plus en rejoindre.</string>
     <string name="account_rulesAgree">En créant ou en rejoignant un cercle ou un groupe, vous acceptez ces règles.</string>
     <string name="account_banned">Vous ne pouvez pas rejoindre de cercles ni de groupes, car vous avez enfreint les règles de la communauté. Si vous pensez qu’il s’agit d’une erreur, écrivez-nous via « Signaler un problème ».</string>
+    <string name="account_demoButton">Découvrir la démo</string>
+    <string name="account_demoOn">Vous êtes dans la démo</string>
+    <string name="account_demoExit">Quitter la démo</string>
+    <string name="account_demoReadOnly">Les modifications ne sont pas enregistrées dans la démo.</string>
+    <string name="account_demoNote">Parcourez la page du compte avec des données d’exemple. Aucun compte requis, rien n’est enregistré.</string>
     <string name="common_done">OK</string>
     <string name="notify_heading">Notifications des heures de prière</string>
     <string name="notify_enable">M’avertir aux heures de prière</string>

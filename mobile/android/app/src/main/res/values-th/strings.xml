@@ -1994,6 +1994,11 @@
     <string name="account_rules4">รายงานจะได้รับการตรวจสอบโดยเร็วที่สุด เนื้อหาที่ละเมิดกฎจะถูกลบ ผู้เขียนจะถูกนำออกจากทุกกลุ่มและเข้าร่วมกลุ่มใหม่ไม่ได้</string>
     <string name="account_rulesAgree">เมื่อสร้างหรือเข้าร่วมกลุ่ม ถือว่าคุณยอมรับกฎเหล่านี้</string>
     <string name="account_banned">คุณเข้าร่วมกลุ่มไม่ได้เพราะละเมิดกฎของชุมชน หากคิดว่าเป็นความผิดพลาด โปรดเขียนถึงเราผ่าน “แจ้งปัญหา”</string>
+    <string name="account_demoButton">ดูตัวอย่าง</string>
+    <string name="account_demoOn">คุณอยู่ในโหมดตัวอย่าง</string>
+    <string name="account_demoExit">ออกจากโหมดตัวอย่าง</string>
+    <string name="account_demoReadOnly">การเปลี่ยนแปลงในโหมดตัวอย่างจะไม่ถูกบันทึก</string>
+    <string name="account_demoNote">ดูหน้าบัญชีด้วยข้อมูลตัวอย่าง ไม่ต้องมีบัญชี และไม่มีการบันทึกใด ๆ</string>
     <string name="common_done">เสร็จ</string>
     <string name="notify_heading">การแจ้งเตือนเวลาละหมาด</string>
     <string name="notify_enable">แจ้งเตือนเมื่อถึงเวลาละหมาด</string>

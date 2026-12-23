@@ -1994,6 +1994,11 @@
     <string name="account_rules4">Sinusuri ang mga report sa lalong madaling panahon. Inaalis ang nilalamang lumalabag sa patakaran; inaalis ang may-akda sa lahat ng circle at grupo at hindi na siya makakasali sa bago.</string>
     <string name="account_rulesAgree">Sa paggawa o pagsali sa isang circle o grupo, sumasang-ayon ka sa mga patakarang ito.</string>
     <string name="account_banned">Hindi ka makakasali sa mga circle o grupo dahil lumabag ka sa mga patakaran ng komunidad. Kung sa tingin mo ay mali ito, sumulat sa amin sa “Mag-ulat ng problema”.</string>
+    <string name="account_demoButton">Tingnan ang demo</string>
+    <string name="account_demoOn">Nasa demo ka</string>
+    <string name="account_demoExit">Umalis sa demo</string>
+    <string name="account_demoReadOnly">Hindi nase-save ang mga pagbabago sa demo.</string>
+    <string name="account_demoNote">Tingnan ang pahina ng account gamit ang halimbawang datos. Hindi kailangan ng account; walang nase-save.</string>
     <string name="common_done">Tapos na</string>
     <string name="notify_heading">Abiso sa oras ng dasal</string>
     <string name="notify_enable">Abisuhan ako sa oras ng dasal</string>

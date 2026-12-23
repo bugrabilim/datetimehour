@@ -1994,6 +1994,11 @@
     <string name="account_rules4">Reports are reviewed as soon as possible. Content that breaks the rules is removed, and its author is removed from all circles and groups and cannot join new ones.</string>
     <string name="account_rulesAgree">By creating or joining a circle or group, you agree to these rules.</string>
     <string name="account_banned">You can\'t join circles or groups because you broke the community rules. If you think this is a mistake, write to us via “Report a problem”.</string>
+    <string name="account_demoButton">Explore the demo</string>
+    <string name="account_demoOn">You’re in the demo</string>
+    <string name="account_demoExit">Leave the demo</string>
+    <string name="account_demoReadOnly">Changes aren’t saved in the demo.</string>
+    <string name="account_demoNote">Browse the account page with sample details. No account needed; nothing is saved.</string>
     <string name="common_done">Done</string>
     <string name="notify_heading">Prayer time notifications</string>
     <string name="notify_enable">Notify me at prayer times</string>

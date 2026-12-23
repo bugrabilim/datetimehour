@@ -1994,6 +1994,11 @@
     <string name="account_rules4">Meldungen werden so schnell wie möglich geprüft. Inhalte, die gegen die Regeln verstoßen, werden entfernt; die Person wird aus allen Kreisen und Gruppen entfernt und kann keinen neuen beitreten.</string>
     <string name="account_rulesAgree">Wenn Sie einen Kreis oder eine Gruppe gründen oder ihr beitreten, stimmen Sie diesen Regeln zu.</string>
     <string name="account_banned">Sie können keinen Kreisen oder Gruppen beitreten, weil Sie gegen die Gemeinschaftsregeln verstoßen haben. Wenn Sie das für einen Irrtum halten, schreiben Sie uns über „Problem melden“.</string>
+    <string name="account_demoButton">Demo ansehen</string>
+    <string name="account_demoOn">Sie sind in der Demo</string>
+    <string name="account_demoExit">Demo beenden</string>
+    <string name="account_demoReadOnly">In der Demo werden Änderungen nicht gespeichert.</string>
+    <string name="account_demoNote">Sehen Sie sich die Kontoseite mit Beispieldaten an. Kein Konto nötig, nichts wird gespeichert.</string>
     <string name="common_done">Fertig</string>
     <string name="notify_heading">Benachrichtigungen zu Gebetszeiten</string>
     <string name="notify_enable">Bei Gebetszeiten benachrichtigen</string>

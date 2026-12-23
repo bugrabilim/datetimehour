@@ -1994,6 +1994,11 @@
     <string name="account_rules4">신고는 최대한 빨리 검토합니다. 규칙을 어긴 콘텐츠는 삭제되고, 작성자는 모든 서클과 그룹에서 제외되며 새로 참여할 수 없습니다.</string>
     <string name="account_rulesAgree">서클이나 그룹을 만들거나 참여하면 이 규칙에 동의하는 것입니다.</string>
     <string name="account_banned">커뮤니티 규칙을 어겨 서클이나 그룹에 참여할 수 없습니다. 잘못되었다고 생각되면 ‘문제 신고’로 알려 주세요.</string>
+    <string name="account_demoButton">데모 둘러보기</string>
+    <string name="account_demoOn">데모 사용 중</string>
+    <string name="account_demoExit">데모 나가기</string>
+    <string name="account_demoReadOnly">데모에서는 변경 사항이 저장되지 않습니다.</string>
+    <string name="account_demoNote">예시 정보로 계정 페이지를 둘러봅니다. 계정이 필요 없으며 아무것도 저장되지 않습니다.</string>
     <string name="common_done">완료</string>
     <string name="notify_heading">기도 시간 알림</string>
     <string name="notify_enable">기도 시간에 알림 받기</string>
