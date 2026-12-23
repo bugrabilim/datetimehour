@@ -4358,5 +4358,19 @@
     <string name="onboard_promise_free">LIBRENG-LIBRE</string>
     <string name="onboard_promise_public">Serbisyo para sa lahat</string>
     <string name="onboard_startNow">Magsimula na</string>
+    <string name="demo_button">Tingnan ang demo</string>
+    <string name="demo_note">Tingnan ang mga circle at grupo gamit ang halimbawang datos. Hindi kailangan ng account; walang nase-save.</string>
+    <string name="demo_on">Nasa demo ka</string>
+    <string name="demo_exit">Umalis sa demo</string>
+    <string name="demo_readOnly">Hindi nase-save ang mga pagbabago sa demo.</string>
+    <string name="demo_circleZikir">Salawat sa Biyernes</string>
+    <string name="demo_circleHatim">Khatm sa Ramadan</string>
+    <string name="demo_groupTrip">Bakasyon sa tag-init</string>
+    <string name="demo_groupWorld">Remote na team</string>
+    <string name="demo_groupPoll">Lingguhang pulong</string>
+    <string name="demo_groupFocus">Sabayang pag-aaral</string>
+    <string name="demo_groupAlarm">Takbo sa umaga</string>
+    <string name="demo_groupSky">Mga mahilig sa langit</string>
+    <string name="demo_alarmLabel">Takbo</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

@@ -20,10 +20,10 @@ kaydı (CC BY 3.0); ardından akıllı alarm (ivmeölçer yalnız alarm penceres
 Attached (physical iPhone, from launch). No purchases; account optional (3).
 
 2. PURPOSE AND AUDIENCE
-Saat Tarih ("Time & Date") is a free clock and calendar utility: time, date, prayer times, holidays, world clocks. Audience: people who follow prayer times; 19 languages. No ads or tracking.
+Saat Tarih ("Time & Date") is a free clock and calendar utility. Audience: people who follow prayer times; 19 languages. No ads or tracking.
 
 3. HOW TO USE
-No login needed. Optional email+password account (Settings > Account), deletable in the app; only shared circles/groups (8) need it; demo account in the sign-in fields.
+No login needed. Optional email+password account (Settings > Account), deletable in the app; only shared circles/groups (8) need it: use the demo account in the sign-in fields or tap "Explore the demo" (sample data, read-only).
 - First launch: setup questions pick tab bar sections; the rest and Settings are under "All".
 - Clock: faces (swipe), full screen, night mode.
 - Location: from the device time zone, or search / "Use my location".
@@ -61,6 +61,6 @@ Same everywhere; holidays: Turkey plus 32 selectable countries; weather depends 
 No regulated services. Prayer times are informational; the app says official times are the authority's. Adhan sounds: Wikimedia Commons (CC BY-SA 4.0, CC BY 3.0); district coordinates: GeoNames (CC BY 4.0); Quran text: Tanzil Project (CC BY 3.0); Pickthall translation (public domain); all credited in the app.
 
 8. SHARED CIRCLES AND GROUPS (account required)
-Invite-only (code or link), up to 30 people; no public list, feed or chat. User text is only group, city and display names and alarm labels. Creating or joining means accepting the community rules (linked there). Names are filtered; Report on every name, Block on every member; 3 reports hide a name; each report emails us a link to hide it and remove its author from all circles and groups. Reports are reviewed as soon as possible; try with the demo account.
+Invite-only (code or link), up to 30 people; no public list, feed or chat. User text is only group, city and display names and alarm labels. Creating or joining means accepting the community rules (linked there). Names are filtered; Report on every name, Block on every member; 3 reports hide a name; each report emails us a link to hide it and remove its author from all circles and groups. Reports are reviewed as soon as possible.
 
 Developer: Bumba Group - bilgi@bumbagroup.com - https://time.bumba.tr

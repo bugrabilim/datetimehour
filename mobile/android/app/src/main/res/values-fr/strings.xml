@@ -4358,5 +4358,19 @@
     <string name="onboard_promise_free">ENTIÈREMENT GRATUIT</string>
     <string name="onboard_promise_public">Un service pour tous</string>
     <string name="onboard_startNow">Commencer maintenant</string>
+    <string name="demo_button">Découvrir la démo</string>
+    <string name="demo_note">Parcourez les cercles et les groupes avec des données d’exemple. Aucun compte requis, rien n’est enregistré.</string>
+    <string name="demo_on">Vous êtes dans la démo</string>
+    <string name="demo_exit">Quitter la démo</string>
+    <string name="demo_readOnly">Les modifications ne sont pas enregistrées dans la démo.</string>
+    <string name="demo_circleZikir">Salawat du vendredi</string>
+    <string name="demo_circleHatim">Khatm du Ramadan</string>
+    <string name="demo_groupTrip">Vacances d’été</string>
+    <string name="demo_groupWorld">Équipe à distance</string>
+    <string name="demo_groupPoll">Réunion hebdomadaire</string>
+    <string name="demo_groupFocus">Séance d’étude</string>
+    <string name="demo_groupAlarm">Course du matin</string>
+    <string name="demo_groupSky">Passionnés du ciel</string>
+    <string name="demo_alarmLabel">Course</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

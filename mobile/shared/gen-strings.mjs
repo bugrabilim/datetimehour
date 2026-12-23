@@ -411,8 +411,14 @@ const moonJpg = fs.readFileSync(path.join(ROOT, "src/assets/moon.jpg"));
 /* Profildeki ülke ve telefon kodu listesi (server/data/countries.json; libphonenumber-js meta verisi, MIT) */
 const countriesJson = fs.readFileSync(path.join(ROOT, "server/data/countries.json"), "utf8");
 
+/* Demo vitrini (23 Aralık 2026, patronun isteği; Soylus'taki "Demoyu gez" gibi): hesapsız, salt okunur örnek halka ve
+   gruplar. Yer tutucular uygulamada doldurulur (Android DemoData, iOS DemoData); biçim dosyanın "_" satırında. */
+const demoJson = fs.readFileSync(path.join(ROOT, "mobile/shared/demo/demo.json"), "utf8");
+
 const files = {
   ...otdFiles,
+  "mobile/ios/App/Resources/demo.json": demoJson,
+  "mobile/android/app/src/main/assets/demo.json": demoJson,
   "mobile/ios/App/Resources/countries.json": countriesJson,
   "mobile/android/app/src/main/assets/countries.json": countriesJson,
   "mobile/ios/App/Resources/sky-events.json": skyEventsJson,

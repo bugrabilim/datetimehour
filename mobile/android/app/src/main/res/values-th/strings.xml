@@ -4358,5 +4358,19 @@
     <string name="onboard_promise_free">ฟรีทั้งหมด</string>
     <string name="onboard_promise_public">บริการเพื่อสาธารณะ</string>
     <string name="onboard_startNow">เริ่มเลย</string>
+    <string name="demo_button">ดูตัวอย่าง</string>
+    <string name="demo_note">ดูวงและกลุ่มด้วยข้อมูลตัวอย่าง ไม่ต้องมีบัญชี และไม่มีการบันทึกอะไร</string>
+    <string name="demo_on">คุณอยู่ในโหมดตัวอย่าง</string>
+    <string name="demo_exit">ออกจากโหมดตัวอย่าง</string>
+    <string name="demo_readOnly">การเปลี่ยนแปลงในโหมดตัวอย่างจะไม่ถูกบันทึก</string>
+    <string name="demo_circleZikir">ศอละวาตวันศุกร์</string>
+    <string name="demo_circleHatim">คอตัมรอมฎอน</string>
+    <string name="demo_groupTrip">ทริปหน้าร้อน</string>
+    <string name="demo_groupWorld">ทีมทำงานทางไกล</string>
+    <string name="demo_groupPoll">ประชุมประจำสัปดาห์</string>
+    <string name="demo_groupFocus">ติวหนังสือ</string>
+    <string name="demo_groupAlarm">วิ่งตอนเช้า</string>
+    <string name="demo_groupSky">คนรักท้องฟ้า</string>
+    <string name="demo_alarmLabel">วิ่ง</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

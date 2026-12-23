@@ -4358,5 +4358,19 @@
     <string name="onboard_promise_free">TAMAMEN ÜCRETSİZ</string>
     <string name="onboard_promise_public">Halka hizmet</string>
     <string name="onboard_startNow">Hemen başla</string>
+    <string name="demo_button">Demoyu gez</string>
+    <string name="demo_note">Halkaları ve grupları örnek verilerle gezersiniz. Hesap gerekmez, hiçbir şey kaydedilmez.</string>
+    <string name="demo_on">Demodasınız</string>
+    <string name="demo_exit">Demodan çık</string>
+    <string name="demo_readOnly">Demoda değişiklik kaydedilmez.</string>
+    <string name="demo_circleZikir">Cuma salavatı</string>
+    <string name="demo_circleHatim">Ramazan hatmi</string>
+    <string name="demo_groupTrip">Yaz tatili</string>
+    <string name="demo_groupWorld">Uzaktan ekip</string>
+    <string name="demo_groupPoll">Haftalık toplantı</string>
+    <string name="demo_groupFocus">Ders çalışma</string>
+    <string name="demo_groupAlarm">Sabah koşusu</string>
+    <string name="demo_groupSky">Gökyüzü meraklıları</string>
+    <string name="demo_alarmLabel">Koşu</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

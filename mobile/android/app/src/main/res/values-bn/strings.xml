@@ -4358,5 +4358,19 @@
     <string name="onboard_promise_free">সম্পূর্ণ বিনামূল্যে</string>
     <string name="onboard_promise_public">জনসেবা</string>
     <string name="onboard_startNow">এখনই শুরু করুন</string>
+    <string name="demo_button">ডেমো দেখুন</string>
+    <string name="demo_note">নমুনা তথ্য দিয়ে হালকা ও গ্রুপ দেখুন। অ্যাকাউন্ট লাগে না, কিছুই সংরক্ষিত হয় না।</string>
+    <string name="demo_on">আপনি ডেমোতে আছেন</string>
+    <string name="demo_exit">ডেমো থেকে বের হন</string>
+    <string name="demo_readOnly">ডেমোতে পরিবর্তন সংরক্ষিত হয় না।</string>
+    <string name="demo_circleZikir">জুমার দরুদ</string>
+    <string name="demo_circleHatim">রমজানের খতম</string>
+    <string name="demo_groupTrip">গ্রীষ্মের ছুটি</string>
+    <string name="demo_groupWorld">রিমোট দল</string>
+    <string name="demo_groupPoll">সাপ্তাহিক মিটিং</string>
+    <string name="demo_groupFocus">একসাথে পড়া</string>
+    <string name="demo_groupAlarm">সকালের দৌড়</string>
+    <string name="demo_groupSky">আকাশপ্রেমী</string>
+    <string name="demo_alarmLabel">দৌড়</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

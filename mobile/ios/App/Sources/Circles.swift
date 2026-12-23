@@ -177,13 +177,15 @@ struct CirclesView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 Text(L("circle.intro")).font(.subheadline).foregroundStyle(Theme.muted)
-                if !signedIn {
+                if !Account.shared.signedIn { DemoBanner() }
+                if !Account.shared.active {
                     VStack(alignment: .leading, spacing: 12) {
                         Text(L("circle.signIn")).foregroundStyle(Theme.text)
                         NavigationLink { AccountView() } label: {
                             Text(L("circle.signInButton")).font(.body.weight(.medium)).frame(maxWidth: .infinity, minHeight: 50)
                                 .background(Capsule().fill(Theme.accent)).foregroundStyle(Theme.onAccent)
                         }
+                        DemoButton()
                     }
                     .card()
                 } else if err == "closed" {
@@ -215,7 +217,7 @@ struct CirclesView: View {
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("circle.title"))
         .navigationDestination(isPresented: $joining) { CircleJoinView(hasConsent: consent) }
-        .task(id: signedIn) { await reload() }
+        .task(id: Account.shared.active) { await reload() }
         .onAppear {
             signedIn = Account.shared.signedIn
             Task { await reload() }
@@ -234,7 +236,7 @@ struct CirclesView: View {
     }
 
     private func reload() async {
-        guard Account.shared.signedIn else { return }
+        guard Account.shared.active else { return }
         let r = await Circles.list()
         err = r.err
         if let v = r.value { circles = v.0; consent = v.1 }

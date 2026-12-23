@@ -1,0 +1,1250 @@
+{
+ "_": "Demo vitrini (Soylus'taki 'Demoyu gez' gibi; 23 Aralık 2026, patronun isteği): hesapsız, salt okunur örnek halka ve gruplar. Uygulamalar GET isteklerine bu yanıtları verir, yazma isteği 'demo' hatası döner. Yer tutucular: \"$L:anahtar\" uygulama metni, \"$ms+24d\"/\"$ms-10m\" şimdiden ms, \"$min+26h\" bir sonraki tam saatten Unix dakika, \"$iso-2h\" ISO zaman.",
+ "GET /v1/halkalar": {
+  "halkalar": [
+   {
+    "id": "demo-zikir",
+    "tur": "zikir",
+    "ad": "$L:demo.circleZikir",
+    "adGizli": false,
+    "kod": "DEMOZKR1",
+    "sahip": true,
+    "bitis": null,
+    "enCok": 30,
+    "uyeSayisi": 4,
+    "zikir": "salavat",
+    "hedef": 10000,
+    "toplam": 6420,
+    "uyeler": [
+     {
+      "id": 1,
+      "ad": "Demo",
+      "engelli": false,
+      "sen": true,
+      "sahip": true,
+      "sayi": 2140
+     },
+     {
+      "id": 2,
+      "ad": "Ayşe",
+      "engelli": false,
+      "sen": false,
+      "sahip": false,
+      "sayi": 1830
+     },
+     {
+      "id": 3,
+      "ad": "Omar",
+      "engelli": false,
+      "sen": false,
+      "sahip": false,
+      "sayi": 1450
+     },
+     {
+      "id": 4,
+      "ad": "Fatma",
+      "engelli": false,
+      "sen": false,
+      "sahip": false,
+      "sayi": 1000
+     }
+    ]
+   },
+   {
+    "id": "demo-hatim",
+    "tur": "hatim",
+    "ad": "$L:demo.circleHatim",
+    "adGizli": false,
+    "kod": "DEMOHTM1",
+    "sahip": false,
+    "bitis": null,
+    "enCok": 30,
+    "uyeSayisi": 5,
+    "hatim": {
+     "tur": 2,
+     "biten": 1
+    },
+    "cuzler": [
+     {
+      "cuz": 1,
+      "durum": "bitti",
+      "uye": 1,
+      "sen": true,
+      "eski": null
+     },
+     {
+      "cuz": 2,
+      "durum": "bitti",
+      "uye": 2,
+      "sen": false,
+      "eski": null
+     },
+     {
+      "cuz": 3,
+      "durum": "bitti",
+      "uye": 3,
+      "sen": false,
+      "eski": null
+     },
+     {
+      "cuz": 4,
+      "durum": "bitti",
+      "uye": 4,
+      "sen": false,
+      "eski": null
+     },
+     {
+      "cuz": 5,
+      "durum": "bitti",
+      "uye": 5,
+      "sen": false,
+      "eski": null
+     },
+     {
+      "cuz": 6,
+      "durum": "bitti",
+      "uye": 1,
+      "sen": true,
+      "eski": null
+     },
+     {
+      "cuz": 7,
+      "durum": "bitti",
+      "uye": 2,
+      "sen": false,
+      "eski": null
+     },
+     {
+      "cuz": 8,
+      "durum": "bitti",
+      "uye": 3,
+      "sen": false,
+      "eski": null
+     },
+     {
+      "cuz": 9,
+      "durum": "bitti",
+      "uye": 4,
+      "sen": false,
+      "eski": null
+     },
+     {
+      "cuz": 10,
+      "durum": "bitti",
+      "uye": 5,
+      "sen": false,
+      "eski": null
+     },
+     {
+      "cuz": 11,
+      "durum": "bitti",
+      "uye": 1,
+      "sen": true,
+      "eski": null
+     },
+     {
+      "cuz": 12,
+      "durum": "alindi",
+      "uye": 2,
+      "sen": false,
+      "eski": null
+     },
+     {
+      "cuz": 13,
+      "durum": "alindi",
+      "uye": 3,
+      "sen": false,
+      "eski": null
+     },
+     {
+      "cuz": 14,
+      "durum": "alindi",
+      "uye": 1,
+      "sen": true,
+      "eski": null
+     },
+     {
+      "cuz": 15,
+      "durum": "alindi",
+      "uye": 4,
+      "sen": false,
+      "eski": null
+     },
+     {
+      "cuz": 16,
+      "durum": "alindi",
+      "uye": 5,
+      "sen": false,
+      "eski": null
+     },
+     {
+      "cuz": 17,
+      "durum": "alindi",
+      "uye": 2,
+      "sen": false,
+      "eski": null
+     },
+     {
+      "cuz": 18,
+      "durum": "bos"
+     },
+     {
+      "cuz": 19,
+      "durum": "bos"
+     },
+     {
+      "cuz": 20,
+      "durum": "bos"
+     },
+     {
+      "cuz": 21,
+      "durum": "bos"
+     },
+     {
+      "cuz": 22,
+      "durum": "bos"
+     },
+     {
+      "cuz": 23,
+      "durum": "bos"
+     },
+     {
+      "cuz": 24,
+      "durum": "bos"
+     },
+     {
+      "cuz": 25,
+      "durum": "bos"
+     },
+     {
+      "cuz": 26,
+      "durum": "bos"
+     },
+     {
+      "cuz": 27,
+      "durum": "bos"
+     },
+     {
+      "cuz": 28,
+      "durum": "bos"
+     },
+     {
+      "cuz": 29,
+      "durum": "bos"
+     },
+     {
+      "cuz": 30,
+      "durum": "bos"
+     }
+    ],
+    "uyeler": [
+     {
+      "id": 1,
+      "ad": "Demo",
+      "engelli": false,
+      "sen": true,
+      "sahip": false,
+      "sayi": 0
+     },
+     {
+      "id": 2,
+      "ad": "Ayşe",
+      "engelli": false,
+      "sen": false,
+      "sahip": true,
+      "sayi": 0
+     },
+     {
+      "id": 3,
+      "ad": "Omar",
+      "engelli": false,
+      "sen": false,
+      "sahip": false,
+      "sayi": 0
+     },
+     {
+      "id": 4,
+      "ad": "Fatma",
+      "engelli": false,
+      "sen": false,
+      "sahip": false,
+      "sayi": 0
+     },
+     {
+      "id": 5,
+      "ad": "Yusuf",
+      "engelli": false,
+      "sen": false,
+      "sahip": false,
+      "sayi": 0
+     }
+    ]
+   }
+  ],
+  "riza": true
+ },
+ "GET /v1/halka/demo-zikir": {
+  "id": "demo-zikir",
+  "tur": "zikir",
+  "ad": "$L:demo.circleZikir",
+  "adGizli": false,
+  "kod": "DEMOZKR1",
+  "sahip": true,
+  "bitis": null,
+  "enCok": 30,
+  "uyeSayisi": 4,
+  "zikir": "salavat",
+  "hedef": 10000,
+  "toplam": 6420,
+  "uyeler": [
+   {
+    "id": 1,
+    "ad": "Demo",
+    "engelli": false,
+    "sen": true,
+    "sahip": true,
+    "sayi": 2140
+   },
+   {
+    "id": 2,
+    "ad": "Ayşe",
+    "engelli": false,
+    "sen": false,
+    "sahip": false,
+    "sayi": 1830
+   },
+   {
+    "id": 3,
+    "ad": "Omar",
+    "engelli": false,
+    "sen": false,
+    "sahip": false,
+    "sayi": 1450
+   },
+   {
+    "id": 4,
+    "ad": "Fatma",
+    "engelli": false,
+    "sen": false,
+    "sahip": false,
+    "sayi": 1000
+   }
+  ]
+ },
+ "GET /v1/halka/demo-hatim": {
+  "id": "demo-hatim",
+  "tur": "hatim",
+  "ad": "$L:demo.circleHatim",
+  "adGizli": false,
+  "kod": "DEMOHTM1",
+  "sahip": false,
+  "bitis": null,
+  "enCok": 30,
+  "uyeSayisi": 5,
+  "hatim": {
+   "tur": 2,
+   "biten": 1
+  },
+  "cuzler": [
+   {
+    "cuz": 1,
+    "durum": "bitti",
+    "uye": 1,
+    "sen": true,
+    "eski": null
+   },
+   {
+    "cuz": 2,
+    "durum": "bitti",
+    "uye": 2,
+    "sen": false,
+    "eski": null
+   },
+   {
+    "cuz": 3,
+    "durum": "bitti",
+    "uye": 3,
+    "sen": false,
+    "eski": null
+   },
+   {
+    "cuz": 4,
+    "durum": "bitti",
+    "uye": 4,
+    "sen": false,
+    "eski": null
+   },
+   {
+    "cuz": 5,
+    "durum": "bitti",
+    "uye": 5,
+    "sen": false,
+    "eski": null
+   },
+   {
+    "cuz": 6,
+    "durum": "bitti",
+    "uye": 1,
+    "sen": true,
+    "eski": null
+   },
+   {
+    "cuz": 7,
+    "durum": "bitti",
+    "uye": 2,
+    "sen": false,
+    "eski": null
+   },
+   {
+    "cuz": 8,
+    "durum": "bitti",
+    "uye": 3,
+    "sen": false,
+    "eski": null
+   },
+   {
+    "cuz": 9,
+    "durum": "bitti",
+    "uye": 4,
+    "sen": false,
+    "eski": null
+   },
+   {
+    "cuz": 10,
+    "durum": "bitti",
+    "uye": 5,
+    "sen": false,
+    "eski": null
+   },
+   {
+    "cuz": 11,
+    "durum": "bitti",
+    "uye": 1,
+    "sen": true,
+    "eski": null
+   },
+   {
+    "cuz": 12,
+    "durum": "alindi",
+    "uye": 2,
+    "sen": false,
+    "eski": null
+   },
+   {
+    "cuz": 13,
+    "durum": "alindi",
+    "uye": 3,
+    "sen": false,
+    "eski": null
+   },
+   {
+    "cuz": 14,
+    "durum": "alindi",
+    "uye": 1,
+    "sen": true,
+    "eski": null
+   },
+   {
+    "cuz": 15,
+    "durum": "alindi",
+    "uye": 4,
+    "sen": false,
+    "eski": null
+   },
+   {
+    "cuz": 16,
+    "durum": "alindi",
+    "uye": 5,
+    "sen": false,
+    "eski": null
+   },
+   {
+    "cuz": 17,
+    "durum": "alindi",
+    "uye": 2,
+    "sen": false,
+    "eski": null
+   },
+   {
+    "cuz": 18,
+    "durum": "bos"
+   },
+   {
+    "cuz": 19,
+    "durum": "bos"
+   },
+   {
+    "cuz": 20,
+    "durum": "bos"
+   },
+   {
+    "cuz": 21,
+    "durum": "bos"
+   },
+   {
+    "cuz": 22,
+    "durum": "bos"
+   },
+   {
+    "cuz": 23,
+    "durum": "bos"
+   },
+   {
+    "cuz": 24,
+    "durum": "bos"
+   },
+   {
+    "cuz": 25,
+    "durum": "bos"
+   },
+   {
+    "cuz": 26,
+    "durum": "bos"
+   },
+   {
+    "cuz": 27,
+    "durum": "bos"
+   },
+   {
+    "cuz": 28,
+    "durum": "bos"
+   },
+   {
+    "cuz": 29,
+    "durum": "bos"
+   },
+   {
+    "cuz": 30,
+    "durum": "bos"
+   }
+  ],
+  "uyeler": [
+   {
+    "id": 1,
+    "ad": "Demo",
+    "engelli": false,
+    "sen": true,
+    "sahip": false,
+    "sayi": 0
+   },
+   {
+    "id": 2,
+    "ad": "Ayşe",
+    "engelli": false,
+    "sen": false,
+    "sahip": true,
+    "sayi": 0
+   },
+   {
+    "id": 3,
+    "ad": "Omar",
+    "engelli": false,
+    "sen": false,
+    "sahip": false,
+    "sayi": 0
+   },
+   {
+    "id": 4,
+    "ad": "Fatma",
+    "engelli": false,
+    "sen": false,
+    "sahip": false,
+    "sayi": 0
+   },
+   {
+    "id": 5,
+    "ad": "Yusuf",
+    "engelli": false,
+    "sen": false,
+    "sahip": false,
+    "sayi": 0
+   }
+  ]
+ },
+ "GET /v1/gruplar": {
+  "gruplar": [
+   {
+    "id": "demo-g1",
+    "tur": "geri-sayim",
+    "ad": "$L:demo.groupTrip",
+    "adGizli": false,
+    "kod": "DEMOGRP1",
+    "sahip": true,
+    "enCok": 30,
+    "hedef": "$ms+24d",
+    "yillik": false,
+    "simge": "✈️",
+    "uyeSayisi": 4,
+    "uyeler": [
+     {
+      "id": 1,
+      "ad": "Demo",
+      "engelli": false,
+      "sen": true,
+      "sahip": true
+     },
+     {
+      "id": 2,
+      "ad": "Ayşe",
+      "engelli": false,
+      "sen": false,
+      "sahip": false
+     },
+     {
+      "id": 3,
+      "ad": "Mehmet",
+      "engelli": false,
+      "sen": false,
+      "sahip": false
+     },
+     {
+      "id": 4,
+      "ad": "Zeynep",
+      "engelli": false,
+      "sen": false,
+      "sahip": false
+     }
+    ]
+   },
+   {
+    "id": "demo-g2",
+    "tur": "dunya",
+    "ad": "$L:demo.groupWorld",
+    "adGizli": false,
+    "kod": "DEMOGRP2",
+    "sahip": true,
+    "enCok": 30,
+    "uyeSayisi": 4,
+    "uyeler": [
+     {
+      "id": 1,
+      "ad": "Demo",
+      "engelli": false,
+      "sen": true,
+      "sahip": true,
+      "sehir": "İstanbul",
+      "tz": "Europe/Istanbul",
+      "mesai": [
+       9,
+       18
+      ]
+     },
+     {
+      "id": 2,
+      "ad": "Maria",
+      "engelli": false,
+      "sen": false,
+      "sahip": false,
+      "sehir": "Berlin",
+      "tz": "Europe/Berlin",
+      "mesai": [
+       9,
+       17
+      ]
+     },
+     {
+      "id": 3,
+      "ad": "Omar",
+      "engelli": false,
+      "sen": false,
+      "sahip": false,
+      "sehir": "Dubai",
+      "tz": "Asia/Dubai",
+      "mesai": [
+       8,
+       17
+      ]
+     },
+     {
+      "id": 4,
+      "ad": "Kenji",
+      "engelli": false,
+      "sen": false,
+      "sahip": false,
+      "sehir": "Tokyo",
+      "tz": "Asia/Tokyo",
+      "mesai": [
+       10,
+       19
+      ]
+     }
+    ]
+   },
+   {
+    "id": "demo-g3",
+    "tur": "oylama",
+    "ad": "$L:demo.groupPoll",
+    "adGizli": false,
+    "kod": "DEMOGRP3",
+    "sahip": true,
+    "enCok": 30,
+    "uyeSayisi": 4,
+    "sure": 60,
+    "saatler": [
+     "$min+26h",
+     "$min+28h",
+     "$min+50h"
+    ],
+    "kapali": false,
+    "sonuc": [
+     {
+      "uygun": 3,
+      "olabilir": 1
+     },
+     {
+      "uygun": 1,
+      "olabilir": 2
+     },
+     {
+      "uygun": 2,
+      "olabilir": 0
+     }
+    ],
+    "enIyi": 0,
+    "uyeler": [
+     {
+      "id": 1,
+      "ad": "Demo",
+      "engelli": false,
+      "sen": true,
+      "sahip": true,
+      "oy": [
+       2,
+       1,
+       2
+      ]
+     },
+     {
+      "id": 2,
+      "ad": "Maria",
+      "engelli": false,
+      "sen": false,
+      "sahip": false,
+      "oy": [
+       2,
+       1,
+       0
+      ]
+     },
+     {
+      "id": 3,
+      "ad": "Omar",
+      "engelli": false,
+      "sen": false,
+      "sahip": false,
+      "oy": [
+       1,
+       2,
+       2
+      ]
+     },
+     {
+      "id": 4,
+      "ad": "Kenji",
+      "engelli": false,
+      "sen": false,
+      "sahip": false,
+      "oy": [
+       2,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "demo-g4",
+    "tur": "odak",
+    "ad": "$L:demo.groupFocus",
+    "adGizli": false,
+    "kod": "DEMOGRP4",
+    "sahip": true,
+    "enCok": 30,
+    "uyeSayisi": 3,
+    "oturum": {
+     "bas": "$ms-10m",
+     "dk": 25
+    },
+    "uyeler": [
+     {
+      "id": 1,
+      "ad": "Demo",
+      "engelli": false,
+      "sen": true,
+      "sahip": true,
+      "katildi": false,
+      "bitti": false
+     },
+     {
+      "id": 2,
+      "ad": "Zeynep",
+      "engelli": false,
+      "sen": false,
+      "sahip": false,
+      "katildi": true,
+      "bitti": false
+     },
+     {
+      "id": 3,
+      "ad": "Can",
+      "engelli": false,
+      "sen": false,
+      "sahip": false,
+      "katildi": true,
+      "bitti": false
+     }
+    ]
+   },
+   {
+    "id": "demo-g5",
+    "tur": "alarm",
+    "ad": "$L:demo.groupAlarm",
+    "adGizli": false,
+    "kod": "DEMOGRP5",
+    "sahip": true,
+    "enCok": 30,
+    "uyeSayisi": 3,
+    "bekleyen": 1,
+    "uyeler": [
+     {
+      "id": 1,
+      "ad": "Demo",
+      "engelli": false,
+      "sen": true,
+      "sahip": true
+     },
+     {
+      "id": 2,
+      "ad": "Ayşe",
+      "engelli": false,
+      "sen": false,
+      "sahip": false
+     },
+     {
+      "id": 3,
+      "ad": "Mehmet",
+      "engelli": false,
+      "sen": false,
+      "sahip": false
+     }
+    ],
+    "istekler": [
+     {
+      "id": 1,
+      "gelen": true,
+      "kimden": 2,
+      "kime": 1,
+      "saat": "06:30",
+      "gunler": 31,
+      "etiket": "$L:demo.alarmLabel",
+      "durum": "bekliyor",
+      "zaman": "$iso-2h"
+     },
+     {
+      "id": 2,
+      "gelen": false,
+      "kimden": 1,
+      "kime": 3,
+      "saat": "07:00",
+      "gunler": 96,
+      "etiket": null,
+      "durum": "kuruldu",
+      "zaman": "$iso-26h"
+     }
+    ]
+   },
+   {
+    "id": "demo-g6",
+    "tur": "gozlem",
+    "ad": "$L:demo.groupSky",
+    "adGizli": false,
+    "kod": "DEMOGRP6",
+    "sahip": true,
+    "enCok": 30,
+    "uyeSayisi": 5,
+    "sayilar": {},
+    "benim": [],
+    "uyeler": [
+     {
+      "id": 1,
+      "ad": "Demo",
+      "engelli": false,
+      "sen": true,
+      "sahip": true
+     },
+     {
+      "id": 2,
+      "ad": "Kenji",
+      "engelli": false,
+      "sen": false,
+      "sahip": false
+     },
+     {
+      "id": 3,
+      "ad": "Maria",
+      "engelli": false,
+      "sen": false,
+      "sahip": false
+     },
+     {
+      "id": 4,
+      "ad": "Can",
+      "engelli": false,
+      "sen": false,
+      "sahip": false
+     },
+     {
+      "id": 5,
+      "ad": "Yusuf",
+      "engelli": false,
+      "sen": false,
+      "sahip": false
+     }
+    ]
+   }
+  ]
+ },
+ "GET /v1/grup/demo-g1": {
+  "id": "demo-g1",
+  "tur": "geri-sayim",
+  "ad": "$L:demo.groupTrip",
+  "adGizli": false,
+  "kod": "DEMOGRP1",
+  "sahip": true,
+  "enCok": 30,
+  "hedef": "$ms+24d",
+  "yillik": false,
+  "simge": "✈️",
+  "uyeSayisi": 4,
+  "uyeler": [
+   {
+    "id": 1,
+    "ad": "Demo",
+    "engelli": false,
+    "sen": true,
+    "sahip": true
+   },
+   {
+    "id": 2,
+    "ad": "Ayşe",
+    "engelli": false,
+    "sen": false,
+    "sahip": false
+   },
+   {
+    "id": 3,
+    "ad": "Mehmet",
+    "engelli": false,
+    "sen": false,
+    "sahip": false
+   },
+   {
+    "id": 4,
+    "ad": "Zeynep",
+    "engelli": false,
+    "sen": false,
+    "sahip": false
+   }
+  ]
+ },
+ "GET /v1/grup/demo-g2": {
+  "id": "demo-g2",
+  "tur": "dunya",
+  "ad": "$L:demo.groupWorld",
+  "adGizli": false,
+  "kod": "DEMOGRP2",
+  "sahip": true,
+  "enCok": 30,
+  "uyeSayisi": 4,
+  "uyeler": [
+   {
+    "id": 1,
+    "ad": "Demo",
+    "engelli": false,
+    "sen": true,
+    "sahip": true,
+    "sehir": "İstanbul",
+    "tz": "Europe/Istanbul",
+    "mesai": [
+     9,
+     18
+    ]
+   },
+   {
+    "id": 2,
+    "ad": "Maria",
+    "engelli": false,
+    "sen": false,
+    "sahip": false,
+    "sehir": "Berlin",
+    "tz": "Europe/Berlin",
+    "mesai": [
+     9,
+     17
+    ]
+   },
+   {
+    "id": 3,
+    "ad": "Omar",
+    "engelli": false,
+    "sen": false,
+    "sahip": false,
+    "sehir": "Dubai",
+    "tz": "Asia/Dubai",
+    "mesai": [
+     8,
+     17
+    ]
+   },
+   {
+    "id": 4,
+    "ad": "Kenji",
+    "engelli": false,
+    "sen": false,
+    "sahip": false,
+    "sehir": "Tokyo",
+    "tz": "Asia/Tokyo",
+    "mesai": [
+     10,
+     19
+    ]
+   }
+  ]
+ },
+ "GET /v1/grup/demo-g3": {
+  "id": "demo-g3",
+  "tur": "oylama",
+  "ad": "$L:demo.groupPoll",
+  "adGizli": false,
+  "kod": "DEMOGRP3",
+  "sahip": true,
+  "enCok": 30,
+  "uyeSayisi": 4,
+  "sure": 60,
+  "saatler": [
+   "$min+26h",
+   "$min+28h",
+   "$min+50h"
+  ],
+  "kapali": false,
+  "sonuc": [
+   {
+    "uygun": 3,
+    "olabilir": 1
+   },
+   {
+    "uygun": 1,
+    "olabilir": 2
+   },
+   {
+    "uygun": 2,
+    "olabilir": 0
+   }
+  ],
+  "enIyi": 0,
+  "uyeler": [
+   {
+    "id": 1,
+    "ad": "Demo",
+    "engelli": false,
+    "sen": true,
+    "sahip": true,
+    "oy": [
+     2,
+     1,
+     2
+    ]
+   },
+   {
+    "id": 2,
+    "ad": "Maria",
+    "engelli": false,
+    "sen": false,
+    "sahip": false,
+    "oy": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "id": 3,
+    "ad": "Omar",
+    "engelli": false,
+    "sen": false,
+    "sahip": false,
+    "oy": [
+     1,
+     2,
+     2
+    ]
+   },
+   {
+    "id": 4,
+    "ad": "Kenji",
+    "engelli": false,
+    "sen": false,
+    "sahip": false,
+    "oy": [
+     2,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "GET /v1/grup/demo-g4": {
+  "id": "demo-g4",
+  "tur": "odak",
+  "ad": "$L:demo.groupFocus",
+  "adGizli": false,
+  "kod": "DEMOGRP4",
+  "sahip": true,
+  "enCok": 30,
+  "uyeSayisi": 3,
+  "oturum": {
+   "bas": "$ms-10m",
+   "dk": 25
+  },
+  "uyeler": [
+   {
+    "id": 1,
+    "ad": "Demo",
+    "engelli": false,
+    "sen": true,
+    "sahip": true,
+    "katildi": false,
+    "bitti": false
+   },
+   {
+    "id": 2,
+    "ad": "Zeynep",
+    "engelli": false,
+    "sen": false,
+    "sahip": false,
+    "katildi": true,
+    "bitti": false
+   },
+   {
+    "id": 3,
+    "ad": "Can",
+    "engelli": false,
+    "sen": false,
+    "sahip": false,
+    "katildi": true,
+    "bitti": false
+   }
+  ]
+ },
+ "GET /v1/grup/demo-g5": {
+  "id": "demo-g5",
+  "tur": "alarm",
+  "ad": "$L:demo.groupAlarm",
+  "adGizli": false,
+  "kod": "DEMOGRP5",
+  "sahip": true,
+  "enCok": 30,
+  "uyeSayisi": 3,
+  "bekleyen": 1,
+  "uyeler": [
+   {
+    "id": 1,
+    "ad": "Demo",
+    "engelli": false,
+    "sen": true,
+    "sahip": true
+   },
+   {
+    "id": 2,
+    "ad": "Ayşe",
+    "engelli": false,
+    "sen": false,
+    "sahip": false
+   },
+   {
+    "id": 3,
+    "ad": "Mehmet",
+    "engelli": false,
+    "sen": false,
+    "sahip": false
+   }
+  ],
+  "istekler": [
+   {
+    "id": 1,
+    "gelen": true,
+    "kimden": 2,
+    "kime": 1,
+    "saat": "06:30",
+    "gunler": 31,
+    "etiket": "$L:demo.alarmLabel",
+    "durum": "bekliyor",
+    "zaman": "$iso-2h"
+   },
+   {
+    "id": 2,
+    "gelen": false,
+    "kimden": 1,
+    "kime": 3,
+    "saat": "07:00",
+    "gunler": 96,
+    "etiket": null,
+    "durum": "kuruldu",
+    "zaman": "$iso-26h"
+   }
+  ]
+ },
+ "GET /v1/grup/demo-g6": {
+  "id": "demo-g6",
+  "tur": "gozlem",
+  "ad": "$L:demo.groupSky",
+  "adGizli": false,
+  "kod": "DEMOGRP6",
+  "sahip": true,
+  "enCok": 30,
+  "uyeSayisi": 5,
+  "sayilar": {},
+  "benim": [],
+  "uyeler": [
+   {
+    "id": 1,
+    "ad": "Demo",
+    "engelli": false,
+    "sen": true,
+    "sahip": true
+   },
+   {
+    "id": 2,
+    "ad": "Kenji",
+    "engelli": false,
+    "sen": false,
+    "sahip": false
+   },
+   {
+    "id": 3,
+    "ad": "Maria",
+    "engelli": false,
+    "sen": false,
+    "sahip": false
+   },
+   {
+    "id": 4,
+    "ad": "Can",
+    "engelli": false,
+    "sen": false,
+    "sahip": false
+   },
+   {
+    "id": 5,
+    "ad": "Yusuf",
+    "engelli": false,
+    "sen": false,
+    "sahip": false
+   }
+  ]
+ },
+ "GET /v1/hava-bildirim": {
+  "sayilar": {},
+  "dakika": 60
+ }
+}

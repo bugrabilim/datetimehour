@@ -4358,5 +4358,19 @@
     <string name="onboard_promise_free">کاملاً رایگان</string>
     <string name="onboard_promise_public">خدمتی همگانی</string>
     <string name="onboard_startNow">همین حالا شروع کنید</string>
+    <string name="demo_button">دیدن نسخهٔ نمایشی</string>
+    <string name="demo_note">حلقه‌ها و گروه‌ها را با داده‌های نمونه می‌بینید. حساب لازم نیست و چیزی ذخیره نمی‌شود.</string>
+    <string name="demo_on">در نسخهٔ نمایشی هستید</string>
+    <string name="demo_exit">خروج از نسخهٔ نمایشی</string>
+    <string name="demo_readOnly">در نسخهٔ نمایشی تغییرات ذخیره نمی‌شود.</string>
+    <string name="demo_circleZikir">صلوات جمعه</string>
+    <string name="demo_circleHatim">ختم رمضان</string>
+    <string name="demo_groupTrip">سفر تابستانی</string>
+    <string name="demo_groupWorld">تیم دورکار</string>
+    <string name="demo_groupPoll">جلسهٔ هفتگی</string>
+    <string name="demo_groupFocus">مطالعهٔ گروهی</string>
+    <string name="demo_groupAlarm">دویدن صبحگاهی</string>
+    <string name="demo_groupSky">دوستداران آسمان</string>
+    <string name="demo_alarmLabel">دویدن</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

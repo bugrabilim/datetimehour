@@ -4358,5 +4358,19 @@
     <string name="onboard_promise_free">مکمل طور پر مفت</string>
     <string name="onboard_promise_public">عوامی خدمت</string>
     <string name="onboard_startNow">ابھی شروع کریں</string>
+    <string name="demo_button">ڈیمو دیکھیں</string>
+    <string name="demo_note">حلقے اور گروپ نمونہ ڈیٹا کے ساتھ دیکھیں۔ اکاؤنٹ ضروری نہیں، کچھ محفوظ نہیں ہوتا۔</string>
+    <string name="demo_on">آپ ڈیمو میں ہیں</string>
+    <string name="demo_exit">ڈیمو سے نکلیں</string>
+    <string name="demo_readOnly">ڈیمو میں تبدیلیاں محفوظ نہیں ہوتیں۔</string>
+    <string name="demo_circleZikir">جمعہ کا درود</string>
+    <string name="demo_circleHatim">رمضان کا ختم</string>
+    <string name="demo_groupTrip">گرمیوں کی چھٹی</string>
+    <string name="demo_groupWorld">ریموٹ ٹیم</string>
+    <string name="demo_groupPoll">ہفتہ وار میٹنگ</string>
+    <string name="demo_groupFocus">مطالعے کا وقت</string>
+    <string name="demo_groupAlarm">صبح کی دوڑ</string>
+    <string name="demo_groupSky">آسمان کے شوقین</string>
+    <string name="demo_alarmLabel">دوڑ</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

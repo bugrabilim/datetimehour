@@ -4358,5 +4358,19 @@
     <string name="onboard_promise_free">TAMAMİLƏ PULSUZ</string>
     <string name="onboard_promise_public">İctimai xidmət</string>
     <string name="onboard_startNow">Dərhal başla</string>
+    <string name="demo_button">Demoya bax</string>
+    <string name="demo_note">Halqaları və qrupları nümunə məlumatlarla gəzirsiniz. Hesab lazım deyil, heç nə saxlanmır.</string>
+    <string name="demo_on">Demodasınız</string>
+    <string name="demo_exit">Demodan çıx</string>
+    <string name="demo_readOnly">Demoda dəyişiklik saxlanmır.</string>
+    <string name="demo_circleZikir">Cümə salavatı</string>
+    <string name="demo_circleHatim">Ramazan xətmi</string>
+    <string name="demo_groupTrip">Yay tətili</string>
+    <string name="demo_groupWorld">Uzaqdan komanda</string>
+    <string name="demo_groupPoll">Həftəlik görüş</string>
+    <string name="demo_groupFocus">Dərs hazırlığı</string>
+    <string name="demo_groupAlarm">Səhər qaçışı</string>
+    <string name="demo_groupSky">Səma həvəskarları</string>
+    <string name="demo_alarmLabel">Qaçış</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

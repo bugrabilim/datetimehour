@@ -4358,5 +4358,19 @@
     <string name="onboard_promise_free">مجاني بالكامل</string>
     <string name="onboard_promise_public">خدمة عامة</string>
     <string name="onboard_startNow">ابدأ الآن</string>
+    <string name="demo_button">تصفّح العرض التجريبي</string>
+    <string name="demo_note">تتصفّح الحلقات والمجموعات ببيانات تجريبية. لا حاجة إلى حساب، ولا يُحفظ شيء.</string>
+    <string name="demo_on">أنت في العرض التجريبي</string>
+    <string name="demo_exit">الخروج من العرض التجريبي</string>
+    <string name="demo_readOnly">لا تُحفظ التغييرات في العرض التجريبي.</string>
+    <string name="demo_circleZikir">صلوات الجمعة</string>
+    <string name="demo_circleHatim">ختمة رمضان</string>
+    <string name="demo_groupTrip">عطلة الصيف</string>
+    <string name="demo_groupWorld">فريق عن بُعد</string>
+    <string name="demo_groupPoll">الاجتماع الأسبوعي</string>
+    <string name="demo_groupFocus">جلسة مذاكرة</string>
+    <string name="demo_groupAlarm">جري الصباح</string>
+    <string name="demo_groupSky">هواة السماء</string>
+    <string name="demo_alarmLabel">جري</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

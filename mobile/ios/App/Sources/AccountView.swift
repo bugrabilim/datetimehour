@@ -236,6 +236,22 @@ private struct AccountSignedOut: View {
             if mode == "forgot" { Text(A("forgot")) } else if mode == "link" { Text(A("bumbaSignIn")) }
         }
         .tint(Theme.accent)
+        // Demo vitrini (Demo.swift): hesapsız, salt okunur örnek halka ve gruplar
+        if mode == "in" {
+            Section {
+                if Demo.shared.on {
+                    Text(L("demo.on"))
+                    NavigationLink(L("circle.title")) { CirclesView() }
+                    NavigationLink(L("group.title")) { GroupsView() }
+                    Button(L("demo.exit")) { Demo.shared.stop() }
+                } else {
+                    Button(L("demo.button")) { Demo.shared.start() }
+                }
+            } footer: {
+                Text(L("demo.note"))
+            }
+            .tint(Theme.accent)
+        }
     }
 }
 

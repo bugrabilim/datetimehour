@@ -4358,5 +4358,19 @@
     <string name="onboard_promise_free">완전 무료</string>
     <string name="onboard_promise_public">모두를 위한 공공 서비스</string>
     <string name="onboard_startNow">바로 시작</string>
+    <string name="demo_button">데모 둘러보기</string>
+    <string name="demo_note">샘플 데이터로 모임과 그룹을 둘러봅니다. 계정이 필요 없고 아무것도 저장되지 않습니다.</string>
+    <string name="demo_on">데모 사용 중</string>
+    <string name="demo_exit">데모 나가기</string>
+    <string name="demo_readOnly">데모에서는 변경 사항이 저장되지 않습니다.</string>
+    <string name="demo_circleZikir">금요일 살라왓</string>
+    <string name="demo_circleHatim">라마단 하틈</string>
+    <string name="demo_groupTrip">여름 휴가</string>
+    <string name="demo_groupWorld">원격 팀</string>
+    <string name="demo_groupPoll">주간 회의</string>
+    <string name="demo_groupFocus">공부 모임</string>
+    <string name="demo_groupAlarm">아침 달리기</string>
+    <string name="demo_groupSky">하늘 관측 모임</string>
+    <string name="demo_alarmLabel">달리기</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

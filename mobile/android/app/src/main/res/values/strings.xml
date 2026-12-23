@@ -4358,5 +4358,19 @@
     <string name="onboard_promise_free">COMPLETELY FREE</string>
     <string name="onboard_promise_public">A public service</string>
     <string name="onboard_startNow">Start now</string>
+    <string name="demo_button">Explore the demo</string>
+    <string name="demo_note">Browse circles and groups with sample data. No account needed; nothing is saved.</string>
+    <string name="demo_on">You’re in the demo</string>
+    <string name="demo_exit">Leave the demo</string>
+    <string name="demo_readOnly">Changes aren’t saved in the demo.</string>
+    <string name="demo_circleZikir">Friday salawat</string>
+    <string name="demo_circleHatim">Ramadan khatm</string>
+    <string name="demo_groupTrip">Summer trip</string>
+    <string name="demo_groupWorld">Remote team</string>
+    <string name="demo_groupPoll">Weekly meeting</string>
+    <string name="demo_groupFocus">Study session</string>
+    <string name="demo_groupAlarm">Morning run</string>
+    <string name="demo_groupSky">Sky watchers</string>
+    <string name="demo_alarmLabel">Run</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

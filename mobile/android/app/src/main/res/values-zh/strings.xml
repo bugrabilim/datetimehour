@@ -4358,5 +4358,19 @@
     <string name="onboard_promise_free">完全免费</string>
     <string name="onboard_promise_public">公益服务</string>
     <string name="onboard_startNow">立即开始</string>
+    <string name="demo_button">浏览演示</string>
+    <string name="demo_note">用示例数据浏览圈子和群组。无需账户，不会保存任何内容。</string>
+    <string name="demo_on">正在浏览演示</string>
+    <string name="demo_exit">退出演示</string>
+    <string name="demo_readOnly">演示中不会保存更改。</string>
+    <string name="demo_circleZikir">周五赞圣</string>
+    <string name="demo_circleHatim">斋月通读</string>
+    <string name="demo_groupTrip">暑假旅行</string>
+    <string name="demo_groupWorld">远程团队</string>
+    <string name="demo_groupPoll">每周例会</string>
+    <string name="demo_groupFocus">一起学习</string>
+    <string name="demo_groupAlarm">晨跑</string>
+    <string name="demo_groupSky">观星爱好者</string>
+    <string name="demo_alarmLabel">跑步</string>
     <string name="app_name">时间与日期</string>
 </resources>

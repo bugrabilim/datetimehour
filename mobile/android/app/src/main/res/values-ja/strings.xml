@@ -4358,5 +4358,19 @@
     <string name="onboard_promise_free">完全無料</string>
     <string name="onboard_promise_public">みんなのためのサービス</string>
     <string name="onboard_startNow">すぐに始める</string>
+    <string name="demo_button">デモを見る</string>
+    <string name="demo_note">サンプルデータでサークルとグループを見られます。アカウント不要で、何も保存されません。</string>
+    <string name="demo_on">デモ表示中</string>
+    <string name="demo_exit">デモを終了</string>
+    <string name="demo_readOnly">デモでは変更は保存されません。</string>
+    <string name="demo_circleZikir">金曜日のサラワート</string>
+    <string name="demo_circleHatim">ラマダンのハトム</string>
+    <string name="demo_groupTrip">夏の旅行</string>
+    <string name="demo_groupWorld">リモートチーム</string>
+    <string name="demo_groupPoll">週次ミーティング</string>
+    <string name="demo_groupFocus">勉強会</string>
+    <string name="demo_groupAlarm">朝ラン</string>
+    <string name="demo_groupSky">星空ウォッチャー</string>
+    <string name="demo_alarmLabel">ラン</string>
     <string name="app_name">時刻と日付</string>
 </resources>

@@ -4358,5 +4358,19 @@
     <string name="onboard_promise_free">KOMPLETT KOSTENLOS</string>
     <string name="onboard_promise_public">Ein Dienst für alle</string>
     <string name="onboard_startNow">Gleich loslegen</string>
+    <string name="demo_button">Demo ansehen</string>
+    <string name="demo_note">Kreise und Gruppen mit Beispieldaten ansehen. Kein Konto nötig, nichts wird gespeichert.</string>
+    <string name="demo_on">Sie sind in der Demo</string>
+    <string name="demo_exit">Demo beenden</string>
+    <string name="demo_readOnly">In der Demo werden Änderungen nicht gespeichert.</string>
+    <string name="demo_circleZikir">Freitags-Salawat</string>
+    <string name="demo_circleHatim">Ramadan-Chatm</string>
+    <string name="demo_groupTrip">Sommerurlaub</string>
+    <string name="demo_groupWorld">Remote-Team</string>
+    <string name="demo_groupPoll">Wöchentliches Meeting</string>
+    <string name="demo_groupFocus">Lerngruppe</string>
+    <string name="demo_groupAlarm">Morgenlauf</string>
+    <string name="demo_groupSky">Himmelsbeobachter</string>
+    <string name="demo_alarmLabel">Laufen</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>
