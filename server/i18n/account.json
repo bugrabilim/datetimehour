@@ -215,7 +215,12 @@
   "rules3": "Uygunsuz bir ad görürseniz “Bildir”e dokunun; sizi rahatsız eden üyeyi “Engelle” ile gizleyin.",
   "rules4": "Bildirimler mümkün olan en kısa sürede incelenir. Kuralları çiğneyen içerik kaldırılır; yazan kişi bütün halka ve gruplardan çıkarılır ve yenisine katılamaz.",
   "rulesAgree": "Halka ya da grup kurarak veya katılarak bu kuralları kabul etmiş olursunuz.",
-  "banned": "Topluluk kurallarını çiğnediğiniz için halka ve gruplara katılamazsınız. Bir yanlışlık olduğunu düşünüyorsanız “Hata bildir”den bize yazın."
+  "banned": "Topluluk kurallarını çiğnediğiniz için halka ve gruplara katılamazsınız. Bir yanlışlık olduğunu düşünüyorsanız “Hata bildir”den bize yazın.",
+  "demoButton": "Demoyu gez",
+  "demoOn": "Demodasınız",
+  "demoExit": "Demodan çık",
+  "demoReadOnly": "Demoda değişiklik kaydedilmez.",
+  "demoNote": "Hesap sayfasını örnek bilgilerle gezersiniz. Hesap gerekmez, hiçbir şey kaydedilmez."
  },
  "en": {
   "title": "Account",
@@ -433,7 +438,12 @@
   "rules3": "If you see an objectionable name, tap “Report”; hide a member who bothers you with “Block”.",
   "rules4": "Reports are reviewed as soon as possible. Content that breaks the rules is removed, and its author is removed from all circles and groups and cannot join new ones.",
   "rulesAgree": "By creating or joining a circle or group, you agree to these rules.",
-  "banned": "You can't join circles or groups because you broke the community rules. If you think this is a mistake, write to us via “Report a problem”."
+  "banned": "You can't join circles or groups because you broke the community rules. If you think this is a mistake, write to us via “Report a problem”.",
+  "demoButton": "Explore the demo",
+  "demoOn": "You’re in the demo",
+  "demoExit": "Leave the demo",
+  "demoReadOnly": "Changes aren’t saved in the demo.",
+  "demoNote": "Browse the account page with sample details. No account needed; nothing is saved."
  },
  "de": {
   "title": "Konto",
@@ -651,7 +661,12 @@
   "rules3": "Wenn Sie einen anstößigen Namen sehen, tippen Sie auf „Melden“; ein Mitglied, das Sie stört, blenden Sie mit „Blockieren“ aus.",
   "rules4": "Meldungen werden so schnell wie möglich geprüft. Inhalte, die gegen die Regeln verstoßen, werden entfernt; die Person wird aus allen Kreisen und Gruppen entfernt und kann keinen neuen beitreten.",
   "rulesAgree": "Wenn Sie einen Kreis oder eine Gruppe gründen oder ihr beitreten, stimmen Sie diesen Regeln zu.",
-  "banned": "Sie können keinen Kreisen oder Gruppen beitreten, weil Sie gegen die Gemeinschaftsregeln verstoßen haben. Wenn Sie das für einen Irrtum halten, schreiben Sie uns über „Problem melden“."
+  "banned": "Sie können keinen Kreisen oder Gruppen beitreten, weil Sie gegen die Gemeinschaftsregeln verstoßen haben. Wenn Sie das für einen Irrtum halten, schreiben Sie uns über „Problem melden“.",
+  "demoButton": "Demo ansehen",
+  "demoOn": "Sie sind in der Demo",
+  "demoExit": "Demo beenden",
+  "demoReadOnly": "In der Demo werden Änderungen nicht gespeichert.",
+  "demoNote": "Sehen Sie sich die Kontoseite mit Beispieldaten an. Kein Konto nötig, nichts wird gespeichert."
  },
  "az": {
   "title": "Hesab",
@@ -869,7 +884,12 @@
   "rules3": "Yersiz bir ad görsəniz “Bildir” düyməsinə toxunun; sizi narahat edən üzvü “Blokla” ilə gizlədin.",
   "rules4": "Bildirişlər mümkün qədər tez yoxlanılır. Qaydaları pozan məzmun silinir; onu yazan şəxs bütün halqa və qruplardan çıxarılır və yenisinə qoşula bilmir.",
   "rulesAgree": "Halqa və ya qrup quraraq, yaxud ona qoşularaq bu qaydaları qəbul etmiş olursunuz.",
-  "banned": "İcma qaydalarını pozduğunuz üçün halqa və qruplara qoşula bilməzsiniz. Səhv olduğunu düşünürsünüzsə, “Xəta bildir” vasitəsilə bizə yazın."
+  "banned": "İcma qaydalarını pozduğunuz üçün halqa və qruplara qoşula bilməzsiniz. Səhv olduğunu düşünürsünüzsə, “Xəta bildir” vasitəsilə bizə yazın.",
+  "demoButton": "Demoya bax",
+  "demoOn": "Demodasınız",
+  "demoExit": "Demodan çıx",
+  "demoReadOnly": "Demoda dəyişiklik saxlanmır.",
+  "demoNote": "Hesab səhifəsini nümunə məlumatlarla gəzirsiniz. Hesab lazım deyil, heç nə yadda saxlanmır."
  },
  "ar": {
   "title": "الحساب",
@@ -1087,7 +1107,12 @@
   "rules3": "إذا رأيت اسمًا غير لائق فاضغط «إبلاغ»؛ وأخفِ العضو الذي يزعجك باستخدام «حظر».",
   "rules4": "تُراجع البلاغات في أقرب وقت ممكن. يُزال المحتوى المخالف للقواعد، ويُخرج كاتبه من جميع الحلقات والمجموعات ولا يمكنه الانضمام إلى غيرها.",
   "rulesAgree": "بإنشاء حلقة أو مجموعة أو الانضمام إليها فإنك توافق على هذه القواعد.",
-  "banned": "لا يمكنك الانضمام إلى الحلقات أو المجموعات لأنك خالفت قواعد المجتمع. إذا كنت تظن أن هذا خطأ فاكتب إلينا عبر «الإبلاغ عن مشكلة»."
+  "banned": "لا يمكنك الانضمام إلى الحلقات أو المجموعات لأنك خالفت قواعد المجتمع. إذا كنت تظن أن هذا خطأ فاكتب إلينا عبر «الإبلاغ عن مشكلة».",
+  "demoButton": "تصفّح العرض التجريبي",
+  "demoOn": "أنت في العرض التجريبي",
+  "demoExit": "الخروج من العرض التجريبي",
+  "demoReadOnly": "لا تُحفظ التغييرات في العرض التجريبي.",
+  "demoNote": "تصفّح صفحة الحساب ببيانات تجريبية. لا حاجة إلى حساب، ولا يُحفظ شيء."
  },
  "id": {
   "title": "Akun",
@@ -1305,7 +1330,12 @@
   "rules3": "Jika melihat nama yang tidak pantas, ketuk “Laporkan”; sembunyikan anggota yang mengganggu Anda dengan “Blokir”.",
   "rules4": "Laporan ditinjau secepat mungkin. Konten yang melanggar aturan dihapus; penulisnya dikeluarkan dari semua lingkaran dan grup dan tidak dapat bergabung lagi.",
   "rulesAgree": "Dengan membuat atau bergabung dengan lingkaran atau grup, Anda menyetujui aturan ini.",
-  "banned": "Anda tidak dapat bergabung dengan lingkaran atau grup karena melanggar aturan komunitas. Jika menurut Anda ini keliru, tulis kepada kami melalui “Laporkan masalah”."
+  "banned": "Anda tidak dapat bergabung dengan lingkaran atau grup karena melanggar aturan komunitas. Jika menurut Anda ini keliru, tulis kepada kami melalui “Laporkan masalah”.",
+  "demoButton": "Jelajahi demo",
+  "demoOn": "Anda sedang di demo",
+  "demoExit": "Keluar dari demo",
+  "demoReadOnly": "Perubahan tidak disimpan di demo.",
+  "demoNote": "Jelajahi halaman akun dengan data contoh. Tanpa akun; tidak ada yang disimpan."
  },
  "ur": {
   "title": "اکاؤنٹ",
@@ -1523,7 +1553,12 @@
   "rules3": "اگر کوئی نامناسب نام دیکھیں تو «رپورٹ کریں» پر ٹیپ کریں؛ تنگ کرنے والے رکن کو «بلاک کریں» سے چھپا دیں۔",
   "rules4": "رپورٹوں کا جائزہ جلد از جلد لیا جاتا ہے۔ اصول توڑنے والا مواد ہٹا دیا جاتا ہے؛ لکھنے والے کو تمام حلقوں اور گروپوں سے نکال دیا جاتا ہے اور وہ نئے میں شامل نہیں ہو سکتا۔",
   "rulesAgree": "حلقہ یا گروپ بنا کر یا اس میں شامل ہو کر آپ ان اصولوں سے اتفاق کرتے ہیں۔",
-  "banned": "کمیونٹی کے اصول توڑنے کی وجہ سے آپ حلقوں یا گروپوں میں شامل نہیں ہو سکتے۔ اگر آپ کے خیال میں یہ غلطی ہے تو «مسئلے کی اطلاع دیں» کے ذریعے ہمیں لکھیں۔"
+  "banned": "کمیونٹی کے اصول توڑنے کی وجہ سے آپ حلقوں یا گروپوں میں شامل نہیں ہو سکتے۔ اگر آپ کے خیال میں یہ غلطی ہے تو «مسئلے کی اطلاع دیں» کے ذریعے ہمیں لکھیں۔",
+  "demoButton": "ڈیمو دیکھیں",
+  "demoOn": "آپ ڈیمو میں ہیں",
+  "demoExit": "ڈیمو سے نکلیں",
+  "demoReadOnly": "ڈیمو میں تبدیلیاں محفوظ نہیں ہوتیں۔",
+  "demoNote": "اکاؤنٹ کا صفحہ نمونہ معلومات کے ساتھ دیکھیں۔ اکاؤنٹ کی ضرورت نہیں، کچھ محفوظ نہیں ہوتا۔"
  },
  "fa": {
   "title": "حساب",
@@ -1741,7 +1776,12 @@
   "rules3": "اگر نام نامناسبی دیدید، روی «گزارش» بزنید؛ عضوی را که آزارتان می‌دهد با «مسدود کردن» پنهان کنید.",
   "rules4": "گزارش‌ها در کوتاه‌ترین زمان ممکن بررسی می‌شوند. محتوای ناقض قوانین حذف می‌شود؛ نویسنده‌اش از همه حلقه‌ها و گروه‌ها بیرون می‌رود و نمی‌تواند به گروه تازه‌ای بپیوندد.",
   "rulesAgree": "با ساختن یا پیوستن به حلقه یا گروه، این قوانین را می‌پذیرید.",
-  "banned": "چون قوانین جامعه را نقض کرده‌اید، نمی‌توانید به حلقه‌ها یا گروه‌ها بپیوندید. اگر فکر می‌کنید اشتباهی رخ داده، از راه «گزارش مشکل» برای ما بنویسید."
+  "banned": "چون قوانین جامعه را نقض کرده‌اید، نمی‌توانید به حلقه‌ها یا گروه‌ها بپیوندید. اگر فکر می‌کنید اشتباهی رخ داده، از راه «گزارش مشکل» برای ما بنویسید.",
+  "demoButton": "دیدن نسخهٔ نمایشی",
+  "demoOn": "در نسخهٔ نمایشی هستید",
+  "demoExit": "خروج از نسخهٔ نمایشی",
+  "demoReadOnly": "در نسخهٔ نمایشی تغییرات ذخیره نمی‌شود.",
+  "demoNote": "صفحهٔ حساب را با اطلاعات نمونه ببینید. به حساب نیازی نیست و چیزی ذخیره نمی‌شود."
  },
  "fr": {
   "title": "Compte",
@@ -1959,7 +1999,12 @@
   "rules3": "Si vous voyez un nom inapproprié, touchez « Signaler » ; masquez un membre qui vous dérange avec « Bloquer ».",
   "rules4": "Les signalements sont examinés dans les meilleurs délais. Le contenu qui enfreint les règles est supprimé ; son auteur est retiré de tous les cercles et groupes et ne peut plus en rejoindre.",
   "rulesAgree": "En créant ou en rejoignant un cercle ou un groupe, vous acceptez ces règles.",
-  "banned": "Vous ne pouvez pas rejoindre de cercles ni de groupes, car vous avez enfreint les règles de la communauté. Si vous pensez qu’il s’agit d’une erreur, écrivez-nous via « Signaler un problème »."
+  "banned": "Vous ne pouvez pas rejoindre de cercles ni de groupes, car vous avez enfreint les règles de la communauté. Si vous pensez qu’il s’agit d’une erreur, écrivez-nous via « Signaler un problème ».",
+  "demoButton": "Découvrir la démo",
+  "demoOn": "Vous êtes dans la démo",
+  "demoExit": "Quitter la démo",
+  "demoReadOnly": "Les modifications ne sont pas enregistrées dans la démo.",
+  "demoNote": "Parcourez la page du compte avec des données d’exemple. Aucun compte requis, rien n’est enregistré."
  },
  "ru": {
   "title": "Аккаунт",
@@ -2177,7 +2222,12 @@
   "rules3": "Если увидите недопустимое название, нажмите «Пожаловаться»; скройте участника, который вам мешает, кнопкой «Заблокировать».",
   "rules4": "Жалобы рассматриваются в кратчайшие сроки. Контент, нарушающий правила, удаляется; его автор исключается из всех кругов и групп и не может вступить в новые.",
   "rulesAgree": "Создавая круг или группу либо вступая в них, вы принимаете эти правила.",
-  "banned": "Вы не можете вступать в круги и группы, так как нарушили правила сообщества. Если считаете, что это ошибка, напишите нам через «Сообщить о проблеме»."
+  "banned": "Вы не можете вступать в круги и группы, так как нарушили правила сообщества. Если считаете, что это ошибка, напишите нам через «Сообщить о проблеме».",
+  "demoButton": "Открыть демо",
+  "demoOn": "Вы в демо-режиме",
+  "demoExit": "Выйти из демо",
+  "demoReadOnly": "В демо изменения не сохраняются.",
+  "demoNote": "Посмотрите страницу аккаунта с примерными данными. Аккаунт не нужен, ничего не сохраняется."
  },
  "ja": {
   "title": "アカウント",
@@ -2395,7 +2445,12 @@
   "rules3": "不適切な名前を見つけたら「報告」をタップしてください。迷惑なメンバーは「ブロック」で非表示にできます。",
   "rules4": "報告はできるだけ早く確認します。ルールに違反する内容は削除され、投稿した人はすべてのサークルとグループから外され、新たに参加できなくなります。",
   "rulesAgree": "サークルやグループを作成または参加すると、このルールに同意したことになります。",
-  "banned": "コミュニティのルールに違反したため、サークルやグループに参加できません。誤りだと思われる場合は「問題を報告」からお知らせください。"
+  "banned": "コミュニティのルールに違反したため、サークルやグループに参加できません。誤りだと思われる場合は「問題を報告」からお知らせください。",
+  "demoButton": "デモを見る",
+  "demoOn": "デモ表示中",
+  "demoExit": "デモを終了",
+  "demoReadOnly": "デモでは変更は保存されません。",
+  "demoNote": "サンプルデータでアカウントページを見られます。アカウントは不要で、何も保存されません。"
  },
  "ko": {
   "title": "계정",
@@ -2613,7 +2668,12 @@
   "rules3": "부적절한 이름을 보면 ‘신고’을 누르세요. 불편하게 하는 멤버는 ‘차단’으로 숨길 수 있습니다.",
   "rules4": "신고는 최대한 빨리 검토합니다. 규칙을 어긴 콘텐츠는 삭제되고, 작성자는 모든 서클과 그룹에서 제외되며 새로 참여할 수 없습니다.",
   "rulesAgree": "서클이나 그룹을 만들거나 참여하면 이 규칙에 동의하는 것입니다.",
-  "banned": "커뮤니티 규칙을 어겨 서클이나 그룹에 참여할 수 없습니다. 잘못되었다고 생각되면 ‘문제 신고’로 알려 주세요."
+  "banned": "커뮤니티 규칙을 어겨 서클이나 그룹에 참여할 수 없습니다. 잘못되었다고 생각되면 ‘문제 신고’로 알려 주세요.",
+  "demoButton": "데모 둘러보기",
+  "demoOn": "데모 사용 중",
+  "demoExit": "데모 나가기",
+  "demoReadOnly": "데모에서는 변경 사항이 저장되지 않습니다.",
+  "demoNote": "예시 정보로 계정 페이지를 둘러봅니다. 계정이 필요 없으며 아무것도 저장되지 않습니다."
  },
  "zh": {
   "title": "账户",
@@ -2831,7 +2891,12 @@
   "rules3": "如果看到不当的名称，请点按“举报”；可用“屏蔽”隐藏打扰你的成员。",
   "rules4": "举报会尽快处理。违反规则的内容会被删除，发布者会被移出所有圈子和群组，且不能再加入新的。",
   "rulesAgree": "创建或加入圈子、群组即表示你同意这些规则。",
-  "banned": "由于你违反了社区规则，无法加入圈子或群组。如果你认为这是误判，请通过“报告问题”联系我们。"
+  "banned": "由于你违反了社区规则，无法加入圈子或群组。如果你认为这是误判，请通过“报告问题”联系我们。",
+  "demoButton": "浏览演示",
+  "demoOn": "正在浏览演示",
+  "demoExit": "退出演示",
+  "demoReadOnly": "演示中不会保存更改。",
+  "demoNote": "用示例数据浏览账户页面。无需账户，不会保存任何内容。"
  },
  "fil": {
   "title": "Account",
@@ -3049,7 +3114,12 @@
   "rules3": "Kung may makita kang hindi angkop na pangalan, i-tap ang “I-report”; itago ang miyembrong nanggugulo sa iyo gamit ang “I-block”.",
   "rules4": "Sinusuri ang mga report sa lalong madaling panahon. Inaalis ang nilalamang lumalabag sa patakaran; inaalis ang may-akda sa lahat ng circle at grupo at hindi na siya makakasali sa bago.",
   "rulesAgree": "Sa paggawa o pagsali sa isang circle o grupo, sumasang-ayon ka sa mga patakarang ito.",
-  "banned": "Hindi ka makakasali sa mga circle o grupo dahil lumabag ka sa mga patakaran ng komunidad. Kung sa tingin mo ay mali ito, sumulat sa amin sa “Mag-ulat ng problema”."
+  "banned": "Hindi ka makakasali sa mga circle o grupo dahil lumabag ka sa mga patakaran ng komunidad. Kung sa tingin mo ay mali ito, sumulat sa amin sa “Mag-ulat ng problema”.",
+  "demoButton": "Tingnan ang demo",
+  "demoOn": "Nasa demo ka",
+  "demoExit": "Umalis sa demo",
+  "demoReadOnly": "Hindi nase-save ang mga pagbabago sa demo.",
+  "demoNote": "Tingnan ang pahina ng account gamit ang halimbawang datos. Hindi kailangan ng account; walang nase-save."
  },
  "th": {
   "title": "บัญชี",
@@ -3267,7 +3337,12 @@
   "rules3": "หากเห็นชื่อที่ไม่เหมาะสม ให้แตะ “รายงาน” และซ่อนสมาชิกที่รบกวนคุณด้วย “บล็อก”",
   "rules4": "รายงานจะได้รับการตรวจสอบโดยเร็วที่สุด เนื้อหาที่ละเมิดกฎจะถูกลบ ผู้เขียนจะถูกนำออกจากทุกกลุ่มและเข้าร่วมกลุ่มใหม่ไม่ได้",
   "rulesAgree": "เมื่อสร้างหรือเข้าร่วมกลุ่ม ถือว่าคุณยอมรับกฎเหล่านี้",
-  "banned": "คุณเข้าร่วมกลุ่มไม่ได้เพราะละเมิดกฎของชุมชน หากคิดว่าเป็นความผิดพลาด โปรดเขียนถึงเราผ่าน “แจ้งปัญหา”"
+  "banned": "คุณเข้าร่วมกลุ่มไม่ได้เพราะละเมิดกฎของชุมชน หากคิดว่าเป็นความผิดพลาด โปรดเขียนถึงเราผ่าน “แจ้งปัญหา”",
+  "demoButton": "ดูตัวอย่าง",
+  "demoOn": "คุณอยู่ในโหมดตัวอย่าง",
+  "demoExit": "ออกจากโหมดตัวอย่าง",
+  "demoReadOnly": "การเปลี่ยนแปลงในโหมดตัวอย่างจะไม่ถูกบันทึก",
+  "demoNote": "ดูหน้าบัญชีด้วยข้อมูลตัวอย่าง ไม่ต้องมีบัญชี และไม่มีการบันทึกใด ๆ"
  },
  "es": {
   "title": "Cuenta",
@@ -3485,7 +3560,12 @@
   "rules3": "Si ve un nombre inapropiado, toque «Denunciar»; oculte a un miembro que le moleste con «Bloquear».",
   "rules4": "Las denuncias se revisan lo antes posible. El contenido que incumple las normas se elimina; su autor sale de todos los círculos y grupos y no puede unirse a otros.",
   "rulesAgree": "Al crear un círculo o grupo o unirse a uno, acepta estas normas.",
-  "banned": "No puede unirse a círculos ni grupos porque incumplió las normas de la comunidad. Si cree que es un error, escríbanos desde «Informar de un problema»."
+  "banned": "No puede unirse a círculos ni grupos porque incumplió las normas de la comunidad. Si cree que es un error, escríbanos desde «Informar de un problema».",
+  "demoButton": "Ver la demo",
+  "demoOn": "Estás en la demo",
+  "demoExit": "Salir de la demo",
+  "demoReadOnly": "Los cambios no se guardan en la demo.",
+  "demoNote": "Recorra la página de la cuenta con datos de ejemplo. No necesita cuenta; no se guarda nada."
  },
  "pt": {
   "title": "Conta",
@@ -3703,7 +3783,12 @@
   "rules3": "Se vir um nome impróprio, toque em “Denunciar”; oculte um membro que incomoda você com “Bloquear”.",
   "rules4": "As denúncias são analisadas o mais rápido possível. O conteúdo que viola as regras é removido; o autor sai de todos os círculos e grupos e não pode entrar em outros.",
   "rulesAgree": "Ao criar um círculo ou grupo ou entrar em um, você aceita estas regras.",
-  "banned": "Você não pode entrar em círculos nem grupos porque violou as regras da comunidade. Se acha que é um engano, escreva para nós em “Relatar um problema”."
+  "banned": "Você não pode entrar em círculos nem grupos porque violou as regras da comunidade. Se acha que é um engano, escreva para nós em “Relatar um problema”.",
+  "demoButton": "Ver a demonstração",
+  "demoOn": "Você está na demonstração",
+  "demoExit": "Sair da demonstração",
+  "demoReadOnly": "As alterações não são salvas na demonstração.",
+  "demoNote": "Explore a página da conta com dados de exemplo. Não precisa de conta; nada é salvo."
  },
  "hi": {
   "title": "खाता",
@@ -3921,7 +4006,12 @@
   "rules3": "कोई अनुचित नाम दिखे तो “रिपोर्ट करें” पर टैप करें; परेशान करने वाले सदस्य को “ब्लॉक करें” से छिपाएँ।",
   "rules4": "रिपोर्टों की समीक्षा जल्द से जल्द होती है। नियम तोड़ने वाली सामग्री हटा दी जाती है; उसे लिखने वाले को सभी मंडलों और समूहों से निकाल दिया जाता है और वह नए में नहीं जुड़ सकता।",
   "rulesAgree": "मंडल या समूह बनाकर या उसमें जुड़कर आप इन नियमों से सहमत होते हैं।",
-  "banned": "समुदाय के नियम तोड़ने के कारण आप मंडलों या समूहों में नहीं जुड़ सकते। अगर आपको लगता है कि यह गलती है, तो “समस्या बताएँ” से हमें लिखें।"
+  "banned": "समुदाय के नियम तोड़ने के कारण आप मंडलों या समूहों में नहीं जुड़ सकते। अगर आपको लगता है कि यह गलती है, तो “समस्या बताएँ” से हमें लिखें।",
+  "demoButton": "डेमो देखें",
+  "demoOn": "आप डेमो में हैं",
+  "demoExit": "डेमो से बाहर निकलें",
+  "demoReadOnly": "डेमो में बदलाव सहेजे नहीं जाते।",
+  "demoNote": "नमूना जानकारी के साथ खाता पेज देखें। खाते की ज़रूरत नहीं, कुछ भी सहेजा नहीं जाता।"
  },
  "bn": {
   "title": "অ্যাকাউন্ট",
@@ -4139,6 +4229,11 @@
   "rules3": "অনুপযুক্ত নাম দেখলে “রিপোর্ট করুন”-এ ট্যাপ করুন; বিরক্ত করা সদস্যকে “ব্লক করুন” দিয়ে লুকান।",
   "rules4": "রিপোর্ট যত দ্রুত সম্ভব পর্যালোচনা করা হয়। নিয়ম ভাঙা কনটেন্ট সরিয়ে দেওয়া হয়; লেখককে সব চক্র ও গ্রুপ থেকে বের করে দেওয়া হয় এবং তিনি নতুন কোনোটিতে যোগ দিতে পারেন না।",
   "rulesAgree": "চক্র বা গ্রুপ তৈরি করে বা তাতে যোগ দিয়ে আপনি এই নিয়মগুলো মেনে নিচ্ছেন।",
-  "banned": "কমিউনিটির নিয়ম ভাঙার কারণে আপনি চক্র বা গ্রুপে যোগ দিতে পারবেন না। ভুল হয়েছে মনে হলে “সমস্যা জানান” থেকে আমাদের লিখুন।"
+  "banned": "কমিউনিটির নিয়ম ভাঙার কারণে আপনি চক্র বা গ্রুপে যোগ দিতে পারবেন না। ভুল হয়েছে মনে হলে “সমস্যা জানান” থেকে আমাদের লিখুন।",
+  "demoButton": "ডেমো দেখুন",
+  "demoOn": "আপনি ডেমোতে আছেন",
+  "demoExit": "ডেমো থেকে বের হন",
+  "demoReadOnly": "ডেমোতে পরিবর্তন সংরক্ষিত হয় না।",
+  "demoNote": "নমুনা তথ্য দিয়ে অ্যাকাউন্ট পাতাটি ঘুরে দেখুন। অ্যাকাউন্ট লাগবে না, কিছুই সংরক্ষিত হয় না।"
  }
 }

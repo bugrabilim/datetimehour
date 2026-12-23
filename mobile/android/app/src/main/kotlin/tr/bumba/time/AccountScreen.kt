@@ -202,7 +202,7 @@ fun AccountScreen(onRoute: (String) -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         // Standart 5.23: girişte ve kayıtta ayrı bağlantı satırı yok (ortak metinler yalnız onay cümlesinin içinde);
         // hesap sayfasında her bölümün altında LegalLine
-        if (Account.signedIn) SignedIn(onRoute, open, { open = it }) { notice = it } else SignedOut(notice)
+        if (Account.signedIn) SignedIn(onRoute, open, { open = it }) { notice = it } else SignedOut(notice, onRoute)
     }
 }
 
@@ -250,7 +250,7 @@ fun AccountSettingsRow(onClick: () -> Unit) {
 }
 
 @Composable
-private fun SignedOut(initialNotice: String?) {
+private fun SignedOut(initialNotice: String?, onRoute: (String) -> Unit) {
     val scope = rememberCoroutineScope()
     var mode by rememberSaveable { mutableStateOf("in") } // in, up, forgot, link (Bumba üyeliğiyle giriş), done (kayıt bitti)
     var email by rememberSaveable { mutableStateOf("") }
@@ -332,6 +332,15 @@ private fun SignedOut(initialNotice: String?) {
                     run({ Account.signIn(email, password) }) { password = "" }
                 }
                 TextButton({ mode = "forgot"; err = null; info = null }) { Text(A("forgot"), color = Theme.c.accent) }
+                // Demo vitrini (Demo.kt): hesapsız, salt okunur örnek halka ve gruplar
+                if (Demo.on) {
+                    Text(L("demo.on"), color = Theme.c.text, fontSize = 15.sp)
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        RoundButton(L("circle.title"), false, Modifier.weight(1f)) { onRoute("circles") }
+                        RoundButton(L("group.title"), false, Modifier.weight(1f)) { onRoute("groups") }
+                    }
+                    TextButton({ Demo.stop() }) { Text(L("demo.exit"), color = Theme.c.accent) }
+                } else DemoButton { onRoute("groups") }
             }
         }
         Message(err)

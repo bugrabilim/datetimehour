@@ -42,6 +42,8 @@ final class Account {
     private static let tzKey = "account.tz"
 
     var signedIn: Bool { user != nil && token != nil }
+    /// Halka ve grup ekranları: oturum ya da demo vitrini (Demo.swift)
+    var active: Bool { signedIn || Demo.shared.on }
 
     private init() {
         token = Keychain.read()
@@ -51,6 +53,7 @@ final class Account {
     }
 
     private func save(_ newToken: String?, _ u: User?) {
+        if newToken != nil { Demo.shared.stop() }
         token = newToken
         user = newToken == nil ? nil : u
         if let newToken, let u {
@@ -84,6 +87,7 @@ final class Account {
     nonisolated static func errorOf(_ r: Resp, wrongPassword: Bool = false) -> String {
         let o = json(r.body)
         let code = (o?["code"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? (o?["hata"] as? String ?? "")
+        if code == "demo" { return "demo.readOnly" }
         if r.code == 0 { return "account.err.network" }
         if r.code == 429 { return "account.err.tooMany" }
         if code == "EMAIL_NOT_VERIFIED" { return "account.err.unverified" }
@@ -113,6 +117,8 @@ final class Account {
     nonisolated static func validPassword(_ p: String) -> Bool { passwordRules(p).allSatisfy { $0.1 } }
 
     func call(_ method: String, _ path: String, _ body: [String: Any]? = nil, auth: Bool = false) async -> Resp {
+        // Demo vitrini: halka ve grup istekleri sunucuya gitmez (giriş ve kayıt istekleri gider)
+        if auth, !signedIn, Demo.shared.on { return Demo.shared.respond(method, path) }
         var rq = URLRequest(url: URL(string: Self.base + path)!, timeoutInterval: 20)
         rq.httpMethod = method
         rq.setValue("application/json", forHTTPHeaderField: "Accept")

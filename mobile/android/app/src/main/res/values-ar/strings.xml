@@ -1994,6 +1994,11 @@
     <string name="account_rules4">تُراجع البلاغات في أقرب وقت ممكن. يُزال المحتوى المخالف للقواعد، ويُخرج كاتبه من جميع الحلقات والمجموعات ولا يمكنه الانضمام إلى غيرها.</string>
     <string name="account_rulesAgree">بإنشاء حلقة أو مجموعة أو الانضمام إليها فإنك توافق على هذه القواعد.</string>
     <string name="account_banned">لا يمكنك الانضمام إلى الحلقات أو المجموعات لأنك خالفت قواعد المجتمع. إذا كنت تظن أن هذا خطأ فاكتب إلينا عبر «الإبلاغ عن مشكلة».</string>
+    <string name="account_demoButton">تصفّح العرض التجريبي</string>
+    <string name="account_demoOn">أنت في العرض التجريبي</string>
+    <string name="account_demoExit">الخروج من العرض التجريبي</string>
+    <string name="account_demoReadOnly">لا تُحفظ التغييرات في العرض التجريبي.</string>
+    <string name="account_demoNote">تصفّح صفحة الحساب ببيانات تجريبية. لا حاجة إلى حساب، ولا يُحفظ شيء.</string>
     <string name="common_done">تم</string>
     <string name="notify_heading">إشعارات أوقات الصلاة</string>
     <string name="notify_enable">أعلمني عند أوقات الصلاة</string>
@@ -4358,5 +4363,19 @@
     <string name="onboard_promise_free">مجاني بالكامل</string>
     <string name="onboard_promise_public">خدمة عامة</string>
     <string name="onboard_startNow">ابدأ الآن</string>
+    <string name="demo_button">تصفّح العرض التجريبي</string>
+    <string name="demo_note">تتصفّح الحلقات والمجموعات ببيانات تجريبية. لا حاجة إلى حساب، ولا يُحفظ شيء.</string>
+    <string name="demo_on">أنت في العرض التجريبي</string>
+    <string name="demo_exit">الخروج من العرض التجريبي</string>
+    <string name="demo_readOnly">لا تُحفظ التغييرات في العرض التجريبي.</string>
+    <string name="demo_circleZikir">صلوات الجمعة</string>
+    <string name="demo_circleHatim">ختمة رمضان</string>
+    <string name="demo_groupTrip">عطلة الصيف</string>
+    <string name="demo_groupWorld">فريق عن بُعد</string>
+    <string name="demo_groupPoll">الاجتماع الأسبوعي</string>
+    <string name="demo_groupFocus">جلسة مذاكرة</string>
+    <string name="demo_groupAlarm">جري الصباح</string>
+    <string name="demo_groupSky">هواة السماء</string>
+    <string name="demo_alarmLabel">جري</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

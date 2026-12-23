@@ -560,8 +560,10 @@ object AlarmScheduler {
             // Görevli alarm bildirimden kapatılamaz: dokununca alarm ekranı (görev) açılır
             if (item != null && item.effectiveTask != "none") b.addAction(0, L("wake.title"), full)
             else b.addAction(0, L("tools.alarm.stop"), action(ACTION_STOP))
-            if (silent) b.setSilent(true)
-            else b.setSound(item?.sound?.takeIf { it.isNotEmpty() }?.let(android.net.Uri::parse) ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM),
+            // Kademeli seste bildirim sessiz kanaldan gelir (ses AlarmRingService'te). setSilent kullanılmaz: grup uyarı
+            // davranışını değiştirir ve Android kilitli ekranda tam ekran alarmı göstermez (22 Aralık 2026, emülatörde
+            // "NO_FSI_SUPPRESSIVE_GROUP_ALERT_BEHAVIOR"; alarm sesi çalıyor ama ekran açılmıyordu)
+            if (!silent) b.setSound(item?.sound?.takeIf { it.isNotEmpty() }?.let(android.net.Uri::parse) ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM),
                 android.media.AudioManager.STREAM_ALARM)
             if (snoozeMin > 0) b.addAction(0, T("alarm.snoozeFor", snoozeMin), action(ACTION_SNOOZE))
             b.build().also { if (!silent) it.flags = it.flags or android.app.Notification.FLAG_INSISTENT }

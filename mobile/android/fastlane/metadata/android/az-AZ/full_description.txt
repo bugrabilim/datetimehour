@@ -1,4 +1,15 @@
-Saat Tarix saatı, vidjetləri, zəngli saatı, hava proqnozunu, təqvimi və onlarla gündəlik aləti bir sadə tətbiqdə birləşdirir. Hesab yoxdur, reklam yoxdur, izləmə yoxdur.
+Saat Tarix namaz vaxtlarını və azanı, qibləni, Qurani-Kərimi, hava proqnozunu, saatı, vidjetləri, zəngli saatı, təqvimi və onlarla gündəlik aləti bir sadə tətbiqdə birləşdirir. Hesab məcburi deyil, reklam yoxdur, izləmə yoxdur.
+
+Namaz vaxtları, Quran və qiblə
+• 14 hesablama üsulu və Hənəfi əsri ilə hər yerdə namaz vaxtları; Türkiyənin 81 vilayəti və 973 rayonu
+• Azanlı vaxt bildirişi, vaxtında zəngli saat, namaz vaxtı telefonu səssizə keçirmə, Ramazan təqvimi
+• Qiblə kompası və yaxındakı məscidlər
+• Qurani-Kərim (ərəbcə), dualar, Əsmaül-Hüsna, zikrmatik, namaz və oruc izləmə, zəkat hesabı, təbrik kartları
+
+Hava
+• Saatlıq və 14 günlük proqnoz, havanın keyfiyyəti və tozcuqlar, üç hava modelinin müqayisəsi
+• Havaya görə canlanan ekran: yağış, qar, bulud, külək və ildırım
+• Səhər hava xülasəsi və istəyə bağlı hava bildirişi
 
 Sizə uyğun qurulur
 • İlk açılışda bir neçə qısa sual; alt panel istədiyiniz bölmələrlə qurulur
@@ -17,11 +28,6 @@ Zəngli saat, yuxu və fokus
 • Statistikalı və tapşırıq siyahılı pomodoro, dərs vaxtı sayğacı, fokus zamanı tətbiqləri bloklama
 • Ekran sönülü olanda da səslə yönləndirən interval məşqi; məşqləri Health Connect-ə yazma
 
-Hava
-• Saatlıq və 14 günlük proqnoz, havanın keyfiyyəti və tozcuqlar, üç hava modelinin müqayisəsi
-• Havaya görə canlanan ekran: yağış, qar, bulud, külək və ildırım
-• Səhər hava xülasəsi və istəyə bağlı hava bildirişi
-
 Təqvim
 • Telefonunuzdakı təqvimlərlə bir yerdə ay, həftə, gün, siyahı və il görünüşü
 • 31 ölkənin rəsmi bayramları və xüsusi günlər
@@ -36,12 +42,6 @@ Səma və fəsillər
 • Gün çıxması və batması, qızılı və mavi saat, Ayın çıxması və batması, Ay təqvimi
 • Xəritəli tutulmalar, planet və ulduzlarla gecə səması, səma hadisələri bildirişləri
 • Uşaqlar üçün fəsillərin izahı
-
-Namaz vaxtları və qiblə
-• 14 hesablama üsulu və Hənəfi əsri ilə hər yerdə namaz vaxtları; Türkiyənin 81 vilayəti və 973 rayonu
-• Azanlı vaxt bildirişi, vaxtında zəngli saat, namaz vaxtı telefonu səssizə keçirmə, Ramazan təqvimi
-• Qiblə kompası və yaxındakı məscidlər
-• Qurani-Kərim (ərəbcə), dualar, Əsmaül-Hüsna, zikrmatik, namaz və oruc izləmə, zəkat hesabı, təbrik kartları
 
 Məxfilik
 Məkanınız telefonunuzda qalır. Yalnız hava və yaxındakı məscidlər üçün təxmini məkan aidiyyəti xidmətə (Open-Meteo, OpenStreetMap) göndərilir, kim olduğunuz isə heç vaxt. Hər icazəni Parametrlər › İcazələr bölməsində görüb söndürə bilərsiniz.

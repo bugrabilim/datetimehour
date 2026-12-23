@@ -157,8 +157,8 @@ fun GroupsScreen(onBack: () -> Unit, onAccount: () -> Unit) {
     var open by remember { mutableStateOf<String?>(null) }
     var sheet by remember { mutableStateOf<String?>(null) }
     var reload by remember { mutableIntStateOf(0) }
-    LaunchedEffect(reload, Account.signedIn) {
-        if (!Account.signedIn) return@LaunchedEffect
+    LaunchedEffect(reload, Account.active) {
+        if (!Account.active) return@LaunchedEffect
         val r = Groups.list()
         err = r.err
         r.value?.let { groups = it }
@@ -178,10 +178,12 @@ fun GroupsScreen(onBack: () -> Unit, onAccount: () -> Unit) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(L("group.intro"), color = Theme.c.muted, fontSize = 15.sp, lineHeight = 21.sp)
+            if (!Account.signedIn) DemoBanner()
             when {
-                !Account.signedIn -> AppCard {
+                !Account.active -> AppCard {
                     Text(L("group.signIn"), color = Theme.c.text, fontSize = 16.sp)
                     RoundButton(L("circle.signInButton"), true, Modifier.fillMaxWidth()) { onAccount() }
+                    DemoButton()
                 }
                 err == "closed" -> EmptyState(Icons.Filled.Groups, L("group.closed"), null)
                 err != null -> Text(L(err!!), color = Theme.c.err, fontSize = 15.sp)

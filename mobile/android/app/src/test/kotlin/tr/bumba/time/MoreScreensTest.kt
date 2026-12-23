@@ -784,6 +784,15 @@ class MoreScreensTest {
         shot("tr-halka-kur") { CircleCreate(false, {}) {} }
         Account.resetForTest()
         shot("tr-halkalar-giris") { CirclesScreen({}) {} }
+        // Demo vitrini (Demo.kt): hesapsız örnek halka ve gruplar
+        shot("tr-hesap-demo") { AccountScreen {} }
+        Demo.start(RuntimeEnvironment.getApplication())
+        shot("tr-demo-halkalar") { CirclesScreen({}) {} }
+        shot("tr-demo-halka-hatim") { CircleDetail("demo-hatim") {} }
+        shot("tr-demo-gruplar") { GroupsScreen({}) {} }
+        shot("en-demo-grup-dunya", qualifiers = "en") { GroupDetail("demo-g2") {} }
+        shot("tr-demo-grup-oylama") { GroupDetail("demo-g3") {} }
+        Demo.stop()
     }
 
     @Test fun badges() {

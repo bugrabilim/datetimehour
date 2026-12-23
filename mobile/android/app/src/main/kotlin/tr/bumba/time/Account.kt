@@ -46,6 +46,8 @@ object Account {
     var transport: (String, String, JSONObject?, String?) -> Resp = ::http
 
     val signedIn get() = user != null && token != null
+    /** Halka ve grup ekranları: oturum ya da demo vitrini (Demo.kt) */
+    val active get() = signedIn || Demo.on
 
     fun init(c: Context) {
         sp = c.getSharedPreferences("account", Context.MODE_PRIVATE)
@@ -56,6 +58,7 @@ object Account {
     }
 
     private fun save(newToken: String?, u: User?) {
+        if (newToken != null) Demo.stop()
         token = newToken
         user = if (newToken != null) u else null
         val e = sp?.edit() ?: return
@@ -84,6 +87,7 @@ object Account {
     internal fun errorOf(r: Resp, wrongPassword: Boolean = false): String {
         val code = codeOf(r)
         return when {
+            code == "demo" -> "demo.readOnly"
             r.code == 0 -> "account.err.network"
             r.code == 429 -> "account.err.tooMany"
             code == "EMAIL_NOT_VERIFIED" -> "account.err.unverified"
@@ -101,7 +105,8 @@ object Account {
     }
 
     internal suspend fun call(method: String, path: String, body: JSONObject? = null, auth: Boolean = false): Resp =
-        withContext(Dispatchers.IO) { transport(method, path, body, if (auth) token else null) }
+        if (auth && Demo.on && !signedIn) Demo.respond(method, path) // giriş ve kayıt istekleri demoda da sunucuya gider
+        else withContext(Dispatchers.IO) { transport(method, path, body, if (auth) token else null) }
 
     fun validEmail(e: String) = Regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$").matches(e.trim())
 

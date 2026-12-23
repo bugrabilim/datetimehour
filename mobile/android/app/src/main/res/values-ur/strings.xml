@@ -1994,6 +1994,11 @@
     <string name="account_rules4">رپورٹوں کا جائزہ جلد از جلد لیا جاتا ہے۔ اصول توڑنے والا مواد ہٹا دیا جاتا ہے؛ لکھنے والے کو تمام حلقوں اور گروپوں سے نکال دیا جاتا ہے اور وہ نئے میں شامل نہیں ہو سکتا۔</string>
     <string name="account_rulesAgree">حلقہ یا گروپ بنا کر یا اس میں شامل ہو کر آپ ان اصولوں سے اتفاق کرتے ہیں۔</string>
     <string name="account_banned">کمیونٹی کے اصول توڑنے کی وجہ سے آپ حلقوں یا گروپوں میں شامل نہیں ہو سکتے۔ اگر آپ کے خیال میں یہ غلطی ہے تو «مسئلے کی اطلاع دیں» کے ذریعے ہمیں لکھیں۔</string>
+    <string name="account_demoButton">ڈیمو دیکھیں</string>
+    <string name="account_demoOn">آپ ڈیمو میں ہیں</string>
+    <string name="account_demoExit">ڈیمو سے نکلیں</string>
+    <string name="account_demoReadOnly">ڈیمو میں تبدیلیاں محفوظ نہیں ہوتیں۔</string>
+    <string name="account_demoNote">اکاؤنٹ کا صفحہ نمونہ معلومات کے ساتھ دیکھیں۔ اکاؤنٹ کی ضرورت نہیں، کچھ محفوظ نہیں ہوتا۔</string>
     <string name="common_done">ہو گیا</string>
     <string name="notify_heading">اوقاتِ نماز کی اطلاعات</string>
     <string name="notify_enable">نماز کے وقت مجھے اطلاع دیں</string>
@@ -4358,5 +4363,19 @@
     <string name="onboard_promise_free">مکمل طور پر مفت</string>
     <string name="onboard_promise_public">عوامی خدمت</string>
     <string name="onboard_startNow">ابھی شروع کریں</string>
+    <string name="demo_button">ڈیمو دیکھیں</string>
+    <string name="demo_note">حلقے اور گروپ نمونہ ڈیٹا کے ساتھ دیکھیں۔ اکاؤنٹ ضروری نہیں، کچھ محفوظ نہیں ہوتا۔</string>
+    <string name="demo_on">آپ ڈیمو میں ہیں</string>
+    <string name="demo_exit">ڈیمو سے نکلیں</string>
+    <string name="demo_readOnly">ڈیمو میں تبدیلیاں محفوظ نہیں ہوتیں۔</string>
+    <string name="demo_circleZikir">جمعہ کا درود</string>
+    <string name="demo_circleHatim">رمضان کا ختم</string>
+    <string name="demo_groupTrip">گرمیوں کی چھٹی</string>
+    <string name="demo_groupWorld">ریموٹ ٹیم</string>
+    <string name="demo_groupPoll">ہفتہ وار میٹنگ</string>
+    <string name="demo_groupFocus">مطالعے کا وقت</string>
+    <string name="demo_groupAlarm">صبح کی دوڑ</string>
+    <string name="demo_groupSky">آسمان کے شوقین</string>
+    <string name="demo_alarmLabel">دوڑ</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

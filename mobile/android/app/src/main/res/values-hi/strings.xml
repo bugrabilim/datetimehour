@@ -1994,6 +1994,11 @@
     <string name="account_rules4">रिपोर्टों की समीक्षा जल्द से जल्द होती है। नियम तोड़ने वाली सामग्री हटा दी जाती है; उसे लिखने वाले को सभी मंडलों और समूहों से निकाल दिया जाता है और वह नए में नहीं जुड़ सकता।</string>
     <string name="account_rulesAgree">मंडल या समूह बनाकर या उसमें जुड़कर आप इन नियमों से सहमत होते हैं।</string>
     <string name="account_banned">समुदाय के नियम तोड़ने के कारण आप मंडलों या समूहों में नहीं जुड़ सकते। अगर आपको लगता है कि यह गलती है, तो “समस्या बताएँ” से हमें लिखें।</string>
+    <string name="account_demoButton">डेमो देखें</string>
+    <string name="account_demoOn">आप डेमो में हैं</string>
+    <string name="account_demoExit">डेमो से बाहर निकलें</string>
+    <string name="account_demoReadOnly">डेमो में बदलाव सहेजे नहीं जाते।</string>
+    <string name="account_demoNote">नमूना जानकारी के साथ खाता पेज देखें। खाते की ज़रूरत नहीं, कुछ भी सहेजा नहीं जाता।</string>
     <string name="common_done">हो गया</string>
     <string name="notify_heading">नमाज़ के समय की सूचनाएँ</string>
     <string name="notify_enable">नमाज़ के समय मुझे सूचित करें</string>
@@ -4358,5 +4363,19 @@
     <string name="onboard_promise_free">पूरी तरह मुफ़्त</string>
     <string name="onboard_promise_public">जनसेवा</string>
     <string name="onboard_startNow">अभी शुरू करें</string>
+    <string name="demo_button">डेमो देखें</string>
+    <string name="demo_note">नमूना डेटा के साथ हल्के और समूह देखें। खाते की ज़रूरत नहीं, कुछ भी सहेजा नहीं जाता।</string>
+    <string name="demo_on">आप डेमो में हैं</string>
+    <string name="demo_exit">डेमो से बाहर निकलें</string>
+    <string name="demo_readOnly">डेमो में बदलाव सहेजे नहीं जाते।</string>
+    <string name="demo_circleZikir">जुमे का दरूद</string>
+    <string name="demo_circleHatim">रमज़ान का ख़त्म</string>
+    <string name="demo_groupTrip">गर्मी की छुट्टी</string>
+    <string name="demo_groupWorld">रिमोट टीम</string>
+    <string name="demo_groupPoll">साप्ताहिक बैठक</string>
+    <string name="demo_groupFocus">पढ़ाई का समय</string>
+    <string name="demo_groupAlarm">सुबह की दौड़</string>
+    <string name="demo_groupSky">आसमान के शौक़ीन</string>
+    <string name="demo_alarmLabel">दौड़</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

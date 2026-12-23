@@ -1,4 +1,15 @@
-Saat Tarih; saat, widget'lar, alarm, hava durumu, takvim ve onlarca günlük aracı tek, sade bir uygulamada toplar. Hesap yok, reklam yok, takip yok.
+Saat Tarih; namaz vakitleri ve ezan, kıble, Kur'an-ı Kerim, hava durumu, saat, widget'lar, alarm, takvim ve onlarca günlük aracı tek, sade bir uygulamada toplar. Üyelik şart değil, reklam yok, takip yok.
+
+Namaz vakitleri, Kur'an ve kıble
+• Diyanet yöntemi ve 13 hesap yöntemi daha, Hanefî ikindi; her yerde namaz vakitleri, Türkiye'nin 81 ili ve 973 ilçesi
+• Ezanlı vakit bildirimi, vakitte alarm, vakitte telefonu sessize alma, Ramazan imsakiyesi
+• Kıble pusulası ve yakındaki camiler
+• Kur'an-ı Kerim (Arapça), dualar, Esmaü'l-Hüsna, zikirmatik, namaz ve oruç takibi, zekât hesabı, tebrik kartları
+
+Hava durumu
+• Saatlik ve 14 günlük tahmin, hava kalitesi ve polen, üç hava modelinin karşılaştırması
+• Havaya göre canlanan ekran: yağmur, kar, bulut, rüzgâr ve şimşek
+• Sabah hava özeti ve isteğe bağlı hava bildirimi
 
 Size göre hazırlanır
 • İlk açılışta birkaç kısa soru; alt çubuk istediğiniz bölümlerle kurulur
@@ -17,11 +28,6 @@ Alarm, uyku ve odak
 • İstatistikli ve yapılacaklar listeli pomodoro, ders çalışma sayacı, odaklanırken uygulama engelleme
 • Ekran kapalıyken de sesle yönlendiren aralık antrenmanı; antrenmanları Health Connect'e kaydetme
 
-Hava durumu
-• Saatlik ve 14 günlük tahmin, hava kalitesi ve polen, üç hava modelinin karşılaştırması
-• Havaya göre canlanan ekran: yağmur, kar, bulut, rüzgâr ve şimşek
-• Sabah hava özeti ve isteğe bağlı hava bildirimi
-
 Takvim
 • Telefonunuzdaki takvimlerle bir arada ay, hafta, gün, ajanda ve yıl görünümü
 • 31 ülkenin resmî tatilleri ve özel günler
@@ -37,15 +43,9 @@ Gökyüzü ve mevsimler
 • Haritalı tutulmalar, gezegenleri ve yıldızlarıyla gece gökyüzü, gökyüzü olayı bildirimleri
 • Çocuklar için mevsimlerin anlatımı
 
-Namaz vakitleri ve kıble
-• Diyanet yöntemi ve 13 hesap yöntemi daha, Hanefî ikindi; her yerde namaz vakitleri, Türkiye'nin 81 ili ve 973 ilçesi
-• Ezanlı vakit bildirimi, vakitte alarm, vakitte telefonu sessize alma, Ramazan imsakiyesi
-• Kıble pusulası ve yakındaki camiler
-• Kur'an-ı Kerim (Arapça), dualar, Esmaü'l-Hüsna, zikirmatik, namaz ve oruç takibi, zekât hesabı, tebrik kartları
-
 Gizlilik
 Konumunuz telefonunuzda kalır. Yalnız hava durumu ve yakındaki camiler için yaklaşık konum ilgili servise (Open-Meteo, OpenStreetMap) gider, kim olduğunuz gitmez. Her izni Ayarlar › İzinler'den görür, kapatırsınız.
 
-On sekiz dilde. Android telefon ve tabletler, Wear OS ve Android TV için.
+On dokuz dilde. Android telefon ve tabletler, Wear OS ve Android TV için.
 
 Saat Tarih bir Bumba Life ürünüdür. Web: time.bumba.tr

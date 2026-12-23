@@ -110,10 +110,12 @@ struct GroupsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 Text(L("group.intro")).font(.subheadline).foregroundStyle(Theme.muted)
-                if !signedIn {
+                if !Account.shared.signedIn { DemoBanner() }
+                if !Account.shared.active {
                     VStack(alignment: .leading, spacing: 12) {
                         Text(L("group.signIn")).foregroundStyle(Theme.text)
                         NavigationLink { AccountView() } label: { GroupPill(title: L("circle.signInButton"), prominent: true) }
+                        DemoButton()
                     }
                     .card()
                 } else if err == "closed" {
@@ -143,6 +145,7 @@ struct GroupsView: View {
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("group.title"))
         .navigationDestination(isPresented: $joining) { GroupJoinView() }
+        .task(id: Account.shared.active) { await reload() }
         .onAppear {
             signedIn = Account.shared.signedIn
             Task { await reload() }
@@ -150,7 +153,7 @@ struct GroupsView: View {
     }
 
     private func reload() async {
-        guard Account.shared.signedIn else { return }
+        guard Account.shared.active else { return }
         let r = await Groups.list()
         err = r.err
         if let v = r.value { groups = v }

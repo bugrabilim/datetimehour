@@ -138,6 +138,13 @@ test("yönlendirmeler: girişsiz hesap sayfası girişe, girişli giriş sayfas�
   assert.equal((await t.req("/hesap?dil=tr&donus=%2Fdunya-saatleri%2F")).headers.get("location"), "/giris?dil=tr&donus=%2Fdunya-saatleri%2F");
   for (const bad of ["//kotu.example", "https://kotu.example/", "/\\kotu", "/a b"]) assert.equal((await t.req("/hesap?dil=tr&donus=" + encodeURIComponent(bad))).headers.get("location"), "/giris?dil=tr", bad);
   assert.match((await t.req("/giris?dil=tr&donus=%2Fen%2F")).text, /"donus":"\/en\/"/);
+  // Demo vitrini: girişsiz /hesap?demo=1 açılır (salt okunur, şablon verisi hesap.js'te); giriş sayfasında düğme
+  const dm = await t.req("/hesap?demo=1&dil=tr");
+  assert.equal(dm.status, 200);
+  assert.match(dm.text, /"demo":true/);
+  assert.ok(has(dm.text, UI.tr.demoOn) && has(dm.text, UI.tr.demoExit));
+  assert.ok((await t.req("/giris?dil=tr")).text.includes('href="/hesap?demo=1&amp;dil=tr"'));
+  assert.ok(!(await t.req("/hesap?dil=tr", { cookie })).text.includes('"demo":true'));
   const b = await t.req("/hesap/rozetler?dil=en", { cookie });
   assert.equal(b.status, 301, "rozetler artık sekme");
   assert.equal(b.headers.get("location"), "/hesap?sekme=rozetler&dil=en");

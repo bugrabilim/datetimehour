@@ -339,3 +339,103 @@ soran dillerde Vakitler ikinci, diğerlerinde sonda) ve öne çıkan görsel (10
 `app/build/screens/play/<Play dili>/`), sonra `node mobile/ios/scripts/frame-screenshots.mjs --play-shots
 mobile/android/app/build/screens/play <çıktı>` → `<çıktı>/<Play dili>/images/{phoneScreenshots/*.png,featureGraphic.png}`.
 Görseller depoya girmez; Play Console › Ana mağaza girişi'nde her dilde elle yüklenir. Az, fa, fil başlıkları makine çevirisi.
+
+## 12. Play Console ekranları, gerçek sırasıyla (20 Aralık 2026, patronun isteği: "not al, başka uygulamada da doğru yönlendir")
+Patronun ekran görüntülerinden; Play Console Türkçe arayüzündeki soru metinleri ve Saat Tarih'in cevabı. Başka Bumba
+uygulamasında aynı sıra izlenir, cevap o uygulamanın özelliklerine göre verilir.
+
+**12.1 Uygulama oluştur formu** (paket adı ve imzalama artık burada): Uygulama adı · **Paket adı** (`tr.bumba.time`;
+"Müsaitlik durumunu kontrol edin" ile denetlenir, sonradan değişmez) · Varsayılan dil · Uygulama veya oyun · Ücretsiz
+veya ücretli · bilgi kutusu "Otomatik korumadan yararlanırsınız" (seçim yok) · Beyanlar: Geliştirici Program
+Politikaları, **Play Uygulama İmzalama Hizmet Şartları**, ABD ihracat yasaları (üçü işaretlenir).
+
+**12.2 Kontrol paneli sırası:** Dahili test (kilitsiz, inceleme yok) · "Uygulamanızın kurulumunu tamamlayın":
+Gizlilik politikası, Oturum açma bilgileri, Reklam, İçerik derecelendirme, Hedef kitle, Veri güvenliği, Resmî kurum
+uygulamaları, Finans ile ilgili özellikler, Sağlık, Tüccar durumu, Kategori ve iletişim, Mağaza girişi · Kapalı test
+(kurulum bitene kadar kilitli) · Üretim. Dahili test kapalı testin ön koşulu değildir; dahili teste yüklenen paket
+kapalı testte "Kitaplıktan ekle" ile yeniden seçilir.
+
+**12.3 Test kullanıcı listesi:** adres üst kutuya yazılır ve **Enter**'a basılır; alttaki "E-posta adresleri" kutusuna
+geçmeden "Değişiklikleri kaydet" açılmaz.
+
+**12.4 Oturum açma bilgileri:** sıradan bir **deneme üyesi** (yönetici hesabı bilgi@bumbagroup.com değil); adres ve
+şifre yalnız bu ekrana; "Diğer bilgiler" İngilizce. Sürüm 6'dan (sonraki paket) beri giriş ekranında ve halka/grup
+ekranlarında **"Demoyu gez"** de var (23 Aralık 2026, patronun isteği; hesapsız, salt okunur örnek halka ve gruplar,
+`Demo.kt`); "Diğer bilgiler"e eklenebilir: `Or tap "Explore the demo" on the sign-in screen (sample data, read-only).`
+
+**12.5 İçerik derecelendirmesi** (kategori "Diğer Tüm Uygulama Türleri"):
+- İndirilen uygulama: paket derecelendirmeye konu içerik barındırıyor mu → Hayır.
+- Kullanıcı içeriğinin paylaşılması: kullanıcılar sesli/metin/resim yoluyla etkileşebiliyor mu → **Evet** (halka, grup,
+  görünen ad) · içeriğin asıl kaynağı kullanıcı içeriği mi → Hayır · çıplaklık paylaşımı → Hayır · sansürsüz gerçek
+  şiddet → Hayır · engelleme özelliği → Evet · bildirme özelliği → Evet · sohbet denetleniyor mu → Evet (sohbet yok;
+  adlar süzgeçten geçer, bildirimler incelenir) · etkileşimler yalnız davet edilenlerle sınırlanabiliyor mu → Evet.
+- Online içerik: indirmenin parçası olmayan, uygulamadan erişilen içeriği öne çıkarıyor mu (Netflix filmleri, Spotify
+  şarkıları, haber makaleleri örneği) → Saat Tarih'te Hayır seçildi (Kâbe canlı yayını resmî yayıncının tek kanalı,
+  katalog değil; hava ve harita veridir).
+- Yaş kısıtlamasına tabi ürünler (sigara, alkol, silah, kumar) → Hayır.
+- Çeşitli: gerçek ve tam konumu diğer kullanıcılarla paylaşıyor mu → Hayır · dijital ürün satın alma → Hayır · nakit
+  ödül, hediye kartı, kripto, NFT → Hayır · web tarayıcısı ya da arama motoru mu → Hayır · esas olarak haber ya da
+  eğitim ürünü mü → Hayır.
+- Sonra Kaydet › Sonraki › Özet › "Derecelendirmeleri uygula".
+- Sonuç (20 Aralık 2026): her bölgede "tüm yaşlar" (ClassInd L, ESRB Everyone, PEGI 3, USK 0, IARC 3+, Rusya ve Güney
+  Kore 3+), etkileşimli öğe "Kullanıcı Etkileşimi". Güney Kore'deki GRAC uyarısı yalnız oyunlar içindir.
+
+**12.6 Veri güvenliği CSV'si:** Play Console › Veri güvenliği › "CSV'ye aktar" boş şablonu verir (her soru ve cevabın
+`PSL_…` kimliği; seçilen satırda "Response value" `true`, metin cevaplarda metin). Saat Tarih'in doldurulmuş hâli
+`mobile/android/play-data-safety.csv` (4. bölümle aynı: Ad, E-posta, Kullanıcı kimlikleri, Siyasi görüş veya dini inanç,
+Yaklaşık konum, Kullanıcı tarafından oluşturulan diğer içerikler; hepsi toplanır, paylaşılmaz, kısa süreli değil,
+isteğe bağlı; aktarımda şifreli; hesap e-posta + şifre; "uygulama dışında oluşturulan hesap" sorusu boş bırakılır (uygulamada hesap açılabildiği için Play bu soruya cevap kabul etmiyor: "PSL_HAS_OUTSIDE_APP_ACCOUNTS sorusuna yanıt veremezsiniz");
+hesap silme ve veri silme adresleri). "CSV'den içe aktar" ile yüklenir, Önizleme'de denetlenip kaydedilir. Başka
+uygulamada önce o uygulamanın kendi şablonu alınır (soru listesi değişebilir), bu dosya örnek olarak kullanılır.
+Veri türü değişirse (yeni izin, yeni sunucuya giden veri) CSV ve 4. bölüm birlikte güncellenir.
+
+**12.7 Finans ile ilgili özellikler:** liste (bankacılık ve krediler, ödemeler ve para transferi, satın alma
+sözleşmeleri, alım satım ve fonlar, destek hizmetleri, diğer) ya da en alttaki "Uygulamamda finans ile ilgili özellik
+sağlanmıyor". Saat Tarih: yalnız en alttaki (zekât hesaplayıcısı ödeme almaz, yalnız hesap yapar); ikinci adım
+"Dokümanlar" bu seçimde istenmez.
+
+**12.8 Sağlık uygulamaları** (iki adım: özellikler, bölgesel koşullar): Health Connect izni (`WRITE_EXERCISE`) olan
+uygulamada en az bir sağlık özelliği seçilmek zorunda (yoksa izin manifestten kaldırılmalı). Gruplar: Sağlık ve fitness
+(aktivite ve fitness, beslenme ve kilo, âdet takibi, uyku yönetimi, stres yönetimi/rahatlama/zihinsel netlik), Tıp
+(11 madde), İnsan odaklı araştırmalar, Diğer. Saat Tarih: **Aktivite ve fitness** (aralık antrenmanı, Health
+Connect'e yazma), **Uyku yönetimi** (uyku planı, yatma hatırlatması, akıllı alarm, uyku sesleri), **Stres yönetimi,
+rahatlama, zihinsel netlik** (nefes egzersizi); Tıp ve araştırma maddeleri boş.
+
+**12.9 Uygulama düzeyinde tacirlik durumu ve Hizmet Şartları:** hesaptaki satıcı (tacir) beyanı uygulamaya devralınır;
+"Satıcı durumunuz bu uygulama için geçerli mi" → Saat Tarih'te **Evet** (hesap düzeyindeki karar, soru 13; "Hayır" AEA ve
+BK kullanıcılarına tüketici koruma yasalarının bu uygulamada geçerli olmadığını bildirir). Hizmet Şartları URL'si
+(isteğe bağlı, dünyada herkese açık, giriş istemeyen HTML sayfası): https://bumbagroup.com/en/uyelik-sozlesmesi.
+
+**12.10 Mağaza ayarları:** kategori Araçlar; "Etiketleri yönet" (en çok 5, "Filtre ekle" ile aranır; "Saat ve alarm"
+tek etiket). Saat Tarih (20 Aralık 2026): Saat ve alarm, Takvim, Hava durumu, Dini metin, Uyku. İletişim e-postası
+bilgi@bumbagroup.com, web sitesi https://time.bumba.tr, telefon boş. "Harici pazarlama" (Google Play dışında tanıtım)
+işaretli kalır.
+
+**12.11 Varsayılan mağaza girişi** (Büyüt › Mağaza girişleri): dil seçici (varsayılan tr-TR; diğer diller "Yapay zeka ile
+çevirileri içe aktarın" ya da elle), Yaygın metin öğeleri (ad 30, kısa açıklama 80, tam açıklama 4000), Yaygın görsel
+öğeler (simge 512×512 PNG/JPEG ≤1 MB, özellik grafiği 1024×500 ≤15 MB, YouTube videosu isteğe bağlı), Telefon öğeleri
+(2–8 ekran görüntüsü, 9:16; tanıtım için kenarı ≥1080 en az 4), katlanabilir cihaz, tablet, masaüstü ve Android XR
+bölümleri isteğe bağlı. Kaynaklar: `fastlane/metadata/android/<dil>/`, `marka/ikon-512.png`, 11. bölümdeki görseller.
+
+**12.12 Mağaza metinleri (22 Aralık 2026, patronun kararı, soru 92):** Play'in varsayılan dili Türkçe. Türkçe ve Müslüman
+nüfusun çoğunlukta olduğu dillerde (ar, id, ur, fa, az, ms, bn) ad namaz vakitleriyle ("Saat Tarih: Namaz Vakitleri"
+vb.), kısa açıklama namaz, ezan, kıble, Kur'an ve hava durumuyla başlar; tam açıklamada "Namaz vakitleri, Kur'an ve
+kıble" ile "Hava durumu" bölümleri ilk sırada. Öbür dillerde nötr ad kalır. Bütün dillerde "hesap yok" yerine "üyelik
+şart değil" anlamı.
+Uygulama adı her dilde App Store'daki adın aynısıdır (22 Aralık 2026, patronun kararı); App Store'da olmayan dillerde
+(fa, az, fil) Play'e özgü ad kalır. App Store'daki ad değişirse Play `title.txt` de değişir.
+
+**12.13 Kapalı test sürümü ve beyanlar (22 Aralık 2026):** Kapalı test › Ülke seç (bütün ülkeler, sayfanın altındaki
+Kaydet şart) › Test kullanıcıları (Google Grubu da olur; geri bildirim `bilgi@bumbagroup.com`) › Yeni sürüm (Kitaplıktan
+ekle, sürüm 4). Önizlemede iki beyan istendi: **Tam ekran intent** (temel işlev "Çalar saat", ön izin "Evet") ve **Ön plan
+hizmeti izinleri** (Sağlık › Diğer, Medya oynatma › Medya oynatma, Özel kullanım › Diğer; her biri video bağlantısı +
+açıklama; açıklamalar 1–1f'de). Videolar emülatörde `android-videos.yml` (`scripts/play-videos.sh`, yalnız elle) ile
+çekildi, Bumba Group YouTube kanalına liste dışı yüklendi. Çekimde bulunan hata: kademeli sesli alarmın bildirimi
+`setSilent` yüzünden kilitli ekranda tam ekran açılmıyordu (düzeltildi; sürüm 4'te var, sonraki pakette düzelir).
+Yayın özetinde ayrıca **Reklam kimliği beyanı** istendi (Android 13+ hedefleyen her uygulama; bizde "Hayır", reklam kimliği
+izni ve kitaplığı yok). Video bağlantıları: Sağlık `wa17fmdyYCA`, Medya oynatma `bq3_FIZ4qJM`, Özel kullanım `s9wOYIK-Gl4`
+(YouTube, liste dışı; Upload-Post'un ortak YouTube kotası dolunca yükleme ertesi gün 08:00 UTC'den sonra kendiliğinden
+yapıldı). 23 Aralık 2026'da patronun onayıyla (soru 101) "17 değişikliği incelemeye gönder"e basıldı; kapalı test
+sürüm 4 aynı gün onaylandı (bildirim "Uygulama güncellemesi yayınlandı" = kapalı test açıldı). Katılım bağlantısı:
+Kapalı test › Alpha › Test kullanıcıları › en altta "Web'de katılın" › Bağlantıyı kopyala; gruba tek e-postayla
+gönderilir (bağlantıyı açan hesap telefondaki Play hesabıyla aynı olmalı). 14 gün 12+ katılımcıyla sayılır.

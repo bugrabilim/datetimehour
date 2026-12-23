@@ -1994,6 +1994,11 @@
     <string name="account_rules4">Laporan ditinjau secepat mungkin. Konten yang melanggar aturan dihapus; penulisnya dikeluarkan dari semua lingkaran dan grup dan tidak dapat bergabung lagi.</string>
     <string name="account_rulesAgree">Dengan membuat atau bergabung dengan lingkaran atau grup, Anda menyetujui aturan ini.</string>
     <string name="account_banned">Anda tidak dapat bergabung dengan lingkaran atau grup karena melanggar aturan komunitas. Jika menurut Anda ini keliru, tulis kepada kami melalui “Laporkan masalah”.</string>
+    <string name="account_demoButton">Jelajahi demo</string>
+    <string name="account_demoOn">Anda sedang di demo</string>
+    <string name="account_demoExit">Keluar dari demo</string>
+    <string name="account_demoReadOnly">Perubahan tidak disimpan di demo.</string>
+    <string name="account_demoNote">Jelajahi halaman akun dengan data contoh. Tanpa akun; tidak ada yang disimpan.</string>
     <string name="common_done">Selesai</string>
     <string name="notify_heading">Notifikasi waktu salat</string>
     <string name="notify_enable">Beri tahu saya saat waktu salat</string>
@@ -4358,5 +4363,19 @@
     <string name="onboard_promise_free">SEPENUHNYA GRATIS</string>
     <string name="onboard_promise_public">Layanan untuk publik</string>
     <string name="onboard_startNow">Mulai sekarang</string>
+    <string name="demo_button">Jelajahi demo</string>
+    <string name="demo_note">Jelajahi lingkaran dan grup dengan data contoh. Tidak perlu akun; tidak ada yang disimpan.</string>
+    <string name="demo_on">Anda sedang di demo</string>
+    <string name="demo_exit">Keluar dari demo</string>
+    <string name="demo_readOnly">Perubahan tidak disimpan di demo.</string>
+    <string name="demo_circleZikir">Selawat Jumat</string>
+    <string name="demo_circleHatim">Khatam Ramadan</string>
+    <string name="demo_groupTrip">Liburan musim panas</string>
+    <string name="demo_groupWorld">Tim jarak jauh</string>
+    <string name="demo_groupPoll">Rapat mingguan</string>
+    <string name="demo_groupFocus">Belajar bersama</string>
+    <string name="demo_groupAlarm">Lari pagi</string>
+    <string name="demo_groupSky">Pengamat langit</string>
+    <string name="demo_alarmLabel">Lari</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

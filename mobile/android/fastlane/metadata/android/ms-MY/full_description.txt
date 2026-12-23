@@ -1,4 +1,15 @@
-Masa & Tarikh menghimpunkan jam, widget, penggera, cuaca, kalendar dan pelbagai alat harian dalam satu aplikasi yang kemas. Tanpa akaun, tanpa iklan dan tanpa penjejakan.
+Masa & Tarikh menghimpunkan waktu solat dan azan, kiblat, al-Quran, cuaca, jam, widget, penggera, kalendar dan pelbagai alat harian dalam satu aplikasi yang kemas. Akaun tidak wajib, tanpa iklan dan tanpa penjejakan.
+
+Waktu solat, al-Quran dan kiblat
+• Waktu solat di mana-mana sahaja dengan 14 kaedah pengiraan dan Asar Hanafi; kesemua 81 wilayah dan 973 daerah di Turki
+• Pemberitahuan dengan azan, penggera waktu solat, mod senyap semasa waktu solat, jadual imsakiah Ramadan
+• Kompas kiblat dan masjid berdekatan
+• Al-Quran dalam bahasa Arab, doa, Asmaul Husna, pembilang tasbih, rekod solat dan puasa, kalkulator zakat, kad ucapan
+
+Cuaca
+• Ramalan setiap jam dan 14 hari, kualiti udara dan debunga, perbandingan tiga model cuaca
+• Skrin yang bergerak mengikut cuaca: hujan, salji, awan, angin dan kilat
+• Ringkasan cuaca pagi dan pemberitahuan cuaca pilihan
 
 Tentang bahasa
 Antara muka aplikasi tersedia dalam bahasa Inggeris, bahasa Indonesia dan 16 bahasa lain; bahasa Melayu belum ada. Bahasa boleh dipilih di dalam aplikasi. Di telefon, nama aplikasi mengikut bahasa antara muka, contohnya Time & Date.
@@ -20,11 +31,6 @@ Penggera, tidur dan fokus
 • Pomodoro dengan statistik dan senarai tugasan, pemasa ulang kaji, sekatan aplikasi semasa fokus
 • Latihan selang masa dengan panduan suara, walaupun skrin dimatikan; simpan senaman ke Health Connect
 
-Cuaca
-• Ramalan setiap jam dan 14 hari, kualiti udara dan debunga, perbandingan tiga model cuaca
-• Skrin yang bergerak mengikut cuaca: hujan, salji, awan, angin dan kilat
-• Ringkasan cuaca pagi dan pemberitahuan cuaca pilihan
-
 Kalendar
 • Paparan bulan, minggu, hari, agenda dan tahun, di sebelah kalendar dalam telefon anda
 • Cuti umum 31 negara, termasuk Singapura, dan hari istimewa
@@ -39,12 +45,6 @@ Langit dan musim
 • Matahari terbit dan terbenam, waktu keemasan dan waktu biru, bulan terbit dan terbenam, kalendar bulan
 • Gerhana dengan peta, langit malam dengan planet dan bintang, pemberitahuan peristiwa langit
 • Musim diterangkan untuk kanak-kanak
-
-Waktu solat dan kiblat
-• Waktu solat di mana-mana sahaja dengan 14 kaedah pengiraan dan Asar Hanafi; kesemua 81 wilayah dan 973 daerah di Turki
-• Pemberitahuan dengan azan, penggera waktu solat, mod senyap semasa waktu solat, jadual imsakiah Ramadan
-• Kompas kiblat dan masjid berdekatan
-• Al-Quran dalam bahasa Arab, doa, Asmaul Husna, pembilang tasbih, rekod solat dan puasa, kalkulator zakat, kad ucapan
 
 Privasi
 Lokasi anda kekal dalam telefon. Hanya untuk cuaca dan masjid berdekatan, lokasi anggaran dihantar kepada perkhidmatan berkaitan (Open-Meteo, OpenStreetMap), bukan identiti anda. Lihat dan matikan setiap kebenaran di Settings › Permissions.

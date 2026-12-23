@@ -1994,6 +1994,11 @@
     <string name="account_rules4">報告はできるだけ早く確認します。ルールに違反する内容は削除され、投稿した人はすべてのサークルとグループから外され、新たに参加できなくなります。</string>
     <string name="account_rulesAgree">サークルやグループを作成または参加すると、このルールに同意したことになります。</string>
     <string name="account_banned">コミュニティのルールに違反したため、サークルやグループに参加できません。誤りだと思われる場合は「問題を報告」からお知らせください。</string>
+    <string name="account_demoButton">デモを見る</string>
+    <string name="account_demoOn">デモ表示中</string>
+    <string name="account_demoExit">デモを終了</string>
+    <string name="account_demoReadOnly">デモでは変更は保存されません。</string>
+    <string name="account_demoNote">サンプルデータでアカウントページを見られます。アカウントは不要で、何も保存されません。</string>
     <string name="common_done">完了</string>
     <string name="notify_heading">礼拝時刻の通知</string>
     <string name="notify_enable">礼拝時刻に通知する</string>
@@ -4358,5 +4363,19 @@
     <string name="onboard_promise_free">完全無料</string>
     <string name="onboard_promise_public">みんなのためのサービス</string>
     <string name="onboard_startNow">すぐに始める</string>
+    <string name="demo_button">デモを見る</string>
+    <string name="demo_note">サンプルデータでサークルとグループを見られます。アカウント不要で、何も保存されません。</string>
+    <string name="demo_on">デモ表示中</string>
+    <string name="demo_exit">デモを終了</string>
+    <string name="demo_readOnly">デモでは変更は保存されません。</string>
+    <string name="demo_circleZikir">金曜日のサラワート</string>
+    <string name="demo_circleHatim">ラマダンのハトム</string>
+    <string name="demo_groupTrip">夏の旅行</string>
+    <string name="demo_groupWorld">リモートチーム</string>
+    <string name="demo_groupPoll">週次ミーティング</string>
+    <string name="demo_groupFocus">勉強会</string>
+    <string name="demo_groupAlarm">朝ラン</string>
+    <string name="demo_groupSky">星空ウォッチャー</string>
+    <string name="demo_alarmLabel">ラン</string>
     <string name="app_name">時刻と日付</string>
 </resources>

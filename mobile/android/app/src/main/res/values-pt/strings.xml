@@ -1994,6 +1994,11 @@
     <string name="account_rules4">As denúncias são analisadas o mais rápido possível. O conteúdo que viola as regras é removido; o autor sai de todos os círculos e grupos e não pode entrar em outros.</string>
     <string name="account_rulesAgree">Ao criar um círculo ou grupo ou entrar em um, você aceita estas regras.</string>
     <string name="account_banned">Você não pode entrar em círculos nem grupos porque violou as regras da comunidade. Se acha que é um engano, escreva para nós em “Relatar um problema”.</string>
+    <string name="account_demoButton">Ver a demonstração</string>
+    <string name="account_demoOn">Você está na demonstração</string>
+    <string name="account_demoExit">Sair da demonstração</string>
+    <string name="account_demoReadOnly">As alterações não são salvas na demonstração.</string>
+    <string name="account_demoNote">Explore a página da conta com dados de exemplo. Não precisa de conta; nada é salvo.</string>
     <string name="common_done">Pronto</string>
     <string name="notify_heading">Notificações de horários de oração</string>
     <string name="notify_enable">Avisar nos horários de oração</string>
@@ -4358,5 +4363,19 @@
     <string name="onboard_promise_free">TOTALMENTE GRATUITO</string>
     <string name="onboard_promise_public">Um serviço para todos</string>
     <string name="onboard_startNow">Começar agora</string>
+    <string name="demo_button">Ver a demonstração</string>
+    <string name="demo_note">Veja círculos e grupos com dados de exemplo. Não precisa de conta; nada é salvo.</string>
+    <string name="demo_on">Você está na demonstração</string>
+    <string name="demo_exit">Sair da demonstração</string>
+    <string name="demo_readOnly">As alterações não são salvas na demonstração.</string>
+    <string name="demo_circleZikir">Salawat de sexta-feira</string>
+    <string name="demo_circleHatim">Khatm do Ramadã</string>
+    <string name="demo_groupTrip">Férias de verão</string>
+    <string name="demo_groupWorld">Equipe remota</string>
+    <string name="demo_groupPoll">Reunião semanal</string>
+    <string name="demo_groupFocus">Sessão de estudo</string>
+    <string name="demo_groupAlarm">Corrida matinal</string>
+    <string name="demo_groupSky">Observadores do céu</string>
+    <string name="demo_alarmLabel">Corrida</string>
     <string name="app_name">Hora e Data</string>
 </resources>

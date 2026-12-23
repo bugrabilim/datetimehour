@@ -1994,6 +1994,11 @@
     <string name="account_rules4">Жалобы рассматриваются в кратчайшие сроки. Контент, нарушающий правила, удаляется; его автор исключается из всех кругов и групп и не может вступить в новые.</string>
     <string name="account_rulesAgree">Создавая круг или группу либо вступая в них, вы принимаете эти правила.</string>
     <string name="account_banned">Вы не можете вступать в круги и группы, так как нарушили правила сообщества. Если считаете, что это ошибка, напишите нам через «Сообщить о проблеме».</string>
+    <string name="account_demoButton">Открыть демо</string>
+    <string name="account_demoOn">Вы в демо-режиме</string>
+    <string name="account_demoExit">Выйти из демо</string>
+    <string name="account_demoReadOnly">В демо изменения не сохраняются.</string>
+    <string name="account_demoNote">Посмотрите страницу аккаунта с примерными данными. Аккаунт не нужен, ничего не сохраняется.</string>
     <string name="common_done">Готово</string>
     <string name="notify_heading">Уведомления о времени намаза</string>
     <string name="notify_enable">Уведомлять о времени намаза</string>
@@ -4358,5 +4363,19 @@
     <string name="onboard_promise_free">ПОЛНОСТЬЮ БЕСПЛАТНО</string>
     <string name="onboard_promise_public">Для общего блага</string>
     <string name="onboard_startNow">Начать сразу</string>
+    <string name="demo_button">Открыть демо</string>
+    <string name="demo_note">Круги и группы с примерами данных. Аккаунт не нужен, ничего не сохраняется.</string>
+    <string name="demo_on">Вы в демо-режиме</string>
+    <string name="demo_exit">Выйти из демо</string>
+    <string name="demo_readOnly">В демо изменения не сохраняются.</string>
+    <string name="demo_circleZikir">Пятничный салават</string>
+    <string name="demo_circleHatim">Рамаданский хатм</string>
+    <string name="demo_groupTrip">Летний отпуск</string>
+    <string name="demo_groupWorld">Удалённая команда</string>
+    <string name="demo_groupPoll">Еженедельная встреча</string>
+    <string name="demo_groupFocus">Учёба вместе</string>
+    <string name="demo_groupAlarm">Утренняя пробежка</string>
+    <string name="demo_groupSky">Любители неба</string>
+    <string name="demo_alarmLabel">Пробежка</string>
     <string name="app_name">Время и дата</string>
 </resources>

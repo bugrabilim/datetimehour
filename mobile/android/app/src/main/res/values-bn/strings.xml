@@ -1994,6 +1994,11 @@
     <string name="account_rules4">রিপোর্ট যত দ্রুত সম্ভব পর্যালোচনা করা হয়। নিয়ম ভাঙা কনটেন্ট সরিয়ে দেওয়া হয়; লেখককে সব চক্র ও গ্রুপ থেকে বের করে দেওয়া হয় এবং তিনি নতুন কোনোটিতে যোগ দিতে পারেন না।</string>
     <string name="account_rulesAgree">চক্র বা গ্রুপ তৈরি করে বা তাতে যোগ দিয়ে আপনি এই নিয়মগুলো মেনে নিচ্ছেন।</string>
     <string name="account_banned">কমিউনিটির নিয়ম ভাঙার কারণে আপনি চক্র বা গ্রুপে যোগ দিতে পারবেন না। ভুল হয়েছে মনে হলে “সমস্যা জানান” থেকে আমাদের লিখুন।</string>
+    <string name="account_demoButton">ডেমো দেখুন</string>
+    <string name="account_demoOn">আপনি ডেমোতে আছেন</string>
+    <string name="account_demoExit">ডেমো থেকে বের হন</string>
+    <string name="account_demoReadOnly">ডেমোতে পরিবর্তন সংরক্ষিত হয় না।</string>
+    <string name="account_demoNote">নমুনা তথ্য দিয়ে অ্যাকাউন্ট পাতাটি ঘুরে দেখুন। অ্যাকাউন্ট লাগবে না, কিছুই সংরক্ষিত হয় না।</string>
     <string name="common_done">হয়ে গেছে</string>
     <string name="notify_heading">নামাজের সময়ের নোটিফিকেশন</string>
     <string name="notify_enable">নামাজের সময়ে আমাকে জানান</string>
@@ -4358,5 +4363,19 @@
     <string name="onboard_promise_free">সম্পূর্ণ বিনামূল্যে</string>
     <string name="onboard_promise_public">জনসেবা</string>
     <string name="onboard_startNow">এখনই শুরু করুন</string>
+    <string name="demo_button">ডেমো দেখুন</string>
+    <string name="demo_note">নমুনা তথ্য দিয়ে হালকা ও গ্রুপ দেখুন। অ্যাকাউন্ট লাগে না, কিছুই সংরক্ষিত হয় না।</string>
+    <string name="demo_on">আপনি ডেমোতে আছেন</string>
+    <string name="demo_exit">ডেমো থেকে বের হন</string>
+    <string name="demo_readOnly">ডেমোতে পরিবর্তন সংরক্ষিত হয় না।</string>
+    <string name="demo_circleZikir">জুমার দরুদ</string>
+    <string name="demo_circleHatim">রমজানের খতম</string>
+    <string name="demo_groupTrip">গ্রীষ্মের ছুটি</string>
+    <string name="demo_groupWorld">রিমোট দল</string>
+    <string name="demo_groupPoll">সাপ্তাহিক মিটিং</string>
+    <string name="demo_groupFocus">একসাথে পড়া</string>
+    <string name="demo_groupAlarm">সকালের দৌড়</string>
+    <string name="demo_groupSky">আকাশপ্রেমী</string>
+    <string name="demo_alarmLabel">দৌড়</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>
