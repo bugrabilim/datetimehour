@@ -4377,5 +4377,8 @@
     <string name="demo_groupAlarm">วิ่งตอนเช้า</string>
     <string name="demo_groupSky">คนรักท้องฟ้า</string>
     <string name="demo_alarmLabel">วิ่ง</string>
+    <string name="onboard_info_title">แจ้งเตือนคุณได้ตรงเวลา</string>
+    <string name="onboard_info_text">หากเปิดการแจ้งเตือนและตำแหน่ง เราจะส่งการแจ้งเตือนสภาพอากาศ เวลาละหมาด และการเตือนความจำตามที่ที่คุณอยู่ได้</string>
+    <string name="onboard_info_textN">หากเปิดการแจ้งเตือนและตำแหน่ง เราจะส่งการแจ้งเตือนสภาพอากาศ นาฬิกาปลุก และการเตือนความจำตามที่ที่คุณอยู่ได้</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

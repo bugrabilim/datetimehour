@@ -4377,5 +4377,8 @@
     <string name="demo_groupAlarm">Corrida matinal</string>
     <string name="demo_groupSky">Observadores do céu</string>
     <string name="demo_alarmLabel">Corrida</string>
+    <string name="onboard_info_title">Avisamos você na hora certa</string>
+    <string name="onboard_info_text">Se você ativar as notificações e a localização, podemos enviar avisos de tempo, horários de oração e lembretes conforme o lugar onde você está.</string>
+    <string name="onboard_info_textN">Se você ativar as notificações e a localização, podemos enviar avisos de tempo, alarmes e lembretes conforme o lugar onde você está.</string>
     <string name="app_name">Hora e Data</string>
 </resources>

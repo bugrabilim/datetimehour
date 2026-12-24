@@ -122,8 +122,7 @@ object Onboarding {
     /** Sayfa kimlikleri (testler ve CI başlangıç sayfasını sayıyla verir; Vakitler'i soran dillerde: 0 söz sayfası,
      *  1 hoş geldiniz, 2 kurulum, 3–7 sorular, 8 özet, 9–10 ipuçları, 11–16 özellik turu, 17 son sayfa "Diğer her şey
      *  Tümü'nde"; diğer dillerde 4 soru ve 5 tur: 3–6 sorular, 7 özet, 8–9 ipuçları, 10–14 tur, 15 son) */
-    val PAGES: List<String> get() = listOf("promise", "welcome", "setup") + QUESTIONS.map { "q:" + Features.id(it) } +
-        listOf("summary", "tip:swipe", "tip:full") + TOURS.map { "tour:$it" } + listOf("tip:all")
+    val PAGES: List<String> get() = listOf("promise", "info", "tour:weather") + (if (prayerFirst) listOf("tour:prayer") else emptyList())
     val SUMMARY: Int get() = PAGES.indexOf("summary")
 
     var pending by mutableStateOf(false)
@@ -304,21 +303,27 @@ fun OnboardingScreen(startPage: Int = Onboarding.startPage, onDone: () -> Unit) 
             runCatching { notifyLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) }
         }
     }
+    val locLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (ok) scope.launch { AppPlace.locate(context)?.let { AppPlace.save(it.latitude, it.longitude) } }
+    }
+    fun askLocation() {
+        val has = androidx.core.content.ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) ==
+            android.content.pm.PackageManager.PERMISSION_GRANTED
+        if (!has) runCatching { locLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION) }
+        else if (!Prefs.provinceChosen) scope.launch { AppPlace.locate(context)?.let { AppPlace.save(it.latitude, it.longitude) } }
+    }
     Column(Modifier.fillMaxSize().appBackdrop(Theme.c).statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             if (page > 0) IconButton(onClick = { back() }) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, L("onboard.back"), tint = Theme.c.muted)
             }
             Spacer(Modifier.weight(1f))
-            // "Geç" baştan itibaren: sorular bitmeden geçilirse yalnız Saat açık kalır; özetten sonra son sayfaya gider
-            if (page < last && id != "promise") TextButton(onClick = { if (page < Onboarding.SUMMARY) Onboarding.skip() else go(last) }) {
-                Text(L("onboard.skip"), color = Theme.c.muted, fontWeight = FontWeight.SemiBold)
-            }
         }
         HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth(), userScrollEnabled = false) { p ->
             val pid = pages[p]
             when {
                 pid == "promise" -> PromisePage()
+                pid == "info" -> InfoPage()
                 pid == "welcome" -> WelcomePage()
                 pid == "setup" -> SetupPage()
                 pid.startsWith("q:") -> {
@@ -341,42 +346,33 @@ fun OnboardingScreen(startPage: Int = Onboarding.startPage, onDone: () -> Unit) 
             }
         }
         val bottom = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp)
-        when {
-            id.startsWith("q:") -> {
-                // Soru: Hayır / Evet; yanıt hemen uygulanır, sonraki soruya geçilir
-                val t = Onboarding.QUESTIONS.first { "q:" + Features.id(it) == id }
-                val shown = Onboarding.shown(t)
-                Row(bottom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    RoundButton((if (shown == false) "✓ " else "") + L("onboard.no"), false, Modifier.weight(1f).heightIn(min = 52.dp)) {
-                        Onboarding.answer(t, false); go(page + 1)
-                    }
-                    RoundButton((if (shown == true) "✓ " else "") + L("onboard.yes"), true, Modifier.weight(1f).heightIn(min = 52.dp)) {
-                        Onboarding.answer(t, true); go(page + 1)
-                        if (t == Tab.PRAYER) askNotifyNow()
-                    }
-                }
+        // Tek düğme (24 Aralık 2026, patronun isteği): söz sayfasında "Hemen başla", sonra "Sonraki", sonda "Başla".
+        // Bilgi sayfasından çıkarken bildirim izni, hava sayfasından çıkarken konum izni istenir.
+        val label = when { id == "promise" -> "onboard.startNow"; page == last -> "onboard.start"; else -> "onboard.next" }
+        RoundButton(L(label), true, bottom.heightIn(min = 52.dp)) {
+            when (id) {
+                "info" -> askNotifyNow()
+                "tour:weather" -> askLocation()
             }
-            // Söz sayfası (4 Aralık 2026, patronun isteği): tanıtıma devam ya da dile göre hazır düzenle hemen başla
-            id == "promise" -> Column(bottom, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                // Renkli düğme "Hemen başla" (patronun isteği, 4 Aralık 2026)
-                RoundButton(L("onboard.startNow"), true, Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                    val prayer = Onboarding.fresh && Tab.PRAYER in Onboarding.QUICK
-                    Onboarding.quickStart()
-                    if (prayer) askNotifyNow()
-                    onDone()
-                }
-                RoundButton(L("onboard.continueTour"), false, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { go(page + 1) }
-            }
-            // "Uygulamanız hazır" (sahibin isteği, 15 Kasım 2026): Başla ya da tanıtıma devam (ipuçları ve özellik turu)
-            id == "summary" -> Column(bottom, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                RoundButton(L("onboard.start"), true, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { onDone() }
-                RoundButton(L("onboard.continueTour"), false, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { go(page + 1) }
-            }
-            else -> {
-                val label = when (id) { "welcome" -> "onboard.go"; "tip:all" -> "onboard.start"; else -> "onboard.next" }
-                RoundButton(L(label), true, bottom.heightIn(min = 52.dp)) { if (page < last) go(page + 1) else onDone() }
-            }
+            if (page < last) go(page + 1) else { Onboarding.quickStart(); onDone() }
         }
+    }
+}
+
+/** Bilgi sayfası: bildirim ve konum izninin ne işe yaradığı (izin bu sayfadan çıkarken istenir; standart: önce tek cümle) */
+@Composable
+private fun InfoPage() {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 28.dp, vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically),
+    ) {
+        Box(Modifier.semantics { invisibleToUser() }) {
+            IconCluster(listOf("alarm", "sun_cloud", if (Onboarding.prayerShown) "mosque" else "moon"))
+        }
+        Text(L("onboard.info.title"), color = Theme.c.text, fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Text(Onboarding.neutral("onboard.info.text"), color = Theme.c.muted, fontSize = 16.sp, lineHeight = 23.sp, textAlign = TextAlign.Center)
+        Text(L("onboard.trust.later"), color = Theme.c.muted, fontSize = 13.sp, lineHeight = 18.sp, textAlign = TextAlign.Center)
     }
 }
 
@@ -397,7 +393,7 @@ private fun PromisePage() = BoxWithConstraints(Modifier.fillMaxSize()) {
         Text(L("app.displayName"), color = Theme.c.text, fontSize = 22.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         // Saat ve ad maddelerden biraz ayrık (yukarıda) dursun
         Column(Modifier.fillMaxWidth().padding(top = if (c) 10.dp else 24.dp), verticalArrangement = Arrangement.spacedBy(if (c) 6.dp else 8.dp)) {
-            for (i in 1..5) Row(
+            for (i in 1..4) Row(
                 Modifier.fillMaxWidth().paper(Theme.c.surface, 16).padding(horizontal = 16.dp, vertical = if (c) 9.dp else 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),

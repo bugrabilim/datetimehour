@@ -4377,5 +4377,8 @@
     <string name="demo_groupAlarm">Morgenlauf</string>
     <string name="demo_groupSky">Himmelsbeobachter</string>
     <string name="demo_alarmLabel">Laufen</string>
+    <string name="onboard_info_title">Wir sagen Ihnen rechtzeitig Bescheid</string>
+    <string name="onboard_info_text">Wenn Sie Mitteilungen und Standort erlauben, können wir Ihnen Wetter-, Gebetszeit- und Erinnerungsmitteilungen für Ihren Ort senden.</string>
+    <string name="onboard_info_textN">Wenn Sie Mitteilungen und Standort erlauben, können wir Ihnen Wetter-, Wecker- und Erinnerungsmitteilungen für Ihren Ort senden.</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

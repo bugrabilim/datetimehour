@@ -4377,5 +4377,8 @@
     <string name="demo_groupAlarm">Səhər qaçışı</string>
     <string name="demo_groupSky">Səma həvəskarları</string>
     <string name="demo_alarmLabel">Qaçış</string>
+    <string name="onboard_info_title">Sizə vaxtında xəbər verək</string>
+    <string name="onboard_info_text">Bildirişləri və məkanınızı açsanız, olduğunuz yerə görə hava, namaz vaxtları və xatırlatma bildirişləri göndərə bilərik.</string>
+    <string name="onboard_info_textN">Bildirişləri və məkanınızı açsanız, olduğunuz yerə görə hava, zəngli saat və xatırlatma bildirişləri göndərə bilərik.</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

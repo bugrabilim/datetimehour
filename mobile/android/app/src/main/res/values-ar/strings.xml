@@ -4377,5 +4377,8 @@
     <string name="demo_groupAlarm">جري الصباح</string>
     <string name="demo_groupSky">هواة السماء</string>
     <string name="demo_alarmLabel">جري</string>
+    <string name="onboard_info_title">دعنا نُعلمك في الوقت المناسب</string>
+    <string name="onboard_info_text">إذا فعّلت الإشعارات والموقع، يمكننا أن نرسل إليك إشعارات الطقس ومواقيت الصلاة والتذكيرات حسب مكانك.</string>
+    <string name="onboard_info_textN">إذا فعّلت الإشعارات والموقع، يمكننا أن نرسل إليك إشعارات الطقس والمنبّه والتذكيرات حسب مكانك.</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

@@ -4377,5 +4377,8 @@
     <string name="demo_groupAlarm">Утренняя пробежка</string>
     <string name="demo_groupSky">Любители неба</string>
     <string name="demo_alarmLabel">Пробежка</string>
+    <string name="onboard_info_title">Сообщим вам вовремя</string>
+    <string name="onboard_info_text">Если вы включите уведомления и геолокацию, мы сможем присылать погоду, время намаза и напоминания для вашего места.</string>
+    <string name="onboard_info_textN">Если вы включите уведомления и геолокацию, мы сможем присылать погоду, будильники и напоминания для вашего места.</string>
     <string name="app_name">Время и дата</string>
 </resources>

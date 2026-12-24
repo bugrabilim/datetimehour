@@ -4377,5 +4377,8 @@
     <string name="demo_groupAlarm">朝ラン</string>
     <string name="demo_groupSky">星空ウォッチャー</string>
     <string name="demo_alarmLabel">ラン</string>
+    <string name="onboard_info_title">大切なことを時間どおりにお知らせ</string>
+    <string name="onboard_info_text">通知と位置情報をオンにすると、いる場所に合わせて天気、礼拝時刻、リマインダーをお知らせできます。</string>
+    <string name="onboard_info_textN">通知と位置情報をオンにすると、いる場所に合わせて天気、アラーム、リマインダーをお知らせできます。</string>
     <string name="app_name">時刻と日付</string>
 </resources>

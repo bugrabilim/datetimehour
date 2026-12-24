@@ -642,40 +642,20 @@ class MoreScreensTest {
         shot("tr-yazi-boyutu-130", fontScale = 130) { SettingsScreen {} }
         shot("ar-atmosfer-gun-batimi", qualifiers = "ar", atmo = "sunset") { PrayerScreen() }
         page("tr-dil", "Dil") { LanguageScreen() }
-        // Söz sayfası (4 Aralık 2026): tanıtımın ilk sayfası
+        // Tanıtım (24 Aralık 2026, patronun isteği): 0 söz, 1 bilgi (bildirim + konum), 2 hava, 3 vakitler (yalnız Vakitler'i
+        // başta soran dillerde); tek düğme
         shot("tr-kurulum-soz") { OnboardingScreen(0) {} }
         shot("en-kurulum-soz", qualifiers = "en") { OnboardingScreen(0) {} }
         shot("ar-kurulum-soz", qualifiers = "ar", dark = true) { OnboardingScreen(0) {} }
         shot("tr-kurulum-soz-kisa", qualifiers = "tr-w360dp-h640dp") { OnboardingScreen(0) {} }
-        shot("tr-kurulum") { OnboardingScreen(1) {} }
-        shot("de-kurulum", qualifiers = "de") { OnboardingScreen(1) {} }
-        shot("ar-kurulum", qualifiers = "ar") { OnboardingScreen(1) {} }
-        // Kısa telefonda sıkı düzen tek ekrana sığar (sahibin bildirimi, 16 Kasım 2026)
-        shot("tr-kurulum-kisa", qualifiers = "tr-w360dp-h640dp") { OnboardingScreen(1) {} }
-        // Sorulu akış: 0 söz sayfası, 1 hoş geldiniz, 2 güven + konum ve bildirim, 3–7 sorular, 8 özet, 9–10 ipuçları,
-        // 11–16 özellik turu, 17 "Diğer her şey Tümü'nde"
-        shot("tr-kurulum-guven") { OnboardingScreen(2) {} }
         val before = Features.enabled
-        // Vakitler'i sormayan dillerde (9 Kasım 2026): 4 soru, 5 tur, namaz geçmez (3–6 sorular, 7 özet, 10–14 tur, 15 son)
         Features.save(setOf(Tab.TOOLS))
-        shot("en-kurulum", qualifiers = "en") { OnboardingScreen(1) {} }
-        shot("ja-kurulum-guven", qualifiers = "ja") { OnboardingScreen(2) {} }
-        shot("en-kurulum-soru-hava", qualifiers = "en") { OnboardingScreen(3) {} }
-        shot("en-kurulum-tur-widget", qualifiers = "en") { OnboardingScreen(14) {} }
-        Features.save(setOf(Tab.PRAYER, Tab.WEATHER, Tab.CALENDAR, Tab.TOOLS))
-        shot("tr-kurulum-soru") { OnboardingScreen(3) {} }
-        shot("ar-kurulum-soru", qualifiers = "ar") { OnboardingScreen(7) {} }
-        shot("tr-kurulum-ozet") { OnboardingScreen(8) {} }
-        shot("tr-kurulum-kaydir") { OnboardingScreen(9) {} }
-        shot("tr-kurulum-tam-ekran", dark = true) { OnboardingScreen(10) {} }
-        shot("tr-kurulum-tur-alarm") { OnboardingScreen(11) {} }
-        shot("tr-kurulum-tur-vakit") { OnboardingScreen(12) {} }
-        shot("en-kurulum-tur-hava", qualifiers = "en") { OnboardingScreen(11) {} }
-        shot("tr-kurulum-tur-araclar") { OnboardingScreen(14) {} }
-        shot("tr-kurulum-tur-gorunum") { OnboardingScreen(15) {} }
-        shot("ar-kurulum-tur-widget", qualifiers = "ar") { OnboardingScreen(16) {} }
-        shot("tr-kurulum-tumu") { OnboardingScreen(17) {} }
-        shot("ar-kurulum-tumu", qualifiers = "ar") { OnboardingScreen(17) {} }
+        shot("tr-kurulum-bilgi") { OnboardingScreen(1) {} }
+        shot("tr-kurulum-hava") { OnboardingScreen(2) {} }
+        shot("tr-kurulum-vakit") { OnboardingScreen(3) {} }
+        shot("ar-kurulum-vakit", qualifiers = "ar") { OnboardingScreen(3) {} }
+        shot("en-kurulum-bilgi", qualifiers = "en") { OnboardingScreen(1) {} }
+        shot("en-kurulum-hava", qualifiers = "en") { OnboardingScreen(2) {} }
         // Ayarlar › İzinler
         page("tr-izinler", "İzinler") { PermissionsScreen() }
         page("hi-izinler", "अनुमतियाँ", qualifiers = "hi") { PermissionsScreen() }

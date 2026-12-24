@@ -4377,5 +4377,8 @@
     <string name="demo_groupAlarm">Morning run</string>
     <string name="demo_groupSky">Sky watchers</string>
     <string name="demo_alarmLabel">Run</string>
+    <string name="onboard_info_title">Let us keep you posted on time</string>
+    <string name="onboard_info_text">If you turn on notifications and location, we can send you weather, prayer time and reminder notifications for where you are.</string>
+    <string name="onboard_info_textN">If you turn on notifications and location, we can send you weather, alarm and reminder notifications for where you are.</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

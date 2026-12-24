@@ -4377,5 +4377,8 @@
     <string name="demo_groupAlarm">دویدن صبحگاهی</string>
     <string name="demo_groupSky">دوستداران آسمان</string>
     <string name="demo_alarmLabel">دویدن</string>
+    <string name="onboard_info_title">به‌موقع خبرتان کنیم</string>
+    <string name="onboard_info_text">اگر اعلان‌ها و موقعیت مکانی را روشن کنید، می‌توانیم بر اساس جایی که هستید اعلان هوا، اوقات نماز و یادآوری بفرستیم.</string>
+    <string name="onboard_info_textN">اگر اعلان‌ها و موقعیت مکانی را روشن کنید، می‌توانیم بر اساس جایی که هستید اعلان هوا، زنگ هشدار و یادآوری بفرستیم.</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

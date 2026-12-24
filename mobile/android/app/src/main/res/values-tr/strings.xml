@@ -4377,5 +4377,8 @@
     <string name="demo_groupAlarm">Sabah koşusu</string>
     <string name="demo_groupSky">Gökyüzü meraklıları</string>
     <string name="demo_alarmLabel">Koşu</string>
+    <string name="onboard_info_title">Size zamanında haber verelim</string>
+    <string name="onboard_info_text">Bildirimleri ve konumunuzu açarsanız, bulunduğunuz yere göre hava durumu, namaz vakitleri ve hatırlatma bildirimleri gönderebiliriz.</string>
+    <string name="onboard_info_textN">Bildirimleri ve konumunuzu açarsanız, bulunduğunuz yere göre hava durumu, alarm ve hatırlatma bildirimleri gönderebiliriz.</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

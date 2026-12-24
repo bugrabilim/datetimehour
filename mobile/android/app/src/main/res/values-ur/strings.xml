@@ -4377,5 +4377,8 @@
     <string name="demo_groupAlarm">صبح کی دوڑ</string>
     <string name="demo_groupSky">آسمان کے شوقین</string>
     <string name="demo_alarmLabel">دوڑ</string>
+    <string name="onboard_info_title">ہم آپ کو بروقت بتائیں</string>
+    <string name="onboard_info_text">اگر آپ اطلاعات اور مقام آن کریں تو ہم آپ کی جگہ کے مطابق موسم، نماز کے اوقات اور یاد دہانی کی اطلاعات بھیج سکتے ہیں۔</string>
+    <string name="onboard_info_textN">اگر آپ اطلاعات اور مقام آن کریں تو ہم آپ کی جگہ کے مطابق موسم، الارم اور یاد دہانی کی اطلاعات بھیج سکتے ہیں۔</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

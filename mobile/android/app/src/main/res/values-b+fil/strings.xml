@@ -4377,5 +4377,8 @@
     <string name="demo_groupAlarm">Takbo sa umaga</string>
     <string name="demo_groupSky">Mga mahilig sa langit</string>
     <string name="demo_alarmLabel">Takbo</string>
+    <string name="onboard_info_title">Ipapaalam namin sa oras</string>
+    <string name="onboard_info_text">Kapag binuksan mo ang mga notification at lokasyon, makakapagpadala kami ng lagay ng panahon, oras ng pagdarasal at paalala ayon sa kinaroroonan mo.</string>
+    <string name="onboard_info_textN">Kapag binuksan mo ang mga notification at lokasyon, makakapagpadala kami ng lagay ng panahon, alarm at paalala ayon sa kinaroroonan mo.</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>
