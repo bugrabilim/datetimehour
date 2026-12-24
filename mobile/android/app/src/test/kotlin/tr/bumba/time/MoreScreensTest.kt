@@ -647,7 +647,6 @@ class MoreScreensTest {
         shot("tr-kurulum-soz") { OnboardingScreen(0) {} }
         shot("en-kurulum-soz", qualifiers = "en") { OnboardingScreen(0) {} }
         shot("ar-kurulum-soz", qualifiers = "ar", dark = true) { OnboardingScreen(0) {} }
-        shot("tr-kurulum-soz-kisa", qualifiers = "tr-w360dp-h640dp") { OnboardingScreen(0) {} }
         val before = Features.enabled
         Features.save(setOf(Tab.TOOLS))
         shot("tr-kurulum-bilgi") { OnboardingScreen(1) {} }
@@ -659,6 +658,8 @@ class MoreScreensTest {
         // Ayarlar › İzinler
         page("tr-izinler", "İzinler") { PermissionsScreen() }
         page("hi-izinler", "अनुमतियाँ", qualifiers = "hi") { PermissionsScreen() }
+        // Kısa telefon (en sonda: ekran niteleyicisi sonraki görüntülere geçmesin)
+        shot("tr-kurulum-soz-kisa", qualifiers = "tr-w360dp-h640dp") { OnboardingScreen(0) {} }
         Features.save(before)
         Onboarding.finish()
     }
