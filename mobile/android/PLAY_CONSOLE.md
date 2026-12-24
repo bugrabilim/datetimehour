@@ -332,7 +332,9 @@ halkalar ve gruplar üyelik ister; patronun onayı "Üyelik şart değil").
 
 ## 11. Mağaza ekran görüntüleri ve öne çıkan görsel (8 Aralık 2026, patronun kararı, soru 84: bütün diller)
 Her Play dilinde 8 telefon görseli (1080×1920: önce söz sayfası, sonra 7 ekran; App Store'daki sırayla, Vakitler'i başta
-soran dillerde Vakitler ikinci, diğerlerinde sonda) ve öne çıkan görsel (1024×500; simge, mağaza adı, söz satırları).
+soran dillerde Vakitler ikinci, diğerlerinde sonda; 24 Aralık 2026'dan beri, patronun onayı soru 117: saat, vakitler,
+takvim, hava, dünya, araçlar, gece; alt çubuk yeni kurulumdaki gibi Saat · Hava · Takvim · Ekle · Tümü, takvimde hava satırı yok,
+imsakiye ve uyku sette yok) ve öne çıkan görsel (1024×500; simge, mağaza adı, söz satırları).
 Üretmek için: `./gradlew :app:testDebugUnitTest --tests '*PlayStoreScreensTest*' -Pplay.shots` (ham ekranlar
 `app/build/screens/play/<Play dili>/`), sonra `node mobile/ios/scripts/frame-screenshots.mjs --play-shots
 mobile/android/app/build/screens/play <çıktı>` → `<çıktı>/<Play dili>/images/{phoneScreenshots/*.png,featureGraphic.png}`.

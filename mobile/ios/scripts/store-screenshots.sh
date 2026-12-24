@@ -57,60 +57,52 @@ pt:pt_BR:pt-BR:n:BR:pt-PT/PT hi:hi_IN:hi:n:-:- bn:bn_BD:bn-BD:n:-:-"
 # Saatin altındaki alanlar: Müslüman vitrininde sıradaki vakit ve bugünün vakitleri, nötr vitrinde dünya saatleri ve gün doğumu/batımı
 ITEMS="-date,week,next,prayers,-upcoming,-world,-weather,-sun,-globe"
 ITEMS_N="-date,week,world,sun,-next,-prayers,-upcoming,-weather,-globe"
-# Nötr vitrinde alt çubuk (uygulamanın varsayılanı Vakitler, Hava, Takvim)
-NBAR="weather,calendar,world"; NBAR_PRAYER="weather,calendar,prayer"
+# Alt çubuk yeni kurulumdaki gibi: Saat · Hava · Takvim · Ekle · Tümü; açılan sekme çubukta değilse eklenir (yoksa üstte
+# geri düğmesi çıkar). Sıra (24 Aralık 2026, patronun onayı, soru 117): saat, vakitler, takvim, hava, dünya, araçlar, gece;
+# nötr vitrinde vakitler sonda. İmsakiye ve uyku sette yok.
+BASE="weather,calendar"; BAR_PRAYER="weather,calendar,prayer"; BAR_WORLD="weather,calendar,world"
 
-takvim() { # dil bölge klasör dosya ülke ("-": özel günsüz)
-  if [ "$5" = - ]; then
-    BAR="$NBAR" shoot "$1" "$2" "$3" "$4" 6 -startTab 2 -cal.hidden "holiday,half,religious,special,school"
+takvim() { # dil bölge klasör dosya ülke ("-": özel günsüz, "m": Türkiye ve dini günler açık)
+  if [ "$5" = m ]; then
+    BAR="$BASE" shoot "$1" "$2" "$3" "$4" 6 -startTab 2
+  elif [ "$5" = - ]; then
+    BAR="$BASE" shoot "$1" "$2" "$3" "$4" 6 -startTab 2 -cal.hidden "holiday,half,religious,special,school"
   else
-    BAR="$NBAR" shoot "$1" "$2" "$3" "$4" 6 -startTab 2 -cal.country "$5" -cal.hidden religious
+    BAR="$BASE" shoot "$1" "$2" "$3" "$4" 6 -startTab 2 -cal.country "$5" -cal.hidden religious
   fi
 }
 
-phone() { # dil bölge klasör vitrin ülke
-  if [ "$4" = m ]; then
-    shoot "$1" "$2" "$3" 01-saat 6 -clockModel stack -homeItems "$ITEMS"
-    shoot "$1" "$2" "$3" 02-vakitler 6 -startTab 5
-    shoot "$1" "$2" "$3" 03-takvim 6 -startTab 2
-    shoot "$1" "$2" "$3" 04-dunya 15 -openScreen world
-    shoot "$1" "$2" "$3" 05-araclar 6 -startTab 6
-    shoot "$1" "$2" "$3" 06-imsakiye 6 -openScreen imsakiye
-    # Gece modu (frame-screenshots.mjs bunu komodin sahnesine koyar; 2. analiz #33)
-    shoot "$1" "$2" "$3" 07-gece 6 -openScreen night -nightMode on
-  else
-    BAR="$NBAR" shoot "$1" "$2" "$3" 01-saat 6 -clockModel stack -homeItems "$ITEMS_N"
-    BAR="$NBAR" shoot "$1" "$2" "$3" 02-gece 6 -openScreen night -nightMode on
-    takvim "$1" "$2" "$3" 03-takvim "$5"
-    BAR="$NBAR" shoot "$1" "$2" "$3" 04-dunya 15 -openScreen world
-    BAR="$NBAR" shoot "$1" "$2" "$3" 05-uyku 6 -openScreen sleep -sleep.on "<true/>"
-    BAR="$NBAR" shoot "$1" "$2" "$3" 06-araclar 6 -startTab 6
-    BAR="$NBAR_PRAYER" shoot "$1" "$2" "$3" 07-vakitler 6 -startTab 5
-  fi
+shots() { # cihaz önek (""|"ipad-") dil bölge klasör vitrin ülke
+  local pre=$1 i=1 key keys
+  shift
+  if [ "$4" = m ]; then keys="saat vakitler takvim hava dunya araclar gece"; else keys="saat takvim hava dunya araclar gece vakitler"; fi
+  for key in $keys; do
+    local f="${pre}0$i-$key"
+    case $key in
+      saat) if [ "$4" = m ]; then BAR="$BASE" shoot "$1" "$2" "$3" "$f" 6 -clockModel stack -homeItems "$ITEMS"
+            else BAR="$BASE" shoot "$1" "$2" "$3" "$f" 6 -clockModel stack -homeItems "$ITEMS_N"; fi ;;
+      vakitler) BAR="$BAR_PRAYER" shoot "$1" "$2" "$3" "$f" 6 -startTab 5 ;;
+      takvim) if [ "$4" = m ]; then takvim "$1" "$2" "$3" "$f" m; else takvim "$1" "$2" "$3" "$f" "$5"; fi ;;
+      hava) BAR="$BASE" shoot "$1" "$2" "$3" "$f" 10 -startTab 1 ;;
+      dunya) BAR="$BAR_WORLD" shoot "$1" "$2" "$3" "$f" 15 -startTab 3 ;;
+      araclar) BAR="$BASE" shoot "$1" "$2" "$3" "$f" 6 -startTab 6 ;;
+      # Gece modu (frame-screenshots.mjs bunu komodin sahnesine koyar; 2. analiz #33); iPad setinde yok
+      gece) if [ -n "$pre" ]; then continue; fi
+            BAR="$BASE" shoot "$1" "$2" "$3" "$f" 6 -openScreen night -nightMode on ;;
+    esac
+    i=$((i + 1))
+  done
 }
 
+phone() { shots "" "$@"; } # dil bölge klasör vitrin ülke
 # iPad (rakip analizi #18; uygulama iPad'i de destekleyince App Store 13" iPad görüntüsü ister). deliver cihazı
 # çözünürlükten tanır; dosya adları iPhone'unkilerle karışmasın diye "ipad-" ile başlar.
-ipad() { # dil bölge klasör vitrin ülke
-  if [ "$4" = m ]; then
-    shoot "$1" "$2" "$3" ipad-01-saat 6 -clockModel stack -homeItems "$ITEMS"
-    shoot "$1" "$2" "$3" ipad-02-vakitler 6 -startTab 5
-    shoot "$1" "$2" "$3" ipad-03-takvim 6 -startTab 2
-    shoot "$1" "$2" "$3" ipad-04-dunya 15 -openScreen world
-    shoot "$1" "$2" "$3" ipad-05-araclar 6 -startTab 6
-  else
-    BAR="$NBAR" shoot "$1" "$2" "$3" ipad-01-saat 6 -clockModel stack -homeItems "$ITEMS_N"
-    takvim "$1" "$2" "$3" ipad-02-takvim "$5"
-    BAR="$NBAR" shoot "$1" "$2" "$3" ipad-03-dunya 15 -openScreen world
-    BAR="$NBAR" shoot "$1" "$2" "$3" ipad-04-araclar 6 -startTab 6
-    BAR="$NBAR_PRAYER" shoot "$1" "$2" "$3" ipad-05-vakitler 6 -startTab 5
-  fi
-}
+ipad() { shots "ipad-" "$@"; }
 
 extras() { # cihaz (phone|ipad) dil bölge klasör ülke ek klasörler: kopyala, ülke farklıysa takvimi yeniden çek
   if [ "$6" = - ]; then return 0; fi
   local pat cal E f c
-  if [ "$1" = phone ]; then pat='[0-9]*.png'; cal=03-takvim; else pat='ipad-*.png'; cal=ipad-02-takvim; fi
+  if [ "$1" = phone ]; then pat='[0-9]*.png'; cal=02-takvim; else pat='ipad-*.png'; cal=ipad-02-takvim; fi  # ek klasörler hep nötr vitrin
   for E in ${6//,/ }; do
     f=${E%/*}; c=${E#*/}
     mkdir -p "$OUT/$f"

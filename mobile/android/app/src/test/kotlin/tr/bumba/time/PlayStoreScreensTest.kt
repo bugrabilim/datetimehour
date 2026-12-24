@@ -15,7 +15,8 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Google Play mağaza görselleri için ham ekranlar (8 Aralık 2026, patronun kararı, soru 84): 23 Play dilinin her biri
- * için 7 ekran, App Store'daki sırayla (mobile/ios/scripts/store-screenshots.sh). Yalnız istenince çalışır:
+ * için 7 ekran, App Store'daki sırayla (24 Aralık 2026: saat, vakitler, takvim, hava, dünya, araçlar, gece;
+ * Vakitler'i başta göstermeyen dillerde vakitler sonda) (mobile/ios/scripts/store-screenshots.sh). Yalnız istenince çalışır:
  *   ./gradlew :app:testDebugUnitTest --tests '*PlayStoreScreensTest*' -Pplay.shots
  * Çıktı: app/build/screens/play/<Play dili>/0N-<başlık anahtarı>.png; çerçeve ve başlık
  * `node mobile/ios/scripts/frame-screenshots.mjs --play-shots <ham> <çıktı>` ile (captions.json).
@@ -76,10 +77,10 @@ class PlayStoreScreensTest {
         Prefs.saveNightMode("off")
     }
 
-    private fun calendar(out: String, q: String, country: String, bar: List<Tab>?) {
+    private fun calendar(out: String, q: String, country: String, bar: List<Tab>, neutral: Boolean) {
         CalView.clearChoices()
         if (country == "-") CalView.hidden = setOf("holiday", "half", "religious", "special", "school")
-        else if (country.isNotEmpty()) { CalView.country = country; if (bar != null) CalView.hidden = setOf("religious") }
+        else if (country.isNotEmpty()) { CalView.country = country; if (neutral) CalView.hidden = setOf("religious") }
         tab(out, q, Tab.CALENDAR, bar)
         CalView.clearChoices()
     }
@@ -87,33 +88,30 @@ class PlayStoreScreensTest {
     @Test
     fun playStoreScreens() {
         Assume.assumeTrue("yalnız -Pplay.shots ile", System.getProperty("play.shots") != null)
-        val nBar = listOf(Tab.WEATHER, Tab.CALENDAR, Tab.WORLD)
-        val nBarPrayer = listOf(Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER)
+        // Alt çubuk yeni kurulumdaki gibi: Saat · Hava · Takvim · Ekle · Tümü; açılan sekme çubukta değilse eklenir
+        // (yoksa üstte geri düğmesi çıkar). 24 Aralık 2026, patronun onayı (soru 117).
+        val base = listOf(Tab.WEATHER, Tab.CALENDAR)
+        val withPrayer = base + Tab.PRAYER
+        val withWorld = base + Tab.WORLD
         for ((folder, q, v) in langs) {
             val d = "$dir/$folder"
             java.io.File(d).mkdirs()
             val (vitrin, country) = v.split(":")
-            if (vitrin == "m") {
-                tab("$d/01-saat", q, Tab.CLOCK, null, itemsM)
-                tab("$d/02-vakitler", q, Tab.PRAYER, null)
-                calendar("$d/03-takvim", q, country, null)
-                tab("$d/04-dunya", q, Tab.WORLD, null)
-                tab("$d/05-araclar", q, Tab.TOOLS, null)
-                screen("$d/06-imsakiye", q) {
-                    val ramadan = Imsakiye.nextRamadan(java.time.LocalDate.of(2026, 12, 8))
-                    if (ramadan != null) ImsakiyeScreen(AppPlace.current(), ramadan) {}
+            val m = vitrin == "m"
+            val shots = if (m) listOf("saat", "vakitler", "takvim", "hava", "dunya", "araclar", "gece")
+                else listOf("saat", "takvim", "hava", "dunya", "araclar", "gece", "vakitler")
+            shots.forEachIndexed { i, key ->
+                val out = "$d/0${i + 1}-$key"
+                when (key) {
+                    "saat" -> tab(out, q, Tab.CLOCK, base, if (m) itemsM else itemsN)
+                    "vakitler" -> tab(out, q, Tab.PRAYER, withPrayer)
+                    // Takvimde seçili günün hava satırı görünmesin: günlük tahmin bir ay ileriden başlar
+                    "takvim" -> { seedTestWeather(dayOffset = 30); calendar(out, q, country, base, neutral = !m) }
+                    "hava" -> { seedTestWeather(); tab(out, q, Tab.WEATHER, base) }
+                    "dunya" -> tab(out, q, Tab.WORLD, withWorld)
+                    "araclar" -> tab(out, q, Tab.TOOLS, base)
+                    "gece" -> night(out, q)
                 }
-                night("$d/07-gece", q)
-            } else {
-                tab("$d/01-saat", q, Tab.CLOCK, nBar, itemsN)
-                night("$d/02-gece", q)
-                calendar("$d/03-takvim", q, country, nBar)
-                tab("$d/04-dunya", q, Tab.WORLD, nBar)
-                SleepPlan.on = true
-                screen("$d/05-uyku", q) { SubBar(L("sleep.title"), onBack = {}); SleepScreen() }
-                SleepPlan.on = false
-                tab("$d/06-araclar", q, Tab.TOOLS, nBar)
-                tab("$d/07-vakitler", q, Tab.PRAYER, nBarPrayer)
             }
         }
     }

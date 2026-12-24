@@ -78,7 +78,7 @@ function page({ w, h, img, lang, title, sub, kind, island = true }) {
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: ${w}px; height: ${h}px; overflow: hidden; }
   body { font-family: ${fontsFor(lang)}; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; align-items: center;
-    background: ${night ? "linear-gradient(180deg, #0b0e14 0%, #141925 55%, #1a1f2b 100%)"
+    background: ${night ? "radial-gradient(60% 45% at 12% 52%, rgba(255,186,110,.30), rgba(255,186,110,0) 70%), linear-gradient(180deg, #1d2536 0%, #2a3247 55%, #363d52 100%)"
       : "radial-gradient(120% 60% at 50% 0%, #fdf3df 0%, rgba(253,243,223,0) 60%), #f7f4ee"}; }
   header { width: 100%; padding: calc(var(--base) * 0.085) calc(var(--base) * 0.07) 0; text-align: center; position: relative; z-index: 3; }
   h1 { font-size: calc(var(--base) * ${tablet ? 0.072 : 0.078}); line-height: 1.12; font-weight: 800; letter-spacing: -0.01em;
@@ -102,7 +102,7 @@ function page({ w, h, img, lang, title, sub, kind, island = true }) {
   const fit = `(() => {
     const st = document.querySelector(".stage"), cs = getComputedStyle(st);
     const availH = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    const maxW = st.clientWidth * ${tablet ? 0.86 : night ? 0.56 : 0.8};
+    const maxW = st.clientWidth * ${tablet ? 0.86 : night ? 0.66 : 0.8};
     const r = ${ratio}, b = ${bez}, k = ${rad};
     const sw = Math.min(maxW / (1 + 2 * b), availH / (r + 2 * b)); // ekran genişliği
     const d = document.querySelector(".device"), sc = document.querySelector(".screen"), is = document.querySelector(".island");
@@ -156,21 +156,21 @@ async function renderPromise(path, w, h, lang) {
 // Komodin sahnesi: telefon standın üstünde, alt kısmı komodinin üst yüzeyine oturur
 function nightCss(base) {
   return `
-  .stage { align-items: flex-end; padding-bottom: calc(var(--base) * 0.26); }
-  .table { position: absolute; left: -2%; right: -2%; bottom: 0; height: calc(var(--base) * 0.3); z-index: 1;
+  .stage { align-items: flex-end; padding-bottom: calc(var(--base) * 0.19); }
+  .table { position: absolute; left: -2%; right: -2%; bottom: 0; height: calc(var(--base) * 0.22); z-index: 1;
     background: linear-gradient(180deg, #8a5f3b 0%, #6e4a2c 7%, #4a3020 8%, #3a2618 40%, #24170e 100%);
     box-shadow: 0 calc(var(--base) * -0.01) calc(var(--base) * 0.04) rgba(255,170,90,.08); }
-  .stand { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--base) * 0.27); width: 30%; height: calc(var(--base) * 0.05);
+  .stand { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--base) * 0.2); width: 30%; height: calc(var(--base) * 0.05);
     border-radius: calc(var(--base) * 0.02) calc(var(--base) * 0.02) calc(var(--base) * 0.01) calc(var(--base) * 0.01);
     background: linear-gradient(180deg, #3b3e45, #1f2125); z-index: 3; box-shadow: 0 calc(var(--base) * 0.012) calc(var(--base) * 0.02) rgba(0,0,0,.6); }
-  .lamp { position: absolute; left: 2%; bottom: calc(var(--base) * 0.27); width: 17%; height: 50%; z-index: 1; }
+  .lamp { position: absolute; left: 2%; bottom: calc(var(--base) * 0.2); width: 17%; height: 50%; z-index: 1; }
   .lamp .glow { position: absolute; left: -60%; top: -25%; width: 220%; height: 120%;
-    background: radial-gradient(closest-side, rgba(255,184,108,.32), rgba(255,170,90,.10) 55%, rgba(255,170,90,0)); }
+    background: radial-gradient(closest-side, rgba(255,190,115,.45), rgba(255,170,90,.16) 55%, rgba(255,170,90,0)); }
   .lamp .shade { position: absolute; left: 0; right: 0; top: 0; height: 34%; clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
     background: linear-gradient(180deg, #f3d9a8, #e2b06a); box-shadow: 0 0 calc(var(--base) * 0.08) rgba(255,190,110,.6); }
   .lamp .stem { position: absolute; left: 47%; width: 6%; top: 34%; bottom: 6%; background: linear-gradient(90deg, #6b5a44, #a48a63, #6b5a44); }
   .lamp .foot { position: absolute; left: 22%; right: 22%; bottom: 0; height: 6%; border-radius: 50% 50% 8% 8%; background: linear-gradient(180deg, #b0946a, #5d4c38); }
-  .books { position: absolute; right: 3%; bottom: calc(var(--base) * 0.27); width: 15%; z-index: 1; display: flex; flex-direction: column; align-items: flex-end; }
+  .books { position: absolute; right: 3%; bottom: calc(var(--base) * 0.2); width: 15%; z-index: 1; display: flex; flex-direction: column; align-items: flex-end; }
   .books i { display: block; height: calc(var(--base) * 0.045); border-radius: calc(var(--base) * 0.006); margin-top: calc(var(--base) * 0.004); }
   .books i:nth-child(1) { width: 78%; background: linear-gradient(180deg, #3f5a74, #2b3f52); }
   .books i:nth-child(2) { width: 92%; background: linear-gradient(180deg, #7a3b34, #55261f); }
