@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">اجازت دیں تو الارم بجنے پر لاک اسکرین روشن ہو جائے گی۔ نہ دیں تو صرف اطلاع دکھے گی۔</string>
     <string name="perms_calendar_title">کیلنڈر</string>
     <string name="perms_calendar_why">اجازت دیں تو فون کے ایونٹس خاص دنوں کے ساتھ دکھیں گے اور فون سے باہر نہیں جائیں گے۔ نہ دیں تو صرف چھٹیاں اور خاص دن دکھیں گے۔</string>
-    <string name="perms_camera_title">کیمرا</string>
-    <string name="perms_camera_why">صرف الارم کے کاموں (کوڈ یا چیز دکھانا) اور قبلہ کیمرے کے لیے۔ کچھ ریکارڈ نہیں ہوتا، فون سے باہر نہیں جاتا۔</string>
     <string name="perms_mic_title">مائیکروفون</string>
     <string name="perms_mic_why">صرف الارم کے «بلند آواز سے پڑھیں» کام کے لیے، فون کے اندر سننے کو۔ آواز ریکارڈ نہیں ہوتی۔</string>
     <string name="perms_speech_title">بولی کی شناخت</string>

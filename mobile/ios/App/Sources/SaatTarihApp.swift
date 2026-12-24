@@ -163,6 +163,8 @@ final class Router {
     /// Ekran görüntüsü için: -startTab 2 ile o sekmede açılır
     var tab = AppTab(rawValue: UserDefaults.standard.integer(forKey: "startTab")) ?? .clock
     var toolsPath: [ToolRoute] = []
+    /// Alt çubuktan açılan araç (Features.barTools): sayfasında geri düğmesi yok, çubukta onun düğmesi seçili
+    var barTool: String?
     /// Takvim sekmesi bu günü açar (saat ekranından)
     var calendarDay: CalendarDay?
     /// Saat ekranındaki dişliden açılan ayarlar (Araçlar kapalıyken de ulaşılsın)
@@ -269,7 +271,6 @@ struct RootView: View {
     @AppStorage(Features.key) private var features = ""
     @AppStorage(Features.barKey) private var bar = ""
     /// Geçilen kurulum: alt çubuğun ortasında "Kuruluma devam et" (5 Kasım 2026, sahibin isteği)
-    @AppStorage(Onboarding.resumeKey) private var resume = false
     @State private var router = Router.shared
     /// Klavye açıkken alt bar gizlenir (sistemin sekme çubuğu gibi; klavyenin üstüne binmez)
     @State private var keyboard = false
@@ -334,7 +335,7 @@ struct RootView: View {
                         .frame(maxWidth: .infinity)
                         .background(AppBackdrop().ignoresSafeArea())
                     if !keyboard && !landscape && tabs.count > 1 {
-                        TabBar(tabs: tabs, selection: $router.tab, resume: resume && tabs.count == 2)
+                        TabBar(tabs: tabs, selection: $router.tab)
                     }
                 }
             }
@@ -377,11 +378,7 @@ struct RootView: View {
             .preferredColorScheme(scheme)
         }
         .sheet(isPresented: $morning) { MorningCard().preferredColorScheme(scheme) }
-        // Kişi ayarlardan bir şey değiştirirse "Kuruluma devam et" kalkar
-        .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification).receive(on: RunLoop.main)) { _ in
-            if !onboarding { Onboarding.checkResume() }
-        }
-        // Ayarlar › Destek › Tanıtımı yeniden göster (ve "Kuruluma devam et"): açık sayfa kapanır, sonra sihirbaz açılır
+        // Ayarlar › Destek › Tanıtımı yeniden göster: açık sayfa kapanır, sonra sihirbaz açılır
         .onReceive(NotificationCenter.default.publisher(for: Onboarding.replayNote)) { _ in
             router.sheet = nil
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { onboarding = true }
@@ -436,7 +433,7 @@ struct RootView: View {
         switch router.tab {
         case .clock: ClockTab()
         case .weather: NavigationStack { WeatherView() }
-        case .calendar: CalendarTab()
+        case .calendar: CalendarTab().pageGate("calendar", ["calendar"])
         case .world: NavigationStack { WorldClockView() }
         case .seasons: NavigationStack { SeasonsView() }
         case .prayer: PrayerTab()
@@ -509,63 +506,132 @@ private struct Sidebar: View {
     }
 }
 
-/// Alt bar: açık özelliklerin düğmeleri (simge + kısa ad; seçili olan uygulama renginde)
+/// Alt bar: açık özelliklerin düğmeleri (simge + kısa ad; seçili olan uygulama renginde). 24 Aralık 2026'dan beri (patronun isteği)
+/// boş yer varsa Tümü'nden önce "Ekle": menüden Vakitler, Dünya saatleri, Uyku ve Tebrik/Kutlama kartları (sıra her dilde aynı;
+/// çubuktan çıkarılmışsa Hava ve Takvim de). Uzun basınca "Alt çubuktan kaldır". Android'deki TabBar ile aynı.
 private struct TabBar: View {
     let tabs: [AppTab]
     @Binding var selection: AppTab
-    /// Geçilen kurulum (yalnız Saat açık): ortada "Kuruluma devam et", Tümü sağda
-    var resume = false
+    @State private var router = Router.shared
+    @AppStorage(Features.key) private var features = ""
+    @AppStorage(Features.barKey) private var bar = ""
+    @AppStorage(Features.toolsKey) private var barTools = ""
+
+    private var tools: [String] { Features.parseTools(barTools) }
+    /// Çubuktan açılan araç gösteriliyorsa onun düğmesi seçili (Tümü değil)
+    private var activeTool: String? {
+        guard selection == .tools, let t = router.barTool, router.toolsPath.first == Features.toolRoute(t) else { return nil }
+        return t
+    }
 
     var body: some View {
         HStack(spacing: 0) {
-            ForEach(Array(tabs.enumerated()), id: \.element) { i, tab in
-                if i == 1 && resume {
-                    Button { Onboarding.resumeSetup() } label: {
-                        Text(L("onboard.resume"))
-                            .font(.subheadline.weight(.semibold))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                            .foregroundStyle(Theme.onAccent)
-                            .padding(.horizontal, 14)
-                            .padding(.vertical, 11)
-                            .frame(maxWidth: .infinity)
-                            .background(Theme.accent, in: Capsule())
-                    }
-                    .buttonStyle(.plain)
-                    .padding(.horizontal, 6)
-                    .layoutPriority(1)
-                }
-                let on = tab == selection
-                Button {
-                    // Seçili sekmeye yeniden dokununca Araçlar'da açık sayfadan listeye dönülür
-                    if tab == selection, tab == .tools { Router.shared.toolsPath = [] }
+            ForEach(tabs.filter { $0 != .tools }, id: \.self) { tab in
+                item(DuoIcon(name: LineIconMap.tab(tab), size: 24, color: tab == selection && activeTool == nil ? Theme.accent : Theme.muted),
+                     title: tab.barTitle, on: tab == selection && activeTool == nil, removable: tab != .clock) {
                     selection = tab
-                } label: {
-                    VStack(spacing: 3) {
-                        // Seçili sekmede simgenin arkasında ana rengin açık tonunda hap (sitedeki .nav gibi; 2. analiz #95)
-                        // İki tonlu simgeler (8 Kasım 2026, sahibin seçimi "B Karma"): seçili sekme ana renkte, diğerleri soluk
-                        DuoIcon(name: LineIconMap.tab(tab), size: 24, color: on ? Theme.accent : Theme.muted)
-                            .frame(width: 56, height: 30)
-                            .background(Capsule().fill(on ? Theme.accentSoft : Color.clear))
-                        Text(tab.barTitle)
-                            .font(.system(size: 11, weight: on ? .medium : .regular))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.top, 5)
-                    .padding(.bottom, 3)
-                    .contentShape(Rectangle())
-                    .foregroundStyle(on ? Theme.accent : Theme.muted)
+                    router.barTool = nil
+                } remove: {
+                    Features.toggleBar(tab)
+                    if selection == tab { selection = .clock }
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(tab.barTitle)
-                .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
             }
+            ForEach(tools, id: \.self) { t in
+                item(DuoIcon(name: Features.toolIcon(t), size: 24, color: activeTool == t ? Theme.accent : Theme.muted),
+                     title: Features.toolTitle(t), on: activeTool == t, removable: true) {
+                    open(t)
+                } remove: {
+                    Features.removeBarTool(t)
+                    if activeTool == t { selection = .clock; router.toolsPath = []; router.barTool = nil }
+                }
+            }
+            if Features.barRoom(bar: bar, tools: barTools) > 0 { addMenu }
+            item(DuoIcon(name: LineIconMap.tab(.tools), size: 24, color: selection == .tools && activeTool == nil ? Theme.accent : Theme.muted),
+                 title: AppTab.tools.barTitle, on: selection == .tools && activeTool == nil, removable: false) {
+                // Seçili sekmeye yeniden dokununca (ya da çubuktaki araçtan gelince) Tümü'nün listesine dönülür
+                if selection == .tools { router.toolsPath = [] }
+                router.barTool = nil
+                selection = .tools
+            } remove: {}
         }
         .padding(.horizontal, 2)
         .background(.bar)
         .overlay(alignment: .top) { Divider() }
+    }
+
+    private func open(_ t: String) {
+        router.barTool = t
+        router.toolsPath = [Features.toolRoute(t)]
+        selection = .tools
+    }
+
+    /// "Ekle": menü "Alt çubuğa ekle"
+    private var addMenu: some View {
+        let inBar = Features.parseBar(bar)
+        let tabChoices = [AppTab.weather, .calendar, .prayer, .world].filter { !inBar.contains($0) }
+        let toolChoices = ["sleep", Onboarding.prayerShown ? "greet" : "greetN"].filter { !tools.contains($0) }
+        return Menu {
+            Section(L("bar.addTitle")) {
+                ForEach(tabChoices, id: \.self) { t in
+                    Button {
+                        if !Features.isOn(t) { Features.set(t, on: true) }
+                        if !Features.parseBar(UserDefaults.standard.string(forKey: Features.barKey) ?? "").contains(t) { Features.toggleBar(t) }
+                        router.barTool = nil
+                        selection = t
+                    } label: {
+                        // Dünya saatleri tam adıyla (patronun isteği: "Dünya" anlaşılmayabilir)
+                        Text(t == .world ? L("world.h1") : t.title)
+                    }
+                }
+                ForEach(toolChoices, id: \.self) { id in
+                    Button {
+                        Features.addBarTool(id)
+                        open(id)
+                    } label: { Text(Features.toolTitle(id)) }
+                }
+            }
+        } label: {
+            VStack(spacing: 3) {
+                Image(systemName: "plus").font(.system(size: 16, weight: .semibold))
+                    .frame(width: 44, height: 28)
+                    .overlay(Capsule().strokeBorder(Theme.accent.opacity(0.7), lineWidth: 1.5))
+                Text(L("bar.add")).font(.system(size: 11)).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .foregroundStyle(Theme.accent)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 5).padding(.bottom, 3)
+            .contentShape(Rectangle())
+        }
+        .accessibilityLabel(L("bar.addTitle"))
+    }
+
+    private func item(_ icon: some View, title: String, on: Bool, removable: Bool,
+                      action: @escaping () -> Void, remove: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 3) {
+                // Seçili sekmede simgenin arkasında ana rengin açık tonunda hap (sitedeki .nav gibi; 2. analiz #95)
+                icon
+                    .frame(width: 56, height: 30)
+                    .background(Capsule().fill(on ? Theme.accentSoft : Color.clear))
+                Text(title)
+                    .font(.system(size: 11, weight: on ? .medium : .regular))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.top, 5)
+            .padding(.bottom, 3)
+            .contentShape(Rectangle())
+            .foregroundStyle(on ? Theme.accent : Theme.muted)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
+        .contextMenu {
+            if removable {
+                Button(role: .destructive, action: remove) { Label(L("bar.remove"), systemImage: "minus.circle") }
+            }
+        }
     }
 }
 

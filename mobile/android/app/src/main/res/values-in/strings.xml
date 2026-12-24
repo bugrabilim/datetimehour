@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">Jika diizinkan, layar terkunci menyala saat alarm berbunyi. Jika tidak, hanya notifikasi yang muncul.</string>
     <string name="perms_calendar_title">Kalender</string>
     <string name="perms_calendar_why">Jika diizinkan, acara di ponsel tampil bersama hari istimewa dan tidak pernah keluar dari ponsel. Jika tidak, hanya hari libur dan hari istimewa yang tampil.</string>
-    <string name="perms_camera_title">Kamera</string>
-    <string name="perms_camera_why">Hanya untuk tugas alarm (menunjukkan kode atau benda) dan kamera kiblat. Tidak ada yang direkam atau keluar dari ponsel.</string>
     <string name="perms_mic_title">Mikrofon</string>
     <string name="perms_mic_why">Hanya untuk tugas alarm \"baca keras\", mendengarkan di dalam ponsel. Tidak ada yang direkam.</string>
     <string name="perms_speech_title">Pengenalan ucapan</string>

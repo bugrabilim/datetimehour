@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">İzin verirseniz alarm çalınca kilitli ekran açılır. Vermezseniz yalnız bildirim görünür.</string>
     <string name="perms_calendar_title">Takvim</string>
     <string name="perms_calendar_why">İzin verirseniz telefonunuzdaki etkinlikler özel günlerle bir arada görünür; okunanlar telefondan çıkmaz. Vermezseniz yalnız tatiller ve özel günler görünür.</string>
-    <string name="perms_camera_title">Kamera</string>
-    <string name="perms_camera_why">Yalnız alarm görevlerinde (kod ya da nesne gösterme) ve kıble kamerasında. Görüntü kaydedilmez, telefondan çıkmaz.</string>
     <string name="perms_mic_title">Mikrofon</string>
     <string name="perms_mic_why">Yalnız \"sesli oku\" alarm görevinde, telefonun içinde dinlemek için. Ses kaydedilmez.</string>
     <string name="perms_speech_title">Konuşma tanıma</string>

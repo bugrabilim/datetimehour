@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">अनुमति दें तो अलार्म बजने पर लॉक स्क्रीन चालू हो जाएगी। न दें तो सिर्फ़ सूचना दिखेगी।</string>
     <string name="perms_calendar_title">कैलेंडर</string>
     <string name="perms_calendar_why">अनुमति दें तो फ़ोन के इवेंट खास दिनों के साथ दिखेंगे और फ़ोन से बाहर नहीं जाएँगे। न दें तो सिर्फ़ छुट्टियाँ और खास दिन दिखेंगे।</string>
-    <string name="perms_camera_title">कैमरा</string>
-    <string name="perms_camera_why">सिर्फ़ अलार्म के कामों (कोड या चीज़ दिखाना) और क़िबला कैमरे के लिए। तस्वीर सहेजी नहीं जाती और फ़ोन से बाहर नहीं जाती।</string>
     <string name="perms_mic_title">माइक्रोफ़ोन</string>
     <string name="perms_mic_why">सिर्फ़ अलार्म के \"ज़ोर से पढ़ें\" काम के लिए, फ़ोन के अंदर सुनने को। आवाज़ रिकॉर्ड नहीं होती।</string>
     <string name="perms_speech_title">वाक् पहचान</string>

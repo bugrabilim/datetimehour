@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">Kung papayagan, iilaw ang naka-lock na screen kapag tumunog ang alarm. Kung hindi, abiso lang ang lalabas.</string>
     <string name="perms_calendar_title">Kalendaryo</string>
     <string name="perms_calendar_why">Kung papayagan, lalabas ang mga event sa telepono kasama ng mga espesyal na araw at hindi lalabas sa telepono. Kung hindi, mga holiday at espesyal na araw lang ang makikita.</string>
-    <string name="perms_camera_title">Camera</string>
-    <string name="perms_camera_why">Para lang sa mga gawain ng alarm (pagpapakita ng code o bagay) at sa camera ng qibla. Walang nirerekord at hindi ito lumalabas sa telepono.</string>
     <string name="perms_mic_title">Mikropono</string>
     <string name="perms_mic_why">Para lang sa gawaing \"basahin nang malakas\" ng alarm, nakikinig sa loob ng telepono. Walang nirerekord.</string>
     <string name="perms_speech_title">Pagkilala sa boses</string>

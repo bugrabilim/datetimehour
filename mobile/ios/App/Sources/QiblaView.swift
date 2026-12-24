@@ -96,18 +96,6 @@ struct QiblaView: View {
                         Text(L("qibla.mapNoteIos")).font(.footnote).foregroundStyle(Theme.muted)
                     }
                     .card()
-                    if compass.available {
-                        NavigationLink {
-                            QiblaCameraView(bearing: q.bearing)
-                        } label: {
-                            HStack {
-                                Label(L("qibla.camera"), systemImage: "camera.viewfinder").foregroundStyle(Theme.text)
-                                Spacer()
-                                Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
-                            }
-                            .card()
-                        }
-                    }
                 }
                 NavigationLink {
                     NearbyMosquesView(place: place)

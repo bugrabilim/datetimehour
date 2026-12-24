@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">অনুমতি দিলে অ্যালার্ম বাজার সময় লক করা পর্দা জ্বলে ওঠে। না দিলে শুধু একটি নোটিফিকেশন দেখা যায়।</string>
     <string name="perms_calendar_title">ক্যালেন্ডার</string>
     <string name="perms_calendar_why">অনুমতি দিলে আপনার ফোনের ইভেন্ট বিশেষ দিনগুলোর পাশে দেখা যায় এবং কখনো ফোন ছেড়ে যায় না। না দিলে শুধু ছুটি ও বিশেষ দিন দেখা যায়।</string>
-    <string name="perms_camera_title">ক্যামেরা</string>
-    <string name="perms_camera_why">শুধু অ্যালার্মের কাজ (কোড বা জিনিস দেখানো) ও কিবলা ক্যামেরার জন্য। কিছু রেকর্ড হয় না বা ফোন ছেড়ে যায় না।</string>
     <string name="perms_mic_title">মাইক্রোফোন</string>
     <string name="perms_mic_why">শুধু \"জোরে পড়ুন\" অ্যালার্মের কাজের জন্য, ফোনের ভেতরেই শোনা হয়। কিছু রেকর্ড হয় না।</string>
     <string name="perms_speech_title">কথা চেনা</string>

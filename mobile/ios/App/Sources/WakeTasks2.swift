@@ -1,74 +1,7 @@
 import AVFoundation
 import Speech
 import SwiftUI
-import Vision
 import SaatCore
-
-/// Nesne görevi (2. analiz #36): kamerayla çekilen fotoğraf Vision'ın görüntü sınıflandırmasıyla (VNClassifyImageRequest)
-/// telefonda tanınır; hedef `code` alanında "obj:<kimlik>", yoksa her seferinde rastgele. Fotoğraf saklanmaz.
-enum ObjectTarget {
-    static let prefix = "obj:"
-
-    static func of(_ code: String) -> String {
-        let id = String(code.dropFirst(prefix.count))
-        if code.hasPrefix(prefix), WakeTask.objectWords[id] != nil { return id }
-        return WakeTask.objectIds.randomElement() ?? "cup"
-    }
-
-    /// Görüntünün etiketleri (İngilizce tanımlayıcı, güven)
-    static func labels(_ image: UIImage) async -> [(String, Float)] {
-        guard let cg = image.cgImage else { return [] }
-        return await Task.detached(priority: .userInitiated) { () -> [(String, Float)] in
-            let request = VNClassifyImageRequest()
-            let handler = VNImageRequestHandler(cgImage: cg, options: [:])
-            guard (try? handler.perform([request])) != nil else { return [] }
-            let results = request.results ?? []
-            return results.filter { $0.confidence >= 0.05 }.map { ($0.identifier, $0.confidence) }
-        }.value
-    }
-}
-
-struct ObjectTaskView: View {
-    let code: String
-    let onSolved: () -> Void
-    @State private var target = ""
-    @State private var shooting = false
-    @State private var busy = false
-    @State private var wrong = false
-
-    var body: some View {
-        VStack(spacing: 14) {
-            Text(T("wake.object", L("wake.object." + target))).font(.headline).foregroundStyle(Theme.text)
-                .multilineTextAlignment(.center)
-            if CameraShot.available {
-                RoundButton(title: L("wake.photo.take"), prominent: true) { wrong = false; shooting = true }
-                    .disabled(busy)
-            } else {
-                Text(L("wake.noCamera")).font(.subheadline).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
-            }
-            if busy { ProgressView() }
-            if wrong {
-                Text(L("wake.object.wrong")).font(.subheadline).foregroundStyle(Theme.err).multilineTextAlignment(.center)
-            }
-            Text(L("wake.object.note")).font(.footnote).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
-        }
-        .onAppear { if target.isEmpty { target = ObjectTarget.of(code) } }
-        .fullScreenCover(isPresented: $shooting) {
-            CameraShot { img in
-                shooting = false
-                guard let img else { return }
-                busy = true
-                Task {
-                    let labels = await ObjectTarget.labels(img)
-                    busy = false
-                    if WakeTask.objectMatch(target, labels) { onSolved() } else { wrong = true }
-                }
-            }
-            .ignoresSafeArea()
-        }
-    }
-}
-
 /// Sesli okuma (#37): günün sözlerinden biri; yalnız cihaz içi tanıma (requiresOnDeviceRecognition). Cihaz içi tanıma
 /// yoksa ya da izin verilmezse [onUnavailable] (yazma görevi). Ses kaydedilmez, hiçbir yere gönderilmez.
 @MainActor

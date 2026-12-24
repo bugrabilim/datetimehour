@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">Si lo permite, la pantalla bloqueada se enciende cuando suena la alarma. Si no, solo se ve un aviso.</string>
     <string name="perms_calendar_title">Calendario</string>
     <string name="perms_calendar_why">Si lo permite, los eventos de su teléfono aparecen junto a los días especiales y nunca salen del teléfono. Si no, solo verá festivos y días especiales.</string>
-    <string name="perms_camera_title">Cámara</string>
-    <string name="perms_camera_why">Solo para las tareas de alarma (mostrar un código o un objeto) y la cámara de la alquibla. No se graba nada ni sale del teléfono.</string>
     <string name="perms_mic_title">Micrófono</string>
     <string name="perms_mic_why">Solo para la tarea de alarma «leer en voz alta»; la escucha se hace en el propio teléfono. No se graba nada.</string>
     <string name="perms_speech_title">Reconocimiento de voz</string>

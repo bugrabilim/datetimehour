@@ -176,8 +176,8 @@ Sitedeki gizlilik sayfasının "Android uygulaması" bölümüyle aynı olmalı:
   "toplanmaz". Dini inanç Play'in "hassas veri" türüdür ama uygulama bu veriyi toplamaz ve göndermez; beyan değişmez.
 - Android yedeği (`data_extraction_rules.xml`): tercihler ve fotoğraflar telefonun Google yedeğine girer; bu Google'ın
   kullanıcı adına yaptığı yedektir, geliştiriciye gelmez (Play'in tanımında "toplama" sayılmaz).
-- Alarm kapatma görevindeki QR/barkod okuma Google kod tarayıcısıyla (Play hizmetleri) yapılır: uygulama kamera izni
-  istemez, görüntü uygulamaya gelmez, yalnız okunan değer gelir ve telefonda saklanır ("toplanmaz").
+- Kamera yok (24 Aralık 2026, patronun kararı, soru 115): kod okutma, fotoğraf ve nesne bulma görevleri kalktı; uygulama
+  kamera kullanmaz, Google kod tarayıcısı ve ML Kit görüntü etiketleme kitaplıkları pakette yok.
 - **Hesap (isteğe bağlı; 10 Kasım 2026, üyelik aşama 1):** Ayarlar › Hesap'tan e-posta + şifreyle açılırsa toplanır:
   **E-posta adresi** ve **Ad** (görünen ad, isteğe bağlı) ile **Kullanıcı kimlikleri** (hesap kimliği); amaç
   "Hesap yönetimi" ve "Uygulama işlevi", paylaşılmaz (Resend ve sunucu barındırma hizmet sağlayıcısıdır, Play'in
@@ -242,13 +242,11 @@ Gizlilik politikası adresi: https://time.bumba.tr/gizlilik/ (İngilizce: https:
 - **Rahatsız Etmeyin erişimi** (`ACCESS_NOTIFICATION_POLICY`): "Vakitte sessize al" (isteğe bağlı) için; kullanıcı
   sistem ayarlarından verir, beyan gerekmez.
 - **Widget'lar ve Hızlı Ayarlar kutucukları** (zikirmatik, kronometre, tam ekran saat): yeni izin yok.
-- Veri güvenliği: sabah günlüğü, fotoğraflı alarm görevinin özeti ve Health Connect'e yazılan antrenman uygulama
+- Veri güvenliği: sabah günlüğü ve Health Connect'e yazılan antrenman uygulama
   sunucusuna gitmez ("toplanmaz"; Health Connect telefondaki sistem deposudur).
-- **Mikrofon** (`RECORD_AUDIO`, 4 Kasım 2026): yalnız "sesli okuma" alarm görevinde, görev ekranında istenir; yalnız
+- **Mikrofon** (`RECORD_AUDIO`, 4 Kasım 2026): yalnız "sesli okuma" alarm görevinde; izin Alarm sayfasına ilk girişte sorulur (24 Aralık 2026); yalnız
   Android'in cihaz içi konuşma tanıması (Android 12+) kullanılır, ses kaydedilmez ve gönderilmez (cihaz içi tanıma yoksa
   yazma görevi). Beyan formu yok. Veri güvenliği: ses "toplanmaz" (yalnız cihazda, geçici işlenir).
-- **Nesne bulma görevi** (4 Kasım 2026): sistem kamerasının küçük fotoğrafı Google Play hizmetlerinin cihaz içi görüntü
-  etiketleme modeliyle (`play-services-mlkit-image-labeling`) tanınır; kamera izni istenmez, fotoğraf saklanmaz.
 
 ## 7. Konum hatırlatıcıları, odak engeli ve Android TV (31 Ekim 2026, sıradaki sürüm)
 

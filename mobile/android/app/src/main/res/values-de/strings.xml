@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">Wenn Sie zustimmen, schaltet sich der Sperrbildschirm beim Klingeln ein. Sonst erscheint nur eine Benachrichtigung.</string>
     <string name="perms_calendar_title">Kalender</string>
     <string name="perms_calendar_why">Wenn Sie zustimmen, erscheinen Ihre Termine neben besonderen Tagen und verlassen Ihr Telefon nie. Sonst sehen Sie nur Feiertage und besondere Tage.</string>
-    <string name="perms_camera_title">Kamera</string>
-    <string name="perms_camera_why">Nur für Weckaufgaben (Code oder Gegenstand zeigen) und die Qibla-Kamera. Nichts wird aufgezeichnet oder verlässt Ihr Telefon.</string>
     <string name="perms_mic_title">Mikrofon</string>
     <string name="perms_mic_why">Nur für die Weckaufgabe „Laut vorlesen“, um direkt auf dem Telefon zuzuhören. Nichts wird aufgezeichnet.</string>
     <string name="perms_speech_title">Spracherkennung</string>

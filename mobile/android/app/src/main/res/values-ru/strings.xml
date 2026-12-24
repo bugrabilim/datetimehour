@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">Если разрешите, при звонке будильника загорится экран блокировки. Если нет, будет только уведомление.</string>
     <string name="perms_calendar_title">Календарь</string>
     <string name="perms_calendar_why">Если разрешите, события из телефона появятся рядом с особыми днями и никуда не уйдут из телефона. Если нет, будут только праздники и особые дни.</string>
-    <string name="perms_camera_title">Камера</string>
-    <string name="perms_camera_why">Только для заданий будильника (показать код или предмет) и камеры киблы. Ничего не записывается и не покидает телефон.</string>
     <string name="perms_mic_title">Микрофон</string>
     <string name="perms_mic_why">Только для задания будильника «прочитать вслух», распознавание внутри телефона. Ничего не записывается.</string>
     <string name="perms_speech_title">Распознавание речи</string>

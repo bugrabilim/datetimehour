@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">Si vous l\'autorisez, l\'écran verrouillé s\'allume quand l\'alarme sonne. Sinon, seule une notification apparaît.</string>
     <string name="perms_calendar_title">Calendrier</string>
     <string name="perms_calendar_why">Si vous l\'autorisez, les événements de votre téléphone s\'affichent à côté des jours particuliers et ne quittent jamais l\'appareil. Sinon, seuls les fériés et jours particuliers apparaissent.</string>
-    <string name="perms_camera_title">Appareil photo</string>
-    <string name="perms_camera_why">Uniquement pour les tâches d\'alarme (montrer un code ou un objet) et la caméra de la qibla. Rien n\'est enregistré ni ne quitte votre téléphone.</string>
     <string name="perms_mic_title">Micro</string>
     <string name="perms_mic_why">Uniquement pour la tâche d\'alarme « lire à voix haute », l\'écoute se fait dans le téléphone. Rien n\'est enregistré.</string>
     <string name="perms_speech_title">Reconnaissance vocale</string>

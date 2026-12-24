@@ -357,10 +357,10 @@ extension ToolRoute {
     /// Araçlar (Tümü) yolundaki sayfa
     @MainActor @ViewBuilder var view: some View {
         switch self {
-        case .alarm: AlarmsView()
-        case .timer: TimerView()
+        case .alarm: AlarmsView().pageGate("alarm", ["alarm", "mic", "speech"])
+        case .timer: TimerView().pageGate("timer", ["health"])
         case .stopwatch: StopwatchView()
-        case .pomodoro: PomodoroView()
+        case .pomodoro: PomodoroView().pageGate("pomodoro", ["screenTime"])
         case .study: StudyView()
         case .wakeGame: WakeGameView()
         case .sleep: SleepView()

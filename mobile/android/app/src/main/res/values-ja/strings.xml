@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">許可すると、アラームが鳴ったときにロック画面が点灯します。許可しないと通知だけが表示されます。</string>
     <string name="perms_calendar_title">カレンダー</string>
     <string name="perms_calendar_why">許可すると、スマートフォンの予定が特別な日と並んで表示され、端末の外に出ることはありません。許可しない場合は祝日と特別な日だけが表示されます。</string>
-    <string name="perms_camera_title">カメラ</string>
-    <string name="perms_camera_why">アラームのタスク（コードや物を見せる）とキブラのカメラ表示にだけ使います。映像は記録されず、端末の外に出ません。</string>
     <string name="perms_mic_title">マイク</string>
     <string name="perms_mic_why">アラームの「声に出して読む」タスク専用で、端末の中で聞き取ります。音声は記録されません。</string>
     <string name="perms_speech_title">音声認識</string>

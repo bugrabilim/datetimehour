@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">Se permitir, a tela bloqueada acende quando o alarme toca. Se não, aparece só uma notificação.</string>
     <string name="perms_calendar_title">Calendário</string>
     <string name="perms_calendar_why">Se permitir, os eventos do celular aparecem ao lado das datas especiais e nunca saem do aparelho. Se não, só aparecem feriados e datas especiais.</string>
-    <string name="perms_camera_title">Câmera</string>
-    <string name="perms_camera_why">Só para tarefas de alarme (mostrar um código ou objeto) e para a visão de câmera da qibla. Nada é gravado nem sai do celular.</string>
     <string name="perms_mic_title">Microfone</string>
     <string name="perms_mic_why">Só para a tarefa de alarme \"ler em voz alta\", para ouvir você no próprio celular. O áudio não é gravado.</string>
     <string name="perms_speech_title">Reconhecimento de fala</string>

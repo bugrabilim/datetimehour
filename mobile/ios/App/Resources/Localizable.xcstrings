@@ -481124,115 +481124,115 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Her izin yalnız o özelliği ilk kullandığınızda sorulur. Bir izni kapatmak ya da açmak için satırına dokunun; telefonunuzun ayarları açılır."
+            "value": "Her izin, o özelliğin sayfasına ilk girdiğinizde sorulur. Bir izni kapatmak ya da açmak için satırına dokunun; telefonunuzun ayarları açılır."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Each permission is requested only when you first use that feature. To turn one off or on, tap its row; your phone's settings open."
+            "value": "Each permission is requested the first time you open that feature's page. To turn one off or on, tap its row; your phone's settings open."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jede Berechtigung wird erst abgefragt, wenn Sie die Funktion zum ersten Mal nutzen. Zum Ein- oder Ausschalten tippen Sie auf die Zeile; die Telefoneinstellungen öffnen sich."
+            "value": "Jede Berechtigung wird abgefragt, wenn Sie die Seite der Funktion zum ersten Mal öffnen. Zum Ein- oder Ausschalten tippen Sie auf die Zeile; die Telefoneinstellungen öffnen sich."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hər icazə yalnız o funksiyadan ilk dəfə istifadə edəndə soruşulur. İcazəni bağlamaq və ya açmaq üçün sətrinə toxunun; telefonunuzun parametrləri açılır."
+            "value": "Hər icazə o funksiyanın səhifəsinə ilk dəfə girəndə soruşulur. İcazəni bağlamaq və ya açmaq üçün sətrinə toxunun; telefonunuzun parametrləri açılır."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا يُطلب أي إذن إلا عند أول استخدام للميزة. لإيقاف إذن أو تفعيله، المس سطره فتُفتح إعدادات هاتفك."
+            "value": "يُطلب كل إذن عند أول فتح لصفحة الميزة. لإيقاف إذن أو تفعيله، المس سطره فتُفتح إعدادات هاتفك."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Setiap izin hanya diminta saat Anda pertama kali memakai fiturnya. Untuk mematikan atau menyalakan, ketuk barisnya; pengaturan ponsel akan terbuka."
+            "value": "Setiap izin diminta saat Anda pertama kali membuka halaman fiturnya. Untuk mematikan atau menyalakan, ketuk barisnya; pengaturan ponsel akan terbuka."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "ہر اجازت صرف تب مانگی جاتی ہے جب آپ وہ سہولت پہلی بار استعمال کریں۔ بند یا چالو کرنے کے لیے اس کی قطار پر ٹیپ کریں؛ فون کی ترتیبات کھل جائیں گی۔"
+            "value": "ہر اجازت تب مانگی جاتی ہے جب آپ اس سہولت کا صفحہ پہلی بار کھولیں۔ بند یا چالو کرنے کے لیے اس کی قطار پر ٹیپ کریں؛ فون کی ترتیبات کھل جائیں گی۔"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "هر مجوز فقط وقتی پرسیده می‌شود که آن ویژگی را برای اولین بار به کار ببرید. برای خاموش یا روشن کردن، روی ردیفش بزنید تا تنظیمات گوشی باز شود."
+            "value": "هر مجوز وقتی پرسیده می‌شود که صفحه‌ی آن ویژگی را برای اولین بار باز کنید. برای خاموش یا روشن کردن، روی ردیفش بزنید تا تنظیمات گوشی باز شود."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chaque autorisation n'est demandée qu'au premier usage de la fonction. Pour la retirer ou l'accorder, touchez sa ligne : les réglages du téléphone s'ouvrent."
+            "value": "Chaque autorisation est demandée à la première ouverture de la page de la fonction. Pour la retirer ou l'accorder, touchez sa ligne : les réglages du téléphone s'ouvrent."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Каждое разрешение запрашивается только при первом использовании функции. Чтобы выключить или включить его, коснитесь строки — откроются настройки телефона."
+            "value": "Каждое разрешение запрашивается при первом открытии страницы функции. Чтобы выключить или включить его, коснитесь строки — откроются настройки телефона."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "許可はその機能を初めて使うときにだけ確認します。オン・オフを変えるには行をタップすると、スマートフォンの設定が開きます。"
+            "value": "許可はその機能のページを初めて開いたときに確認します。オン・オフを変えるには行をタップすると、スマートフォンの設定が開きます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "권한은 그 기능을 처음 쓸 때만 요청해요. 끄거나 켜려면 해당 줄을 누르세요. 휴대폰 설정이 열려요."
+            "value": "권한은 그 기능의 화면을 처음 열 때 요청해요. 끄거나 켜려면 해당 줄을 누르세요. 휴대폰 설정이 열려요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "每项权限只会在您第一次使用相应功能时请求。要关闭或开启，请轻点该行，手机设置会打开。"
+            "value": "每项权限会在您第一次打开相应功能页面时请求。要关闭或开启，请轻点该行，手机设置会打开。"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hihingin lang ang bawat pahintulot sa unang paggamit mo ng feature. Para isara o buksan ito, i-tap ang hilera; bubukas ang settings ng telepono."
+            "value": "Hihingin ang bawat pahintulot sa unang pagbukas mo ng pahina ng feature. Para isara o buksan ito, i-tap ang hilera; bubukas ang settings ng telepono."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "สิทธิ์แต่ละอย่างจะถูกขอเฉพาะเมื่อคุณใช้ฟีเจอร์นั้นครั้งแรก หากต้องการปิดหรือเปิด ให้แตะที่แถวนั้น แล้วการตั้งค่าโทรศัพท์จะเปิดขึ้น"
+            "value": "สิทธิ์แต่ละอย่างจะถูกขอเมื่อคุณเปิดหน้าของฟีเจอร์นั้นครั้งแรก หากต้องการปิดหรือเปิด ให้แตะที่แถวนั้น แล้วการตั้งค่าโทรศัพท์จะเปิดขึ้น"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cada permiso se pide solo la primera vez que usa esa función. Para desactivarlo o activarlo, toque su fila: se abrirán los ajustes del teléfono."
+            "value": "Cada permiso se pide la primera vez que abre la página de esa función. Para desactivarlo o activarlo, toque su fila: se abrirán los ajustes del teléfono."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cada permissão só é pedida quando você usa o recurso pela primeira vez. Para desativar ou ativar uma permissão, toque na linha dela; os ajustes do celular se abrem."
+            "value": "Cada permissão é pedida na primeira vez que você abre a página do recurso. Para desativar ou ativar uma permissão, toque na linha dela; os ajustes do celular se abrem."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "हर अनुमति तभी माँगी जाती है जब आप वह सुविधा पहली बार इस्तेमाल करें। बंद या चालू करने के लिए उसकी पंक्ति पर टैप करें; फ़ोन की सेटिंग्स खुल जाएँगी।"
+            "value": "हर अनुमति तब माँगी जाती है जब आप उस सुविधा का पेज पहली बार खोलें। बंद या चालू करने के लिए उसकी पंक्ति पर टैप करें; फ़ोन की सेटिंग्स खुल जाएँगी।"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "প্রতিটি অনুমতি শুধু সেই বৈশিষ্ট্য প্রথম ব্যবহারের সময় চাওয়া হয়। বন্ধ বা চালু করতে তার সারিতে চাপুন; আপনার ফোনের সেটিংস খুলবে।"
+            "value": "প্রতিটি অনুমতি চাওয়া হয় সেই বৈশিষ্ট্যের পাতা প্রথমবার খোলার সময়। বন্ধ বা চালু করতে তার সারিতে চাপুন; আপনার ফোনের সেটিংস খুলবে।"
           }
         }
       }
@@ -481481,115 +481481,115 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kişileriniz, fotoğraf arşiviniz, reklam kimliğiniz (takip), Bluetooth ve arka planda konum. Fotoğraf seçerken yalnız seçtiğiniz fotoğraf uygulamaya gelir."
+            "value": "Kişileriniz, fotoğraf arşiviniz, reklam kimliğiniz (takip), kamera, Bluetooth ve arka planda konum. Fotoğraf seçerken yalnız seçtiğiniz fotoğraf uygulamaya gelir."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your contacts, photo library, advertising ID (tracking), Bluetooth and background location. When you pick a photo, only that photo reaches the app."
+            "value": "Your contacts, photo library, advertising ID (tracking), camera, Bluetooth and background location. When you pick a photo, only that photo reaches the app."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ihre Kontakte, Ihre Fotomediathek, die Werbe-ID (Tracking), Bluetooth und Standort im Hintergrund. Wählen Sie ein Foto, erhält die App nur dieses eine."
+            "value": "Ihre Kontakte, Ihre Fotomediathek, die Werbe-ID (Tracking), die Kamera, Bluetooth und Standort im Hintergrund. Wählen Sie ein Foto, erhält die App nur dieses eine."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kontaktlarınız, foto arxiviniz, reklam identifikatorunuz (izləmə), Bluetooth və arxa planda məkan. Foto seçəndə tətbiqə yalnız seçdiyiniz foto gəlir."
+            "value": "Kontaktlarınız, foto arxiviniz, reklam identifikatorunuz (izləmə), kamera, Bluetooth və arxa planda məkan. Foto seçəndə tətbiqə yalnız seçdiyiniz foto gəlir."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "جهات اتصالك، ومكتبة صورك، ومعرّف الإعلانات (التتبّع)، والبلوتوث، والموقع في الخلفية. عند اختيار صورة لا تصل إلى التطبيق إلا تلك الصورة."
+            "value": "جهات اتصالك، ومكتبة صورك، ومعرّف الإعلانات (التتبّع)، والكاميرا، والبلوتوث، والموقع في الخلفية. عند اختيار صورة لا تصل إلى التطبيق إلا تلك الصورة."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kontak, galeri foto, ID iklan (pelacakan), Bluetooth, dan lokasi di latar belakang. Saat memilih foto, hanya foto itu yang sampai ke aplikasi."
+            "value": "Kontak, galeri foto, ID iklan (pelacakan), kamera, Bluetooth, dan lokasi di latar belakang. Saat memilih foto, hanya foto itu yang sampai ke aplikasi."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "آپ کے رابطے، تصویروں کی لائبریری، اشتہاری شناخت (ٹریکنگ)، بلوٹوتھ اور پس منظر میں مقام۔ تصویر چنتے وقت صرف وہی تصویر ایپ تک آتی ہے۔"
+            "value": "آپ کے رابطے، تصویروں کی لائبریری، اشتہاری شناخت (ٹریکنگ)، کیمرا، بلوٹوتھ اور پس منظر میں مقام۔ تصویر چنتے وقت صرف وہی تصویر ایپ تک آتی ہے۔"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "مخاطبان، کتابخانه‌ی عکس، شناسه‌ی تبلیغاتی (ردیابی)، بلوتوث و موقعیت در پس‌زمینه. وقتی عکسی انتخاب می‌کنید فقط همان عکس به برنامه می‌رسد."
+            "value": "مخاطبان، کتابخانه‌ی عکس، شناسه‌ی تبلیغاتی (ردیابی)، دوربین، بلوتوث و موقعیت در پس‌زمینه. وقتی عکسی انتخاب می‌کنید فقط همان عکس به برنامه می‌رسد."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vos contacts, votre photothèque, l'identifiant publicitaire (pistage), le Bluetooth et la position en arrière-plan. Quand vous choisissez une photo, seule celle-ci parvient à l'appli."
+            "value": "Vos contacts, votre photothèque, l'identifiant publicitaire (pistage), l'appareil photo, le Bluetooth et la position en arrière-plan. Quand vous choisissez une photo, seule celle-ci parvient à l'appli."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Контакты, фотоархив, рекламный идентификатор (слежка), Bluetooth и местоположение в фоне. Если вы выбираете фото, приложение получает только его."
+            "value": "Контакты, фотоархив, рекламный идентификатор (слежка), камера, Bluetooth и местоположение в фоне. Если вы выбираете фото, приложение получает только его."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "連絡先、写真ライブラリ、広告ID（トラッキング）、Bluetooth、バックグラウンドでの位置情報。写真を選ぶときは、選んだ写真だけがアプリに渡ります。"
+            "value": "連絡先、写真ライブラリ、広告ID（トラッキング）、カメラ、Bluetooth、バックグラウンドでの位置情報。写真を選ぶときは、選んだ写真だけがアプリに渡ります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "연락처, 사진 보관함, 광고 ID(추적), 블루투스, 백그라운드 위치. 사진을 고를 때도 고른 사진만 앱에 전달돼요."
+            "value": "연락처, 사진 보관함, 광고 ID(추적), 카메라, 블루투스, 백그라운드 위치. 사진을 고를 때도 고른 사진만 앱에 전달돼요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "通讯录、照片图库、广告标识符（跟踪）、蓝牙和后台定位。选择照片时，只有您选中的那张会交给应用。"
+            "value": "通讯录、照片图库、广告标识符（跟踪）、相机、蓝牙和后台定位。选择照片时，只有您选中的那张会交给应用。"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ang mga contact, photo library, advertising ID (tracking), Bluetooth at lokasyon sa background. Kapag pumili ka ng larawan, iyon lang ang napupunta sa app."
+            "value": "Ang mga contact, photo library, advertising ID (tracking), camera, Bluetooth at lokasyon sa background. Kapag pumili ka ng larawan, iyon lang ang napupunta sa app."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "รายชื่อติดต่อ คลังรูปภาพ รหัสโฆษณา (การติดตาม) บลูทูธ และตำแหน่งเบื้องหลัง เมื่อคุณเลือกรูป แอปจะได้รับเฉพาะรูปที่เลือก"
+            "value": "รายชื่อติดต่อ คลังรูปภาพ รหัสโฆษณา (การติดตาม) กล้อง บลูทูธ และตำแหน่งเบื้องหลัง เมื่อคุณเลือกรูป แอปจะได้รับเฉพาะรูปที่เลือก"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sus contactos, su fototeca, el identificador publicitario (rastreo), el Bluetooth y la ubicación en segundo plano. Al elegir una foto, solo esa llega a la app."
+            "value": "Sus contactos, su fototeca, el identificador publicitario (rastreo), la cámara, el Bluetooth y la ubicación en segundo plano. Al elegir una foto, solo esa llega a la app."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seus contatos, sua fototeca, o identificador de anúncios (rastreamento), o Bluetooth e a localização em segundo plano. Ao escolher uma foto, só ela chega ao app."
+            "value": "Seus contatos, sua fototeca, o identificador de anúncios (rastreamento), a câmera, o Bluetooth e a localização em segundo plano. Ao escolher uma foto, só ela chega ao app."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपके संपर्क, फ़ोटो लाइब्रेरी, विज्ञापन आईडी (ट्रैकिंग), ब्लूटूथ और बैकग्राउंड में स्थान। फ़ोटो चुनते समय सिर्फ़ चुनी हुई फ़ोटो ऐप तक आती है।"
+            "value": "आपके संपर्क, फ़ोटो लाइब्रेरी, विज्ञापन आईडी (ट्रैकिंग), कैमरा, ब्लूटूथ और बैकग्राउंड में स्थान। फ़ोटो चुनते समय सिर्फ़ चुनी हुई फ़ोटो ऐप तक आती है।"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "আপনার পরিচিতি, ছবির লাইব্রেরি, বিজ্ঞাপন আইডি (ট্র্যাকিং), ব্লুটুথ ও পটভূমিতে অবস্থান। আপনি ছবি বাছলে শুধু সেই ছবিটিই অ্যাপে আসে।"
+            "value": "আপনার পরিচিতি, ছবির লাইব্রেরি, বিজ্ঞাপন আইডি (ট্র্যাকিং), ক্যামেরা, ব্লুটুথ ও পটভূমিতে অবস্থান। আপনি ছবি বাছলে শুধু সেই ছবিটিই অ্যাপে আসে।"
           }
         }
       }
@@ -481600,115 +481600,115 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kişileriniz, fotoğraf arşiviniz, reklam kimliğiniz, kamera ve Bluetooth. Fotoğraf seçerken ve kod okuturken telefonun kendi seçicisi kullanılır; yalnız seçtiğiniz uygulamaya gelir."
+            "value": "Kişileriniz, fotoğraf arşiviniz, reklam kimliğiniz, kamera ve Bluetooth. Fotoğraf seçerken telefonun kendi seçicisi kullanılır; yalnız seçtiğiniz uygulamaya gelir."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your contacts, photo library, advertising ID, camera and Bluetooth. Photos and codes go through your phone's own picker and scanner; only what you choose reaches the app."
+            "value": "Your contacts, photo library, advertising ID, camera and Bluetooth. Photos go through your phone's own picker; only what you choose reaches the app."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ihre Kontakte, Ihre Fotogalerie, die Werbe-ID, die Kamera und Bluetooth. Fotos und Codes laufen über die Auswahl und den Scanner Ihres Telefons; die App erhält nur, was Sie auswählen."
+            "value": "Ihre Kontakte, Ihre Fotogalerie, die Werbe-ID, die Kamera und Bluetooth. Fotos laufen über die Auswahl Ihres Telefons; die App erhält nur, was Sie auswählen."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kontaktlarınız, foto arxiviniz, reklam identifikatorunuz, kamera və Bluetooth. Foto seçəndə və kod oxudanda telefonun öz seçicisi işlədilir; tətbiqə yalnız seçdiyiniz gəlir."
+            "value": "Kontaktlarınız, foto arxiviniz, reklam identifikatorunuz, kamera və Bluetooth. Foto seçəndə telefonun öz seçicisi işlədilir; tətbiqə yalnız seçdiyiniz gəlir."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "جهات اتصالك، ومكتبة صورك، ومعرّف الإعلانات، والكاميرا، والبلوتوث. تمرّ الصور والرموز عبر أداة الاختيار والماسح في هاتفك، ولا يصل إلى التطبيق إلا ما تختاره."
+            "value": "جهات اتصالك، ومكتبة صورك، ومعرّف الإعلانات، والكاميرا، والبلوتوث. تمرّ الصور عبر أداة الاختيار في هاتفك، ولا يصل إلى التطبيق إلا ما تختاره."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kontak, galeri foto, ID iklan, kamera, dan Bluetooth. Foto dan kode lewat pemilih dan pemindai bawaan ponsel; hanya yang Anda pilih yang sampai ke aplikasi."
+            "value": "Kontak, galeri foto, ID iklan, kamera, dan Bluetooth. Foto lewat pemilih bawaan ponsel; hanya yang Anda pilih yang sampai ke aplikasi."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "آپ کے رابطے، تصویروں کی لائبریری، اشتہاری شناخت، کیمرا اور بلوٹوتھ۔ تصویر اور کوڈ فون کے اپنے چناؤ اور اسکینر سے گزرتے ہیں؛ ایپ تک صرف وہی آتا ہے جو آپ چنیں۔"
+            "value": "آپ کے رابطے، تصویروں کی لائبریری، اشتہاری شناخت، کیمرا اور بلوٹوتھ۔ تصویریں فون کے اپنے چناؤ سے گزرتی ہیں؛ ایپ تک صرف وہی آتا ہے جو آپ چنیں۔"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "مخاطبان، کتابخانه‌ی عکس، شناسه‌ی تبلیغاتی، دوربین و بلوتوث. عکس‌ها و کدها از انتخابگر و اسکنر خود گوشی می‌گذرند و فقط آنچه انتخاب کنید به برنامه می‌رسد."
+            "value": "مخاطبان، کتابخانه‌ی عکس، شناسه‌ی تبلیغاتی، دوربین و بلوتوث. عکس‌ها از انتخابگر خود گوشی می‌گذرند و فقط آنچه انتخاب کنید به برنامه می‌رسد."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vos contacts, votre galerie, l'identifiant publicitaire, l'appareil photo et le Bluetooth. Photos et codes passent par le sélecteur et le scanner de votre téléphone ; seul ce que vous choisissez parvient à l'appli."
+            "value": "Vos contacts, votre galerie, l'identifiant publicitaire, l'appareil photo et le Bluetooth. Les photos passent par le sélecteur de votre téléphone ; seul ce que vous choisissez parvient à l'appli."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Контакты, фотоархив, рекламный идентификатор, камера и Bluetooth. Фото и коды проходят через встроенные средства выбора и сканер телефона; приложение получает только выбранное."
+            "value": "Контакты, фотоархив, рекламный идентификатор, камера и Bluetooth. Фото проходят через встроенное средство выбора телефона; приложение получает только выбранное."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "連絡先、写真ライブラリ、広告ID、カメラ、Bluetooth。写真やコードはスマートフォン標準の選択画面とスキャナーを通るので、アプリには選んだものだけが渡ります。"
+            "value": "連絡先、写真ライブラリ、広告ID、カメラ、Bluetooth。写真はスマートフォン標準の選択画面を通るので、アプリには選んだものだけが渡ります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "연락처, 사진 보관함, 광고 ID, 카메라, 블루투스. 사진과 코드는 휴대폰 기본 선택기와 스캐너를 거쳐, 고른 것만 앱에 전달돼요."
+            "value": "연락처, 사진 보관함, 광고 ID, 카메라, 블루투스. 사진은 휴대폰 기본 선택기를 거쳐, 고른 것만 앱에 전달돼요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "通讯录、照片图库、广告标识符、相机和蓝牙。照片和二维码都通过手机自带的选择器和扫描器，只有您选中的内容会交给应用。"
+            "value": "通讯录、照片图库、广告标识符、相机和蓝牙。照片通过手机自带的选择器，只有您选中的内容会交给应用。"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ang mga contact, photo library, advertising ID, camera at Bluetooth. Dumadaan ang mga larawan at code sa sariling picker at scanner ng telepono; ang pinili mo lang ang napupunta sa app."
+            "value": "Ang mga contact, photo library, advertising ID, camera at Bluetooth. Dumadaan ang mga larawan sa sariling picker ng telepono; ang pinili mo lang ang napupunta sa app."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "รายชื่อติดต่อ คลังรูปภาพ รหัสโฆษณา กล้อง และบลูทูธ รูปภาพและโค้ดจะผ่านตัวเลือกและตัวสแกนของโทรศัพท์เอง แอปได้รับเฉพาะสิ่งที่คุณเลือก"
+            "value": "รายชื่อติดต่อ คลังรูปภาพ รหัสโฆษณา กล้อง และบลูทูธ รูปภาพจะผ่านตัวเลือกของโทรศัพท์เอง แอปได้รับเฉพาะสิ่งที่คุณเลือก"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sus contactos, su galería, el identificador publicitario, la cámara y el Bluetooth. Fotos y códigos pasan por el selector y el escáner del propio teléfono; solo lo que elige llega a la app."
+            "value": "Sus contactos, su galería, el identificador publicitario, la cámara y el Bluetooth. Las fotos pasan por el selector del propio teléfono; solo lo que elige llega a la app."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seus contatos, sua galeria, o identificador de anúncios, a câmera e o Bluetooth. Fotos e códigos passam pelo seletor e pelo leitor do próprio celular; só o que você escolhe chega ao app."
+            "value": "Seus contatos, sua galeria, o identificador de anúncios, a câmera e o Bluetooth. As fotos passam pelo seletor do próprio celular; só o que você escolhe chega ao app."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपके संपर्क, फ़ोटो लाइब्रेरी, विज्ञापन आईडी, कैमरा और ब्लूटूथ। फ़ोटो और कोड फ़ोन के अपने चयनकर्ता और स्कैनर से गुज़रते हैं; ऐप तक सिर्फ़ वही आता है जो आप चुनें।"
+            "value": "आपके संपर्क, फ़ोटो लाइब्रेरी, विज्ञापन आईडी, कैमरा और ब्लूटूथ। फ़ोटो फ़ोन के अपने चयनकर्ता से गुज़रती हैं; ऐप तक सिर्फ़ वही आता है जो आप चुनें।"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "আপনার পরিচিতি, ছবির লাইব্রেরি, বিজ্ঞাপন আইডি, ক্যামেরা ও ব্লুটুথ। ছবি ও কোড আপনার ফোনের নিজস্ব বাছাইকারী ও স্ক্যানার দিয়ে যায়; শুধু আপনার বাছা জিনিসই অ্যাপে আসে।"
+            "value": "আপনার পরিচিতি, ছবির লাইব্রেরি, বিজ্ঞাপন আইডি, ক্যামেরা ও ব্লুটুথ। ছবি আপনার ফোনের নিজস্ব বাছাইকারী দিয়ে যায়; শুধু আপনার বাছা জিনিসই অ্যাপে আসে।"
           }
         }
       }
@@ -483613,244 +483613,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "অনুমতি দিলে আপনার ফোনের ইভেন্ট বিশেষ দিনগুলোর পাশে দেখা যায় এবং কখনো ফোন ছেড়ে যায় না। না দিলে শুধু ছুটি ও বিশেষ দিন দেখা যায়।"
-          }
-        }
-      }
-    },
-    "perms.camera.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kamera"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Camera"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kamera"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kamera"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الكاميرا"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kamera"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "کیمرا"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "دوربین"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Appareil photo"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Камера"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "カメラ"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "카메라"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "相机"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Camera"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "กล้อง"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cámara"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Câmera"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कैमरा"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ক্যামেরা"
-          }
-        }
-      }
-    },
-    "perms.camera.why": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yalnız alarm görevlerinde (kod ya da nesne gösterme) ve kıble kamerasında. Görüntü kaydedilmez, telefondan çıkmaz."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only for alarm tasks (showing a code or an object) and the qibla camera. Nothing is recorded or leaves your phone."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nur für Weckaufgaben (Code oder Gegenstand zeigen) und die Qibla-Kamera. Nichts wird aufgezeichnet oder verlässt Ihr Telefon."
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yalnız zəngli saat tapşırıqlarında (kod və ya əşya göstərmək) və qiblə kamerasında. Görüntü yazılmır, telefondan çıxmır."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لمهام المنبّه فقط (إظهار رمز أو شيء) ولكاميرا القبلة. لا يُسجَّل شيء ولا يغادر هاتفك."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hanya untuk tugas alarm (menunjukkan kode atau benda) dan kamera kiblat. Tidak ada yang direkam atau keluar dari ponsel."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "صرف الارم کے کاموں (کوڈ یا چیز دکھانا) اور قبلہ کیمرے کے لیے۔ کچھ ریکارڈ نہیں ہوتا، فون سے باہر نہیں جاتا۔"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "فقط برای کارهای هشدار (نشان دادن کد یا شیء) و دوربین قبله. چیزی ضبط نمی‌شود و از گوشی بیرون نمی‌رود."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uniquement pour les tâches d'alarme (montrer un code ou un objet) et la caméra de la qibla. Rien n'est enregistré ni ne quitte votre téléphone."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Только для заданий будильника (показать код или предмет) и камеры киблы. Ничего не записывается и не покидает телефон."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アラームのタスク（コードや物を見せる）とキブラのカメラ表示にだけ使います。映像は記録されず、端末の外に出ません。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "알람 과제(코드나 물건 보여 주기)와 키블라 카메라에만 써요. 아무것도 기록되지 않고 휴대폰 밖으로 나가지 않아요."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "仅用于闹钟任务（出示二维码或物品）和朝向相机。不录制任何内容，也不会离开手机。"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para lang sa mga gawain ng alarm (pagpapakita ng code o bagay) at sa camera ng qibla. Walang nirerekord at hindi ito lumalabas sa telepono."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ใช้เฉพาะภารกิจปลุก (แสดงโค้ดหรือสิ่งของ) และกล้องทิศกิบลัต ไม่มีการบันทึกและไม่ออกจากโทรศัพท์"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solo para las tareas de alarma (mostrar un código o un objeto) y la cámara de la alquibla. No se graba nada ni sale del teléfono."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Só para tarefas de alarme (mostrar um código ou objeto) e para a visão de câmera da qibla. Nada é gravado nem sai do celular."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सिर्फ़ अलार्म के कामों (कोड या चीज़ दिखाना) और क़िबला कैमरे के लिए। तस्वीर सहेजी नहीं जाती और फ़ोन से बाहर नहीं जाती।"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "শুধু অ্যালার্মের কাজ (কোড বা জিনিস দেখানো) ও কিবলা ক্যামেরার জন্য। কিছু রেকর্ড হয় না বা ফোন ছেড়ে যায় না।"
           }
         }
       }

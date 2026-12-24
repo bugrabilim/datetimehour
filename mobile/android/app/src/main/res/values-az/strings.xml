@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">İcazə versəniz, zəngli saat çalanda kilidli ekran açılır. Verməsəniz, yalnız bildiriş görünür.</string>
     <string name="perms_calendar_title">Təqvim</string>
     <string name="perms_calendar_why">İcazə versəniz, telefonunuzdakı tədbirlər xüsusi günlərlə birlikdə görünür və telefondan çıxmır. Verməsəniz, yalnız bayramlar və xüsusi günlər görünür.</string>
-    <string name="perms_camera_title">Kamera</string>
-    <string name="perms_camera_why">Yalnız zəngli saat tapşırıqlarında (kod və ya əşya göstərmək) və qiblə kamerasında. Görüntü yazılmır, telefondan çıxmır.</string>
     <string name="perms_mic_title">Mikrofon</string>
     <string name="perms_mic_why">Yalnız \"səsli oxu\" tapşırığında, telefonun içində dinləmək üçün. Səs yazılmır.</string>
     <string name="perms_speech_title">Nitqin tanınması</string>

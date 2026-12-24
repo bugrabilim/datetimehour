@@ -35,7 +35,7 @@ shoot() { # dil bölge klasör dosya bekleme [ek uygulama argümanları]; BAR=�
   mkdir -p "$OUT/$3"
   xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
   if [ -n "${BAR:-}" ]; then set -- "$@" -features.bar "$BAR"; fi
-  SIMCTL_CHILD_TZ=Europe/Istanbul xcrun simctl launch "$UDID" "$BUNDLE" -AppleLanguages "($1)" -AppleLocale "$2" -notify.asked "<true/>" -dial.seen2 "<true/>" -onboard.seen "<integer>9</integer>" \
+  SIMCTL_CHILD_TZ=Europe/Istanbul xcrun simctl launch "$UDID" "$BUNDLE" -AppleLanguages "($1)" -AppleLocale "$2" -notify.asked "<true/>" -dial.seen2 "<true/>" -onboard.seen "<integer>9</integer>" -perm.gate.off "<true/>" \
     -features "weather,calendar,world,seasons,prayer,tools" "${@:6}"
   sleep "$5"
   xcrun simctl io "$UDID" screenshot "$OUT/$3/$4.png"

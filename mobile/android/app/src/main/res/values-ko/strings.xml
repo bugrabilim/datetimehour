@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">허용하면 알람이 울릴 때 잠긴 화면이 켜져요. 허용하지 않으면 알림만 보여요.</string>
     <string name="perms_calendar_title">캘린더</string>
     <string name="perms_calendar_why">허용하면 휴대폰 일정이 특별한 날과 함께 보이고, 휴대폰 밖으로 나가지 않아요. 허용하지 않으면 공휴일과 특별한 날만 보여요.</string>
-    <string name="perms_camera_title">카메라</string>
-    <string name="perms_camera_why">알람 과제(코드나 물건 보여 주기)와 키블라 카메라에만 써요. 아무것도 기록되지 않고 휴대폰 밖으로 나가지 않아요.</string>
     <string name="perms_mic_title">마이크</string>
     <string name="perms_mic_why">알람의 \'소리 내어 읽기\' 과제에만, 휴대폰 안에서 듣는 데 써요. 녹음하지 않아요.</string>
     <string name="perms_speech_title">음성 인식</string>

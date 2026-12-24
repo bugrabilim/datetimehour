@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">允许后，闹钟响起时锁屏会亮起；不允许则只显示通知。</string>
     <string name="perms_calendar_title">日历</string>
     <string name="perms_calendar_why">允许后，手机里的日程会与特别日子一起显示，且不会离开手机；不允许则只显示节假日和特别日子。</string>
-    <string name="perms_camera_title">相机</string>
-    <string name="perms_camera_why">仅用于闹钟任务（出示二维码或物品）和朝向相机。不录制任何内容，也不会离开手机。</string>
     <string name="perms_mic_title">麦克风</string>
     <string name="perms_mic_why">仅用于闹钟“大声朗读”任务，在手机内部识别，不会录音。</string>
     <string name="perms_speech_title">语音识别</string>

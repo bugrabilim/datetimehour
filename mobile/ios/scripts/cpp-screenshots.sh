@@ -42,7 +42,7 @@ shoot() { # dil bölge klasör dosya bekleme saat-dilimi alt-çubuk [ek argüman
   local extra=()
   if [ -n "$7" ] && [ "$7" != - ]; then extra=(-features.bar "$7"); fi
   SIMCTL_CHILD_TZ="$6" xcrun simctl launch "$UDID" "$BUNDLE" -AppleLanguages "($1)" -AppleLocale "$2" -notify.asked "<true/>" \
-    -dial.seen2 "<true/>" -onboard.seen "<integer>9</integer>" -features "weather,calendar,world,seasons,prayer,tools" \
+    -dial.seen2 "<true/>" -onboard.seen "<integer>9</integer>" -perm.gate.off "<true/>" -features "weather,calendar,world,seasons,prayer,tools" \
     ${extra[@]+"${extra[@]}"} "${@:8}"
   sleep "$5"
   xcrun simctl io "$UDID" screenshot "$OUT/$3/$4.png"

@@ -1,7 +1,6 @@
 import SwiftUI
 import CoreMotion
 import UserNotifications
-import VisionKit
 import SaatCore
 
 /* Alarm kapatma görevi ve uyanma denetimi (30 Ekim 2026, rakip analizi #13). AlarmKit'in alarm ekranındaki Durdur düğmesi
@@ -191,8 +190,6 @@ struct WakeTaskView: View {
     @State private var answer = ""
     @State private var wrong = false
     @State private var count = 0
-    @State private var scanning = false
-    @State private var codeWrong = false
     @State private var motion = MotionReader()
     @Environment(\.colorScheme) private var colorScheme
 
@@ -208,12 +205,9 @@ struct WakeTaskView: View {
                 switch kind {
                 case "math": math
                 case "shake", "steps", "squat": moving
-                case "object": ObjectTaskView(code: task.code) { finish() }
                 case "speak": SpeakTaskView(onSolved: { finish() }, onUnavailable: { kind = "typing" })
-                case "code": code
                 case "memory": MemoryTaskView(level: task.level) { finish() }
                 case "typing": TypingTaskView { finish() }
-                case "photo": PhotoTaskView(code: task.code) { finish() }
                 default: EmptyView()
                 }
             }
@@ -237,13 +231,6 @@ struct WakeTaskView: View {
             begin()
         }
         .onDisappear { motion.stop() }
-        .sheet(isPresented: $scanning) {
-            CodeScannerView { value in
-                scanning = false
-                if value == task.code { finish() } else { codeWrong = true }
-            }
-            .ignoresSafeArea()
-        }
     }
 
     private var math: some View {
@@ -277,18 +264,6 @@ struct WakeTaskView: View {
                 .foregroundStyle(Theme.accent)
             ProgressView(value: Double(min(count, total)), total: Double(total)).tint(Theme.accent).frame(maxWidth: 280)
             if !motion.available { Text(L("wake.noSensor")).font(.subheadline).foregroundStyle(Theme.muted).multilineTextAlignment(.center) }
-        }
-    }
-
-    private var code: some View {
-        VStack(spacing: 14) {
-            Text(L("wake.code")).font(.headline).foregroundStyle(Theme.text)
-            if CodeScannerView.available {
-                RoundButton(title: L("wake.code.scan"), prominent: true) { codeWrong = false; scanning = true }
-            } else {
-                Text(L("wake.noCamera")).font(.subheadline).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
-            }
-            if codeWrong { Text(L("wake.code.wrong")).foregroundStyle(Theme.err).font(.subheadline) }
         }
     }
 
@@ -430,71 +405,6 @@ private struct TypingTaskView: View {
     }
 }
 
-/// Fotoğraf (#75): kayıtlı yerin fotoğrafı çekilir, 9×8 gri özet (dHash) kayıtlıyla karşılaştırılır. Fotoğraf saklanmaz.
-enum PhotoHash {
-    static let prefix = "ph:"
-    static func of(_ image: UIImage) -> UInt64? {
-        guard let cg = image.cgImage else { return nil }
-        var px = [UInt8](repeating: 0, count: 72)
-        guard let ctx = CGContext(data: &px, width: 9, height: 8, bitsPerComponent: 8, bytesPerRow: 9,
-                                  space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return nil }
-        ctx.interpolationQuality = .medium
-        ctx.draw(cg, in: CGRect(x: 0, y: 0, width: 9, height: 8))
-        return WakeTask.dHash(px.map(Int.init))
-    }
-    static func encode(_ h: UInt64) -> String { prefix + String(h, radix: 16) }
-    static func decode(_ code: String) -> UInt64? { code.hasPrefix(prefix) ? UInt64(code.dropFirst(prefix.count), radix: 16) : nil }
-}
-
-/// Kamera ile tek fotoğraf (kamera izni NSCameraUsageDescription; fotoğraf yalnız özet için kullanılır)
-struct CameraShot: UIViewControllerRepresentable {
-    let onImage: (UIImage?) -> Void
-    static var available: Bool { UIImagePickerController.isSourceTypeAvailable(.camera) }
-    func makeUIViewController(context: Context) -> UIImagePickerController {
-        let p = UIImagePickerController()
-        p.sourceType = .camera
-        p.delegate = context.coordinator
-        return p
-    }
-    func updateUIViewController(_ vc: UIImagePickerController, context: Context) {}
-    func makeCoordinator() -> Coordinator { Coordinator(onImage: onImage) }
-    final class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
-        let onImage: (UIImage?) -> Void
-        init(onImage: @escaping (UIImage?) -> Void) { self.onImage = onImage }
-        func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
-            onImage(info[.originalImage] as? UIImage)
-        }
-        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) { onImage(nil) }
-    }
-}
-
-private struct PhotoTaskView: View {
-    let code: String
-    let onSolved: () -> Void
-    @State private var shooting = false
-    @State private var wrong = false
-    var body: some View {
-        VStack(spacing: 14) {
-            Text(L("wake.photo")).font(.headline).foregroundStyle(Theme.text).multilineTextAlignment(.center)
-            if CameraShot.available {
-                RoundButton(title: L("wake.photo.take"), prominent: true) { wrong = false; shooting = true }
-            } else {
-                Text(L("wake.noCamera")).font(.subheadline).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
-            }
-            if wrong { Text(L("wake.photo.wrong")).font(.subheadline).foregroundStyle(Theme.err).multilineTextAlignment(.center) }
-        }
-        .fullScreenCover(isPresented: $shooting) {
-            CameraShot { img in
-                shooting = false
-                guard let img, let h = PhotoHash.of(img), let target = PhotoHash.decode(code) else { return }
-                if WakeTask.samePhoto(h, target) { onSolved() } else { wrong = true }
-            }
-            .ignoresSafeArea()
-        }
-    }
-}
-
-/// İvmeölçer (izin istemez): 50 Hz, sayaç SaatCore.MotionCounter
 @MainActor
 final class MotionReader {
     private let manager = CMMotionManager()
@@ -523,39 +433,3 @@ final class MotionReader {
     }
 }
 
-/// QR kod ve barkod okuyucu (VisionKit; kamera izni ilk kullanımda sorulur, görüntü telefonda işlenir)
-struct CodeScannerView: UIViewControllerRepresentable {
-    let onCode: (String) -> Void
-
-    @MainActor static var available: Bool { DataScannerViewController.isSupported && DataScannerViewController.isAvailable }
-
-    func makeUIViewController(context: Context) -> DataScannerViewController {
-        let vc = DataScannerViewController(recognizedDataTypes: [.barcode()], qualityLevel: .balanced,
-                                           isHighFrameRateTrackingEnabled: false, isHighlightingEnabled: true)
-        vc.delegate = context.coordinator
-        try? vc.startScanning()
-        return vc
-    }
-
-    func updateUIViewController(_ vc: DataScannerViewController, context: Context) {}
-
-    func makeCoordinator() -> Coordinator { Coordinator(onCode: onCode) }
-
-    @MainActor final class Coordinator: NSObject, DataScannerViewControllerDelegate {
-        let onCode: (String) -> Void
-        private var done = false
-        init(onCode: @escaping (String) -> Void) { self.onCode = onCode }
-
-        func dataScanner(_ scanner: DataScannerViewController, didAdd items: [RecognizedItem], allItems: [RecognizedItem]) {
-            guard !done else { return }
-            for item in items {
-                if case let .barcode(b) = item, let value = b.payloadStringValue, !value.isEmpty {
-                    done = true
-                    scanner.stopScanning()
-                    onCode(value)
-                    return
-                }
-            }
-        }
-    }
-}

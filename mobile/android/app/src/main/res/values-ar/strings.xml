@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">إن سمحت، تُضاء الشاشة المقفلة عند رنين المنبّه. وإن لم تسمح، يظهر إشعار فقط.</string>
     <string name="perms_calendar_title">التقويم</string>
     <string name="perms_calendar_why">إن سمحت، تظهر أحداث هاتفك بجانب الأيام الخاصة ولا تغادر هاتفك أبدًا. وإن لم تسمح، تظهر العطلات والأيام الخاصة فقط.</string>
-    <string name="perms_camera_title">الكاميرا</string>
-    <string name="perms_camera_why">لمهام المنبّه فقط (إظهار رمز أو شيء) ولكاميرا القبلة. لا يُسجَّل شيء ولا يغادر هاتفك.</string>
     <string name="perms_mic_title">الميكروفون</string>
     <string name="perms_mic_why">لمهمة «اقرأ بصوت عالٍ» في المنبّه فقط، للاستماع داخل هاتفك. لا يُسجَّل أي صوت.</string>
     <string name="perms_speech_title">التعرّف على الكلام</string>

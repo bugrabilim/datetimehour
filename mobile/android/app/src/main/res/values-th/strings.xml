@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">ถ้าอนุญาต หน้าจอล็อกจะสว่างเมื่อนาฬิกาปลุกดัง ถ้าไม่อนุญาตจะแสดงเพียงการแจ้งเตือน</string>
     <string name="perms_calendar_title">ปฏิทิน</string>
     <string name="perms_calendar_why">ถ้าอนุญาต กิจกรรมในโทรศัพท์จะแสดงคู่กับวันสำคัญและไม่ออกจากโทรศัพท์ ถ้าไม่อนุญาตจะเห็นเพียงวันหยุดและวันสำคัญ</string>
-    <string name="perms_camera_title">กล้อง</string>
-    <string name="perms_camera_why">ใช้เฉพาะภารกิจปลุก (แสดงโค้ดหรือสิ่งของ) และกล้องทิศกิบลัต ไม่มีการบันทึกและไม่ออกจากโทรศัพท์</string>
     <string name="perms_mic_title">ไมโครโฟน</string>
     <string name="perms_mic_why">ใช้เฉพาะภารกิจปลุก \"อ่านออกเสียง\" โดยฟังภายในโทรศัพท์ ไม่มีการบันทึกเสียง</string>
     <string name="perms_speech_title">การรู้จำเสียงพูด</string>

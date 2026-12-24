@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">If you allow it, the locked screen lights up when an alarm rings. If not, only a notification shows.</string>
     <string name="perms_calendar_title">Calendar</string>
     <string name="perms_calendar_why">If you allow it, your phone\'s events appear next to special days and never leave your phone. If not, only holidays and special days show.</string>
-    <string name="perms_camera_title">Camera</string>
-    <string name="perms_camera_why">Only for alarm tasks (showing a code or an object) and the qibla camera. Nothing is recorded or leaves your phone.</string>
     <string name="perms_mic_title">Microphone</string>
     <string name="perms_mic_why">Only for the \"read aloud\" alarm task, listening inside your phone. Nothing is recorded.</string>
     <string name="perms_speech_title">Speech recognition</string>

@@ -51,7 +51,8 @@ enum Features {
         let old = parse(d.string(forKey: key) ?? "")
         d.set(raw(set), forKey: key)
         var bar = parseBar(d.string(forKey: barKey) ?? "").filter(set.contains)
-        for t in barDefault where set.contains(t) && !old.contains(t) && !bar.contains(t) && bar.count < barMax { bar.append(t) }
+        let room = barMax - barTools.count
+        for t in barDefault where set.contains(t) && !old.contains(t) && !bar.contains(t) && bar.count < room { bar.append(t) }
         d.set(bar.map(\.key).joined(separator: ","), forKey: barKey)
     }
 
@@ -62,14 +63,40 @@ enum Features {
     }
 
     static func saveBar(_ list: [AppTab]) {
-        UserDefaults.standard.set(list.filter(barOptions.contains).prefix(barMax).map(\.key).joined(separator: ","), forKey: barKey)
+        let room = barMax - barTools.count
+        UserDefaults.standard.set(list.filter(barOptions.contains).prefix(max(0, room)).map(\.key).joined(separator: ","), forKey: barKey)
     }
+
+    /// Alt çubuğa eklenen araçlar (24 Aralık 2026, patronun isteği: "Ekle" menüsünden Uyku ve Tebrik/Kutlama kartları); çubukta
+    /// özelliklerden sonra, "Ekle" ve Tümü'nden önce. Özelliklerle birlikte en çok `barMax`. Android ile aynı anahtar ve adlar.
+    static let toolsKey = "features.barTools"
+    static let toolOptions = ["sleep", "greet", "greetN"]
+    static var barTools: [String] { parseTools(UserDefaults.standard.string(forKey: toolsKey) ?? "") }
+    static func parseTools(_ raw: String) -> [String] {
+        var out: [String] = []
+        for k in raw.split(separator: ",").map(String.init) where toolOptions.contains(k) && !out.contains(k) { out.append(k) }
+        return Array(out.prefix(barMax))
+    }
+    /// Çubukta boş yer (varsa "Ekle" düğmesi görünür)
+    static func barRoom(bar: String, tools: String) -> Int { max(0, barMax - parseBar(bar).count - parseTools(tools).count) }
+    static func addBarTool(_ id: String) {
+        var t = barTools
+        guard toolOptions.contains(id), !t.contains(id), t.count + parseBar(UserDefaults.standard.string(forKey: barKey) ?? "").count < barMax else { return }
+        t.append(id)
+        UserDefaults.standard.set(t.joined(separator: ","), forKey: toolsKey)
+    }
+    static func removeBarTool(_ id: String) {
+        UserDefaults.standard.set(barTools.filter { $0 != id }.joined(separator: ","), forKey: toolsKey)
+    }
+    static func toolRoute(_ id: String) -> ToolRoute { id == "sleep" ? .sleep : id == "greetN" ? .greetN : .greet }
+    static func toolTitle(_ id: String) -> String { id == "sleep" ? L("sleep.title") : id == "greetN" ? L("greet.titleN") : L("greet.title") }
+    static func toolIcon(_ id: String) -> String { id == "sleep" ? "bed" : id == "greetN" ? "party" : "love_letter" }
 
     /// "Alt çubukta" işareti; çubuk doluysa false
     @discardableResult static func toggleBar(_ tab: AppTab) -> Bool {
         var bar = parseBar(UserDefaults.standard.string(forKey: barKey) ?? "")
         if let i = bar.firstIndex(of: tab) { bar.remove(at: i); saveBar(bar); return true }
-        guard bar.count < barMax, barOptions.contains(tab), isOn(tab) else { return false }
+        guard bar.count + barTools.count < barMax, barOptions.contains(tab), isOn(tab) else { return false }
         bar.append(tab)
         saveBar(bar)
         return true

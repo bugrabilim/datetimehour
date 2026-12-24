@@ -11,7 +11,11 @@ struct ToolsTab: View {
     var body: some View {
         NavigationStack(path: $router.toolsPath) {
             AllView()
-                .navigationDestination(for: ToolRoute.self) { route in route.view }
+                .navigationDestination(for: ToolRoute.self) { route in
+                    // Alt çubuktan açılan araçta geri düğmesi yok (24 Aralık 2026, patronun isteği): sekme gibi davranır
+                    route.view
+                        .navigationBarBackButtonHidden(router.barTool.map(Features.toolRoute) == route && router.toolsPath.first == route)
+                }
         }
     }
 }
@@ -582,8 +586,6 @@ private struct AlarmEditor: View {
     @State var item: AlarmItem
     let onSave: (AlarmItem) -> Void
     @State private var time = Date()
-    @State private var scanning = false
-    @State private var shootingRef = false
     @State private var tryTask = false
     @State private var tried = false
 
@@ -814,7 +816,7 @@ private struct AlarmEditor: View {
                     // Kapatma görevi ve uyanma denetimi (rakip analizi #13)
                     Section {
                         Picker(L("alarm.task"), selection: $item.task) {
-                            ForEach(WakeTask.kinds + ["random"], id: \.self) { k in Text(L("alarm.task.\(k)")).tag(k) }
+                            ForEach(AlarmItem.taskKinds + ["random"], id: \.self) { k in Text(L("alarm.task.\(k)")).tag(k) }
                         }
                         // Görev zinciri (2. analiz #34): asıl görevden sonra en çok iki görev daha
                         if item.task != "none" {
@@ -824,7 +826,7 @@ private struct AlarmEditor: View {
                                     if list.indices.contains(i) { list[i] = v } else { list.append(v) }
                                     item.chain = Array(list.prefix(i + 1).filter { $0 != "none" }) + (v == "none" ? [] : Array(list.dropFirst(i + 1)))
                                 })) {
-                                    ForEach(WakeTask.kinds + ["random"], id: \.self) { k in Text(L("alarm.task.\(k)")).tag(k) }
+                                    ForEach(AlarmItem.taskKinds + ["random"], id: \.self) { k in Text(L("alarm.task.\(k)")).tag(k) }
                                 }
                             }
                             // Önizleme (2. analiz #35): alarm çalmadan görevi dene
@@ -835,31 +837,6 @@ private struct AlarmEditor: View {
                                 ForEach(1...3, id: \.self) { n in Text(L("alarm.task.level.\(n)")).tag(n) }
                             }
                         }
-                        if item.task == "code" {
-                            if CodeScannerView.available {
-                                Button(L(item.code.isEmpty ? "alarm.code.save" : "alarm.code.change")) { scanning = true }
-                            } else {
-                                Text(L("wake.noCamera")).font(.footnote).foregroundStyle(Theme.muted)
-                            }
-                            Text(L(item.code.isEmpty ? "alarm.code.missing" : "alarm.code.saved")).font(.footnote).foregroundStyle(Theme.muted)
-                        }
-                        if item.task == "photo" {
-                            if CameraShot.available {
-                                Button(L(item.code.hasPrefix(PhotoHash.prefix) ? "alarm.photo.change" : "alarm.photo.save")) { shootingRef = true }
-                            } else {
-                                Text(L("wake.noCamera")).font(.footnote).foregroundStyle(Theme.muted)
-                            }
-                            Text(L(item.code.hasPrefix(PhotoHash.prefix) ? "alarm.photo.saved" : "alarm.photo.missing")).font(.footnote).foregroundStyle(Theme.muted)
-                        }
-                        if item.task == "object" {
-                            Picker(L("alarm.task.objectTarget"), selection: Binding(
-                                get: { item.code.hasPrefix(ObjectTarget.prefix) ? String(item.code.dropFirst(ObjectTarget.prefix.count)) : "" },
-                                set: { item.code = $0.isEmpty ? "" : ObjectTarget.prefix + $0 }
-                            )) {
-                                Text(L("alarm.task.object.random")).tag("")
-                                ForEach(WakeTask.objectIds, id: \.self) { id in Text(L("wake.object." + id)).tag(id) }
-                            }
-                        }
                         Toggle(L("alarm.wakeCheck"), isOn: $item.wakeCheck).tint(Theme.accent)
                     } header: {
                         Text(L("alarm.task.heading"))
@@ -867,20 +844,6 @@ private struct AlarmEditor: View {
                 }
             }
             .themedBackground()
-            .sheet(isPresented: $scanning) {
-                CodeScannerView { value in
-                    item.code = value
-                    scanning = false
-                }
-                .ignoresSafeArea()
-            }
-            .fullScreenCover(isPresented: $shootingRef) {
-                CameraShot { img in
-                    shootingRef = false
-                    if let img, let h = PhotoHash.of(img) { item.code = PhotoHash.encode(h) }
-                }
-                .ignoresSafeArea()
-            }
             .sheet(isPresented: $tryTask) {
                 NavigationStack {
                     Group {

@@ -4065,8 +4065,6 @@
     <string name="perms_fullScreen_why">اگر اجازه دهید، هنگام زنگ هشدار صفحه‌ی قفل روشن می‌شود. اگر ندهید، فقط یک اعلان نمایش داده می‌شود.</string>
     <string name="perms_calendar_title">تقویم</string>
     <string name="perms_calendar_why">اگر اجازه دهید، رویدادهای گوشی کنار روزهای خاص نمایش داده می‌شوند و هرگز از گوشی بیرون نمی‌روند. اگر ندهید، فقط تعطیلات و روزهای خاص دیده می‌شوند.</string>
-    <string name="perms_camera_title">دوربین</string>
-    <string name="perms_camera_why">فقط برای کارهای هشدار (نشان دادن کد یا شیء) و دوربین قبله. چیزی ضبط نمی‌شود و از گوشی بیرون نمی‌رود.</string>
     <string name="perms_mic_title">میکروفون</string>
     <string name="perms_mic_why">فقط برای کار هشدار «بلند بخوانید»، شنیدن درون گوشی. صدایی ضبط نمی‌شود.</string>
     <string name="perms_speech_title">تشخیص گفتار</string>
