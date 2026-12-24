@@ -1,0 +1,43 @@
+package tr.bumba.time
+
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import com.github.takahirom.roborazzi.captureScreenRoboImage
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** Alt çubuktaki "Ekle" (24 Aralık 2026, patronun isteği): menü açılır, seçilen bölüm çubuğa girer */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w412dp-h915dp-xxhdpi")
+class BarAddTest {
+    @get:Rule val rule = createComposeRule()
+    private val dir = System.getProperty("screens.dir") ?: "build/screens"
+
+    @Test fun addMenu() {
+        RuntimeEnvironment.setQualifiers("+tr")
+        Prefs.store.edit().putBoolean("notify.asked", true).putBoolean(DialFace.SEEN_KEY, true).commit()
+        Onboarding.finish()
+        android.provider.Settings.Global.putFloat(RuntimeEnvironment.getApplication().contentResolver,
+            android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
+        Features.save(setOf(Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.TOOLS))
+        Features.saveBar(listOf(Tab.WEATHER, Tab.CALENDAR))
+        Prefs.saveAppearance("light")
+        Prefs.saveAccent("amber")
+        Prefs.saveUnits("metric")
+        rule.setContent { AppTheme { Root(Tab.CLOCK.ordinal) } }
+        rule.onNodeWithText(L("bar.add")).performClick()
+        rule.waitForIdle()
+        captureScreenRoboImage("$dir/tr-alt-cubuk-ekle-menu.png")
+        rule.onNodeWithText(L("tab.prayer")).performClick()
+        rule.waitForIdle()
+        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.TOOLS), Features.barTabs())
+    }
+}
