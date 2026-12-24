@@ -336,7 +336,7 @@ private object GreetMotifs {
 }
 
 @Composable
-fun GreetingScreen(neutral: Boolean = false, onBack: () -> Unit) {
+fun GreetingScreen(neutral: Boolean = false, onBack: (() -> Unit)?) {
     val context = LocalContext.current
     val today = remember { LocalDate.now() }
     // Kutlama kartları (nötr) yalnız nötr vesileleri, İbadet'teki tebrik kartları önce dini sonra nötr vesileleri gösterir

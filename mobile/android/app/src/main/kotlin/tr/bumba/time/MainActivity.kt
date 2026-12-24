@@ -252,8 +252,13 @@ fun Root(start: Int) {
     val offBar = tab !in tabs
     var backTab by remember { mutableStateOf(Tab.CLOCK) }
     LaunchedEffect(tab) { if (!offBar) backTab = tab }
-    BackHandler(enabled = tab == Tab.TOOLS && toolsRoute != null) { Nav.toolsRoute = null }
-    BackHandler(enabled = tab != Tab.CLOCK && !(tab == Tab.TOOLS && toolsRoute != null)) { Nav.tab = if (offBar) backTab else Tab.CLOCK }
+    // Alt çubuktaki araç kısayolu (uyku, tebrik) bir sekme gibi: geri tuşu Saat'e döner
+    val barTool = tab == Tab.TOOLS && toolsRoute != null && toolsRoute in Features.barTools
+    BackHandler(enabled = tab == Tab.TOOLS && toolsRoute != null && !barTool) { Nav.toolsRoute = null }
+    BackHandler(enabled = tab != Tab.CLOCK && !(tab == Tab.TOOLS && toolsRoute != null && !barTool)) {
+        Nav.tab = if (offBar) backTab else Tab.CLOCK
+        if (barTool) Nav.toolsRoute = null
+    }
 
     if (landscape) HideSystemBars()
     // Hava neyse ekran öyle (2. analiz #193): seçilirse saat ekranının zemini seçili yerin havası, yazılar koyu temanın renkleri

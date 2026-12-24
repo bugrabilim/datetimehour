@@ -66,13 +66,15 @@ import kotlinx.coroutines.delay
  */
 @Composable
 fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
+    // Alt çubuktan açılan araçta geri düğmesi yok (çubuktaki bir sekme gibi; 24 Aralık 2026, patronun isteği)
+    val fromBar = route != null && route in Features.barTools
     when (route) {
         "alarm" -> Page(L("tools.hub.cards.alarm.name"), onRoute) { AlarmScreen { onRoute("geo") } }
         "geo" -> Page(L("geo.title"), { onRoute("alarm") }) { GeoAlarmsScreen() }
         "timer" -> Page(L("tools.timer"), onRoute) { TimerScreen() }
         "stopwatch" -> Page(L("tools.hub.cards.stopwatch.name"), onRoute) { Stopwatch() }
         "pomodoro" -> Page(L("tools.hub.cards.pomodoro.name"), onRoute) { PomodoroScreen() }
-        "sleep" -> Page(L("sleep.title"), onRoute) { SleepScreen() }
+        "sleep" -> Page(L("sleep.title"), onRoute, back = !fromBar) { SleepScreen() }
         "journal" -> Page(L("journal.title"), onRoute) { JournalScreen() }
         "breath" -> Page(L("breath.title"), onRoute) { BreathScreen() }
         "study" -> Page(L("study.title"), onRoute) { StudyScreen() }
@@ -109,9 +111,9 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         "track" -> TrackerScreen { onRoute(null) }
         "zakat" -> ZakatScreen { onRoute(null) }
         "reldays" -> ReligiousDaysScreen { onRoute(null) }
-        "greet" -> GreetingScreen { onRoute(null) }
+        "greet" -> GreetingScreen(onBack = if (fromBar) null else ({ onRoute(null) }))
         // Kutlama kartları (nötr vesileler; 10 Kasım 2026)
-        "greetN" -> GreetingScreen(neutral = true) { onRoute(null) }
+        "greetN" -> GreetingScreen(neutral = true, onBack = if (fromBar) null else ({ onRoute(null) }))
         "esma" -> EsmaScreen { onRoute(null) }
         // Kâbe canlı ve Cuma hutbesi (28 Kasım 2026)
         "kaaba" -> KaabaScreen { onRoute(null) }
@@ -133,9 +135,9 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
 }
 
 @Composable
-private fun Page(title: String, onRoute: (String?) -> Unit, content: @Composable () -> Unit) {
+private fun Page(title: String, onRoute: (String?) -> Unit, back: Boolean = true, content: @Composable () -> Unit) {
     Column(Modifier.fillMaxSize()) {
-        SubBar(title, onBack = { onRoute(null) })
+        SubBar(title, onBack = if (back) ({ onRoute(null) }) else null)
         Box(Modifier.weight(1f)) { content() }
     }
 }
