@@ -247,7 +247,7 @@ class AlarmRiseSnoozeTest {
         assertEquals(3, chain.size)
         assertEquals("math", chain[0])
         org.junit.Assert.assertTrue(chain[1] in AlarmItem.RANDOM_TASKS)
-        assertEquals("math", chain[2]) // kod kaydedilmediyse matematik
+        assertEquals("math", chain[2]) // kamera görevi (kalktı) matematiğe döner
         val back = AlarmItem.fromJson(a.toJson())
         assertEquals(listOf("random", "code"), back.chain)
         assertEquals(true, back.snoozeShrink); assertEquals(50, back.volume)

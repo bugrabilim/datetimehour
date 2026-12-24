@@ -4044,11 +4044,11 @@
     <string name="perms_status_on">Activée</string>
     <string name="perms_status_off">Désactivée</string>
     <string name="perms_status_ask">Pas demandée</string>
-    <string name="perms_note">Chaque autorisation n\'est demandée qu\'au premier usage de la fonction. Pour la retirer ou l\'accorder, touchez sa ligne : les réglages du téléphone s\'ouvrent.</string>
+    <string name="perms_note">Chaque autorisation est demandée à la première ouverture de la page de la fonction. Pour la retirer ou l\'accorder, touchez sa ligne : les réglages du téléphone s\'ouvrent.</string>
     <string name="perms_open">Ouvrir les réglages du téléphone</string>
     <string name="perms_notUsed_title">Ce que nous ne demandons jamais</string>
-    <string name="perms_notUsed_ios">Vos contacts, votre photothèque, l\'identifiant publicitaire (pistage), le Bluetooth et la position en arrière-plan. Quand vous choisissez une photo, seule celle-ci parvient à l\'appli.</string>
-    <string name="perms_notUsed_android">Vos contacts, votre galerie, l\'identifiant publicitaire, l\'appareil photo et le Bluetooth. Photos et codes passent par le sélecteur et le scanner de votre téléphone ; seul ce que vous choisissez parvient à l\'appli.</string>
+    <string name="perms_notUsed_ios">Vos contacts, votre photothèque, l\'identifiant publicitaire (pistage), l\'appareil photo, le Bluetooth et la position en arrière-plan. Quand vous choisissez une photo, seule celle-ci parvient à l\'appli.</string>
+    <string name="perms_notUsed_android">Vos contacts, votre galerie, l\'identifiant publicitaire, l\'appareil photo et le Bluetooth. Les photos passent par le sélecteur de votre téléphone ; seul ce que vous choisissez parvient à l\'appli.</string>
     <string name="perms_location_title">Position</string>
     <string name="perms_location_why">Si vous l\'autorisez, les heures de prière et la météo de l\'endroit où vous êtes arrivent toutes seules. Sinon, vous choisissez votre ville à la main.</string>
     <string name="perms_location_whyN">Si vous l\'autorisez, la météo et les heures de lever et de coucher du soleil de l\'endroit où vous êtes arrivent toutes seules. Sinon, vous choisissez le lieu à la main.</string>

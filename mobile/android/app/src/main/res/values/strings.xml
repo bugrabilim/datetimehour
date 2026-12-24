@@ -4044,11 +4044,11 @@
     <string name="perms_status_on">On</string>
     <string name="perms_status_off">Off</string>
     <string name="perms_status_ask">Not asked</string>
-    <string name="perms_note">Each permission is requested only when you first use that feature. To turn one off or on, tap its row; your phone\'s settings open.</string>
+    <string name="perms_note">Each permission is requested the first time you open that feature\'s page. To turn one off or on, tap its row; your phone\'s settings open.</string>
     <string name="perms_open">Open phone settings</string>
     <string name="perms_notUsed_title">Permissions we never ask for</string>
-    <string name="perms_notUsed_ios">Your contacts, photo library, advertising ID (tracking), Bluetooth and background location. When you pick a photo, only that photo reaches the app.</string>
-    <string name="perms_notUsed_android">Your contacts, photo library, advertising ID, camera and Bluetooth. Photos and codes go through your phone\'s own picker and scanner; only what you choose reaches the app.</string>
+    <string name="perms_notUsed_ios">Your contacts, photo library, advertising ID (tracking), camera, Bluetooth and background location. When you pick a photo, only that photo reaches the app.</string>
+    <string name="perms_notUsed_android">Your contacts, photo library, advertising ID, camera and Bluetooth. Photos go through your phone\'s own picker; only what you choose reaches the app.</string>
     <string name="perms_location_title">Location</string>
     <string name="perms_location_why">If you allow it, prayer times and weather for where you are come automatically, so you don\'t have to pick a place. If not, you pick your province or district by hand.</string>
     <string name="perms_location_whyN">If you allow it, the weather, sunrise and sunset for where you are come automatically, so you don\'t have to pick a place. If not, you pick it by hand.</string>

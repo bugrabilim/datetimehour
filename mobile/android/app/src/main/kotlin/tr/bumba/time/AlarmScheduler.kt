@@ -95,18 +95,12 @@ data class AlarmItem(
     fun taskChain(random: kotlin.random.Random = kotlin.random.Random.Default): List<String> =
         (listOf(effectiveTask) + chain.map { fix(it) }).filter { it != "none" }.map { if (it == "random") RANDOM_TASKS.random(random) else it }
 
-    private fun fix(t: String) = when {
-        t == "code" && (code.isEmpty() || code.startsWith(PhotoHash.PREFIX) || code.startsWith(ObjectTarget.PREFIX)) -> "math"
-        t == "photo" && !code.startsWith(PhotoHash.PREFIX) -> "math"
-        else -> t
-    }
+    /** Kamera kullanan görevler (kod okutma, yer ve nesne fotoğrafı) 24 Aralık 2026'da kalktı (patronun kararı, soru 115):
+     *  eski kayıtlarda matematik sorulur */
+    private fun fix(t: String) = if (t in CAMERA_TASKS) "math" else t
 
-    /** Kapatırken istenecek görev (kod kaydedilmediyse matematik); yoksa "none" */
-    val effectiveTask: String get() = when {
-        task == "code" && (code.isEmpty() || code.startsWith(PhotoHash.PREFIX) || code.startsWith(ObjectTarget.PREFIX)) -> "math"
-        task == "photo" && !code.startsWith(PhotoHash.PREFIX) -> "math"
-        else -> task
-    }
+    /** Kapatırken istenecek görev; yoksa "none" */
+    val effectiveTask: String get() = fix(task)
 
     val title: String get() = label.ifEmpty { L("tools.alarm.defaultLabel") }
     val timeText: String get() {
@@ -256,6 +250,9 @@ data class AlarmItem(
 
         /** Rastgele görevde seçilenler (kayıt ya da sensör gerektirmeyenler) */
         val RANDOM_TASKS = listOf("math", "memory", "typing", "shake")
+        val CAMERA_TASKS = setOf("code", "photo", "object")
+        /** Seçilebilen görevler (kamera kullananlar hariç) */
+        val TASK_KINDS: List<String> get() = tr.bumba.time.core.WakeTask.KINDS.filter { it !in CAMERA_TASKS }
         val KEY_ACTIONS = listOf("none", "snooze", "dismiss")
         val SUN_OFFSETS = listOf(-60, -30, -15, 0, 15, 30, 60)
         /** Şehre bağlı alarmda seçilebilen dilimler: dünya saatleri şehirleri */

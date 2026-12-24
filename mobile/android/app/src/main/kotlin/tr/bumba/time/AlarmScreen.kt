@@ -69,6 +69,8 @@ import java.time.LocalTime
 /** Alarmlar (iOS'taki AlarmsView): liste, aç/kapat, dokununca düzenle, + ile yeni; uygulama kapalıyken de çalar */
 @Composable
 fun AlarmScreen(onGeo: () -> Unit = {}) {
+    // İzinler sayfaya ilk girişte (24 Aralık 2026, patronun kararı, soru 114)
+    PageGate("alarm", listOf("exactAlarm", "fullScreen", "mic"))
     val context = LocalContext.current
     var items by remember { mutableStateOf(AlarmItem.load()) }
     var editing by remember { mutableStateOf<AlarmItem?>(null) }
@@ -293,9 +295,6 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
     var taskLevel by remember { mutableStateOf(item.taskLevel) }
     var code by remember { mutableStateOf(item.code) }
     // Fotoğraf görevi: kayıtlı yerin özeti (fotoğraf saklanmaz)
-    val takeRef = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.TakePicturePreview()) { bmp ->
-        if (bmp != null) code = PhotoHash.encode(PhotoHash.of(bmp))
-    }
     var wakeCheck by remember { mutableStateOf(item.wakeCheck) }
     var preNotify by remember { mutableStateOf(item.preNotify) }
     var speak by remember { mutableStateOf(item.speak) }
@@ -538,7 +537,7 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
                         (context.getSystemService(android.content.Context.SENSOR_SERVICE) as? android.hardware.SensorManager)
                             ?.getDefaultSensor(android.hardware.Sensor.TYPE_LIGHT) != null
                     }
-                    val kinds = tr.bumba.time.core.WakeTask.KINDS + (if (hasLight) listOf("light") else emptyList()) + "random"
+                    val kinds = AlarmItem.TASK_KINDS + (if (hasLight) listOf("light") else emptyList()) + "random"
                     ChoiceRow(L("alarm.task"), L("alarm.task.$task"), kinds.indices.map { it to L("alarm.task.${kinds[it]}") }) { task = kinds[it] }
                     // Görev zinciri (2. analiz #34): asıl görevden sonra en çok iki görev daha
                     if (task != "none") {
@@ -560,29 +559,8 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
                     if (task == "math") {
                         ChoiceRow(L("alarm.task.level"), L("alarm.task.level.$taskLevel"), (1..3).map { it to L("alarm.task.level.$it") }) { taskLevel = it }
                     }
-                    if (task == "code") {
-                        TextButton(onClick = { CodeScan.scan(context, onCode = { code = it }, onFail = {}) }) {
-                            Text(L(if (code.isEmpty()) "alarm.code.save" else "alarm.code.change"), color = Theme.c.accent)
-                        }
-                        Text(L(if (code.isEmpty()) "alarm.code.missing" else "alarm.code.saved"), color = Theme.c.muted, fontSize = 12.sp)
-                    }
                     if (task == "memory") {
                         ChoiceRow(L("alarm.task.level"), L("alarm.task.level.$taskLevel"), (1..3).map { it to L("alarm.task.level.$it") }) { taskLevel = it }
-                    }
-                    if (task == "photo") {
-                        val hasPhoto = code.startsWith(PhotoHash.PREFIX)
-                        TextButton(onClick = { runCatching { takeRef.launch(null) } }) {
-                            Text(L(if (hasPhoto) "alarm.photo.change" else "alarm.photo.save"), color = Theme.c.accent)
-                        }
-                        Text(L(if (hasPhoto) "alarm.photo.saved" else "alarm.photo.missing"), color = Theme.c.muted, fontSize = 12.sp)
-                    }
-                    if (task == "object") {
-                        val ids = listOf("") + tr.bumba.time.core.WakeTask.OBJECTS.keys
-                        val cur = code.takeIf { it.startsWith(ObjectTarget.PREFIX) }?.removePrefix(ObjectTarget.PREFIX) ?: ""
-                        fun name(id: String) = if (id.isEmpty()) L("alarm.task.object.random") else L("wake.object.$id")
-                        ChoiceRow(L("alarm.task.objectTarget"), name(cur), ids.indices.map { it to name(ids[it]) }) { i ->
-                            code = if (ids[i].isEmpty()) "" else ObjectTarget.PREFIX + ids[i]
-                        }
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(L("alarm.wakeCheck"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)

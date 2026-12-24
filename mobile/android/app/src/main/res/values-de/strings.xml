@@ -4044,11 +4044,11 @@
     <string name="perms_status_on">An</string>
     <string name="perms_status_off">Aus</string>
     <string name="perms_status_ask">Nicht angefragt</string>
-    <string name="perms_note">Jede Berechtigung wird erst abgefragt, wenn Sie die Funktion zum ersten Mal nutzen. Zum Ein- oder Ausschalten tippen Sie auf die Zeile; die Telefoneinstellungen öffnen sich.</string>
+    <string name="perms_note">Jede Berechtigung wird abgefragt, wenn Sie die Seite der Funktion zum ersten Mal öffnen. Zum Ein- oder Ausschalten tippen Sie auf die Zeile; die Telefoneinstellungen öffnen sich.</string>
     <string name="perms_open">Telefoneinstellungen öffnen</string>
     <string name="perms_notUsed_title">Berechtigungen, die wir nie anfragen</string>
-    <string name="perms_notUsed_ios">Ihre Kontakte, Ihre Fotomediathek, die Werbe-ID (Tracking), Bluetooth und Standort im Hintergrund. Wählen Sie ein Foto, erhält die App nur dieses eine.</string>
-    <string name="perms_notUsed_android">Ihre Kontakte, Ihre Fotogalerie, die Werbe-ID, die Kamera und Bluetooth. Fotos und Codes laufen über die Auswahl und den Scanner Ihres Telefons; die App erhält nur, was Sie auswählen.</string>
+    <string name="perms_notUsed_ios">Ihre Kontakte, Ihre Fotomediathek, die Werbe-ID (Tracking), die Kamera, Bluetooth und Standort im Hintergrund. Wählen Sie ein Foto, erhält die App nur dieses eine.</string>
+    <string name="perms_notUsed_android">Ihre Kontakte, Ihre Fotogalerie, die Werbe-ID, die Kamera und Bluetooth. Fotos laufen über die Auswahl Ihres Telefons; die App erhält nur, was Sie auswählen.</string>
     <string name="perms_location_title">Standort</string>
     <string name="perms_location_why">Wenn Sie zustimmen, kommen Gebetszeiten und Wetter für Ihren Ort automatisch, ohne dass Sie etwas auswählen müssen. Sonst wählen Sie Provinz oder Bezirk von Hand.</string>
     <string name="perms_location_whyN">Wenn Sie zustimmen, kommen Wetter, Sonnenaufgang und -untergang für Ihren Ort automatisch, ohne dass Sie etwas auswählen müssen. Sonst wählen Sie den Ort von Hand.</string>

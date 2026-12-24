@@ -4044,11 +4044,11 @@
     <string name="perms_status_on">Activado</string>
     <string name="perms_status_off">Desactivado</string>
     <string name="perms_status_ask">No solicitado</string>
-    <string name="perms_note">Cada permiso se pide solo la primera vez que usa esa función. Para desactivarlo o activarlo, toque su fila: se abrirán los ajustes del teléfono.</string>
+    <string name="perms_note">Cada permiso se pide la primera vez que abre la página de esa función. Para desactivarlo o activarlo, toque su fila: se abrirán los ajustes del teléfono.</string>
     <string name="perms_open">Abrir ajustes del teléfono</string>
     <string name="perms_notUsed_title">Permisos que nunca pedimos</string>
-    <string name="perms_notUsed_ios">Sus contactos, su fototeca, el identificador publicitario (rastreo), el Bluetooth y la ubicación en segundo plano. Al elegir una foto, solo esa llega a la app.</string>
-    <string name="perms_notUsed_android">Sus contactos, su galería, el identificador publicitario, la cámara y el Bluetooth. Fotos y códigos pasan por el selector y el escáner del propio teléfono; solo lo que elige llega a la app.</string>
+    <string name="perms_notUsed_ios">Sus contactos, su fototeca, el identificador publicitario (rastreo), la cámara, el Bluetooth y la ubicación en segundo plano. Al elegir una foto, solo esa llega a la app.</string>
+    <string name="perms_notUsed_android">Sus contactos, su galería, el identificador publicitario, la cámara y el Bluetooth. Las fotos pasan por el selector del propio teléfono; solo lo que elige llega a la app.</string>
     <string name="perms_location_title">Ubicación</string>
     <string name="perms_location_why">Si lo permite, los horarios de oración y el tiempo de donde esté llegan solos. Si no, elige su ciudad a mano.</string>
     <string name="perms_location_whyN">Si lo permite, el tiempo y las horas de salida y puesta del sol de donde esté llegan solos. Si no, elige el lugar a mano.</string>

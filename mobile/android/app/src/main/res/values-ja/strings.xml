@@ -4044,11 +4044,11 @@
     <string name="perms_status_on">オン</string>
     <string name="perms_status_off">オフ</string>
     <string name="perms_status_ask">未確認</string>
-    <string name="perms_note">許可はその機能を初めて使うときにだけ確認します。オン・オフを変えるには行をタップすると、スマートフォンの設定が開きます。</string>
+    <string name="perms_note">許可はその機能のページを初めて開いたときに確認します。オン・オフを変えるには行をタップすると、スマートフォンの設定が開きます。</string>
     <string name="perms_open">スマートフォンの設定を開く</string>
     <string name="perms_notUsed_title">一切求めない許可</string>
-    <string name="perms_notUsed_ios">連絡先、写真ライブラリ、広告ID（トラッキング）、Bluetooth、バックグラウンドでの位置情報。写真を選ぶときは、選んだ写真だけがアプリに渡ります。</string>
-    <string name="perms_notUsed_android">連絡先、写真ライブラリ、広告ID、カメラ、Bluetooth。写真やコードはスマートフォン標準の選択画面とスキャナーを通るので、アプリには選んだものだけが渡ります。</string>
+    <string name="perms_notUsed_ios">連絡先、写真ライブラリ、広告ID（トラッキング）、カメラ、Bluetooth、バックグラウンドでの位置情報。写真を選ぶときは、選んだ写真だけがアプリに渡ります。</string>
+    <string name="perms_notUsed_android">連絡先、写真ライブラリ、広告ID、カメラ、Bluetooth。写真はスマートフォン標準の選択画面を通るので、アプリには選んだものだけが渡ります。</string>
     <string name="perms_location_title">位置情報</string>
     <string name="perms_location_why">許可すると、今いる場所の礼拝時刻と天気が自動で表示され、選ぶ手間がありません。許可しない場合は都市を手で選びます。</string>
     <string name="perms_location_whyN">許可すると、今いる場所の天気と日の出・日の入りが自動で表示され、選ぶ手間がありません。許可しない場合は場所を手で選びます。</string>

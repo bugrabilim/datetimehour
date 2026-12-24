@@ -25,9 +25,12 @@ class WakeTaskTest {
         val old = AlarmItem.fromJson(org.json.JSONObject("""{"id":"o","hour":6,"minute":0}"""))
         assertEquals("none", old.effectiveTask)
         assertFalse(old.wakeCheck)
-        // Kod kaydedilmediyse matematik
+        // Kamera kullanan eski görevler (24 Aralık 2026'da kalktı) matematiğe döner
         assertEquals("math", a.copy(task = "code", code = "").effectiveTask)
-        assertEquals("code", a.copy(task = "code").effectiveTask)
+        assertEquals("math", a.copy(task = "code").effectiveTask)
+        assertEquals("math", a.copy(task = "photo", code = "ph:1").effectiveTask)
+        assertEquals("math", a.copy(task = "object", code = "obj:cup").effectiveTask)
+        assertFalse("code" in AlarmItem.TASK_KINDS)
     }
 
     @Test fun taskAlarmCannotBeStoppedFromNotification() {

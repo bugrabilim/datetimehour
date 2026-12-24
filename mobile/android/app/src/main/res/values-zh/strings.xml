@@ -4044,11 +4044,11 @@
     <string name="perms_status_on">已开启</string>
     <string name="perms_status_off">已关闭</string>
     <string name="perms_status_ask">未请求</string>
-    <string name="perms_note">每项权限只会在您第一次使用相应功能时请求。要关闭或开启，请轻点该行，手机设置会打开。</string>
+    <string name="perms_note">每项权限会在您第一次打开相应功能页面时请求。要关闭或开启，请轻点该行，手机设置会打开。</string>
     <string name="perms_open">打开手机设置</string>
     <string name="perms_notUsed_title">我们从不请求的权限</string>
-    <string name="perms_notUsed_ios">通讯录、照片图库、广告标识符（跟踪）、蓝牙和后台定位。选择照片时，只有您选中的那张会交给应用。</string>
-    <string name="perms_notUsed_android">通讯录、照片图库、广告标识符、相机和蓝牙。照片和二维码都通过手机自带的选择器和扫描器，只有您选中的内容会交给应用。</string>
+    <string name="perms_notUsed_ios">通讯录、照片图库、广告标识符（跟踪）、相机、蓝牙和后台定位。选择照片时，只有您选中的那张会交给应用。</string>
+    <string name="perms_notUsed_android">通讯录、照片图库、广告标识符、相机和蓝牙。照片通过手机自带的选择器，只有您选中的内容会交给应用。</string>
     <string name="perms_location_title">位置</string>
     <string name="perms_location_why">允许后，所在地的礼拜时间和天气会自动出现，无需手动选择；不允许则需自己选择城市。</string>
     <string name="perms_location_whyN">允许后，所在地的天气和日出日落时间会自动出现，无需手动选择；不允许则需自己选择地点。</string>

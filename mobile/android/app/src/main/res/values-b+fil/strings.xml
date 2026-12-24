@@ -4044,11 +4044,11 @@
     <string name="perms_status_on">Bukas</string>
     <string name="perms_status_off">Sarado</string>
     <string name="perms_status_ask">Hindi pa hiningi</string>
-    <string name="perms_note">Hihingin lang ang bawat pahintulot sa unang paggamit mo ng feature. Para isara o buksan ito, i-tap ang hilera; bubukas ang settings ng telepono.</string>
+    <string name="perms_note">Hihingin ang bawat pahintulot sa unang pagbukas mo ng pahina ng feature. Para isara o buksan ito, i-tap ang hilera; bubukas ang settings ng telepono.</string>
     <string name="perms_open">Buksan ang settings ng telepono</string>
     <string name="perms_notUsed_title">Mga pahintulot na hindi namin hinihingi</string>
-    <string name="perms_notUsed_ios">Ang mga contact, photo library, advertising ID (tracking), Bluetooth at lokasyon sa background. Kapag pumili ka ng larawan, iyon lang ang napupunta sa app.</string>
-    <string name="perms_notUsed_android">Ang mga contact, photo library, advertising ID, camera at Bluetooth. Dumadaan ang mga larawan at code sa sariling picker at scanner ng telepono; ang pinili mo lang ang napupunta sa app.</string>
+    <string name="perms_notUsed_ios">Ang mga contact, photo library, advertising ID (tracking), camera, Bluetooth at lokasyon sa background. Kapag pumili ka ng larawan, iyon lang ang napupunta sa app.</string>
+    <string name="perms_notUsed_android">Ang mga contact, photo library, advertising ID, camera at Bluetooth. Dumadaan ang mga larawan sa sariling picker ng telepono; ang pinili mo lang ang napupunta sa app.</string>
     <string name="perms_location_title">Lokasyon</string>
     <string name="perms_location_why">Kung papayagan, awtomatikong lalabas ang oras ng dasal at panahon kung nasaan ka. Kung hindi, pipiliin mo ang lungsod nang mano-mano.</string>
     <string name="perms_location_whyN">Kung papayagan, awtomatikong lalabas ang panahon at ang pagsikat at paglubog ng araw kung nasaan ka. Kung hindi, pipiliin mo ang lugar nang mano-mano.</string>

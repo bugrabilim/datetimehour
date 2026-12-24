@@ -4044,11 +4044,11 @@
     <string name="perms_status_on">Açıq</string>
     <string name="perms_status_off">Bağlı</string>
     <string name="perms_status_ask">Soruşulmayıb</string>
-    <string name="perms_note">Hər icazə yalnız o funksiyadan ilk dəfə istifadə edəndə soruşulur. İcazəni bağlamaq və ya açmaq üçün sətrinə toxunun; telefonunuzun parametrləri açılır.</string>
+    <string name="perms_note">Hər icazə o funksiyanın səhifəsinə ilk dəfə girəndə soruşulur. İcazəni bağlamaq və ya açmaq üçün sətrinə toxunun; telefonunuzun parametrləri açılır.</string>
     <string name="perms_open">Telefon parametrlərini aç</string>
     <string name="perms_notUsed_title">Heç istəmədiyimiz icazələr</string>
-    <string name="perms_notUsed_ios">Kontaktlarınız, foto arxiviniz, reklam identifikatorunuz (izləmə), Bluetooth və arxa planda məkan. Foto seçəndə tətbiqə yalnız seçdiyiniz foto gəlir.</string>
-    <string name="perms_notUsed_android">Kontaktlarınız, foto arxiviniz, reklam identifikatorunuz, kamera və Bluetooth. Foto seçəndə və kod oxudanda telefonun öz seçicisi işlədilir; tətbiqə yalnız seçdiyiniz gəlir.</string>
+    <string name="perms_notUsed_ios">Kontaktlarınız, foto arxiviniz, reklam identifikatorunuz (izləmə), kamera, Bluetooth və arxa planda məkan. Foto seçəndə tətbiqə yalnız seçdiyiniz foto gəlir.</string>
+    <string name="perms_notUsed_android">Kontaktlarınız, foto arxiviniz, reklam identifikatorunuz, kamera və Bluetooth. Foto seçəndə telefonun öz seçicisi işlədilir; tətbiqə yalnız seçdiyiniz gəlir.</string>
     <string name="perms_location_title">Məkan</string>
     <string name="perms_location_why">İcazə versəniz, olduğunuz yerin vaxtları və havası özü gəlir, seçməklə məşğul olmazsınız. Verməsəniz, vilayəti və ya rayonu əl ilə seçərsiniz.</string>
     <string name="perms_location_whyN">İcazə versəniz, olduğunuz yerin havası, gün çıxması və batması özü gəlir, seçməklə məşğul olmazsınız. Verməsəniz, yeri əl ilə seçərsiniz.</string>

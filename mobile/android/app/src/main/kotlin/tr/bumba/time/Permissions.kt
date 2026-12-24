@@ -137,3 +137,76 @@ private fun PermissionRow(id: String, icon: String, on: Boolean, onClick: () -> 
         )
     }
 }
+
+/**
+ * Sayfaya ilk girişte izinler (24 Aralık 2026, patronun kararı, soru 114): sayfa ilk açılınca o sayfanın özelliklerinin izinleri,
+ * verilmemişse sırayla, her biri önce tek cümlelik açıklamayla (standart) sorulur. Sayfa başına bir kez (`perm.page.<sayfa>`);
+ * sonra yalnız Ayarlar › İzinler'den. Telefonun ayar ekranını açan izinlerde (tam zamanlı alarm, tam ekran, diğer uygulamaların
+ * üstünde, kullanım erişimi, Rahatsız Etmeyin) "İzin ver" o ekranı açar. iOS'taki PageGate ile aynı sayfa ve kimlikler.
+ * Sayfalar: Alarm (tam zamanlı alarm, tam ekran, mikrofon), Takvim (takvim), Zamanlayıcı (Sağlık), Pomodoro (kullanım erişimi,
+ * diğer uygulamaların üstünde), Saat görünümü (diğer uygulamaların üstünde), Vakitler (Rahatsız Etmeyin).
+ */
+object PageGate {
+    const val PREFIX = "perm.page."
+    /** Robolectric ekran görüntülerinde sorulmaz */
+    val disabled: Boolean get() = Build.FINGERPRINT == "robolectric"
+}
+
+@Composable
+fun PageGate(page: String, ids: List<String>) {
+    if (PageGate.disabled) return
+    val context = LocalContext.current
+    val key = PageGate.PREFIX + page
+    var queue by remember {
+        val items = AppPermissions.items().associateBy { it.id }
+        val first = !Prefs.store.getBoolean(key, false)
+        if (first) Prefs.store.edit().putBoolean(key, true).apply()
+        mutableStateOf(if (!first) emptyList() else ids.filter { id ->
+            val it = items[id] ?: return@filter false
+            if (id == "health" && !HealthLog.available(context)) return@filter false
+            !runCatching { it.granted(context) }.getOrDefault(true)
+        })
+    }
+    val current = queue.firstOrNull() ?: return
+    fun next() { queue = queue.drop(1) }
+    val runtime = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions()) {
+        DeviceCalendar.reload(context)
+        next()
+    }
+    val health = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.health.connect.client.PermissionController.createRequestPermissionResultContract()) { got ->
+        if (got.containsAll(HealthLog.PERMS)) HealthLog.setEnabled(true)
+        next()
+    }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = { next() },
+        icon = { DuoChip(AppPermissions.items().first { it.id == current }.icon, Theme.c.sage, box = 72.dp, glyph = 40.dp) },
+        title = { Text(L("perms.$current.title"), textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth()) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(Onboarding.permWhy(current), textAlign = androidx.compose.ui.text.style.TextAlign.Center, color = Theme.c.text,
+                    modifier = Modifier.fillMaxWidth())
+                Text(L("onboard.trust.later"), textAlign = androidx.compose.ui.text.style.TextAlign.Center, color = Theme.c.muted,
+                    fontSize = 13.sp, modifier = Modifier.fillMaxWidth())
+            }
+        },
+        confirmButton = {
+            RoundButton(L("perm.allow"), true, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                when (current) {
+                    "calendar" -> runCatching { runtime.launch(DeviceCalendar.permissions) }.onFailure { next() }
+                    "mic" -> runCatching { runtime.launch(arrayOf(Manifest.permission.RECORD_AUDIO)) }.onFailure { next() }
+                    "health" -> runCatching { health.launch(HealthLog.PERMS) }.onFailure { next() }
+                    else -> { AppPermissions.items().firstOrNull { it.id == current }?.let { AppPermissions.open(context, it) }; next() }
+                }
+            }
+        },
+        dismissButton = {
+            androidx.compose.material3.TextButton(onClick = { next() }, modifier = Modifier.fillMaxWidth()) {
+                Text(L("perm.notNow"), color = Theme.c.muted)
+            }
+        },
+        containerColor = Theme.c.surface,
+        titleContentColor = Theme.c.text,
+    )
+}

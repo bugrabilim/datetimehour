@@ -87,8 +87,6 @@ dependencies {
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.runtime.compose)
-    implementation(libs.code.scanner)
-    implementation(libs.image.labeling)
     implementation(libs.play.location)
     implementation(libs.play.wearable)
     implementation(libs.health.connect)

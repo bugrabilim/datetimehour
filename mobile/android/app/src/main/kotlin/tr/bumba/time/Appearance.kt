@@ -207,6 +207,8 @@ fun PhotoBackground(img: ImageBitmap, modifier: Modifier = Modifier) {
 /** Ayarlar › Saat görünümü: yazı tipi (canlı örnek) ve tam ekran fotoğrafı */
 @Composable
 fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
+    // İzinler sayfaya ilk girişte (24 Aralık 2026, patronun kararı, soru 114)
+    PageGate("look", listOf("overlay"))
     val context = LocalContext.current
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null && FullscreenPhoto.save(context, uri)) Prefs.saveFsBg(FullscreenBackground.PHOTO.id)

@@ -66,6 +66,8 @@ import java.time.temporal.ChronoUnit
  */
 @Composable
 fun CalendarScreen() {
+    // İzinler sayfaya ilk girişte (24 Aralık 2026, patronun kararı, soru 114)
+    PageGate("calendar", listOf("calendar"))
     val context = LocalContext.current
     val today = LocalDate.now()
     var ym by rememberSaveable { mutableStateOf(YearMonth.from(today).toString()) }

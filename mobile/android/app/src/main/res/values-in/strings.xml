@@ -4044,11 +4044,11 @@
     <string name="perms_status_on">Aktif</string>
     <string name="perms_status_off">Mati</string>
     <string name="perms_status_ask">Belum diminta</string>
-    <string name="perms_note">Setiap izin hanya diminta saat Anda pertama kali memakai fiturnya. Untuk mematikan atau menyalakan, ketuk barisnya; pengaturan ponsel akan terbuka.</string>
+    <string name="perms_note">Setiap izin diminta saat Anda pertama kali membuka halaman fiturnya. Untuk mematikan atau menyalakan, ketuk barisnya; pengaturan ponsel akan terbuka.</string>
     <string name="perms_open">Buka pengaturan ponsel</string>
     <string name="perms_notUsed_title">Izin yang tidak pernah kami minta</string>
-    <string name="perms_notUsed_ios">Kontak, galeri foto, ID iklan (pelacakan), Bluetooth, dan lokasi di latar belakang. Saat memilih foto, hanya foto itu yang sampai ke aplikasi.</string>
-    <string name="perms_notUsed_android">Kontak, galeri foto, ID iklan, kamera, dan Bluetooth. Foto dan kode lewat pemilih dan pemindai bawaan ponsel; hanya yang Anda pilih yang sampai ke aplikasi.</string>
+    <string name="perms_notUsed_ios">Kontak, galeri foto, ID iklan (pelacakan), kamera, Bluetooth, dan lokasi di latar belakang. Saat memilih foto, hanya foto itu yang sampai ke aplikasi.</string>
+    <string name="perms_notUsed_android">Kontak, galeri foto, ID iklan, kamera, dan Bluetooth. Foto lewat pemilih bawaan ponsel; hanya yang Anda pilih yang sampai ke aplikasi.</string>
     <string name="perms_location_title">Lokasi</string>
     <string name="perms_location_why">Jika diizinkan, jadwal salat dan cuaca untuk tempat Anda muncul otomatis, tanpa perlu memilih. Jika tidak, Anda memilih provinsi atau distrik secara manual.</string>
     <string name="perms_location_whyN">Jika diizinkan, cuaca serta waktu matahari terbit dan terbenam untuk tempat Anda muncul otomatis, tanpa perlu memilih. Jika tidak, Anda memilih tempat secara manual.</string>

@@ -58,6 +58,8 @@ import java.time.YearMonth
  */
 @Composable
 fun PrayerScreen() {
+    // İzinler sayfaya ilk girişte (24 Aralık 2026, patronun kararı, soru 114)
+    PageGate("prayer", listOf("dnd"))
     var page by rememberSaveable { mutableStateOf<String?>(null) }
     val place = AppPlace.current()
     val ramadan = Imsakiye.nextRamadan(place.today())

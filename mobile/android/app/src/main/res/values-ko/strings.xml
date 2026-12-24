@@ -4044,11 +4044,11 @@
     <string name="perms_status_on">켜짐</string>
     <string name="perms_status_off">꺼짐</string>
     <string name="perms_status_ask">요청 안 함</string>
-    <string name="perms_note">권한은 그 기능을 처음 쓸 때만 요청해요. 끄거나 켜려면 해당 줄을 누르세요. 휴대폰 설정이 열려요.</string>
+    <string name="perms_note">권한은 그 기능의 화면을 처음 열 때 요청해요. 끄거나 켜려면 해당 줄을 누르세요. 휴대폰 설정이 열려요.</string>
     <string name="perms_open">휴대폰 설정 열기</string>
     <string name="perms_notUsed_title">절대 요청하지 않는 권한</string>
-    <string name="perms_notUsed_ios">연락처, 사진 보관함, 광고 ID(추적), 블루투스, 백그라운드 위치. 사진을 고를 때도 고른 사진만 앱에 전달돼요.</string>
-    <string name="perms_notUsed_android">연락처, 사진 보관함, 광고 ID, 카메라, 블루투스. 사진과 코드는 휴대폰 기본 선택기와 스캐너를 거쳐, 고른 것만 앱에 전달돼요.</string>
+    <string name="perms_notUsed_ios">연락처, 사진 보관함, 광고 ID(추적), 카메라, 블루투스, 백그라운드 위치. 사진을 고를 때도 고른 사진만 앱에 전달돼요.</string>
+    <string name="perms_notUsed_android">연락처, 사진 보관함, 광고 ID, 카메라, 블루투스. 사진은 휴대폰 기본 선택기를 거쳐, 고른 것만 앱에 전달돼요.</string>
     <string name="perms_location_title">위치</string>
     <string name="perms_location_why">허용하면 지금 있는 곳의 기도 시간과 날씨가 자동으로 나와요. 허용하지 않으면 도시를 직접 고르면 돼요.</string>
     <string name="perms_location_whyN">허용하면 지금 있는 곳의 날씨와 일출·일몰이 자동으로 나와요. 허용하지 않으면 장소를 직접 고르면 돼요.</string>

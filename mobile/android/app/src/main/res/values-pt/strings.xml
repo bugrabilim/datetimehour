@@ -4044,11 +4044,11 @@
     <string name="perms_status_on">Ativada</string>
     <string name="perms_status_off">Desativada</string>
     <string name="perms_status_ask">Não solicitada</string>
-    <string name="perms_note">Cada permissão só é pedida quando você usa o recurso pela primeira vez. Para desativar ou ativar uma permissão, toque na linha dela; os ajustes do celular se abrem.</string>
+    <string name="perms_note">Cada permissão é pedida na primeira vez que você abre a página do recurso. Para desativar ou ativar uma permissão, toque na linha dela; os ajustes do celular se abrem.</string>
     <string name="perms_open">Abrir ajustes do celular</string>
     <string name="perms_notUsed_title">Permissões que nunca pedimos</string>
-    <string name="perms_notUsed_ios">Seus contatos, sua fototeca, o identificador de anúncios (rastreamento), o Bluetooth e a localização em segundo plano. Ao escolher uma foto, só ela chega ao app.</string>
-    <string name="perms_notUsed_android">Seus contatos, sua galeria, o identificador de anúncios, a câmera e o Bluetooth. Fotos e códigos passam pelo seletor e pelo leitor do próprio celular; só o que você escolhe chega ao app.</string>
+    <string name="perms_notUsed_ios">Seus contatos, sua fototeca, o identificador de anúncios (rastreamento), a câmera, o Bluetooth e a localização em segundo plano. Ao escolher uma foto, só ela chega ao app.</string>
+    <string name="perms_notUsed_android">Seus contatos, sua galeria, o identificador de anúncios, a câmera e o Bluetooth. As fotos passam pelo seletor do próprio celular; só o que você escolhe chega ao app.</string>
     <string name="perms_location_title">Localização</string>
     <string name="perms_location_why">Se permitir, os horários de oração e o clima de onde você está chegam sozinhos, sem você precisar escolher. Se não, você escolhe a província ou o distrito manualmente.</string>
     <string name="perms_location_whyN">Se permitir, o clima e os horários do nascer e do pôr do sol de onde você está chegam sozinhos, sem você precisar escolher. Se não, você escolhe o lugar manualmente.</string>

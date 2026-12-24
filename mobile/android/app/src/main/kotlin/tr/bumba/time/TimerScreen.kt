@@ -62,6 +62,8 @@ import java.time.temporal.ChronoUnit
 /** Zamanlayıcılar (birden çok, adlı), aralık (HIIT) antrenmanı ve tarihe geri sayım (iOS'taki TimerView) */
 @Composable
 fun TimerScreen() {
+    // İzinler sayfaya ilk girişte (24 Aralık 2026, patronun kararı, soru 114)
+    PageGate("timer", listOf("health"))
     // Aralık antrenmanı sürüyorsa (bildirimden açılınca da) o sekme açılır
     var mode by rememberSaveable { mutableIntStateOf(if (ToolState.long("hiit.start") > 0) 1 else 0) }
     Column(Modifier.fillMaxSize()) {

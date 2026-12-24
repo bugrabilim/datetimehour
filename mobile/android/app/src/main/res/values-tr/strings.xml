@@ -4044,11 +4044,11 @@
     <string name="perms_status_on">Açık</string>
     <string name="perms_status_off">Kapalı</string>
     <string name="perms_status_ask">Sorulmadı</string>
-    <string name="perms_note">Her izin yalnız o özelliği ilk kullandığınızda sorulur. Bir izni kapatmak ya da açmak için satırına dokunun; telefonunuzun ayarları açılır.</string>
+    <string name="perms_note">Her izin, o özelliğin sayfasına ilk girdiğinizde sorulur. Bir izni kapatmak ya da açmak için satırına dokunun; telefonunuzun ayarları açılır.</string>
     <string name="perms_open">Telefon ayarlarını aç</string>
     <string name="perms_notUsed_title">Hiç istemediğimiz izinler</string>
-    <string name="perms_notUsed_ios">Kişileriniz, fotoğraf arşiviniz, reklam kimliğiniz (takip), Bluetooth ve arka planda konum. Fotoğraf seçerken yalnız seçtiğiniz fotoğraf uygulamaya gelir.</string>
-    <string name="perms_notUsed_android">Kişileriniz, fotoğraf arşiviniz, reklam kimliğiniz, kamera ve Bluetooth. Fotoğraf seçerken ve kod okuturken telefonun kendi seçicisi kullanılır; yalnız seçtiğiniz uygulamaya gelir.</string>
+    <string name="perms_notUsed_ios">Kişileriniz, fotoğraf arşiviniz, reklam kimliğiniz (takip), kamera, Bluetooth ve arka planda konum. Fotoğraf seçerken yalnız seçtiğiniz fotoğraf uygulamaya gelir.</string>
+    <string name="perms_notUsed_android">Kişileriniz, fotoğraf arşiviniz, reklam kimliğiniz, kamera ve Bluetooth. Fotoğraf seçerken telefonun kendi seçicisi kullanılır; yalnız seçtiğiniz uygulamaya gelir.</string>
     <string name="perms_location_title">Konum</string>
     <string name="perms_location_why">İzin verirseniz bulunduğunuz yerin vakitleri ve havası kendiliğinden gelir, seçmekle uğraşmazsınız. Vermezseniz il ya da ilçeyi elle seçersiniz.</string>
     <string name="perms_location_whyN">İzin verirseniz bulunduğunuz yerin havası, gün doğumu ve batımı kendiliğinden gelir, seçmekle uğraşmazsınız. Vermezseniz yeri elle seçersiniz.</string>
