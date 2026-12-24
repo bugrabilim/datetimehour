@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.semantics.invisibleToUser
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -333,6 +334,8 @@ fun OnboardingScreen(startPage: Int = Onboarding.startPage, onDone: () -> Unit) 
                 pid == "summary" -> SummaryPage()
                 pid == "tip:swipe" -> TipPage("onboard.swipe") { SwipeArt() }
                 pid == "tip:full" -> TipPage("onboard.full") { FullscreenArt() }
+                pid == "tour:weather" -> ArtPage("onboard.tour.weather") { WeatherArt() }
+                pid == "tour:prayer" -> ArtPage("onboard.tour.prayer") { PrayerArt() }
                 pid.startsWith("tour:") -> TourPage(pid.removePrefix("tour:"))
                 else -> TipPage("onboard.all") { AllArt() }
             }
@@ -346,9 +349,9 @@ fun OnboardingScreen(startPage: Int = Onboarding.startPage, onDone: () -> Unit) 
             }
         }
         val bottom = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp)
-        // Tek düğme (24 Aralık 2026, patronun isteği): söz sayfasında "Hemen başla", sonra "Sonraki", sonda "Başla".
+        // Tek düğme (24 Aralık 2026, patronun isteği): "Sonraki", sonda "Başla".
         // Bilgi sayfasından çıkarken bildirim izni, hava sayfasından çıkarken konum izni istenir.
-        val label = when { id == "promise" -> "onboard.startNow"; page == last -> "onboard.start"; else -> "onboard.next" }
+        val label = if (page == last) "onboard.start" else "onboard.next"
         RoundButton(L(label), true, bottom.heightIn(min = 52.dp)) {
             when (id) {
                 "info" -> askNotifyNow()
@@ -367,9 +370,7 @@ private fun InfoPage() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically),
     ) {
-        Box(Modifier.semantics { invisibleToUser() }) {
-            IconCluster(listOf("alarm", "sun_cloud", if (Onboarding.prayerShown) "mosque" else "moon"))
-        }
+        Box(Modifier.semantics { invisibleToUser() }) { Ltr { NotifyArt() } }
         Text(L("onboard.info.title"), color = Theme.c.text, fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         Text(Onboarding.neutral("onboard.info.text"), color = Theme.c.muted, fontSize = 16.sp, lineHeight = 23.sp, textAlign = TextAlign.Center)
         Text(L("onboard.trust.later"), color = Theme.c.muted, fontSize = 13.sp, lineHeight = 18.sp, textAlign = TextAlign.Center)
@@ -648,10 +649,11 @@ private fun IconCluster(icons: List<String>) {
 
 /** Telefon çerçevesi: yuvarlak köşeli ekran, üstte çentik */
 @Composable
-private fun PhoneFrame(modifier: Modifier = Modifier, screen: Color = Theme.c.surface, content: @Composable BoxScope.() -> Unit) {
+private fun PhoneFrame(modifier: Modifier = Modifier, screen: Color = Theme.c.surface, w: androidx.compose.ui.unit.Dp = 150.dp,
+    h: androidx.compose.ui.unit.Dp = 280.dp, content: @Composable BoxScope.() -> Unit) {
     val shape = RoundedCornerShape(28.dp)
     Box(
-        modifier.size(150.dp, 280.dp).background(screen, shape).border(5.dp, Theme.c.text.copy(alpha = 0.82f), shape)
+        modifier.size(w, h).background(screen, shape).border(5.dp, Theme.c.text.copy(alpha = 0.82f), shape)
             .padding(5.dp).clip(RoundedCornerShape(23.dp)),
     ) {
         content()
@@ -746,6 +748,149 @@ private fun AllArt() {
             DuoIcon("sun_cloud", 15.dp, c.muted)
             Box(Modifier.background(c.accent.copy(alpha = 0.12f + 0.2f * k), RoundedCornerShape(50)).padding(horizontal = 7.dp, vertical = 3.dp)) {
                 DuoIcon("grid", 15.dp, c.accent)
+            }
+        }
+    }
+}
+
+
+/* ---- Tanıtım çizimleri (24 Aralık 2026, patronun isteği: emoji simgeler yerine telefon ekranı çizimleri). Yazı yerine soluk
+ * çizgiler, yalnız saat ve dereceler rakamla: her dilde aynı görünür. ---- */
+
+/** Çizim + başlık + açıklama (anahtarlar `<key>.title`, `<key>.text`) */
+@Composable
+private fun ArtPage(key: String, art: @Composable () -> Unit) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 28.dp, vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically),
+    ) {
+        Box(Modifier.semantics { invisibleToUser() }) { Ltr { art() } }
+        Text(L("$key.title"), color = Theme.c.text, fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Text(L("$key.text"), color = Theme.c.muted, fontSize = 16.sp, lineHeight = 23.sp, textAlign = TextAlign.Center)
+    }
+}
+
+/** Soluk yazı çizgisi */
+@Composable
+private fun Skel(width: androidx.compose.ui.unit.Dp, alpha: Float = 0.16f, h: androidx.compose.ui.unit.Dp = 6.dp, color: Color = Theme.c.text) {
+    Box(Modifier.size(width, h).background(color.copy(alpha = alpha), RoundedCornerShape(50)))
+}
+
+
+/** Kilit ekranı: saat, iki bildirim (hava ve vakit/alarm) ve konum işareti; bildirimler sırayla belirir */
+@Composable
+private fun NotifyArt() {
+    val k = loopPhase(3600)
+    val night = Brush.verticalGradient(listOf(rgb(0xFF2A3350), rgb(0xFF4A3E62), rgb(0xFF8A5A5E)))
+    PhoneFrame(w = 196.dp, h = 300.dp, screen = rgb(0xFF2A3350)) {
+        Box(Modifier.fillMaxSize().background(night))
+        Column(Modifier.fillMaxSize().padding(top = 30.dp, start = 12.dp, end = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Skel(54.dp, 0.45f, 5.dp, Color.White)
+            Text("07:30", color = Color.White, fontSize = 40.sp, fontWeight = FontWeight.Light, style = Tnum, modifier = Modifier.padding(top = 2.dp))
+            Spacer(Modifier.height(14.dp))
+            NotifCard("sun_cloud", Theme.c.sky, "18°", Modifier.graphicsLayer { alpha = 1f })
+            Spacer(Modifier.height(8.dp))
+            val prayer = Onboarding.prayerShown
+            NotifCard(if (prayer) "mosque" else "alarm", if (prayer) Theme.c.gold else Theme.c.terra, if (prayer) "12:58" else "07:30",
+                Modifier.graphicsLayer { alpha = 0.25f + 0.75f * k; translationY = (1 - k) * 24f })
+        }
+        // Konum işareti: sağ altta, halkası nabız gibi
+        Box(Modifier.align(Alignment.BottomEnd).padding(14.dp).size(46.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.size((30 + 16 * k).dp).background(Theme.c.accent.copy(alpha = 0.35f * (1 - k)), CircleShape))
+            Box(Modifier.size(32.dp).background(Color.White, CircleShape), contentAlignment = Alignment.Center) {
+                DuoIcon("pin", 20.dp, Theme.c.accent)
+            }
+        }
+    }
+}
+
+@Composable
+private fun NotifCard(icon: String, color: Color, value: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier.fillMaxWidth().background(Color.White.copy(alpha = 0.92f), RoundedCornerShape(14.dp)).padding(8.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Box(Modifier.size(30.dp).background(color.copy(alpha = 0.18f), RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
+            DuoIcon(icon, 19.dp, color)
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Skel(52.dp, 0.55f, 5.dp, rgb(0xFF2B2520))
+            Skel(80.dp, 0.22f, 5.dp, rgb(0xFF2B2520))
+        }
+        Text(value, color = rgb(0xFF2B2520), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, style = Tnum)
+    }
+}
+
+/** Hava ekranı: gökyüzü zeminli üst kart (simge, derece), saatlik şerit, günlük aralık çubukları */
+@Composable
+private fun WeatherArt() {
+    val k = loopPhase(4000)
+    val sky = Brush.verticalGradient(listOf(rgb(0xFF6FA8DC), rgb(0xFFA9CBEA)))
+    PhoneFrame(w = 196.dp, h = 300.dp) {
+        Column(Modifier.fillMaxSize().padding(top = 26.dp, start = 10.dp, end = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.fillMaxWidth().height(96.dp).background(sky, RoundedCornerShape(16.dp)).padding(10.dp)) {
+                Column {
+                    Skel(46.dp, 0.6f, 5.dp, Color.White)
+                    Text("18°", color = Color.White, fontSize = 38.sp, fontWeight = FontWeight.Light, style = Tnum)
+                    Skel(64.dp, 0.5f, 5.dp, Color.White)
+                }
+                Box(Modifier.align(Alignment.TopEnd).offset(x = (-4 + 6 * k).dp, y = 6.dp)) { DuoIcon("sun_cloud", 46.dp, Color.White) }
+            }
+            Row(Modifier.fillMaxWidth().paper(Theme.c.surface2, 14).padding(vertical = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+                listOf("sun" to "19°", "sun_cloud" to "20°", "cloud" to "18°", "sun_rain" to "16°", "moon" to "14°").forEach { (ic, t) ->
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        DuoIcon(ic, 16.dp, if (ic == "moon") Theme.c.dusk else Theme.c.sky)
+                        Text(t, color = Theme.c.text, fontSize = 10.sp, style = Tnum)
+                    }
+                }
+            }
+            Column(Modifier.fillMaxWidth().paper(Theme.c.surface2, 14).padding(horizontal = 10.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                listOf(0.15f to 0.75f, 0.3f to 0.9f, 0.05f to 0.6f, 0.2f to 0.8f).forEachIndexed { i, (a, b) ->
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Skel(18.dp, 0.3f, 5.dp)
+                        DuoIcon(listOf("sun", "sun_cloud", "rain", "sun_small_cloud")[i], 13.dp, Theme.c.sky)
+                        BoxWithConstraints(Modifier.weight(1f).height(5.dp).background(Theme.c.text.copy(alpha = 0.08f), RoundedCornerShape(50))) {
+                            Box(Modifier.offset(x = maxWidth * a).size(maxWidth * (b - a), 5.dp)
+                                .background(Brush.horizontalGradient(listOf(Theme.c.sky, Theme.c.terra)), RoundedCornerShape(50)))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Vakitler ekranı: akşam gökyüzü zeminli geri sayım kartı ve altı vakit satırı (sıradaki vurgulu) */
+@Composable
+private fun PrayerArt() {
+    val k = loopPhase(3000)
+    val dusk = Brush.verticalGradient(listOf(rgb(0xFFE9A86B), rgb(0xFFC9707A), rgb(0xFF6E5A8E)))
+    val rows = listOf("dawn" to "05:42", "sunrise" to "07:10", "noon" to "12:58", "afternoon" to "15:46", "sunset" to "18:12", "night" to "19:36")
+    PhoneFrame(w = 196.dp, h = 300.dp) {
+        Column(Modifier.fillMaxSize().padding(top = 26.dp, start = 10.dp, end = 10.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            Box(Modifier.fillMaxWidth().height(78.dp).background(dusk, RoundedCornerShape(16.dp)).padding(10.dp)) {
+                Column {
+                    Skel(70.dp, 0.65f, 5.dp, Color.White)
+                    Text("01:24:" + String.format(java.util.Locale.ROOT, "%02d", (10 - (k * 3).toInt()).coerceAtLeast(0)),
+                        color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Light, style = Tnum)
+                }
+                Box(Modifier.align(Alignment.BottomEnd)) { DuoIcon("mosque", 30.dp, Color.White) }
+            }
+            Column(Modifier.fillMaxWidth().paper(Theme.c.surface2, 14).padding(horizontal = 8.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                rows.forEachIndexed { i, (ic, t) ->
+                    val next = i == 4
+                    Row(
+                        Modifier.fillMaxWidth().background(if (next) Theme.c.accent.copy(alpha = 0.14f) else Color.Transparent, RoundedCornerShape(8.dp))
+                            .padding(horizontal = 6.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    ) {
+                        DuoIcon(ic, 15.dp, if (next) Theme.c.accent else Theme.c.gold)
+                        Box(Modifier.weight(1f)) { Skel(if (i % 2 == 0) 44.dp else 36.dp, if (next) 0.45f else 0.22f, 5.dp) }
+                        Text(t, color = if (next) Theme.c.accent else Theme.c.text, fontSize = 11.sp,
+                            fontWeight = if (next) FontWeight.Bold else FontWeight.Normal, style = Tnum)
+                    }
+                }
             }
         }
     }
