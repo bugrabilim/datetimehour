@@ -50441,5 +50441,26 @@
     "pt": "Adicionar à barra inferior",
     "hi": "नीचे की पट्टी में जोड़ें",
     "bn": "নিচের বারে যোগ করুন"
+  },
+  "bar.remove": {
+    "tr": "Alt çubuktan kaldır",
+    "en": "Remove from the tab bar",
+    "de": "Aus der Leiste entfernen",
+    "az": "Alt paneldən çıxar",
+    "ar": "إزالة من الشريط السفلي",
+    "id": "Hapus dari bilah bawah",
+    "ur": "نیچے کی پٹی سے ہٹائیں",
+    "fa": "حذف از نوار پایین",
+    "fr": "Retirer de la barre",
+    "ru": "Убрать с нижней панели",
+    "ja": "下のバーから外す",
+    "ko": "하단 바에서 제거",
+    "zh": "从底部栏移除",
+    "fil": "Alisin sa ibabang bar",
+    "th": "นำออกจากแถบด้านล่าง",
+    "es": "Quitar de la barra inferior",
+    "pt": "Remover da barra inferior",
+    "hi": "नीचे की पट्टी से हटाएँ",
+    "bn": "নিচের বার থেকে সরান"
   }
 }

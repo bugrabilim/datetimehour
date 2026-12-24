@@ -62,6 +62,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.foundation.border
@@ -286,7 +287,7 @@ fun Root(start: Int) {
         }
         // Yalnız Saat açıksa bar yok
         if (!landscape && tabs.size > 1) {
-            TabBar(tabs, tab) { t ->
+            TabBar(tabs, tab, toolsRoute, onTool = { r -> Nav.tab = Tab.TOOLS; Nav.toolsRoute = r }) { t ->
                 if (t == tab && t == Tab.TOOLS) Nav.toolsRoute = null
                 Nav.tab = t
             }
@@ -297,43 +298,70 @@ fun Root(start: Int) {
     }
 }
 
+/** Çubuktaki araç kısayolunun adı ve simgesi */
+private fun barToolLabel(r: String) = L(when (r) { "sleep" -> "sleep.title"; "greet" -> "greet.title"; else -> "greet.titleN" })
+private fun barToolIcon(r: String) = when (r) { "sleep" -> "bed"; "greet" -> "love_letter"; else -> "party" }
+
 @Composable
-private fun TabBar(tabs: List<Tab>, selected: Tab, onSelect: (Tab) -> Unit) {
+private fun TabBar(tabs: List<Tab>, selected: Tab, route: String?, onTool: (String) -> Unit, onSelect: (Tab) -> Unit) {
     Column(Modifier.fillMaxWidth().background(Theme.c.surface).navigationBarsPadding()) {
         HorizontalDivider(color = Theme.c.border.copy(alpha = 0.6f))
         Row(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically) {
-            for ((i, t) in tabs.withIndex()) {
-                // Çubukta boş yer varsa "Tümü"nün önünde "Ekle": basınca çubuğa eklenebilecek bölümler (24 Aralık 2026, patronun isteği)
-                if (t == Tab.TOOLS && Features.bar.size < Features.BAR_MAX) BarAddSlot(onSelect)
-                val on = t == selected
-                val color = if (on) Theme.c.accent else Theme.c.muted
-                Column(
-                    Modifier.weight(1f).clickable { onSelect(t) }.padding(vertical = 2.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    // Seçili sekmede simgenin arkasında ana rengin açık tonunda hap (sitedeki .nav gibi; 2. analiz #95)
-                    Box(
-                        Modifier.size(width = 56.dp, height = 30.dp).clip(RoundedCornerShape(15.dp))
-                            .background(if (on) Theme.c.accentSoft else Color.Transparent),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        // İki tonlu simgeler (8 Kasım 2026, sahibin seçimi "B Karma"); seçili sekme ana renk, diğerleri soluk renk
-                        DuoIcon(LineIconMap.tab(t), 24.dp, color)
-                    }
-                    Text(
-                        Features.label(t), color = color, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        fontWeight = if (on) FontWeight.Medium else FontWeight.Normal,
-                    )
+            for (t in tabs) {
+                if (t == Tab.TOOLS) {
+                    // Araç kısayolları sekmelerden sonra; boş yer varsa "Tümü"nün önünde "Ekle" (24 Aralık 2026, patronun isteği)
+                    for (r in Features.barTools) BarItem(barToolIcon(r), barToolLabel(r), selected == Tab.TOOLS && route == r,
+                        onRemove = { Features.removeBarTool(r) }) { onTool(r) }
+                    if (Features.barRoom > 0) BarAddSlot(onSelect, onTool)
                 }
+                val on = t == selected && !(t == Tab.TOOLS && route in Features.barTools)
+                val removable = t != Tab.CLOCK && t != Tab.TOOLS
+                BarItem(LineIconMap.tab(t), Features.label(t), on, onRemove = if (removable) ({ Features.toggleBar(t) }) else null) { onSelect(t) }
             }
         }
     }
 }
 
-/** Alt çubuktaki "Ekle": çubukta olmayan bölümleri listeler; seçilen açılır, çubuğa girer ve hemen gösterilir */
+/** Çubuktaki tek öğe; uzun basınca (Saat ve Tümü dışında) "Alt çubuktan kaldır" */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
-private fun RowScope.BarAddSlot(onSelect: (Tab) -> Unit) {
+private fun RowScope.BarItem(icon: String, label: String, on: Boolean, onRemove: (() -> Unit)?, onClick: () -> Unit) {
+    var menu by remember { mutableStateOf(false) }
+    val color = if (on) Theme.c.accent else Theme.c.muted
+    Box(Modifier.weight(1f)) {
+        Column(
+            Modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onRemove?.let { { menu = true } })
+                .padding(vertical = 2.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            // Seçili sekmede simgenin arkasında ana rengin açık tonunda hap (sitedeki .nav gibi; 2. analiz #95)
+            Box(
+                Modifier.size(width = 56.dp, height = 30.dp).clip(RoundedCornerShape(15.dp))
+                    .background(if (on) Theme.c.accentSoft else Color.Transparent),
+                contentAlignment = Alignment.Center,
+            ) {
+                // İki tonlu simgeler (8 Kasım 2026, sahibin seçimi "B Karma"); seçili sekme ana renk, diğerleri soluk renk
+                DuoIcon(icon, 24.dp, color)
+            }
+            Text(
+                label, color = color, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                fontWeight = if (on) FontWeight.Medium else FontWeight.Normal,
+            )
+        }
+        if (onRemove != null) DropdownMenu(menu, onDismissRequest = { menu = false }) {
+            DropdownMenuItem(text = { Text(L("bar.remove"), color = Theme.c.text) }, onClick = { menu = false; onRemove() })
+        }
+    }
+}
+
+/**
+ * Alt çubuktaki "Ekle" (24 Aralık 2026, patronun isteği): çubukta olmayan seçenekleri listeler: Hava, Takvim (çubuktan
+ * çıkarıldıysa), Vakitler, Dünya saatleri, Uyku, Tebrik kartları (Vakitler gösterilmeyen dillerde kutlama kartları).
+ * Seçilen açılır, çubuğa girer ve hemen gösterilir.
+ */
+@Composable
+private fun RowScope.BarAddSlot(onSelect: (Tab) -> Unit, onTool: (String) -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
         Column(Modifier.fillMaxWidth().clickable(onClickLabel = L("bar.addTitle")) { open = true }.padding(vertical = 2.dp),
@@ -347,13 +375,25 @@ private fun RowScope.BarAddSlot(onSelect: (Tab) -> Unit) {
         DropdownMenu(open, onDismissRequest = { open = false }) {
             Text(L("bar.addTitle"), color = Theme.c.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
-            for (t in Features.BAR_OPTIONS.filter { it !in Features.bar }) DropdownMenuItem(
-                text = { Text(L(t.key), color = Theme.c.text, fontSize = 16.sp) },
+            val tabs = listOf(Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.WORLD).filter { it !in Features.bar }
+            for (t in tabs) DropdownMenuItem(
+                // Dünya menüde "Dünya saatleri" (anlaşılsın diye; patronun isteği)
+                text = { Text(L(if (t == Tab.WORLD) "world.h1" else t.key), color = Theme.c.text, fontSize = 16.sp) },
                 leadingIcon = { DuoChip(LineIconMap.tab(t), LineIconMap.tabColor(t)) },
                 onClick = {
                     open = false
                     if (Features.isOn(t)) Features.toggleBar(t) else Features.set(t, true)
                     onSelect(t)
+                },
+            )
+            val greet = if (Onboarding.prayerShown) "greet" else "greetN"
+            for (r in listOf("sleep", greet).filter { it !in Features.barTools }) DropdownMenuItem(
+                text = { Text(barToolLabel(r), color = Theme.c.text, fontSize = 16.sp) },
+                leadingIcon = { DuoChip(barToolIcon(r), if (r == "sleep") Theme.c.dusk else Theme.c.terra) },
+                onClick = {
+                    open = false
+                    Features.addBarTool(r)
+                    onTool(r)
                 },
             )
         }

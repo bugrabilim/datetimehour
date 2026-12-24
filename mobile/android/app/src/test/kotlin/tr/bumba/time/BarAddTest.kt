@@ -39,5 +39,16 @@ class BarAddTest {
         rule.onNodeWithText(L("tab.prayer")).performClick()
         rule.waitForIdle()
         assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.TOOLS), Features.barTabs())
+        // Vakitler çubuktan çıkar, yerine Uyku (araç kısayolu) eklenir
+        Features.toggleBar(Tab.PRAYER)
+        rule.waitForIdle()
+        rule.onNodeWithText(L("bar.add")).performClick()
+        rule.onNodeWithText(L("sleep.title")).performClick()
+        rule.waitForIdle()
+        assertEquals(listOf("sleep"), Features.barTools)
+        assertEquals(Tab.TOOLS, Nav.tab)
+        assertEquals("sleep", Nav.toolsRoute)
+        captureScreenRoboImage("$dir/tr-alt-cubuk-uyku.png")
+        Features.saveBarTools(emptyList())
     }
 }

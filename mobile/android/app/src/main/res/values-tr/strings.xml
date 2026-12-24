@@ -4382,5 +4382,6 @@
     <string name="onboard_info_textN">Bildirimleri ve konumunuzu açarsanız, bulunduğunuz yere göre hava durumu, alarm ve hatırlatma bildirimleri gönderebiliriz.</string>
     <string name="bar_add">Ekle</string>
     <string name="bar_addTitle">Alt çubuğa ekle</string>
+    <string name="bar_remove">Alt çubuktan kaldır</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

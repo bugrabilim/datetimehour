@@ -4382,5 +4382,6 @@
     <string name="onboard_info_textN">अगर आप सूचनाएँ और स्थान चालू करें, तो हम आपकी जगह के हिसाब से मौसम, अलार्म और याद दिलाने वाली सूचनाएँ भेज सकते हैं।</string>
     <string name="bar_add">जोड़ें</string>
     <string name="bar_addTitle">नीचे की पट्टी में जोड़ें</string>
+    <string name="bar_remove">नीचे की पट्टी से हटाएँ</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

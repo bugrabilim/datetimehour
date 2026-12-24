@@ -4382,5 +4382,6 @@
     <string name="onboard_info_textN">Kapag binuksan mo ang mga notification at lokasyon, makakapagpadala kami ng lagay ng panahon, alarm at paalala ayon sa kinaroroonan mo.</string>
     <string name="bar_add">Idagdag</string>
     <string name="bar_addTitle">Idagdag sa ibabang bar</string>
+    <string name="bar_remove">Alisin sa ibabang bar</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

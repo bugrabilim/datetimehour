@@ -4382,5 +4382,6 @@
     <string name="onboard_info_textN">اگر آپ اطلاعات اور مقام آن کریں تو ہم آپ کی جگہ کے مطابق موسم، الارم اور یاد دہانی کی اطلاعات بھیج سکتے ہیں۔</string>
     <string name="bar_add">شامل کریں</string>
     <string name="bar_addTitle">نیچے کی پٹی میں شامل کریں</string>
+    <string name="bar_remove">نیچے کی پٹی سے ہٹائیں</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

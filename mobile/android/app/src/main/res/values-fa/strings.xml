@@ -4382,5 +4382,6 @@
     <string name="onboard_info_textN">اگر اعلان‌ها و موقعیت مکانی را روشن کنید، می‌توانیم بر اساس جایی که هستید اعلان هوا، زنگ هشدار و یادآوری بفرستیم.</string>
     <string name="bar_add">افزودن</string>
     <string name="bar_addTitle">افزودن به نوار پایین</string>
+    <string name="bar_remove">حذف از نوار پایین</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

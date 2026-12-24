@@ -4382,5 +4382,6 @@
     <string name="onboard_info_textN">If you turn on notifications and location, we can send you weather, alarm and reminder notifications for where you are.</string>
     <string name="bar_add">Add</string>
     <string name="bar_addTitle">Add to the tab bar</string>
+    <string name="bar_remove">Remove from the tab bar</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

@@ -4382,5 +4382,6 @@
     <string name="onboard_info_textN">Si vous activez les notifications et la localisation, nous pouvons vous envoyer la météo, des alarmes et des rappels selon l\'endroit où vous êtes.</string>
     <string name="bar_add">Ajouter</string>
     <string name="bar_addTitle">Ajouter à la barre</string>
+    <string name="bar_remove">Retirer de la barre</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

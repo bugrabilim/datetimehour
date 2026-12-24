@@ -58,6 +58,15 @@ object Features {
         private set
     var bar by mutableStateOf(emptyList<Tab>())
         private set
+    /** Alt çubuktaki araç kısayolları (24 Aralık 2026, patronun isteği; "Ekle" menüsünden): Tümü'deki aracın yolu, sekmelerden
+     *  sonra durur; sekmelerle birlikte en çok [BAR_MAX]. Kayıt `features.barTools` (virgülle, iOS ile aynı) */
+    const val TOOLS_KEY = "features.barTools"
+    /** Çubuğa eklenebilen araçlar: uyku ve tebrik/kutlama kartları (Vakitler gösterilmeyen dillerde dini olmayan kutlama kartları) */
+    val TOOL_OPTIONS = listOf("sleep", "greet", "greetN")
+    var barTools by mutableStateOf(emptyList<String>())
+        private set
+    /** Çubukta boş yer */
+    val barRoom: Int get() = BAR_MAX - bar.size - barTools.size
 
     /** "weather", "calendar"… (iOS'taki AppTab.key) */
     fun id(t: Tab) = t.key.removePrefix("tab.")
@@ -81,6 +90,7 @@ object Features {
             sp.edit().putString(BAR_KEY, b.joinToString(",") { id(it) }).apply()
         }
         bar = parseBar(sp.getString(BAR_KEY, "")!!).filter { it in enabled }
+        barTools = sp.getString(TOOLS_KEY, "")!!.split(",").filter { it in TOOL_OPTIONS }.distinct().take(BAR_MAX - bar.size)
         // Yeni kurulum: ilk açılışta kurulum sihirbazı (Onboarding; 2. analiz #4) ve "Gün ışığı" atmosferi (doğal tasarım
         // madde 7; önceki kullanıcının seçimi korunur)
         if (fresh && !sp.contains(Atmosphere.KEY)) sp.edit().putString(Atmosphere.KEY, Atmosphere.DAYLIGHT).apply()
@@ -97,22 +107,34 @@ object Features {
         enabled = v
         Prefs.store.edit().putString(KEY, OPTIONAL.filter { it in v }.joinToString(",") { id(it) }).apply()
         var b = bar.filter { it in v }
-        for (t in BAR_DEFAULT) if (t in added && t !in b && b.size < BAR_MAX) b = b + t
+        for (t in BAR_DEFAULT) if (t in added && t !in b && b.size + barTools.size < BAR_MAX) b = b + t
         saveBar(b)
     }
 
     fun saveBar(list: List<Tab>) {
-        bar = list.filter { it in BAR_OPTIONS }.distinct().take(BAR_MAX)
+        bar = list.filter { it in BAR_OPTIONS }.distinct().take(BAR_MAX - barTools.size)
         Prefs.store.edit().putString(BAR_KEY, bar.joinToString(",") { id(it) }).apply()
     }
 
     /** "Alt çubukta" işareti; çubuk doluysa false döner */
     fun toggleBar(t: Tab): Boolean {
         if (t in bar) { saveBar(bar - t); return true }
-        if (bar.size >= BAR_MAX || t !in BAR_OPTIONS || !isOn(t)) return false
+        if (barRoom <= 0 || t !in BAR_OPTIONS || !isOn(t)) return false
         saveBar(bar + t)
         return true
     }
+
+    /** Araç kısayolunu çubuğa ekler ya da çıkarır */
+    fun saveBarTools(list: List<String>) {
+        barTools = list.filter { it in TOOL_OPTIONS }.distinct().take(BAR_MAX - bar.size)
+        Prefs.store.edit().putString(TOOLS_KEY, barTools.joinToString(",")).apply()
+    }
+    fun addBarTool(route: String): Boolean {
+        if (route in barTools || barRoom <= 0) return false
+        saveBarTools(barTools + route)
+        return true
+    }
+    fun removeBarTool(route: String) = saveBarTools(barTools - route)
 
     fun moveBar(t: Tab, delta: Int) {
         val i = bar.indexOf(t)

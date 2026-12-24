@@ -4382,5 +4382,6 @@
     <string name="onboard_info_textN">Se você ativar as notificações e a localização, podemos enviar avisos de tempo, alarmes e lembretes conforme o lugar onde você está.</string>
     <string name="bar_add">Adicionar</string>
     <string name="bar_addTitle">Adicionar à barra inferior</string>
+    <string name="bar_remove">Remover da barra inferior</string>
     <string name="app_name">Hora e Data</string>
 </resources>

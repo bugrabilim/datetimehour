@@ -4382,5 +4382,6 @@
     <string name="onboard_info_textN">Если вы включите уведомления и геолокацию, мы сможем присылать погоду, будильники и напоминания для вашего места.</string>
     <string name="bar_add">Добавить</string>
     <string name="bar_addTitle">Добавить на нижнюю панель</string>
+    <string name="bar_remove">Убрать с нижней панели</string>
     <string name="app_name">Время и дата</string>
 </resources>

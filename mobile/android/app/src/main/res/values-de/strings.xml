@@ -4382,5 +4382,6 @@
     <string name="onboard_info_textN">Wenn Sie Mitteilungen und Standort erlauben, können wir Ihnen Wetter-, Wecker- und Erinnerungsmitteilungen für Ihren Ort senden.</string>
     <string name="bar_add">Hinzufügen</string>
     <string name="bar_addTitle">Zur Leiste hinzufügen</string>
+    <string name="bar_remove">Aus der Leiste entfernen</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>
