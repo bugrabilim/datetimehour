@@ -4380,5 +4380,7 @@
     <string name="onboard_info_title">Size zamanında haber verelim</string>
     <string name="onboard_info_text">Bildirimleri ve konumunuzu açarsanız, bulunduğunuz yere göre hava durumu, namaz vakitleri ve hatırlatma bildirimleri gönderebiliriz.</string>
     <string name="onboard_info_textN">Bildirimleri ve konumunuzu açarsanız, bulunduğunuz yere göre hava durumu, alarm ve hatırlatma bildirimleri gönderebiliriz.</string>
+    <string name="bar_add">Ekle</string>
+    <string name="bar_addTitle">Alt çubuğa ekle</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

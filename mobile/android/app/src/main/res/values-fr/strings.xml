@@ -4380,5 +4380,7 @@
     <string name="onboard_info_title">Restez informé à temps</string>
     <string name="onboard_info_text">Si vous activez les notifications et la localisation, nous pouvons vous envoyer la météo, les heures de prière et des rappels selon l\'endroit où vous êtes.</string>
     <string name="onboard_info_textN">Si vous activez les notifications et la localisation, nous pouvons vous envoyer la météo, des alarmes et des rappels selon l\'endroit où vous êtes.</string>
+    <string name="bar_add">Ajouter</string>
+    <string name="bar_addTitle">Ajouter à la barre</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

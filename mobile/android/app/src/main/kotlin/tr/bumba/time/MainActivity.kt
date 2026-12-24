@@ -62,6 +62,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
@@ -300,6 +304,8 @@ private fun TabBar(tabs: List<Tab>, selected: Tab, onSelect: (Tab) -> Unit) {
         Row(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically) {
             for ((i, t) in tabs.withIndex()) {
+                // Çubukta boş yer varsa "Tümü"nün önünde "Ekle": basınca çubuğa eklenebilecek bölümler (24 Aralık 2026, patronun isteği)
+                if (t == Tab.TOOLS && Features.bar.size < Features.BAR_MAX) BarAddSlot(onSelect)
                 val on = t == selected
                 val color = if (on) Theme.c.accent else Theme.c.muted
                 Column(
@@ -321,6 +327,35 @@ private fun TabBar(tabs: List<Tab>, selected: Tab, onSelect: (Tab) -> Unit) {
                     )
                 }
             }
+        }
+    }
+}
+
+/** Alt çubuktaki "Ekle": çubukta olmayan bölümleri listeler; seçilen açılır, çubuğa girer ve hemen gösterilir */
+@Composable
+private fun RowScope.BarAddSlot(onSelect: (Tab) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+        Column(Modifier.fillMaxWidth().clickable(onClickLabel = L("bar.addTitle")) { open = true }.padding(vertical = 2.dp),
+            horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.size(width = 56.dp, height = 30.dp).clip(RoundedCornerShape(15.dp))
+                .border(1.5.dp, Theme.c.accent.copy(alpha = 0.6f), RoundedCornerShape(15.dp)), contentAlignment = Alignment.Center) {
+                DuoIcon("plus", 22.dp, Theme.c.accent)
+            }
+            Text(L("bar.add"), color = Theme.c.accent, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        DropdownMenu(open, onDismissRequest = { open = false }) {
+            Text(L("bar.addTitle"), color = Theme.c.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+            for (t in Features.BAR_OPTIONS.filter { it !in Features.bar }) DropdownMenuItem(
+                text = { Text(L(t.key), color = Theme.c.text, fontSize = 16.sp) },
+                leadingIcon = { DuoChip(LineIconMap.tab(t), LineIconMap.tabColor(t)) },
+                onClick = {
+                    open = false
+                    if (Features.isOn(t)) Features.toggleBar(t) else Features.set(t, true)
+                    onSelect(t)
+                },
+            )
         }
     }
 }

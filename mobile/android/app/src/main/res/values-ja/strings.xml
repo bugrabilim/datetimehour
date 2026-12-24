@@ -4380,5 +4380,7 @@
     <string name="onboard_info_title">大切なことを時間どおりにお知らせ</string>
     <string name="onboard_info_text">通知と位置情報をオンにすると、いる場所に合わせて天気、礼拝時刻、リマインダーをお知らせできます。</string>
     <string name="onboard_info_textN">通知と位置情報をオンにすると、いる場所に合わせて天気、アラーム、リマインダーをお知らせできます。</string>
+    <string name="bar_add">追加</string>
+    <string name="bar_addTitle">下のバーに追加</string>
     <string name="app_name">時刻と日付</string>
 </resources>

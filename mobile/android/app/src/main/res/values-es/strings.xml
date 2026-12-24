@@ -4380,5 +4380,7 @@
     <string name="onboard_info_title">Le avisamos a tiempo</string>
     <string name="onboard_info_text">Si activa las notificaciones y la ubicación, podemos enviarle avisos del tiempo, horarios de oración y recordatorios según dónde esté.</string>
     <string name="onboard_info_textN">Si activa las notificaciones y la ubicación, podemos enviarle avisos del tiempo, alarmas y recordatorios según dónde esté.</string>
+    <string name="bar_add">Añadir</string>
+    <string name="bar_addTitle">Añadir a la barra inferior</string>
     <string name="app_name">Hora y Fecha</string>
 </resources>

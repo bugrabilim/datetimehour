@@ -4380,5 +4380,7 @@
     <string name="onboard_info_title">제때 알려 드릴게요</string>
     <string name="onboard_info_text">알림과 위치를 켜면 계신 곳에 맞춰 날씨, 기도 시간, 리마인더 알림을 보내 드릴 수 있어요.</string>
     <string name="onboard_info_textN">알림과 위치를 켜면 계신 곳에 맞춰 날씨, 알람, 리마인더 알림을 보내 드릴 수 있어요.</string>
+    <string name="bar_add">추가</string>
+    <string name="bar_addTitle">하단 바에 추가</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

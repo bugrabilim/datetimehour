@@ -4380,5 +4380,7 @@
     <string name="onboard_info_title">আমরা আপনাকে সময়মতো জানাব</string>
     <string name="onboard_info_text">বিজ্ঞপ্তি ও অবস্থান চালু করলে আপনার জায়গা অনুযায়ী আবহাওয়া, নামাজের সময় ও রিমাইন্ডারের বিজ্ঞপ্তি পাঠাতে পারি।</string>
     <string name="onboard_info_textN">বিজ্ঞপ্তি ও অবস্থান চালু করলে আপনার জায়গা অনুযায়ী আবহাওয়া, অ্যালার্ম ও রিমাইন্ডারের বিজ্ঞপ্তি পাঠাতে পারি।</string>
+    <string name="bar_add">যোগ করুন</string>
+    <string name="bar_addTitle">নিচের বারে যোগ করুন</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

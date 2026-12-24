@@ -4380,5 +4380,7 @@
     <string name="onboard_info_title">Kami kabari tepat waktu</string>
     <string name="onboard_info_text">Jika Anda menyalakan notifikasi dan lokasi, kami bisa mengirim notifikasi cuaca, waktu sholat, dan pengingat sesuai tempat Anda.</string>
     <string name="onboard_info_textN">Jika Anda menyalakan notifikasi dan lokasi, kami bisa mengirim notifikasi cuaca, alarm, dan pengingat sesuai tempat Anda.</string>
+    <string name="bar_add">Tambah</string>
+    <string name="bar_addTitle">Tambah ke bilah bawah</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

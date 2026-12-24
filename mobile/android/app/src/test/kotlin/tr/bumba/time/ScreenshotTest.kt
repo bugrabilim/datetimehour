@@ -272,6 +272,8 @@ class ScreenshotTest {
     @Test fun firstLaunch() = shot("tr-ilk-acilis", Tab.CLOCK, features = emptySet())
 
     /** Kurulumu geçen yeni kullanıcı: Saat, ortada "Kuruluma devam et", sağda Tümü */
+    /** Yeni kurulumdaki alt çubuk: Saat, Hava, Takvim, "Ekle", Tümü (24 Aralık 2026, patronun isteği) */
+    @Test fun barAdd() = shot("tr-alt-cubuk-ekle", Tab.CLOCK, features = setOf(Tab.WEATHER, Tab.CALENDAR, Tab.TOOLS))
     @Test fun twoFeatures() = shot("tr-iki-ozellik", Tab.PRAYER, features = setOf(Tab.PRAYER, Tab.WEATHER))
     @Test fun featuresPage() = tool("tr-ozellikler", "features")
     @Test fun homeItemsEditor() = capture("tr-saat-duzenle") { HomeItemsEditor() }

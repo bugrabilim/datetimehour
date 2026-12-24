@@ -4380,5 +4380,7 @@
     <string name="onboard_info_title">แจ้งเตือนคุณได้ตรงเวลา</string>
     <string name="onboard_info_text">หากเปิดการแจ้งเตือนและตำแหน่ง เราจะส่งการแจ้งเตือนสภาพอากาศ เวลาละหมาด และการเตือนความจำตามที่ที่คุณอยู่ได้</string>
     <string name="onboard_info_textN">หากเปิดการแจ้งเตือนและตำแหน่ง เราจะส่งการแจ้งเตือนสภาพอากาศ นาฬิกาปลุก และการเตือนความจำตามที่ที่คุณอยู่ได้</string>
+    <string name="bar_add">เพิ่ม</string>
+    <string name="bar_addTitle">เพิ่มในแถบด้านล่าง</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

@@ -22,7 +22,12 @@ class OnboardingTest {
         Onboarding.finish()
         assertFalse(Onboarding.pending)
         assertEquals(Onboarding.VERSION, Prefs.store.getInt(Onboarding.SEEN_KEY, 0))
-        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.PRAYER, Tab.CALENDAR, Tab.TOOLS), Features.barTabs())
+        // Çubukta Hava ve Takvim, üçüncü yer "Ekle" düğmesine kalır; Vakitler açık (bildirimleri için) ama çubukta değil
+        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.CALENDAR, Tab.TOOLS), Features.barTabs())
+        assertTrue(Features.isOn(Tab.PRAYER))
+        // "Ekle"den Vakitler seçilince çubuğa girer
+        assertTrue(Features.toggleBar(Tab.PRAYER))
+        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.TOOLS), Features.barTabs())
         // Standart düzenin dışındakiler kapalı ve bildirimi kapalı; Vakitler açık: saatin altında sıradaki vakit
         assertFalse(Features.isOn(Tab.SEASONS))
         assertFalse(Prefs.store.getBoolean("notify.moon", true))

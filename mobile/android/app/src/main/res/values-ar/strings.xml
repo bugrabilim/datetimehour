@@ -4380,5 +4380,7 @@
     <string name="onboard_info_title">دعنا نُعلمك في الوقت المناسب</string>
     <string name="onboard_info_text">إذا فعّلت الإشعارات والموقع، يمكننا أن نرسل إليك إشعارات الطقس ومواقيت الصلاة والتذكيرات حسب مكانك.</string>
     <string name="onboard_info_textN">إذا فعّلت الإشعارات والموقع، يمكننا أن نرسل إليك إشعارات الطقس والمنبّه والتذكيرات حسب مكانك.</string>
+    <string name="bar_add">إضافة</string>
+    <string name="bar_addTitle">إضافة إلى الشريط السفلي</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

@@ -4380,5 +4380,7 @@
     <string name="onboard_info_title">及时提醒您</string>
     <string name="onboard_info_text">开启通知和位置后，我们可以根据您所在的地方发送天气、礼拜时间和提醒通知。</string>
     <string name="onboard_info_textN">开启通知和位置后，我们可以根据您所在的地方发送天气、闹钟和提醒通知。</string>
+    <string name="bar_add">添加</string>
+    <string name="bar_addTitle">添加到底部栏</string>
     <string name="app_name">时间与日期</string>
 </resources>

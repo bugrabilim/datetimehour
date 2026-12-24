@@ -146,8 +146,8 @@ object Onboarding {
         else -> emptyList()
     }
 
-    /** Yeni kurulumda standart düzen (alt çubuğa bu sırayla girer); Vakitler'i başta soran dillerde Vakitler de */
-    val QUICK: List<Tab> get() = if (prayerFirst) listOf(Tab.WEATHER, Tab.PRAYER, Tab.CALENDAR) else listOf(Tab.WEATHER, Tab.CALENDAR, Tab.WORLD)
+    /** Yeni kurulumda açılan bölümler; Vakitler'i başta soran dillerde Vakitler de (bildirimleri için; çubukta değil, Tümü'nde) */
+    val QUICK: List<Tab> get() = if (prayerFirst) listOf(Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER) else listOf(Tab.WEATHER, Tab.CALENDAR)
 
     /**
      * Bitince: yeni kurulumda standart düzen açılır, öbür bölümler ve bildirimleri kapalı başlar; Vakitler açıksa saatin altında
@@ -159,6 +159,8 @@ object Onboarding {
             for (t in ASKABLE) if (t !in QUICK) { Features.set(t, false); for (k in notifyKeys(t)) e.putBoolean(k, false) }
             e.apply()
             for (t in QUICK) Features.set(t, true)
+            // Alt çubukta Hava ve Takvim; üçüncü yer "Ekle" düğmesiyle kişinin seçimine kalır (24 Aralık 2026, patronun isteği)
+            Features.saveBar(listOf(Tab.WEATHER, Tab.CALENDAR))
             if (Features.isOn(Tab.PRAYER) && !Prefs.store.contains("homeItems")) {
                 val layout = HomeLayout(HomeItem.DEFAULT_RAW)
                 layout.enabled += HomeItem.NEXT
