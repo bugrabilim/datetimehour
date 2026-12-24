@@ -1,12 +1,14 @@
 1.1'de neler var
-• İlk açılışta beş kısa soru: uygulama size göre hazırlanır
+• Yeni alt çubuk: saat, hava ve takvim hazır; Ekle düğmesiyle vakitleri, dünya saatlerini, uykuyu ya da tebrik kartlarını ekleyin, her şey Tümü'nde
+• Kısa tanıtım; izinler, o özelliği ilk açtığınızda açıklamasıyla istenir
 • Ayarlar › İzinler: hangi izin ne için, tek dokunuşla kapatın
-• Yeni gezinme: seçtikleriniz alt çubukta, her şey Tümü'nde
-• Kıble pusulası, yakındaki camiler, Kur'an, dualar, Esmaü'l-Hüsna, zikirmatik, namaz ve oruç takibi
+• Kıble pusulası, yakındaki camiler, Kâbe'den canlı yayın, Kur'an, dualar, Esmaü'l-Hüsna, zikirmatik, namaz ve oruç takibi
 • 973 ilçe ve 14 hesap yöntemi
+• Apple Watch'ta saat, hava, alarm ve geri sayım komplikasyonları
+• 22 takvim daha ve 32 ülkenin resmî tatilleri
 • Uyku planı, akıllı alarm ve alarm kapatma görevleri
 • Pomodoro, ders çalışma sayacı ve odakta uygulama engelleme
-• Satranç saati, metronom, konuşan saat ve daha birçok araç
+• Satranç saati, metronom, konuşan saat, fotoğraf için altın saat ve daha birçok araç
 • 25 analog kadran, gece modu ve havaya göre canlanan ekran
-• iPad ve Apple Watch
-• On sekiz dil
+• İsterseniz ücretsiz üyelik: zikir ve hatim halkaları, ortak gruplar
+• iPad desteği ve 19 dil

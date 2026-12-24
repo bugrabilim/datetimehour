@@ -1,39 +1,47 @@
-Saat Tarih; namaz vakitleri, kıble, saat, takvim, hava durumu ve günlük araçları tek, sade bir uygulamada toplar. Ücretsizdir; hesap, reklam ve takip yoktur.
+Saat Tarih; namaz vakitleri, kıble, saat, takvim, hava durumu ve günlük araçları tek, sade bir uygulamada toplar. Tamamen ücretsizdir: reklam yok, ücret yok, üyelik şart değil, takip yok.
 
 NAMAZ VAKİTLERİ VE İBADET
 • 81 il ve 973 ilçe; Diyanet yöntemi ve 13 hesap yöntemi daha, Hanefî ikindi
-• Vakit bildirimi ve ezan sesi, Ramazan imsakiyesi
-• Kıble pusulası ve yakındaki camiler
+• Ezanlı vakit bildirimi, vakitte alarm, Ramazan imsakiyesi
+• Kıble pusulası ve yakındaki camiler, Kâbe'den canlı yayın
 • Kur'an-ı Kerim (Arapça), dualar, Esmaü'l-Hüsna, zikirmatik, namaz ve oruç takibi, zekât hesabı
+• Cuma, Ramazan, bayram ve kandiller için tebrik kartları
 
-SİZE GÖRE HAZIRLANIR
-• İlk açılışta beş kısa soru: vakitler, hava, takvim, dünya saatleri, mevsimler. Alt çubuk yanıtlarınıza göre kendiliğinden kurulur
-• Kullanmadığınız bölüm gizlenir ve bildirim göndermez
+HAZIR GELİR, SİZ EKLERSİNİZ
+• Saat, hava ve takvim ilk açılışta hazır
+• Alt çubuktaki Ekle düğmesiyle vakitleri, dünya saatlerini, uykuyu ya da tebrik kartlarını bir dokunuşla ekleyin
+• Her şey Tümü'nde, aramayla
 
-SAAT
+SAAT VE WIDGET'LAR
 • 21 saat modeli ve 25 analog kadran; tam ekran ve kısık kırmızı gece modu
 • Saatin altına sıradaki vakit, hava, tarih ya da dünya saatlerini ekleyin
-• Ana ekran ve kilit ekranı widget'ları, Apple Watch komplikasyonları
+• Ana ekran ve kilit ekranı widget'ları
+• Apple Watch'ta uygulamayı açmadan saat, hava, sıradaki vakit, alarm ve geri sayım
 
 TAKVİM VE HAVA
 • Resmî tatiller, arifeler, dini ve özel günler; telefonunuzdaki takvimlerle bir arada
 • Hicri takvim ve çevirici, köprü tatil planlayıcı, 32 ülkenin resmî tatilleri
+• İsterseniz 22 takvim daha: Çin, Yahudi, Hindu, Fars ve diğerleri
 • Saatlik ve 10 günlük tahmin, hava kalitesi, havaya göre canlanan ekran
 
 ALARM, UYKU VE ODAK
-• Telefon sessizdeyken de çalan alarm; matematik, sallama, kod okutma gibi kapatma görevleri
+• Telefon sessizdeyken de çalan alarm; matematik, sallama, çömelme, sesli okuma gibi kapatma görevleri
 • Uyku planı, uyku sesleri, akıllı alarm
 • Pomodoro, ders çalışma sayacı, odak sırasında uygulama engelleme
 
 ARAÇLAR
 • Zamanlayıcı, kronometre, aralık antrenmanı, satranç saati, metronom, konuşan saat
 • Dönen dünyayla dünya saatleri, toplantı planlayıcı, saat ve tarih hesaplama
-• Mevsimler, Ay takvimi, tutulmalar, gece gökyüzü, burç hesaplama
-• Cuma, Ramazan, bayram ve kandiller için tebrik kartları
+• Mevsimler, Ay takvimi, tutulmalar, gece gökyüzü, fotoğraf için altın saat
+
+İSTERSENİZ ÜCRETSİZ ÜYELİK
+• Zikir ve hatim halkaları, ailenizle ya da arkadaşlarınızla ortak gruplar
+• Kayıtlarınız cihazlarınız arasında eşitlenir
+• Üye olmadan da her şey çalışır; "Demoyu gez" ile önce bakabilirsiniz
 
 GİZLİLİK
-Hesap yok, reklam yok, takip yok. Konumunuz vakit hesabı için telefonda kalır; yalnız hava durumu ve yakındaki camiler için yaklaşık konum ilgili servise (Apple, Open-Meteo) gider, kim olduğunuz gitmez. Her izni Ayarlar › İzinler'den görür, kapatırsınız.
+Reklam ve takip yok. Uygulama kamerayı kullanmaz. Konumunuz vakit hesabı için telefonda kalır; yalnız hava durumu ve yakındaki camiler için yaklaşık konum ilgili servise (Apple, Open-Meteo) gider, kim olduğunuz gitmez. İzinler, o özelliği ilk açtığınızda kısa bir açıklamayla istenir; hepsini Ayarlar › İzinler'den görür, kapatırsınız.
 
-On sekiz dilde. iPhone, iPad ve Apple Watch için.
+19 dilde. iPhone, iPad ve Apple Watch için.
 
 Saat Tarih bir Bumba Life ürünüdür. Web: time.bumba.tr
