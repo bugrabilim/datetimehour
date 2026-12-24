@@ -3462,9 +3462,6 @@
     <string name="widgets_size_medium">متوسط</string>
     <string name="widgets_size_large">كبير</string>
     <string name="widgets_size_lock">شاشة القفل</string>
-    <string name="notify_cat_daily">حكمة اليوم</string>
-    <string name="notify_cat_daily_note">كل صباح في 08:00 حكمة ورقة التقويم، بلا صوت.</string>
-    <string name="notify_n_daily">حكمة اليوم</string>
     <string name="theme_dynamic">ألوان الخلفية</string>
     <string name="theme_dynamicNote">في Android 12 وما بعده يأخذ التطبيق والأدوات المصغّرة ألوان خلفيتك (Material You).</string>
     <string name="widget_nextAlarm">إظهار المنبه التالي</string>

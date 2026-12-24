@@ -3462,9 +3462,6 @@
     <string name="widgets_size_medium">متوسط</string>
     <string name="widgets_size_large">بزرگ</string>
     <string name="widgets_size_lock">صفحهٔ قفل</string>
-    <string name="notify_cat_daily">سخن روز</string>
-    <string name="notify_cat_daily_note">هر صبح ساعت 08:00 سخن برگ تقویم، بی‌صدا.</string>
-    <string name="notify_n_daily">سخن روز</string>
     <string name="theme_dynamic">رنگ‌های والپیپر</string>
     <string name="theme_dynamicNote">در Android 12 و بعد، برنامه و ابزارک‌ها رنگ‌های والپیپر شما را می‌گیرند (Material You).</string>
     <string name="widget_nextAlarm">نمایش هشدار بعدی</string>

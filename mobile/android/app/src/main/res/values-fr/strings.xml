@@ -3462,9 +3462,6 @@
     <string name="widgets_size_medium">Moyen</string>
     <string name="widgets_size_large">Grand</string>
     <string name="widgets_size_lock">Écran verrouillé</string>
-    <string name="notify_cat_daily">Maxime du jour</string>
-    <string name="notify_cat_daily_note">Chaque matin à 08:00, la maxime de la feuille du calendrier, sans son.</string>
-    <string name="notify_n_daily">Maxime du jour</string>
     <string name="theme_dynamic">Couleurs du fond d\'écran</string>
     <string name="theme_dynamicNote">À partir d\'Android 12, l\'app et les widgets prennent les couleurs de votre fond d\'écran (Material You).</string>
     <string name="widget_nextAlarm">Afficher la prochaine alarme</string>

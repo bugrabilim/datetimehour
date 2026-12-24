@@ -3462,9 +3462,6 @@
     <string name="widgets_size_medium">মাঝারি</string>
     <string name="widgets_size_large">বড়</string>
     <string name="widgets_size_lock">লক স্ক্রিন</string>
-    <string name="notify_cat_daily">আজকের বাণী</string>
-    <string name="notify_cat_daily_note">প্রতিদিন সকাল 08:00-এ ক্যালেন্ডারের পাতার বাণী, নীরবে।</string>
-    <string name="notify_n_daily">আজকের বাণী</string>
     <string name="theme_dynamic">ওয়ালপেপারের রং</string>
     <string name="theme_dynamicNote">Android 12 ও পরের সংস্করণে অ্যাপ ও উইজেট আপনার ওয়ালপেপারের রং নেয় (Material You)।</string>
     <string name="widget_nextAlarm">পরের অ্যালার্ম দেখান</string>

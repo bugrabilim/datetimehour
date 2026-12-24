@@ -3462,9 +3462,6 @@
     <string name="widgets_size_medium">मध्यम</string>
     <string name="widgets_size_large">बड़ा</string>
     <string name="widgets_size_lock">लॉक स्क्रीन</string>
-    <string name="notify_cat_daily">आज की कहावत</string>
-    <string name="notify_cat_daily_note">हर सुबह 08:00 बजे, कैलेंडर पन्ने की कहावत, बिना आवाज़।</string>
-    <string name="notify_n_daily">आज की कहावत</string>
     <string name="theme_dynamic">वॉलपेपर के रंग</string>
     <string name="theme_dynamicNote">Android 12 और बाद में ऐप और विजेट आपके वॉलपेपर के रंग लेते हैं (Material You)।</string>
     <string name="widget_nextAlarm">अगला अलार्म दिखाएँ</string>

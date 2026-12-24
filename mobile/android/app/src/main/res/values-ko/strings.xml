@@ -3462,9 +3462,6 @@
     <string name="widgets_size_medium">중형</string>
     <string name="widgets_size_large">대형</string>
     <string name="widgets_size_lock">잠금 화면</string>
-    <string name="notify_cat_daily">오늘의 격언</string>
-    <string name="notify_cat_daily_note">매일 아침 08:00에 일력의 격언을 소리 없이.</string>
-    <string name="notify_n_daily">오늘의 격언</string>
     <string name="theme_dynamic">배경화면 색상</string>
     <string name="theme_dynamicNote">Android 12 이상에서는 앱과 위젯이 배경화면 색상을 따릅니다(Material You).</string>
     <string name="widget_nextAlarm">다음 알람 표시</string>

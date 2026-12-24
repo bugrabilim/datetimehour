@@ -246,7 +246,7 @@ enum NotificationRoute {
         case "cal":
             if let day = CalendarDay(iso: String(id.dropFirst(4))), Greetings.occasionOn(day) != nil { return "greet" }
             return "calendar"
-        case "daily", "isbat": return "calendar"
+        case "isbat": return "calendar"
         case "season", "sunrise", "sunset", "goldenam", "goldenpm", "noon", "dawn", "dusk": return "seasons"
         case "moon": return "moon"
         case "sky": return "sky"

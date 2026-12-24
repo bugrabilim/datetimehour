@@ -3462,9 +3462,6 @@
     <string name="widgets_size_medium">Medium</string>
     <string name="widgets_size_large">Large</string>
     <string name="widgets_size_lock">Lock Screen</string>
-    <string name="notify_cat_daily">Saying of the day</string>
-    <string name="notify_cat_daily_note">Every morning at 08:00, the saying from the calendar page, silently.</string>
-    <string name="notify_n_daily">Saying of the day</string>
     <string name="theme_dynamic">Wallpaper colours</string>
     <string name="theme_dynamicNote">On Android 12 and later, the app and widgets take the colours of your wallpaper (Material You).</string>
     <string name="widget_nextAlarm">Show next alarm</string>

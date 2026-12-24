@@ -112,8 +112,6 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
         AppCard(padding = 4) {
             FeatureToggle(NotifyFeature.CALENDAR, "calendar", Theme.c.sage, ::changed)
             RowDivider()
-            FeatureToggle(NotifyFeature.DAILY, "speech", Theme.c.sage, ::changed)
-            RowDivider()
             FeatureToggle(NotifyFeature.BEDTIME, "bed", Theme.c.terra, ::changed)
             FeatureToggle(NotifyFeature.HABITS, "coffee", Theme.c.terra, ::changed)
         }

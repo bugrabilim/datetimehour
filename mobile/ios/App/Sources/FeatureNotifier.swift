@@ -10,7 +10,7 @@ import SaatCore
 /// kurulur; yalnız hava özeti için hava servisine (WeatherKit) sorulur. iOS en çok 64 bekleyen bildirim tuttuğu için
 /// liste PrayerNotifier'da vakitlerle birlikte zamana göre sıralanıp kesilir; arka plan yenilemesi listeyi ileri taşır.
 enum NotifyFeature: String, CaseIterable, Identifiable {
-    case calendar, seasons, moon, sun, weather, hourly, dst, bedtime, habits, friday, daily, sky, photo
+    case calendar, seasons, moon, sun, weather, hourly, dst, bedtime, habits, friday, sky, photo
     /// Rashdul Qiblat ve sünnet oruçlar (10 Kasım 2026): yalnız Vakitler açıkken; oruçlar varsayılan kapalı
     case qibla, fasting
 
@@ -38,7 +38,6 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
         case .bedtime: "bed.double"
         case .habits: "cup.and.saucer"
         case .friday: "building.columns"
-        case .daily: "quote.bubble"
         case .sky: "sparkles"
         case .photo: "camera.aperture"
         case .qibla: "location.north.circle"
@@ -59,7 +58,6 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
         case .bedtime: "bed"
         case .habits: "coffee"
         case .friday: "mosque"
-        case .daily: "speech"
         case .sky: "telescope"
         case .photo: "aperture"
         case .qibla: "kaaba"
@@ -67,10 +65,10 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Konu rengi: takvim ve günün sözü adaçayı, gök ve hava mavi, uyku/alışkanlık/saat başı/yaz saati kiremit, Cuma altın
+    /// Konu rengi: takvim adaçayı, gök ve hava mavi, uyku/alışkanlık/saat başı/yaz saati kiremit, Cuma altın
     var tint: Color {
         switch self {
-        case .calendar, .daily: Theme.sage
+        case .calendar: Theme.sage
         case .seasons, .moon, .sun, .weather, .sky, .photo: Theme.sky
         case .hourly, .dst, .bedtime, .habits: Theme.terra
         case .friday, .qibla, .fasting: Theme.gold
@@ -190,7 +188,6 @@ enum FeatureNotifier {
         out += AlarmItem.preAlarms(now: now) // sakin ön alarm (2. analiz #42)
         if NotifyFeature.habits.isOn { out += SleepPlan.habits(now: now, days: min(days, 7)) } // uyku alışkanlıkları (#49)
         if NotifyFeature.friday.isOn { out += friday(place: place, now: now, days: days) } // Cuma hatırlatması (#58)
-        if NotifyFeature.daily.isOn { out += daily(now: now, days: min(days, 7)) } // günün sözü (#16)
         if NotifyFeature.sky.isOn { out += sky(place: place, now: now, days: days) } // gökyüzü olayları (#154)
         // Fotoğraf ışığı: ekran bir kez açıldıysa, en çok 7 gün (64 bekleyen bildirim sınırı)
         if NotifyFeature.photo.isOn && PhotoPrefs.used { out += photo(place: place, now: now, days: min(days, 7)) }
@@ -298,17 +295,6 @@ enum FeatureNotifier {
             let evening = cal.date(byAdding: .hour, value: hour < 12 ? -4 : 20, to: dayStart) ?? e.date
             let body: String = e.detail ?? Fmt.shortDateTime(e.date, tz: place.zone)
             return PlannedNotification(id: "\(featurePrefix)sky-\(e.t)-\(e.k)", fireAt: evening, title: e.title, body: body, sound: nil, passive: true)
-        }
-    }
-
-    /// Günün sözü (2. analiz #16): her gün 08.00'de (telefonun saatiyle) takvim yaprağındaki söz
-    private static func daily(now: Date, days: Int) -> [PlannedNotification] {
-        (0..<days).compactMap { i in
-            let day = CalendarDay(now).adding(days: i)
-            guard let text = Sayings.today(day) else { return nil }
-            let at = day.noon(in: .current).addingTimeInterval(-4 * 3600)
-            return PlannedNotification(id: "\(featurePrefix)daily-\(day.iso)", fireAt: at, title: L("notify.n.daily"), body: text,
-                                       sound: nil, passive: true)
         }
     }
 

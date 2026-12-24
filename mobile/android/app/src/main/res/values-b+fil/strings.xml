@@ -3462,9 +3462,6 @@
     <string name="widgets_size_medium">Katamtaman</string>
     <string name="widgets_size_large">Malaki</string>
     <string name="widgets_size_lock">Lock Screen</string>
-    <string name="notify_cat_daily">Kasabihan ng araw</string>
-    <string name="notify_cat_daily_note">Tuwing umaga, 08:00, ang kasabihan sa pahina ng kalendaryo, tahimik.</string>
-    <string name="notify_n_daily">Kasabihan ng araw</string>
     <string name="theme_dynamic">Kulay ng wallpaper</string>
     <string name="theme_dynamicNote">Sa Android 12 pataas, sinusunod ng app at widgets ang kulay ng iyong wallpaper (Material You).</string>
     <string name="widget_nextAlarm">Ipakita ang susunod na alarma</string>

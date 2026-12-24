@@ -3462,9 +3462,6 @@
     <string name="widgets_size_medium">Orta</string>
     <string name="widgets_size_large">Böyük</string>
     <string name="widgets_size_lock">Kilid ekranı</string>
-    <string name="notify_cat_daily">Günün sözü</string>
-    <string name="notify_cat_daily_note">Hər səhər 08:00-da təqvim vərəqindəki söz, səssiz.</string>
-    <string name="notify_n_daily">Günün sözü</string>
     <string name="theme_dynamic">Divar kağızı rəngləri</string>
     <string name="theme_dynamicNote">Android 12 və sonrasında tətbiq və vidcetlər divar kağızınızın rənglərini alır (Material You).</string>
     <string name="widget_nextAlarm">Növbəti zəngli saatı göstər</string>

@@ -141,7 +141,7 @@ object Onboarding {
     fun notifyKeys(t: Tab): List<String> = when (t) {
         Tab.PRAYER -> listOf(NotifyPrefs.ENABLED, "notify.friday", "notify.qibla", "notify.fasting")
         Tab.WEATHER -> listOf("notify.weather")
-        Tab.CALENDAR -> listOf("notify.calendar", "notify.daily")
+        Tab.CALENDAR -> listOf("notify.calendar")
         Tab.SEASONS -> listOf("notify.seasons", "notify.moon", "notify.sun", "notify.sky")
         else -> emptyList()
     }

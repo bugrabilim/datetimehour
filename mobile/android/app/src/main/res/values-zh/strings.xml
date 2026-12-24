@@ -3462,9 +3462,6 @@
     <string name="widgets_size_medium">中</string>
     <string name="widgets_size_large">大</string>
     <string name="widgets_size_lock">锁定屏幕</string>
-    <string name="notify_cat_daily">每日格言</string>
-    <string name="notify_cat_daily_note">每天早上 08:00，无声推送日历页上的格言。</string>
-    <string name="notify_n_daily">每日格言</string>
     <string name="theme_dynamic">壁纸颜色</string>
     <string name="theme_dynamicNote">在 Android 12 及以上版本，应用和小组件会采用壁纸的颜色（Material You）。</string>
     <string name="widget_nextAlarm">显示下一个闹钟</string>

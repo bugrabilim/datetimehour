@@ -3462,9 +3462,6 @@
     <string name="widgets_size_medium">Средний</string>
     <string name="widgets_size_large">Большой</string>
     <string name="widgets_size_lock">Экран блокировки</string>
-    <string name="notify_cat_daily">Изречение дня</string>
-    <string name="notify_cat_daily_note">Каждое утро в 08:00 — изречение с листка календаря, без звука.</string>
-    <string name="notify_n_daily">Изречение дня</string>
     <string name="theme_dynamic">Цвета обоев</string>
     <string name="theme_dynamicNote">На Android 12 и новее приложение и виджеты берут цвета ваших обоев (Material You).</string>
     <string name="widget_nextAlarm">Показывать следующий будильник</string>

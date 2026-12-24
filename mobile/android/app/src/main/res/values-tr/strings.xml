@@ -3462,9 +3462,6 @@
     <string name="widgets_size_medium">Orta</string>
     <string name="widgets_size_large">Büyük</string>
     <string name="widgets_size_lock">Kilit ekranı</string>
-    <string name="notify_cat_daily">Günün sözü</string>
-    <string name="notify_cat_daily_note">Her sabah 08.00\'de takvim yaprağındaki söz, sessiz.</string>
-    <string name="notify_n_daily">Günün sözü</string>
     <string name="theme_dynamic">Duvar kâğıdı renkleri</string>
     <string name="theme_dynamicNote">Android 12 ve sonrasında uygulama ve widget\'lar duvar kâğıdınızın renklerini alır (Material You).</string>
     <string name="widget_nextAlarm">Sıradaki alarmı göster</string>

@@ -3462,9 +3462,6 @@
     <string name="widgets_size_medium">Mediano</string>
     <string name="widgets_size_large">Grande</string>
     <string name="widgets_size_lock">Pantalla bloqueada</string>
-    <string name="notify_cat_daily">Refrán del día</string>
-    <string name="notify_cat_daily_note">Cada mañana a las 08:00, el refrán de la hoja del calendario, en silencio.</string>
-    <string name="notify_n_daily">Refrán del día</string>
     <string name="theme_dynamic">Colores del fondo de pantalla</string>
     <string name="theme_dynamicNote">En Android 12 y posteriores, la app y los widgets toman los colores de su fondo de pantalla (Material You).</string>
     <string name="widget_nextAlarm">Mostrar la próxima alarma</string>

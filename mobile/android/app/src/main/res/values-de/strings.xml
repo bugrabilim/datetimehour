@@ -3462,9 +3462,6 @@
     <string name="widgets_size_medium">Mittel</string>
     <string name="widgets_size_large">Groß</string>
     <string name="widgets_size_lock">Sperrbildschirm</string>
-    <string name="notify_cat_daily">Spruch des Tages</string>
-    <string name="notify_cat_daily_note">Jeden Morgen um 08:00 der Spruch des Kalenderblatts, lautlos.</string>
-    <string name="notify_n_daily">Spruch des Tages</string>
     <string name="theme_dynamic">Hintergrundfarben</string>
     <string name="theme_dynamicNote">Ab Android 12 übernehmen App und Widgets die Farben Ihres Hintergrundbilds (Material You).</string>
     <string name="widget_nextAlarm">Nächsten Wecker zeigen</string>

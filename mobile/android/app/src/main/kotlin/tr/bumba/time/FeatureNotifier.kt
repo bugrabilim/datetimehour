@@ -43,8 +43,6 @@ enum class NotifyFeature(val id: String, val tab: Tab) {
     HABITS("habits", Tab.TOOLS),
     /** Cuma hatırlatması (2. analiz #58): Cuma öğleden 45 dk önce */
     FRIDAY("friday", Tab.PRAYER),
-    /** Günün sözü (2. analiz #16): her sabah 08.00'de takvim yaprağındaki söz */
-    DAILY("daily", Tab.CALENDAR),
     /** Gökyüzü olayları (2. analiz #154): meteor yağmuru zirveleri, kavuşumlar, karşı konumlar; o gecenin akşamı 20.00 */
     SKY("sky", Tab.SEASONS),
     /** Fotoğraf ışığı (9 Kasım 2026): seçilen altın/mavi saatten önce; yalnız Fotoğraf ışığı bir kez açıldıysa (`photo.used`) */
@@ -173,7 +171,6 @@ object FeatureNotifier {
         if (FeaturePrefs.isOn(NotifyFeature.BEDTIME)) out += SleepPlan.reminders(now, days) // uyku planı kuruluysa
         if (FeaturePrefs.isOn(NotifyFeature.HABITS)) out += SleepPlan.habits(now, days)
         if (FeaturePrefs.isOn(NotifyFeature.FRIDAY)) out += friday(place, now, days)
-        if (FeaturePrefs.isOn(NotifyFeature.DAILY)) out += daily(context, now, minOf(days, 7))
         if (FeaturePrefs.isOn(NotifyFeature.SKY)) out += sky(context, place, now, days)
         if (FeaturePrefs.isOn(NotifyFeature.PHOTO) && PhotoPrefs.used) out += photo(place, now, minOf(days, 7))
         // Vakitler'e bağlı olanlar (10 Kasım 2026): Rashdul Qiblat, sünnet oruçlar, Kemenag takviminde isbat akşamı
@@ -307,18 +304,6 @@ object FeatureNotifier {
             }
         }
         return out
-    }
-
-    /** Her gün Güneş doğarken ve batarken (vakit düzeltmeleri olmadan; Mevsimler'deki saatler) */
-    /** Günün sözü (2. analiz #16): her gün 08.00'de (telefonun saatiyle) takvim yaprağındaki söz */
-    private fun daily(context: Context, now: Instant, days: Int): List<Planned> {
-        val zone = java.time.ZoneId.systemDefault()
-        val today = now.atZone(zone).toLocalDate()
-        return (0 until days).mapNotNull { i ->
-            val day = today.plusDays(i.toLong())
-            val text = Sayings.today(context, day) ?: return@mapNotNull null
-            Planned("daily-$day", day.atTime(8, 0).atZone(zone).toInstant(), L("notify.n.daily"), text, NotifyFeature.DAILY.tab)
-        }
     }
 
     /**

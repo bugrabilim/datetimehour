@@ -3462,9 +3462,6 @@
     <string name="widgets_size_medium">กลาง</string>
     <string name="widgets_size_large">ใหญ่</string>
     <string name="widgets_size_lock">หน้าจอล็อก</string>
-    <string name="notify_cat_daily">คำคมประจำวัน</string>
-    <string name="notify_cat_daily_note">ทุกเช้าเวลา 08:00 คำคมจากปฏิทินแบบไม่มีเสียง</string>
-    <string name="notify_n_daily">คำคมประจำวัน</string>
     <string name="theme_dynamic">สีตามวอลเปเปอร์</string>
     <string name="theme_dynamicNote">ใน Android 12 ขึ้นไป แอปและวิดเจ็ตจะใช้สีตามวอลเปเปอร์ของคุณ (Material You)</string>
     <string name="widget_nextAlarm">แสดงนาฬิกาปลุกถัดไป</string>

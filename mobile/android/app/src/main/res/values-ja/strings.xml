@@ -3462,9 +3462,6 @@
     <string name="widgets_size_medium">中</string>
     <string name="widgets_size_large">大</string>
     <string name="widgets_size_lock">ロック画面</string>
-    <string name="notify_cat_daily">今日のことわざ</string>
-    <string name="notify_cat_daily_note">毎朝08:00に日めくりのことわざを音なしで。</string>
-    <string name="notify_n_daily">今日のことわざ</string>
     <string name="theme_dynamic">壁紙の色</string>
     <string name="theme_dynamicNote">Android 12以降では、アプリとウィジェットが壁紙の色になります（Material You）。</string>
     <string name="widget_nextAlarm">次のアラームを表示</string>

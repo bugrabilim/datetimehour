@@ -67,7 +67,7 @@ enum Onboarding {
         switch t {
         case .prayer: [NotificationPrefs.enabledKey, NotifyFeature.friday.key, NotifyFeature.qibla.key, NotifyFeature.fasting.key]
         case .weather: [NotifyFeature.weather.key]
-        case .calendar: [NotifyFeature.calendar.key, NotifyFeature.daily.key]
+        case .calendar: [NotifyFeature.calendar.key]
         case .seasons: [NotifyFeature.seasons.key, NotifyFeature.moon.key, NotifyFeature.sun.key, NotifyFeature.sky.key]
         default: []
         }

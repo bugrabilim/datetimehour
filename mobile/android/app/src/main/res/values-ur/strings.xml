@@ -3462,9 +3462,6 @@
     <string name="widgets_size_medium">درمیانہ</string>
     <string name="widgets_size_large">بڑا</string>
     <string name="widgets_size_lock">لاک اسکرین</string>
-    <string name="notify_cat_daily">آج کا قول</string>
-    <string name="notify_cat_daily_note">ہر صبح 08:00 بجے کیلنڈر ورق کا قول، خاموشی سے۔</string>
-    <string name="notify_n_daily">آج کا قول</string>
     <string name="theme_dynamic">وال پیپر کے رنگ</string>
     <string name="theme_dynamicNote">Android 12 اور بعد میں ایپ اور وجیٹس آپ کے وال پیپر کے رنگ لیتے ہیں (Material You)۔</string>
     <string name="widget_nextAlarm">اگلا الارم دکھائیں</string>
