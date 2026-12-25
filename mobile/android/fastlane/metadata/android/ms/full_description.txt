@@ -1,45 +1,45 @@
-Masa & Tarikh menghimpunkan jam, kalendar, cuaca, penggera dan alat harian dalam satu aplikasi yang kemas. Waktu solat, azan dan kiblat juga ada. Percuma sepenuhnya: tiada iklan, tiada bayaran, tidak perlu daftar, tiada penjejakan.
+Masa & Tarikh menghimpunkan jam, kalendar, cuaca, penggera dan alat harian dalam satu aplikasi yang kemas. Waktu solat, azan dan kiblat juga ada. Tiada iklan, tiada bayaran, tidak perlu daftar, tiada penjejakan.
 
-SEDIA DARI AWAL, ANDA YANG MENAMBAH
+Sedia dari awal, anda yang menambah
 • Jam, cuaca dan kalendar sedia sebaik dibuka kali pertama
 • Dengan butang Tambah di bar bawah, tambah waktu solat, jam dunia, tidur atau kad ucapan dengan satu sentuhan
 • Selebihnya di Semua, dengan carian
 
-JAM DAN WIDGET
+Jam dan widget
 • 21 gaya jam dan 25 dail analog; skrin penuh dan mod malam merah malap
 • Tambah solat seterusnya, cuaca, tarikh atau jam dunia di bawah jam
 • Widget jam, jam dunia, cuaca, kira detik dan fasa Bulan
 • Di Wear OS: masa, cuaca, solat seterusnya, penggera dan kira detik melalui jubin dan komplikasi
 
-KALENDAR DAN CUACA
+Kalendar dan cuaca
 • Cuti umum 32 negara di sebelah kalendar dalam telefon anda
 • Takwim Hijrah dan penukar tarikh
 • Jika mahu, 22 kalendar lagi: Cina, Hindu, Buddha, Jawa dan lain-lain
 • Ramalan setiap jam dan 14 hari, kualiti udara, skrin yang berubah mengikut cuaca
 
-WAKTU SOLAT DAN IBADAH
-• Waktu solat di mana-mana dengan kaedah JAKIM/Singapura dan 13 kaedah lain, termasuk Asar Hanafi
+Waktu solat dan ibadah
+• Waktu solat di mana-mana dengan kaedah Malaysia/Singapura dan 13 kaedah lain, termasuk Asar Hanafi
 • Pemberitahuan dengan suara azan, penggera pada waktu solat, jadual imsakiah Ramadan
 • Kompas kiblat, masjid berdekatan dan siaran langsung dari Kaabah
 • Al-Quran, doa, Asmaul Husna, tasbih, penjejak solat dan puasa, kalkulator zakat
 
-PENGGERA, TIDUR DAN FOKUS
+Penggera, tidur dan fokus
 • Penggera yang berbunyi walaupun dalam mod senyap, dengan tugas untuk mematikannya seperti matematik, goncang, cangkung atau membaca kuat
 • Pelan tidur, bunyi tidur, penggera pintar
 • Pomodoro, pemasa belajar, sekatan aplikasi semasa fokus
 
-ALAT
+Alat
 • Pemasa, jam randik, latihan selang, jam catur, metronom, jam bercakap
 • Jam dunia dengan glob berputar, perancang mesyuarat, kalkulator masa dan tarikh
 • Musim, kalendar Bulan, gerhana, langit malam, golden hour untuk fotografi
 • Kad ucapan untuk Jumaat, Ramadan, Hari Raya, hari jadi dan tahun baharu
 
-AKAUN PERCUMA, JIKA ANDA MAHU
+Akaun, jika anda mahu
 • Halaqah zikir dan khatam, kumpulan bersama keluarga atau rakan
 • Data anda disegerakkan antara peranti
 • Semuanya berfungsi tanpa akaun; cuba demo dahulu
 
-PRIVASI
+Privasi
 Tiada iklan, tiada penjejakan. Aplikasi tidak menggunakan kamera. Lokasi anda kekal dalam telefon; hanya untuk cuaca dan masjid berdekatan lokasi anggaran dihantar kepada perkhidmatan berkaitan (Open-Meteo, OpenStreetMap), tanpa identiti anda. Kebenaran diminta dengan penerangan ringkas apabila ciri dibuka kali pertama; lihat dan matikan semuanya dalam Tetapan › Kebenaran.
 
 Dalam 19 bahasa. Untuk telefon dan tablet Android, Wear OS dan Android TV.

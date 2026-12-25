@@ -1,50 +1,46 @@
-Saat Tarix namaz vaxtlarını və azanı, qibləni, Qurani-Kərimi, hava proqnozunu, saatı, vidjetləri, zəngli saatı, təqvimi və onlarla gündəlik aləti bir sadə tətbiqdə birləşdirir. Hesab məcburi deyil, reklam yoxdur, izləmə yoxdur.
+Saat Tarix saatı, təqvimi, havanı, zəngli saatı və gündəlik alətləri bir sadə tətbiqdə toplayır. Namaz vaxtları, azan və qiblə də var. Reklam yox, ödəniş yox, qeydiyyat məcburi deyil, izləmə yox.
 
-Namaz vaxtları, Quran və qiblə
-• 14 hesablama üsulu və Hənəfi əsri ilə hər yerdə namaz vaxtları; Türkiyənin 81 vilayəti və 973 rayonu
-• Azanlı vaxt bildirişi, vaxtında zəngli saat, namaz vaxtı telefonu səssizə keçirmə, Ramazan təqvimi
-• Qiblə kompası və yaxındakı məscidlər
-• Qurani-Kərim (ərəbcə), dualar, Əsmaül-Hüsna, zikrmatik, namaz və oruc izləmə, zəkat hesabı, təbrik kartları
-
-Hava
-• Saatlıq və 14 günlük proqnoz, havanın keyfiyyəti və tozcuqlar, üç hava modelinin müqayisəsi
-• Havaya görə canlanan ekran: yağış, qar, bulud, külək və ildırım
-• Səhər hava xülasəsi və istəyə bağlı hava bildirişi
-
-Sizə uyğun qurulur
-• İlk açılışda bir neçə qısa sual; alt panel istədiyiniz bölmələrlə qurulur
-• İstifadə etmədiyiniz bölmələr gizlənir və bildiriş göndərmir; qalan hər şey "Hamısı" bölməsində, bir toxunuşla
+Əvvəldən hazır
+• Saat, hava və təqvim ilk açılışda hazırdır
+• Aşağı paneldəki Əlavə et düyməsi ilə namaz vaxtlarını, dünya saatlarını, yuxunu və ya təbrik kartlarını bir toxunuşla əlavə edin
+• Qalan hər şey Hamısı bölməsində, axtarışla
 
 Saat və vidjetlər
-• 21 saat modeli və 25 analoq siferblat; tam ekran, çarpayı yanı üçün zəif qırmızı gecə rejimi və ekran qoruyucusu
-• Ana ekran üçün 27 vidjet: analoq, rəqəmsal və saniyəli saat, dünya saatları, hava, Ayın fazası, gün çıxması və batması, geri sayım, foto, ilin gedişatı və daha çoxu; şəffaf və şüşə görünüş
-• Digər tətbiqlərin üstündə üzən saat, Sürətli ayarlar düymələri
-• Plitə və komplikasiyalarla Wear OS tətbiqi, Android TV üçün tam ekran saat
+• 21 saat modeli və 25 analoq siferblat; tam ekran və zəif qırmızı gecə rejimi
+• Saatın altında növbəti namazı, havanı, tarixi və ya dünya saatlarını göstərin
+• Saat, dünya saatları, hava, geri sayım və Ay fazası vidjetləri
+• Wear OS-da kafel və komplikasiyalarda vaxt, hava, növbəti namaz, zəngli saat və geri sayım
 
-Zəngli saat, yuxu və fokus
-• Kilid ekranında tam ekran zəngli saat; tədricən artan səs, səs kitabxanası və fonlar
-• Söndürmək üçün tapşırıqlar: riyaziyyat, silkələmə, addım, çömbəlmə, kod oxutma, əşya tapma, yaddaş və ya yazı
-• Ağıllı zəng, yatma xatırlatmalı yuxu planı, yuxu və təbiət səsləri
-• Statistikalı və tapşırıq siyahılı pomodoro, dərs vaxtı sayğacı, fokus zamanı tətbiqləri bloklama
-• Ekran sönülü olanda da səslə yönləndirən interval məşqi; məşqləri Health Connect-ə yazma
-
-Təqvim
-• Telefonunuzdakı təqvimlərlə bir yerdə ay, həftə, gün, siyahı və il görünüşü
-• 31 ölkənin rəsmi bayramları və xüsusi günlər
+Təqvim və hava
+• 32 ölkənin rəsmi bayramları, telefonunuzdakı təqvimlərlə yanaşı
 • Hicri təqvim və tarix çevirici
+• İstəsəniz daha 22 təqvim: Çin, İran (Novruz), hindu və digərləri
+• Saatlıq və 14 günlük proqnoz, havanın keyfiyyəti, havaya görə dəyişən ekran
+
+Namaz vaxtları və ibadət
+• Hər yerdə namaz vaxtları, Diyanət daxil 14 hesablama üsulu və Hənəfi əsri
+• Azanlı bildirişlər, vaxtında zəngli saat, Ramazan təqvimi
+• Qiblə kompası, yaxınlıqdakı məscidlər və Kəbədən canlı yayım
+• Ərəbcə Quran, dualar, Əsmaül-Hüsna, zikr sayğacı, namaz və oruc qeydi, zəkat hesablaması
+
+Zəngli saat, yuxu və diqqət
+• Səssiz rejimdə də çalan zəngli saat, söndürmə tapşırıqları ilə: riyaziyyat, silkələmə, oturub-durma və ya ucadan oxuma
+• Yuxu planı, yuxu səsləri, ağıllı zəngli saat
+• Pomodoro, dərs taymeri, diqqət zamanı tətbiq bloklama
 
 Alətlər
-• Adlı taymerlər, bir neçə saniyəölçən, öz fotolarınızla geri sayımlar
-• Fırlanan qlobus, xəritə və 24 saatlıq siferblatla dünya saatları; görüş planlayıcısı; saat və tarix hesablama
-• Şahmat saatı, metronom, danışan saat, səhər gündəliyi, sinif alətləri, imtahan taymeri, bürc hesablama
+• Taymer, saniyəölçən, interval məşqi, şahmat saatı, metronom, danışan saat
+• Fırlanan qlobusla dünya saatları, görüş planlayıcısı, vaxt və tarix hesablayıcısı
+• Fəsillər, Ay təqvimi, tutulmalar, gecə səması, foto üçün qızıl saat
+• Cümə, Ramazan, bayram və ad günü üçün təbrik kartları
 
-Səma və fəsillər
-• Gün çıxması və batması, qızılı və mavi saat, Ayın çıxması və batması, Ay təqvimi
-• Xəritəli tutulmalar, planet və ulduzlarla gecə səması, səma hadisələri bildirişləri
-• Uşaqlar üçün fəsillərin izahı
+İstəsəniz hesab
+• Zikr və xətm halqaları, ailə və ya dostlarla ortaq qruplar
+• Məlumatlarınız cihazlarınız arasında sinxronlaşır
+• Hesabsız da hər şey işləyir; əvvəlcə "Demoya bax"
 
 Məxfilik
-Məkanınız telefonunuzda qalır. Yalnız hava və yaxındakı məscidlər üçün təxmini məkan aidiyyəti xidmətə (Open-Meteo, OpenStreetMap) göndərilir, kim olduğunuz isə heç vaxt. Hər icazəni Parametrlər › İcazələr bölməsində görüb söndürə bilərsiniz.
+Reklam və izləmə yoxdur. Tətbiq kameradan heç vaxt istifadə etmir. Məkanınız telefonda qalır; yalnız hava və yaxınlıqdakı məscidlər üçün təxmini məkan aidiyyəti xidmətə (Open-Meteo, OpenStreetMap) gedir, kim olduğunuz yox. İcazələr funksiyanı ilk dəfə açanda qısa izahla istənilir; hamısını Parametrlər › İcazələr bölməsində görüb söndürə bilərsiniz.
 
 19 dildə. Android telefon və planşetləri, Wear OS və Android TV üçün.
 

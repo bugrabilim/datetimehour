@@ -1,37 +1,47 @@
-Saat Tarix namaz vaxtlarını, qibləni, saatı, təqvimi, hava proqnozunu və gündəlik alətləri bir sadə tətbiqdə toplayır. Hesab, reklam və izləmə yoxdur.
+Saat Tarix saatı, təqvimi, havanı, zəngli saatı və gündəlik alətləri bir sadə tətbiqdə toplayır. Namaz vaxtları, azan və qiblə də var. Reklam yox, ödəniş yox, qeydiyyat məcburi deyil, izləmə yox.
 
 Namaz vaxtları və ibadət
-• Dünyanın istənilən yeri üçün namaz vaxtları: Diyanət, MWL, ISNA, Ümmül-Qura, Kəraçi, Tehran, Cəfəri və digərləri ilə 14 hesablama metodu, Hənəfi əsri
-• Türkiyənin 81 ili və 973 rayonu
-• Vaxtında və ya əvvəlcədən bildiriş: azanın ilk cümləsi, qısa zəng və ya səsli elan
-• İstəsəniz, namaz vaxtı telefon vibrasiya və ya "Narahat etməyin" rejiminə keçir
-• Şəkil kimi paylaşa biləcəyiniz Ramazan imsakiyyəsi, iftar və səhur sayğacı
-• Qiblə kompası və xəritədə yaxınlıqdakı məscidlər
-• Qurani-Kərim (ərəbcə), dualar, Əsmaül-Hüsna, hədislər, namaz bələdçisi, zikrmatik, namaz və oruc izləmə, zəkat hesablaması
-• Hicri təqvim və tarix çeviricisi, dini günlər və mübarək gecələr; cümə, Ramazan və bayram təbrik kartları
+• Hər yerdə namaz vaxtları, Diyanət daxil 14 hesablama üsulu və Hənəfi əsri
+• Azanlı bildirişlər, vaxtında zəngli saat, Ramazan təqvimi
+• Qiblə kompası, yaxınlıqdakı məscidlər və Kəbədən canlı yayım
+• Ərəbcə Quran, dualar, Əsmaül-Hüsna, zikr sayğacı, namaz və oruc qeydi, zəkat hesablaması
 
-Sizə uyğun qurulur
-• İlk açılışda beş qısa sual alt panelinizi qurur. İstifadə etmədiyiniz bölmələr gizli qalır və bildiriş göndərmir
+Əvvəldən hazır
+• Saat, hava və təqvim ilk açılışda hazırdır
+• Aşağı paneldəki Əlavə et düyməsi ilə namaz vaxtlarını, dünya saatlarını, yuxunu və ya təbrik kartlarını bir toxunuşla əlavə edin
+• Qalan hər şey Hamısı bölməsində, axtarışla
 
-Saat və vidcetlər
+Saat və vidjetlər
 • 21 saat modeli və 25 analoq siferblat; tam ekran və zəif qırmızı gecə rejimi
-• Əsas ekran vidcetləri: növbəti namaz, bugünkü vaxtlar, hicri tarix, saatlar, dünya saatları, hava və Ayın fazası
-• Wear OS tətbiqi (plitə və komplikasiyalar), Android TV tətbiqi, ekran qoruyucu, üzən saat və Sürətli ayarlar plitələri
+• Saatın altında növbəti namazı, havanı, tarixi və ya dünya saatlarını göstərin
+• Saat, dünya saatları, hava, geri sayım və Ay fazası vidjetləri
+• Wear OS-da kafel və komplikasiyalarda vaxt, hava, növbəti namaz, zəngli saat və geri sayım
 
 Təqvim və hava
-• Türkiyə və daha 32 ölkənin rəsmi bayramları, telefonunuzdakı təqvimlərlə (Google Təqvim daxil) bir yerdə
-• Saatlıq və 14 günlük proqnoz, havanın keyfiyyəti və tozcuqlar, havaya görə dəyişən ekran
+• 32 ölkənin rəsmi bayramları, telefonunuzdakı təqvimlərlə yanaşı
+• Hicri təqvim və tarix çevirici
+• İstəsəniz daha 22 təqvim: Çin, İran (Novruz), hindu və digərləri
+• Saatlıq və 14 günlük proqnoz, havanın keyfiyyəti, havaya görə dəyişən ekran
 
 Zəngli saat, yuxu və diqqət
-• Kilid ekranında çalan zəngli saat; tədricən güclənən səs və riyazi məsələ, silkələmə, kod oxutma kimi söndürmə tapşırıqları
-• Yuxu planı, yuxu səsləri və ağıllı zəngli saat
-• Pomodoro, dərs sayğacı, interval məşqi və diqqət zamanı tətbiqləri bloklama
+• Səssiz rejimdə də çalan zəngli saat, söndürmə tapşırıqları ilə: riyaziyyat, silkələmə, oturub-durma və ya ucadan oxuma
+• Yuxu planı, yuxu səsləri, ağıllı zəngli saat
+• Pomodoro, dərs taymeri, diqqət zamanı tətbiq bloklama
 
 Alətlər
-• Taymer, saniyəölçən, şahmat saatı, metronom, danışan saat, görüş planlayıcısı, vaxt və tarix hesablama
-• Fəsillər, Ay təqvimi, tutulmalar və gecə səması
+• Taymer, saniyəölçən, interval məşqi, şahmat saatı, metronom, danışan saat
+• Fırlanan qlobusla dünya saatları, görüş planlayıcısı, vaxt və tarix hesablayıcısı
+• Fəsillər, Ay təqvimi, tutulmalar, gecə səması, foto üçün qızıl saat
+• Cümə, Ramazan, bayram və ad günü üçün təbrik kartları
+
+İstəsəniz hesab
+• Zikr və xətm halqaları, ailə və ya dostlarla ortaq qruplar
+• Məlumatlarınız cihazlarınız arasında sinxronlaşır
+• Hesabsız da hər şey işləyir; əvvəlcə "Demoya bax"
 
 Məxfilik
-Hesab yoxdur, reklam yoxdur, izləmə yoxdur. Namaz vaxtları telefonunuzda hesablanır. Yalnız hava və yaxınlıqdakı məscidlər üçün təxmini məkan müvafiq xidmətə (Open-Meteo, OpenStreetMap) göndərilir, kim olduğunuz isə heç vaxt. Hər icazəni Parametrlər › İcazələr bölməsində görürsünüz.
+Reklam və izləmə yoxdur. Tətbiq kameradan heç vaxt istifadə etmir. Məkanınız telefonda qalır; yalnız hava və yaxınlıqdakı məscidlər üçün təxmini məkan aidiyyəti xidmətə (Open-Meteo, OpenStreetMap) gedir, kim olduğunuz yox. İcazələr funksiyanı ilk dəfə açanda qısa izahla istənilir; hamısını Parametrlər › İcazələr bölməsində görüb söndürə bilərsiniz.
 
-19 dildə. Saat Tarix Bumba Life məhsuludur. Veb: time.bumba.tr
+19 dildə. Android telefon və planşetləri, Wear OS və Android TV üçün.
+
+Saat Tarix Bumba Life məhsuludur. Veb: time.bumba.tr

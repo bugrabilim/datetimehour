@@ -1,37 +1,46 @@
-Time & Date brings prayer times, the Qibla, a clock, a calendar, weather and everyday tools together in one clean app. No account, no ads, no tracking.
+Time & Date brings the clock, widgets, weather, calendar, alarms and everyday tools together in one clean app. No ads, no fees, no sign-up needed, no tracking.
 
 Prayer times and worship
-• Prayer times for anywhere in the world, with 14 calculation methods (Diyanet, MWL, ISNA, Umm al-Qura, Karachi, Singapore and more) and Hanafi Asr
-• All 81 provinces and 973 districts of Türkiye
-• Notifications at prayer time or before it: the first phrase of the adhan, a short chime or a spoken announcement
-• If you like, the phone switches to vibrate or Do Not Disturb at prayer time
-• Ramadan timetable you can share as an image, with iftar and suhoor countdowns
-• Qibla compass and nearby mosques on the map
-• The Quran in Arabic, duas, the 99 Names of Allah, hadith, a prayer guide, a dhikr counter, a prayer and fasting tracker and a zakat calculator
-• Hijri calendar and converter, religious days and holy nights, greeting cards for Friday, Ramadan and Eid
+• Prayer times anywhere, with 14 calculation methods (Diyanet, MWL, ISNA, Umm al-Qura and more) and Hanafi Asr
+• Notifications with an adhan sound, Ramadan timetable
+• Qibla compass, nearby mosques and a live stream from the Kaaba
+• The Quran in Arabic, duas, the 99 Names of Allah, a tasbih counter, prayer and fasting tracker, zakat calculator
 
-Set up for you
-• Five quick questions on first launch build your tab bar. Sections you don't use stay hidden and send no notifications
+Ready from the start
+• Clock, weather and calendar are ready on first launch
+• Tap Add in the tab bar to pin world clocks, sleep, greeting cards or prayer times
+• Everything else is under All, with search
 
 Clock and widgets
-• 21 clock styles and 25 analog dials, full screen and a dim red night mode
-• Home screen widgets for the next prayer, today's prayer times, the Hijri date, clocks, world clocks, weather and the moon phase
-• A Wear OS app with a tile and complications, an Android TV app, a screen saver, a floating clock and Quick Settings tiles
+• 21 clock styles and 25 analog dials; full screen and a dim red night mode
+• Add the weather, date or world clocks under the clock
+• Widgets for clocks, world clocks, weather, countdowns and the Moon phase
+• On Wear OS, see the time, weather, next alarm and countdowns on tiles and complications
 
 Calendar and weather
-• Public holidays for Türkiye and 32 more countries, next to the calendars on your phone (Google Calendar included)
-• Hourly and 14-day forecast, air quality and pollen, and a screen that changes with the weather
+• Public holidays for 32 countries, including the US, next to the calendars on your phone
+• Add any of 22 more calendars if you like: Chinese, Jewish, Hindu, Persian, Christian and more
+• Hourly and 14-day forecast, air quality, and a screen that changes with the weather
 
 Alarm, sleep and focus
-• Alarms that ring on the lock screen, with gradually rising volume and wake-up tasks such as math, shaking or scanning a code
-• Sleep plan, sleep sounds and a smart alarm
-• Pomodoro, study timer, interval training and app blocking while you focus
+• Alarms that ring even in silent mode, with wake-up tasks such as math, shaking, squats or reading aloud
+• Sleep plan, sleep sounds, smart alarm
+• Pomodoro, study timer, app blocking while you focus
 
 Tools
-• Timer, stopwatch, chess clock, metronome, talking clock, meeting planner, time and date calculators
-• Seasons, moon calendar, eclipses and the night sky
+• Timer, stopwatch, interval training, chess clock, metronome, talking clock
+• World clocks with a spinning globe, meeting planner, time and date calculators
+• Seasons, Moon calendar, eclipses, the night sky, golden hour for photography
+• Greeting cards for birthdays, holidays and more
+
+An account, if you want one
+• Shared groups with family or friends: countdowns, world clocks, meeting polls
+• Your settings sync across your devices
+• Everything works without an account; try "Explore the demo" first
 
 Privacy
-No account, no ads, no tracking. Prayer times are calculated on your phone. Only for weather and nearby mosques is an approximate location sent to the service (Open-Meteo, OpenStreetMap), never who you are. You can see every permission in Settings › Permissions.
+No ads, no tracking. The app never uses the camera. Your location stays on your phone; only for weather and nearby mosques is an approximate location sent to the service (Open-Meteo, OpenStreetMap), never who you are. Permissions are asked with a short explanation the first time you open a feature; see and turn off every one in Settings › Permissions.
 
-In 19 languages. Time & Date is a Bumba Life product. Web: time.bumba.tr
+In 19 languages. For Android phones and tablets, Wear OS and Android TV.
+
+Time & Date is a Bumba Life product. Web: time.bumba.tr

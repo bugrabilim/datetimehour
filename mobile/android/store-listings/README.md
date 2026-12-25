@@ -9,7 +9,7 @@ varsayılan mağaza sayfasını ve onun çevirilerini yükleyebilir (`mobile/and
 | Sayfa | Ne gösterir | Hedefleme | Metinler |
 |---|---|---|---|
 | Varsayılan (nötr) | Saat, alarm, widget, hava, takvim önde; namaz vakitleri açıklamanın ilerisinde | Aşağıda adı geçmeyen bütün ülkeler | `mobile/android/fastlane/metadata/android/` (bu klasörde değil) |
-| `muslim` | Namaz vakitleri, ezan ve kıble önde; ad "…: Namaz Vakitleri" | Müslümanların %40 ve üstü olduğu ülkeler (aşağıda) | `muslim/<kod>/` |
+| `muslim` | Açıklamada namaz vakitleri, ezan ve kıble önde; başlık ve kısa açıklama varsayılan sayfayla aynı (25 Aralık 2026, soru 121: ad genel araçlarla başlar, namaz sonda) | Müslümanların %40 ve üstü olduğu ülkeler (aşağıda) | `muslim/<kod>/` |
 | `prayer-search` | `muslim` ile aynı metinler ve görseller | Arama kelimeleri (aşağıda): hangi ülkede olursa olsun "prayer times", "namaz", "jadwal sholat" … arayan | `muslim/<kod>/` (ayrı dosya yok) |
 
 Her dilde üç dosya: `title.txt` (en çok 30 karakter), `short_description.txt` (80), `full_description.txt` (4000).

@@ -1,37 +1,46 @@
-Heure & Date réunit les horaires de prière, la qibla, l'horloge, le calendrier, la météo et des outils du quotidien dans une app claire. Sans compte, sans publicité et sans suivi.
+Heure & Date réunit horloge, widgets, météo, calendrier, réveil et outils du quotidien dans une seule app épurée. Sans pub, sans frais, sans inscription obligatoire, sans suivi.
 
-Horaires de prière et culte
-• Horaires de prière partout dans le monde, avec 14 méthodes de calcul (MWL, Umm al-Qura, Égypte, France, ISNA, Diyanet…) et Asr hanafite
-• Les 81 provinces et 973 districts de Turquie
-• Notification à l'heure ou avant : première phrase de l'adhan, courte sonnerie ou annonce vocale
-• Si vous le souhaitez, le téléphone passe en vibreur ou en mode Ne pas déranger à l'heure de la prière
-• Calendrier du Ramadan à partager en image, avec compte à rebours de l'iftar et du suhur
-• Boussole de la qibla et mosquées à proximité sur la carte
-• Le Coran en arabe, invocations, les 99 noms d'Allah, hadiths, guide de la prière, compteur de dhikr, suivi des prières et du jeûne, calcul de la zakat
-• Calendrier hégirien et convertisseur, jours religieux et nuits saintes, cartes de vœux pour le vendredi, le Ramadan et l'Aïd
+Heures de prière
+• Heures de prière partout, avec 14 méthodes de calcul (dont celle de la Ligue islamique mondiale) et l'Asr hanafite
+• Notifications avec l'adhan, calendrier du Ramadan
+• Boussole de la qibla, mosquées proches et direct depuis la Kaaba
+• Le Coran en arabe, invocations, les 99 noms d'Allah, compteur de tasbih, suivi de la prière et du jeûne, calcul de la zakat
 
-Réglée pour vous
-• Cinq questions rapides au premier lancement construisent votre barre d'onglets. Les sections que vous n'utilisez pas restent masquées et n'envoient aucune notification
+Prête dès le départ
+• Horloge, météo et calendrier sont prêts dès la première ouverture
+• Touchez Ajouter dans la barre du bas pour épingler horloges du monde, sommeil, cartes de vœux ou heures de prière
+• Tout le reste est dans Tout, avec la recherche
 
 Horloge et widgets
-• 21 modèles d'horloge et 25 cadrans analogiques ; plein écran et mode nuit rouge tamisé
-• Widgets pour l'écran d'accueil : prochaine prière, horaires du jour, date hégirienne, horloges, horloges du monde, météo, phase de la Lune
-• Application Wear OS avec tuile et complications, application Android TV, économiseur d'écran, horloge flottante et blocs Réglages rapides
+• 21 styles d'horloge et 25 cadrans analogiques ; plein écran et mode nuit rouge tamisé
+• Affichez la météo, la date ou les horloges du monde sous l'horloge
+• Widgets d'horloge, horloges du monde, météo, comptes à rebours et phase de la Lune
+• Sur Wear OS, l'heure, la météo, le prochain réveil et les comptes à rebours en tuiles et complications
 
 Calendrier et météo
-• Jours fériés de la Turquie et de 32 autres pays, à côté des agendas de votre téléphone (Google Agenda compris)
-• Prévisions heure par heure et sur 14 jours, qualité de l'air et pollens, et un écran qui change avec le temps
+• Jours fériés de 32 pays, dont la France, à côté des calendriers de votre téléphone
+• Si vous le souhaitez, 22 autres calendriers : chinois, juif, hindou, persan, chrétien et plus
+• Prévisions heure par heure et sur 14 jours, qualité de l'air, écran qui change avec la météo
 
 Réveil, sommeil et concentration
-• Réveil qui sonne sur l'écran verrouillé, avec volume progressif et tâches pour l'arrêter : calcul, secousses, scan d'un code
-• Plan de sommeil, sons pour dormir et réveil intelligent
-• Pomodoro, minuteur d'étude, entraînement fractionné et blocage d'apps pendant la concentration
+• Réveils qui sonnent même en mode silencieux, avec des tâches pour les arrêter : calcul, secousses, squats ou lecture à voix haute
+• Plan de sommeil, sons pour dormir, réveil intelligent
+• Pomodoro, minuteur d'étude, blocage d'apps pendant la concentration
 
 Outils
-• Minuteur, chronomètre, pendule d'échecs, métronome, horloge parlante, planificateur de réunions, calculs d'heures et de dates
-• Saisons, calendrier lunaire, éclipses et ciel nocturne
+• Minuteur, chronomètre, entraînement fractionné, pendule d'échecs, métronome, horloge parlante
+• Horloges du monde avec globe en rotation, planificateur de réunions, calculateurs d'heures et de dates
+• Saisons, calendrier lunaire, éclipses, ciel nocturne, heure dorée pour la photo
+• Cartes de vœux pour les anniversaires, le Nouvel An et plus
+
+Un compte, si vous le voulez
+• Groupes partagés avec la famille ou les amis : comptes à rebours, horloges du monde, sondages de réunion
+• Vos réglages se synchronisent entre vos appareils
+• Tout fonctionne sans compte ; essayez d'abord « Découvrir la démo »
 
 Confidentialité
-Sans compte, sans publicité, sans suivi. Les horaires de prière sont calculés sur votre téléphone. Seule une position approximative est envoyée au service concerné (Open-Meteo, OpenStreetMap) pour la météo et les mosquées à proximité, jamais votre identité. Retrouvez chaque autorisation dans Réglages › Autorisations.
+Sans pub, sans suivi. L'app n'utilise jamais l'appareil photo. Votre position reste sur votre téléphone ; seule une position approximative est envoyée au service (Open-Meteo, OpenStreetMap) pour la météo et les mosquées proches, jamais votre identité. Les autorisations sont demandées avec une courte explication à la première ouverture d'une fonction ; voyez-les et désactivez-les dans Réglages › Autorisations.
 
-En 19 langues. Heure & Date est un produit Bumba Life. Web : time.bumba.tr
+En 19 langues. Pour téléphones et tablettes Android, Wear OS et Android TV.
+
+Heure & Date est un produit Bumba Life. Web : time.bumba.tr

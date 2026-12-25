@@ -1,37 +1,47 @@
-Jam & Tanggal menyatukan jadwal sholat, arah kiblat, jam, kalender, cuaca, dan alat sehari-hari dalam satu aplikasi yang rapi. Tanpa akun, tanpa iklan, dan tanpa pelacakan.
+Jam & Tanggal mengumpulkan jam, kalender, cuaca, alarm, dan alat sehari-hari dalam satu aplikasi yang rapi. Jadwal sholat, azan, dan kiblat juga ada. Tanpa iklan, tanpa biaya, tanpa wajib daftar, tanpa pelacakan.
 
 Jadwal sholat dan ibadah
-• Jadwal sholat (salat) untuk di mana saja, dengan 14 metode perhitungan (Diyanet, MWL, ISNA, Umm al-Qura, Karachi, Singapura, dan lainnya) serta Asar Hanafi
-• Seluruh 81 provinsi dan 973 distrik di Turki
-• Notifikasi tepat waktu atau lebih awal: kalimat pertama adzan, nada singkat, atau pengumuman suara
-• Jika Anda mau, ponsel beralih ke mode getar atau Jangan Ganggu saat waktu sholat
-• Jadwal imsakiyah Ramadan yang bisa dibagikan sebagai gambar, dengan hitung mundur berbuka dan sahur
-• Kompas kiblat dan masjid terdekat di peta
-• Al-Qur'an berbahasa Arab, doa, Asmaul Husna, hadis, panduan sholat, penghitung zikir, pencatat sholat dan puasa, serta kalkulator zakat
-• Kalender Hijriah dan pengonversi tanggal, hari besar Islam dan malam-malam mulia, kartu ucapan untuk Jumat, Ramadan, Idul Fitri, dan Idul Adha
+• Jadwal sholat di mana saja dengan metode Kemenag dan 13 metode lain, termasuk Asar Hanafi
+• Notifikasi dengan suara azan, alarm saat waktu sholat, imsakiyah Ramadan
+• Kompas kiblat, masjid terdekat, Rashdul Qiblat, dan siaran langsung dari Ka'bah
+• Al-Qur'an, doa, Asmaul Husna, tasbih, pencatat sholat dan puasa, kalkulator zakat
 
-Disiapkan untuk Anda
-• Lima pertanyaan singkat saat pertama dibuka menyusun bilah tab Anda. Bagian yang tidak Anda pakai tetap tersembunyi dan tidak mengirim notifikasi
+Siap dari awal, Anda yang menambah
+• Jam, cuaca, dan kalender sudah siap saat pertama dibuka
+• Dengan tombol Tambah di bilah bawah, tambahkan jadwal sholat, jam dunia, tidur, atau kartu ucapan sekali sentuh
+• Semua yang lain ada di Semua, dengan pencarian
 
 Jam dan widget
-• 21 model jam dan 25 muka jam analog; layar penuh dan mode malam merah redup
-• Widget layar utama: sholat berikutnya, jadwal hari ini, tanggal Hijriah, jam, jam dunia, cuaca, dan fase bulan
-• Aplikasi Wear OS dengan tile dan komplikasi, aplikasi Android TV, screensaver, jam mengambang, dan tile Setelan Cepat
+• 21 model jam dan 25 muka analog; layar penuh dan mode malam merah redup
+• Tambahkan sholat berikutnya, cuaca, tanggal, atau jam dunia di bawah jam
+• Widget jam, jam dunia, cuaca, hitung mundur, dan fase Bulan
+• Di Wear OS: jam, cuaca, sholat berikutnya, alarm, dan hitung mundur lewat tile dan komplikasi
 
 Kalender dan cuaca
-• Hari libur resmi Turki dan 32 negara lain, berdampingan dengan kalender di ponsel Anda (termasuk Google Kalender)
-• Prakiraan per jam dan 14 hari, kualitas udara dan serbuk sari, serta layar yang berubah mengikuti cuaca
+• Libur nasional dan cuti bersama Indonesia, serta libur resmi 32 negara, berdampingan dengan kalender di ponsel Anda
+• Kalender Hijriah versi Kemenag dan pengonversi tanggal
+• Jika mau, 22 kalender lagi: Tionghoa, Jawa, Hindu, Buddha, dan lainnya
+• Prakiraan per jam dan 14 hari, kualitas udara, layar yang berubah mengikuti cuaca
 
 Alarm, tidur, dan fokus
-• Alarm yang berbunyi di layar kunci, dengan volume yang naik perlahan dan tugas untuk mematikannya: hitungan, mengguncang ponsel, atau memindai kode
-• Rencana tidur, suara pengantar tidur, dan alarm pintar
-• Pomodoro, pengatur waktu belajar, latihan interval, dan pemblokiran aplikasi saat fokus
+• Alarm yang tetap berbunyi dalam mode senyap, dengan tugas mematikan seperti hitungan, guncangan, jongkok, atau membaca keras
+• Rencana tidur, suara tidur, alarm pintar
+• Pomodoro, penghitung belajar, pemblokiran aplikasi saat fokus
 
 Alat
-• Timer, stopwatch, jam catur, metronom, jam berbicara, perencana rapat, kalkulator jam dan tanggal
-• Musim, kalender bulan, gerhana, dan langit malam
+• Timer, stopwatch, latihan interval, jam catur, metronom, jam berbicara
+• Jam dunia dengan bola dunia berputar, perencana rapat, kalkulator waktu dan tanggal
+• Musim, kalender Bulan, gerhana, langit malam, golden hour untuk fotografi
+• Kartu ucapan untuk Jumat, Ramadan, Lebaran, dan ulang tahun
+
+Akun, jika Anda mau
+• Lingkaran zikir dan khatam, grup bersama keluarga atau teman
+• Data Anda tersinkron di semua perangkat
+• Semuanya berfungsi tanpa akun; coba "Jelajahi demo" dulu
 
 Privasi
-Tanpa akun, tanpa iklan, tanpa pelacakan. Jadwal sholat dihitung di ponsel Anda. Hanya untuk cuaca dan masjid terdekat, lokasi perkiraan dikirim ke layanan terkait (Open-Meteo, OpenStreetMap), tidak pernah identitas Anda. Lihat setiap izin di Pengaturan › Izin.
+Tanpa iklan, tanpa pelacakan. Aplikasi tidak memakai kamera. Lokasi Anda tetap di ponsel; hanya untuk cuaca dan masjid terdekat lokasi perkiraan dikirim ke layanan terkait (Open-Meteo, OpenStreetMap), tanpa identitas Anda. Izin diminta dengan penjelasan singkat saat fitur pertama kali dibuka; lihat dan matikan semuanya di Pengaturan › Izin.
 
-Dalam 19 bahasa. Jam & Tanggal adalah produk Bumba Life. Web: time.bumba.tr
+Dalam 19 bahasa. Untuk ponsel dan tablet Android, Wear OS, dan Android TV.
+
+Jam & Tanggal adalah produk Bumba Life. Web: time.bumba.tr

@@ -1,44 +1,44 @@
-Hora y Fecha reúne reloj, widgets, el clima, calendario, alarmas y herramientas del día a día en una sola app sencilla. Totalmente gratis: sin anuncios, sin pagos, sin registro obligatorio, sin rastreo.
+Hora y Fecha reúne reloj, widgets, el clima, calendario, alarmas y herramientas del día a día en una sola app sencilla. Sin anuncios, sin pagos, sin registro obligatorio, sin rastreo.
 
-LISTA DESDE EL PRINCIPIO
+Lista desde el principio
 • Reloj, clima y calendario están listos al abrirla por primera vez
 • Toca Añadir en la barra inferior para fijar relojes mundiales, sueño, tarjetas de felicitación u horarios de oración
 • Todo lo demás está en Todo, con búsqueda
 
-RELOJ Y WIDGETS
+Reloj y widgets
 • 21 estilos de reloj y 25 esferas analógicas; pantalla completa y modo noche rojo tenue
 • Muestra el clima, la fecha o relojes mundiales bajo el reloj
 • Widgets de reloj, relojes mundiales, clima, cuentas regresivas y fase lunar
 • En Wear OS, la hora, el clima, la próxima alarma y las cuentas regresivas en mosaicos y complicaciones
 
-CALENDARIO Y TIEMPO
+Calendario y tiempo
 • Festivos de 32 países, entre ellos México, junto a los calendarios de tu teléfono
 • Si quieres, 22 calendarios más: chino, judío, hindú, persa, cristiano y otros
 • Pronóstico por horas y de 14 días, calidad del aire y una pantalla que cambia con el clima
 
-ALARMA, SUEÑO Y CONCENTRACIÓN
+Alarma, sueño y concentración
 • Alarmas que suenan incluso en silencio, con tareas para apagarlas: cálculo, agitar, sentadillas o leer en voz alta
 • Plan de sueño, sonidos para dormir, alarma inteligente
 • Pomodoro, temporizador de estudio, bloqueo de apps mientras te concentras
 
-HERRAMIENTAS
+Herramientas
 • Temporizador, cronómetro, entrenamiento por intervalos, reloj de ajedrez, metrónomo, reloj parlante
 • Relojes mundiales con globo giratorio, planificador de reuniones, calculadoras de hora y fecha
 • Estaciones, calendario lunar, eclipses, cielo nocturno, hora dorada para fotografía
 • Tarjetas de felicitación para cumpleaños, Año Nuevo y más
 
-HORARIOS DE ORACIÓN
+Horarios de oración
 • Horarios de oración en cualquier lugar, con 14 métodos de cálculo y el Asr hanafí
 • Avisos con el adhan, calendario de Ramadán
 • Brújula de la qibla, mezquitas cercanas y directo desde la Kaaba
 • El Corán en árabe, súplicas, los 99 nombres de Alá, contador de tasbih, registro de oración y ayuno, calculadora de zakat
 
-CUENTA GRATUITA, SI LA QUIERES
+Cuenta, si la quieres
 • Grupos compartidos con familia o amigos: cuentas regresivas, relojes mundiales, encuestas de reunión
 • Tus ajustes se sincronizan entre tus dispositivos
 • Todo funciona sin cuenta; prueba primero «Ver la demo»
 
-PRIVACIDAD
+Privacidad
 Sin anuncios ni rastreo. La app nunca usa la cámara. Tu ubicación se queda en el teléfono; solo para el clima y las mezquitas cercanas se envía una ubicación aproximada al servicio (Open-Meteo, OpenStreetMap), nunca quién eres. Los permisos se piden con una breve explicación la primera vez que abres una función; míralos y desactívalos en Ajustes › Permisos.
 
 En 19 idiomas. Para teléfonos y tablets Android, Wear OS y Android TV.

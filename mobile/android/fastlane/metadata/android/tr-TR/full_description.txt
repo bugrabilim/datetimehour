@@ -1,45 +1,45 @@
-Saat Tarih; saat, takvim, hava durumu, alarm ve günlük araçları tek, sade bir uygulamada toplar. Namaz vakitleri, ezan ve kıble de var. Tamamen ücretsizdir: reklam yok, ücret yok, üyelik şart değil, takip yok.
+Saat Tarih; saat, takvim, hava durumu, alarm ve günlük araçları tek, sade bir uygulamada toplar. Namaz vakitleri, ezan ve kıble de var. Reklam yok, ücret yok, üyelik şart değil, takip yok.
 
-HAZIR GELİR, SİZ EKLERSİNİZ
+Hazır gelir, siz eklersiniz
 • Saat, hava ve takvim ilk açılışta hazır
 • Alt çubuktaki Ekle düğmesiyle vakitleri, dünya saatlerini, uykuyu ya da tebrik kartlarını bir dokunuşla ekleyin
 • Her şey Tümü'nde, aramayla
 
-SAAT VE WIDGET'LAR
+Saat ve wıdget'lar
 • 21 saat modeli ve 25 analog kadran; tam ekran ve kısık kırmızı gece modu
 • Saatin altına sıradaki vakit, hava, tarih ya da dünya saatlerini ekleyin
 • Saat, dünya saatleri, hava, geri sayım ve Ay evresi widget'ları
 • Wear OS'ta kutucuk ve komplikasyonlarla saat, hava, sıradaki vakit, alarm ve geri sayım
 
-TAKVİM VE HAVA
+Takvim ve hava
 • Resmî tatiller, arifeler, dini ve özel günler; telefonunuzdaki takvimlerle bir arada
 • Hicri takvim ve çevirici, köprü tatil planlayıcı, 32 ülkenin resmî tatilleri
 • İsterseniz 22 takvim daha: Çin, Yahudi, Hindu, Fars ve diğerleri
 • Saatlik ve 14 günlük tahmin, hava kalitesi, havaya göre canlanan ekran
 
-NAMAZ VAKİTLERİ VE İBADET
+Namaz vakitleri ve ibadet
 • 81 il ve 973 ilçe; Diyanet yöntemi ve 13 hesap yöntemi daha, Hanefî ikindi
 • Ezanlı vakit bildirimi, vakitte alarm, Ramazan imsakiyesi
 • Kıble pusulası ve yakındaki camiler, Kâbe'den canlı yayın
 • Kur'an-ı Kerim (Arapça), dualar, Esmaü'l-Hüsna, zikirmatik, namaz ve oruç takibi, zekât hesabı
 
-ALARM, UYKU VE ODAK
+Alarm, uyku ve odak
 • Telefon sessizdeyken de çalan alarm; matematik, sallama, çömelme, sesli okuma gibi kapatma görevleri
 • Uyku planı, uyku sesleri, akıllı alarm
 • Pomodoro, ders çalışma sayacı, odak sırasında uygulama engelleme
 
-ARAÇLAR
+Araçlar
 • Zamanlayıcı, kronometre, aralık antrenmanı, satranç saati, metronom, konuşan saat
 • Dönen dünyayla dünya saatleri, toplantı planlayıcı, saat ve tarih hesaplama
 • Mevsimler, Ay takvimi, tutulmalar, gece gökyüzü, fotoğraf için altın saat
 • Doğum günü, yılbaşı, Cuma, Ramazan, bayram ve kandiller için tebrik kartları
 
-İSTERSENİZ ÜCRETSİZ ÜYELİK
+İsterseniz üyelik
 • Zikir ve hatim halkaları, ailenizle ya da arkadaşlarınızla ortak gruplar
 • Kayıtlarınız cihazlarınız arasında eşitlenir
 • Üye olmadan da her şey çalışır; "Demoyu gez" ile önce bakabilirsiniz
 
-GİZLİLİK
+Gizlilik
 Reklam ve takip yok. Uygulama kamerayı kullanmaz. Konumunuz telefonda kalır; yalnız hava durumu ve yakındaki camiler için yaklaşık konum ilgili servise (Open-Meteo, OpenStreetMap) gider, kim olduğunuz gitmez. İzinler, o özelliği ilk açtığınızda kısa bir açıklamayla istenir; hepsini Ayarlar › İzinler'den görür, kapatırsınız.
 
 19 dilde. Android telefon ve tabletler, Wear OS ve Android TV için.

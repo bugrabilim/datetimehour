@@ -1,37 +1,46 @@
-Hora e Data reúne horários de oração, qibla, relógio, calendário, clima e ferramentas do dia a dia em um app simples. Sem conta, sem anúncios e sem rastreamento.
+Hora e Data reúne relógio, widgets, clima, calendário, alarmes e ferramentas do dia a dia em um só app simples. Sem anúncios, sem taxas, sem cadastro obrigatório, sem rastreamento.
 
-Horários de oração e culto
-• Horários de oração em qualquer lugar do mundo, com 14 métodos de cálculo (MWL, Umm al-Qura, ISNA, Egito, Karachi, Diyanet e outros) e Asr hanafita
-• As 81 províncias e 973 distritos da Turquia
-• Notificação na hora ou antes: a primeira frase do adhan, um toque curto ou um aviso falado
-• Se quiser, o celular muda para vibrar ou Não perturbe na hora da oração
-• Tabela do Ramadã para compartilhar como imagem, com contagem regressiva do iftar e do suhur
-• Bússola da qibla e mesquitas próximas no mapa
-• O Alcorão em árabe, súplicas, os 99 nomes de Alá, hadiths, guia da oração, contador de dhikr, acompanhamento de orações e jejuns, cálculo do zakat
-• Calendário hijri e conversor, dias religiosos e noites sagradas, cartões para sexta-feira, Ramadã e Eid
+Horários de oração
+• Horários de oração em qualquer lugar, com 14 métodos de cálculo e o Asr hanafita
+• Notificações com o adhan, calendário do Ramadã
+• Bússola da qibla, mesquitas próximas e transmissão ao vivo da Caaba
+• O Alcorão em árabe, súplicas, os 99 nomes de Alá, contador de tasbih, registro de oração e jejum, calculadora de zakat
 
-Feito para você
-• Cinco perguntas rápidas na primeira abertura montam a sua barra de abas. As seções que você não usa ficam ocultas e não enviam notificações
+Pronto desde o início
+• Relógio, clima e calendário prontos na primeira abertura
+• Toque em Adicionar na barra inferior para fixar relógios mundiais, sono, cartões de felicitação ou horários de oração
+• Todo o resto fica em Tudo, com busca
 
 Relógio e widgets
-• 21 modelos de relógio e 25 mostradores analógicos; tela cheia e modo noturno em vermelho suave
-• Widgets para a tela inicial: próxima oração, horários de hoje, data hijri, relógios, relógios mundiais, clima e fase da Lua
-• App para Wear OS com bloco e complicações, app para Android TV, protetor de tela, relógio flutuante e blocos de Configurações rápidas
+• 21 estilos de relógio e 25 mostradores analógicos; tela cheia e modo noturno vermelho suave
+• Mostre o clima, a data ou relógios mundiais abaixo do relógio
+• Widgets de relógio, relógios mundiais, clima, contagens regressivas e fase da Lua
+• No Wear OS, hora, clima, próximo alarme e contagens regressivas em blocos e complicações
 
 Calendário e clima
-• Feriados da Turquia e de outros 32 países, ao lado das agendas do seu celular (incluindo o Google Agenda)
-• Previsão por hora e para 14 dias, qualidade do ar e pólen, e uma tela que muda com o clima
+• Feriados de 32 países, incluindo o Brasil, ao lado dos calendários do seu celular
+• Se quiser, mais 22 calendários: chinês, judaico, hindu, persa, cristão e outros
+• Previsão por hora e de 14 dias, qualidade do ar e uma tela que muda com o clima
 
 Alarme, sono e foco
-• Alarme que toca na tela de bloqueio, com volume que sobe aos poucos e tarefas para desligar: contas, sacudir o celular ou ler um código
-• Plano de sono, sons para dormir e alarme inteligente
-• Pomodoro, cronômetro de estudo, treino intervalado e bloqueio de apps durante o foco
+• Alarmes que tocam até no modo silencioso, com tarefas para desligar: contas, sacudir, agachamentos ou ler em voz alta
+• Plano de sono, sons para dormir, alarme inteligente
+• Pomodoro, cronômetro de estudo, bloqueio de apps durante o foco
 
 Ferramentas
-• Timer, cronômetro, relógio de xadrez, metrônomo, relógio falante, planejador de reuniões, cálculo de horas e datas
-• Estações, calendário lunar, eclipses e céu noturno
+• Timer, cronômetro, treino intervalado, relógio de xadrez, metrônomo, relógio falante
+• Relógios mundiais com globo girando, planejador de reuniões, calculadoras de hora e data
+• Estações, calendário lunar, eclipses, céu noturno, hora dourada para fotografia
+• Cartões de felicitação para aniversários e outras datas
+
+Conta, se você quiser
+• Grupos compartilhados com família ou amigos: contagens regressivas, relógios mundiais, enquetes de reunião
+• Seus ajustes são sincronizados entre seus aparelhos
+• Tudo funciona sem conta; experimente antes "Ver a demonstração"
 
 Privacidade
-Sem conta, sem anúncios, sem rastreamento. Os horários de oração são calculados no seu celular. Só para o clima e as mesquitas próximas uma localização aproximada vai ao serviço (Open-Meteo, OpenStreetMap), nunca quem você é. Veja cada permissão em Ajustes › Permissões.
+Sem anúncios, sem rastreamento. O app nunca usa a câmera. Sua localização fica no celular; só para o clima e as mesquitas próximas uma localização aproximada vai para o serviço (Open-Meteo, OpenStreetMap), nunca quem você é. As permissões são pedidas com uma breve explicação na primeira vez que você abre um recurso; veja e desative todas em Ajustes › Permissões.
 
-Em 19 idiomas. Hora e Data é um produto Bumba Life. Web: time.bumba.tr
+Em 19 idiomas. Para celulares e tablets Android, Wear OS e Android TV.
+
+Hora e Data é um produto Bumba Life. Web: time.bumba.tr
