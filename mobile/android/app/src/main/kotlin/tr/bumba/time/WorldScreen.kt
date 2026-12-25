@@ -75,7 +75,6 @@ fun WorldScreen() {
     var picking by remember { mutableStateOf<String?>(null) }
     val now = if (shift) Instant.ofEpochMilli(whenMs) else live
     // Küre / harita / 24 saat kadranı (2. analiz #129, #131) ve şehir başına hava
-    var view by remember { mutableStateOf(Prefs.store.getString("world.view", "globe") ?: "globe") }
     val wxVersion = rememberWorldWeather(cities)
 
     fun save(list: List<String>) = Prefs.saveWorld(list.joinToString(","))
@@ -151,13 +150,24 @@ fun WorldScreen() {
     val wide = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600 && !editing
     LazyColumn(Modifier.fillMaxSize()) {
         item {
-            WorldViewSwitch(view) { view = it; Prefs.store.edit().putString("world.view", it).apply() }
-            when (view) {
-                "map" -> WorldMapCard(cities, now, Modifier.padding(horizontal = 16.dp))
-                "dial" -> WorldDial(cities, now, onShift = { ms -> shift = true; whenMs = ms; BadgeStore.hit(Badge.CEVIRICI) }, Modifier.fillMaxWidth().padding(horizontal = 16.dp))
-                else -> GlobeView(Modifier.fillMaxWidth().height(340.dp))
+            // Düzenle ve + şehir listesinin başında (iOS gibi)
+            Row(
+                Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(L("world.h1"), Modifier.weight(1f), color = Theme.c.muted, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                TextButton(onClick = { editing = !editing }) {
+                    Text(if (editing) L("world.done") else L("home.edit"), color = Theme.c.accent, fontWeight = FontWeight.SemiBold)
+                }
+                IconButton(onClick = { adding = true }) { Icon(Icons.Filled.Add, L("world.addCity"), tint = Theme.c.accent) }
             }
         }
+        if (wide) items(cities.chunked(2), key = { it.first().key }) { pair ->
+            Row(Modifier.fillMaxWidth()) {
+                for (c in pair) Box(Modifier.weight(1f)) { cityRow(c) }
+                if (pair.size == 1) Spacer(Modifier.weight(1f))
+            }
+        } else items(cities, key = { it.key }) { city -> cityRow(city) }
         item {
             AppCard(Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -184,25 +194,12 @@ fun WorldScreen() {
                 }
             }
         }
+        // Küre sayfanın altında küçük kart (25 Aralık 2026 sadeleştirmesi: liste önce; harita ve 24 saat kadranı kalktı)
         item {
-            // Düzenle ve + şehir listesinin başında (iOS gibi)
-            Row(
-                Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(L("world.h1"), Modifier.weight(1f), color = Theme.c.muted, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                TextButton(onClick = { editing = !editing }) {
-                    Text(if (editing) L("world.done") else L("home.edit"), color = Theme.c.accent, fontWeight = FontWeight.SemiBold)
-                }
-                IconButton(onClick = { adding = true }) { Icon(Icons.Filled.Add, L("world.addCity"), tint = Theme.c.accent) }
+            Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp).clip(RoundedCornerShape(20.dp))) {
+                GlobeView(Modifier.fillMaxWidth().height(260.dp))
             }
         }
-        if (wide) items(cities.chunked(2), key = { it.first().key }) { pair ->
-            Row(Modifier.fillMaxWidth()) {
-                for (c in pair) Box(Modifier.weight(1f)) { cityRow(c) }
-                if (pair.size == 1) Spacer(Modifier.weight(1f))
-            }
-        } else items(cities, key = { it.key }) { city -> cityRow(city) }
         item {
             if (cities.any { WorldWeather.cached(it.key) != null }) {
                 Text(L("world.wxNote") + " · " + L("weather.attribution"), Modifier.padding(horizontal = 20.dp, vertical = 6.dp), color = Theme.c.muted, fontSize = 12.sp)

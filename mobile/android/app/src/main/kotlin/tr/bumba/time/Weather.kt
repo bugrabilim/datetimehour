@@ -361,51 +361,6 @@ object AirCache {
     }
 }
 
-/** Model karşılaştırma (2. analiz #114): ECMWF, GFS ve ICON'un günlük en yüksek/en düşük sıcaklık ve yağış tahmini */
-data class ModelDay(val date: LocalDate, val max: Double, val min: Double, val mm: Double)
-
-object ModelCache {
-    val MODELS = listOf("ecmwf_ifs025" to "ECMWF", "gfs_seamless" to "GFS", "icon_seamless" to "ICON")
-    private var cache: Triple<String, Long, Map<String, List<ModelDay>>>? = null
-
-    fun seed(lat: Double, lon: Double, data: Map<String, List<ModelDay>>) {
-        cache = Triple(String.format(Locale.ROOT, "%.2f,%.2f", lat, lon), System.currentTimeMillis(), data)
-    }
-
-    suspend fun get(lat: Double, lon: Double): Map<String, List<ModelDay>>? {
-        val k = String.format(Locale.ROOT, "%.2f,%.2f", lat, lon)
-        cache?.let { if (it.first == k && System.currentTimeMillis() - it.second < 60 * 60_000) return it.third }
-        val v = withContext(Dispatchers.IO) {
-            runCatching {
-                val (la, lo) = k.split(",")
-                val url = "https://api.open-meteo.com/v1/forecast?latitude=$la&longitude=$lo&timezone=auto&forecast_days=7" +
-                    "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&models=" + MODELS.joinToString(",") { it.first }
-                val c = URL(url).openConnection() as HttpURLConnection
-                c.connectTimeout = 10_000; c.readTimeout = 15_000
-                val body = try {
-                    if (c.responseCode != 200) error("HTTP ${c.responseCode}")
-                    c.inputStream.bufferedReader().use { it.readText() }
-                } finally { c.disconnect() }
-                parse(JSONObject(body))
-            }.getOrNull()
-        }
-        if (v != null) cache = Triple(k, System.currentTimeMillis(), v)
-        return v
-    }
-
-    fun parse(o: JSONObject): Map<String, List<ModelDay>> {
-        val d = o.getJSONObject("daily")
-        val t = d.getJSONArray("time")
-        return MODELS.associate { (id, name) ->
-            fun arr(n: String) = d.optJSONArray("${n}_$id")
-            val mx = arr("temperature_2m_max"); val mn = arr("temperature_2m_min"); val pr = arr("precipitation_sum")
-            name to (0 until t.length()).mapNotNull { i ->
-                if (mx == null || mn == null || mx.isNull(i) || mn.isNull(i)) null
-                else ModelDay(LocalDate.parse(t.getString(i)), mx.getDouble(i), mn.getDouble(i), pr?.optDouble(i, 0.0)?.takeIf { !it.isNaN() } ?: 0.0)
-            }
-        }.filterValues { it.isNotEmpty() }
-    }
-}
 
 /**
  * Hava simgesi: gerçekçi 3D görsel (4 Kasım 2026, sahibin seçimi; Icons3D, Fluent Emoji 3D). Ekran okuyucuya durumun

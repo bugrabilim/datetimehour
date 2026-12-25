@@ -1,5 +1,10 @@
 package tr.bumba.time
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.foundation.background
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.Arrangement
@@ -54,12 +59,20 @@ private fun instants(year: Int): List<Pair<Int, Instant>> {
 @Composable
 fun SeasonsScreen() {
     // Ay takvimi ve tutulmalar alt sayfası (Ay kartına dokununca)
-    var moonPage by rememberSaveable { mutableStateOf(false) }
-    if (moonPage) {
-        BackHandler { moonPage = false }
+    // Gök sayfaları da Mevsimler'in içinde (25 Aralık 2026 sadeleştirmesi): Ay takvimi, gece gökyüzü, güneş yolu, fotoğraf ışığı
+    var sub by rememberSaveable { mutableStateOf<String?>(null) }
+    sub?.let { page ->
+        BackHandler { sub = null }
         Column(Modifier.fillMaxSize()) {
-            SubBar(L("moon.calendarLink"), onBack = { moonPage = false })
-            MoonScreen()
+            SubBar(L(SKY_PAGES.getValue(page).second), onBack = { sub = null })
+            Box(Modifier.weight(1f)) {
+                when (page) {
+                    "moon" -> MoonScreen()
+                    "sky" -> SkyScreen()
+                    "sunpath" -> SunPathScreen()
+                    else -> PhotoLightScreen()
+                }
+            }
         }
         return
     }
@@ -72,16 +85,18 @@ fun SeasonsScreen() {
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Hero(current, next, now, place)
-        // İki tonlu simgeler (8 Kasım 2026)
-        Info("globe", "kids.why.title", "kids.why.text", "kids.why.myth")
-        Info("flashlight", "kids.light.title", "kids.light.text")
-        Info("calendar", "kids.dates.title", "kids.dates.text")
-        Info("beach", "kids.south.title", "kids.south.text")
-        AppCard {
-            InfoTitle("idea", "kids.facts.title")
-            for (i in 1..5) Text("• " + L("kids.fact$i"), color = Theme.c.text, fontSize = 15.sp)
+        SunMoon(place, now) { sub = "moon" }
+        // Gök bölümleri
+        AppCard(padding = 4) {
+            for ((id, p) in SKY_PAGES) {
+                Row(Modifier.fillMaxWidth().clickable { sub = id }.padding(horizontal = 12.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    DuoChip(p.first, Theme.c.sky, box = 32.dp, glyph = 19.dp)
+                    Spacer(Modifier.width(12.dp))
+                    Text(L(p.second), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Theme.c.muted)
+                }
+            }
         }
-        SunMoon(place, now) { moonPage = true }
         // Kilit ekranında Güneş sayacı (2. analiz #150): sıradaki gün doğumu ya da batımına kalan süre
         val ctx = androidx.compose.ui.platform.LocalContext.current
         var liveSun by remember { mutableStateOf(Prefs.store.getBoolean(LiveNotifications.SUN_KEY, false)) }
@@ -110,8 +125,35 @@ fun SeasonsScreen() {
             }
             Text(L("nature.tableLead"), color = Theme.c.muted, fontSize = 12.sp)
         }
+        // Çocuklar için anlatım en altta, katlı (25 Aralık 2026)
+        var kidsOpen by rememberSaveable { mutableStateOf(false) }
+        AppCard(Modifier.clickable { kidsOpen = !kidsOpen }) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(L("kids.why.title"), Modifier.weight(1f), color = Theme.c.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                Icon(if (kidsOpen) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, null, tint = Theme.c.muted)
+            }
+        }
+        if (kidsOpen) {
+            // İki tonlu simgeler (8 Kasım 2026)
+            Info("globe", "kids.why.title", "kids.why.text", "kids.why.myth")
+            Info("flashlight", "kids.light.title", "kids.light.text")
+            Info("calendar", "kids.dates.title", "kids.dates.text")
+            Info("beach", "kids.south.title", "kids.south.text")
+            AppCard {
+                InfoTitle("idea", "kids.facts.title")
+                for (i in 1..5) Text("• " + L("kids.fact$i"), color = Theme.c.text, fontSize = 15.sp)
+            }
+        }
     }
 }
+
+/** Mevsimler'in içindeki gök sayfaları: kimlik → (simge, başlık anahtarı) */
+private val SKY_PAGES = linkedMapOf(
+    "moon" to ("moon" to "moon.calendarLink"),
+    "sky" to ("telescope" to "sky.h1"),
+    "sunpath" to ("sunset" to "sunpath.title"),
+    "photo" to ("aperture" to "photoApp.title"),
+)
 
 @Composable
 private fun Hero(current: Pair<Int, Instant>, next: Pair<Int, Instant>, now: Instant, place: AppPlace) {

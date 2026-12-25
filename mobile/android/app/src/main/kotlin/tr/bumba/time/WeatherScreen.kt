@@ -1,5 +1,6 @@
 package tr.bumba.time
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -91,22 +92,25 @@ fun WeatherScreen() {
                 Current(d)
                 val ctx = LocalContext.current
                 var editing by remember { mutableStateOf(false) }
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    // Paylaşım kartı (2. analiz #105)
-                    TextButton(onClick = { Share.image(ctx, ShareCards.weather(place, d), "hava.png", L("share.card")) }) {
-                        DuoIcon("share", 18.dp, Theme.c.accent); Spacer(Modifier.width(6.dp)); Text(L("share.card"), color = Theme.c.accent)
-                    }
-                    TextButton(onClick = { editing = true }) { Text(L("weather.cards"), color = Theme.c.accent) }
-                }
+                var onSet by remember { mutableStateOf(WeatherCards.on()) }
                 // Kartlar kişinin sırasıyla (16 Kasım 2026, sahibin isteği): saatlik ve 10 günlük tahmin varsayılan olarak en
                 // üstte; bir kartı basılı tutup sürükleyerek ya da "Kartları sırala"dan yeri değişir
                 var orderRaw by remember { mutableStateOf(Prefs.store.getString(WeatherCards.KEY, "") ?: "") }
-                ReorderColumn(WeatherCards.order(orderRaw), onOrder = {
-                    orderRaw = it.joinToString(","); Prefs.store.edit().putString(WeatherCards.KEY, orderRaw).apply()
+                val shown = WeatherCards.order(orderRaw).filter { it in onSet }
+                ReorderColumn(shown, onOrder = { v ->
+                    val rest = WeatherCards.order(orderRaw).filter { it !in onSet }
+                    orderRaw = (v + rest).joinToString(","); Prefs.store.edit().putString(WeatherCards.KEY, orderRaw).apply()
                 }) { id -> WeatherCardContent(id, d, place) { moonPage = true } }
-                if (editing) WeatherCardsDialog(WeatherCards.order(orderRaw), onOrder = {
-                    orderRaw = it.joinToString(","); Prefs.store.edit().putString(WeatherCards.KEY, orderRaw).apply()
+                if (editing) WeatherCardsDialog(WeatherCards.order(orderRaw), onSet, onOrder = { list, on ->
+                    orderRaw = list.joinToString(","); Prefs.store.edit().putString(WeatherCards.KEY, orderRaw).apply()
+                    onSet = on; WeatherCards.saveOn(on)
                 }, onDismiss = { editing = false })
+                // "Daha fazla" en altta (25 Aralık 2026, patronun isteği): paylaşım kartı ve kartlar
+                Text(L("common.more"), Modifier.fillMaxWidth(), color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                AppCard(padding = 4) {
+                    MoreRow("share", L("share.card")) { Share.image(ctx, ShareCards.weather(place, d), "hava.png", L("share.card")) }
+                    MoreRow("sliders", L("weather.cards")) { editing = true }
+                }
             }
             failed -> {
                 Text(L("weather.error"), color = Theme.c.muted, textAlign = TextAlign.Center)
@@ -125,7 +129,13 @@ fun WeatherScreen() {
  *  Kayıtta olmayan yeni kart sona eklenir. */
 object WeatherCards {
     const val KEY = "weather.order"
-    val ALL = listOf("hourly", "daily", "now", "chart", "activities", "details", "air", "sun", "moon", "meteogram", "models", "report", "live")
+    /** 25 Aralık 2026 sadeleştirmesi: saatlik şerit ve grafik tek kart, meteogram, model karşılaştırması ve "Dışarıda ne
+     *  yapılır?" kalktı; varsayılan olarak 5 kart açık ([DEFAULT_ON]), öbürleri "Kartlar"dan açılır (`weather.on`). */
+    val ALL = listOf("hourly", "daily", "now", "air", "sun", "details", "moon", "report", "live")
+    val DEFAULT_ON = listOf("hourly", "daily", "now", "air", "sun")
+    const val ON_KEY = "weather.on"
+    fun on(): Set<String> = Prefs.store.getString(ON_KEY, null)?.split(",")?.filter { it in ALL }?.toSet() ?: DEFAULT_ON.toSet()
+    fun saveOn(v: Set<String>) { Prefs.store.edit().putString(ON_KEY, ALL.filter { it in v }.joinToString(",")).apply() }
 
     fun order(raw: String): List<String> {
         val out = raw.split(",").filter { it in ALL }.distinct().toMutableList()
@@ -137,14 +147,10 @@ object WeatherCards {
         "hourly" -> L("weather.hourlyHeading")
         "daily" -> L("weather.dailyHeading10")
         "now" -> L("weather.now")
-        "chart" -> L("weather.card.chart")
-        "activities" -> L("act.title")
         "details" -> L("weather.details")
         "air" -> L("aqi.title")
         "sun" -> L("weather.card.sun")
         "moon" -> L("nature.moonHeading")
-        "meteogram" -> L("meteo.title")
-        "models" -> L("models.title")
         "report" -> L("wxr.title")
         else -> L("live.weather.toggleAndroid")
     }
@@ -153,21 +159,16 @@ object WeatherCards {
 @Composable
 private fun WeatherCardContent(id: String, d: WeatherData, place: AppPlace, openMoon: () -> Unit) {
     when (id) {
-        "hourly" -> Hourly(d)
+        // Saatlik eğri, çipler ve ayrıntı tek kartta (şerit ve grafik aynı bilgiyi iki kez gösteriyordu)
+        "hourly" -> HourlyChart(d)
         "daily" -> Daily(d)
         "now" -> NowCard(d)
-        "chart" -> HourlyChart(d)
-        // Dışarıdaki işlere uygunluk (2. analiz #113)
-        "activities" -> ActivitiesCard(d)
         "details" -> Details(d)
         // Hava kalitesi ve polen (2. analiz #111)
         "air" -> AirCard(place)
         // Güneş yayı ve Ay (2. analiz #109)
         "sun" -> SunMoonArc(Instant.now(), place)
         "moon" -> WeatherMoonCard(place, openMoon)
-        // Meteogram ve model karşılaştırma (2. analiz #114)
-        "meteogram" -> MeteogramCard(d)
-        "models" -> ModelsCard(place)
         // Anonim hava bildirimi (üyelik aşama 2d; girişliyken, sunucuda açıksa)
         "report" -> WeatherReportCard(place.lat, place.lon)
         "live" -> LiveWeatherCard()
@@ -250,26 +251,39 @@ fun ReorderColumn(items: List<String>, onOrder: (List<String>) -> Unit, content:
 
 /** "Kartları sırala": yukarı/aşağı düğmeleriyle sıralama (ekran okuyucu ve sürüklemeyi sevmeyenler için) */
 @Composable
-private fun WeatherCardsDialog(order: List<String>, onOrder: (List<String>) -> Unit, onDismiss: () -> Unit) {
+private fun WeatherCardsDialog(order: List<String>, on: Set<String>, onOrder: (List<String>, Set<String>) -> Unit, onDismiss: () -> Unit) {
     var list by remember { mutableStateOf(order) }
+    var sel by remember { mutableStateOf(on) }
     androidx.compose.material3.AlertDialog(
-        onDismissRequest = { onOrder(list); onDismiss() },
+        onDismissRequest = { onOrder(list, sel); onDismiss() },
         title = { Text(L("weather.cards")) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(L("weather.cardsHint"), color = Theme.c.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp))
                 list.forEachIndexed { i, id ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
+                        androidx.compose.material3.Checkbox(id in sel, { c -> sel = if (c) sel + id else sel - id })
                         Text(WeatherCards.title(id), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
                         TextButton(onClick = { list = list.toMutableList().apply { add(i - 1, removeAt(i)) } }, enabled = i > 0) { Text("↑") }
                         TextButton(onClick = { list = list.toMutableList().apply { add(i + 1, removeAt(i)) } }, enabled = i < list.size - 1) { Text("↓") }
                     }
                 }
-                TextButton(onClick = { list = WeatherCards.ALL }) { Text(L("world.reset"), color = Theme.c.accent) }
+                TextButton(onClick = { list = WeatherCards.ALL; sel = WeatherCards.DEFAULT_ON.toSet() }) { Text(L("world.reset"), color = Theme.c.accent) }
             }
         },
-        confirmButton = { TextButton({ onOrder(list); onDismiss() }) { Text(L("common.done"), color = Theme.c.accent) } },
+        confirmButton = { TextButton({ onOrder(list, sel); onDismiss() }) { Text(L("common.done"), color = Theme.c.accent) } },
     )
+}
+
+/** "Daha fazla" bölümündeki satır: iki tonlu simge, ad, ok */
+@Composable
+fun MoreRow(icon: String, title: String, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        DuoChip(icon, Theme.c.accent, box = 32.dp, glyph = 19.dp)
+        Spacer(Modifier.width(12.dp))
+        Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
+        androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Theme.c.muted)
+    }
 }
 
 /** Open-Meteo atfı (CC BY 4.0; sitedeki metin), dokununca open-meteo.com */
