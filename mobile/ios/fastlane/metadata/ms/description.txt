@@ -1,40 +1,47 @@
-Masa & Tarikh menghimpunkan waktu solat, kiblat, jam, kalendar, cuaca dan pelbagai alat harian dalam satu aplikasi yang kemas. Percuma, tanpa akaun, tanpa iklan dan tanpa penjejakan.
+Masa & Tarikh menghimpunkan jam, kalendar, cuaca, penggera dan alat harian dalam satu aplikasi yang kemas. Waktu solat, azan dan kiblat juga ada. Percuma sepenuhnya: tiada iklan, tiada bayaran, tidak perlu daftar, tiada penjejakan.
 
-WAKTU SOLAT DAN IBADAH
-• Waktu solat di mana-mana sahaja, dengan 14 kaedah pengiraan (MWL, Umm al-Qura, Singapura, Karachi, Diyanet dan lain-lain) serta Asar Hanafi
-• Kesemua 81 wilayah dan 973 daerah di Turki
-• Pemberitahuan dengan bunyi azan, jadual imsakiah Ramadan
-• Kompas kiblat dan masjid berdekatan
-• Al-Quran dalam bahasa Arab, doa, Asmaul Husna, pembilang tasbih, rekod solat dan puasa, kalkulator zakat
+SEDIA DARI AWAL, ANDA YANG MENAMBAH
+• Jam, cuaca dan kalendar sedia sebaik dibuka kali pertama
+• Dengan butang Tambah di bar bawah, tambah waktu solat, jam dunia, tidur atau kad ucapan dengan satu sentuhan
+• Selebihnya di Semua, dengan carian
 
-DISEDIAKAN UNTUK ANDA
-• Lima soalan ringkas semasa aplikasi dibuka kali pertama: waktu solat, cuaca, kalendar, jam dunia, musim. Bar tab dibina daripada jawapan anda
-• Bahagian yang tidak anda gunakan kekal tersembunyi dan tidak menghantar pemberitahuan
-
-JAM
-• 21 gaya jam dan 25 muka jam analog; skrin penuh dan mod malam merah malap
-• Paparkan waktu solat seterusnya, cuaca, tarikh atau jam dunia di bawah jam
-• Widget Skrin Utama dan Skrin Kunci, komplikasi Apple Watch
+JAM DAN WIDGET
+• 21 gaya jam dan 25 dail analog; skrin penuh dan mod malam merah malap
+• Tambah solat seterusnya, cuaca, tarikh atau jam dunia di bawah jam
+• Widget jam, jam dunia, cuaca, kira detik dan fasa Bulan
+• Di Apple Watch: masa, cuaca, solat seterusnya, penggera dan kira detik tanpa membuka aplikasi
 
 KALENDAR DAN CUACA
-• Cuti umum Turki dan 32 negara lain, hari kebesaran agama dan hari istimewa, di sebelah kalendar dalam telefon anda
-• Kalendar Hijrah dan penukar tarikh
-• Ramalan setiap jam dan 10 hari, kualiti udara, serta skrin yang berubah mengikut cuaca
+• Cuti umum 32 negara di sebelah kalendar dalam telefon anda
+• Takwim Hijrah dan penukar tarikh
+• Jika mahu, 22 kalendar lagi: Cina, Hindu, Buddha, Jawa dan lain-lain
+• Ramalan setiap jam dan 10 hari, kualiti udara, skrin yang berubah mengikut cuaca
+
+WAKTU SOLAT DAN IBADAH
+• Waktu solat di mana-mana dengan kaedah JAKIM/Singapura dan 13 kaedah lain, termasuk Asar Hanafi
+• Pemberitahuan dengan suara azan, penggera pada waktu solat, jadual imsakiah Ramadan
+• Kompas kiblat, masjid berdekatan dan siaran langsung dari Kaabah
+• Al-Quran, doa, Asmaul Husna, tasbih, penjejak solat dan puasa, kalkulator zakat
 
 PENGGERA, TIDUR DAN FOKUS
-• Penggera yang tetap berbunyi dalam mod senyap, dengan tugasan untuk mematikannya: soalan matematik, menggoncang telefon atau mengimbas kod
+• Penggera yang berbunyi walaupun dalam mod senyap, dengan tugas untuk mematikannya seperti matematik, goncang, cangkung atau membaca kuat
 • Pelan tidur, bunyi tidur, penggera pintar
-• Pomodoro, pemasa ulang kaji, sekatan aplikasi semasa fokus
+• Pomodoro, pemasa belajar, sekatan aplikasi semasa fokus
 
 ALAT
-• Pemasa, jam randik, latihan selang masa, jam catur, metronom, jam bercakap
+• Pemasa, jam randik, latihan selang, jam catur, metronom, jam bercakap
 • Jam dunia dengan glob berputar, perancang mesyuarat, kalkulator masa dan tarikh
-• Musim, kalendar bulan, gerhana, langit malam, zodiak
-• Kad ucapan untuk hari Jumaat, Ramadan, Hari Raya dan malam-malam mulia
+• Musim, kalendar Bulan, gerhana, langit malam, golden hour untuk fotografi
+• Kad ucapan untuk Jumaat, Ramadan, Hari Raya, hari jadi dan tahun baharu
+
+AKAUN PERCUMA, JIKA ANDA MAHU
+• Halaqah zikir dan khatam, kumpulan bersama keluarga atau rakan
+• Data anda disegerakkan antara peranti
+• Semuanya berfungsi tanpa akaun; cuba demo dahulu
 
 PRIVASI
-Tiada akaun, tiada iklan, tiada penjejakan. Lokasi anda kekal dalam telefon untuk mengira waktu solat; hanya untuk cuaca dan masjid berdekatan, lokasi anggaran dihantar kepada perkhidmatan berkaitan (Apple, Open-Meteo), bukan identiti anda. Lihat dan matikan setiap kebenaran di Settings › Permissions.
+Tiada iklan, tiada penjejakan. Aplikasi tidak menggunakan kamera. Lokasi anda kekal dalam telefon; hanya untuk cuaca dan masjid berdekatan lokasi anggaran dihantar kepada perkhidmatan berkaitan (Apple, Open-Meteo), tanpa identiti anda. Kebenaran diminta dengan penerangan ringkas apabila ciri dibuka kali pertama; lihat dan matikan semuanya dalam Tetapan › Kebenaran.
 
-Antara muka aplikasi tersedia dalam bahasa Inggeris, bahasa Indonesia dan 16 bahasa lain; bahasa Melayu belum ada. Di telefon, nama aplikasi mengikut bahasa antara muka, contohnya Time & Date. Untuk iPhone, iPad dan Apple Watch.
+Dalam 19 bahasa. Untuk iPhone, iPad dan Apple Watch.
 
 Masa & Tarikh ialah produk Bumba Life. Web: time.bumba.tr

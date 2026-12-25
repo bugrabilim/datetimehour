@@ -1,12 +1,14 @@
 Yang baru di 1.1
-• Lima pertanyaan singkat saat pertama dibuka menyiapkan aplikasi untuk Anda
-• Pengaturan › Izin: untuk apa setiap izin, matikan dengan satu ketukan
-• Navigasi baru: pilihan Anda di bilah tab, sisanya di Semua
-• Kompas kiblat, masjid terdekat, Al-Qur'an, doa, Asmaul Husna, penghitung tasbih, pencatat salat dan puasa
-• 14 metode perhitungan dan 973 distrik di Turki
+• Bilah bawah baru: jam, cuaca, dan kalender siap; tambahkan jadwal sholat, jam dunia, tidur, atau kartu ucapan dengan tombol Tambah, semuanya ada di Semua
+• Pengenalan singkat; izin diminta dengan penjelasan saat fitur pertama kali dibuka
+• Pengaturan › Izin: untuk apa setiap izin, matikan sekali sentuh
+• Metode Kemenag, kalender Hijriah Kemenag, Rashdul Qiblat, dan libur resmi Indonesia
+• Kompas kiblat, masjid terdekat, siaran langsung dari Ka'bah, Al-Qur'an, doa, Asmaul Husna, tasbih, pencatat sholat dan puasa
+• Komplikasi Apple Watch untuk jam, cuaca, alarm, dan hitung mundur
+• 22 kalender tambahan dan libur resmi 32 negara
+• 25 muka analog, mode malam, dan layar yang berubah mengikuti cuaca
 • Rencana tidur, alarm pintar, dan tugas mematikan alarm
-• Pomodoro, pengatur waktu belajar, dan pemblokiran aplikasi saat fokus
-• Jam catur, metronom, jam berbicara, dan banyak alat lainnya
-• 25 muka jam analog, mode malam, dan layar yang mengikuti cuaca
-• iPad dan Apple Watch
-• 19 bahasa
+• Pomodoro, penghitung belajar, dan pemblokiran aplikasi saat fokus
+• Jam catur, metronom, jam berbicara, golden hour, dan banyak alat lain
+• Akun gratis opsional: lingkaran zikir dan khatam, grup bersama
+• Dukungan iPad dan 19 bahasa

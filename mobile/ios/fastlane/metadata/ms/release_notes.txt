@@ -1,12 +1,14 @@
-Apa yang baharu dalam 1.1
-• Lima soalan ringkas semasa aplikasi dibuka kali pertama menyediakannya untuk anda
-• Settings › Permissions: kegunaan setiap kebenaran, matikan dengan satu ketikan
-• Navigasi baharu: pilihan anda di bar tab, selebihnya di halaman All
-• Kompas kiblat, masjid berdekatan, Al-Quran, doa, Asmaul Husna, pembilang tasbih, rekod solat dan puasa
-• 14 kaedah pengiraan dan 973 daerah di Turki
-• Pelan tidur, penggera pintar dan tugasan bangun tidur
-• Pomodoro, pemasa ulang kaji dan sekatan aplikasi semasa fokus
-• Jam catur, metronom, jam bercakap dan banyak lagi alat
-• 25 muka jam analog, mod malam dan skrin yang berubah mengikut cuaca
-• iPad dan Apple Watch
-• 19 bahasa
+Yang baharu dalam 1.1
+• Bar bawah baharu: jam, cuaca dan kalendar sedia; tambah waktu solat, jam dunia, tidur atau kad ucapan dengan butang Tambah, semuanya di Semua
+• Pengenalan ringkas; kebenaran diminta dengan penerangan apabila ciri dibuka kali pertama
+• Tetapan › Kebenaran: untuk apa setiap kebenaran, matikan dengan satu sentuhan
+• Kompas kiblat, masjid berdekatan, siaran langsung dari Kaabah, Al-Quran, doa, Asmaul Husna, tasbih, penjejak solat dan puasa
+• 14 kaedah pengiraan waktu solat
+• Komplikasi Apple Watch untuk masa, cuaca, penggera dan kira detik
+• 22 kalendar tambahan dan cuti umum 32 negara
+• 25 dail analog, mod malam dan skrin yang berubah mengikut cuaca
+• Pelan tidur, penggera pintar dan tugas mematikan penggera
+• Pomodoro, pemasa belajar dan sekatan aplikasi semasa fokus
+• Jam catur, metronom, jam bercakap, golden hour dan banyak lagi alat
+• Akaun percuma pilihan: halaqah zikir dan khatam, kumpulan bersama
+• Sokongan iPad dan 19 bahasa

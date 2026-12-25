@@ -1,54 +1,47 @@
-Masa & Tarikh menghimpunkan waktu solat dan azan, kiblat, al-Quran, cuaca, jam, widget, penggera, kalendar dan pelbagai alat harian dalam satu aplikasi yang kemas. Akaun tidak wajib, tanpa iklan dan tanpa penjejakan.
+Masa & Tarikh menghimpunkan jam, kalendar, cuaca, penggera dan alat harian dalam satu aplikasi yang kemas. Waktu solat, azan dan kiblat juga ada. Percuma sepenuhnya: tiada iklan, tiada bayaran, tidak perlu daftar, tiada penjejakan.
 
-Waktu solat, al-Quran dan kiblat
-• Waktu solat di mana-mana sahaja dengan 14 kaedah pengiraan dan Asar Hanafi; kesemua 81 wilayah dan 973 daerah di Turki
-• Pemberitahuan dengan azan, penggera waktu solat, mod senyap semasa waktu solat, jadual imsakiah Ramadan
-• Kompas kiblat dan masjid berdekatan
-• Al-Quran dalam bahasa Arab, doa, Asmaul Husna, pembilang tasbih, rekod solat dan puasa, kalkulator zakat, kad ucapan
+SEDIA DARI AWAL, ANDA YANG MENAMBAH
+• Jam, cuaca dan kalendar sedia sebaik dibuka kali pertama
+• Dengan butang Tambah di bar bawah, tambah waktu solat, jam dunia, tidur atau kad ucapan dengan satu sentuhan
+• Selebihnya di Semua, dengan carian
 
-Cuaca
-• Ramalan setiap jam dan 14 hari, kualiti udara dan debunga, perbandingan tiga model cuaca
-• Skrin yang bergerak mengikut cuaca: hujan, salji, awan, angin dan kilat
-• Ringkasan cuaca pagi dan pemberitahuan cuaca pilihan
+JAM DAN WIDGET
+• 21 gaya jam dan 25 dail analog; skrin penuh dan mod malam merah malap
+• Tambah solat seterusnya, cuaca, tarikh atau jam dunia di bawah jam
+• Widget jam, jam dunia, cuaca, kira detik dan fasa Bulan
+• Di Wear OS: masa, cuaca, solat seterusnya, penggera dan kira detik melalui jubin dan komplikasi
 
-Tentang bahasa
-Antara muka aplikasi tersedia dalam bahasa Inggeris, bahasa Indonesia dan 16 bahasa lain; bahasa Melayu belum ada. Bahasa boleh dipilih di dalam aplikasi. Di telefon, nama aplikasi mengikut bahasa antara muka, contohnya Time & Date.
+KALENDAR DAN CUACA
+• Cuti umum 32 negara di sebelah kalendar dalam telefon anda
+• Takwim Hijrah dan penukar tarikh
+• Jika mahu, 22 kalendar lagi: Cina, Hindu, Buddha, Jawa dan lain-lain
+• Ramalan setiap jam dan 14 hari, kualiti udara, skrin yang berubah mengikut cuaca
 
-Disediakan untuk anda
-• Beberapa soalan ringkas semasa aplikasi dibuka kali pertama; bar bawah dibina daripada bahagian yang anda mahu
-• Bahagian yang tidak anda gunakan kekal tersembunyi dan tidak menghantar pemberitahuan; yang lain hanya satu ketikan
+WAKTU SOLAT DAN IBADAH
+• Waktu solat di mana-mana dengan kaedah JAKIM/Singapura dan 13 kaedah lain, termasuk Asar Hanafi
+• Pemberitahuan dengan suara azan, penggera pada waktu solat, jadual imsakiah Ramadan
+• Kompas kiblat, masjid berdekatan dan siaran langsung dari Kaabah
+• Al-Quran, doa, Asmaul Husna, tasbih, penjejak solat dan puasa, kalkulator zakat
 
-Jam dan widget
-• 21 gaya jam dan 25 muka jam analog; skrin penuh, mod malam merah malap untuk tepi katil dan penyelamat skrin
-• 27 widget Skrin Utama: jam analog, digital dan bersaat, jam dunia, cuaca, fasa bulan, matahari terbit dan terbenam, kira detik, foto, kemajuan tahun dan banyak lagi, dengan gaya lut sinar dan kaca
-• Jam terapung di atas aplikasi lain, jubin Tetapan Pantas
-• Aplikasi Wear OS dengan jubin dan komplikasi, serta jam skrin penuh untuk Android TV
+PENGGERA, TIDUR DAN FOKUS
+• Penggera yang berbunyi walaupun dalam mod senyap, dengan tugas untuk mematikannya seperti matematik, goncang, cangkung atau membaca kuat
+• Pelan tidur, bunyi tidur, penggera pintar
+• Pomodoro, pemasa belajar, sekatan aplikasi semasa fokus
 
-Penggera, tidur dan fokus
-• Penggera skrin penuh pada skrin kunci, dengan kelantangan beransur-ansur, pustaka bunyi dan latar belakang
-• Tugasan untuk mematikannya: soalan matematik, menggoncang telefon, langkah, cangkung, mengimbas kod, mencari objek, permainan ingatan atau menaip
-• Penggera pintar, pelan tidur dengan peringatan waktu tidur, bunyi tidur dan bunyi alam
-• Pomodoro dengan statistik dan senarai tugasan, pemasa ulang kaji, sekatan aplikasi semasa fokus
-• Latihan selang masa dengan panduan suara, walaupun skrin dimatikan; simpan senaman ke Health Connect
+ALAT
+• Pemasa, jam randik, latihan selang, jam catur, metronom, jam bercakap
+• Jam dunia dengan glob berputar, perancang mesyuarat, kalkulator masa dan tarikh
+• Musim, kalendar Bulan, gerhana, langit malam, golden hour untuk fotografi
+• Kad ucapan untuk Jumaat, Ramadan, Hari Raya, hari jadi dan tahun baharu
 
-Kalendar
-• Paparan bulan, minggu, hari, agenda dan tahun, di sebelah kalendar dalam telefon anda
-• Cuti umum 31 negara, termasuk Singapura, dan hari istimewa
-• Kalendar Hijrah dan penukar tarikh
+AKAUN PERCUMA, JIKA ANDA MAHU
+• Halaqah zikir dan khatam, kumpulan bersama keluarga atau rakan
+• Data anda disegerakkan antara peranti
+• Semuanya berfungsi tanpa akaun; cuba demo dahulu
 
-Alat
-• Pemasa bernama, beberapa jam randik, kira detik dengan foto anda sendiri
-• Jam dunia dengan glob berputar, peta dan dail 24 jam; perancang mesyuarat; pengiraan masa dan tarikh
-• Jam catur, metronom, jam bercakap, jurnal pagi, alat bilik darjah, pemasa peperiksaan, zodiak
+PRIVASI
+Tiada iklan, tiada penjejakan. Aplikasi tidak menggunakan kamera. Lokasi anda kekal dalam telefon; hanya untuk cuaca dan masjid berdekatan lokasi anggaran dihantar kepada perkhidmatan berkaitan (Open-Meteo, OpenStreetMap), tanpa identiti anda. Kebenaran diminta dengan penerangan ringkas apabila ciri dibuka kali pertama; lihat dan matikan semuanya dalam Tetapan › Kebenaran.
 
-Langit dan musim
-• Matahari terbit dan terbenam, waktu keemasan dan waktu biru, bulan terbit dan terbenam, kalendar bulan
-• Gerhana dengan peta, langit malam dengan planet dan bintang, pemberitahuan peristiwa langit
-• Musim diterangkan untuk kanak-kanak
-
-Privasi
-Lokasi anda kekal dalam telefon. Hanya untuk cuaca dan masjid berdekatan, lokasi anggaran dihantar kepada perkhidmatan berkaitan (Open-Meteo, OpenStreetMap), bukan identiti anda. Lihat dan matikan setiap kebenaran di Settings › Permissions.
-
-Untuk telefon dan tablet Android, Wear OS dan Android TV.
+Dalam 19 bahasa. Untuk telefon dan tablet Android, Wear OS dan Android TV.
 
 Masa & Tarikh ialah produk Bumba Life. Web: time.bumba.tr
