@@ -19,7 +19,6 @@ struct SaatTarihWidgets: WidgetBundle {
         OverlapWidget()
         WorldMapWidget()
         TimerPresetsWidget()
-        FocusStartWidget()
         FlipSecondsWidget()
         CountdownWidget()
         HijriWidget()

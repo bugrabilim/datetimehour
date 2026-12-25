@@ -91,25 +91,11 @@ class MoreScreensTest {
         seedWeather()
         val place = AppPlace.current()
         AirCache.seed(place.lat, place.lon, AirData(34.0, 12.4, 21.0, 61.0, 18.0, mapOf("grass" to 32.0, "olive" to 8.0, "birch" to 0.0)))
-        val days = (0 until 7).map { LocalDate.now().plusDays(it.toLong()) }
-        ModelCache.seed(place.lat, place.lon, mapOf(
-            "ECMWF" to days.mapIndexed { i, d -> ModelDay(d, 20.0 + i % 3, 12.0, if (i == 3) 4.2 else 0.0) },
-            "GFS" to days.mapIndexed { i, d -> ModelDay(d, 21.0 + i % 2, 11.0, if (i == 3) 7.5 else 0.2) },
-            "ICON" to days.mapIndexed { i, d -> ModelDay(d, 19.0 + i % 4, 12.0, 0.0) },
-        ))
         shot("tr-hava-grafik-uygunluk") {
             androidx.compose.foundation.layout.Column(Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
                 val d = WeatherCache.cached(place.lat, place.lon)!!
                 HourlyChart(d)
-                ActivitiesCard(d)
                 AirCard(place)
-            }
-        }
-        shot("tr-hava-meteogram") {
-            androidx.compose.foundation.layout.Column(Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
-                val d = WeatherCache.cached(place.lat, place.lon)!!
-                ModelsCard(place)
-                MeteogramCard(d)
             }
         }
     }
@@ -291,15 +277,12 @@ class MoreScreensTest {
         val now = java.time.Instant.parse("2026-11-04T09:30:00Z")
         val list = WorldEntry.list()
         WorldWeather.seed(list.associate { it.key to WorldWeather.Entry(18.0, 2, true) })
-        page("tr-dunya-kadran", "24 saat kadranı") { WorldDial(list, now, onShift = {}) }
-        page("tr-dunya-harita", "Harita") { WorldMapCard(list, now) }
         val c = RuntimeEnvironment.getApplication()
         widget("widget-dunya-8", 340, 300, World8Widget().views(c, 21))
         widget("widget-saat-cakismasi", 360, 220, OverlapWidget().views(c, 22))
         widget("widget-dunya-haritasi", 360, 190, WorldMapWidget().views(c, 23))
         TimerItem.save(listOf(TimerItem(name = "Çay", total = 300_000L, end = System.currentTimeMillis() + 240_000L)))
         widget("widget-zamanlayicilar", 340, 170, TimersWidget().views(c, 24))
-        widget("widget-odak", 170, 170, FocusWidget().views(c, 25))
         TimerItem.save(emptyList())
     }
 
@@ -351,32 +334,12 @@ class MoreScreensTest {
         assertTrue(!Kaaba.allowed)
     }
 
-    @Test fun panchang() {
-        val mumbai = WorldPlace.search("Mumbai").first()
-        assertEquals("Asia/Kolkata", mumbai.zone.id)
-        Prefs.saveProvince(mumbai.id)
-        assertEquals("Asia/Kolkata", AppPlace.current().zone.id)
-        shot("hi-panchang", "hi-h2000dp") { SubBar(L("panchang.h1"), onBack = {}); PanchangScreen() }
-        shot("en-panchang-nasil", "en") { HowItWorksContent(panchangHowSections()) }
-        // Delhi 8 Kasım 2026: Rahu Kaal Drik Panchang'la aynı (16:10–17:31)
-        val d = PanchangDay(java.time.LocalDate.of(2026, 11, 8), AppPlace("w:28.61:77.21", "Delhi", 28.61, 77.21, java.time.ZoneId.of("Asia/Kolkata")))
-        val fmt = java.time.format.DateTimeFormatter.ofPattern("HH:mm").withZone(d.place.zone)
-        assertEquals("16:10", fmt.format(d.at(d.kaal!!.rahu.first)))
-        assertEquals("17:31", fmt.format(d.at(d.kaal.rahu.second)))
-        Prefs.saveProvince("istanbul")
-    }
-
     /** Kıble (Robolectric'te pusula sensörü yok: kuzey yukarıda sabit kadran) ve örnek verili yakındaki camiler */
     /** Android TV (#95): televizyon ekranı (yatay, 1080p oranı) */
     @Test fun tv() {
         Prefs.saveProvince("istanbul")
         shot("tr-tv", "tr-w960dp-h540dp-land", dark = true) { TvClock() }
         RuntimeEnvironment.setQualifiers("w412dp-h915dp-port")
-        // Odakta engelleme kartı (#98) pomodoro sayfasında
-        Prefs.store.edit().putBoolean(FocusBlock.ON, true).apply()
-        FocusBlock.saveApps(setOf("com.example.video"))
-        shot("tr-odak-engeli") { FocusBlockCard() }
-        Prefs.store.edit().putBoolean(FocusBlock.ON, false).apply()
     }
 
     @Test fun qibla() {
@@ -518,19 +481,9 @@ class MoreScreensTest {
     }
     @Test fun morning() {
         seedWeather()
-        Prefs.store.edit().remove(Journal.KEY).commit()
         shot("tr-gunaydin") { MorningCard {} }
     }
     @Test fun journalAndPlanner() {
-        // Bugün ve önceki günler (ruh hâli, uyku, niyet, not)
-        val d = java.time.LocalDate.now()
-        Journal.save(listOf(
-            JournalEntry(d.toString(), 4, 3, "Yürüyüşe çıkmak"),
-            JournalEntry(d.minusDays(1).toString(), 5, 5, "Kitap okumak", "Güzel bir gündü."),
-            JournalEntry(d.minusDays(3).toString(), 2, 2, "", "Az uyudum."),
-        ))
-        shot("tr-sabah-gunlugu") { JournalScreen() }
-        Prefs.store.edit().remove(Journal.KEY).commit()
         // Toplantı planlayıcı: Londra, New York, Tokyo
         Prefs.store.edit().putString("meet.cities", "london,new-york,tokyo").putBoolean("meet.exchanges", true).putString("meet.h12", "new-york").commit()
         shot("tr-toplanti-planlayici") { MeetingPlannerScreen() }
@@ -538,36 +491,6 @@ class MoreScreensTest {
     }
     /** Sahibin ekran görüntülerinden (2. analiz #6, #77, #78, #81) */
     /** Ders çalışma sayacı (2. analiz #84): LED süre ve soru sayacı, istatistik */
-    @Test fun study() {
-        val today = LocalDate.now()
-        var log = Study.record(emptyList(), today.minusDays(2), "Fizik", 50 * 60_000L, 24, "Optik")!!
-        log = Study.record(log, today, "Matematik", 40 * 60_000L, 35, "Türev tekrarı")!!
-        log = Study.record(log, today, "", 25 * 60_000L, 12, "")!!
-        Study.save(log)
-        Study.saveSubjects(listOf("Matematik", "Fizik", "Kimya"))
-        Prefs.store.edit().putString(Study.SUBJECT, "Matematik").putString("study.mode", "timer")
-            .putLong("study.start", 0).putLong("study.acc", (1 * 3600 + 12 * 60 + 5) * 1000L).putInt("study.q", 27).commit()
-        page("tr-ders-sayaci", "Ders çalışma") { StudyScreen() }
-        page("tr-ders-sayaci-koyu", "Ders çalışma", dark = true) { StudyScreen() }
-        Study.clear(); Study.saveSubjects(emptyList())
-        Prefs.store.edit().remove("study.acc").remove("study.q").remove(Study.SUBJECT).commit()
-    }
-
-    /** Uyanma oyunu (2. analiz #7): civciv uyuyor / uyandı, rapor */
-    @Test fun wakeGame() {
-        val today = LocalDate.now()
-        val log = (12 downTo 1).map { WakeGame.Event(today.minusDays(it.toLong()).toString(), 7 * 60 + it % 4 * 5, 7 * 60, if (it % 5 == 0) 1 else 0, it % 3 == 0) }
-        WakeGame.save(log)
-        page("tr-uyanma-oyunu-uyuyor", "Uyanma oyunu") { WakeGameScreen() }
-        WakeGame.save(log + WakeGame.Event(today.toString(), 6 * 60 + 58, 7 * 60, 0, true))
-        page("tr-uyanma-oyunu", "Uyanma oyunu", dark = true) { WakeGameScreen() }
-        page("tr-uyanma-raporu", "Uyanma oyunu") { WakeGameScreen("report") }
-        page("tr-uyanma-puanlar", "Uyanma oyunu") { WakeGameScreen("points") }
-        shot("tr-gunaydin-civciv") { Column(Modifier.padding(16.dp)) { WakeGameMorningCard() } }
-        WakeGame.clear()
-    }
-
-    /** Kadran koleksiyonu (2. analiz #1): galeri ve kadranlar büyük */
     @Test fun dials() {
         Prefs.store.edit().putBoolean(DialFace.SEEN_KEY, false).commit()
         val t = java.time.ZonedDateTime.of(2026, 11, 3, 10, 9, 36, 0, java.time.ZoneId.of("Europe/Istanbul"))
@@ -586,15 +509,10 @@ class MoreScreensTest {
         }
     }
 
-    /** Sitedeki dokuz araç uygulamada (4 Kasım 2026) */
+    /** Satranç saati (sitedeki araçlardan uygulamada kalan tek araç) */
     @Test fun siteTools() {
         RuntimeEnvironment.setQualifiers("+tr")
-        Prefs.store.edit().putString(Classroom.KEY, """{"tab":"picker","names":"Ayşe\nMehmet\nZeynep\nAli","picked":"Zeynep","remove":true}""")
-            .putString("exam", """{"name":"Matematik 1. yazılı","room":"9-A","read":10,"dur":40,"start":0}""").commit()
-        for ((r, name) in listOf("chess" to "satranc", "metronome" to "metronom", "talking" to "konusan-saat", "zodiac" to "burc",
-            "timecalc" to "saat-hesaplama", "bridge" to "kopru-tatil", "retire" to "emeklilik", "exam" to "sinav", "classroom" to "sinif"))
-            page("tr-$name", L(SITE_TOOL_TITLES.getValue(r))) { SiteToolScreen(r) }
-        Prefs.store.edit().remove(Classroom.KEY).remove("exam").commit()
+        page("tr-satranc", L("chess.h1")) { ChessClockScreen() }
     }
 
     @Test fun ownerScreens() {

@@ -612,7 +612,7 @@ struct TimersView: View {
                         Label("\(i)", systemImage: i == 0 ? "circle.slash" : "circle.fill").tag(i)
                     }
                 }
-            } label: { Image(systemName: "ellipsis.circle") }
+            } label: { Text(L("common.more")) }
                 .foregroundStyle(Theme.accent)
                 .accessibilityLabel(L("timers.more"))
             Group {

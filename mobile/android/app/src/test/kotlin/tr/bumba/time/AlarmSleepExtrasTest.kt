@@ -47,8 +47,4 @@ class AlarmSleepExtrasTest {
         SleepLog.recordWake(ms("2026-11-04T15:00"))
         assertEquals(1, SleepLog.load().size)
     }
-
-    @Test fun journalTags() {
-        assertEquals(setOf("kahve", "spor"), Journal.tags("Bugün #Kahve içtim, #spor yaptım. #kahve"))
-    }
 }

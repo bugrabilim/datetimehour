@@ -48,71 +48,44 @@ enum AllPrefs {
     static let recentKey = "all.recent"
     static let max = 4
 
+    /// 25 Aralık 2026 sadeleştirmesi (patronun kararı; Android AllScreen ile aynı 21 kare): pomodoro, ders, uyanma oyunu,
+    /// nefes, günlük, tarih hesaplama, panchang ve sitedeki araçlar (satranç hariç) kalktı; Ay, gece gökyüzü, Güneş yolu,
+    /// fotoğraf ışığı Mevsimler'in içinde; takvim yaprağı ve dini günler Takvim'de; Esma ve hadis "Okumalar"da (dualarla);
+    /// halkalar Gruplar'da; Ayarlar başlıktaki dişlide, Rozetler Ayarlar'da.
     static let entries: [AllEntry] = [
         AllEntry(id: "alarm", titleKey: "tools.hub.cards.alarm.name", icon: "alarm", cat: .time, feature: .tools, route: .alarm),
         AllEntry(id: "timer", titleKey: "tools.timer", icon: "timer", cat: .time, feature: .tools, route: .timer,
                  words: ["countdowns.heading", "hiit.tab"]),
         AllEntry(id: "stopwatch", titleKey: "tools.hub.cards.stopwatch.name", icon: "stopwatch", cat: .time, feature: .tools, route: .stopwatch),
-        AllEntry(id: "pomodoro", titleKey: "tools.hub.cards.pomodoro.name", icon: "leaf", cat: .time, feature: .tools, route: .pomodoro),
-        AllEntry(id: "study", titleKey: "study.title", icon: "graduationcap", cat: .time, feature: .tools, route: .study),
         AllEntry(id: "sleep", titleKey: "sleep.title", icon: "bed.double", cat: .time, feature: .tools, route: .sleep),
-        AllEntry(id: "wakeGame", titleKey: "wakegame.title", icon: "bird", cat: .time, feature: .tools, route: .wakeGame),
-        AllEntry(id: "breath", titleKey: "breath.title", icon: "wind", cat: .time, feature: .tools, route: .breath),
-        // Sitedeki araçlar (4 Kasım 2026; Android'deki kimliklerle)
         AllEntry(id: "chess", titleKey: "chess.h1", icon: "checkerboard.rectangle", cat: .time, feature: .tools, route: .chess),
-        AllEntry(id: "metronome", titleKey: "metronome.h1", icon: "metronome", cat: .time, feature: .tools, route: .metronome, words: ["metronome.bpm"]),
-        AllEntry(id: "talking", titleKey: "talking.h1", icon: "speaker.wave.2", cat: .time, feature: .tools, route: .talking),
-        AllEntry(id: "exam", titleKey: "examTimer.h1", icon: "pencil.and.list.clipboard", cat: .time, feature: .tools, route: .exam),
-        AllEntry(id: "classroom", titleKey: "classroom.h1", icon: "person.3", cat: .time, feature: .tools, route: .classroom,
-                 words: ["classroom.tabPicker", "classroom.tabTeams", "classroom.tabCounter"]),
-        AllEntry(id: "timecalc", titleKey: "timeCalc.h1", icon: "clock.badge.questionmark", cat: .time, feature: .tools, route: .timecalc),
-        AllEntry(id: "calendar", titleKey: "tab.calendar", icon: "calendar", cat: .plan, feature: .calendar, tab: .calendar),
-        AllEntry(id: "leaf", titleKey: "leaf.title", icon: "doc.text", cat: .plan, feature: .calendar, route: .leaf),
-        AllEntry(id: "groups", titleKey: "group.title", icon: "person.3", cat: .plan, feature: .tools, route: .groups,
-                 words: ["group.k.geri-sayim", "group.k.dunya", "group.k.oylama", "group.k.odak", "group.k.alarm", "group.k.gozlem"]),
-        AllEntry(id: "datecalc", titleKey: "tools.hub.cards.datecalc.name", icon: "calendar.badge.clock", cat: .plan, feature: .tools, route: .datecalc),
+        AllEntry(id: "calendar", titleKey: "tab.calendar", icon: "calendar", cat: .plan, feature: .calendar, tab: .calendar,
+                 words: ["leaf.title", "relday.title"]),
         AllEntry(id: "planner", titleKey: "planner.h1", icon: "person.2.wave.2", cat: .plan, feature: .tools, route: .planner),
-        AllEntry(id: "journal", titleKey: "journal.title", icon: "sun.horizon", cat: .plan, feature: .tools, route: .journal),
-        // Kutlama kartları (10 Kasım 2026): doğum günü, yılbaşı, yıl dönümü, mezuniyet, yeni iş; dini vesileler İbadet'te
-        AllEntry(id: "greetN", titleKey: "greet.titleN", icon: "gift", cat: .plan, feature: .tools, route: .greetN,
-                 words: ["greet.birthday", "greet.newyear", "greet.anniversary", "greet.graduation", "greet.newjob"]),
-        AllEntry(id: "bridge", titleKey: "bridge.h1", icon: "beach.umbrella", cat: .plan, feature: .tools, route: .bridge),
-        AllEntry(id: "retire", titleKey: "retire.h1", icon: "calendar.badge.clock", cat: .plan, feature: .tools, route: .retire),
+        AllEntry(id: "groups", titleKey: "group.title", icon: "person.3", cat: .plan, feature: .tools, route: .groups,
+                 words: ["circle.title"]),
+        AllEntry(id: "greet", titleKey: "greet.title", icon: "gift", cat: .plan, feature: .tools, route: .greet,
+                 words: ["greet.titleN"]),
         AllEntry(id: "weather", titleKey: "tab.weather", icon: "cloud.sun", cat: .sky, feature: .weather, tab: .weather),
         AllEntry(id: "world", titleKey: "tab.world", icon: "globe.europe.africa", cat: .sky, feature: .world, tab: .world),
-        AllEntry(id: "seasons", titleKey: "tab.seasons", icon: "leaf", cat: .sky, feature: .seasons, tab: .seasons),
-        AllEntry(id: "moon", titleKey: "moon.calendarLink", icon: "moon", cat: .sky, feature: .seasons, route: .moon),
-        AllEntry(id: "sky", titleKey: "sky.h1", icon: "sparkles", cat: .sky, feature: .seasons, route: .sky),
-        AllEntry(id: "sunpath", titleKey: "sunpath.title", icon: "sun.horizon", cat: .sky, feature: .seasons, route: .sunpath),
-        AllEntry(id: "photo", titleKey: "photoApp.title", icon: "camera.aperture", cat: .sky, feature: .tools, route: .photo,
-                 words: ["photoApp.subtitle", "nature.goldenAm", "nature.bluePm", "photoApp.forecast"]),
-        // Panchang ve Rahu Kaal (10 Kasım 2026): Araçlar açıksa görünür
-        AllEntry(id: "panchang", titleKey: "panchang.h1", icon: "sun.max", cat: .sky, feature: .tools, route: .panchang,
-                 words: ["panchang.rahu", "panchang.yama", "panchang.gulika", "panchang.abhijit", "panchang.brahma", "panchang.hindu"]),
-        AllEntry(id: "zodiac", titleKey: "zodiac.h1", icon: "sparkles", cat: .sky, feature: .tools, route: .zodiac),
+        AllEntry(id: "seasons", titleKey: "tab.seasons", icon: "leaf", cat: .sky, feature: .seasons, tab: .seasons,
+                 words: ["moon.calendarLink", "sky.h1", "sunpath.title", "photoApp.title"]),
         AllEntry(id: "prayer", titleKey: "tab.prayer", icon: "moon.stars", cat: .faith, feature: .prayer, tab: .prayer),
         AllEntry(id: "qibla", titleKey: "qibla.title", icon: "location.north.line", cat: .faith, feature: .prayer, route: .qibla),
         AllEntry(id: "quran", titleKey: "quran.title", icon: "book", cat: .faith, feature: .prayer, route: .quran),
         AllEntry(id: "zikir", titleKey: "zikir.title", icon: "hand.tap", cat: .faith, feature: .prayer, route: .zikir),
-        AllEntry(id: "circles", titleKey: "circle.title", icon: "person.3", cat: .faith, feature: .prayer, route: .circles,
-                 words: ["circle.kindZikir", "circle.kindHatim"]),
         AllEntry(id: "track", titleKey: "track.title", icon: "checkmark.circle", cat: .faith, feature: .prayer, route: .track),
-        AllEntry(id: "duas", titleKey: "dua.title", icon: "hands.sparkles", cat: .faith, feature: .prayer, route: .duas),
-        AllEntry(id: "esma", titleKey: "esma.title", icon: "sparkles", cat: .faith, feature: .prayer, route: .esma),
-        AllEntry(id: "kaaba", titleKey: "kaaba.h1", icon: "play.rectangle", cat: .faith, feature: .prayer, route: .kaaba,
-                 words: ["kaaba.fridayHeading", "kaaba.liveHeading"]),
-        AllEntry(id: "hadith", titleKey: "hadith.title", icon: "quote.opening", cat: .faith, feature: .prayer, route: .hadith),
+        AllEntry(id: "duas", titleKey: "readings.title", icon: "hands.sparkles", cat: .faith, feature: .prayer, route: .duas,
+                 words: ["dua.title", "esma.title", "hadith.title"]),
         AllEntry(id: "guide", titleKey: "guide.title", icon: "figure.mind.and.body", cat: .faith, feature: .prayer, route: .guide),
-        AllEntry(id: "reldays", titleKey: "relday.title", icon: "calendar.badge.exclamationmark", cat: .faith, feature: .prayer, route: .reldays),
-        AllEntry(id: "greet", titleKey: "greet.title", icon: "gift", cat: .faith, feature: .prayer, route: .greet),
+        AllEntry(id: "kaaba", titleKey: "kaaba.h1", icon: "play.rectangle", cat: .faith, feature: .prayer, route: .kaaba,
+                 words: ["kaaba.friday"]),
         AllEntry(id: "zakat", titleKey: "zakat.title", icon: "percent", cat: .faith, feature: .prayer, route: .zakat),
-        AllEntry(id: "settings", titleKey: "settings.title", icon: "gearshape", cat: .more, feature: nil, route: .settings,
-                 words: ["settings.color", "lang.title", "settings.notifications"]),
-        AllEntry(id: "badges", titleKey: "badges.h1", icon: "rosette", cat: .more, feature: nil, route: .badges),
-        // Sahibin isteği (15 Kasım 2026): eski yazı bağlantısı yerine diğerleri gibi kare
-        AllEntry(id: "features", titleKey: "all.editFeatures", icon: "square.grid.3x3", cat: .more, feature: nil, route: .features,
-                 words: ["features.title", "features.barTitle"]),
     ]
+
+    /// Tebrik kartları: Vakitler gösterilmeyen dillerde kutlama kartları (nötr vesileler)
+    static func title(_ e: AllEntry) -> String { e.id == "greet" && !Onboarding.prayerShown ? L("greet.titleN") : e.title }
+    static func route(_ e: AllEntry) -> ToolRoute? { e.id == "greet" && !Onboarding.prayerShown ? .greetN : e.route }
 
     /// Aramada ayar sayfaları da çıkar
     static let settings: [AllEntry] = [
@@ -128,12 +101,13 @@ enum AllPrefs {
         AllEntry(id: "s:language", titleKey: "lang.title", icon: "globe", cat: .more, feature: nil, route: .language),
         AllEntry(id: "s:about", titleKey: "settings.about", icon: "info.circle", cat: .more, feature: nil, route: .about),
         AllEntry(id: "s:shareQr", titleKey: "support.qr", icon: "qrcode", cat: .more, feature: nil, route: .shareQr),
+        AllEntry(id: "s:badges", titleKey: "badges.h1", icon: "rosette", cat: .more, feature: nil, route: .badges),
         AllEntry(id: "s:account", titleKey: "account.title", icon: "person.crop.circle", cat: .more, feature: nil, route: .account,
                  words: ["account.signIn"]),
     ]
 
     /// Emeklilik hesabı yalnız Türkçe arayüzde (Türkiye mevzuatı, metni Türkçe)
-    static func visible(_ e: AllEntry) -> Bool { (e.feature.map(Features.isOn) ?? true) && (e.id != "retire" || AppLocale.code == "tr") }
+    static func visible(_ e: AllEntry) -> Bool { e.feature.map(Features.isOn) ?? true }
 
     static func byID(_ id: String) -> AllEntry? { (entries + settings).first { $0.id == id } }
 
@@ -159,7 +133,7 @@ enum AllPrefs {
         func hit(_ text: String) -> Bool { let t = District.fold(text); return words.allSatisfy { t.contains($0) } }
         var out: [(AllEntry, String)] = []
         for e in entries.filter(visible) + settings {
-            let hay = ([e.title, e.cat.title] + e.words.map { L($0) }).joined(separator: " ")
+            let hay = ([title(e), e.cat.title] + e.words.map { L($0) }).joined(separator: " ")
             if hit(hay) { out.append((e, e.cat.title)) }
         }
         // İçerik: sure adları (Kur'an o sureyle açılır)
@@ -204,6 +178,13 @@ struct AllView: View {
         .themedBackground()
         .navigationTitle(L("tab.all"))
         .navigationBarTitleDisplayMode(.large)
+        .toolbar {
+            // Ayarlar başlığın yanındaki dişlide (25 Aralık 2026)
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { router.toolsPath.append(.settings) } label: { Image(systemName: "gearshape") }
+                    .accessibilityLabel(L("settings.title"))
+            }
+        }
         .overlay(alignment: .bottom) {
             if let t = toast {
                 Text(t)
@@ -223,19 +204,7 @@ struct AllView: View {
     }
 
     @ViewBuilder private var home: some View {
-        let favs = AllPrefs.list(favsRaw).compactMap(AllPrefs.byID).filter(AllPrefs.visible)
-        let recent = AllPrefs.list(recentRaw).compactMap(AllPrefs.byID).filter(AllPrefs.visible)
-        let top = favs.isEmpty ? recent : favs
-        // Bütün başlıklar açılır kapanır, varsayılan açık (sahibin isteği, 15 Kasım 2026); kapalılar `all.closed`
-        sectionTitle(favs.isEmpty && !recent.isEmpty ? L("all.recent") : L("all.favs"), key: "top")
-        if isOpen("top") {
-            if top.isEmpty {
-                Text(L("all.favHint")).font(.footnote).foregroundStyle(Theme.muted)
-            } else {
-                grid(top, fav: !favs.isEmpty)
-                if favs.isEmpty { Text(L("all.favHint")).font(.caption).foregroundStyle(Theme.muted) }
-            }
-        }
+        // Sık kullanılanlar ve "Diğer" bölümü kalktı (25 Aralık 2026 sadeleştirmesi); kategoriler açılır kapanır
         ForEach(AllCat.allCases, id: \.self) { cat in
             let list = AllPrefs.entries.filter { $0.cat == cat && AllPrefs.visible($0) }
             if !list.isEmpty {
@@ -269,7 +238,7 @@ struct AllView: View {
                 // İki tonlu simge (8 Kasım 2026, DUOTONE.md): satır 32/19, kategori renginde
                 IconBox(icon: e.icon, tint: e.cat.color, line: LineIconMap.entry(e.id))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(isSura ? sub : e.title).foregroundStyle(Theme.text)
+                    Text(isSura ? sub : AllPrefs.title(e)).foregroundStyle(Theme.text)
                     Text(isSura ? e.title : sub).font(.caption).foregroundStyle(Theme.muted)
                 }
                 Spacer()
@@ -307,7 +276,6 @@ struct AllView: View {
     }
 
     private func tile(_ e: AllEntry, fav: Bool) -> some View {
-        let isFav = AllPrefs.list(favsRaw).contains(e.id)
         return Button { open(e) } label: {
             VStack(spacing: 6) {
                 // İki tonlu simge (8 Kasım 2026, DUOTONE.md): kare 42/25, kategori renginde
@@ -315,7 +283,7 @@ struct AllView: View {
                     .overlay(alignment: .topTrailing) {
                         if fav { Image(systemName: "star.fill").font(.system(size: 9)).foregroundStyle(Theme.accent).offset(x: 4, y: -4) }
                     }
-                Text(e.title)
+                Text(AllPrefs.title(e))
                     .font(.caption)
                     .foregroundStyle(Theme.text)
                     .multilineTextAlignment(.center)
@@ -328,11 +296,6 @@ struct AllView: View {
             .contentShape(RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(PressScaleStyle())
-        .contextMenu {
-            Button { toggle(e) } label: {
-                Label(isFav ? L("all.favRemove") : L("all.favAdd"), systemImage: isFav ? "star.slash" : "star")
-            }
-        }
     }
 
     private func toggle(_ e: AllEntry) {
@@ -347,7 +310,7 @@ struct AllView: View {
         if !e.id.hasPrefix("s:") { AllPrefs.used(e.id) }
         if let t = e.tab {
             router.tab = t
-        } else if let r = e.route {
+        } else if let r = AllPrefs.route(e) {
             router.toolsPath.append(r)
         }
     }
@@ -374,14 +337,14 @@ extension ToolRoute {
         case .qibla: QiblaView()
         case .quran: QuranView()
         case .sura(let n): SuraView(sura: n, start: 1)
-        case .duas: DuasView()
+        case .duas: ReadingsView(start: "duas")
         case .zikir: ZikirView()
         case .track: TrackerView()
         case .zakat: ZakatView()
         case .reldays: ReligiousDaysView()
         case .greet: GreetingView()
-        case .esma: EsmaView()
-        case .hadith: HadithView()
+        case .esma: ReadingsView(start: "esma")
+        case .hadith: ReadingsView(start: "hadith")
         case .guide: PrayerGuideView()
         case .leaf: CalendarLeafView()
         case .moon: MoonView()
@@ -410,8 +373,8 @@ extension ToolRoute {
         case .language: LanguageView()
         case .shareQr: ShareQRView()
         case .account: AccountView()
-        case .circles: CirclesView()
-        case .groups: GroupsView()
+        case .circles: GroupsHub(start: "circles")
+        case .groups: GroupsHub(start: "groups")
         }
     }
 }

@@ -88,7 +88,7 @@ struct WeatherView: View {
                     Menu {
                         Button { sharing = true } label: { Label(L("share.card"), systemImage: "square.and.arrow.up") }
                         Button { editingCards = true } label: { Label(L("weather.cards"), systemImage: "arrow.up.arrow.down") }
-                    } label: { Image(systemName: "ellipsis") }
+                    } label: { Text(L("common.more")) }
                     .accessibilityLabel(L("common.more"))
                 }
             }

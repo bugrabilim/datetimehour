@@ -13,6 +13,7 @@ struct CalendarTab: View {
     @State private var showing: EKEvent?
     @State private var deleting: EKEvent?
     @State private var googleGuide = false
+    @State private var relOpen = false
     @State private var router = Router.shared
     @State private var device = DeviceCalendar.shared
     private let data = CalendarData.shared
@@ -68,6 +69,7 @@ struct CalendarTab: View {
             .themedBackground()
             .listStyle(.plain)
             .navigationBarTitleDisplayMode(.large)
+            .onAppear { if !CalPrefs.modes.contains(mode) { mode = "month" } }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(L("client.today")) { go(to: today) }
@@ -76,6 +78,12 @@ struct CalendarTab: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
                         Button { leafOpen = true } label: { Label(L("leaf.title"), systemImage: "doc.text.image") }
+                        // Dini günler Tümü'nden buraya geldi (25 Aralık 2026)
+                        if Features.isOn(.prayer) {
+                            Button { relOpen = true } label: {
+                                Label(L("relday.title"), systemImage: "calendar.badge.exclamationmark")
+                            }
+                        }
                         Divider()
                         Toggle(L("cal.weekNo"), isOn: $showWeek)
                         Toggle(L("cal.moon"), isOn: $showMoon)
@@ -88,7 +96,7 @@ struct CalendarTab: View {
                             Text(L("calendars.title"))
                             Text(WorldHol.countryName(country))
                         }
-                    } label: { Image(systemName: "ellipsis.circle") }
+                    } label: { Text(L("common.more")) }
                         .accessibilityLabel(L("cal.view"))
                 }
                 ToolbarItem(placement: .topBarTrailing) {
@@ -97,6 +105,7 @@ struct CalendarTab: View {
                 }
             }
             .navigationDestination(isPresented: $leafOpen) { CalendarLeafView() }
+            .navigationDestination(isPresented: $relOpen) { ReligiousDaysView() }
             .sheet(item: $adding) { req in
                 EventEditor(configure: { e in
                     if let title = req.title {
@@ -211,7 +220,7 @@ struct CalendarTab: View {
                 DayTimelineView(day: selected)
             }
         case "agenda":
-            AgendaListView(from: selected) { pick($0); mode = "day" }
+            AgendaListView(from: selected) { pick($0); mode = "month" }
         case "year":
             YearHeatmapView(year: selected.year, today: today, deviceCounts: yearCounts(selected.year)) { m in
                 pick(m)
@@ -330,14 +339,6 @@ struct CalendarTab: View {
         } footer: {
             VStack(alignment: .leading, spacing: 8) {
                 legend
-                Button {
-                    googleGuide = true
-                } label: {
-                    Label(L("google.button"), systemImage: "link.badge.plus")
-                        .font(.subheadline.weight(.semibold))
-                }
-                .tint(Theme.accent)
-                .padding(.top, 4)
                 if let y = data.years[month.year], y.projected {
                     Text(L("calendar.projected")).font(.footnote).foregroundStyle(Theme.muted)
                 }

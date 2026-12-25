@@ -25,7 +25,7 @@ enum LiveActivities {
         UserDefaults.standard.removeObject(forKey: "live.clock")
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
         var wanted: [String: Want] = [:]
-        for w in timers(now) + [stopwatch(), pomodoro(now), prayer(now), weather(now), sun(now)].compactMap({ $0 }) { wanted[w.attributes.id] = w }
+        for w in timers(now) + [stopwatch(), prayer(now), weather(now), sun(now)].compactMap({ $0 }) { wanted[w.attributes.id] = w }
         for a in Activity<SaatActivityAttributes>.activities where a.activityState == .active || a.activityState == .stale {
             if let w = wanted.removeValue(forKey: a.attributes.id), w.attributes.kind == a.attributes.kind {
                 if a.content.state != w.state || a.activityState == .stale {

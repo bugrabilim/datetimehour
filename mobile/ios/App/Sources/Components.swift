@@ -161,9 +161,9 @@ struct MoreMenu: View {
                 }
             }
         } label: {
-            Image(systemName: "ellipsis.circle")
+            // "⋯" yerine yazıyla "Daha fazla" (25 Aralık 2026, patronun kararı)
+            Text(L("common.more"))
         }
-        .accessibilityLabel(L("timers.more"))
     }
 }
 

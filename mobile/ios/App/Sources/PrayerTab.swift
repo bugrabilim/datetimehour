@@ -10,7 +10,7 @@ struct PrayerTab: View {
     /// İbadet bölümünün altındaki satırlardan açılan sayfalar
     @State private var route: PrayerRoute?
 
-    enum PrayerRoute: Hashable { case monthly, method, imsakiye, worship }
+    enum PrayerRoute: Hashable { case monthly, method, imsakiye, worship, details }
 
     var body: some View {
         NavigationStack {
@@ -20,7 +20,6 @@ struct PrayerTab: View {
                     VStack(spacing: 24) {
                         // Bugünün vakitleri Yatsı'ya kadar kaydırmadan görünsün (16 Kasım 2026, sahibin isteği): panel sıkı
                         PrayerPanel(now: context.date, place: place)
-                        PrayerVisual(now: context.date, place: place)
                             // Yer değişince ya da vakit girince kilit ekranındaki sayaç ileri taşınır
                             .onChange(of: place.name) { LiveActivities.sync() }
                             .onChange(of: place.schedule.next(after: context.date)?.at) { LiveActivities.sync() }
@@ -44,6 +43,7 @@ struct PrayerTab: View {
                 case .monthly: MonthlyPrayerView(place: place)
                 case .method: PrayerMethodView()
                 case .worship: WorshipLinks().navigationTitle(L("worship.title"))
+                case .details: PrayerDetailsView()
                 case .imsakiye:
                     if let ramadan = CalendarData.shared.nextRamadan(from: CalendarDay(Date())) {
                         ImsakiyeView(place: place, ramadan: ramadan)
@@ -129,11 +129,34 @@ struct PrayerPanel: View {
             // Bayram namazı (Diyanet: güneş + 38 dk), ezani saat ve Türkiye Takvimi ek vakitleri yalnız Diyanet yönteminde
             let diyanet = PrayerMethod.isDiyanet(place)
             if diyanet { BayramRow(place: place, now: now) }
-            if diyanet { EzaniRow(place: place, now: now) }
-            RamadanCountdown(place: place)
-            KerahatBox(entries: schedule.entries(on: now), place: place)
-            if diyanet { ExtraTimesBox(place: place, day: place.today) }
+            // Gökyüzü kadranı, Ramazan sayacı, kerahat, ezani saat ve ek vakitler alttaki "Daha fazla › Ayrıntılar"da
+            // (25 Aralık 2026 sadeleştirmesi)
         }
+    }
+}
+
+/// Vakitler › Daha fazla › Ayrıntılar: gökyüzü kadranı, Ramazan sayacı, kerahat, ezani saat ve ek vakitler (Diyanet)
+struct PrayerDetailsView: View {
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            let place = PlaceModel.shared.place
+            let now = context.date
+            let diyanet = PrayerMethod.isDiyanet(place)
+            ScrollView {
+                VStack(spacing: 16) {
+                    PrayerVisual(now: now, place: place)
+                    RamadanCountdown(place: place)
+                    KerahatBox(entries: place.schedule.entries(on: now), place: place)
+                    if diyanet { EzaniRow(place: place, now: now) }
+                    if diyanet { ExtraTimesBox(place: place, day: place.today) }
+                }
+                .padding(20)
+                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
+            }
+            .background(AppBackdrop().ignoresSafeArea())
+        }
+        .navigationTitle(L("settings.details"))
     }
 }
 
@@ -491,7 +514,10 @@ private struct PrayerToolRows: View {
     @Binding var route: PrayerTab.PrayerRoute?
 
     var body: some View {
+        // "⋯" yerine sayfanın sonunda "Daha fazla" (25 Aralık 2026, patronun kararı)
+        SectionTitle(text: L("common.more")).frame(maxWidth: .infinity, alignment: .leading)
         VStack(spacing: 4) {
+            row("sun", L("settings.details")) { route = .details }
             row("share", L("share.prayer")) { sharing = true }
             row("calendar", L("prayer.monthly")) { route = .monthly }
             row("sliders", L("prayer.method.app"),

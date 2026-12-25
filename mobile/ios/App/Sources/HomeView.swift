@@ -267,7 +267,6 @@ struct FullscreenClock: View {
                         let duoOn = duo != "off" && geo.size.width > geo.size.height && !showBanner
                         HStack(spacing: 16) {
                             TabView(selection: $page) {
-                                FullscreenToolPage(tool: .pomodoro).tag(FullscreenTool.pomodoro.rawValue)
                                 ForEach(ClockModel.allCases) { m in
                                     ClockModelView(model: m, now: now, place: place)
                                         .scaleEffect(scale)

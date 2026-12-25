@@ -187,14 +187,11 @@ final class Router {
             // Widget'taki hazır süre (2. analiz #136): saattarih://timer?min=5
             if let m = Self.queryInt(url, "min"), m > 0 { QuickStart.timer(minutes: m) }
             tab = .tools; toolsPath = [.timer]
-        case "pomodoro":
-            // Odak widget'ı: saattarih://pomodoro?start=1 çalışma süresini başlatır
-            if Self.queryInt(url, "start") == 1 { QuickStart.focus() }
-            tab = .tools; toolsPath = [.pomodoro]
+        case "pomodoro": tab = .tools; toolsPath = [.timer] // pomodoro 25 Aralık 2026'da kalktı (eski widget bağlantısı)
         case "stopwatch": tab = .tools; toolsPath = [.stopwatch]
         // Fotoğraf ışığı bildirimi (9 Kasım 2026)
         case "photo": tab = .tools; toolsPath = [.photo]
-        case "panchang": tab = .tools; toolsPath = [.panchang]
+        case "panchang": tab = .seasons
         // Özel gün bildirimi ya da açılıştaki soru: tebrik kartları
         case "greet": Greetings.markPrompted(); tab = .tools; toolsPath = [.greet]
         // Bildirimlerden (NotificationRoute)

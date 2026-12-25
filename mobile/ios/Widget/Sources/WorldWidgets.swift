@@ -197,9 +197,6 @@ struct TimerPresetsView: View {
                     chip(widgetFormat("watch.minutes", "\(m)"), "saattarih://timer?min=\(m)").frame(height: family == .systemSmall ? 46 : 54)
                 }
             }
-            if family == .systemMedium {
-                chip("🍅 " + L("widget.focus.start"), "saattarih://pomodoro?start=1").frame(height: 34)
-            }
         }
         .containerBackground(for: .widget) { Theme.bg }
     }
