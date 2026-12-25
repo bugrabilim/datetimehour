@@ -4380,5 +4380,6 @@
     <string name="bar_remove">Retirer de la barre</string>
     <string name="notify_adhanStop">Arrêter l’adhan</string>
     <string name="readings_title">Invocations et lectures</string>
+    <string name="notify_all_short">Désactivez ici les notifications dont vous ne voulez pas.</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

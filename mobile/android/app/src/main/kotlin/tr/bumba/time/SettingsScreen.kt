@@ -214,7 +214,8 @@ fun SettingsScreen(onRoute: (String) -> Unit) {
             SupportCard(onRoute)
             // Hakkında Ayarlar'dadır (Seçenek B); rozetler Tümü'nde, Tümü yokken (hiçbir özellik açık değil) burada
             AppCard(padding = 4) {
-                if (Features.enabled.isEmpty()) SettingsRow("medal", Theme.c.gold, L("badges.h1")) { onRoute("badges") }
+                // Rozetler 25 Aralık 2026 sadeleştirmesinden beri Ayarlar'da (Tümü'nden çıktı)
+                SettingsRow("medal", Theme.c.gold, L("badges.h1")) { onRoute("badges") }
                 SettingsRow("info", Theme.c.gold, L("settings.about")) { onRoute("about") }
                 // İlk kurulumdaki altı adımlık tanıtım (4 Kasım 2026, sahibin isteği)
                 SettingsRow("cap", Theme.c.gold, L("onboard.replay")) { Onboarding.replay() }
@@ -379,12 +380,8 @@ fun AboutScreen() {
             )
         }
         ListSignup()
-        // Gizlilik açık hâlde Hakkında'nın altında
-        AppCard {
-            SectionTitle(L("settings.privacy"))
-            Text(L("settings.privacyNoteAndroid"), color = Theme.c.text, fontSize = 14.sp)
-            Text(L("privacy.full"), Modifier.clickable { open(privacyUrl()) }, color = Theme.c.accent)
-        }
+        // Gizlilik metni uygulamadan kalktı (25 Aralık 2026, patronun kararı): tek düğme sitenin gizlilik sayfasını açar
+        RoundButton(L("settings.privacy"), false, Modifier.fillMaxWidth()) { open(privacyUrl()) }
         // Açık lisanslı parçalar (3D simgeler MIT, yazı tipleri OFL; 4 Kasım 2026; iki tonlu simgeler Phosphor MIT, 8 Kasım 2026)
         Text(L("about.credits"), color = Theme.c.muted, fontSize = 12.sp)
         Text(L("about.license"), Modifier.clickable { open("https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE") },

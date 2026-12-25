@@ -4380,5 +4380,6 @@
     <string name="bar_remove">Aus der Leiste entfernen</string>
     <string name="notify_adhanStop">Adhan stoppen</string>
     <string name="readings_title">Gebete und Lesungen</string>
+    <string name="notify_all_short">Schalten Sie hier die Mitteilungen aus, die Sie nicht möchten.</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

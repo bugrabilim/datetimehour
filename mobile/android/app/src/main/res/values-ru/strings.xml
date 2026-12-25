@@ -4380,5 +4380,6 @@
     <string name="bar_remove">Убрать с нижней панели</string>
     <string name="notify_adhanStop">Остановить азан</string>
     <string name="readings_title">Молитвы и чтения</string>
+    <string name="notify_all_short">Отключите здесь ненужные уведомления.</string>
     <string name="app_name">Время и дата</string>
 </resources>

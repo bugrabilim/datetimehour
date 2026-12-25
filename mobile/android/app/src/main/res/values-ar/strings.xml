@@ -4380,5 +4380,6 @@
     <string name="bar_remove">إزالة من الشريط السفلي</string>
     <string name="notify_adhanStop">إيقاف الأذان</string>
     <string name="readings_title">الأدعية والقراءات</string>
+    <string name="notify_all_short">أوقف هنا الإشعارات التي لا تريدها.</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

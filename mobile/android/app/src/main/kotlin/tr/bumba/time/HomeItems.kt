@@ -58,27 +58,24 @@ import kotlin.math.roundToInt
  * Saat ekranında saatin altında görünebilecek alanlar (iOS'taki HomeItem). Seçim ve sıra "homeItems" anahtarında:
  * bütün alanlar sırayla, kapalı olanın başında "-" ("date,week,next,-prayers,…").
  */
+/** 25 Aralık 2026 sadeleştirmesi: 12 alan 7'ye indi (hafta/yılın günü, hicri tarih, gün doğumu, dönen dünya ve pil kalktı;
+ *  eski kayıtlardaki anahtarları [of] tanımaz, yok sayılır) */
 enum class HomeItem(val key: String, val line: String) {
     DATE("date", "calendar"),
-    WEEK("week", "numbers"),
-    HIJRI("hijri", "star_crescent"),
     NEXT("next", "hourglass"),
     PRAYERS("prayers", "mosque"),
-    UPCOMING("upcoming", "star"),
-    WORLD("world", "globe"),
     WEATHER("weather", "sun_cloud"),
-    SUN("sun", "sunrise"),
-    GLOBE("globe", "globe"),
-    BATTERY("battery", "battery"),
+    WORLD("world", "globe"),
+    UPCOMING("upcoming", "star"),
     ALARM("alarm", "alarm");
 
     /** Düzenleyicideki iki tonlu simgenin konu rengi (DUOTONE.md) */
     @Composable
     fun color(): Color = when (this) {
-        DATE, WEEK, HIJRI, UPCOMING -> Theme.c.sage
+        DATE, UPCOMING -> Theme.c.sage
         NEXT, PRAYERS -> Theme.c.gold
-        WORLD, WEATHER, SUN, GLOBE -> Theme.c.sky
-        BATTERY, ALARM -> Theme.c.terra
+        WORLD, WEATHER -> Theme.c.sky
+        ALARM -> Theme.c.terra
     }
 
     val title: String get() = L("home.item.$key")
@@ -88,7 +85,7 @@ enum class HomeItem(val key: String, val line: String) {
      * Sekmeyi çağıran değiştirir (tam ekran önce kendini kapatır).
      */
     fun open(): Tab = when (this) {
-        DATE, WEEK, HIJRI -> {
+        DATE -> {
             Nav.calendarDay = LocalDate.now()
             Tab.CALENDAR
         }
@@ -99,17 +96,15 @@ enum class HomeItem(val key: String, val line: String) {
         }
         NEXT, PRAYERS -> Tab.PRAYER
         WEATHER -> Tab.WEATHER
-        WORLD, GLOBE -> Tab.WORLD
-        SUN -> Tab.SEASONS
+        WORLD -> Tab.WORLD
         ALARM -> { Nav.toolsRoute = "alarm"; Tab.TOOLS }
-        BATTERY -> Nav.tab
     }
 
     companion object {
         fun of(key: String) = entries.firstOrNull { it.key == key }
 
         /** Dönen dünya varsayılan olarak açık (18 Ekim 2026, sahibin isteği); "Düzenle" ile kapatılabilir */
-        const val DEFAULT_RAW = "-date,-week,-hijri,-next,-prayers,-upcoming,-world,-weather,-sun,-globe,-battery,-alarm" // varsayılan: yalnız saat (30 Ekim 2026)
+        const val DEFAULT_RAW = "-date,-next,-prayers,-weather,-world,-upcoming,-alarm" // varsayılan: yalnız saat (30 Ekim 2026)
     }
 }
 
@@ -244,26 +239,11 @@ fun HomeItemView(item: HomeItem, now: Instant, place: AppPlace, globeHeight: Dp,
     val tap = Modifier.clickable { onOpen(item) }
     when (item) {
         HomeItem.DATE -> Text(Fmt.longDate(place.today(now)), tap, color = Theme.c.text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
-        HomeItem.WEEK -> {
-            val d = now.atZone(java.time.ZoneId.systemDefault()).toLocalDate()
-            Text(T("clock.weekDay", Fmt.isoWeek(d), d.dayOfYear), tap, color = Theme.c.muted, fontSize = 14.sp)
-        }
-        // Hicri tarih (Diyanet takvimi); tablo dışında boş
-        HomeItem.HIJRI -> Hijri.date(now.atZone(java.time.ZoneId.systemDefault()).toLocalDate())?.let {
-            Text(it.text, tap, color = Theme.c.muted, fontSize = 14.sp)
-        }
         HomeItem.NEXT -> NextPrayerCard(place, now, tap)
         HomeItem.PRAYERS -> TodayPrayersCard(place, now, tap)
         HomeItem.UPCOMING -> UpcomingDayCard(now, tap)
         HomeItem.WORLD -> WorldMiniCard(now, tap)
         HomeItem.WEATHER -> WeatherMiniCard(place, tap)
-        HomeItem.SUN -> SunCard(place, now, tap)
-        HomeItem.GLOBE -> Box(Modifier.fillMaxWidth().height(globeHeight).clip(RoundedCornerShape(16.dp))) {
-            GlobeView(Modifier.fillMaxSize(), interactive = false)
-            // Küçük kopyada dokunuş haritaya gitmez; Dünya sekmesi açılır
-            Box(Modifier.matchParentSize().clickable { onOpen(item) })
-        }
-        HomeItem.BATTERY -> BatteryLine()
         HomeItem.ALARM -> NextAlarmCard(now, tap)
     }
 }
@@ -385,7 +365,7 @@ private fun WorldMiniCard(now: Instant, modifier: Modifier) {
                     Column(Modifier.weight(1f)) {
                         Text(c.displayName, color = Theme.c.muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Ltr {
-                            Text(Fmt.time(t) + (if (Prefs.h12) " " + Fmt.ampm(t) else ""), color = Theme.c.text, fontSize = 20.sp,
+                            Text(Fmt.bare(t) + (if (Prefs.h12) " " + Fmt.ampm(t) else ""), color = Theme.c.text, fontSize = 20.sp,
                                 fontWeight = FontWeight.SemiBold, style = Tnum)
                         }
                     }

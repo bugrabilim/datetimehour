@@ -58,7 +58,7 @@ fun TvClock() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
     ) {
-        Ltr { Text(Fmt.time(now, zone, seconds = true), color = Color.White, fontSize = 128.sp, fontWeight = FontWeight.Light, style = Tnum) }
+        Ltr { Text(Fmt.bare(now, zone, seconds = true), color = Color.White, fontSize = 128.sp, fontWeight = FontWeight.Light, style = Tnum) }
         Text(Fmt.longDate(day), color = Color.White, fontSize = 34.sp)
         Hijri.date(day)?.let { Text(it.text, color = orange, fontSize = 26.sp) }
         if (next != null) {

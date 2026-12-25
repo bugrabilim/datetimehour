@@ -4380,5 +4380,6 @@
     <string name="bar_remove">하단 바에서 제거</string>
     <string name="notify_adhanStop">아잔 중지</string>
     <string name="readings_title">기도와 읽을거리</string>
+    <string name="notify_all_short">원하지 않는 알림은 여기에서 끄세요.</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

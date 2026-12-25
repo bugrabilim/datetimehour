@@ -4380,5 +4380,6 @@
     <string name="bar_remove">下のバーから外す</string>
     <string name="notify_adhanStop">アザーンを止める</string>
     <string name="readings_title">祈りと読みもの</string>
+    <string name="notify_all_short">不要な通知はここでオフにできます。</string>
     <string name="app_name">時刻と日付</string>
 </resources>

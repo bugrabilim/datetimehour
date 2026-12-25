@@ -4380,5 +4380,6 @@
     <string name="bar_remove">Remove from the tab bar</string>
     <string name="notify_adhanStop">Stop adhan</string>
     <string name="readings_title">Prayers and readings</string>
+    <string name="notify_all_short">Turn off the notifications you don’t want here.</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

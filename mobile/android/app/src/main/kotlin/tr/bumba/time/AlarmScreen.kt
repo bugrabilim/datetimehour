@@ -103,61 +103,8 @@ fun AlarmScreen(onGeo: () -> Unit = {}) {
     var quickMsg by remember { mutableStateOf("") }
     val nowMs = rememberNow().toEpochMilli()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        // Uzun açıklamalar "Nasıl çalışır?" alt sayfasında (doğal tasarım madde 13)
-        HowItWorks(listOf(
-            L("alarm.fromCalendar") to L("alarm.fromCalendarNote"),
-        ))
-        // Sıradaki alarm (2. analiz #51)
-        NextAlarmCard(items, nowMs)
-        // Hızlı alarm (rakip analizi #17): şu andan X dakika sonrasına bir kezlik alarm
-        Text(L("alarm.quick"), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp, fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (m in listOf(5, 10, 15, 20, 30, 45, 60)) {
-                Box(
-                    Modifier.background(Theme.c.surface2, RoundedCornerShape(50)).clickable {
-                        val at = java.time.ZonedDateTime.now().plusMinutes(m.toLong())
-                        update(items + AlarmItem(hour = at.hour, minute = at.minute, label = T("alarm.quickIn", m), preNotify = 0))
-                        quickMsg = T("alarm.quickSet", Fmt.time(at))
-                        BadgeStore.hit(Badge.ALARM)
-                    }.padding(horizontal = 14.dp, vertical = 8.dp),
-                ) { Text(T("alarm.quickIn", m), color = Theme.c.accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold) }
-            }
-        }
-        if (quickMsg.isNotEmpty()) Text(quickMsg, color = Theme.c.text, fontSize = 13.sp)
-        // Takvimdeki etkinliğe alarm ve konuma bağlı hatırlatıcı (rakip analizi listesi #93)
-        var calLead by remember { mutableStateOf(Prefs.store.getInt(CalendarAlarm.LEAD_KEY, 15)) }
-        var pickingEvent by remember { mutableStateOf(false) }
-        AppCard(padding = 12) {
-            ChoiceRow(L("alarm.calLead"), if (calLead == 0) L("alarm.calLead.zero") else T("alarm.preMin", calLead),
-                CalendarAlarm.LEADS.map { it to if (it == 0) L("alarm.calLead.zero") else T("alarm.preMin", it) }) {
-                calLead = it
-                Prefs.store.edit().putInt(CalendarAlarm.LEAD_KEY, it).apply()
-            }
-            Row(Modifier.fillMaxWidth().clickable {
-                DeviceCalendar.reload(context)
-                pickingEvent = true
-            }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                DuoIcon("calendar", 20.dp, Theme.c.accent)
-                Text("  " + L("alarm.fromCalendar"), color = Theme.c.accent, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-            }
-            // Konuma bağlı hatırlatıcılar ilk Play sürümünde kapalı (GeoAlarms.ENABLED; arka planda konum izni istenmez)
-            if (GeoAlarms.ENABLED) Row(Modifier.fillMaxWidth().clickable { onGeo() }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                DuoIcon("pin", 20.dp, Theme.c.accent)
-                Text("  " + L("geo.title"), color = Theme.c.accent, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-            }
-        }
-        if (pickingEvent) {
-            CalendarEventDialog(onDismiss = { pickingEvent = false }) { title, start ->
-                pickingEvent = false
-                val item = CalendarAlarm.item(title, start, calLead)
-                if (item == null) quickMsg = L("alarm.fromCalendarPast")
-                else {
-                    update(items + item)
-                    quickMsg = T("alarm.quickSet", Fmt.longDate(start.toLocalDate()) + " " + item.timeText)
-                    BadgeStore.hit(Badge.ALARM)
-                }
-            }
-        }
+        // Sıradaki alarm listenin üstünde tek satır (25 Aralık 2026 sadeleştirmesi)
+        NextAlarmLine(items, nowMs)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(L("tools.alarm.listHeading"), Modifier.weight(1f), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp, fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium)
             IconButton(onClick = {
@@ -239,6 +186,21 @@ fun AlarmScreen(onGeo: () -> Unit = {}) {
             }
         }
         }
+        // Hızlı alarm (rakip analizi #17): şu andan X dakika sonrasına bir kezlik alarm
+        Text(L("alarm.quick"), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp, fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (m in listOf(5, 10, 15, 20, 30, 45, 60)) {
+                Box(
+                    Modifier.background(Theme.c.surface2, RoundedCornerShape(50)).clickable {
+                        val at = java.time.ZonedDateTime.now().plusMinutes(m.toLong())
+                        update(items + AlarmItem(hour = at.hour, minute = at.minute, label = T("alarm.quickIn", m), preNotify = 0))
+                        quickMsg = T("alarm.quickSet", Fmt.time(at))
+                        BadgeStore.hit(Badge.ALARM)
+                    }.padding(horizontal = 14.dp, vertical = 8.dp),
+                ) { Text(T("alarm.quickIn", m), color = Theme.c.accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold) }
+            }
+        }
+        if (quickMsg.isNotEmpty()) Text(quickMsg, color = Theme.c.text, fontSize = 13.sp)
         // Tatil modu (2. analiz #44)
         VacationCard()
         // İzin eksikse: dokununca ilgili ayar açılır
@@ -253,6 +215,42 @@ fun AlarmScreen(onGeo: () -> Unit = {}) {
                 }.padding(4.dp),
                 color = Theme.c.err, fontSize = 14.sp,
             )
+        }
+        // Takvimdeki etkinliğe alarm ve konuma bağlı hatırlatıcı (rakip analizi listesi #93)
+        var calLead by remember { mutableStateOf(Prefs.store.getInt(CalendarAlarm.LEAD_KEY, 15)) }
+        var pickingEvent by remember { mutableStateOf(false) }
+        // "Daha fazla" en altta (25 Aralık 2026, patronun isteği): takvim etkinliğine alarm ve süresi
+        Text(L("common.more"), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp, fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium)
+        AppCard(padding = 12) {
+            ChoiceRow(L("alarm.calLead"), if (calLead == 0) L("alarm.calLead.zero") else T("alarm.preMin", calLead),
+                CalendarAlarm.LEADS.map { it to if (it == 0) L("alarm.calLead.zero") else T("alarm.preMin", it) }) {
+                calLead = it
+                Prefs.store.edit().putInt(CalendarAlarm.LEAD_KEY, it).apply()
+            }
+            Row(Modifier.fillMaxWidth().clickable {
+                DeviceCalendar.reload(context)
+                pickingEvent = true
+            }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                DuoIcon("calendar", 20.dp, Theme.c.accent)
+                Text("  " + L("alarm.fromCalendar"), color = Theme.c.accent, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+            }
+            // Konuma bağlı hatırlatıcılar ilk Play sürümünde kapalı (GeoAlarms.ENABLED; arka planda konum izni istenmez)
+            if (GeoAlarms.ENABLED) Row(Modifier.fillMaxWidth().clickable { onGeo() }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                DuoIcon("pin", 20.dp, Theme.c.accent)
+                Text("  " + L("geo.title"), color = Theme.c.accent, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+            }
+        }
+        if (pickingEvent) {
+            CalendarEventDialog(onDismiss = { pickingEvent = false }) { title, start ->
+                pickingEvent = false
+                val item = CalendarAlarm.item(title, start, calLead)
+                if (item == null) quickMsg = L("alarm.fromCalendarPast")
+                else {
+                    update(items + item)
+                    quickMsg = T("alarm.quickSet", Fmt.longDate(start.toLocalDate()) + " " + item.timeText)
+                    BadgeStore.hit(Badge.ALARM)
+                }
+            }
         }
         Text(L("alarm.realNote"), Modifier.padding(horizontal = 4.dp), color = Theme.c.muted, fontSize = 13.sp)
     }

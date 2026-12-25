@@ -157,7 +157,7 @@ class AlarmActivity : ComponentActivity() {
                     Icon(Icons.Filled.Alarm, null, tint = Theme.c.accent, modifier = Modifier.size(64.dp))
                     Spacer(Modifier.height(16.dp))
                     Ltr {
-                        Text(Fmt.time(now.atZone(ZoneId.systemDefault())), color = Theme.c.ink, fontSize = 72.sp,
+                        Text(Fmt.bare(now.atZone(ZoneId.systemDefault())), color = Theme.c.ink, fontSize = 72.sp,
                             fontWeight = FontWeight.Bold, style = Tnum)
                     }
                     Text(title, color = Theme.c.text, fontSize = 24.sp, textAlign = TextAlign.Center)

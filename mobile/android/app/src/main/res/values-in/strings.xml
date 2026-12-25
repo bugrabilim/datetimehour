@@ -4380,5 +4380,6 @@
     <string name="bar_remove">Hapus dari bilah bawah</string>
     <string name="notify_adhanStop">Hentikan azan</string>
     <string name="readings_title">Doa dan bacaan</string>
+    <string name="notify_all_short">Matikan notifikasi yang tidak Anda inginkan di sini.</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

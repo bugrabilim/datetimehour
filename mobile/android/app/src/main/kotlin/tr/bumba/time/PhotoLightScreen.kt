@@ -160,15 +160,15 @@ class PhotoDay(val date: LocalDate, val place: AppPlace) {
     })
 
     /** Saat (kullanıcının 24/12 seçimiyle) */
-    fun clock(i: Instant?): String = i?.let { listOf(Fmt.time(it, place.zone), Fmt.ampm(it.atZone(place.zone))).filter { s -> s.isNotEmpty() }.joinToString(" ") } ?: "—"
+    fun clock(i: Instant?): String = i?.let { listOf(Fmt.bare(it, place.zone), Fmt.ampm(it.atZone(place.zone))).filter { s -> s.isNotEmpty() }.joinToString(" ") } ?: "—"
 
     /** "06:41–07:28" (12 saatte "6:41–7:28 AM"; öğleden önce ve sonra ayrıysa ikisi de) */
     fun span(r: Pair<Double?, Double?>, ampm: Boolean = true): String {
         val a = at(r.first); val b = at(r.second)
         if (a == null && b == null) return "—"
-        if (a == null || b == null || !ampm) return listOf(a, b).joinToString(if (a == null || b == null) " – " else "–") { it?.let { x -> Fmt.time(x, place.zone) } ?: "—" }
+        if (a == null || b == null || !ampm) return listOf(a, b).joinToString(if (a == null || b == null) " – " else "–") { it?.let { x -> Fmt.bare(x, place.zone) } ?: "—" }
         val pa = Fmt.ampm(a.atZone(place.zone)); val pb = Fmt.ampm(b.atZone(place.zone))
-        val left = Fmt.time(a, place.zone) + if (pa.isNotEmpty() && pa != pb) " $pa" else ""
+        val left = Fmt.bare(a, place.zone) + if (pa.isNotEmpty() && pa != pb) " $pa" else ""
         return "$left–" + clock(b)
     }
 

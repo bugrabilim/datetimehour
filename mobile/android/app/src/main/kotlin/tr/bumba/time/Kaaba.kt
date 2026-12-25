@@ -121,7 +121,7 @@ fun KaabaScreen(onBack: () -> Unit) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(L("kaaba.meccaTime"), Modifier.weight(1f), color = c.muted, fontSize = 15.sp)
                     val z = now.atZone(Kaaba.MECCA)
-                    Text(listOf(Fmt.time(z), Fmt.ampm(z)).filter { it.isNotEmpty() }.joinToString(" "), color = c.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
+                    Text(listOf(Fmt.bare(z), Fmt.ampm(z)).filter { it.isNotEmpty() }.joinToString(" "), color = c.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
             AppCard {

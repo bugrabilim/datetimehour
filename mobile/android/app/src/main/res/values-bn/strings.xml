@@ -4380,5 +4380,6 @@
     <string name="bar_remove">নিচের বার থেকে সরান</string>
     <string name="notify_adhanStop">আজান বন্ধ করুন</string>
     <string name="readings_title">দোয়া ও পাঠ</string>
+    <string name="notify_all_short">যে বিজ্ঞপ্তি চান না, এখানে বন্ধ করুন।</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

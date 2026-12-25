@@ -205,7 +205,6 @@ fun QiblaScreen(onBack: () -> Unit) {
                 Text(L("qibla.atKaaba"), Modifier.padding(vertical = 40.dp), color = Theme.c.accent, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
             } else {
                 QiblaDial(q.bearing, heading ?: 0.0, aligned)
-                QiblaStylePicker()
                 if (!compass.available) {
                     Note(L("qibla.noCompass"))
                 } else {

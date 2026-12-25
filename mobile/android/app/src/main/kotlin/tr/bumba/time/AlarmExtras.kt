@@ -194,6 +194,16 @@ fun NextAlarmCard(items: List<AlarmItem>, nowMs: Long) {
     }
 }
 
+/** Sıradaki alarm: listenin üstünde tek satır */
+@Composable
+fun NextAlarmLine(items: List<AlarmItem>, nowMs: Long) {
+    val next = items.filter { it.enabled }.map { it.nextAt(nowMs) }.filter { it != AlarmItem.NEVER }.minOrNull() ?: return
+    val mins = ((next - nowMs + 59_999) / 60_000).toInt()
+    val at = Instant.ofEpochMilli(next).atZone(ZoneId.systemDefault())
+    Text(T("alarm.nextIn", Fmt.hm(mins * 60)) + " · " + Fmt.bare(at) + Fmt.ampm(at).let { if (it.isEmpty()) "" else " $it" },
+        color = Theme.c.muted, fontSize = 14.sp)
+}
+
 /** Tatil modu kartı: başlangıç ve bitiş tarihi, kaldır */
 @Composable
 fun VacationCard() {

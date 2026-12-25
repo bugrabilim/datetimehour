@@ -4380,5 +4380,6 @@
     <string name="bar_remove">Alt paneldən çıxar</string>
     <string name="notify_adhanStop">Azanı dayandır</string>
     <string name="readings_title">Dualar və oxumalar</string>
+    <string name="notify_all_short">İstəmədiyiniz bildirişləri buradan bağlayın.</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

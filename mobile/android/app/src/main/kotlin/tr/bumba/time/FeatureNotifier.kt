@@ -412,7 +412,7 @@ object FeatureNotifier {
             if (day.dayOfWeek.value !in days) emptyList()
             else slots.map { (h, m) ->
                 val at = day.atTime(h, m).atZone(zone)
-                val label = listOf(Fmt.time(at), Fmt.ampm(at)).filter { it.isNotEmpty() }.joinToString(" ")
+                val label = listOf(Fmt.bare(at), Fmt.ampm(at)).filter { it.isNotEmpty() }.joinToString(" ")
                 val time = T("alarm.speakText", label)
                 val hour = w?.hourly?.lastOrNull { !it.at.isAfter(at.toInstant().plusSeconds(1800)) }
                 val line = hour?.let { T("notify.n.hourlyWeather", L("weather.codes.${WeatherCode.of(it.code).key}"), Units.temp(it.temp)) }

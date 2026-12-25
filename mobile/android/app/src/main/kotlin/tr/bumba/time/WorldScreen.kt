@@ -126,7 +126,7 @@ fun WorldScreen() {
                     SkyWindow(light)
                     Column(horizontalAlignment = Alignment.End) {
                         Ltr {
-                            Text(Fmt.time(t) + (Fmt.ampm(t).let { if (it.isEmpty()) "" else " $it" }),
+                            Text(Fmt.bare(t) + (Fmt.ampm(t).let { if (it.isEmpty()) "" else " $it" }),
                                 color = fg, fontSize = 26.sp, fontWeight = FontWeight.Light, style = Tnum)
                         }
                         if (dayNote.isNotEmpty()) Text(dayNote, color = Theme.c.accent, fontSize = 12.sp, fontWeight = FontWeight.Medium)
@@ -294,7 +294,7 @@ private fun WorldDetailDialog(c: WorldEntry, now: Instant, onClose: () -> Unit) 
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (c.country.isNotEmpty()) Text(c.country, color = Theme.c.muted)
-                Ltr { Text(Fmt.time(t) + (Fmt.ampm(t).let { if (it.isEmpty()) "" else " $it" }), color = Theme.c.text, fontSize = 40.sp, fontWeight = FontWeight.Light, style = Tnum) }
+                Ltr { Text(Fmt.bare(t) + (Fmt.ampm(t).let { if (it.isEmpty()) "" else " $it" }), color = Theme.c.text, fontSize = 40.sp, fontWeight = FontWeight.Light, style = Tnum) }
                 Text(Fmt.longDate(t.toLocalDate()), color = Theme.c.text)
                 Text(c.zone.id + " · " + c.abbr(now) + " · " + c.utcOffset(now), color = Theme.c.muted, fontSize = 13.sp)
                 if (c.lat != null && c.lon != null) {

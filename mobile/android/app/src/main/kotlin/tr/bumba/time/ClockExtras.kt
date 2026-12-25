@@ -81,8 +81,9 @@ object ClockLook {
         tickSound = s.getBoolean("tickSound", false)
         banner = s.getBoolean("fs.banner", false)
         dualCity = s.getString("dualCity", "")!!
-        digitColor = s.getString("look.digitColor", "theme")!!
-        outline = s.getBoolean("look.outline", false)
+        // Rakam rengi ve dış hat 25 Aralık 2026'da ayardan kalktı: herkes varsayılanda
+        digitColor = "theme"
+        outline = false
     }
 
     fun saveMotion(v: String) { motion = v; Prefs.store.edit().putString("secMotion", v).apply() }
@@ -267,7 +268,7 @@ private fun DualColumn(now: Instant, zone: ZoneId, size: Dp, title: String, capt
         Text(title, Modifier.clickable(onClick = onTitle), color = Theme.c.text, fontSize = (size.value * 0.09f).sp,
             fontWeight = FontWeight.SemiBold, maxLines = 1)
         Ltr {
-            Text(Fmt.time(t) + Fmt.ampm(t).let { if (it.isEmpty()) "" else " $it" }, color = Theme.c.muted,
+            Text(Fmt.bare(t) + Fmt.ampm(t).let { if (it.isEmpty()) "" else " $it" }, color = Theme.c.muted,
                 fontSize = (size.value * 0.085f).sp, style = Tnum)
         }
     }

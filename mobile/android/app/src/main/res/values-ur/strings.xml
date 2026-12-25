@@ -4380,5 +4380,6 @@
     <string name="bar_remove">نیچے کی پٹی سے ہٹائیں</string>
     <string name="notify_adhanStop">اذان روکیں</string>
     <string name="readings_title">دعائیں اور مطالعہ</string>
+    <string name="notify_all_short">جو اطلاعات آپ نہیں چاہتے انہیں یہاں بند کریں۔</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

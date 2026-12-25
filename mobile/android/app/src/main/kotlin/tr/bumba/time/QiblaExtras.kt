@@ -70,7 +70,8 @@ object QiblaPrefs {
     var style by mutableStateOf(load())
         private set
 
-    private fun load(): String = Prefs.store.getString(STYLE, "classic")?.takeIf { it in STYLES } ?: "classic"
+    /** Görünüm seçimi 25 Aralık 2026'da kalktı (sadeleştirme): tek pusula, klasik */
+    private fun load(): String = "classic"
 
     fun saveStyle(s: String) {
         style = s

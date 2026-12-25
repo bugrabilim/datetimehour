@@ -50378,5 +50378,26 @@
     "pt": "Súplicas e leituras",
     "hi": "दुआएँ और पठन",
     "bn": "দোয়া ও পাঠ"
+  },
+  "notify.all.short": {
+    "tr": "İstemediğiniz bildirimleri buradan kapatın.",
+    "en": "Turn off the notifications you don’t want here.",
+    "de": "Schalten Sie hier die Mitteilungen aus, die Sie nicht möchten.",
+    "az": "İstəmədiyiniz bildirişləri buradan bağlayın.",
+    "ar": "أوقف هنا الإشعارات التي لا تريدها.",
+    "id": "Matikan notifikasi yang tidak Anda inginkan di sini.",
+    "ur": "جو اطلاعات آپ نہیں چاہتے انہیں یہاں بند کریں۔",
+    "fa": "اعلان‌هایی را که نمی‌خواهید از اینجا خاموش کنید.",
+    "fr": "Désactivez ici les notifications dont vous ne voulez pas.",
+    "ru": "Отключите здесь ненужные уведомления.",
+    "ja": "不要な通知はここでオフにできます。",
+    "ko": "원하지 않는 알림은 여기에서 끄세요.",
+    "zh": "在这里关闭您不需要的通知。",
+    "fil": "I-off dito ang mga abisong ayaw mo.",
+    "th": "ปิดการแจ้งเตือนที่คุณไม่ต้องการได้ที่นี่",
+    "es": "Desactive aquí las notificaciones que no quiera.",
+    "pt": "Desative aqui as notificações que você não quer.",
+    "hi": "जो सूचनाएँ नहीं चाहिए, उन्हें यहाँ बंद करें।",
+    "bn": "যে বিজ্ঞপ্তি চান না, এখানে বন্ধ করুন।"
   }
 }

@@ -233,11 +233,11 @@ private fun DigitalPart(t: ZonedDateTime, size: Dp, maxWidth: Dp) {
         Ltr {
             Row(tap.widthIn(max = maxWidth), verticalAlignment = Alignment.CenterVertically) {
                 if (style == "vertical") {
-                    val hh = Fmt.time(t).substringBefore(':')
+                    val hh = Fmt.bare(t).substringBefore(':')
                     val mm = "%02d".format(t.minute)
                     VerticalDigits(hh, mm, if (Prefs.secD) "%02d".format(t.second) else null, size * 1.6f, ClockLook.digitInk(Theme.c), ClockFont.current.family)
                 } else {
-                    StyledDigits(Fmt.time(t, Prefs.secD).filter { it.isDigit() || it == ':' }, style, size * 0.82f, maxWidth, ClockLook.digitInk(Theme.c))
+                    StyledDigits(Fmt.bare(t, Prefs.secD).filter { it.isDigit() || it == ':' }, style, size * 0.82f, maxWidth, ClockLook.digitInk(Theme.c))
                 }
                 if (Prefs.h12) Text(" " + Fmt.ampm(t), color = Theme.c.text, fontSize = (max.value * 0.3f).sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
             }
@@ -251,11 +251,11 @@ private fun DigitalPart(t: ZonedDateTime, size: Dp, maxWidth: Dp) {
         ) {
             // Saniye küçük ve tabana hizalı (2. analiz #21): tek metin, saniye kısmı küçük yazı
             val text = if (Prefs.secD && ClockLook.secSmall) androidx.compose.ui.text.buildAnnotatedString {
-                append(Fmt.time(t))
+                append(Fmt.bare(t))
                 pushStyle(androidx.compose.ui.text.SpanStyle(fontSize = androidx.compose.ui.unit.TextUnit(0.45f, androidx.compose.ui.unit.TextUnitType.Em)))
                 append(":%02d".format(t.second))
                 pop()
-            } else androidx.compose.ui.text.AnnotatedString(Fmt.time(t, Prefs.secD))
+            } else androidx.compose.ui.text.AnnotatedString(Fmt.bare(t, Prefs.secD))
             // Rakam rengi ve dış hatlı rakam (2. analiz #24)
             val stroke = with(androidx.compose.ui.platform.LocalDensity.current) { maxOf(1.5f, (size * 0.012f).toPx()) }
             Text(
@@ -330,7 +330,7 @@ private fun FlipPart(t: ZonedDateTime, width: Dp, height: Dp) {
     }
     Ltr {
         val mod = Modifier.clickable(remember { MutableInteractionSource() }, null) { Prefs.saveSecD(!secs); BadgeStore.hit(Badge.SANIYE) }
-            .semantics(mergeDescendants = true) { contentDescription = Fmt.time(t, secs) }
+            .semantics(mergeDescendants = true) { contentDescription = Fmt.bare(t, secs) }
         if (vertical) Column(mod, verticalArrangement = Arrangement.spacedBy(card * 0.25f), horizontalAlignment = Alignment.CenterHorizontally) {
             for ((i, v) in groups.withIndex()) group(i, v)
         } else Row(mod, horizontalArrangement = Arrangement.spacedBy(card * 0.35f), verticalAlignment = Alignment.CenterVertically) {

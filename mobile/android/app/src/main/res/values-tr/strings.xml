@@ -4380,5 +4380,6 @@
     <string name="bar_remove">Alt çubuktan kaldır</string>
     <string name="notify_adhanStop">Ezanı durdur</string>
     <string name="readings_title">Dualar ve okumalar</string>
+    <string name="notify_all_short">İstemediğiniz bildirimleri buradan kapatın.</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

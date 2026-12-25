@@ -128,7 +128,7 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
             Column(
                 Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)
                     .then(if (onlyClock) Modifier.heightIn(min = viewport - 20.dp) else Modifier)
-                    .fitGlobe(viewport, globeHeight, HomeItem.GLOBE in items),
+                    .fitGlobe(viewport, globeHeight, false),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = if (onlyClock) Arrangement.spacedBy(16.dp, Alignment.CenterVertically) else Arrangement.spacedBy(16.dp),
             ) {
@@ -146,13 +146,7 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
                 }
                 // Yenilikler: yeni kadranlar bir kez tanıtılır (2. analiz #1)
                 Box(Modifier.padding(horizontal = 16.dp)) { DialNewsCard { onSettings("dials") } }
-                // Hiçbir özellik açık değilse özellikleri açmaya çağıran tek satır
-                if (Features.enabled.isEmpty()) {
-                    TextButton(onClick = { onSettings("features") }) {
-                        Icon(Icons.Filled.Apps, null, tint = Theme.c.muted, modifier = Modifier.size(18.dp))
-                        Text(" " + L("features.hint"), color = Theme.c.muted, fontSize = 14.sp, textAlign = TextAlign.Center)
-                    }
-                }
+                // "Özellikleri aç" satırı 25 Aralık 2026'da kalktı: alt çubuktaki Ekle düğmesi var
             }
         }
         if (onScene) WeatherAttribution(Modifier.fillMaxWidth().height(markRow).wrapContentHeight())
@@ -374,7 +368,7 @@ fun FullscreenClock(controls: Boolean = true, onExit: () -> Unit) {
         ) {
             Column(
                 Modifier.offset(dx.dp, dy.dp).widthIn(max = if (landscape && FsDuo.current != "off") 1400.dp else 720.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)
-                    .fitGlobe(viewport, globeHeight, HomeItem.GLOBE in items),
+                    .fitGlobe(viewport, globeHeight, false),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {

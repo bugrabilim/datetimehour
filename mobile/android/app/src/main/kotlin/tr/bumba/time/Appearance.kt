@@ -238,7 +238,7 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
             SectionTitle(L("look.font"))
             val f = ClockFont.current
             Ltr {
-                Text(Fmt.time(now.atZone(java.time.ZoneId.systemDefault()), true), Modifier.fillMaxWidth(), color = Theme.c.ink,
+                Text(Fmt.bare(now.atZone(java.time.ZoneId.systemDefault()), true), Modifier.fillMaxWidth(), color = Theme.c.ink,
                     fontSize = 52.sp, fontFamily = f.family, fontWeight = f.weight, style = Tnum, maxLines = 1,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
@@ -248,38 +248,6 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
                     Text(c.title, color = Theme.c.text, fontSize = 16.sp, fontFamily = c.family, fontWeight = c.weight)
                 }
             }
-            // Rakam rengi ve dış hatlı rakamlar (2. analiz #24): dijital saatlerde
-            Text(L("look.digitColor"), color = Theme.c.muted, fontSize = 13.sp)
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Swatch(ClockLook.digitColor == "theme", Theme.c.ink, L("wall.none")) { ClockLook.saveDigitColor("theme") }
-                for ((id, rgb) in ClockLook.DIGIT_COLORS) Swatch(ClockLook.digitColor == id, androidx.compose.ui.graphics.Color(0xFF000000 or rgb), L("color.$id")) {
-                    ClockLook.saveDigitColor(id)
-                }
-            }
-            LookSwitch(L("look.outline"), ClockLook.outline) { ClockLook.saveOutline(it) }
-        }
-        // Dijital rakam görünümü (2. analiz #9): LED, LCD, nokta matris, silindir, dikey
-        AppCard {
-            SectionTitle(L("digital.style"))
-            var style by remember { mutableStateOf(DigitalStyle.current) }
-            val t = now.atZone(java.time.ZoneId.systemDefault())
-            androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                Ltr {
-                    if (style == "vertical") VerticalDigits(Fmt.time(t).substringBefore(':'), "%02d".format(t.minute), "%02d".format(t.second), 150.dp, ClockLook.digitInk(Theme.c), ClockFont.current.family)
-                    else if (style == "plain") Text(Fmt.time(t, true), color = ClockLook.digitInk(Theme.c), fontSize = 48.sp, style = Tnum)
-                    else StyledDigits(Fmt.time(t, true).filter { it.isDigit() || it == ':' }, style, 64.dp, 320.dp, ClockLook.digitInk(Theme.c))
-                }
-            }
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (id in DigitalStyle.ALL) {
-                    val on = id == style
-                    Text(L("digital.style.$id"),
-                        Modifier.background(if (on) Theme.c.accent else Theme.c.surface2, RoundedCornerShape(50)).clickable { style = id; DigitalStyle.save(id) }
-                            .padding(horizontal = 14.dp, vertical = 8.dp),
-                        color = if (on) androidx.compose.ui.graphics.Color.White else Theme.c.text, fontSize = 14.sp)
-                }
-            }
-            Text(L("digital.styleNote"), color = Theme.c.muted, fontSize = 12.sp)
         }
         // Yatayda saatin yanında (2. analiz #169)
         AppCard {
@@ -327,7 +295,7 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
                     if (photo != null) PhotoBackground(photo, Modifier.fillMaxSize())
                     else if (bg.animated) AnimatedBackground(bg, Modifier.fillMaxSize())
                     Ltr {
-                        Text(Fmt.time(now.atZone(java.time.ZoneId.systemDefault())), color = Theme.c.ink, fontSize = 44.sp,
+                        Text(Fmt.bare(now.atZone(java.time.ZoneId.systemDefault())), color = Theme.c.ink, fontSize = 44.sp,
                             fontFamily = ClockFont.current.family, fontWeight = ClockFont.current.weight, style = Tnum)
                     }
                 }

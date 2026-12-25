@@ -59,6 +59,12 @@ import java.time.ZoneId
  * vakitlerin ayrıntısı (hangi vakitler, kaç dakika önce, ses) kendi sayfasında ("prayerNotify").
  */
 @Composable
+private fun NotifyHeading(text: String) {
+    Text(text, Modifier.padding(top = 6.dp), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp, fontFamily = AppFonts.heading,
+        fontWeight = FontWeight.Medium)
+}
+
+@Composable
 fun NotificationsScreen(onRoute: (String) -> Unit) {
     val context = LocalContext.current
     NotifyPrefs.load()
@@ -70,7 +76,8 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
     fun changed() = PrayerNotifier.reschedule(context)
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        AppCard { Text(L("notify.all.note"), color = Theme.c.muted, fontSize = 14.sp) }
+        // Kısa giriş ve başlıklar altında kategoriler (25 Aralık 2026 sadeleştirmesi)
+        Text(L("notify.all.short"), color = Theme.c.muted, fontSize = 14.sp)
         if (!allowed) {
             AppCard {
                 Text(L("notify.denied"), color = Theme.c.text, fontSize = 14.sp)
@@ -82,6 +89,7 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
                 }) { Text(L("notify.openSettings"), color = Theme.c.accent) }
             }
         }
+        NotifyHeading(L("tab.prayer"))
         AppCard(padding = 4) {
             ToggleRow("mosque", Theme.c.gold, L("notify.cat.prayer"), L("notify.cat.prayer.note"), NotifyPrefs.enabled) {
                 NotifyPrefs.saveEnabled(it)
@@ -109,28 +117,7 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
                 if (fastOn) FastingOptions(::changed)
             }
         }
-        AppCard(padding = 4) {
-            FeatureToggle(NotifyFeature.CALENDAR, "calendar", Theme.c.sage, ::changed)
-            RowDivider()
-            FeatureToggle(NotifyFeature.BEDTIME, "bed", Theme.c.terra, ::changed)
-            FeatureToggle(NotifyFeature.HABITS, "coffee", Theme.c.terra, ::changed)
-        }
-        AppCard(padding = 4) {
-            FeatureToggle(NotifyFeature.SEASONS, "leaf", Theme.c.sky, ::changed)
-            RowDivider()
-            val moonOn = FeatureToggle(NotifyFeature.MOON, "moon", Theme.c.sky, ::changed)
-            // Olay seçimi ve önceden haber verme (2. analiz #152)
-            if (moonOn) SunMoonOptions(moon = true, ::changed)
-            RowDivider()
-            val sunOn = FeatureToggle(NotifyFeature.SUN, "sunrise", Theme.c.sky, ::changed)
-            if (sunOn) SunMoonOptions(moon = false, ::changed)
-            RowDivider()
-            FeatureToggle(NotifyFeature.SKY, "telescope", Theme.c.sky, ::changed)
-            RowDivider()
-            // Fotoğraf ışığı (9 Kasım 2026): hangi ışık ve kaç dakika önce; ekran bir kez açılınca çalışır
-            val photoOn = FeatureToggle(NotifyFeature.PHOTO, "aperture", Theme.c.sky, ::changed)
-            if (photoOn) PhotoOptions(::changed)
-        }
+        NotifyHeading(L("tab.weather"))
         AppCard(padding = 4) {
             val on = FeatureToggle(NotifyFeature.WEATHER, "sun_cloud", Theme.c.sky, ::changed)
             if (on) {
@@ -148,6 +135,14 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
                 }
             }
         }
+        NotifyHeading(L("tab.calendar"))
+        AppCard(padding = 4) {
+            FeatureToggle(NotifyFeature.CALENDAR, "calendar", Theme.c.sage, ::changed)
+            RowDivider()
+            FeatureToggle(NotifyFeature.BEDTIME, "bed", Theme.c.terra, ::changed)
+            FeatureToggle(NotifyFeature.HABITS, "coffee", Theme.c.terra, ::changed)
+        }
+        NotifyHeading(L("tab.clock"))
         AppCard(padding = 4) {
             val on = FeatureToggle(NotifyFeature.HOURLY, "clock", Theme.c.terra, ::changed)
             if (on) {
@@ -202,6 +197,23 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
             }
             RowDivider()
             FeatureToggle(NotifyFeature.DST, "dst", Theme.c.terra, ::changed)
+        }
+        NotifyHeading(L("all.cat.sky"))
+        AppCard(padding = 4) {
+            FeatureToggle(NotifyFeature.SEASONS, "leaf", Theme.c.sky, ::changed)
+            RowDivider()
+            val moonOn = FeatureToggle(NotifyFeature.MOON, "moon", Theme.c.sky, ::changed)
+            // Olay seçimi ve önceden haber verme (2. analiz #152)
+            if (moonOn) SunMoonOptions(moon = true, ::changed)
+            RowDivider()
+            val sunOn = FeatureToggle(NotifyFeature.SUN, "sunrise", Theme.c.sky, ::changed)
+            if (sunOn) SunMoonOptions(moon = false, ::changed)
+            RowDivider()
+            FeatureToggle(NotifyFeature.SKY, "telescope", Theme.c.sky, ::changed)
+            RowDivider()
+            // Fotoğraf ışığı (9 Kasım 2026): hangi ışık ve kaç dakika önce; ekran bir kez açılınca çalışır
+            val photoOn = FeatureToggle(NotifyFeature.PHOTO, "aperture", Theme.c.sky, ::changed)
+            if (photoOn) PhotoOptions(::changed)
         }
     }
 }
@@ -266,7 +278,7 @@ private fun RowDivider() = HorizontalDivider(Modifier.padding(start = 50.dp), co
 /** Gece yarısından dakika → "07:30" ya da 12 saatte "7:30 AM" */
 private fun minutesLabel(m: Int): String {
     val at = LocalDate.now().atTime(m / 60, m % 60).atZone(ZoneId.systemDefault())
-    return listOf(Fmt.time(at), Fmt.ampm(at)).filter { it.isNotEmpty() }.joinToString(" ")
+    return listOf(Fmt.bare(at), Fmt.ampm(at)).filter { it.isNotEmpty() }.joinToString(" ")
 }
 
 /** Bu süreçte açılış sayıldı mı (etkinlik yeniden kurulunca, ör. döndürmede, yeniden sayılmaz) */

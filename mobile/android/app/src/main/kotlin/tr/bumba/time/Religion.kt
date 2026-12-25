@@ -503,7 +503,13 @@ fun ZikirScreen(onBack: () -> Unit) {
         kind = kinds[(i + dir + kinds.size) % kinds.size].first; count = 0; save()
     }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("zikir.title"), onBack = onBack)
+        // Tesbih görünümü ve sallayınca geri al "Daha fazla" menüsünde (25 Aralık 2026 sadeleştirmesi)
+        SubBar(L("zikir.title"), onBack = onBack) {
+            MoreMenu(listOf(
+                ((if (beads) "✓ " else "") + L("zikir.beads")) to { beads = !beads; save() },
+                ((if (shakeUndo) "✓ " else "") + L("zikir.shakeUndo")) to { shakeUndo = !shakeUndo; save() },
+            ))
+        }
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -577,14 +583,6 @@ fun ZikirScreen(onBack: () -> Unit) {
                 RoundButton(L("zikir.reset"), false, Modifier.width(140.dp)) { confirm = true }
             }
             Text(L("zikir.undoHint"), color = Theme.c.muted, fontSize = 12.sp, textAlign = TextAlign.Center)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(L("zikir.beads"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-                SoftSwitch(beads, { beads = it; save() }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(L("zikir.shakeUndo"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-                SoftSwitch(shakeUndo, { shakeUndo = it; save() }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-            }
             Row2(L("zikir.today"), "$todayCount")
             Row2(L("zikir.total"), "$total")
             Text(L("zikir.note"), color = Theme.c.muted, fontSize = 12.sp)

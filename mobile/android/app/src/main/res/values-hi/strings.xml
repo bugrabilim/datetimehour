@@ -4380,5 +4380,6 @@
     <string name="bar_remove">नीचे की पट्टी से हटाएँ</string>
     <string name="notify_adhanStop">अज़ान रोकें</string>
     <string name="readings_title">दुआएँ और पठन</string>
+    <string name="notify_all_short">जो सूचनाएँ नहीं चाहिए, उन्हें यहाँ बंद करें।</string>
     <string name="app_name">समय और तारीख</string>
 </resources>
