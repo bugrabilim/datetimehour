@@ -1,1 +1,1 @@
-Ezan vakti, kıble, hava, alarm
+Vakitler, ezan, kıble, alarm
