@@ -135,7 +135,9 @@ enum PrayerNotifier {
                     category: PrayerSnooze.category,
                     // Uzun basınca açılan içerik (NotifyContent uzantısı): vakte kalan süre ve kıble yönü
                     info: ["prayerAt": String(Int(a.prayerAt.timeIntervalSince1970)), "prayer": name,
-                           "lat": String(place.lat), "lon": String(place.lon), "place": place.name])
+                           "lat": String(place.lat), "lon": String(place.lon), "place": place.name]
+                        .merging(NotificationSounds.effective(NotificationPrefs.soundMode(a.prayer), prayer: a.prayer, lead: lead) == .adhan
+                                 ? ["adhan": AdhanVoice.current.resource] : [:]) { a, _ in a })
             }
         }
         planned += await FeatureNotifier.planned(place: place, now: now)
@@ -226,6 +228,13 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        // Uygulama açıkken ezan uygulamanın içinde çalar: bildirim afişi kalkınca sistem sesi yarıda kesiliyordu
+        // (25 Aralık 2026, patronun bildirimi). Uygulama kapalıyken ses sistemin elindedir.
+        if let res = notification.request.content.userInfo["adhan"] as? String {
+            MainActor.assumeIsolated { NotificationSounds.playAdhan(resource: res) }
+            completionHandler([.banner, .list])
+            return
+        }
         completionHandler([.banner, .list, .sound])
     }
 }

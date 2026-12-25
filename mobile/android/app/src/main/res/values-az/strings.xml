@@ -4378,5 +4378,6 @@
     <string name="bar_add">Əlavə et</string>
     <string name="bar_addTitle">Alt panelə əlavə et</string>
     <string name="bar_remove">Alt paneldən çıxar</string>
+    <string name="notify_adhanStop">Azanı dayandır</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

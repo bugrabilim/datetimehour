@@ -678,6 +678,11 @@
             android:name=".SmartSleepService"
             android:exported="false"
             android:foregroundServiceType="health" />
+        <!-- Ezan sesi (AdhanService): bildirim kalkınca kesilmesin diye bildirimden bağımsız çalar -->
+        <service
+            android:name=".AdhanService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
         <service
             android:name=".AlarmRingService"
             android:exported="false"

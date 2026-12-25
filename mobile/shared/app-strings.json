@@ -50336,5 +50336,26 @@
     "pt": "Remover da barra inferior",
     "hi": "नीचे की पट्टी से हटाएँ",
     "bn": "নিচের বার থেকে সরান"
+  },
+  "notify.adhanStop": {
+    "tr": "Ezanı durdur",
+    "en": "Stop adhan",
+    "de": "Adhan stoppen",
+    "az": "Azanı dayandır",
+    "ar": "إيقاف الأذان",
+    "id": "Hentikan azan",
+    "ur": "اذان روکیں",
+    "fa": "توقف اذان",
+    "fr": "Arrêter l’adhan",
+    "ru": "Остановить азан",
+    "ja": "アザーンを止める",
+    "ko": "아잔 중지",
+    "zh": "停止宣礼",
+    "fil": "Ihinto ang adhan",
+    "th": "หยุดเสียงอะซาน",
+    "es": "Detener el adhan",
+    "pt": "Parar o adhan",
+    "hi": "अज़ान रोकें",
+    "bn": "আজান বন্ধ করুন"
   }
 }

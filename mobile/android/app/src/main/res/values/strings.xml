@@ -4378,5 +4378,6 @@
     <string name="bar_add">Add</string>
     <string name="bar_addTitle">Add to the tab bar</string>
     <string name="bar_remove">Remove from the tab bar</string>
+    <string name="notify_adhanStop">Stop adhan</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

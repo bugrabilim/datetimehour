@@ -4378,5 +4378,6 @@
     <string name="bar_add">যোগ করুন</string>
     <string name="bar_addTitle">নিচের বারে যোগ করুন</string>
     <string name="bar_remove">নিচের বার থেকে সরান</string>
+    <string name="notify_adhanStop">আজান বন্ধ করুন</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

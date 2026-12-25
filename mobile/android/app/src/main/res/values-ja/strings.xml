@@ -4378,5 +4378,6 @@
     <string name="bar_add">追加</string>
     <string name="bar_addTitle">下のバーに追加</string>
     <string name="bar_remove">下のバーから外す</string>
+    <string name="notify_adhanStop">アザーンを止める</string>
     <string name="app_name">時刻と日付</string>
 </resources>

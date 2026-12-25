@@ -34,6 +34,8 @@ object PrayerNotifier {
     /** Sessiz kanal: zil/duyuru alıcıdan çalınır (NotificationSounds); "Telefonun sesi" seçiliyse sesli kanal */
     const val CHANNEL_QUIET = "prayer"
     const val CHANNEL_SOUND = "prayer-sound"
+    /** Ezan çalarken bildirimin sessiz kanalı (ses AdhanService'te) */
+    const val CHANNEL_ADHAN = "prayer-adhan-play"
     /** AlarmManager'da aynı anda kurulu bildirim sayısı (istek kodları 0…SLOTS-1) */
     private const val SLOTS = 8
     private const val ACTION_FIRE = "tr.bumba.time.PRAYER_ALERT"
@@ -65,6 +67,12 @@ object PrayerNotifier {
         )
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL_SOUND, name + " · " + L("notify.sound.system"), NotificationManager.IMPORTANCE_HIGH),
+        )
+        nm.createNotificationChannel(
+            NotificationChannel(CHANNEL_ADHAN, name + " · " + L("notify.sound.adhan"), NotificationManager.IMPORTANCE_HIGH).apply {
+                setSound(null, null)
+                enableVibration(true)
+            },
         )
     }
 
@@ -145,43 +153,59 @@ object PrayerNotifier {
 
     private fun fireIntent(context: Context) = Intent(context, PrayerAlarmReceiver::class.java).setAction(ACTION_FIRE)
 
+    /** Vakit bildirimi; ezan çalarken "Ezanı durdur" düğmesiyle (AdhanService) */
+    fun build(context: Context, channel: String, prayer: Prayer, prayerAt: Instant, lead: Int, stopAction: Boolean = false): android.app.Notification {
+        val place = AppPlace.current()
+        val name = prayer.title
+        val title = if (lead > 0) T("notify.title.before", name, lead) else T("notify.title.now", name)
+        val open = PendingIntent.getActivity(
+            context, 100,
+            Intent(context, MainActivity::class.java).putExtra("startTab", Tab.PRAYER.ordinal)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val b = NotificationCompat.Builder(context, channel)
+            .setSmallIcon(R.drawable.ic_stat_prayer)
+            .setContentTitle(title)
+            .setContentText("${place.name} · ${Fmt.hm(prayerAt, place.zone)}")
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setAutoCancel(true)
+            .setContentIntent(open)
+            .setGroup("prayer")
+        if (stopAction) {
+            val stop = PendingIntent.getService(context, 7401, AdhanService.stopIntent(context),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            b.addAction(0, L("notify.adhanStop"), stop).setDeleteIntent(stop).setOnlyAlertOnce(true)
+        }
+        // "5 dk sonra hatırlat" (2. analiz #164)
+        b.addAction(0, L("notify.snooze"), PendingIntent.getBroadcast(
+            context, (prayerAt.epochSecond / 60).toInt(),
+            Intent(context, PrayerSnoozeReceiver::class.java).putExtra("prayer", prayer.key).putExtra("at", prayerAt.toEpochMilli())
+                .putExtra("lead", lead).putExtra("id", (prayerAt.epochSecond / 60).toInt()),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        ))
+        return b.build()
+    }
+
     /** Bildirimi gösterir; ses ayarına göre zil/duyuru çalar (bitince PendingResult kapanır) */
     fun deliver(context: Context, prayer: Prayer, prayerAt: Instant, lead: Int, done: () -> Unit) {
-        val place = AppPlace.current()
         val mode = NotifyPrefs.soundFor(prayer)
         if (notificationsAllowed(context)) {
-            val name = prayer.title
-            val title = if (lead > 0) T("notify.title.before", name, lead) else T("notify.title.now", name)
-            val open = PendingIntent.getActivity(
-                context, 100,
-                Intent(context, MainActivity::class.java).putExtra("startTab", Tab.PRAYER.ordinal)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-            )
             val adhan = NotificationSounds.effective(mode, prayer, lead) == "adhan"
+            // Ezan bildirimden bağımsız hizmette çalar ki bildirim kalkınca yarıda kesilmesin
+            if (adhan && NotificationSounds.canPlayNow(context) &&
+                AdhanService.start(context, prayer.key, prayerAt.toEpochMilli(), lead, NotifyPrefs.adhanVoice)
+            ) {
+                done()
+                return
+            }
             val channel = when {
                 adhan -> adhanChannel(context, NotifyPrefs.adhanVoice)
                 mode == "system" -> CHANNEL_SOUND
                 else -> CHANNEL_QUIET
             }
-            val n = NotificationCompat.Builder(context, channel)
-                .setSmallIcon(R.drawable.ic_stat_prayer)
-                .setContentTitle(title)
-                .setContentText("${place.name} · ${Fmt.hm(prayerAt, place.zone)}")
-                .setCategory(NotificationCompat.CATEGORY_REMINDER)
-                .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .setAutoCancel(true)
-                .setContentIntent(open)
-                .setGroup("prayer")
-                // "5 dk sonra hatırlat" (2. analiz #164)
-                .addAction(0, L("notify.snooze"), PendingIntent.getBroadcast(
-                    context, (prayerAt.epochSecond / 60).toInt(),
-                    Intent(context, PrayerSnoozeReceiver::class.java).putExtra("prayer", prayer.key).putExtra("at", prayerAt.toEpochMilli())
-                        .putExtra("lead", lead).putExtra("id", (prayerAt.epochSecond / 60).toInt()),
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-                ))
-                .build()
-            runCatching { NotificationManagerCompat.from(context).notify("prayer", (prayerAt.epochSecond / 60).toInt(), n) }
+            runCatching { NotificationManagerCompat.from(context).notify("prayer", (prayerAt.epochSecond / 60).toInt(), build(context, channel, prayer, prayerAt, lead)) }
             if (mode != "system" && !adhan && NotificationSounds.canPlayNow(context)) {
                 // Alıcının süresi sınırlı: en geç 9 sn'de kapanır
                 val main = Handler(Looper.getMainLooper())
@@ -226,6 +250,9 @@ class PrayerRescheduleReceiver : BroadcastReceiver() {
 class PrayerSnoozeReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         runCatching { NotificationManagerCompat.from(context).cancel("prayer", intent.getIntExtra("id", 0)) }
+        // Ezan çalıyorsa susar, bildirimi kalkar
+        runCatching { context.startService(AdhanService.stopIntent(context)) }
+        runCatching { NotificationManagerCompat.from(context).cancel(AdhanService.NOTE_ID) }
         val am = context.getSystemService(android.app.AlarmManager::class.java) ?: return
         val again = Intent(context, PrayerAlarmReceiver::class.java).putExtra("prayer", intent.getStringExtra("prayer"))
             .putExtra("at", intent.getLongExtra("at", 0)).putExtra("lead", intent.getIntExtra("lead", 0))

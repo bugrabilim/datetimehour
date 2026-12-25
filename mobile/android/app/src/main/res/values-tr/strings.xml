@@ -4378,5 +4378,6 @@
     <string name="bar_add">Ekle</string>
     <string name="bar_addTitle">Alt çubuğa ekle</string>
     <string name="bar_remove">Alt çubuktan kaldır</string>
+    <string name="notify_adhanStop">Ezanı durdur</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

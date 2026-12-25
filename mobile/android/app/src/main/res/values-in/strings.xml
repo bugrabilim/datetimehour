@@ -4378,5 +4378,6 @@
     <string name="bar_add">Tambah</string>
     <string name="bar_addTitle">Tambah ke bilah bawah</string>
     <string name="bar_remove">Hapus dari bilah bawah</string>
+    <string name="notify_adhanStop">Hentikan azan</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

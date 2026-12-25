@@ -100,6 +100,16 @@ enum NotificationSounds {
         }
     }
 
+    /// Uygulama açıkken gelen vakit bildiriminin ezanı: afişten bağımsız, sonuna kadar çalar
+    static func playAdhan(resource: String) {
+        guard let url = Bundle.main.url(forResource: resource, withExtension: "caf") else { return }
+        // Sessiz anahtar açıksa çalmaz (bildirim sesi gibi)
+        try? AVAudioSession.sharedInstance().setCategory(.soloAmbient)
+        try? AVAudioSession.sharedInstance().setActive(true)
+        player = try? AVAudioPlayer(contentsOf: url)
+        player?.play()
+    }
+
     /// Ayar penceresindeki "Dinle": seçili sesin örneği (öğle vakti)
     static func preview(mode: SoundMode, lead: Int, voice: AdhanVoice = .current) async {
         let name: String

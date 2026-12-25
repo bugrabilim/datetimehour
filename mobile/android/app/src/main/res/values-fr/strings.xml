@@ -4378,5 +4378,6 @@
     <string name="bar_add">Ajouter</string>
     <string name="bar_addTitle">Ajouter à la barre</string>
     <string name="bar_remove">Retirer de la barre</string>
+    <string name="notify_adhanStop">Arrêter l’adhan</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>
