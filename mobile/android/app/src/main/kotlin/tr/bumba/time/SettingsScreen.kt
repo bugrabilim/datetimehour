@@ -88,7 +88,7 @@ fun SettingsScreen(onRoute: (String) -> Unit) {
         val q = District.fold(query.trim())
         return q.isEmpty() || keys.any { District.fold(L(it)).contains(q) }
     }
-    val general = arrayOf("features.title", "settings.location", "settings.notifications", "perms.title", "lang.title", "settings.units",
+    val general = arrayOf("features.barTitle", "bar.add", "settings.location", "settings.notifications", "perms.title", "lang.title", "settings.units",
         "settings.pressureUnit", "client.formatLabel", "settings.keepAwake")
     val look = arrayOf("settings.color", "settings.appearance", "fontScale.title")
     val clock = arrayOf("look.title", "home.customize", "home.editScreen", "dial.title", "night.title")
@@ -115,6 +115,8 @@ fun SettingsScreen(onRoute: (String) -> Unit) {
                     Text(L("settings.location"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
                     PlacePicker(size = 15.sp)
                 }
+                // Alt çubuk (25 Aralık 2026, patronun isteği: kolay bulunsun diye Genel'in başında)
+                if (shows("features.barTitle", "bar.add")) SettingsRow("grid", Theme.c.sage, L("features.barTitle")) { onRoute("features") }
                 if (shows("settings.notifications")) SettingsRow("bell", Theme.c.sage, L("settings.notifications")) { onRoute("notifications") }
                 // İzinler (5 Kasım 2026): ne istiyoruz, ne için, durumu; kapatmak için telefonun ayarı
                 if (shows("perms.title")) SettingsRow("privacy", Theme.c.sage, L("perms.title")) { onRoute("permissions") }

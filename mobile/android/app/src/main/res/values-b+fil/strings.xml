@@ -3612,8 +3612,8 @@
     <string name="all_editFeatures">I-edit ang mga feature</string>
     <string name="features_bar">Nasa tab bar</string>
     <string name="features_barTitle">Tab bar</string>
-    <string name="features_barNote">Laging una ang Orasan at laging huli ang Lahat; kayo ang pipili ng hanggang 3 sa pagitan. Ang mga feature na wala sa bar ay nasa Lahat.</string>
-    <string name="features_barFull">Puno na ang tab bar (hanggang 3)</string>
+    <string name="features_barNote">Laging una ang Orasan at laging huli ang Lahat; kayo ang pipili ng hanggang 4 sa pagitan. Ang mga feature na wala sa bar ay nasa Lahat.</string>
+    <string name="features_barFull">Puno na ang tab bar (hanggang 4)</string>
     <string name="features_moveUp">Itaas</string>
     <string name="features_moveDown">Ibaba</string>
     <string name="all_clear">I-clear</string>
@@ -4378,6 +4378,7 @@
     <string name="bar_add">Idagdag</string>
     <string name="bar_addTitle">Idagdag sa ibabang bar</string>
     <string name="bar_remove">Alisin sa ibabang bar</string>
+    <string name="bar_hint">Laging una ang Orasan at laging huli ang Lahat; kayo ang pipili ng hanggang 4 sa pagitan. Kapag may puwang, lalabas ang \"Idagdag\" sa tab bar. Maaari ring alisin ang isang button sa pagpindot nang matagal dito sa tab bar.</string>
     <string name="notify_adhanStop">Ihinto ang adhan</string>
     <string name="readings_title">Mga dua at babasahin</string>
     <string name="notify_all_short">I-off dito ang mga abisong ayaw mo.</string>

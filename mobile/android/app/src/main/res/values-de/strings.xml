@@ -3612,8 +3612,8 @@
     <string name="all_editFeatures">Funktionen bearbeiten</string>
     <string name="features_bar">In der Tab-Leiste</string>
     <string name="features_barTitle">Tab-Leiste</string>
-    <string name="features_barNote">„Uhr“ steht immer an erster, „Alle“ an letzter Stelle; dazwischen wählen Sie bis zu 3. Funktionen außerhalb der Leiste finden Sie unter „Alle“.</string>
-    <string name="features_barFull">Tab-Leiste ist voll (höchstens 3)</string>
+    <string name="features_barNote">„Uhr“ steht immer an erster, „Alle“ an letzter Stelle; dazwischen wählen Sie bis zu 4. Funktionen außerhalb der Leiste finden Sie unter „Alle“.</string>
+    <string name="features_barFull">Tab-Leiste ist voll (höchstens 4)</string>
     <string name="features_moveUp">Nach oben</string>
     <string name="features_moveDown">Nach unten</string>
     <string name="all_clear">Löschen</string>
@@ -4378,6 +4378,7 @@
     <string name="bar_add">Hinzufügen</string>
     <string name="bar_addTitle">Zur Leiste hinzufügen</string>
     <string name="bar_remove">Aus der Leiste entfernen</string>
+    <string name="bar_hint">„Uhr“ steht immer an erster, „Alle“ an letzter Stelle; dazwischen wählen Sie bis zu 4. Ist Platz frei, erscheint in der Leiste „Hinzufügen“. Sie können eine Schaltfläche auch entfernen, indem Sie sie in der Leiste gedrückt halten.</string>
     <string name="notify_adhanStop">Adhan stoppen</string>
     <string name="readings_title">Gebete und Lesungen</string>
     <string name="notify_all_short">Schalten Sie hier die Mitteilungen aus, die Sie nicht möchten.</string>

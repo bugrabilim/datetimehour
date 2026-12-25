@@ -3612,8 +3612,8 @@
     <string name="all_editFeatures">تعديل الميزات</string>
     <string name="features_bar">في الشريط السفلي</string>
     <string name="features_barTitle">الشريط السفلي</string>
-    <string name="features_barNote">الساعة أولًا دائمًا و«الكل» أخيرًا دائمًا؛ وتختار أنت حتى 3 بينهما. الميزات غير الموجودة في الشريط تبقى في «الكل».</string>
-    <string name="features_barFull">الشريط ممتلئ (3 كحد أقصى)</string>
+    <string name="features_barNote">الساعة أولًا دائمًا و«الكل» أخيرًا دائمًا؛ وتختار أنت حتى 4 بينهما. الميزات غير الموجودة في الشريط تبقى في «الكل».</string>
+    <string name="features_barFull">الشريط ممتلئ (4 كحد أقصى)</string>
     <string name="features_moveUp">نقل لأعلى</string>
     <string name="features_moveDown">نقل لأسفل</string>
     <string name="all_clear">مسح</string>
@@ -4378,6 +4378,7 @@
     <string name="bar_add">إضافة</string>
     <string name="bar_addTitle">إضافة إلى الشريط السفلي</string>
     <string name="bar_remove">إزالة من الشريط السفلي</string>
+    <string name="bar_hint">الساعة أولًا دائمًا و«الكل» أخيرًا دائمًا؛ وتختار أنت حتى 4 بينهما. إذا كان هناك مكان فارغ يظهر «إضافة» في الشريط. ويمكنك أيضًا إزالة زر بالضغط عليه مطولًا في الشريط.</string>
     <string name="notify_adhanStop">إيقاف الأذان</string>
     <string name="readings_title">الأدعية والقراءات</string>
     <string name="notify_all_short">أوقف هنا الإشعارات التي لا تريدها.</string>

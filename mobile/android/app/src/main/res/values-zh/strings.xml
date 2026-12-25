@@ -3612,8 +3612,8 @@
     <string name="all_editFeatures">编辑功能</string>
     <string name="features_bar">在底部栏</string>
     <string name="features_barTitle">底部栏</string>
-    <string name="features_barNote">时钟始终在第一位，“全部”始终在最后；中间最多 3 个由您选择。不在底部栏的功能都在“全部”中。</string>
-    <string name="features_barFull">底部栏已满（最多 3 个）</string>
+    <string name="features_barNote">时钟始终在第一位，“全部”始终在最后；中间最多 4 个由您选择。不在底部栏的功能都在“全部”中。</string>
+    <string name="features_barFull">底部栏已满（最多 4 个）</string>
     <string name="features_moveUp">上移</string>
     <string name="features_moveDown">下移</string>
     <string name="all_clear">清除</string>
@@ -4378,6 +4378,7 @@
     <string name="bar_add">添加</string>
     <string name="bar_addTitle">添加到底部栏</string>
     <string name="bar_remove">从底部栏移除</string>
+    <string name="bar_hint">时钟始终在第一位，“全部”始终在最后；中间最多 4 个由您选择。有空位时底部栏会显示“添加”。也可以在底部栏长按按钮将其移除。</string>
     <string name="notify_adhanStop">停止宣礼</string>
     <string name="readings_title">祈祷与阅读</string>
     <string name="notify_all_short">在这里关闭您不需要的通知。</string>

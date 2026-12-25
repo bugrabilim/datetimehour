@@ -8,7 +8,8 @@ enum Features {
     static let key = "features"
     /// Alt çubuktaki özellikler (en çok 3, sırayla; Seçenek B, 2. analiz #194; Android ile aynı)
     static let barKey = "features.bar"
-    static let barMax = 3
+    /// 25 Aralık 2026'dan beri 4 (patronun isteği: Saat · Hava · Takvim · Vakitler · Ekle · Tümü)
+    static let barMax = 4
     static let optional: [AppTab] = [.weather, .calendar, .world, .seasons, .prayer, .tools]
     /// Alt çubuğa girebilenler (Araçlar her zaman "Tümü"nde)
     static let barOptions: [AppTab] = [.weather, .calendar, .world, .seasons, .prayer]
@@ -35,10 +36,10 @@ enum Features {
     /// özellik. Hiçbir özellik açık değilse çubuk yok. Çubukta olmayan bir özellik bildirimden, widget'tan ya da Tümü'nden
     /// açılırsa çubuk değişmez; sayfa üstte geri düğmesiyle açılır (2. analiz #203)
     static func barTabs(raw: String, bar: String) -> [AppTab] {
-        let on = parse(raw)
-        // Tümü her zaman çubukta (4 Kasım 2026: Ayarlar saat ekranındaki dişliden Tümü'ye taşındı)
-        if on.isEmpty { return [.clock, .tools] }
-        return [.clock] + parseBar(bar).filter(on.contains) + [.tools]
+        // Tümü her zaman çubukta. Özellikler ekranı kalktığı için (soru 124) süzgeç `isOn`: yalnız Vakitler açılmayı bekler;
+        // önceden `features` kaydına bakılıyordu ve "Ekle"den eklenen Dünya saatleri çubukta görünmüyordu (25 Aralık 2026)
+        _ = raw
+        return [.clock] + parseBar(bar).filter(isOn) + [.tools]
     }
 
     /// Özellikler ekranı 25 Aralık 2026'da kalktı (patronun kararı, soru 124): Vakitler dışındaki özellikler hep açık;
@@ -127,69 +128,87 @@ enum Features {
             let on = parse(defaults.string(forKey: key) ?? "")
             defaults.set(barDefault.filter(on.contains).prefix(barMax).map(\.key).joined(separator: ","), forKey: barKey)
         }
+        // Çubuk 4 yere çıkınca (25 Aralık 2026) Vakitler açıksa ve çubukta değilse bir kez eklenir
+        if !defaults.bool(forKey: "features.bar.v2") {
+            defaults.set(true, forKey: "features.bar.v2")
+            var b = parseBar(defaults.string(forKey: barKey) ?? "")
+            if isOn(.prayer), !b.contains(.prayer), b.count + barTools.count < barMax { b.append(.prayer); saveBar(b) }
+        }
         // Tanıtımın yeni sürümü (sorulu akış, 1.1) önceki kullanıcıya da bir kez açılır
         Onboarding.checkVersion()
     }
 }
 
-/// Ayarlar › Özellikler: Saat her zaman açık, diğerleri anahtarla; açık özelliklerde "Alt çubukta" işareti ve sıra (#194)
+/// Ayarlar › Alt çubuk (25 Aralık 2026, patronun isteği: "ayarlardan bu butonu değiştirebileceğim yeri kolayca bulamadım"):
+/// önizleme, çubuktakiler (sıra ve Kaldır), eklenebilecekler (alt çubuktaki "Ekle" menüsüyle aynı seçenekler)
 struct FeaturesView: View {
     @AppStorage(Features.key) private var raw = ""
     @AppStorage(Features.barKey) private var bar = ""
-    @State private var full = false
+    @AppStorage(Features.toolsKey) private var barTools = ""
 
     var body: some View {
+        let list = Features.parseBar(bar)
+        let tools = Features.parseTools(barTools)
+        let room = Features.barRoom(bar: bar, tools: barTools)
+        let tabChoices = [AppTab.weather, .calendar, .prayer, .world].filter { !list.contains($0) }
+        let toolChoices = ["sleep", Onboarding.prayerShown ? "greet" : "greetN"].filter { !tools.contains($0) }
         Form {
             Section {
                 BarPreview()
-                let list = Features.parseBar(bar)
-                ForEach(list, id: \.self) { tab in
-                    barRow(tab, list)
+                ForEach(list, id: \.self) { tab in barRow(tab, list) }
+                ForEach(tools, id: \.self) { id in
+                    HStack {
+                        Label { Text(Features.toolTitle(id)) } icon: { DuoChip(name: Features.toolIcon(id), color: id == "sleep" ? Theme.dusk : Theme.terra) }
+                        Spacer()
+                        removeButton { Features.removeBarTool(id) }
+                    }
                 }
             } header: {
                 Text(L("features.barTitle"))
             } footer: {
-                Text(L("features.barNote"))
+                Text(L("bar.hint"))
             }
             Section {
-                row(.clock, isOn: .constant(true))
-                    .disabled(true)
-                ForEach(Features.optional, id: \.self) { tab in
-                    VStack(alignment: .leading, spacing: 6) {
-                        row(tab, isOn: Binding(
-                            get: { Features.parse(raw).contains(tab) },
-                            set: { on in Features.set(tab, on: on) }
-                        ))
-                        if Features.barOptions.contains(tab) && Features.parse(raw).contains(tab) {
-                            let inBar = Features.parseBar(bar).contains(tab)
-                            Button {
-                                if !Features.toggleBar(tab) { full = true }
-                            } label: {
-                                Label(L("features.bar"), systemImage: inBar ? "checkmark.circle.fill" : "circle")
-                                    .font(.footnote)
-                            }
-                            .buttonStyle(.bordered)
-                            .tint(inBar ? Theme.accent : Theme.muted)
-                            .padding(.leading, 40)
-                        }
+                ForEach(tabChoices, id: \.self) { tab in
+                    addRow(title: tab == .world ? L("world.h1") : tab.title, icon: LineIconMap.tab(tab), color: LineIconMap.tabColor(tab), enabled: room > 0) {
+                        if !Features.isOn(tab) { Features.set(tab, on: true) }
+                        if !Features.parseBar(UserDefaults.standard.string(forKey: Features.barKey) ?? "").contains(tab) { Features.toggleBar(tab) }
                     }
                 }
-            } footer: {
-                VStack(alignment: .leading, spacing: 6) {
-                    if full { Text(L("features.barFull")).foregroundStyle(Theme.err) }
-                    Text(L("features.note"))
+                ForEach(toolChoices, id: \.self) { id in
+                    addRow(title: Features.toolTitle(id), icon: Features.toolIcon(id), color: id == "sleep" ? Theme.dusk : Theme.terra, enabled: room > 0) {
+                        Features.addBarTool(id)
+                    }
                 }
+            } header: {
+                Text(L("bar.addTitle"))
+            } footer: {
+                if room == 0 { Text(L("features.barFull")).foregroundStyle(Theme.err) }
             }
         }
         .themedBackground()
         .tint(Theme.accent)
-        .navigationTitle(L("features.title"))
+        .navigationTitle(L("features.barTitle"))
         .navigationBarTitleDisplayMode(.large)
-        .task(id: full) {
-            guard full else { return }
-            try? await Task.sleep(for: .seconds(3))
-            full = false
+    }
+
+    private func removeButton(_ action: @escaping () -> Void) -> some View {
+        Button(role: .destructive, action: action) { Image(systemName: "minus.circle.fill").font(.title3) }
+            .buttonStyle(.borderless)
+            .foregroundStyle(Theme.err)
+            .accessibilityLabel(L("bar.remove"))
+    }
+
+    private func addRow(title: String, icon: String, color: Color, enabled: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                Label { Text(title).foregroundStyle(Theme.text) } icon: { DuoChip(name: icon, color: color) }
+                Spacer()
+                Image(systemName: "plus.circle.fill").font(.title3).foregroundStyle(enabled ? Theme.accent : Theme.muted)
+            }
         }
+        .disabled(!enabled)
+        .accessibilityLabel(L("bar.addTitle") + ": " + title)
     }
 
     /// Çubuktaki sıra: yukarı/aşağı düğmeleri (Android ile aynı)
@@ -204,6 +223,7 @@ struct FeaturesView: View {
             Button { move(list, i, 1) } label: { Image(systemName: "chevron.down") }
                 .disabled(i == list.count - 1)
                 .accessibilityLabel(L("features.moveDown"))
+            removeButton { Features.toggleBar(tab) }
         }
         .buttonStyle(.borderless)
     }
@@ -214,19 +234,6 @@ struct FeaturesView: View {
         var m = list
         m.swapAt(i, j)
         Features.saveBar(m)
-    }
-
-    private func row(_ tab: AppTab, isOn: Binding<Bool>) -> some View {
-        Toggle(isOn: isOn) {
-            Label {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(tab.title)
-                    Text(L("features.\(tab.key).note")).font(.caption).foregroundStyle(Theme.muted)
-                }
-            } icon: {
-                DuoChip(name: LineIconMap.tab(tab), color: LineIconMap.tabColor(tab))
-            }
-        }
     }
 }
 

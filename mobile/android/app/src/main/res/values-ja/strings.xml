@@ -3612,8 +3612,8 @@
     <string name="all_editFeatures">機能を編集</string>
     <string name="features_bar">タブバーに表示</string>
     <string name="features_barTitle">タブバー</string>
-    <string name="features_barNote">時計は常に最初、「すべて」は常に最後です。その間の最大3つを選べます。タブバーにない機能は「すべて」にあります。</string>
-    <string name="features_barFull">タブバーがいっぱいです（最大3つ）</string>
+    <string name="features_barNote">時計は常に最初、「すべて」は常に最後です。その間の最大4つを選べます。タブバーにない機能は「すべて」にあります。</string>
+    <string name="features_barFull">タブバーがいっぱいです（最大4つ）</string>
     <string name="features_moveUp">上へ移動</string>
     <string name="features_moveDown">下へ移動</string>
     <string name="all_clear">クリア</string>
@@ -4378,6 +4378,7 @@
     <string name="bar_add">追加</string>
     <string name="bar_addTitle">下のバーに追加</string>
     <string name="bar_remove">下のバーから外す</string>
+    <string name="bar_hint">時計は常に最初、「すべて」は常に最後です。その間の最大4つを選べます。空きがあるとタブバーに「追加」が表示されます。タブバーのボタンを長押しして外すこともできます。</string>
     <string name="notify_adhanStop">アザーンを止める</string>
     <string name="readings_title">祈りと読みもの</string>
     <string name="notify_all_short">不要な通知はここでオフにできます。</string>

@@ -3612,8 +3612,8 @@
     <string name="all_editFeatures">Edit features</string>
     <string name="features_bar">In tab bar</string>
     <string name="features_barTitle">Tab bar</string>
-    <string name="features_barNote">Clock is always first and All always last; you choose up to 3 in between. Features not in the bar stay in All.</string>
-    <string name="features_barFull">Tab bar is full (up to 3)</string>
+    <string name="features_barNote">Clock is always first and All always last; you choose up to 4 in between. Features not in the bar stay in All.</string>
+    <string name="features_barFull">Tab bar is full (up to 4)</string>
     <string name="features_moveUp">Move up</string>
     <string name="features_moveDown">Move down</string>
     <string name="all_clear">Clear</string>
@@ -4378,6 +4378,7 @@
     <string name="bar_add">Add</string>
     <string name="bar_addTitle">Add to the tab bar</string>
     <string name="bar_remove">Remove from the tab bar</string>
+    <string name="bar_hint">Clock is always first and All always last; you choose up to 4 in between. When there is room, \"Add\" appears in the tab bar. You can also remove a button by holding it in the tab bar.</string>
     <string name="notify_adhanStop">Stop adhan</string>
     <string name="readings_title">Prayers and readings</string>
     <string name="notify_all_short">Turn off the notifications you don’t want here.</string>

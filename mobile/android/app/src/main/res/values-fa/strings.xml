@@ -3612,8 +3612,8 @@
     <string name="all_editFeatures">ویرایش ویژگی‌ها</string>
     <string name="features_bar">در نوار پایین</string>
     <string name="features_barTitle">نوار پایین</string>
-    <string name="features_barNote">ساعت همیشه اول و «همه» همیشه آخر است؛ حداکثر 3 مورد میان آن‌ها را شما انتخاب می‌کنید. ویژگی‌هایی که در نوار نیستند در «همه» می‌مانند.</string>
-    <string name="features_barFull">نوار پر است (حداکثر 3)</string>
+    <string name="features_barNote">ساعت همیشه اول و «همه» همیشه آخر است؛ حداکثر 4 مورد میان آن‌ها را شما انتخاب می‌کنید. ویژگی‌هایی که در نوار نیستند در «همه» می‌مانند.</string>
+    <string name="features_barFull">نوار پر است (حداکثر 4)</string>
     <string name="features_moveUp">انتقال به بالا</string>
     <string name="features_moveDown">انتقال به پایین</string>
     <string name="all_clear">پاک کردن</string>
@@ -4378,6 +4378,7 @@
     <string name="bar_add">افزودن</string>
     <string name="bar_addTitle">افزودن به نوار پایین</string>
     <string name="bar_remove">حذف از نوار پایین</string>
+    <string name="bar_hint">ساعت همیشه اول و «همه» همیشه آخر است؛ حداکثر 4 مورد میان آن‌ها را شما انتخاب می‌کنید. اگر جا باشد «افزودن» در نوار دیده می‌شود. با نگه داشتن یک دکمه در نوار هم می‌توانید آن را بردارید.</string>
     <string name="notify_adhanStop">توقف اذان</string>
     <string name="readings_title">دعاها و خواندنی‌ها</string>
     <string name="notify_all_short">اعلان‌هایی را که نمی‌خواهید از اینجا خاموش کنید.</string>

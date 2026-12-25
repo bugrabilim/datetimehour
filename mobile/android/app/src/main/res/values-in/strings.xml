@@ -3612,8 +3612,8 @@
     <string name="all_editFeatures">Ubah fitur</string>
     <string name="features_bar">Di bilah tab</string>
     <string name="features_barTitle">Bilah tab</string>
-    <string name="features_barNote">Jam selalu pertama dan Semua selalu terakhir; Anda memilih hingga 3 di antaranya. Fitur yang tidak ada di bilah tetap ada di Semua.</string>
-    <string name="features_barFull">Bilah tab penuh (maks. 3)</string>
+    <string name="features_barNote">Jam selalu pertama dan Semua selalu terakhir; Anda memilih hingga 4 di antaranya. Fitur yang tidak ada di bilah tetap ada di Semua.</string>
+    <string name="features_barFull">Bilah tab penuh (maks. 4)</string>
     <string name="features_moveUp">Pindahkan ke atas</string>
     <string name="features_moveDown">Pindahkan ke bawah</string>
     <string name="all_clear">Hapus</string>
@@ -4378,6 +4378,7 @@
     <string name="bar_add">Tambah</string>
     <string name="bar_addTitle">Tambah ke bilah bawah</string>
     <string name="bar_remove">Hapus dari bilah bawah</string>
+    <string name="bar_hint">Jam selalu pertama dan Semua selalu terakhir; Anda memilih hingga 4 di antaranya. Jika masih ada tempat, \"Tambah\" muncul di bilah tab. Anda juga dapat menghapus tombol dengan menahannya di bilah tab.</string>
     <string name="notify_adhanStop">Hentikan azan</string>
     <string name="readings_title">Doa dan bacaan</string>
     <string name="notify_all_short">Matikan notifikasi yang tidak Anda inginkan di sini.</string>

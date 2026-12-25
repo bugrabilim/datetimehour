@@ -29,6 +29,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.AddCircle
+import androidx.compose.material.icons.filled.RemoveCircle
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.FilterChip
@@ -47,7 +51,8 @@ object Features {
     const val KEY = "features"
     /** Alt çubuktaki özellikler (en çok 3, sırayla; 2. analiz #194; iOS ile aynı) */
     const val BAR_KEY = "features.bar"
-    const val BAR_MAX = 3
+    /** 25 Aralık 2026'dan beri 4 (patronun isteği: Saat · Hava · Takvim · Vakitler · Ekle · Tümü) */
+    const val BAR_MAX = 4
     val OPTIONAL = listOf(Tab.WEATHER, Tab.CALENDAR, Tab.WORLD, Tab.SEASONS, Tab.PRAYER, Tab.TOOLS)
     /** Alt çubuğa girebilen özellikler (Araçlar her zaman "Tümü"nde) */
     val BAR_OPTIONS = listOf(Tab.WEATHER, Tab.CALENDAR, Tab.WORLD, Tab.SEASONS, Tab.PRAYER)
@@ -91,6 +96,14 @@ object Features {
         }
         bar = parseBar(sp.getString(BAR_KEY, "")!!).filter { it in enabled }
         barTools = sp.getString(TOOLS_KEY, "")!!.split(",").filter { it in TOOL_OPTIONS }.distinct().take(BAR_MAX - bar.size)
+        // Çubuk 4 yere çıkınca (25 Aralık 2026) Vakitler açıksa ve çubukta değilse bir kez eklenir
+        if (!sp.getBoolean("features.bar.v2", false)) {
+            sp.edit().putBoolean("features.bar.v2", true).apply()
+            if (!fresh && Tab.PRAYER in enabled && Tab.PRAYER !in bar && bar.size + barTools.size < BAR_MAX) {
+                bar = bar + Tab.PRAYER
+                sp.edit().putString(BAR_KEY, bar.joinToString(",") { id(it) }).apply()
+            }
+        }
         // Yeni kurulum: ilk açılışta kurulum sihirbazı (Onboarding; 2. analiz #4) ve "Gün ışığı" atmosferi (doğal tasarım
         // madde 7; önceki kullanıcının seçimi korunur)
         if (fresh && !sp.contains(Atmosphere.KEY)) sp.edit().putString(Atmosphere.KEY, Atmosphere.DAYLIGHT).apply()
@@ -161,63 +174,76 @@ object Features {
     fun label(t: Tab) = if (t == Tab.TOOLS) L("tab.all") else L(t.key)
 }
 
-/** Ayarlar › Özellikler: Saat her zaman açık, diğerleri anahtarla; açık özelliklerde "Alt çubukta" işareti ve sıra (#194) */
+/** Ayarlar › Alt çubuk (25 Aralık 2026, patronun isteği: "ayarlardan bu butonu değiştirebileceğim yeri kolayca bulamadım"):
+ *  önizleme, çubuktakiler (sıra ve Kaldır), eklenebilecekler (alt çubuktaki "Ekle" menüsüyle aynı seçenekler). iOS ile aynı. */
 @Composable
 fun FeaturesScreen() {
-    var full by remember { mutableStateOf(false) }
+    val room = Features.barRoom
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        // Canlı alt çubuk önizlemesi ve sıra
-        Text(L("features.barTitle"), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp, fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 4.dp))
         AppCard {
             BarPreview()
             for ((i, t) in Features.bar.withIndex()) {
                 HorizontalDivider(Modifier.padding(vertical = 4.dp), color = Theme.c.border.copy(alpha = 0.5f))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("${i + 1}. " + L(t.key), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
+                    DuoChip(LineIconMap.tab(t), LineIconMap.tabColor(t))
+                    Spacer(Modifier.width(12.dp))
+                    Text(L(if (t == Tab.WORLD) "world.h1" else t.key), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
                     IconButton(onClick = { Features.moveBar(t, -1) }, enabled = i > 0) {
                         Icon(Icons.Filled.KeyboardArrowUp, L("features.moveUp"), tint = if (i > 0) Theme.c.accent else Theme.c.border)
                     }
                     IconButton(onClick = { Features.moveBar(t, 1) }, enabled = i < Features.bar.size - 1) {
                         Icon(Icons.Filled.KeyboardArrowDown, L("features.moveDown"), tint = if (i < Features.bar.size - 1) Theme.c.accent else Theme.c.border)
                     }
+                    BarRemoveButton { Features.toggleBar(t) }
+                }
+            }
+            for (r in Features.barTools) {
+                HorizontalDivider(Modifier.padding(vertical = 4.dp), color = Theme.c.border.copy(alpha = 0.5f))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    DuoChip(barToolIconOf(r), if (r == "sleep") Theme.c.dusk else Theme.c.terra)
+                    Spacer(Modifier.width(12.dp))
+                    Text(barToolLabelOf(r), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
+                    BarRemoveButton { Features.removeBarTool(r) }
                 }
             }
         }
-        Text(L("features.barNote"), color = Theme.c.muted, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 4.dp))
+        Text(L("bar.hint"), color = Theme.c.muted, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 4.dp))
+        Text(L("bar.addTitle"), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp, fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 4.dp))
+        val tabs = listOf(Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.WORLD).filter { it !in Features.bar }
+        val greet = if (Onboarding.prayerShown) "greet" else "greetN"
+        val tools = listOf("sleep", greet).filter { it !in Features.barTools }
         AppCard(padding = 4) {
-            FeatureRow(Tab.CLOCK, checked = true, enabled = false) { }
-            for (t in Features.OPTIONAL) {
-                HorizontalDivider(Modifier.padding(start = 58.dp), color = Theme.c.border.copy(alpha = 0.5f))
-                FeatureRow(t, Features.isOn(t), onBar = if (t in Features.BAR_OPTIONS && Features.isOn(t)) {
-                    { if (!Features.toggleBar(t)) full = true }
-                } else null) { Features.set(t, it) }
+            for ((i, t) in tabs.withIndex()) {
+                if (i > 0) HorizontalDivider(Modifier.padding(start = 58.dp), color = Theme.c.border.copy(alpha = 0.5f))
+                BarAddRow(LineIconMap.tab(t), LineIconMap.tabColor(t), L(if (t == Tab.WORLD) "world.h1" else t.key), room > 0) {
+                    if (Features.isOn(t)) Features.toggleBar(t) else Features.set(t, true)
+                }
+            }
+            for (r in tools) {
+                if (tabs.isNotEmpty() || r != tools.first()) HorizontalDivider(Modifier.padding(start = 58.dp), color = Theme.c.border.copy(alpha = 0.5f))
+                BarAddRow(barToolIconOf(r), if (r == "sleep") Theme.c.dusk else Theme.c.terra, barToolLabelOf(r), room > 0) { Features.addBarTool(r) }
             }
         }
-        if (full) Text(L("features.barFull"), color = Theme.c.err, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 4.dp))
-        LaunchedEffect(full) { if (full) { kotlinx.coroutines.delay(3000); full = false } }
-        Text(L("features.note"), color = Theme.c.muted, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 4.dp))
+        if (room <= 0) Text(L("features.barFull"), color = Theme.c.err, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 4.dp))
     }
 }
 
+fun barToolLabelOf(r: String) = L(when (r) { "sleep" -> "sleep.title"; "greet" -> "greet.title"; else -> "greet.titleN" })
+fun barToolIconOf(r: String) = when (r) { "sleep" -> "bed"; "greet" -> "love_letter"; else -> "party" }
+
 @Composable
-private fun FeatureRow(t: Tab, checked: Boolean, enabled: Boolean = true, onBar: (() -> Unit)? = null, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-        DuoChip(LineIconMap.tab(t), LineIconMap.tabColor(t))
+private fun BarRemoveButton(onClick: () -> Unit) {
+    IconButton(onClick = onClick) { Icon(Icons.Filled.RemoveCircle, L("bar.remove"), tint = Theme.c.err) }
+}
+
+@Composable
+private fun BarAddRow(icon: String, color: Color, title: String, enabled: Boolean, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().clickable(enabled = enabled, onClickLabel = L("bar.addTitle")) { onClick() }.padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        DuoChip(icon, color)
         Spacer(Modifier.width(14.dp))
-        Column(Modifier.weight(1f)) {
-            Text(L(t.key), color = Theme.c.text, fontSize = 16.sp)
-            Text(L("features.${Features.id(t)}.note"), color = Theme.c.muted, fontSize = 12.sp)
-            if (onBar != null) {
-                val inBar = t in Features.bar
-                FilterChip(
-                    selected = inBar, onClick = onBar, label = { Text(L("features.bar"), fontSize = 12.sp) },
-                    leadingIcon = if (inBar) { { Icon(Icons.Filled.Check, null, Modifier.size(16.dp)) } } else null,
-                    colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Theme.c.accentSoft, selectedLabelColor = Theme.c.text),
-                    modifier = Modifier.height(30.dp),
-                )
-            }
-        }
-        SoftSwitch(checked, onChange, enabled = enabled, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+        Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
+        Icon(Icons.Filled.AddCircle, null, tint = if (enabled) Theme.c.accent else Theme.c.border)
     }
 }
 

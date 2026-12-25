@@ -3612,8 +3612,8 @@
     <string name="all_editFeatures">सुविधाएँ संपादित करें</string>
     <string name="features_bar">टैब पट्टी में</string>
     <string name="features_barTitle">टैब पट्टी</string>
-    <string name="features_barNote">घड़ी हमेशा पहले और सब हमेशा आख़िर में; बीच में आप 3 तक चुनते हैं। पट्टी में न होने वाली सुविधाएँ सब में रहती हैं।</string>
-    <string name="features_barFull">टैब पट्टी भरी है (अधिकतम 3)</string>
+    <string name="features_barNote">घड़ी हमेशा पहले और सब हमेशा आख़िर में; बीच में आप 4 तक चुनते हैं। पट्टी में न होने वाली सुविधाएँ सब में रहती हैं।</string>
+    <string name="features_barFull">टैब पट्टी भरी है (अधिकतम 4)</string>
     <string name="features_moveUp">ऊपर ले जाएँ</string>
     <string name="features_moveDown">नीचे ले जाएँ</string>
     <string name="all_clear">मिटाएँ</string>
@@ -4378,6 +4378,7 @@
     <string name="bar_add">जोड़ें</string>
     <string name="bar_addTitle">नीचे की पट्टी में जोड़ें</string>
     <string name="bar_remove">नीचे की पट्टी से हटाएँ</string>
+    <string name="bar_hint">घड़ी हमेशा पहले और सब हमेशा आख़िर में; बीच में आप 4 तक चुनते हैं। जगह खाली हो तो पट्टी में \"जोड़ें\" दिखता है। पट्टी में किसी बटन को दबाए रखकर भी हटा सकते हैं।</string>
     <string name="notify_adhanStop">अज़ान रोकें</string>
     <string name="readings_title">दुआएँ और पठन</string>
     <string name="notify_all_short">जो सूचनाएँ नहीं चाहिए, उन्हें यहाँ बंद करें।</string>

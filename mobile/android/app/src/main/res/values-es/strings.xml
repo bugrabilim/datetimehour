@@ -3612,8 +3612,8 @@
     <string name="all_editFeatures">Editar funciones</string>
     <string name="features_bar">En la barra de pestañas</string>
     <string name="features_barTitle">Barra de pestañas</string>
-    <string name="features_barNote">Reloj siempre es la primera pestaña y Todo, la última; usted elige hasta 3 en medio. Las funciones que no están en la barra quedan en Todo.</string>
-    <string name="features_barFull">La barra de pestañas está llena (hasta 3)</string>
+    <string name="features_barNote">Reloj siempre es la primera pestaña y Todo, la última; usted elige hasta 4 en medio. Las funciones que no están en la barra quedan en Todo.</string>
+    <string name="features_barFull">La barra de pestañas está llena (hasta 4)</string>
     <string name="features_moveUp">Subir</string>
     <string name="features_moveDown">Bajar</string>
     <string name="all_clear">Borrar</string>
@@ -4378,6 +4378,7 @@
     <string name="bar_add">Añadir</string>
     <string name="bar_addTitle">Añadir a la barra inferior</string>
     <string name="bar_remove">Quitar de la barra inferior</string>
+    <string name="bar_hint">Reloj siempre es la primera pestaña y Todo, la última; usted elige hasta 4 en medio. Si queda espacio, aparece «Añadir» en la barra. También puede quitar un botón manteniéndolo pulsado en la barra.</string>
     <string name="notify_adhanStop">Detener el adhan</string>
     <string name="readings_title">Súplicas y lecturas</string>
     <string name="notify_all_short">Desactive aquí las notificaciones que no quiera.</string>

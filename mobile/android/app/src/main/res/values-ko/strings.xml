@@ -3612,8 +3612,8 @@
     <string name="all_editFeatures">기능 편집</string>
     <string name="features_bar">탭 바에 표시</string>
     <string name="features_barTitle">탭 바</string>
-    <string name="features_barNote">시계는 항상 처음, 전체는 항상 마지막입니다. 그 사이 최대 3개를 직접 고릅니다. 탭 바에 없는 기능은 전체에 있습니다.</string>
-    <string name="features_barFull">탭 바가 가득 찼습니다(최대 3개)</string>
+    <string name="features_barNote">시계는 항상 처음, 전체는 항상 마지막입니다. 그 사이 최대 4개를 직접 고릅니다. 탭 바에 없는 기능은 전체에 있습니다.</string>
+    <string name="features_barFull">탭 바가 가득 찼습니다(최대 4개)</string>
     <string name="features_moveUp">위로 이동</string>
     <string name="features_moveDown">아래로 이동</string>
     <string name="all_clear">지우기</string>
@@ -4378,6 +4378,7 @@
     <string name="bar_add">추가</string>
     <string name="bar_addTitle">하단 바에 추가</string>
     <string name="bar_remove">하단 바에서 제거</string>
+    <string name="bar_hint">시계는 항상 처음, 전체는 항상 마지막입니다. 그 사이 최대 4개를 직접 고릅니다. 자리가 있으면 탭 바에 \'추가\'가 나타납니다. 탭 바에서 버튼을 길게 눌러 뺄 수도 있습니다.</string>
     <string name="notify_adhanStop">아잔 중지</string>
     <string name="readings_title">기도와 읽을거리</string>
     <string name="notify_all_short">원하지 않는 알림은 여기에서 끄세요.</string>

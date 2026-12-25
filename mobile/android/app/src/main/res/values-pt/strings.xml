@@ -3612,8 +3612,8 @@
     <string name="all_editFeatures">Editar recursos</string>
     <string name="features_bar">Na barra de abas</string>
     <string name="features_barTitle">Barra de abas</string>
-    <string name="features_barNote">O Relógio fica sempre em primeiro e Tudo sempre por último; você escolhe até 3 no meio. Os recursos fora da barra ficam em Tudo.</string>
-    <string name="features_barFull">A barra de abas está cheia (até 3)</string>
+    <string name="features_barNote">O Relógio fica sempre em primeiro e Tudo sempre por último; você escolhe até 4 no meio. Os recursos fora da barra ficam em Tudo.</string>
+    <string name="features_barFull">A barra de abas está cheia (até 4)</string>
     <string name="features_moveUp">Mover para cima</string>
     <string name="features_moveDown">Mover para baixo</string>
     <string name="all_clear">Limpar</string>
@@ -4378,6 +4378,7 @@
     <string name="bar_add">Adicionar</string>
     <string name="bar_addTitle">Adicionar à barra inferior</string>
     <string name="bar_remove">Remover da barra inferior</string>
+    <string name="bar_hint">O Relógio fica sempre em primeiro e Tudo sempre por último; você escolhe até 4 no meio. Se houver espaço, \"Adicionar\" aparece na barra. Você também pode remover um botão mantendo-o pressionado na barra.</string>
     <string name="notify_adhanStop">Parar o adhan</string>
     <string name="readings_title">Súplicas e leituras</string>
     <string name="notify_all_short">Desative aqui as notificações que você não quer.</string>

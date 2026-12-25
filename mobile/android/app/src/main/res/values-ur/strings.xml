@@ -3612,8 +3612,8 @@
     <string name="all_editFeatures">خصوصیات میں ترمیم کریں</string>
     <string name="features_bar">نیچے کی پٹی میں</string>
     <string name="features_barTitle">نیچے کی پٹی</string>
-    <string name="features_barNote">گھڑی ہمیشہ پہلی اور «سب» ہمیشہ آخری ہوتی ہے؛ درمیان کی زیادہ سے زیادہ 3 جگہیں آپ چنتے ہیں۔ جو خصوصیات پٹی میں نہیں وہ «سب» میں رہتی ہیں۔</string>
-    <string name="features_barFull">پٹی بھری ہوئی ہے (زیادہ سے زیادہ 3)</string>
+    <string name="features_barNote">گھڑی ہمیشہ پہلی اور «سب» ہمیشہ آخری ہوتی ہے؛ درمیان کی زیادہ سے زیادہ 4 جگہیں آپ چنتے ہیں۔ جو خصوصیات پٹی میں نہیں وہ «سب» میں رہتی ہیں۔</string>
+    <string name="features_barFull">پٹی بھری ہوئی ہے (زیادہ سے زیادہ 4)</string>
     <string name="features_moveUp">اوپر لے جائیں</string>
     <string name="features_moveDown">نیچے لے جائیں</string>
     <string name="all_clear">صاف کریں</string>
@@ -4378,6 +4378,7 @@
     <string name="bar_add">شامل کریں</string>
     <string name="bar_addTitle">نیچے کی پٹی میں شامل کریں</string>
     <string name="bar_remove">نیچے کی پٹی سے ہٹائیں</string>
+    <string name="bar_hint">گھڑی ہمیشہ پہلی اور «سب» ہمیشہ آخری ہوتی ہے؛ درمیان کی زیادہ سے زیادہ 4 جگہیں آپ چنتے ہیں۔ جگہ خالی ہو تو پٹی میں «شامل کریں» نظر آتا ہے۔ پٹی میں کسی بٹن کو دبائے رکھ کر بھی ہٹا سکتے ہیں۔</string>
     <string name="notify_adhanStop">اذان روکیں</string>
     <string name="readings_title">دعائیں اور مطالعہ</string>
     <string name="notify_all_short">جو اطلاعات آپ نہیں چاہتے انہیں یہاں بند کریں۔</string>

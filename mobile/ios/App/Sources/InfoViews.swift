@@ -25,7 +25,7 @@ struct SettingsView: View {
     var body: some View {
         // Beş başlık (2. analiz #198): Genel, Renk ve görünüm, Saat, Yedek ve kısayollar, Destek; satırda şimdiki değer,
         // uzun açıklamalar alt sayfada, en üstte arama
-        let general = ["features.title", "settings.location", "settings.notifications", "perms.title", "lang.title", "settings.units",
+        let general = ["features.barTitle", "bar.add", "settings.location", "settings.notifications", "perms.title", "lang.title", "settings.units",
                        "settings.pressureUnit", "client.formatLabel", "settings.keepAwake"]
         let look = ["settings.color", "settings.appearance", "fontScale.title"]
         let clock = ["look.title", "home.customize", "home.editScreen", "dial.title", "night.title"]
@@ -41,6 +41,10 @@ struct SettingsView: View {
                 Section(L("settings.color.general")) {
                     if shows("settings.location") {
                         LabeledContent { PlacePicker(font: .body) } label: { BoxLabel(L("settings.location"), duo: "pin", tint: Theme.sage) }
+                    }
+                    // Alt çubuk (25 Aralık 2026, patronun isteği: kolay bulunsun diye Genel'in başında)
+                    if shows("features.barTitle", "bar.add") {
+                        NavigationLink { FeaturesView() } label: { BoxLabel(L("features.barTitle"), duo: "grid", tint: Theme.sage) }
                     }
                     if shows("settings.notifications") {
                         NavigationLink { NotificationsView() } label: { BoxLabel(L("settings.notifications"), duo: "bell", tint: Theme.sage) }

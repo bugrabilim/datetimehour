@@ -3612,8 +3612,8 @@
     <string name="all_editFeatures">Modifier les fonctions</string>
     <string name="features_bar">Dans la barre</string>
     <string name="features_barTitle">Barre d\'onglets</string>
-    <string name="features_barNote">L\'horloge est toujours en premier et Tout toujours en dernier ; vous choisissez jusqu\'à 3 onglets entre les deux. Les fonctions hors de la barre restent dans Tout.</string>
-    <string name="features_barFull">La barre est pleine (3 au maximum)</string>
+    <string name="features_barNote">L\'horloge est toujours en premier et Tout toujours en dernier ; vous choisissez jusqu\'à 4 onglets entre les deux. Les fonctions hors de la barre restent dans Tout.</string>
+    <string name="features_barFull">La barre est pleine (4 au maximum)</string>
     <string name="features_moveUp">Monter</string>
     <string name="features_moveDown">Descendre</string>
     <string name="all_clear">Effacer</string>
@@ -4378,6 +4378,7 @@
     <string name="bar_add">Ajouter</string>
     <string name="bar_addTitle">Ajouter à la barre</string>
     <string name="bar_remove">Retirer de la barre</string>
+    <string name="bar_hint">L\'horloge est toujours en premier et Tout toujours en dernier ; vous choisissez jusqu\'à 4 onglets entre les deux. S\'il reste de la place, « Ajouter » apparaît dans la barre. Vous pouvez aussi retirer un bouton en le maintenant appuyé dans la barre.</string>
     <string name="notify_adhanStop">Arrêter l’adhan</string>
     <string name="readings_title">Invocations et lectures</string>
     <string name="notify_all_short">Désactivez ici les notifications dont vous ne voulez pas.</string>

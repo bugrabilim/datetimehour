@@ -3612,8 +3612,8 @@
     <string name="all_editFeatures">Изменить функции</string>
     <string name="features_bar">В нижней панели</string>
     <string name="features_barTitle">Нижняя панель</string>
-    <string name="features_barNote">Часы всегда первые, «Все» — всегда последние; между ними вы выбираете до 3 вкладок. Функции вне панели остаются во «Все».</string>
-    <string name="features_barFull">Панель заполнена (не больше 3)</string>
+    <string name="features_barNote">Часы всегда первые, «Все» — всегда последние; между ними вы выбираете до 4 вкладок. Функции вне панели остаются во «Все».</string>
+    <string name="features_barFull">Панель заполнена (не больше 4)</string>
     <string name="features_moveUp">Переместить вверх</string>
     <string name="features_moveDown">Переместить вниз</string>
     <string name="all_clear">Очистить</string>
@@ -4378,6 +4378,7 @@
     <string name="bar_add">Добавить</string>
     <string name="bar_addTitle">Добавить на нижнюю панель</string>
     <string name="bar_remove">Убрать с нижней панели</string>
+    <string name="bar_hint">Часы всегда первые, «Все» — всегда последние; между ними вы выбираете до 4 вкладок. Если есть место, на панели появляется «Добавить». Кнопку можно убрать и долгим нажатием на панели.</string>
     <string name="notify_adhanStop">Остановить азан</string>
     <string name="readings_title">Молитвы и чтения</string>
     <string name="notify_all_short">Отключите здесь ненужные уведомления.</string>

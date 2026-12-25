@@ -83,7 +83,8 @@ enum Onboarding {
                 for k in notifyKeys(t) { d.set(false, forKey: k) }
             }
             for t in quick { Features.set(t, on: true) }
-            Features.saveBar([.weather, .calendar])
+            // Alt çubukta Hava, Takvim ve (soran dillerde) Vakitler; kalan yer "Ekle" düğmesiyle (25 Aralık 2026, patronun isteği)
+            Features.saveBar(quick)
             if Features.isOn(.prayer), d.object(forKey: "homeItems") == nil {
                 var layout = HomeLayout(raw: HomeItem.defaultRaw)
                 layout.enabled.insert(.next)

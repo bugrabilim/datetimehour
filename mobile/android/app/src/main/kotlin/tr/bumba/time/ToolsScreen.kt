@@ -81,7 +81,7 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         "dials" -> Page(L("dial.title"), { onRoute("appearance") }) { DialGalleryScreen() }
         "widgets" -> Page(L("widgets.gallery"), { onRoute("appearance") }) { WidgetGalleryScreen() }
         "homeItems" -> Page(L("home.customize"), { onRoute("settings") }) { HomeItemsEditor() }
-        "features" -> Page(L("features.title"), { onRoute("settings") }) { FeaturesScreen() }
+        "features" -> Page(L("features.barTitle"), { onRoute("settings") }) { FeaturesScreen() }
         "permissions" -> Page(L("perms.title"), { onRoute("settings") }) { PermissionsScreen() }
         // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı, e-posta + şifre
         "account" -> Page(L("account.title"), { onRoute("settings") }) { AccountScreen { onRoute(it) } }

@@ -3612,8 +3612,8 @@
     <string name="all_editFeatures">বৈশিষ্ট্য সম্পাদনা করুন</string>
     <string name="features_bar">ট্যাব বারে</string>
     <string name="features_barTitle">ট্যাব বার</string>
-    <string name="features_barNote">ঘড়ি সবসময় প্রথমে এবং সব সবসময় শেষে; মাঝখানে আপনি সর্বোচ্চ 3টি বাছেন। বারে না থাকা বৈশিষ্ট্য সব-এ থাকে।</string>
-    <string name="features_barFull">ট্যাব বার পূর্ণ (সর্বোচ্চ 3টি)</string>
+    <string name="features_barNote">ঘড়ি সবসময় প্রথমে এবং সব সবসময় শেষে; মাঝখানে আপনি সর্বোচ্চ 4টি বাছেন। বারে না থাকা বৈশিষ্ট্য সব-এ থাকে।</string>
+    <string name="features_barFull">ট্যাব বার পূর্ণ (সর্বোচ্চ 4টি)</string>
     <string name="features_moveUp">ওপরে সরান</string>
     <string name="features_moveDown">নিচে সরান</string>
     <string name="all_clear">মুছুন</string>
@@ -4378,6 +4378,7 @@
     <string name="bar_add">যোগ করুন</string>
     <string name="bar_addTitle">নিচের বারে যোগ করুন</string>
     <string name="bar_remove">নিচের বার থেকে সরান</string>
+    <string name="bar_hint">ঘড়ি সবসময় প্রথমে এবং সব সবসময় শেষে; মাঝখানে আপনি সর্বোচ্চ 4টি বাছেন। জায়গা থাকলে বারে \"যোগ করুন\" দেখা যায়। বারে কোনো বোতাম চেপে ধরে রেখেও সরাতে পারেন।</string>
     <string name="notify_adhanStop">আজান বন্ধ করুন</string>
     <string name="readings_title">দোয়া ও পাঠ</string>
     <string name="notify_all_short">যে বিজ্ঞপ্তি চান না, এখানে বন্ধ করুন।</string>
