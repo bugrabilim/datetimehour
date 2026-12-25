@@ -8,5 +8,6 @@ Neu in 1.1
 • Schlafplan, intelligenter Wecker und Weckaufgaben
 • Schachuhr, goldene Stunde und weitere Werkzeuge
 • Qibla-Kompass, Moscheen in der Nähe, der Koran, Bittgebete, die 99 Namen, Tasbih-Zähler, Gebets- und Fastenprotokoll
+• Ramadan: Countdown bis Iftar und Sahur, Sahur-Wecker, Fasten- und Tarawih-Häkchen, Khatm-Plan, die letzten zehn Nächte und Imsakiye mit allen Zeiten; Gebetszeiten minutengenau anpassen
 • Optionales kostenloses Konto: gemeinsame Gruppen und Abgleich zwischen Geräten
 • iPad-Unterstützung und 19 Sprachen

@@ -8,5 +8,6 @@ Nouveautés de la 1.1
 • Plan de sommeil, réveil intelligent et tâches pour arrêter le réveil
 • Pendule d'échecs, heure dorée et d'autres outils
 • Boussole de la qibla, mosquées proches, le Coran, invocations, les 99 noms, compteur de tasbih, suivi de la prière et du jeûne
+• Ramadan : compte à rebours de l'iftar et du suhour, alarme du suhour, cases jeûne et tarawih, plan de lecture du Coran, les dix dernières nuits et horaire complet ; ajustez chaque heure de prière à la minute
 • Compte gratuit facultatif : groupes partagés et synchronisation entre appareils
 • Prise en charge de l'iPad et 19 langues

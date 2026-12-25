@@ -8,5 +8,6 @@ Novedades de la 1.1
 • Plan de sueño, alarma inteligente y tareas para apagar la alarma
 • Reloj de ajedrez, hora dorada y más herramientas
 • Brújula de la qibla, mezquitas cercanas, el Corán, súplicas, los 99 nombres, contador de tasbih, registro de oración y ayuno
+• Ramadán: cuenta atrás para el iftar y el suhur, alarma de suhur, marcas de ayuno y tarawih, plan de lectura del Corán, las diez últimas noches y horario completo; ajuste cada hora de oración por minutos
 • Cuenta gratuita opcional: grupos compartidos y sincronización entre dispositivos
 • Compatible con iPad y 19 idiomas

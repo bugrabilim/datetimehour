@@ -8,5 +8,6 @@ What's new in 1.1
 • Sleep plan, smart alarm and wake-up tasks
 • Chess clock, golden hour and more tools
 • Qibla compass, nearby mosques, the Quran, duas, the 99 Names, tasbih counter, prayer and fasting tracker
+• Ramadan: iftar and suhoor countdown, suhoor alarm, fasting and tarawih marks, a khatm plan, the last ten nights and a full timetable; adjust any prayer time by minutes
 • Optional free account: shared groups and sync across devices
 • iPad support and 19 languages

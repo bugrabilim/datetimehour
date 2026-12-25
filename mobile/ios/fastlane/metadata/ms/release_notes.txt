@@ -3,6 +3,7 @@ Yang baharu dalam 1.1
 • Pengenalan ringkas; kebenaran diminta dengan penerangan apabila ciri dibuka kali pertama
 • Tetapan › Kebenaran: untuk apa setiap kebenaran, matikan dengan satu sentuhan
 • Kompas kiblat, masjid berdekatan, siaran langsung dari Kaabah, Al-Quran, doa, Asmaul Husna, tasbih, penjejak solat dan puasa
+• Ramadan: kira detik berbuka dan sahur, penggera sahur, tanda puasa dan tarawih, pelan khatam, sepuluh malam terakhir dan jadual imsak enam waktu; laraskan waktu solat mengikut minit
 • 14 kaedah pengiraan waktu solat
 • Komplikasi Apple Watch untuk masa, cuaca, penggera dan kira detik
 • 22 kalendar tambahan dan cuti umum 32 negara

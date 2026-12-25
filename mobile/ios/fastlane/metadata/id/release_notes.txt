@@ -3,6 +3,7 @@ Yang baru di 1.1
 • Pengenalan singkat; izin diminta dengan penjelasan saat fitur pertama kali dibuka
 • Pengaturan › Izin: untuk apa setiap izin, matikan sekali sentuh
 • Metode Kemenag, kalender Hijriah Kemenag, Rashdul Qiblat, dan libur resmi Indonesia
+• Ramadan: hitung mundur buka puasa dan sahur, alarm sahur, tanda puasa dan tarawih, rencana khatam, sepuluh malam terakhir, dan imsakiyah enam waktu; sesuaikan waktu sholat per menit
 • Kompas kiblat, masjid terdekat, siaran langsung dari Ka'bah, Al-Qur'an, doa, Asmaul Husna, tasbih, pencatat sholat dan puasa
 • Komplikasi Apple Watch untuk jam, cuaca, alarm, dan hitung mundur
 • 22 kalender tambahan dan libur resmi 32 negara
