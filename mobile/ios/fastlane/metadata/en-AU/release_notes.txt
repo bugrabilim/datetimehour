@@ -1,12 +1,13 @@
 What's new in 1.1
-• Five quick questions on first launch set the app up for you
+• New tab bar: clock, weather and calendar are ready; tap Add to pin world clocks, sleep, greeting cards or prayer times, and find everything under All
+• A short intro; permissions are asked with an explanation the first time you open a feature
 • Settings › Permissions: see what each permission is for and turn it off with one tap
-• New navigation: your choices in the tab bar, everything else under All
-• 25 analogue dials, night mode and a screen that changes with the weather
+• Apple Watch complications for the time, weather, alarms and countdowns
+• 22 more calendars and public holidays for 32 countries
+• 25 analog dials, night mode and a screen that changes with the weather
 • Sleep plan, smart alarm and wake-up tasks
 • Pomodoro, study timer and app blocking while you focus
-• Chess clock, metronome, talking clock and many more tools
+• Chess clock, metronome, talking clock, golden hour and many more tools
 • Qibla compass, nearby mosques, the Quran, duas, the 99 Names, tasbih counter, prayer and fasting tracker
-• 14 calculation methods and 973 districts of Türkiye
-• iPad and Apple Watch
-• 19 languages
+• Optional free account: shared groups and sync across devices
+• iPad support and 19 languages

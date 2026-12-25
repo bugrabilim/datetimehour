@@ -8,7 +8,7 @@ READY FROM THE START
 CLOCK AND WIDGETS
 • 21 clock styles and 25 analog dials; full screen and a dim red night mode
 • Add the weather, date or world clocks under the clock
-• Home Screen and Lock Screen widgets: clocks, world clocks, countdowns, Moon phase
+• Widgets for clocks, world clocks, weather, countdowns and the Moon phase
 • On Apple Watch, see the time, weather, next alarm and countdowns without opening the app
 
 CALENDAR AND WEATHER
