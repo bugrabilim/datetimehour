@@ -1,51 +1,46 @@
-Hora y Fecha reúne el reloj, los widgets, las alarmas, el tiempo, el calendario y decenas de herramientas cotidianas en una sola app sencilla. Sin cuenta obligatoria, sin anuncios y sin rastreo.
+Hora y Fecha reúne reloj, widgets, el tiempo, calendario, alarmas y herramientas del día a día en una sola app sencilla. Totalmente gratis: sin anuncios, sin pagos, sin registro obligatorio, sin rastreo.
 
-Preparada para usted
-• Unas pocas preguntas rápidas al abrirla por primera vez; la barra inferior se configura con las secciones que usted quiera
-• Las secciones que no usa quedan ocultas y no envían notificaciones; todo lo demás está a un toque, en Todo
+LISTA DESDE EL PRINCIPIO
+• Reloj, tiempo y calendario están listos al abrirla por primera vez
+• Toque Añadir en la barra inferior para fijar relojes mundiales, sueño, tarjetas de felicitación u horarios de oración
+• Todo lo demás está en Todo, con búsqueda
 
-Reloj y widgets
-• 21 modelos de reloj y 25 esferas analógicas; pantalla completa, modo nocturno en rojo tenue para la mesilla y salvapantallas
-• 27 widgets para la pantalla de inicio: relojes analógicos, digitales y con segundos, relojes del mundo, el tiempo, fase lunar, salida y puesta del sol, cuentas atrás, fotos, progreso del año y más, con estilo transparente o de cristal
-• Reloj flotante sobre otras apps, iconos de Ajustes rápidos
-• App para Wear OS con tarjetas y complicaciones, y un reloj a pantalla completa para Android TV
+RELOJ Y WIDGETS
+• 21 estilos de reloj y 25 esferas analógicas; pantalla completa y modo noche rojo tenue
+• Muestre el tiempo, la fecha o relojes mundiales bajo el reloj
+• Widgets de reloj, relojes mundiales, tiempo, cuentas atrás y fase lunar
+• En Wear OS, la hora, el tiempo, la próxima alarma y las cuentas atrás en tarjetas y complicaciones
 
-Alarma, sueño y concentración
-• Alarmas a pantalla completa en la pantalla de bloqueo, con volumen progresivo, biblioteca de sonidos y fondos
-• Tareas para apagarlas: cálculo, agitar el móvil, pasos, sentadillas, escanear un código, buscar un objeto, juego de memoria o escritura
-• Alarma inteligente, plan de sueño con recordatorio para acostarse, sonidos para dormir y sonidos de la naturaleza
-• Pomodoro con estadísticas y lista de tareas, temporizador de estudio, bloqueo de apps mientras se concentra
-• Entrenamiento por intervalos con indicaciones de voz, incluso con la pantalla apagada; guarde los entrenamientos en Health Connect
+CALENDARIO Y TIEMPO
+• Festivos de 32 países, entre ellos España, junto a los calendarios de su teléfono
+• Si quiere, 22 calendarios más: chino, judío, hindú, persa, cristiano y otros
+• Previsión por horas y de 14 días, calidad del aire y una pantalla que cambia con el tiempo
 
-El tiempo
-• Previsión por horas y a 14 días, calidad del aire y polen, tres modelos meteorológicos comparados
-• Una pantalla que se anima según el tiempo que hace: lluvia, nieve, nubes, viento y relámpagos
-• Resumen del tiempo por la mañana y notificación del tiempo opcional
+ALARMA, SUEÑO Y CONCENTRACIÓN
+• Alarmas que suenan incluso en silencio, con tareas para apagarlas: cálculo, agitar, sentadillas o leer en voz alta
+• Plan de sueño, sonidos para dormir, alarma inteligente
+• Pomodoro, temporizador de estudio, bloqueo de apps mientras se concentra
 
-Calendario
-• Vistas de mes, semana, día, agenda y año, junto a los calendarios de su móvil
-• Festivos de 31 países, incluida España, y días especiales
-• Calendario de la Hégira y conversor de fechas
+HERRAMIENTAS
+• Temporizador, cronómetro, entrenamiento por intervalos, reloj de ajedrez, metrónomo, reloj parlante
+• Relojes mundiales con globo giratorio, planificador de reuniones, calculadoras de hora y fecha
+• Estaciones, calendario lunar, eclipses, cielo nocturno, hora dorada para fotografía
+• Tarjetas de felicitación para cumpleaños, Año Nuevo y más
 
-Herramientas
-• Temporizadores con nombre, varios cronómetros, cuentas atrás con sus propias fotos
-• Relojes del mundo con un globo que gira, mapa y esfera de 24 horas; planificador de reuniones; cálculo de horas y fechas
-• Reloj de ajedrez, metrónomo, reloj parlante, diario matinal, herramientas para el aula, temporizador de examen, signo del zodiaco
+HORARIOS DE ORACIÓN
+• Horarios de oración en cualquier lugar, con 14 métodos de cálculo y el Asr hanafí
+• Avisos con el adhan, calendario de Ramadán
+• Brújula de la qibla, mezquitas cercanas y directo desde la Kaaba
+• El Corán en árabe, súplicas, los 99 nombres de Alá, contador de tasbih, registro de oración y ayuno, calculadora de zakat
 
-Cielo y estaciones
-• Salida y puesta del sol, hora dorada y hora azul, salida y puesta de la luna, calendario lunar
-• Eclipses con mapas, el cielo nocturno con planetas y estrellas, avisos de fenómenos celestes
-• Las estaciones explicadas para niños
+CUENTA GRATUITA, SI LA QUIERE
+• Grupos compartidos con familia o amigos: cuentas atrás, relojes mundiales, encuestas de reunión
+• Sus ajustes se sincronizan entre sus dispositivos
+• Todo funciona sin cuenta; pruebe primero «Ver la demo»
 
-Horarios de oración y alquibla
-• Horarios de oración en cualquier lugar con 14 métodos de cálculo y Asr hanafí; las 81 provincias y los 973 distritos de Turquía
-• Notificaciones con el adhan, alarmas a la hora de la oración, silencio del móvil durante la oración, calendario de Ramadán
-• Brújula de la alquibla y mezquitas cercanas
-• El Corán en árabe, súplicas, los 99 nombres de Alá, contador de tasbih, seguimiento de oraciones y ayunos, cálculo del zakat, tarjetas de felicitación
+PRIVACIDAD
+Sin anuncios ni rastreo. La app nunca usa la cámara. Su ubicación se queda en el teléfono; solo para el tiempo y las mezquitas cercanas se envía una ubicación aproximada al servicio (Open-Meteo, OpenStreetMap), nunca quién es usted. Los permisos se piden con una breve explicación la primera vez que abre una función; véalos y desactívelos en Ajustes › Permisos.
 
-Privacidad
-Su ubicación se queda en el móvil. Solo para el tiempo y las mezquitas cercanas se envía una ubicación aproximada al servicio (Open-Meteo, OpenStreetMap), nunca quién es usted. Vea y desactive cada permiso en Ajustes › Permisos.
-
-En 19 idiomas. Para móviles y tablets Android, Wear OS y Android TV.
+En 19 idiomas. Para teléfonos y tabletas Android, Wear OS y Android TV.
 
 Hora y Fecha es un producto de Bumba Life. Web: time.bumba.tr

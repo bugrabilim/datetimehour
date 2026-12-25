@@ -1,50 +1,45 @@
-Heure & Date réunit l'horloge, les widgets, le réveil, la météo, le calendrier et des dizaines d'outils du quotidien dans une app claire. Compte facultatif, sans publicité, sans suivi.
+Heure & Date réunit horloge, widgets, météo, calendrier, réveil et outils du quotidien dans une seule app épurée. Entièrement gratuite : sans pub, sans frais, sans inscription obligatoire, sans suivi.
 
-Réglée pour vous
-• Quelques questions rapides au premier lancement ; la barre du bas se construit avec les sections que vous voulez
-• Les sections que vous n'utilisez pas restent masquées et n'envoient aucune notification ; tout le reste est à portée de doigt, dans Tout
+PRÊTE DÈS LE DÉPART
+• Horloge, météo et calendrier sont prêts dès la première ouverture
+• Touchez Ajouter dans la barre du bas pour épingler horloges du monde, sommeil, cartes de vœux ou heures de prière
+• Tout le reste est dans Tout, avec la recherche
 
-Horloge et widgets
-• 21 modèles d'horloge et 25 cadrans analogiques ; plein écran, mode nuit rouge tamisé pour la table de chevet et économiseur d'écran
-• 27 widgets pour l'écran d'accueil : horloges analogiques, numériques et à secondes, horloges du monde, météo, phase de la Lune, lever et coucher du soleil, comptes à rebours, photos, avancée de l'année et plus encore, en style transparent ou verre
-• Horloge flottante au-dessus des autres apps, vignettes des Réglages rapides
-• Une app Wear OS avec vignettes et complications, et une horloge plein écran pour Android TV
+HORLOGE ET WIDGETS
+• 21 styles d'horloge et 25 cadrans analogiques ; plein écran et mode nuit rouge tamisé
+• Affichez la météo, la date ou les horloges du monde sous l'horloge
+• Widgets d'horloge, horloges du monde, météo, comptes à rebours et phase de la Lune
+• Sur Wear OS, l'heure, la météo, le prochain réveil et les comptes à rebours en tuiles et complications
 
-Réveil, sommeil et concentration
-• Réveils plein écran sur l'écran de verrouillage, avec volume progressif, bibliothèque de sons et fonds
-• Des tâches pour les arrêter : calcul, secousses, pas, squats, scan d'un code, recherche d'un objet, jeu de mémoire ou saisie
-• Réveil intelligent, plan de sommeil avec rappel du coucher, sons pour dormir et sons de la nature
-• Pomodoro avec statistiques et liste de tâches, minuteur d'étude, blocage d'apps pendant la concentration
-• Entraînement fractionné guidé à la voix, même écran éteint ; enregistrement des séances dans Health Connect
+CALENDRIER ET MÉTÉO
+• Jours fériés de 32 pays, dont la France, à côté des calendriers de votre téléphone
+• Si vous le souhaitez, 22 autres calendriers : chinois, juif, hindou, persan, chrétien et plus
+• Prévisions heure par heure et sur 14 jours, qualité de l'air, écran qui change avec la météo
 
-Météo
-• Prévisions heure par heure et sur 14 jours, qualité de l'air et pollens, trois modèles météo comparés
-• Un écran qui s'anime avec le temps : pluie, neige, nuages, vent et éclairs
-• Résumé météo du matin et notification météo facultative
+RÉVEIL, SOMMEIL ET CONCENTRATION
+• Réveils qui sonnent même en mode silencieux, avec des tâches pour les arrêter : calcul, secousses, squats ou lecture à voix haute
+• Plan de sommeil, sons pour dormir, réveil intelligent
+• Pomodoro, minuteur d'étude, blocage d'apps pendant la concentration
 
-Calendrier
-• Vues mois, semaine, jour, agenda et année, à côté des calendriers de votre téléphone
-• Jours fériés de 31 pays, dont la France, et journées particulières
-• Calendrier hégirien et convertisseur de dates
+OUTILS
+• Minuteur, chronomètre, entraînement fractionné, pendule d'échecs, métronome, horloge parlante
+• Horloges du monde avec globe en rotation, planificateur de réunions, calculateurs d'heures et de dates
+• Saisons, calendrier lunaire, éclipses, ciel nocturne, heure dorée pour la photo
+• Cartes de vœux pour les anniversaires, le Nouvel An et plus
 
-Outils
-• Minuteurs nommés, plusieurs chronomètres, comptes à rebours avec vos propres photos
-• Horloges du monde avec globe qui tourne, carte et cadran de 24 heures ; planificateur de réunions ; calculs d'heures et de dates
-• Pendule d'échecs, métronome, horloge parlante, journal du matin, outils pour la classe, minuteur d'examen, signe du zodiaque
+HEURES DE PRIÈRE
+• Heures de prière partout, avec 14 méthodes de calcul (dont UOIF et Ligue islamique mondiale) et l'Asr hanafite
+• Notifications avec l'adhan, calendrier du Ramadan
+• Boussole de la qibla, mosquées proches et direct depuis la Kaaba
+• Le Coran en arabe, invocations, les 99 noms d'Allah, compteur de tasbih, suivi de la prière et du jeûne, calcul de la zakat
 
-Ciel et saisons
-• Lever et coucher du soleil, heure dorée et heure bleue, lever et coucher de la Lune, calendrier lunaire
-• Éclipses avec cartes, ciel nocturne avec planètes et étoiles, notifications des événements célestes
-• Les saisons expliquées aux enfants
+COMPTE GRATUIT, SI VOUS LE VOULEZ
+• Groupes partagés avec la famille ou les amis : comptes à rebours, horloges du monde, sondages de réunion
+• Vos réglages se synchronisent entre vos appareils
+• Tout fonctionne sans compte ; essayez d'abord « Découvrir la démo »
 
-Horaires de prière et qibla
-• Horaires de prière partout dans le monde avec 14 méthodes de calcul et Asr hanafite ; les 81 provinces et 973 districts de Turquie
-• Notifications avec l'adhan, alarmes à l'heure de la prière, mode silencieux pendant la prière, calendrier du Ramadan
-• Boussole de la qibla et mosquées à proximité
-• Le Coran en arabe, invocations, les 99 noms d'Allah, compteur de tasbih, suivi des prières et du jeûne, calcul de la zakat, cartes de vœux
-
-Confidentialité
-Votre position reste sur votre téléphone. Seule une position approximative est envoyée au service (Open-Meteo, OpenStreetMap), pour la météo et les mosquées à proximité, jamais votre identité. Consultez et désactivez chaque autorisation dans Réglages › Autorisations.
+CONFIDENTIALITÉ
+Sans pub, sans suivi. L'app n'utilise jamais l'appareil photo. Votre position reste sur votre téléphone ; seule une position approximative est envoyée au service (Open-Meteo, OpenStreetMap) pour la météo et les mosquées proches, jamais votre identité. Les autorisations sont demandées avec une courte explication à la première ouverture d'une fonction ; voyez-les et désactivez-les dans Réglages › Autorisations.
 
 En 19 langues. Pour téléphones et tablettes Android, Wear OS et Android TV.
 

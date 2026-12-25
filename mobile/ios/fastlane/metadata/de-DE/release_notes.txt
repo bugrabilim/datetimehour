@@ -1,12 +1,13 @@
 Neu in 1.1
-• Fünf kurze Fragen beim ersten Start richten die App für Sie ein
-• Einstellungen › Berechtigungen: wofür jede Berechtigung ist, mit einem Tipp abschalten
-• Neue Navigation: Ihre Auswahl in der Tab-Leiste, alles andere unter „Alle“
-• 25 analoge Zifferblätter, Nachtmodus und ein Bildschirm, der sich mit dem Wetter verändert
-• Schlafplan, smarter Wecker und Weckaufgaben
-• Pomodoro, Lerntimer und App-Sperre beim Fokussieren
-• Schachuhr, Metronom, sprechende Uhr und viele weitere Werkzeuge
-• Qibla-Kompass, Moscheen in der Nähe, Koran, Bittgebete, die 99 Namen, Tasbih-Zähler, Gebets- und Fastentracker
-• 14 Berechnungsmethoden und 973 Bezirke der Türkei
-• iPad und Apple Watch
-• 19 Sprachen
+• Neue Leiste unten: Uhr, Wetter und Kalender sind bereit; mit Hinzufügen Weltuhren, Schlaf, Grußkarten oder Gebetszeiten anheften, alles andere unter Alle
+• Kurze Einführung; Berechtigungen werden mit Erklärung erfragt, wenn Sie eine Funktion zum ersten Mal öffnen
+• Einstellungen › Berechtigungen: wofür jede Berechtigung ist, mit einem Tippen abschalten
+• Komplikationen für die Apple Watch: Uhrzeit, Wetter, Wecker und Countdowns
+• 22 weitere Kalender und Feiertage für 32 Länder
+• 25 analoge Zifferblätter, Nachtmodus und ein Bildschirm, der sich mit dem Wetter ändert
+• Schlafplan, intelligenter Wecker und Weckaufgaben
+• Pomodoro, Lerntimer und App-Sperre beim Konzentrieren
+• Schachuhr, Metronom, sprechende Uhr, goldene Stunde und viele weitere Werkzeuge
+• Qibla-Kompass, Moscheen in der Nähe, der Koran, Bittgebete, die 99 Namen, Tasbih-Zähler, Gebets- und Fastenprotokoll
+• Optionales kostenloses Konto: gemeinsame Gruppen und Abgleich zwischen Geräten
+• iPad-Unterstützung und 19 Sprachen

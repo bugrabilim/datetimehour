@@ -1,39 +1,45 @@
-Heure & Date réunit l'horloge, les widgets, la météo, le calendrier, le réveil et des outils du quotidien dans une app claire. Gratuite, sans compte, sans publicité et sans suivi.
+Heure & Date réunit horloge, widgets, météo, calendrier, réveil et outils du quotidien dans une seule app épurée. Entièrement gratuite : sans pub, sans frais, sans inscription obligatoire, sans suivi.
 
-RÉGLÉE POUR VOUS
-• Cinq questions rapides au premier lancement : météo, calendrier, horloges du monde, saisons, prières. La barre d'onglets se construit selon vos réponses
-• Les sections que vous n'utilisez pas restent masquées et n'envoient aucune notification
+PRÊTE DÈS LE DÉPART
+• Horloge, météo et calendrier sont prêts dès la première ouverture
+• Touchez Ajouter dans la barre du bas pour épingler horloges du monde, sommeil, cartes de vœux ou heures de prière
+• Tout le reste est dans Tout, avec la recherche
 
 HORLOGE ET WIDGETS
-• 21 modèles d'horloge et 25 cadrans analogiques ; plein écran et mode nuit rouge tamisé
-• Affichez sous l'horloge la météo, la date, des horloges du monde ou la prochaine prière
-• Widgets pour l'écran d'accueil et l'écran verrouillé : horloges, horloges du monde, comptes à rebours, phase de la lune ; complications Apple Watch
+• 21 styles d'horloge et 25 cadrans analogiques ; plein écran et mode nuit rouge tamisé
+• Affichez la météo, la date ou les horloges du monde sous l'horloge
+• Widgets d'horloge, horloges du monde, météo, comptes à rebours et phase de la Lune
+• Sur l'Apple Watch, l'heure, la météo, le prochain réveil et les comptes à rebours sans ouvrir l'app
 
 CALENDRIER ET MÉTÉO
-• Jours fériés de la France, de la Turquie et de 29 autres pays, jours religieux et particuliers, à côté des calendriers de votre téléphone
-• Calendrier hégirien et convertisseur
-• Prévisions heure par heure et sur 10 jours, qualité de l'air et un écran qui change avec le temps qu'il fait
+• Jours fériés de 32 pays, dont la France, à côté des calendriers de votre téléphone
+• Si vous le souhaitez, 22 autres calendriers : chinois, juif, hindou, persan, chrétien et plus
+• Prévisions heure par heure et sur 10 jours, qualité de l'air, écran qui change avec la météo
 
 RÉVEIL, SOMMEIL ET CONCENTRATION
-• Réveil qui sonne même en mode silencieux, avec des tâches pour l'arrêter : calcul, secousses, scan d'un code
+• Réveils qui sonnent même en mode silencieux, avec des tâches pour les arrêter : calcul, secousses, squats ou lecture à voix haute
 • Plan de sommeil, sons pour dormir, réveil intelligent
 • Pomodoro, minuteur d'étude, blocage d'apps pendant la concentration
 
 OUTILS
 • Minuteur, chronomètre, entraînement fractionné, pendule d'échecs, métronome, horloge parlante
-• Horloges du monde avec globe qui tourne, planificateur de réunions, calculs d'heures et de dates
-• Saisons, calendrier lunaire, éclipses, ciel nocturne, signe du zodiaque
+• Horloges du monde avec globe en rotation, planificateur de réunions, calculateurs d'heures et de dates
+• Saisons, calendrier lunaire, éclipses, ciel nocturne, heure dorée pour la photo
+• Cartes de vœux pour les anniversaires, le Nouvel An et plus
 
-HORAIRES DE PRIÈRE ET CULTE
-• Horaires partout dans le monde, avec 14 méthodes de calcul (Diyanet, MWL, ISNA, Umm al-Qura…) et Asr hanafite
-• Les 81 provinces et 973 districts de Turquie
-• Notifications avec le son de l'adhan, calendrier du Ramadan
-• Boussole de la qibla et mosquées à proximité
-• Le Coran en arabe, invocations, les 99 noms d'Allah, compteur de tasbih, suivi des prières et du jeûne, calcul de la zakat
-• Cartes de vœux pour le vendredi, le Ramadan, l'Aïd et les nuits saintes
+HEURES DE PRIÈRE
+• Heures de prière partout, avec 14 méthodes de calcul (dont UOIF et Ligue islamique mondiale) et l'Asr hanafite
+• Notifications avec l'adhan, calendrier du Ramadan
+• Boussole de la qibla, mosquées proches et direct depuis la Kaaba
+• Le Coran en arabe, invocations, les 99 noms d'Allah, compteur de tasbih, suivi de la prière et du jeûne, calcul de la zakat
+
+COMPTE GRATUIT, SI VOUS LE VOULEZ
+• Groupes partagés avec la famille ou les amis : comptes à rebours, horloges du monde, sondages de réunion
+• Vos réglages se synchronisent entre vos appareils
+• Tout fonctionne sans compte ; essayez d'abord « Découvrir la démo »
 
 CONFIDENTIALITÉ
-Sans compte, sans publicité, sans suivi. Votre position reste sur votre téléphone pour les horaires de prière ; seule une position approximative est envoyée au service (Apple, Open-Meteo) pour la météo et les mosquées à proximité, jamais votre identité. Consultez et désactivez chaque autorisation dans Réglages › Autorisations.
+Sans pub, sans suivi. L'app n'utilise jamais l'appareil photo. Votre position reste sur votre téléphone ; seule une position approximative est envoyée au service (Apple, Open-Meteo) pour la météo et les mosquées proches, jamais votre identité. Les autorisations sont demandées avec une courte explication à la première ouverture d'une fonction ; voyez-les et désactivez-les dans Réglages › Autorisations.
 
 En 19 langues. Pour iPhone, iPad et Apple Watch.
 

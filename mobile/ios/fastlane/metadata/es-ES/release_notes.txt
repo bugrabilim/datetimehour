@@ -1,12 +1,13 @@
 Novedades de la 1.1
-• Cinco preguntas rápidas al abrirla por primera vez preparan la app para usted
-• Ajustes › Permisos: para qué sirve cada permiso y cómo desactivarlo con un toque
-• Nueva navegación: lo que elija en la barra de pestañas, todo lo demás en Todo
-• 25 esferas analógicas, modo nocturno y una pantalla que se anima según el tiempo que hace
-• Plan de sueño, alarma inteligente y tareas para despertar
-• Pomodoro, temporizador de estudio y bloqueo de apps mientras se concentra
-• Reloj de ajedrez, metrónomo, reloj parlante y muchas más herramientas
-• Brújula de la alquibla, mezquitas cercanas, Corán, súplicas, los 99 nombres, contador de tasbih, seguimiento de oraciones y ayunos
-• 14 métodos de cálculo y 973 distritos de Turquía
-• iPad y Apple Watch
-• 19 idiomas
+• Nueva barra inferior: reloj, tiempo y calendario listos; toque Añadir para fijar relojes mundiales, sueño, tarjetas u horarios de oración, y encuentre todo en Todo
+• Breve introducción; los permisos se piden con una explicación la primera vez que abre una función
+• Ajustes › Permisos: para qué sirve cada permiso, desactívelo con un toque
+• Complicaciones del Apple Watch para la hora, el tiempo, las alarmas y las cuentas atrás
+• 22 calendarios más y festivos de 32 países
+• 25 esferas analógicas, modo noche y una pantalla que cambia con el tiempo
+• Plan de sueño, alarma inteligente y tareas para apagar la alarma
+• Pomodoro, temporizador de estudio y bloqueo de apps al concentrarse
+• Reloj de ajedrez, metrónomo, reloj parlante, hora dorada y muchas herramientas más
+• Brújula de la qibla, mezquitas cercanas, el Corán, súplicas, los 99 nombres, contador de tasbih, registro de oración y ayuno
+• Cuenta gratuita opcional: grupos compartidos y sincronización entre dispositivos
+• Compatible con iPad y 19 idiomas

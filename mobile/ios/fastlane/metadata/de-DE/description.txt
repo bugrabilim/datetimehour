@@ -1,39 +1,45 @@
-Uhr & Datum vereint Uhr, Widgets, Wetter, Kalender, Wecker und praktische Werkzeuge in einer klaren App. Kostenlos, ohne Konto, ohne Werbung und ohne Tracking.
+Uhr & Datum vereint Uhr, Widgets, Wetter, Kalender, Wecker und Alltagswerkzeuge in einer übersichtlichen App. Völlig kostenlos: keine Werbung, keine Gebühren, keine Anmeldung nötig, kein Tracking.
 
-FÜR SIE EINGERICHTET
-• Fünf kurze Fragen beim ersten Start: Wetter, Kalender, Weltuhren, Jahreszeiten, Gebetszeiten. Die Tab-Leiste entsteht aus Ihren Antworten
-• Bereiche, die Sie nicht nutzen, bleiben verborgen und senden keine Mitteilungen
+SOFORT STARTKLAR
+• Uhr, Wetter und Kalender sind beim ersten Start bereit
+• Mit Hinzufügen in der Leiste unten heften Sie Weltuhren, Schlaf, Grußkarten oder Gebetszeiten an
+• Alles andere finden Sie unter Alle, mit Suche
 
 UHR UND WIDGETS
-• 21 Uhrenmodelle und 25 analoge Zifferblätter; Vollbild und gedimmter roter Nachtmodus
-• Wetter, Datum, Weltuhren oder das nächste Gebet unter der Uhr anzeigen
-• Widgets für Home- und Sperrbildschirm: Uhren, Weltuhren, Countdowns, Mondphase; Komplikationen für die Apple Watch
+• 21 Uhrenstile und 25 analoge Zifferblätter; Vollbild und gedimmter roter Nachtmodus
+• Wetter, Datum oder Weltuhren unter der Uhr einblenden
+• Widgets für Uhren, Weltuhren, Wetter, Countdowns und die Mondphase
+• Auf der Apple Watch Uhrzeit, Wetter, nächsten Wecker und Countdowns sehen, ohne die App zu öffnen
 
 KALENDER UND WETTER
-• Feiertage für Deutschland, Österreich, die Schweiz, die Türkei und 27 weitere Länder, religiöse und besondere Tage, neben den Kalendern auf Ihrem Telefon
-• Hidschri-Kalender und Umrechner
-• Stündliche und 10-Tage-Vorhersage, Luftqualität und ein Bildschirm, der sich mit dem Wetter verändert
+• Feiertage für 32 Länder, darunter Deutschland, Österreich und die Schweiz, neben den Kalendern auf Ihrem Telefon
+• Auf Wunsch 22 weitere Kalender: chinesisch, jüdisch, hinduistisch, persisch, christlich und mehr
+• Stündliche und 10-Tage-Vorhersage, Luftqualität und ein Bildschirm, der sich mit dem Wetter ändert
 
 WECKER, SCHLAF UND FOKUS
-• Wecker, der auch im Stummmodus klingelt, mit Weckaufgaben wie Rechnen, Schütteln oder Code scannen
-• Schlafplan, Schlafgeräusche, smarter Wecker
-• Pomodoro, Lerntimer, App-Sperre während der Fokuszeit
+• Wecker, die auch im Lautlos-Modus klingeln, mit Weckaufgaben wie Rechnen, Schütteln, Kniebeugen oder Vorlesen
+• Schlafplan, Schlafklänge, intelligenter Wecker
+• Pomodoro, Lerntimer, App-Sperre während der Konzentration
 
 WERKZEUGE
 • Timer, Stoppuhr, Intervalltraining, Schachuhr, Metronom, sprechende Uhr
 • Weltuhren mit drehendem Globus, Meeting-Planer, Zeit- und Datumsrechner
-• Jahreszeiten, Mondkalender, Finsternisse, Nachthimmel, Sternzeichen
+• Jahreszeiten, Mondkalender, Finsternisse, Nachthimmel, goldene Stunde für Fotos
+• Grußkarten zum Geburtstag, zu Neujahr und mehr
 
-GEBETSZEITEN UND GLAUBENSPRAXIS
-• Gebetszeiten weltweit mit 14 Berechnungsmethoden (Diyanet, MWL, ISNA, Umm al-Qura u. a.) und hanafitischem Asr
-• Alle 81 Provinzen und 973 Bezirke der Türkei
-• Mitteilungen mit Adhan-Ton, Ramadan-Kalender
-• Qibla-Kompass und Moscheen in der Nähe
-• Der Koran auf Arabisch, Bittgebete, die 99 Namen Allahs, Tasbih-Zähler, Gebets- und Fastentracker, Zakat-Rechner
-• Grußkarten für Freitag, Ramadan, Bayram und heilige Nächte
+GEBETSZEITEN
+• Gebetszeiten überall, mit 14 Berechnungsmethoden und hanafitischem Asr
+• Benachrichtigungen mit Adhan, Ramadan-Kalender
+• Qibla-Kompass, Moscheen in der Nähe und Live-Übertragung von der Kaaba
+• Der Koran auf Arabisch, Bittgebete, die 99 Namen Allahs, Tasbih-Zähler, Gebets- und Fastenprotokoll, Zakat-Rechner
+
+KOSTENLOSES KONTO, WENN SIE MÖCHTEN
+• Gemeinsame Gruppen mit Familie oder Freunden: Countdowns, Weltuhren, Terminumfragen
+• Ihre Einstellungen werden zwischen Ihren Geräten abgeglichen
+• Alles funktioniert ohne Konto; schauen Sie sich zuerst die Demo an
 
 DATENSCHUTZ
-Kein Konto, keine Werbung, kein Tracking. Ihr Standort bleibt für die Gebetszeiten auf dem Telefon; nur für Wetter und Moscheen in der Nähe geht ein ungefährer Standort an den Dienst (Apple, Open-Meteo), nie Ihre Identität. Jede Berechtigung sehen und abschalten Sie unter Einstellungen › Berechtigungen.
+Keine Werbung, kein Tracking. Die App nutzt nie die Kamera. Ihr Standort bleibt auf dem Telefon; nur für Wetter und Moscheen in der Nähe geht ein ungefährer Standort an den Dienst (Apple, Open-Meteo), nie, wer Sie sind. Berechtigungen werden mit einer kurzen Erklärung erfragt, wenn Sie eine Funktion zum ersten Mal öffnen; Sie sehen und widerrufen alle unter Einstellungen › Berechtigungen.
 
 In 19 Sprachen. Für iPhone, iPad und Apple Watch.
 

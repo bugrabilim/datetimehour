@@ -1,40 +1,46 @@
-A Hora e Data reúne relógio, widgets, previsão do tempo, calendário, alarmes e ferramentas do dia a dia numa app simples. É gratuita, sem conta, sem anúncios e sem rastreio.
+Hora e Data reúne relógio, widgets, tempo, calendário, alarmes e ferramentas do dia a dia em uma só app simples. Totalmente grátis: sem anúncios, sem taxas, sem registo obrigatório, sem rastreio.
 
-PREPARADA PARA SI
-• Cinco perguntas rápidas quando a abre pela primeira vez: tempo, calendário, relógios mundiais, estações do ano, orações. A barra de separadores é criada a partir das suas respostas
-• As secções que não usa ficam ocultas e não enviam notificações
+PRONTO DESDE O INÍCIO
+• Relógio, tempo e calendário prontos na primeira abertura
+• Toque em Adicionar na barra inferior para fixar relógios mundiais, sono, cartões de felicitação ou horários de oração
+• Todo o resto fica em Tudo, com pesquisa
 
 RELÓGIO E WIDGETS
-• 21 modelos de relógio e 25 mostradores analógicos; ecrã completo e modo noturno em vermelho suave
-• Mostre por baixo do relógio o tempo, a data, relógios mundiais ou a próxima oração
-• Widgets para o ecrã principal e o ecrã bloqueado: relógios, relógios mundiais, contagens decrescentes, fase da lua; complicações para o Apple Watch
+• 21 estilos de relógio e 25 mostradores analógicos; ecrã inteiro e modo noturno vermelho suave
+• Mostre o tempo, a data ou relógios mundiais abaixo do relógio
+• Widgets de relógio, relógios mundiais, tempo, contagens regressivas e fase da Lua
+• No Apple Watch, hora, tempo, próximo alarme e contagens regressivas sem abrir a app
 
 CALENDÁRIO E TEMPO
-• Feriados de Portugal, da Turquia e de mais 29 países, dias religiosos e especiais, ao lado dos calendários do seu telemóvel
-• Calendário da Hégira e conversor
-• Previsão por hora e a 10 dias, qualidade do ar e um ecrã que muda com o tempo que faz
+• Feriados de 32 países, incluindo Portugal, ao lado dos calendários do seu telemóvel
+• Se quiser, mais 22 calendários: chinês, judaico, hindu, persa, cristão e outros
+• Previsão por hora e de 10 dias, qualidade do ar e um ecrã que muda com o tempo
 
-ALARME, SONO E CONCENTRAÇÃO
-• Alarmes que tocam mesmo em modo silencioso, com tarefas para os desligar: contas, abanar o telemóvel ou ler um código
+ALARME, SONO E FOCO
+• Alarmes que tocam até no modo silencioso, com tarefas para desligar: contas, sacudir, agachamentos ou ler em voz alta
 • Plano de sono, sons para dormir, alarme inteligente
-• Pomodoro, temporizador de estudo, bloqueio de apps durante a concentração
+• Pomodoro, cronómetro de estudo, bloqueio de apps durante o foco
 
 FERRAMENTAS
 • Temporizador, cronómetro, treino intervalado, relógio de xadrez, metrónomo, relógio falante
-• Relógios mundiais com um globo a girar, planeador de reuniões, cálculo de horas e datas
-• Estações do ano, calendário lunar, eclipses, céu noturno, signo do zodíaco
+• Relógios mundiais com globo girando, planejador de reuniões, calculadoras de hora e data
+• Estações, calendário lunar, eclipses, céu noturno, hora dourada para fotografia
+• Cartões de felicitação para aniversários, Ano Novo e mais
 
-HORÁRIOS DE ORAÇÃO E CULTO
-• Horários em qualquer lugar, com 14 métodos de cálculo (Diyanet, MWL, ISNA, Umm al-Qura e outros) e Asr hanafita
-• As 81 províncias e os 973 distritos da Turquia
-• Notificações com o som do adhan, tabela do Ramadão
-• Bússola da qibla e mesquitas próximas
-• O Alcorão em árabe, súplicas, os 99 nomes de Alá, contador de tasbih, registo de orações e jejuns, cálculo do zakat
-• Postais de felicitações para sexta-feira, Ramadão, Eid e noites sagradas
+HORÁRIOS DE ORAÇÃO
+• Horários de oração em qualquer lugar, com 14 métodos de cálculo e o Asr hanafita
+• Notificações com o adhan, calendário do Ramadão
+• Bússola da qibla, mesquitas próximas e transmissão em direto da Caaba
+• O Alcorão em árabe, súplicas, os 99 nomes de Alá, contador de tasbih, registro de oração e jejum, calculadora de zakat
+
+CONTA GRÁTIS, SE QUISER
+• Grupos partilhados com família ou amigos: contagens regressivas, relógios mundiais, enquetes de reunião
+• As suas definições são sincronizados entre os seus dispositivos
+• Tudo funciona sem conta; experimente primeiro "Ver a demonstração"
 
 PRIVACIDADE
-Sem conta, sem anúncios, sem rastreio. A sua localização fica no telemóvel para os horários de oração; só para o tempo e as mesquitas próximas é enviada uma localização aproximada ao serviço (Apple, Open-Meteo), nunca a sua identidade. Veja e desative cada permissão em Ajustes › Permissões.
+Sem anúncios, sem rastreio. A app nunca usa a câmera. A sua localização fica no telemóvel; só para o tempo e as mesquitas próximas uma localização aproximada vai para o serviço (Apple, Open-Meteo), nunca quem é. As permissões são pedidas com uma breve explicação na primeira vez que abre um recurso; veja e desative todas em Definições › Permissões.
 
-Em 19 línguas, incluindo o português. Para iPhone, iPad e Apple Watch.
+Em 19 idiomas. Para iPhone, iPad e Apple Watch.
 
-A Hora e Data é um produto Bumba Life. Web: time.bumba.tr
+Hora e Data é um produto Bumba Life. Web: time.bumba.tr
