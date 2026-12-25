@@ -4415,5 +4415,7 @@
     <string name="ramadan_exact">درست وقت کے الارم کی اجازت دیں</string>
     <string name="ramadan_battery">بیٹری کی پابندی سے مستثنیٰ کریں</string>
     <string name="ramadan_imsakiye">رمضان کا نظام الاوقات</string>
+    <string name="zakat_fitreAmount">فی کس فطرہ (آپ کے ادارے کے اعلان کے مطابق)</string>
+    <string name="zakat_fitreCustomNote">فطرے کی رقم آپ کے ملک کا دینی ادارہ ہر سال اعلان کرتا ہے؛ وہی رقم لکھیں۔ رقم صرف اسی فون پر رہتی ہے۔</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

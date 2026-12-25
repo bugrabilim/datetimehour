@@ -4415,5 +4415,7 @@
     <string name="ramadan_exact">اجازه هشدار دقیق</string>
     <string name="ramadan_battery">معافیت از محدودیت باتری</string>
     <string name="ramadan_imsakiye">جدول اوقات رمضان</string>
+    <string name="zakat_fitreAmount">فطریه هر نفر (طبق اعلام مرجع شما)</string>
+    <string name="zakat_fitreCustomNote">مبلغ فطریه را هر سال مرجع دینی کشورتان اعلام می‌کند؛ همان مبلغ را وارد کنید. مبلغ فقط روی همین گوشی می‌ماند.</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

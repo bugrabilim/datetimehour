@@ -4415,5 +4415,7 @@
     <string name="ramadan_exact">Izinkan alarm tepat waktu</string>
     <string name="ramadan_battery">Kecualikan dari batas baterai</string>
     <string name="ramadan_imsakiye">Jadwal imsakiyah</string>
+    <string name="zakat_fitreAmount">Zakat fitrah per orang (sesuai lembaga Anda)</string>
+    <string name="zakat_fitreCustomNote">Besaran zakat fitrah diumumkan tiap tahun oleh lembaga keagamaan di negara Anda; masukkan jumlah itu. Jumlahnya hanya tersimpan di ponsel ini.</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

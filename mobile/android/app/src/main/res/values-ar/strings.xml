@@ -4415,5 +4415,7 @@
     <string name="ramadan_exact">السماح بالمنبهات الدقيقة</string>
     <string name="ramadan_battery">استثناء من قيود البطارية</string>
     <string name="ramadan_imsakiye">إمساكية رمضان</string>
+    <string name="zakat_fitreAmount">زكاة الفطر للفرد (كما تعلنه الجهة المختصة)</string>
+    <string name="zakat_fitreCustomNote">تعلن الجهة الدينية في بلدك مقدار زكاة الفطر كل عام؛ أدخل ذلك المقدار. يبقى المبلغ على هذا الهاتف فقط.</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

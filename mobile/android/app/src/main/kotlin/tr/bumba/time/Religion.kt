@@ -842,8 +842,32 @@ fun ZakatScreen(onBack: () -> Unit) {
                     Text(T("zakat.fidyahText", i.year, Fitre.rupiah(i.fidyah.toLong())), color = Theme.c.muted, fontSize = 12.sp)
                 }
             }
-            // Fitre (rakip analizi #14): Diyanet'in açıkladığı kişi başı tutar (assets/fitre.json)
-            if (std == "diyanet") Fitre.info?.let { f ->
+            // Fitre (rakip analizi #14): Diyanet'in açıkladığı kişi başı tutar (assets/fitre.json); 26 Aralık 2026'dan beri
+            // yalnız Türkçe/Azerice arayüzde ya da yer Türkiye'deyken. Başka yerde kurumun açıkladığı tutar elle yazılır.
+            val tlFitre = Strings.lang == "tr" || Strings.lang == "az" ||
+                runCatching { tr.bumba.time.core.PrayerTimes.region(AppPlace.current().zone.id) == "TR" }.getOrDefault(false)
+            if (std == "diyanet" && !tlFitre) {
+                var people by remember { mutableStateOf(1) }
+                var amountText by remember { mutableStateOf(Prefs.store.getString("zakat.fitreAmount", "") ?: "") }
+                val amount = amountText.replace(",", ".").toDoubleOrNull()
+                AppCard {
+                    SectionTitle(L("zakat.fitreHeading"))
+                    OutlinedTextField(amountText, { t ->
+                        amountText = t.filter { it.isDigit() || it == ',' || it == '.' }.take(10)
+                        Prefs.store.edit().putString("zakat.fitreAmount", amountText).apply()
+                    }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(L("zakat.fitreAmount")) },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(L("zakat.fitrePeople"), Modifier.weight(1f), color = Theme.c.text, fontSize = 14.sp)
+                        IconButton(onClick = { people = (people - 1).coerceIn(1, 99) }) { Icon(Icons.Filled.Remove, null, tint = Theme.c.accent) }
+                        Text(people.toString(), color = Theme.c.text, fontSize = 17.sp, style = Tnum)
+                        IconButton(onClick = { people = (people + 1).coerceIn(1, 99) }) { Icon(Icons.Filled.Add, null, tint = Theme.c.accent) }
+                    }
+                    if (amount != null) Row2(L("zakat.fitreTotal"), fmtMoney(amount * people), bold = true, color = Theme.c.accent)
+                    Text(L("zakat.fitreCustomNote"), color = Theme.c.muted, fontSize = 12.sp)
+                }
+            }
+            if (std == "diyanet" && tlFitre) Fitre.info?.let { f ->
                 var people by remember { mutableStateOf(1) }
                 AppCard {
                     SectionTitle(L("zakat.fitreHeading"))

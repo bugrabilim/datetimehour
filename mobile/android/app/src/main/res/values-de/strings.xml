@@ -4415,5 +4415,7 @@
     <string name="ramadan_exact">Exakte Wecker erlauben</string>
     <string name="ramadan_battery">Von Akku-Beschränkungen ausnehmen</string>
     <string name="ramadan_imsakiye">Ramadan-Kalender</string>
+    <string name="zakat_fitreAmount">Fitra pro Person (laut Ihrer Stelle)</string>
+    <string name="zakat_fitreCustomNote">Die Höhe der Fitra gibt die religiöse Stelle Ihres Landes jährlich bekannt; tragen Sie diesen Betrag ein. Er bleibt auf diesem Telefon.</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

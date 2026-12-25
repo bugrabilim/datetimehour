@@ -4415,5 +4415,7 @@
     <string name="ramadan_exact">정확한 알람 허용</string>
     <string name="ramadan_battery">배터리 제한에서 제외</string>
     <string name="ramadan_imsakiye">라마단 시간표</string>
+    <string name="zakat_fitreAmount">1인당 피트라 (기관 발표 금액)</string>
+    <string name="zakat_fitreCustomNote">피트라 금액은 매년 해당 국가의 종교 기관이 발표합니다. 그 금액을 입력하세요. 금액은 이 휴대전화에만 남습니다.</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

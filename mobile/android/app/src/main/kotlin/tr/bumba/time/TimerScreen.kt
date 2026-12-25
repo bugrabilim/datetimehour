@@ -119,9 +119,16 @@ internal fun NumberWheel(value: Int, range: IntRange, unit: String, onChange: (I
     }
 }
 
-/** Yeni yıl, Ramazan, bayramlar, 23 Nisan, 19 Mayıs, 30 Ağustos, 29 Ekim: her birinin sıradaki tarihi (iOS ile aynı) */
+/**
+ * Yeni yıl, Ramazan, bayramlar, 23 Nisan, 19 Mayıs, 30 Ağustos, 29 Ekim: her birinin sıradaki tarihi (iOS ile aynı).
+ * 26 Aralık 2026 (Ramazan rakip analizi, Türkiye'ye özel görünenler): Ramazan ve bayramlar yalnız Vakitler açıkken
+ * (ya da Vakitler'i başta soran dillerde), Türkiye'nin milli günleri yalnız Türkçe arayüzde ya da yer Türkiye'deyken.
+ */
 internal fun quickTargets(today: LocalDate): List<Pair<String, LocalDate>> {
-    val keys = listOf("newYear", "ramadanStart", "rb1", "kb1", "apr23", "may19", "aug30", "oct29")
+    val religious = Onboarding.prayerShown
+    val turkey = Strings.lang == "tr" || runCatching { tr.bumba.time.core.PrayerTimes.region(AppPlace.current().zone.id) == "TR" }.getOrDefault(false)
+    val keys = listOf("newYear") + (if (religious) listOf("ramadanStart", "rb1", "kb1") else emptyList()) +
+        (if (turkey) listOf("apr23", "may19", "aug30", "oct29") else emptyList())
     val all = AppData.events.entries.flatMap { (d, list) -> list.filter { it.date == d } }.sortedBy { it.date }
     return keys.mapNotNull { k ->
         all.firstOrNull { it.key == k && it.date.isAfter(today) }?.let { e ->

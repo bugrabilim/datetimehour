@@ -4415,5 +4415,7 @@
     <string name="ramadan_exact">正確なアラームを許可</string>
     <string name="ramadan_battery">電池の制限から除外</string>
     <string name="ramadan_imsakiye">ラマダン時刻表</string>
+    <string name="zakat_fitreAmount">1人あたりのフィトラ（地元機関の発表額）</string>
+    <string name="zakat_fitreCustomNote">フィトラの額は毎年お住まいの国の宗教機関が発表します。その額を入力してください。金額はこの端末にのみ保存されます。</string>
     <string name="app_name">時刻と日付</string>
 </resources>

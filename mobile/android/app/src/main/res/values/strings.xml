@@ -4415,5 +4415,7 @@
     <string name="ramadan_exact">Allow exact alarms</string>
     <string name="ramadan_battery">Exclude from battery limits</string>
     <string name="ramadan_imsakiye">Ramadan timetable</string>
+    <string name="zakat_fitreAmount">Fitrah per person (as announced by your authority)</string>
+    <string name="zakat_fitreCustomNote">The fitrah amount is announced each year by the religious authority in your country; enter that amount. It stays on this phone.</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

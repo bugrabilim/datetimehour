@@ -525266,6 +525266,244 @@
           }
         }
       }
+    },
+    "zakat.fitreAmount": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kişi başı fitre (kurumunuzun açıkladığı)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitrah per person (as announced by your authority)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitra pro Person (laut Ihrer Stelle)"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adambaşı fitrə (qurumunuzun açıqladığı)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زكاة الفطر للفرد (كما تعلنه الجهة المختصة)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zakat fitrah per orang (sesuai lembaga Anda)"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فی کس فطرہ (آپ کے ادارے کے اعلان کے مطابق)"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فطریه هر نفر (طبق اعلام مرجع شما)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zakat al-fitr par personne (selon votre instance)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закят аль-фитр на человека (по данным вашего управления)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1人あたりのフィトラ（地元機関の発表額）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1인당 피트라 (기관 발표 금액)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每人开斋捐（以当地机构公布为准）"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitrah bawat tao (ayon sa inyong awtoridad)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ซะกาตฟิฏเราะฮ์ต่อคน (ตามที่หน่วยงานประกาศ)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zakat al-fitr por persona (según su autoridad)"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zakat al-fitr por pessoa (conforme sua autoridade)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रति व्यक्ति फ़ित्रा (आपकी संस्था के अनुसार)"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "জনপ্রতি ফিতরা (আপনার প্রতিষ্ঠানের ঘোষণা অনুযায়ী)"
+          }
+        }
+      }
+    },
+    "zakat.fitreCustomNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitre tutarını ülkenizdeki dini kurum her yıl açıklar; o tutarı yazın. Tutar yalnız bu telefonda kalır."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The fitrah amount is announced each year by the religious authority in your country; enter that amount. It stays on this phone."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Höhe der Fitra gibt die religiöse Stelle Ihres Landes jährlich bekannt; tragen Sie diesen Betrag ein. Er bleibt auf diesem Telefon."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitrə məbləğini ölkənizdəki dini qurum hər il açıqlayır; həmin məbləği yazın. Məbləğ yalnız bu telefonda qalır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعلن الجهة الدينية في بلدك مقدار زكاة الفطر كل عام؛ أدخل ذلك المقدار. يبقى المبلغ على هذا الهاتف فقط."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besaran zakat fitrah diumumkan tiap tahun oleh lembaga keagamaan di negara Anda; masukkan jumlah itu. Jumlahnya hanya tersimpan di ponsel ini."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فطرے کی رقم آپ کے ملک کا دینی ادارہ ہر سال اعلان کرتا ہے؛ وہی رقم لکھیں۔ رقم صرف اسی فون پر رہتی ہے۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مبلغ فطریه را هر سال مرجع دینی کشورتان اعلام می‌کند؛ همان مبلغ را وارد کنید. مبلغ فقط روی همین گوشی می‌ماند."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le montant de la zakat al-fitr est annoncé chaque année par l'instance religieuse de votre pays ; saisissez ce montant. Il reste sur ce téléphone."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Размер закят аль-фитр ежегодно объявляет духовное управление вашей страны; введите эту сумму. Она остаётся только на этом телефоне."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フィトラの額は毎年お住まいの国の宗教機関が発表します。その額を入力してください。金額はこの端末にのみ保存されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "피트라 금액은 매년 해당 국가의 종교 기관이 발표합니다. 그 금액을 입력하세요. 금액은 이 휴대전화에만 남습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开斋捐金额每年由您所在国家的宗教机构公布，请填写该金额。金额只保存在本机。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inaanunsyo taun-taon ng awtoridad pangrelihiyon sa inyong bansa ang halaga ng fitrah; ilagay ang halagang iyon. Sa teleponong ito lang ito naiiwan."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หน่วยงานศาสนาในประเทศของคุณประกาศจำนวนซะกาตฟิฏเราะฮ์ทุกปี กรอกจำนวนนั้น ข้อมูลอยู่ในโทรศัพท์นี้เท่านั้น"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La autoridad religiosa de su país anuncia cada año el importe del zakat al-fitr; introduzca ese importe. Solo se guarda en este teléfono."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A autoridade religiosa do seu país anuncia o valor do zakat al-fitr todo ano; digite esse valor. Ele fica só neste celular."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ित्रे की रक़म आपके देश की धार्मिक संस्था हर साल घोषित करती है; वही रक़म लिखें। रक़म सिर्फ़ इसी फ़ोन पर रहती है।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ফিতরার পরিমাণ প্রতি বছর আপনার দেশের ধর্মীয় প্রতিষ্ঠান ঘোষণা করে; সেই পরিমাণ লিখুন। পরিমাণটি শুধু এই ফোনে থাকে।"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

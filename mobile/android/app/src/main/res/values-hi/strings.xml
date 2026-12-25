@@ -4415,5 +4415,7 @@
     <string name="ramadan_exact">सटीक अलार्म की अनुमति दें</string>
     <string name="ramadan_battery">बैटरी पाबंदी से बाहर रखें</string>
     <string name="ramadan_imsakiye">रमज़ान की समय-सारिणी</string>
+    <string name="zakat_fitreAmount">प्रति व्यक्ति फ़ित्रा (आपकी संस्था के अनुसार)</string>
+    <string name="zakat_fitreCustomNote">फ़ित्रे की रक़म आपके देश की धार्मिक संस्था हर साल घोषित करती है; वही रक़म लिखें। रक़म सिर्फ़ इसी फ़ोन पर रहती है।</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

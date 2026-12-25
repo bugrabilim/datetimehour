@@ -4415,5 +4415,7 @@
     <string name="ramadan_exact">Payagan ang eksaktong alarm</string>
     <string name="ramadan_battery">Alisin sa limitasyon ng baterya</string>
     <string name="ramadan_imsakiye">Iskedyul ng Ramadan</string>
+    <string name="zakat_fitreAmount">Fitrah bawat tao (ayon sa inyong awtoridad)</string>
+    <string name="zakat_fitreCustomNote">Inaanunsyo taun-taon ng awtoridad pangrelihiyon sa inyong bansa ang halaga ng fitrah; ilagay ang halagang iyon. Sa teleponong ito lang ito naiiwan.</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

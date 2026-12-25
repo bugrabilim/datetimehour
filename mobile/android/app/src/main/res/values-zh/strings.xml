@@ -4415,5 +4415,7 @@
     <string name="ramadan_exact">允许精确闹钟</string>
     <string name="ramadan_battery">排除电池限制</string>
     <string name="ramadan_imsakiye">斋月时间表</string>
+    <string name="zakat_fitreAmount">每人开斋捐（以当地机构公布为准）</string>
+    <string name="zakat_fitreCustomNote">开斋捐金额每年由您所在国家的宗教机构公布，请填写该金额。金额只保存在本机。</string>
     <string name="app_name">时间与日期</string>
 </resources>

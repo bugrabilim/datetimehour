@@ -4415,5 +4415,7 @@
     <string name="ramadan_exact">Dəqiq zəng icazəsini aç</string>
     <string name="ramadan_battery">Batareya məhdudiyyətindən azad et</string>
     <string name="ramadan_imsakiye">İmsakiyyə</string>
+    <string name="zakat_fitreAmount">Adambaşı fitrə (qurumunuzun açıqladığı)</string>
+    <string name="zakat_fitreCustomNote">Fitrə məbləğini ölkənizdəki dini qurum hər il açıqlayır; həmin məbləği yazın. Məbləğ yalnız bu telefonda qalır.</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

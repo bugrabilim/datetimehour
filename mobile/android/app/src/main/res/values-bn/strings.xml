@@ -4415,5 +4415,7 @@
     <string name="ramadan_exact">সঠিক সময়ের অ্যালার্মের অনুমতি দিন</string>
     <string name="ramadan_battery">ব্যাটারি সীমা থেকে বাদ দিন</string>
     <string name="ramadan_imsakiye">রমজানের সময়সূচি</string>
+    <string name="zakat_fitreAmount">জনপ্রতি ফিতরা (আপনার প্রতিষ্ঠানের ঘোষণা অনুযায়ী)</string>
+    <string name="zakat_fitreCustomNote">ফিতরার পরিমাণ প্রতি বছর আপনার দেশের ধর্মীয় প্রতিষ্ঠান ঘোষণা করে; সেই পরিমাণ লিখুন। পরিমাণটি শুধু এই ফোনে থাকে।</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

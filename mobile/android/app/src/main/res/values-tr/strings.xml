@@ -4415,5 +4415,7 @@
     <string name="ramadan_exact">Tam zamanlı alarm iznini aç</string>
     <string name="ramadan_battery">Pil kısıtından muaf tut</string>
     <string name="ramadan_imsakiye">İmsakiye</string>
+    <string name="zakat_fitreAmount">Kişi başı fitre (kurumunuzun açıkladığı)</string>
+    <string name="zakat_fitreCustomNote">Fitre tutarını ülkenizdeki dini kurum her yıl açıklar; o tutarı yazın. Tutar yalnız bu telefonda kalır.</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

@@ -160,7 +160,9 @@ object AllPrefs {
         AllEntry("world", "tab.world", Icons.Filled.Public, AllCat.SKY, Tab.WORLD, tab = Tab.WORLD),
         AllEntry("seasons", "tab.seasons", Icons.Filled.Eco, AllCat.SKY, Tab.SEASONS, tab = Tab.SEASONS,
             words = "moon.calendarLink sky.h1 sunpath.title photoApp.title nature.goldenAm"),
-        AllEntry("prayer", "tab.prayer", Icons.Filled.DarkMode, AllCat.FAITH, Tab.PRAYER, tab = Tab.PRAYER),
+        // Ramazan sözcükleri (26 Aralık 2026): imsakiye, iftar, sahur, hatim, son on gece Vakitler'deki Ramazan kartında
+        AllEntry("prayer", "tab.prayer", Icons.Filled.DarkMode, AllCat.FAITH, Tab.PRAYER, tab = Tab.PRAYER,
+            words = "ramadan.imsakiye live.iftar live.sahur ramadan.sahurAlarm ramadan.lastTen ramadan.hatim ramadan.tarawih prayer.adjust.title prayer.method.app"),
         AllEntry("qibla", "qibla.title", Icons.Filled.Explore, AllCat.FAITH, Tab.PRAYER, route = "qibla"),
         AllEntry("quran", "quran.title", Icons.AutoMirrored.Filled.MenuBook, AllCat.FAITH, Tab.PRAYER, route = "quran"),
         AllEntry("zikir", "zikir.title", Icons.Filled.TouchApp, AllCat.FAITH, Tab.PRAYER, route = "zikir"),

@@ -4415,5 +4415,7 @@
     <string name="ramadan_exact">Autoriser les alarmes exactes</string>
     <string name="ramadan_battery">Exempter des limites de batterie</string>
     <string name="ramadan_imsakiye">Calendrier du Ramadan</string>
+    <string name="zakat_fitreAmount">Zakat al-fitr par personne (selon votre instance)</string>
+    <string name="zakat_fitreCustomNote">Le montant de la zakat al-fitr est annoncé chaque année par l\'instance religieuse de votre pays ; saisissez ce montant. Il reste sur ce téléphone.</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

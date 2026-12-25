@@ -4415,5 +4415,7 @@
     <string name="ramadan_exact">Разрешить точные будильники</string>
     <string name="ramadan_battery">Исключить из ограничений батареи</string>
     <string name="ramadan_imsakiye">Расписание Рамадана</string>
+    <string name="zakat_fitreAmount">Закят аль-фитр на человека (по данным вашего управления)</string>
+    <string name="zakat_fitreCustomNote">Размер закят аль-фитр ежегодно объявляет духовное управление вашей страны; введите эту сумму. Она остаётся только на этом телефоне.</string>
     <string name="app_name">Время и дата</string>
 </resources>

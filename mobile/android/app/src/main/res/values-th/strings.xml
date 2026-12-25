@@ -4415,5 +4415,7 @@
     <string name="ramadan_exact">อนุญาตการปลุกตรงเวลา</string>
     <string name="ramadan_battery">ยกเว้นจากการจำกัดแบตเตอรี่</string>
     <string name="ramadan_imsakiye">ตารางเวลารอมฎอน</string>
+    <string name="zakat_fitreAmount">ซะกาตฟิฏเราะฮ์ต่อคน (ตามที่หน่วยงานประกาศ)</string>
+    <string name="zakat_fitreCustomNote">หน่วยงานศาสนาในประเทศของคุณประกาศจำนวนซะกาตฟิฏเราะฮ์ทุกปี กรอกจำนวนนั้น ข้อมูลอยู่ในโทรศัพท์นี้เท่านั้น</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>
