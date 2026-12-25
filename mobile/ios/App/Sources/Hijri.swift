@@ -38,6 +38,25 @@ enum Hijri {
     }
     private static let diyanet = load("hijri")
     private static let kemenag = load("hijri-id")
+    /// Ümmü'l-Kura ay başları (26 Aralık 2026, Ramazan rakip analizi #5; Apple'ın islamicUmmAlQura takvimi), 1446–1454
+    private static let ummalqura: [Row] = {
+        var hc = Calendar(identifier: .islamicUmmAlQura)
+        hc.timeZone = TimeZone(identifier: "UTC")!
+        var g = Calendar(identifier: .gregorian)
+        g.timeZone = TimeZone(identifier: "UTC")!
+        var out: [Row] = []
+        func add(_ y: Int, _ m: Int) {
+            guard let d = hc.date(from: DateComponents(year: y, month: m, day: 1)) else { return }
+            let c = g.dateComponents([.year, .month, .day], from: d)
+            guard let gy = c.year, let gm = c.month, let gd = c.day else { return }
+            out.append((jdn(gy, gm, gd), y, m))
+        }
+        for y in 1446...1454 { for m in 1...12 { add(y, m) } }
+        add(1455, 1)
+        return out
+    }()
+    /// Suudi Arabistan, Yemen ve Körfez: otomatik seçimde Ümmü'l-Kura
+    private static let ummRegions: Set<String> = ["SA", "YE", "AE", "OM", "BH", "KW", "QA"]
 
     /// Ayarlar: uygulamada kendi kayıtları; widget'ta App Group (uygulama `publish` ile yazar); saat ve Mac/TV/Vision'da
     /// kendi kayıtları (ayar yok: otomatik, cihazın saat dilimiyle)
@@ -48,19 +67,24 @@ enum Hijri {
         return .standard
         #endif
     }
-    /// Ayardaki seçim: "auto", "diyanet", "kemenag"
+    /// Ayardaki seçim: "auto", "diyanet", "kemenag", "ummalqura"
     static var setting: String { store.string(forKey: calKey) ?? "auto" }
     /// Ay başı düzeltmesi (gün): −1, 0, +1
     static var offset: Int { max(-1, min(1, store.integer(forKey: offsetKey))) }
     /// Seçili yerin saat dilimi (otomatik seçim için; uygulama yer değişince yazar), yoksa cihazınki
     static var zone: String { store.string(forKey: zoneKey) ?? TimeZone.current.identifier }
     static var hasKemenag: Bool { !kemenag.isEmpty }
-    /// Kullanılan takvim: "diyanet" ya da "kemenag"
+    /// Kullanılan takvim: "diyanet", "kemenag" ya da "ummalqura"
     static var calendar: String {
         switch setting {
         case "kemenag": return hasKemenag ? "kemenag" : "diyanet"
+        case "ummalqura": return ummalqura.isEmpty ? "diyanet" : "ummalqura"
         case "diyanet": return "diyanet"
-        default: return hasKemenag && PrayerTimes.region(timeZone: zone) == "ID" ? "kemenag" : "diyanet"
+        default:
+            let r = PrayerTimes.region(timeZone: zone)
+            if hasKemenag && r == "ID" { return "kemenag" }
+            if !ummalqura.isEmpty && ummRegions.contains(r) { return "ummalqura" }
+            return "diyanet"
         }
     }
     /// Takvim ve düzeltme ("diyanet:0" varsayılan); önbellekler bununla yenilenir
@@ -78,7 +102,8 @@ enum Hijri {
 
     /// Kullanılan tablo: seçili takvim, ay başları düzeltme kadar kaydırılmış
     private static var table: [Row] {
-        let base = calendar == "kemenag" ? kemenag : diyanet
+        let cal = calendar
+        let base = cal == "kemenag" ? kemenag : (cal == "ummalqura" ? ummalqura : diyanet)
         let off = offset
         return off == 0 ? base : base.map { (start: $0.start + off, year: $0.year, month: $0.month) }
     }

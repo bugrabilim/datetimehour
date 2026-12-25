@@ -1029,6 +1029,10 @@ enum Fitre {
 
 struct ZakatView: View {
     @State private var fitrePeople = 1
+    @State private var fitreAmount = UserDefaults.standard.string(forKey: "zakat.fitreAmount") ?? ""
+    private var tlFitre: Bool {
+        ["tr", "az"].contains(AppLocale.code) || PrayerTimes.region(timeZone: PlaceModel.shared.place.zone.identifier) == "TR"
+    }
     @State private var std = Zakat.std
     @State private var texts: [String: String] = Zakat.load().mapValues { v in
         v == v.rounded() ? String(Int64(v)) : String(v)
@@ -1091,8 +1095,26 @@ struct ZakatView: View {
                     Text(T("zakat.fidyahText", i.year, Fitre.rupiah(i.fidyah)))
                 }
             }
-            // Fitre (rakip analizi #14): Diyanet'in açıkladığı kişi başı tutar (fitre.json, sitedeki src/data/fitre.json)
-            if std == "diyanet", let f = Fitre.info {
+            // Fitre (rakip analizi #14): Diyanet'in açıkladığı kişi başı tutar (fitre.json, sitedeki src/data/fitre.json);
+            // 26 Aralık 2026'dan beri yalnız Türkçe/Azerice arayüzde ya da yer Türkiye'deyken. Başka yerde tutar elle yazılır.
+            if std == "diyanet" && !tlFitre {
+                Section {
+                    TextField(L("zakat.fitreAmount"), text: $fitreAmount)
+                        .keyboardType(.decimalPad)
+                        .onChange(of: fitreAmount) { UserDefaults.standard.set(fitreAmount, forKey: "zakat.fitreAmount") }
+                    Stepper("\(L("zakat.fitrePeople")): \(fitrePeople)", value: $fitrePeople, in: 1...99)
+                    if let a = Double(fitreAmount.replacingOccurrences(of: ",", with: ".")) {
+                        LabeledContent(L("zakat.fitreTotal")) {
+                            Text(Zakat.format(a * Double(fitrePeople))).monospacedDigit().fontWeight(.bold).foregroundStyle(Theme.accent)
+                        }
+                    }
+                } header: {
+                    Text(L("zakat.fitreHeading"))
+                } footer: {
+                    Text(L("zakat.fitreCustomNote"))
+                }
+            }
+            if std == "diyanet", tlFitre, let f = Fitre.info {
                 Section {
                     Text(T("zakat.fitreText", f.year, f.amount, Fmt.day(f.date))).font(.subheadline)
                     Stepper("\(L("zakat.fitrePeople")): \(fitrePeople)", value: $fitrePeople, in: 1...99)

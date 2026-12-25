@@ -92,9 +92,13 @@ func countdownText(_ at: Date, now: Date) -> String {
     return T("client.daysLeft", days)
 }
 
-/// Yeni yıl, Ramazan, bayramlar, 23 Nisan, 19 Mayıs, 30 Ağustos, 29 Ekim: her birinin sıradaki tarihi
-func quickTargets(_ today: CalendarDay) -> [(String, CalendarDay)] {
-    let keys = ["newYear", "ramadanStart", "rb1", "kb1", "apr23", "may19", "aug30", "oct29"]
+/// Yeni yıl, Ramazan, bayramlar, 23 Nisan, 19 Mayıs, 30 Ağustos, 29 Ekim: her birinin sıradaki tarihi. 26 Aralık 2026
+/// (Ramazan rakip analizi, Türkiye'ye özel görünenler): Ramazan ve bayramlar yalnız Vakitler gösterilirken, Türkiye'nin milli
+/// günleri yalnız Türkçe arayüzde ya da yer Türkiye'deyken (Android'deki quickTargets ile aynı).
+@MainActor func quickTargets(_ today: CalendarDay) -> [(String, CalendarDay)] {
+    let religious = Onboarding.prayerShown
+    let turkey = AppLocale.code == "tr" || PrayerTimes.region(timeZone: PlaceModel.shared.place.zone.identifier) == "TR"
+    let keys = ["newYear"] + (religious ? ["ramadanStart", "rb1", "kb1"] : []) + (turkey ? ["apr23", "may19", "aug30", "oct29"] : [])
     let events = CalendarData.shared.allEvents
     var out: [(String, CalendarDay)] = []
     for key in keys {

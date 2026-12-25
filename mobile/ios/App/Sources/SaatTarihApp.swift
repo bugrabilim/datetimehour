@@ -50,6 +50,7 @@ struct SaatTarihApp: App {
                     await PrayerNotifier.reschedule()
                     await AlarmCenter.refreshSkips()
                     await PrayerAlarms.sync()
+                    await RamadanAlarms.sync()
                     await GeoAlarms.refresh()
                 }
                 // Aralık antrenmanı sürüyorsa sesli duyurular (uygulama yeniden açılmış olabilir)

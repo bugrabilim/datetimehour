@@ -124,7 +124,7 @@ enum PrayerNotifier {
                 guard mine == generation else { return }
             }
             planned += alerts.map { a in
-                let name = a.prayer.localizedName
+                let name = a.prayer.ramadanName(at: a.prayerAt, zone: place.zone)
                 let lead = settings.lead(a.prayer)
                 return PlannedNotification(
                     id: "prayer-\(Int(a.prayerAt.timeIntervalSince1970))-\(a.prayer.rawValue)", fireAt: a.fireAt,

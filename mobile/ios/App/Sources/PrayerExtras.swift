@@ -13,13 +13,41 @@ import WidgetKit
 
 // MARK: - Hesap yöntemi
 
+/// Vakitlerin dakika düzeltmesi (26 Aralık 2026, Ramazan rakip analizi #3: "camim farklı okuyor"): imsak, güneş, öğle,
+/// ikindi, akşam, yatsı için −30…+30 dk; `prayer.adjust` = "f,s,d,a,m,i". Android'deki PrayerAdjust ile aynı anahtar.
+/// Widget'lar App Group'tan okur (`PrayerMethod.publish`).
+enum PrayerAdjust {
+    static let key = "prayer.adjust"
+    static let maxMinutes = 30
+    static let order: [Prayer] = [.fajr, .sunrise, .dhuhr, .asr, .maghrib, .isha]
+    static func values(_ d: UserDefaults = .standard) -> [Int] {
+        let parts = (d.string(forKey: key) ?? "").split(separator: ",").map { Int($0.trimmingCharacters(in: .whitespaces)) ?? 0 }
+        return (0..<6).map { i in max(-maxMinutes, min(maxMinutes, i < parts.count ? parts[i] : 0)) }
+    }
+    static func get(_ p: Prayer) -> Int { values()[order.firstIndex(of: p) ?? 0] }
+    static func set(_ p: Prayer, _ v: Int) {
+        var a = values()
+        a[order.firstIndex(of: p) ?? 0] = max(-maxMinutes, min(maxMinutes, v))
+        if a.allSatisfy({ $0 == 0 }) { UserDefaults.standard.removeObject(forKey: key) }
+        else { UserDefaults.standard.set(a.map(String.init).joined(separator: ","), forKey: key) }
+        PrayerMethod.publish()
+    }
+    static func reset() { UserDefaults.standard.removeObject(forKey: key); PrayerMethod.publish() }
+    static func adjustments(_ d: UserDefaults = .standard) -> PrayerTimes.Adjustments? {
+        let a = values(d)
+        guard a.contains(where: { $0 != 0 }) else { return nil }
+        return PrayerTimes.Adjustments(fajr: Double(a[0]), sunrise: Double(a[1]), dhuhr: Double(a[2]),
+                                       asr: Double(a[3]), maghrib: Double(a[4]), isha: Double(a[5]))
+    }
+}
+
 enum PrayerMethod {
     static let methodKey = "prayer.method"
     static let hanafiKey = "prayer.hanafi"
     /// Kullanıcı yöntem seçti mi (seçmediyse yerin saat dilimine göre varsayılan; 10 Kasım 2026, sitedeki defaultMethod)
     static var chosen: Bool { UserDefaults.standard.object(forKey: methodKey) != nil }
     static func regionDefault(_ p: AppPlace) -> (id: String, hanafi: Bool) {
-        PrayerTimes.defaultMethod(timeZone: p.zone.identifier, latitude: p.lat, longitude: p.lon)
+        PrayerTimes.defaultMethod(timeZone: p.zone.identifier, latitude: p.lat, longitude: p.lon, lang: AppLocale.code)
     }
     static func id(for p: AppPlace) -> String {
         chosen ? (UserDefaults.standard.string(forKey: methodKey) ?? "diyanet") : regionDefault(p).id
@@ -27,7 +55,10 @@ enum PrayerMethod {
     static func hanafi(for p: AppPlace) -> Bool {
         chosen ? UserDefaults.standard.bool(forKey: hanafiKey) : regionDefault(p).hanafi
     }
-    static func parameters(for p: AppPlace) -> PrayerTimes.Parameters { .method(id(for: p), hanafi: hanafi(for: p)) }
+    /// Yöntem, ikindi ve kullanıcının dakika düzeltmesi; Ramazan yatsısı günlük (`AppPlace.schedule`)
+    static func parameters(for p: AppPlace) -> PrayerTimes.Parameters {
+        PrayerTimes.Parameters.method(id(for: p), hanafi: hanafi(for: p)).forDay(ramadan: false, user: PrayerAdjust.adjustments())
+    }
     /// Yöntem bölgeden mi geldi (Diyanet dışı bir varsayılan)
     static func fromRegion(_ p: AppPlace) -> Bool {
         guard !chosen else { return false }
@@ -58,6 +89,9 @@ enum PrayerMethod {
             g.removeObject(forKey: methodKey)
             g.removeObject(forKey: hanafiKey)
         }
+        if let a = UserDefaults.standard.string(forKey: PrayerAdjust.key) { g.set(a, forKey: PrayerAdjust.key) }
+        else { g.removeObject(forKey: PrayerAdjust.key) }
+        g.set(AppLocale.code, forKey: "app.lang")
     }
 }
 
@@ -92,10 +126,12 @@ struct PrayerMethodView: View {
                     Text(L("prayer.method.appNote"))
                 }
             }
+            // Dakika düzeltmesi (26 Aralık 2026, Ramazan rakip analizi #3)
+            PrayerAdjustSection { refresh() }
             // Hicri takvim: Diyanet, Endonezya (Kemenag) ya da yere göre; ay başı ±1 gün (10 Kasım 2026)
             Section {
                 Picker(L("hijriCal.title"), selection: $hijriCal) {
-                    ForEach(["auto", "diyanet", "kemenag"], id: \.self) { Text(L("hijriCal.\($0)")).tag($0) }
+                    ForEach(["auto", "diyanet", "kemenag", "ummalqura"], id: \.self) { Text(L("hijriCal.\($0)")).tag($0) }
                 }
                 .pickerStyle(.inline)
                 .labelsHidden()
@@ -147,6 +183,33 @@ struct PrayerMethodView: View {
             await PrayerAlarms.sync()
             LiveActivities.sync()
         }
+    }
+}
+
+/// Vakitlerin dakika düzeltmesi: her vakit için adımlayıcı (±30 dk), "Sıfırla"
+struct PrayerAdjustSection: View {
+    var onChange: () -> Void
+    @State private var values = PrayerAdjust.values()
+
+    var body: some View {
+        Section {
+            ForEach(Array(PrayerAdjust.order.enumerated()), id: \.offset) { i, p in
+                Stepper(value: Binding(get: { values[i] }, set: { v in
+                    PrayerAdjust.set(p, v); values = PrayerAdjust.values(); onChange()
+                }), in: -PrayerAdjust.maxMinutes...PrayerAdjust.maxMinutes) {
+                    HStack {
+                        Text(p.localizedName)
+                        Spacer()
+                        Text((values[i] > 0 ? "+" : "") + T("prayer.adjust.min", values[i]))
+                            .monospacedDigit()
+                            .foregroundStyle(values[i] == 0 ? Theme.muted : Theme.ink)
+                    }
+                }
+            }
+            if values.contains(where: { $0 != 0 }) {
+                Button(L("prayer.adjust.reset")) { PrayerAdjust.reset(); values = PrayerAdjust.values(); onChange() }
+            }
+        } header: { Text(L("prayer.adjust.title")) } footer: { Text(L("prayer.adjust.note")) }
     }
 }
 

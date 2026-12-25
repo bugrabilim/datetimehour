@@ -71,16 +71,22 @@ final class OneShotLocation: NSObject, CLLocationManagerDelegate {
 enum SharedPrayerMethod {
     static func parameters(latitude: Double, longitude: Double, timeZone: TimeZone) -> PrayerTimes.Parameters {
         let g = UserDefaults(suiteName: "group.tr.bumba.time")
+        // Kullanıcının dakika düzeltmesi (26 Aralık 2026; uygulama App Group'a yazar): "f,s,d,a,m,i"
+        let parts = (g?.string(forKey: "prayer.adjust") ?? "").split(separator: ",").compactMap { Double($0) }
+        let user = parts.count == 6 ? PrayerTimes.Adjustments(fajr: parts[0], sunrise: parts[1], dhuhr: parts[2],
+                                                               asr: parts[3], maghrib: parts[4], isha: parts[5]) : nil
         if let id = g?.string(forKey: "prayer.method") {
-            return .method(id, hanafi: g?.bool(forKey: "prayer.hanafi") ?? false)
+            return PrayerTimes.Parameters.method(id, hanafi: g?.bool(forKey: "prayer.hanafi") ?? false).forDay(ramadan: false, user: user)
         }
-        let d = PrayerTimes.defaultMethod(timeZone: timeZone.identifier, latitude: latitude, longitude: longitude)
-        return .method(d.id, hanafi: d.hanafi)
+        let lang = g?.string(forKey: "app.lang") ?? String((Bundle.main.preferredLocalizations.first ?? "en").prefix(2))
+        let d = PrayerTimes.defaultMethod(timeZone: timeZone.identifier, latitude: latitude, longitude: longitude, lang: lang)
+        return PrayerTimes.Parameters.method(d.id, hanafi: d.hanafi).forDay(ramadan: false, user: user)
     }
 
     static func schedule(latitude: Double, longitude: Double, timeZone: TimeZone) -> PrayerSchedule {
         PrayerSchedule(latitude: latitude, longitude: longitude, timeZone: timeZone,
-                       parameters: parameters(latitude: latitude, longitude: longitude, timeZone: timeZone))
+                       parameters: parameters(latitude: latitude, longitude: longitude, timeZone: timeZone),
+                       isRamadan: { y, m, d in Hijri.date(year: y, month: m, day: d)?.month == 9 })
     }
 }
 

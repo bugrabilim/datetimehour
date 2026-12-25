@@ -19,7 +19,7 @@ struct PrayerTab: View {
                 ScrollView {
                     VStack(spacing: 24) {
                         // Bugünün vakitleri Yatsı'ya kadar kaydırmadan görünsün (16 Kasım 2026, sahibin isteği): panel sıkı
-                        PrayerPanel(now: context.date, place: place)
+                        PrayerPanel(now: context.date, place: place) { route = .imsakiye }
                             // Yer değişince ya da vakit girince kilit ekranındaki sayaç ileri taşınır
                             .onChange(of: place.name) { LiveActivities.sync() }
                             .onChange(of: place.schedule.next(after: context.date)?.at) { LiveActivities.sync() }
@@ -71,6 +71,7 @@ struct PrayerTab: View {
 struct PrayerPanel: View {
     let now: Date
     let place: AppPlace
+    var openImsakiye: () -> Void = {}
     @State private var trackVersion = 0
     @AppStorage(TrackX.inlineKey) private var inline = true
 
@@ -92,6 +93,8 @@ struct PrayerPanel: View {
             if let next {
                 SkyCountdown(entries: schedule.entries(on: now), next: next, now: now)
             }
+            // Ramazan kartı (26 Aralık 2026): yalnız Şaban'ın son haftası, Ramazan ve bayramın ilk günü
+            RamadanCard(place: place, now: now, openImsakiye: openImsakiye)
 
             VStack(spacing: 0) {
                 SectionTitle(text: String(localized: "prayer.today"))
@@ -455,7 +458,7 @@ struct ImsakiyeView: View {
     }
 }
 
-/// İmsakiye görseli: başlık, il, gün gün imsak ve iftar, imza
+/// İmsakiye görseli: başlık, il, hesap yöntemi, gün gün altı vakit, imza
 struct ImsakiyeCard: View {
     let place: AppPlace
     let ramadan: CalendarData.Ramadan
@@ -472,27 +475,42 @@ struct ImsakiyeCard: View {
             Text(place.name)
                 .font(.headline)
                 .foregroundStyle(Theme.accent)
-            Grid(horizontalSpacing: 10, verticalSpacing: 0) {
+            // Hesap yöntemi (26 Aralık 2026: paylaşılan görselde hangi takvimle hesaplandığı yazar; Android ve siteyle aynı)
+            Text(PrayerMethod.label(place))
+                .font(.caption)
+                .foregroundStyle(Theme.muted)
+            // Altı vakit (Android ve sitedeki imsakiyeyle aynı sütunlar; akşam sütunu "İftar")
+            Grid(horizontalSpacing: 6, verticalSpacing: 0) {
                 GridRow {
                     Text(L("prayer.colDay")).gridColumnAlignment(.leading)
                     Text("").gridColumnAlignment(.leading)
                     Text(place.extraRows(on: Date()) != nil ? L("prayer.method.rowImsak") : Prayer.fajr.localizedName)
+                    Text(Prayer.sunrise.localizedName)
+                    Text(Prayer.dhuhr.localizedName)
+                    Text(Prayer.asr.localizedName)
                     Text(L("imsakiye.iftar"))
+                    Text(Prayer.isha.localizedName)
                 }
-                .font(.caption.weight(.semibold))
+                .font(.caption2.weight(.semibold))
                 .foregroundStyle(Theme.muted)
+                .lineLimit(1).minimumScaleFactor(0.7)
                 .padding(.vertical, 6)
                 ForEach(Array(ramadan.days.enumerated()), id: \.offset) { i, d in
                     let entries = schedule.entries(on: d.noon(in: place.zone))
+                    let t: (Prayer) -> String = { p in entries.first { $0.prayer == p }.map { place.hm($0.at) } ?? "–" }
                     GridRow {
                         Text(T("imsakiye.day", i + 1))
                         Text(Fmt.dayMonth(d.noon(in: place.zone), tz: place.zone) + " " + L("calendar.weekdaysShort.\(d.weekday)"))
-                        Text(place.extraRows(on: d.noon(in: place.zone))?.imsak.map { place.hm($0) }
-                             ?? entries.first { $0.prayer == .fajr }.map { place.hm($0.at) } ?? "–")
-                        Text(entries.first { $0.prayer == .maghrib }.map { place.hm($0.at) } ?? "–")
+                        Text(place.extraRows(on: d.noon(in: place.zone))?.imsak.map { place.hm($0) } ?? t(.fajr))
+                        Text(t(.sunrise))
+                        Text(t(.dhuhr))
+                        Text(t(.asr))
+                        Text(t(.maghrib)).fontWeight(.semibold)
+                        Text(t(.isha))
                     }
-                    .font(.footnote.weight(d == today ? .bold : .regular).monospacedDigit())
-                    .padding(.vertical, 4)
+                    .font(.caption2.weight(d == today ? .bold : .regular).monospacedDigit())
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                    .padding(.vertical, 3)
                     .background(d == today ? Theme.accentSoft : (i % 2 == 0 ? Theme.surface2.opacity(0.6) : .clear))
                 }
             }

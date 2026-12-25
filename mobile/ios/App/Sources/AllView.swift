@@ -70,7 +70,10 @@ enum AllPrefs {
         AllEntry(id: "world", titleKey: "tab.world", icon: "globe.europe.africa", cat: .sky, feature: .world, tab: .world),
         AllEntry(id: "seasons", titleKey: "tab.seasons", icon: "leaf", cat: .sky, feature: .seasons, tab: .seasons,
                  words: ["moon.calendarLink", "sky.h1", "sunpath.title", "photoApp.title"]),
-        AllEntry(id: "prayer", titleKey: "tab.prayer", icon: "moon.stars", cat: .faith, feature: .prayer, tab: .prayer),
+        // Ramazan sözcükleri (26 Aralık 2026): imsakiye, iftar, sahur, hatim, son on gece Vakitler'deki Ramazan kartında
+        AllEntry(id: "prayer", titleKey: "tab.prayer", icon: "moon.stars", cat: .faith, feature: .prayer, tab: .prayer,
+                 words: ["ramadan.imsakiye", "live.iftar", "live.sahur", "ramadan.sahurAlarm", "ramadan.lastTen", "ramadan.hatim",
+                         "ramadan.tarawih", "prayer.adjust.title", "prayer.method.app"]),
         AllEntry(id: "qibla", titleKey: "qibla.title", icon: "location.north.line", cat: .faith, feature: .prayer, route: .qibla),
         AllEntry(id: "quran", titleKey: "quran.title", icon: "book", cat: .faith, feature: .prayer, route: .quran),
         AllEntry(id: "zikir", titleKey: "zikir.title", icon: "hand.tap", cat: .faith, feature: .prayer, route: .zikir),

@@ -17,7 +17,11 @@ struct AppPlace: Equatable {
     var isAuto: Bool { id == Self.autoID }
     /// Konum değişince yeniden yükleme için (hava durumu)
     var key: String { String(format: "%.2f,%.2f", lat, lon) }
-    var schedule: PrayerSchedule { PrayerSchedule(latitude: lat, longitude: lon, timeZone: zone, parameters: PrayerMethod.parameters(for: self)) }
+    /// Vakitler: yöntem, ikindi, dakika düzeltmesi; Ümmü'l-Kura'da Ramazan günleri yatsı 120 dk (uygulamanın hicri takvimi)
+    var schedule: PrayerSchedule {
+        PrayerSchedule(latitude: lat, longitude: lon, timeZone: zone, parameters: PrayerMethod.parameters(for: self),
+                       isRamadan: { y, m, d in Hijri.date(year: y, month: m, day: d)?.month == 9 })
+    }
 
     /// Yöntemin ek satırları (Kemenag: ihtiyat imsakı ve duha) an olarak; diğer yöntemlerde nil
     func extraRows(on date: Date) -> (imsak: Date?, duha: Date?)? {
@@ -288,7 +292,7 @@ final class PlaceModel {
         guard new != place else { return }
         place = new
         Hijri.publish(zone: new.zone)
-        Task { await PrayerNotifier.reschedule(); await PrayerAlarms.sync() }
+        Task { await PrayerNotifier.reschedule(); await PrayerAlarms.sync(); await RamadanAlarms.sync() }
         WidgetCenter.shared.reloadAllTimelines()
         // Apple Watch "iPhone'daki yer" ve kilit ekranındaki sıradaki vakit
         WatchSync.shared.send(new)
