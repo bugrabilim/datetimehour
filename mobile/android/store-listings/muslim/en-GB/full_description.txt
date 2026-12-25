@@ -22,14 +22,13 @@ Calendar and weather
 • Add any of 22 more calendars if you like: Chinese, Jewish, Hindu, Persian, Christian and more
 • Hourly and 14-day forecast, air quality, and a screen that changes with the weather
 
-Alarm, sleep and focus
+Alarm and sleep
 • Alarms that ring even in silent mode, with wake-up tasks such as math, shaking, squats or reading aloud
 • Sleep plan, sleep sounds, smart alarm
-• Pomodoro, study timer, app blocking while you focus
 
 Tools
-• Timer, stopwatch, interval training, chess clock, metronome, talking clock
-• World clocks with a spinning globe, meeting planner, time and date calculators
+• Timer and countdowns, stopwatch, interval training, chess clock
+• World clocks with a spinning globe, meeting planner
 • Seasons, Moon calendar, eclipses, the night sky, golden hour for photography
 • Greeting cards for birthdays, holidays and more
 

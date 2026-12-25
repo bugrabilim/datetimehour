@@ -72,22 +72,17 @@ one() { # sayfa dil-sürümü saat-dilimi önek sıra ad
     imsakiye) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -openScreen imsakiye ;;
     takvim) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -startTab 2 ;;
     planlayici) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -openScreen planner ;;
-    panchang) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -openScreen panchang ;;
-    takvimler)
-      if [ "$page" = panchang ]; then shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -startTab 2 -cal.extra hindu -cal.hidden religious
-      else shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -startTab 2 -cal.extra "chinese,jewish,hindu,christian" -cal.hidden religious; fi ;;
-    kopru) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -openScreen bridge ;;
+    takvimler) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -startTab 2 -cal.extra "chinese,jewish,hindu,christian" -cal.hidden religious ;;
     *) echo "bilinmeyen çekim: $key" >&2; exit 1 ;;
   esac
 }
 
-# Satırlar: sayfa dil-sürümü saat-dilimi ad1,ad2,… (köprü tatil yalnız Türkçede: Türkiye'nin tatilleri)
+# Satırlar: sayfa dil-sürümü saat-dilimi ad1,ad2,…
 PLAN=$(python3 -c '
 import json, sys
 for p in json.load(open(sys.argv[1]))["pages"]:
     for loc in p["locales"]:
-        shots = [s for s in p["shots"] if s != "kopru" or loc == "tr"]
-        print(p["id"], loc, p.get("tz", "Europe/Istanbul"), ",".join(shots))' "$PAGES")
+        print(p["id"], loc, p.get("tz", "Europe/Istanbul"), ",".join(p["shots"]))' "$PAGES")
 
 run() { # önek (iPhone: "", iPad: "ipad-")
   echo "$PLAN" | while read -r page loc tz shots; do

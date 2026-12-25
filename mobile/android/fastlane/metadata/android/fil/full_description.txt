@@ -16,14 +16,13 @@ Kalendaryo at panahon
 • Kung gusto mo, 22 pang kalendaryo: Tsino, Kristiyano, Hudyo, Hindu at iba pa
 • Oras-oras at 14-araw na forecast, kalidad ng hangin at screen na nagbabago ayon sa panahon
 
-Alarm, tulog at focus
+Alarm at tulog
 • Alarm na tumutunog kahit naka-silent, may gawain para patayin: math, pag-alog, squat o pagbasa nang malakas
 • Plano sa pagtulog, tunog pampatulog, smart alarm
-• Pomodoro, timer sa pag-aaral, pag-block ng app habang nagfo-focus
 
 Mga tool
-• Timer, stopwatch, interval training, chess clock, metronome, nagsasalitang orasan
-• World clock na may umiikot na globo, meeting planner, calculator ng oras at petsa
+• Timer at countdown, stopwatch, interval training, chess clock
+• World clock na may umiikot na globo, meeting planner
 • Mga panahon ng taon, kalendaryo ng Buwan, eklipse, kalangitan sa gabi, golden hour para sa litrato
 • Mga greeting card para sa kaarawan, Bagong Taon at iba pa
 

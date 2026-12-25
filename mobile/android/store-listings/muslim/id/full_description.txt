@@ -19,18 +19,17 @@ Jam dan widget
 
 Kalender dan cuaca
 • Libur nasional dan cuti bersama Indonesia, serta libur resmi 32 negara, berdampingan dengan kalender di ponsel Anda
-• Kalender Hijriah versi Kemenag dan pengonversi tanggal
+• Kalender Hijriah versi Kemenag
 • Jika mau, 22 kalender lagi: Tionghoa, Jawa, Hindu, Buddha, dan lainnya
 • Prakiraan per jam dan 14 hari, kualitas udara, layar yang berubah mengikuti cuaca
 
-Alarm, tidur, dan fokus
+Alarm dan tidur
 • Alarm yang tetap berbunyi dalam mode senyap, dengan tugas mematikan seperti hitungan, guncangan, jongkok, atau membaca keras
 • Rencana tidur, suara tidur, alarm pintar
-• Pomodoro, penghitung belajar, pemblokiran aplikasi saat fokus
 
 Alat
-• Timer, stopwatch, latihan interval, jam catur, metronom, jam berbicara
-• Jam dunia dengan bola dunia berputar, perencana rapat, kalkulator waktu dan tanggal
+• Timer dan hitung mundur, stopwatch, latihan interval, jam catur
+• Jam dunia dengan bola dunia berputar, perencana rapat
 • Musim, kalender Bulan, gerhana, langit malam, golden hour untuk fotografi
 • Kartu ucapan untuk Jumat, Ramadan, Lebaran, dan ulang tahun
 

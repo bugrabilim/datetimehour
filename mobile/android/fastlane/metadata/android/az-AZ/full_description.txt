@@ -13,7 +13,7 @@ Saat və vidjetlər
 
 Təqvim və hava
 • 32 ölkənin rəsmi bayramları, telefonunuzdakı təqvimlərlə yanaşı
-• Hicri təqvim və tarix çevirici
+• Hicri təqvim
 • İstəsəniz daha 22 təqvim: Çin, İran (Novruz), hindu və digərləri
 • Saatlıq və 14 günlük proqnoz, havanın keyfiyyəti, havaya görə dəyişən ekran
 
@@ -23,14 +23,13 @@ Namaz vaxtları və ibadət
 • Qiblə kompası, yaxınlıqdakı məscidlər və Kəbədən canlı yayım
 • Ərəbcə Quran, dualar, Əsmaül-Hüsna, zikr sayğacı, namaz və oruc qeydi, zəkat hesablaması
 
-Zəngli saat, yuxu və diqqət
+Zəngli saat və yuxu
 • Səssiz rejimdə də çalan zəngli saat, söndürmə tapşırıqları ilə: riyaziyyat, silkələmə, oturub-durma və ya ucadan oxuma
 • Yuxu planı, yuxu səsləri, ağıllı zəngli saat
-• Pomodoro, dərs taymeri, diqqət zamanı tətbiq bloklama
 
 Alətlər
-• Taymer, saniyəölçən, interval məşqi, şahmat saatı, metronom, danışan saat
-• Fırlanan qlobusla dünya saatları, görüş planlayıcısı, vaxt və tarix hesablayıcısı
+• Taymer və geri sayım, saniyəölçən, interval məşqi, şahmat saatı
+• Fırlanan qlobusla dünya saatları, görüş planlayıcısı
 • Fəsillər, Ay təqvimi, tutulmalar, gecə səması, foto üçün qızıl saat
 • Cümə, Ramazan, bayram və ad günü üçün təbrik kartları
 

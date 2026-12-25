@@ -1,1 +1,1 @@
-vakit,imsakiye,iftar,kuran,zikirmatik,cami,dua,hicri,tatil,dünya,kronometre,uyku,widget,pomodoro
+vakit,imsakiye,iftar,kuran,zikirmatik,cami,dua,hicri,tatil,dünya,kronometre,uyku,widget,satranç

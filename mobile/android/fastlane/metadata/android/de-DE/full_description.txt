@@ -16,14 +16,13 @@ Kalender und Wetter
 • Auf Wunsch 22 weitere Kalender: chinesisch, jüdisch, hinduistisch, persisch, christlich und mehr
 • Stündliche und 14-Tage-Vorhersage, Luftqualität und ein Bildschirm, der sich mit dem Wetter ändert
 
-Wecker, Schlaf und Fokus
+Wecker und Schlaf
 • Wecker, die auch im Lautlos-Modus klingeln, mit Weckaufgaben wie Rechnen, Schütteln, Kniebeugen oder Vorlesen
 • Schlafplan, Schlafklänge, intelligenter Wecker
-• Pomodoro, Lerntimer, App-Sperre während der Konzentration
 
 Werkzeuge
-• Timer, Stoppuhr, Intervalltraining, Schachuhr, Metronom, sprechende Uhr
-• Weltuhren mit drehendem Globus, Meeting-Planer, Zeit- und Datumsrechner
+• Timer und Countdowns, Stoppuhr, Intervalltraining, Schachuhr
+• Weltuhren mit drehendem Globus, Meeting-Planer
 • Jahreszeiten, Mondkalender, Finsternisse, Nachthimmel, goldene Stunde für Fotos
 • Grußkarten zum Geburtstag, zu Neujahr und mehr
 

@@ -8,7 +8,6 @@ Yang baru di 1.1
 • 22 kalender tambahan dan libur resmi 32 negara
 • 25 muka analog, mode malam, dan layar yang berubah mengikuti cuaca
 • Rencana tidur, alarm pintar, dan tugas mematikan alarm
-• Pomodoro, penghitung belajar, dan pemblokiran aplikasi saat fokus
-• Jam catur, metronom, jam berbicara, golden hour, dan banyak alat lain
+• Jam catur, golden hour, dan alat lainnya
 • Akun gratis opsional: lingkaran zikir dan khatam, grup bersama
 • Dukungan iPad dan 19 bahasa

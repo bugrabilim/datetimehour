@@ -6,8 +6,7 @@ Novedades de la 1.1
 • 22 calendarios más y festivos de 32 países
 • 25 esferas analógicas, modo noche y una pantalla que cambia con el tiempo
 • Plan de sueño, alarma inteligente y tareas para apagar la alarma
-• Pomodoro, temporizador de estudio y bloqueo de apps al concentrarse
-• Reloj de ajedrez, metrónomo, reloj parlante, hora dorada y muchas herramientas más
+• Reloj de ajedrez, hora dorada y más herramientas
 • Brújula de la qibla, mezquitas cercanas, el Corán, súplicas, los 99 nombres, contador de tasbih, registro de oración y ayuno
 • Cuenta gratuita opcional: grupos compartidos y sincronización entre dispositivos
 • Compatible con iPad y 19 idiomas

@@ -1,1 +1,1 @@
-bedside,nightstand,countdown,zone,pomodoro,metronome,chess,hijri,sunrise,eclipse,focus,prayer,qibla
+bedside,nightstand,countdown,zone,stopwatch,ramadan,chess,hijri,sunrise,eclipse,prayer,qibla

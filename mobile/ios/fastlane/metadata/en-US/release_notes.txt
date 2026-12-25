@@ -6,8 +6,7 @@ What's new in 1.1
 • 22 more calendars and public holidays for 32 countries
 • 25 analog dials, night mode and a screen that changes with the weather
 • Sleep plan, smart alarm and wake-up tasks
-• Pomodoro, study timer and app blocking while you focus
-• Chess clock, metronome, talking clock, golden hour and many more tools
+• Chess clock, golden hour and more tools
 • Qibla compass, nearby mosques, the Quran, duas, the 99 Names, tasbih counter, prayer and fasting tracker
 • Optional free account: shared groups and sync across devices
 • iPad support and 19 languages

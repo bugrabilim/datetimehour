@@ -1,1 +1,1 @@
-world,timer,stopwatch,sleep,moon,nightstand,holidays,countdown,zone,pomodoro,prayer,qibla,ramadan
+world,timer,stopwatch,sleep,moon,nightstand,holidays,countdown,zone,chess,prayer,qibla,ramadan

@@ -1,1 +1,1 @@
-alarm,clock,widget,timer,stopwatch,world,weather,calendar,sleep,moon,pomodoro,namaz,qibla,ramzan
+alarm,clock,widget,timer,stopwatch,world,weather,calendar,sleep,moon,chess,namaz,qibla,ramzan

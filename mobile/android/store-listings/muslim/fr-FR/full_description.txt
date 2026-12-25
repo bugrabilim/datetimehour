@@ -22,14 +22,13 @@ Calendrier et météo
 • Si vous le souhaitez, 22 autres calendriers : chinois, juif, hindou, persan, chrétien et plus
 • Prévisions heure par heure et sur 14 jours, qualité de l'air, écran qui change avec la météo
 
-Réveil, sommeil et concentration
+Réveil et sommeil
 • Réveils qui sonnent même en mode silencieux, avec des tâches pour les arrêter : calcul, secousses, squats ou lecture à voix haute
 • Plan de sommeil, sons pour dormir, réveil intelligent
-• Pomodoro, minuteur d'étude, blocage d'apps pendant la concentration
 
 Outils
-• Minuteur, chronomètre, entraînement fractionné, pendule d'échecs, métronome, horloge parlante
-• Horloges du monde avec globe en rotation, planificateur de réunions, calculateurs d'heures et de dates
+• Minuteur et comptes à rebours, chronomètre, entraînement fractionné, pendule d'échecs
+• Horloges du monde avec globe en rotation, planificateur de réunions
 • Saisons, calendrier lunaire, éclipses, ciel nocturne, heure dorée pour la photo
 • Cartes de vœux pour les anniversaires, le Nouvel An et plus
 

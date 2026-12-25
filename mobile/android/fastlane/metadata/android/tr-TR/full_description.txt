@@ -13,7 +13,7 @@ Saat ve wıdget'lar
 
 Takvim ve hava
 • Resmî tatiller, arifeler, dini ve özel günler; telefonunuzdaki takvimlerle bir arada
-• Hicri takvim ve çevirici, köprü tatil planlayıcı, 32 ülkenin resmî tatilleri
+• Hicri takvim ve 32 ülkenin resmî tatilleri
 • İsterseniz 22 takvim daha: Çin, Yahudi, Hindu, Fars ve diğerleri
 • Saatlik ve 14 günlük tahmin, hava kalitesi, havaya göre canlanan ekran
 
@@ -23,14 +23,13 @@ Namaz vakitleri ve ibadet
 • Kıble pusulası ve yakındaki camiler, Kâbe'den canlı yayın
 • Kur'an-ı Kerim (Arapça), dualar, Esmaü'l-Hüsna, zikirmatik, namaz ve oruç takibi, zekât hesabı
 
-Alarm, uyku ve odak
+Alarm ve uyku
 • Telefon sessizdeyken de çalan alarm; matematik, sallama, çömelme, sesli okuma gibi kapatma görevleri
 • Uyku planı, uyku sesleri, akıllı alarm
-• Pomodoro, ders çalışma sayacı, odak sırasında uygulama engelleme
 
 Araçlar
-• Zamanlayıcı, kronometre, aralık antrenmanı, satranç saati, metronom, konuşan saat
-• Dönen dünyayla dünya saatleri, toplantı planlayıcı, saat ve tarih hesaplama
+• Zamanlayıcı ve geri sayım, kronometre, aralık antrenmanı, satranç saati
+• Dönen dünyayla dünya saatleri, toplantı planlayıcı
 • Mevsimler, Ay takvimi, tutulmalar, gece gökyüzü, fotoğraf için altın saat
 • Doğum günü, yılbaşı, Cuma, Ramazan, bayram ve kandiller için tebrik kartları
 

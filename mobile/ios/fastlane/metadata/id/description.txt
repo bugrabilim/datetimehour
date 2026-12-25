@@ -13,7 +13,7 @@ JAM DAN WIDGET
 
 KALENDER DAN CUACA
 • Libur nasional dan cuti bersama Indonesia, serta libur resmi 32 negara, berdampingan dengan kalender di ponsel Anda
-• Kalender Hijriah versi Kemenag dan pengonversi tanggal
+• Kalender Hijriah versi Kemenag
 • Jika mau, 22 kalender lagi: Tionghoa, Jawa, Hindu, Buddha, dan lainnya
 • Prakiraan per jam dan 10 hari, kualitas udara, layar yang berubah mengikuti cuaca
 
@@ -23,14 +23,13 @@ JADWAL SHOLAT DAN IBADAH
 • Kompas kiblat, masjid terdekat, Rashdul Qiblat, dan siaran langsung dari Ka'bah
 • Al-Qur'an, doa, Asmaul Husna, tasbih, pencatat sholat dan puasa, kalkulator zakat
 
-ALARM, TIDUR, DAN FOKUS
+ALARM DAN TIDUR
 • Alarm yang tetap berbunyi dalam mode senyap, dengan tugas mematikan seperti hitungan, guncangan, jongkok, atau membaca keras
 • Rencana tidur, suara tidur, alarm pintar
-• Pomodoro, penghitung belajar, pemblokiran aplikasi saat fokus
 
 ALAT
-• Timer, stopwatch, latihan interval, jam catur, metronom, jam berbicara
-• Jam dunia dengan bola dunia berputar, perencana rapat, kalkulator waktu dan tanggal
+• Timer dan hitung mundur, stopwatch, latihan interval, jam catur
+• Jam dunia dengan bola dunia berputar, perencana rapat
 • Musim, kalender Bulan, gerhana, langit malam, golden hour untuk fotografi
 • Kartu ucapan untuk Jumat, Ramadan, Lebaran, ulang tahun, dan tahun baru
 

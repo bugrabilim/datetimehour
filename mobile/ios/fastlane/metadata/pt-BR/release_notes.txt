@@ -6,8 +6,7 @@ Novidades da 1.1
 • Mais 22 calendários e feriados de 32 países
 • 25 mostradores analógicos, modo noturno e uma tela que muda com o clima
 • Plano de sono, alarme inteligente e tarefas para desligar o alarme
-• Pomodoro, cronômetro de estudo e bloqueio de apps durante o foco
-• Relógio de xadrez, metrônomo, relógio falante, hora dourada e muitas outras ferramentas
+• Relógio de xadrez, hora dourada e outras ferramentas
 • Bússola da qibla, mesquitas próximas, o Alcorão, súplicas, os 99 nomes, contador de tasbih, registro de oração e jejum
 • Conta grátis opcional: grupos compartilhados e sincronização entre aparelhos
 • Suporte ao iPad e 19 idiomas

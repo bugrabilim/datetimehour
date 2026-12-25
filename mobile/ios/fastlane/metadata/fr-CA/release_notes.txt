@@ -6,8 +6,7 @@ Nouveautés de la 1.1
 • 22 calendriers de plus et les jours fériés de 32 pays
 • 25 cadrans analogiques, mode nuit et écran qui change avec la météo
 • Plan de sommeil, réveil intelligent et tâches pour arrêter le réveil
-• Pomodoro, minuteur d'étude et blocage d'apps pendant la concentration
-• Pendule d'échecs, métronome, horloge parlante, heure dorée et bien d'autres outils
+• Pendule d'échecs, heure dorée et d'autres outils
 • Boussole de la qibla, mosquées proches, le Coran, invocations, les 99 noms, compteur de tasbih, suivi de la prière et du jeûne
 • Compte gratuit facultatif : groupes partagés et synchronisation entre appareils
 • Prise en charge de l'iPad et 19 langues

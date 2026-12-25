@@ -46,23 +46,11 @@
       }
     },
     {
-      "id": "panchang",
-      "name": "Panchang (Hindistan)",
-      "_not": "Hintçe dil sürümü 1.1 ile gelir; o zaman hi eklenir. Türkçe dil sürümü uygulamanın ana dili olduğu için zorunlu. Çekim Delhi saatiyle (TZ Asia/Kolkata → varsayılan yer Delhi).",
-      "tz": "Asia/Kolkata",
-      "shots": ["panchang", "takvimler", "saat", "dunya"],
-      "locales": {
-        "tr": {"promo": "Seçtiğiniz şehirde bugünün Rahu Kaal, Yamaganda, Gulika ve Abhijit muhurtası; tithi ve nakşatra. İnternetsiz çalışır. Ücretsiz, reklamsız, hesap gerekmez.", "keywords": ["takvim"]},
-        "en-US": {"promo": "Today's Rahu Kaal, Yamaganda, Gulika and Abhijit muhurta for your city, with tithi and nakshatra. Works offline. Free, no ads, no account.", "keywords": ["panchang", "rahu kaal", "hindu calendar", "tithi", "muhurat", "calendar"]}
-      }
-    },
-    {
       "id": "takvim",
       "name": "Takvimler ve tatiller",
-      "shots": ["takvimler", "kopru", "saat"],
-      "_not": "Köprü tatil Türkiye'nin tatillerine göre: yalnız tr'de çekilir (cpp-screenshots.sh).",
+      "shots": ["takvimler", "saat"],
       "locales": {
-        "tr": {"promo": "32 ülkenin resmî tatilleri ve Çin'den Yahudi, Hindu ve Ortodoks takvimine 22 takvim yan yana. Ücretsiz, reklamsız, hesap gerekmez.", "keywords": ["resmi tatiller", "köprü tatil", "ay takvimi", "çin takvimi", "hicri takvim", "takvim", "tatil"]},
+        "tr": {"promo": "32 ülkenin resmî tatilleri ve Çin'den Yahudi, Hindu ve Ortodoks takvimine 22 takvim yan yana. Ücretsiz, reklamsız, hesap gerekmez.", "keywords": ["resmi tatiller", "ay takvimi", "çin takvimi", "hicri takvim", "takvim", "tatil"]},
         "en-US": {"promo": "Public holidays in 32 countries and 22 calendars, from Chinese and Jewish to Hindu and Orthodox, side by side. Free, no ads, no account.", "keywords": ["holidays", "public holidays", "lunar calendar", "chinese calendar", "jewish calendar", "hijri calendar", "calendar"]},
         "de-DE": {"promo": "Feiertage in 32 Ländern und 22 Kalender nebeneinander, vom chinesischen und jüdischen bis zum hinduistischen und orthodoxen. Kostenlos, ohne Werbung.", "keywords": ["Feiertage", "Mondkalender", "chinesischer Kalender", "jüdischer Kalender", "kalender"]},
         "ar-SA": {"promo": "العطل الرسمية في 32 دولة و22 تقويمًا جنبًا إلى جنب، من الصيني واليهودي إلى الهندوسي والأرثوذكسي. مجاني، بلا إعلانات.", "keywords": ["العطل الرسمية", "التقويم القمري", "التقويم الصيني", "التقويم الهجري", "تقويم"]}
