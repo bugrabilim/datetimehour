@@ -39,9 +39,6 @@ struct SettingsView: View {
             }
             if general.contains(where: { shows($0) }) {
                 Section(L("settings.color.general")) {
-                    if shows("features.title") {
-                        NavigationLink { FeaturesView() } label: { BoxLabel(L("features.title"), duo: "features", tint: Theme.sage) }
-                    }
                     if shows("settings.location") {
                         LabeledContent { PlacePicker(font: .body) } label: { BoxLabel(L("settings.location"), duo: "pin", tint: Theme.sage) }
                     }

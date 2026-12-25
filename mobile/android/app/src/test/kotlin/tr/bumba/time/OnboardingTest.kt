@@ -29,7 +29,7 @@ class OnboardingTest {
         assertTrue(Features.toggleBar(Tab.PRAYER))
         assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.TOOLS), Features.barTabs())
         // Standart düzenin dışındakiler kapalı ve bildirimi kapalı; Vakitler açık: saatin altında sıradaki vakit
-        assertFalse(Features.isOn(Tab.SEASONS))
+        assertFalse(Tab.SEASONS in Features.enabled) // kayıtta kapalı; Özellikler ekranı kalktığı için ekranda yine görünür
         assertFalse(Prefs.store.getBoolean("notify.moon", true))
         assertTrue(Prefs.store.getBoolean(NotifyPrefs.ENABLED, true))
         assertTrue(HomeItem.NEXT in HomeItems.layout.enabled)
@@ -45,7 +45,7 @@ class OnboardingTest {
         Onboarding.finish()
         // Eski kullanıcının seçimine ve saat ekranına dokunulmaz
         assertTrue(Features.isOn(Tab.SEASONS))
-        assertFalse(Features.isOn(Tab.WEATHER))
+        assertFalse(Tab.WEATHER in Features.enabled)
         assertFalse(Prefs.store.contains("homeItems"))
         Onboarding.load(fresh = false)
         assertFalse(Onboarding.pending)

@@ -201,7 +201,6 @@ object AllPrefs {
         AllEntry("s:widgets", "widgets.gallery", Icons.Filled.Widgets, AllCat.MORE, null, route = "widgets"),
         AllEntry("s:badges", "badges.h1", Icons.Filled.MilitaryTech, AllCat.MORE, null, route = "badges"),
         AllEntry("s:homeItems", "home.customize", Icons.Filled.Apps, AllCat.MORE, null, route = "homeItems"),
-        AllEntry("s:features", "features.title", Icons.Filled.Apps, AllCat.MORE, null, route = "features", words = "features.barTitle"),
         AllEntry("s:notifications", "settings.notifications", Icons.Filled.Notifications, AllCat.MORE, null, route = "notifications"),
         AllEntry("s:language", "lang.title", Icons.Filled.Language, AllCat.MORE, null, route = "language"),
         AllEntry("s:account", "account.title", Icons.Filled.AccountCircle, AllCat.MORE, null, route = "account", words = "account.signIn"),

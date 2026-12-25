@@ -450,7 +450,8 @@ private struct Sidebar: View {
     @AppStorage(Features.key) private var features = ""
 
     var body: some View {
-        let on = Features.parse(features)
+        let _ = features // değişince yeniden çizilir
+        let on = Set(Features.barOptions.filter(Features.isOn))
         List {
             Section {
                 ForEach([AppTab.clock] + Features.barOptions.filter(on.contains), id: \.self) { t in

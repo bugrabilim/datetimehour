@@ -97,7 +97,9 @@ object Features {
         Onboarding.load(fresh)
     }
 
-    fun isOn(t: Tab) = t == Tab.CLOCK || t in enabled
+    /** Özellikler ekranı 25 Aralık 2026'da kalktı (patronun kararı, soru 124): Vakitler dışındaki özellikler hep açık;
+     *  Vakitler ilk kurulumda ya da alt çubuktaki "Ekle" menüsünden açılır */
+    fun isOn(t: Tab) = t != Tab.PRAYER || t in enabled
 
     fun set(t: Tab, on: Boolean) = save(if (on) enabled + t else enabled - t)
 

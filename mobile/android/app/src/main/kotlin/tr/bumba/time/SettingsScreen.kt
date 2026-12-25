@@ -109,7 +109,6 @@ fun SettingsScreen(onRoute: (String) -> Unit) {
         if (shows(*general)) {
             SectionTitle(L("settings.color.general"), Modifier.padding(top = 6.dp))
             AppCard(padding = 4) {
-                if (shows("features.title")) SettingsRow("features", Theme.c.sage, L("features.title")) { onRoute("features") }
                 if (shows("settings.location")) Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     DuoChip("pin", Theme.c.sage)
                     Spacer(Modifier.width(14.dp))

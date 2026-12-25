@@ -95,8 +95,6 @@ enum AllPrefs {
         AllEntry(id: "s:dials", titleKey: "dial.title", icon: "circle.dashed", cat: .more, feature: nil, route: .dials),
         AllEntry(id: "s:widgets", titleKey: "widgets.gallery", icon: "square.grid.2x2", cat: .more, feature: nil, route: .widgets),
         AllEntry(id: "s:homeItems", titleKey: "home.customize", icon: "list.bullet", cat: .more, feature: nil, route: .homeItems),
-        AllEntry(id: "s:features", titleKey: "features.title", icon: "square.grid.3x3", cat: .more, feature: nil, route: .features,
-                 words: ["features.barTitle"]),
         AllEntry(id: "s:notifications", titleKey: "settings.notifications", icon: "bell", cat: .more, feature: nil, route: .notifications),
         AllEntry(id: "s:language", titleKey: "lang.title", icon: "globe", cat: .more, feature: nil, route: .language),
         AllEntry(id: "s:about", titleKey: "settings.about", icon: "info.circle", cat: .more, feature: nil, route: .about),

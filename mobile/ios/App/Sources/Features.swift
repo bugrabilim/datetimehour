@@ -41,8 +41,10 @@ enum Features {
         return [.clock] + parseBar(bar).filter(on.contains) + [.tools]
     }
 
+    /// Özellikler ekranı 25 Aralık 2026'da kalktı (patronun kararı, soru 124): Vakitler dışındaki özellikler hep açık;
+    /// Vakitler ilk kurulumda ya da alt çubuktaki "Ekle" menüsünden açılır
     static func isOn(_ tab: AppTab) -> Bool {
-        tab == .clock || parse(UserDefaults.standard.string(forKey: key) ?? "").contains(tab)
+        tab != .prayer || parse(UserDefaults.standard.string(forKey: key) ?? "").contains(tab)
     }
 
     /// Açık özellikleri yazar; yeni açılan özellik çubukta yer varsa kendiliğinden girer, kapanan çıkar
