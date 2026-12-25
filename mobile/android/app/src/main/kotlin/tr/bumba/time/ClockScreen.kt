@@ -181,13 +181,13 @@ private fun rememberClockPager(): PagerState {
     return pager
 }
 
-/** Tam ekran: saat modelleri + iki yanda araç sayfaları; saat sayfasına geçilince model kaydedilir */
+/** Tam ekran: saat modelleri + sonda kronometre sayfası; saat sayfasına geçilince model kaydedilir */
 @Composable
 private fun rememberFullscreenPager(): PagerState {
     val start = remember { ClockModel.fullscreenStart() }
-    val pager = rememberPagerState(initialPage = start + 1) { ClockModel.count + 2 }
+    val pager = rememberPagerState(initialPage = start) { ClockModel.count + 1 }
     LaunchedEffect(pager.currentPage) {
-        val m = pager.currentPage - 1
+        val m = pager.currentPage
         if (m in 0 until ClockModel.count) {
             if (m != start) BadgeStore.hit(Badge.ILK_MODEL)
             if (m != start || Prefs.store.contains(ClockModel.FULLSCREEN_KEY)) ClockModel.saveFullscreen(m)
@@ -281,7 +281,7 @@ fun FullscreenClock(controls: Boolean = true, onExit: () -> Unit) {
     val now = rememberNow()
     val place = AppPlace.current()
     val items = HomeItems.layout.visible
-    // Saat modellerinin iki yanında araç sayfaları (2. analiz #26): 0 = pomodoro, son = kronometre
+    // Saat modellerinden sonra kronometre sayfası (2. analiz #26)
     val pager = rememberFullscreenPager()
     HideSystemBars()
     // Arka plan: fotoğraf (koyulaştırılmış) ya da hareketli; ikisinde de yazılar koyu temanın açık renklerine geçer
@@ -397,9 +397,8 @@ fun FullscreenClock(controls: Boolean = true, onExit: () -> Unit) {
                 val pagerView: @Composable (Modifier) -> Unit = { m ->
                     HorizontalPager(pager, m.height(stage)) { page ->
                         when (page) {
-                            0 -> FullscreenToolPage(FullscreenTool.POMODORO)
-                            ClockModel.count + 1 -> FullscreenToolPage(FullscreenTool.STOPWATCH)
-                            else -> ClockModelPage(page - 1, now, place, Modifier.padding(horizontal = 8.dp).graphicsLayer(scaleX = FsLook.scale, scaleY = FsLook.scale))
+                            ClockModel.count -> FullscreenToolPage(FullscreenTool.STOPWATCH)
+                            else -> ClockModelPage(page, now, place, Modifier.padding(horizontal = 8.dp).graphicsLayer(scaleX = FsLook.scale, scaleY = FsLook.scale))
                         }
                     }
                 }

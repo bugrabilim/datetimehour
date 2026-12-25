@@ -294,7 +294,6 @@ object WidgetCatalog {
         Item(WorldMapWidget::class.java, L("widget.worldMap.name"), L("widget.worldMap.desc")),
         Item(SunArcWidget::class.java, L("widget.sunArc.name"), L("widget.sunArc.desc")),
         Item(TimersWidget::class.java, L("widget.timers.name"), L("widget.timers.desc")),
-        Item(FocusWidget::class.java, L("widget.focus.name"), L("widget.focus.desc")),
         Item(WordsWidget::class.java, L("widget.words.name"), L("widget.words.desc")),
         Item(YearWidget::class.java, L("widget.year.name"), L("widget.year.desc")),
         Item(SunWidget::class.java, L("widget.sun.name"), L("widget.sun.desc")),

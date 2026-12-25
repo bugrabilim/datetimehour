@@ -4379,5 +4379,6 @@
     <string name="bar_addTitle">Idagdag sa ibabang bar</string>
     <string name="bar_remove">Alisin sa ibabang bar</string>
     <string name="notify_adhanStop">Ihinto ang adhan</string>
+    <string name="readings_title">Mga dua at babasahin</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

@@ -125,7 +125,7 @@ fun calEvents(d: LocalDate): List<CalEvent> {
 /** Ay / hafta / gün / ajanda / yıl seçimi */
 @Composable
 fun CalModeBar() {
-    val modes = listOf("month", "week", "day", "agenda", "year")
+    val modes = listOf("month", "agenda", "year")
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         for (m in modes) {
             val on = m == CalView.mode

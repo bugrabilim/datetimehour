@@ -427931,7 +427931,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diğer"
+            "value": "Daha fazla"
           }
         },
         "en": {
@@ -427949,7 +427949,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digər"
+            "value": "Daha çox"
           }
         },
         "ar": {
@@ -427991,7 +427991,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "その他"
+            "value": "もっと見る"
           }
         },
         "ko": {
@@ -520979,6 +520979,125 @@
           "stringUnit": {
             "state": "translated",
             "value": "আজান বন্ধ করুন"
+          }
+        }
+      }
+    },
+    "readings.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dualar ve okumalar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayers and readings"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebete und Lesungen"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dualar və oxumalar"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأدعية والقراءات"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doa dan bacaan"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دعائیں اور مطالعہ"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دعاها و خواندنی‌ها"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invocations et lectures"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Молитвы и чтения"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "祈りと読みもの"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기도와 읽을거리"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "祈祷与阅读"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mga dua at babasahin"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดุอาอ์และบทอ่าน"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Súplicas y lecturas"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Súplicas e leituras"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दुआएँ और पठन"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "দোয়া ও পাঠ"
           }
         }
       }

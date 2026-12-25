@@ -3597,7 +3597,7 @@
     <string name="settings_search">設定を検索</string>
     <string name="settings_noResult">一致する設定はありません。</string>
     <string name="settings_details">詳細</string>
-    <string name="common_more">その他</string>
+    <string name="common_more">もっと見る</string>
     <string name="tab_all">すべて</string>
     <string name="all_search">ツール・設定・コンテンツを検索</string>
     <string name="all_favs">お気に入り</string>
@@ -4379,5 +4379,6 @@
     <string name="bar_addTitle">下のバーに追加</string>
     <string name="bar_remove">下のバーから外す</string>
     <string name="notify_adhanStop">アザーンを止める</string>
+    <string name="readings_title">祈りと読みもの</string>
     <string name="app_name">時刻と日付</string>
 </resources>

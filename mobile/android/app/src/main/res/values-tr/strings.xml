@@ -3597,7 +3597,7 @@
     <string name="settings_search">Ayarlarda ara</string>
     <string name="settings_noResult">Eşleşen ayar yok.</string>
     <string name="settings_details">Ayrıntılar</string>
-    <string name="common_more">Diğer</string>
+    <string name="common_more">Daha fazla</string>
     <string name="tab_all">Tümü</string>
     <string name="all_search">Araç, ayar ya da içerik arayın</string>
     <string name="all_favs">Sık kullanılanlar</string>
@@ -4379,5 +4379,6 @@
     <string name="bar_addTitle">Alt çubuğa ekle</string>
     <string name="bar_remove">Alt çubuktan kaldır</string>
     <string name="notify_adhanStop">Ezanı durdur</string>
+    <string name="readings_title">Dualar ve okumalar</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

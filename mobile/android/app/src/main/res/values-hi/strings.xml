@@ -4379,5 +4379,6 @@
     <string name="bar_addTitle">नीचे की पट्टी में जोड़ें</string>
     <string name="bar_remove">नीचे की पट्टी से हटाएँ</string>
     <string name="notify_adhanStop">अज़ान रोकें</string>
+    <string name="readings_title">दुआएँ और पठन</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

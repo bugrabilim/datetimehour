@@ -273,72 +273,8 @@ private fun DualColumn(now: Instant, zone: ZoneId, size: Dp, title: String, capt
     }
 }
 
-/**
- * Tam ekranda saat modellerinin iki yanındaki araç sayfaları (2. analiz #26): ilk saatten geriye pomodoro, son
- * saatten sonra kronometre. Durum araçların kendi kayıtlarıdır (`pomo.*`, `sw.*`).
- */
-enum class FullscreenTool { POMODORO, STOPWATCH }
-
-/** Pomodoro durumunu tam ekran sayfasından değiştiren işlemler (PomodoroScreen'deki kurallarla aynı) */
-object PomoEngine {
-    fun phase() = ToolState.str("pomo.phase", "work")
-    fun phaseMs(): Long = when (phase()) {
-        "work" -> ToolState.int("pomo.work", 25)
-        "short" -> ToolState.int("pomo.short", 5)
-        else -> ToolState.int("pomo.long", 15)
-    } * 60_000L
-
-    fun remaining(now: Long): Long {
-        val end = ToolState.long("pomo.end")
-        val left = ToolState.long("pomo.left")
-        return if (end > 0) maxOf(0, end - now) else if (left > 0) left else phaseMs()
-    }
-
-    private fun sync(c: Context) {
-        PomoNoise.sync(c)
-        LiveNotifications.sync(c)
-        FocusBlock.sync(c)
-    }
-
-    fun start(c: Context) {
-        val left = ToolState.long("pomo.left")
-        val end = System.currentTimeMillis() + (if (left > 0) left else phaseMs())
-        ToolState.putLong("pomo.end", end)
-        ToolState.putLong("pomo.left", 0)
-        sync(c)
-        AlarmScheduler.schedule(c, AlarmScheduler.POMODORO, end, T("tools.pomodoro.phaseDone", L("tools.pomodoro.${phase()}")), AlarmScheduler.POMODORO)
-    }
-
-    fun pause(c: Context) {
-        ToolState.putLong("pomo.left", remaining(System.currentTimeMillis()))
-        ToolState.putLong("pomo.end", 0)
-        AlarmScheduler.cancel(c, AlarmScheduler.POMODORO)
-        sync(c)
-    }
-
-    fun advance(c: Context, completed: Boolean) {
-        if (!completed) AlarmScheduler.cancel(c, AlarmScheduler.POMODORO)
-        val end = ToolState.long("pomo.end")
-        var round = ToolState.int("pomo.round", 1)
-        if (phase() == "work") {
-            if (completed) {
-                ToolState.putInt("pomo.done", ToolState.int("pomo.done", 0) + 1)
-                BadgeStore.hit(Badge.POMODORO)
-                val task = ToolState.str("pomo.task")
-                PomoLog.record(ToolState.int("pomo.work", 25), task, if (end > 0) end else System.currentTimeMillis(), ToolState.str("pomo.tag", "none"))
-                PomoTodo.save(PomoTodo.credit(PomoTodo.load(), task))
-            }
-            ToolState.putStr("pomo.phase", if (round >= ToolState.int("pomo.rounds", 4)) "long" else "short")
-        } else {
-            if (phase() == "long") round = 1 else round += 1
-            ToolState.putInt("pomo.round", round)
-            ToolState.putStr("pomo.phase", "work")
-        }
-        ToolState.putLong("pomo.end", 0)
-        ToolState.putLong("pomo.left", 0)
-        sync(c)
-    }
-}
+/** Tam ekranda son saatten sonraki araç sayfası (2. analiz #26): kronometre (`sw.*`); pomodoro 25 Aralık 2026'da kalktı */
+enum class FullscreenTool { STOPWATCH }
 
 @Composable
 fun FullscreenToolPage(tool: FullscreenTool, modifier: Modifier = Modifier) {
@@ -348,11 +284,7 @@ fun FullscreenToolPage(tool: FullscreenTool, modifier: Modifier = Modifier) {
     LaunchedEffect(tool) {
         while (true) {
             now = System.currentTimeMillis()
-            if (tool == FullscreenTool.POMODORO) {
-                val end = ToolState.long("pomo.end")
-                if (end > 0 && now >= end) { PomoEngine.advance(context, completed = true); version++ }
-            }
-            delay(if (tool == FullscreenTool.STOPWATCH) 30 else 250)
+            delay(30)
         }
     }
     BoxWithConstraints(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -360,28 +292,6 @@ fun FullscreenToolPage(tool: FullscreenTool, modifier: Modifier = Modifier) {
         @Suppress("UNUSED_EXPRESSION") version
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(big * 0.2f)) {
             when (tool) {
-                FullscreenTool.POMODORO -> {
-                    val phase = PomoEngine.phase()
-                    val running = ToolState.long("pomo.end") > 0
-                    Text(L("tools.pomodoro.$phase"), color = if (phase == "work") Theme.c.accent else AppData.color("religious"),
-                        fontSize = (big.value * 0.28f).sp, fontWeight = FontWeight.SemiBold)
-                    Ltr {
-                        Text(clock((PomoEngine.remaining(now) + 999) / 1000), color = Theme.c.ink, fontSize = big.value.sp,
-                            fontFamily = ClockFont.current.family, fontWeight = ClockFont.current.weight, style = Tnum, maxLines = 1)
-                    }
-                    Text(T("tools.pomodoro.round", ToolState.int("pomo.round", 1), ToolState.int("pomo.rounds", 4)), color = Theme.c.muted,
-                        fontSize = (big.value * 0.2f).sp)
-                    Row(horizontalArrangement = Arrangement.spacedBy(28.dp), verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(onClick = { PomoEngine.advance(context, completed = false); version++ }) {
-                            Icon(Icons.Filled.SkipNext, L("tools.pomodoro.skip"), tint = Theme.c.accent)
-                        }
-                        IconButton(onClick = { if (running) PomoEngine.pause(context) else PomoEngine.start(context); version++ },
-                            Modifier.size(big * 0.6f)) {
-                            Icon(if (running) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                                L(if (running) "tools.pomodoro.pause" else "tools.pomodoro.start"), tint = Theme.c.accent, modifier = Modifier.size(big * 0.5f))
-                        }
-                    }
-                }
                 FullscreenTool.STOPWATCH -> {
                     val start = ToolState.long("sw.start")
                     val acc = ToolState.long("sw.acc")

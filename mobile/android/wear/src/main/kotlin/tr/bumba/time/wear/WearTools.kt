@@ -44,7 +44,7 @@ import java.time.Instant
 import java.time.ZoneId
 
 /*
- * Saatte zaman araçları (2. analiz #137; 4 Kasım 2026): zamanlayıcı (5/10/15/20/30 dk), kronometre, pomodoro (25/5),
+ * Saatte zaman araçları (2. analiz #137; 4 Kasım 2026): zamanlayıcı (5/10/15/20/30 dk), kronometre (pomodoro 25 Aralık 2026'da kalktı),
  * dünya saati (6 büyük şehir) ve zikirmatik. Süre bitince saat kendi bildirimini titreşimle verir (uygulama kapalıyken
  * de; tam zamanlı alarm izni yoksa birkaç dakikalık pencereyle). Kayıtlar yalnız saatte ("wear" tercihleri).
  * Telefonun alarmları zaten saate yansıdığı için saatte ayrı alarm listesi yok.
@@ -131,7 +131,6 @@ fun WearToolsScreen(onBack: () -> Unit) {
     when (tool) {
         "timer" -> TimerTool()
         "stopwatch" -> StopwatchTool()
-        "pomodoro" -> PomodoroTool()
         "world" -> WorldTool()
         "zikir" -> ZikirTool()
         else -> {
@@ -139,7 +138,7 @@ fun WearToolsScreen(onBack: () -> Unit) {
             Scaffold(positionIndicator = { PositionIndicator(state) }) {
                 ScalingLazyColumn(Modifier.fillMaxWidth(), state = state) {
                     item { Text(Wear.text("watch.tools"), color = WColors.muted, fontSize = 13.sp) }
-                    for ((k, key) in listOf("timer" to "watch.timer", "stopwatch" to "watch.stopwatch", "pomodoro" to "watch.pomodoro",
+                    for ((k, key) in listOf("timer" to "watch.timer", "stopwatch" to "watch.stopwatch",
                         "world" to "watch.world", "zikir" to "watch.zikir")) item {
                         Chip(onClick = { tool = k }, label = { Text(Wear.text(key), maxLines = 1) },
                             colors = ChipDefaults.secondaryChipColors(), modifier = Modifier.fillMaxWidth())
@@ -208,31 +207,6 @@ private fun StopwatchTool() {
             }, label = { Text(if (start > 0) Wear.text("watch.pause") else Wear.text("watch.start")) },
                 colors = ChipDefaults.primaryChipColors(backgroundColor = WColors.accent))
         }
-    }
-}
-
-@Composable
-private fun PomodoroTool() {
-    val c = LocalContext.current
-    val p = Wear.prefs
-    var end by remember { mutableLongStateOf(p.getLong("w.pomo.end", 0L)) }
-    var phase by remember { mutableStateOf(p.getString("w.pomo.phase", "work") ?: "work") }
-    var done by remember { mutableIntStateOf(p.getInt("w.pomo.done", 0)) }
-    val now = rememberTick()
-    val minutes = if (phase == "work") 25 else 5
-    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(Wear.text(if (phase == "work") "watch.work" else "watch.break"), color = WColors.accent, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-        Text(if (end > now) clock((end - now + 999) / 1000) else WearTools.minutes(minutes), color = WColors.text, fontSize = 32.sp, fontWeight = FontWeight.Bold)
-        Chip(onClick = {
-            if (end > now) { end = 0; WearTools.cancel(c, 9002) } else {
-                if (end > 0) { if (phase == "work") done++; phase = if (phase == "work") "break" else "work" }
-                end = System.currentTimeMillis() + (if (phase == "work") 25 else 5) * 60_000L
-                WearTools.schedule(c, 9002, end, Wear.text(if (phase == "work") "desk.pomoDone" else "desk.breakDone"))
-            }
-            p.edit().putLong("w.pomo.end", end).putString("w.pomo.phase", phase).putInt("w.pomo.done", done).apply()
-        }, label = { Text(if (end > now) Wear.text("watch.reset") else Wear.text("watch.start")) },
-            colors = ChipDefaults.primaryChipColors(backgroundColor = WColors.accent), modifier = Modifier.padding(top = 8.dp))
-        Text("🍅 $done", color = WColors.muted, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
     }
 }
 

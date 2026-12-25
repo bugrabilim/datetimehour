@@ -184,7 +184,7 @@ object Circles {
 
 /** Halkalar: liste, kur, kodla katıl; seçilince ayrıntı */
 @Composable
-fun CirclesScreen(onBack: () -> Unit, onAccount: () -> Unit) {
+fun CirclesScreen(onBack: () -> Unit, showBar: Boolean = true, onAccount: () -> Unit) {
     val scope = rememberCoroutineScope()
     var circles by remember { mutableStateOf<List<Circles.Circle>?>(null) }
     var consent by remember { mutableStateOf(false) }
@@ -211,7 +211,7 @@ fun CirclesScreen(onBack: () -> Unit, onAccount: () -> Unit) {
         "join" -> { BackHandler { sheet = null }; CircleJoin(consent, { sheet = null }) { c -> sheet = null; open = c.id }; return }
     }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("circle.title"), onBack)
+        if (showBar) SubBar(L("circle.title"), onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(L("circle.intro"), color = Theme.c.muted, fontSize = 15.sp, lineHeight = 21.sp)

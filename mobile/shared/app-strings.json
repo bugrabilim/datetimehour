@@ -33895,17 +33895,17 @@
     "bn": "বিস্তারিত"
   },
   "common.more": {
-    "tr": "Diğer",
+    "tr": "Daha fazla",
     "en": "More",
     "de": "Mehr",
-    "az": "Digər",
+    "az": "Daha çox",
     "ar": "المزيد",
     "id": "Lainnya",
     "ur": "مزید",
     "fa": "بیشتر",
     "fr": "Plus",
     "ru": "Ещё",
-    "ja": "その他",
+    "ja": "もっと見る",
     "ko": "더보기",
     "zh": "更多",
     "fil": "Higit pa",
@@ -50357,5 +50357,26 @@
     "pt": "Parar o adhan",
     "hi": "अज़ान रोकें",
     "bn": "আজান বন্ধ করুন"
+  },
+  "readings.title": {
+    "tr": "Dualar ve okumalar",
+    "en": "Prayers and readings",
+    "de": "Gebete und Lesungen",
+    "az": "Dualar və oxumalar",
+    "ar": "الأدعية والقراءات",
+    "id": "Doa dan bacaan",
+    "ur": "دعائیں اور مطالعہ",
+    "fa": "دعاها و خواندنی‌ها",
+    "fr": "Invocations et lectures",
+    "ru": "Молитвы и чтения",
+    "ja": "祈りと読みもの",
+    "ko": "기도와 읽을거리",
+    "zh": "祈祷与阅读",
+    "fil": "Mga dua at babasahin",
+    "th": "ดุอาอ์และบทอ่าน",
+    "es": "Súplicas y lecturas",
+    "pt": "Súplicas e leituras",
+    "hi": "दुआएँ और पठन",
+    "bn": "দোয়া ও পাঠ"
   }
 }

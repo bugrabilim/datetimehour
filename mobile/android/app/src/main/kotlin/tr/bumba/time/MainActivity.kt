@@ -114,8 +114,6 @@ class MainActivity : ComponentActivity() {
         HiitService.sync(this)
         // Biten antrenman Health Connect'e (açıksa ve daha önce yazılmadıysa)
         HealthLog.recordHiitIfDone(this)
-        // Odakta engelleme: pomodoro sürüyorsa izleme hizmeti çalışsın, bittiyse dursun (#98)
-        FocusBlock.sync(this)
         // Bildirim alanındaki hava: açıksa ve eskidiyse yenilenir
         if (LiveNotifications.weatherDue()) {
             val app = applicationContext
@@ -150,7 +148,7 @@ enum class Tab(val key: String, val on: ImageVector, val off: ImageVector) {
 
 /**
  * Sekme ve Araçlar gezintisi (iOS'taki Router): saat ekranındaki alanlar dokununca ilgili sayfayı açar.
- * Araçlar yolları: alarm, timer, stopwatch, pomodoro, datecalc, settings, color, homeItems, about.
+ * Araçlar yolları: alarm, timer, stopwatch, sleep, settings, color, homeItems, about.
  */
 object Nav {
     var tab by mutableStateOf(Tab.CLOCK)
@@ -177,7 +175,6 @@ object Nav {
             "timer" -> { overlay = null; tool("timer") }
             "alarm" -> { overlay = null; tool("alarm") }
             "stopwatch" -> { overlay = null; tool("stopwatch") }
-            "pomodoro" -> { overlay = null; tool("pomodoro") }
             "prayer" -> { overlay = null; tab = Tab.PRAYER }
         }
     }

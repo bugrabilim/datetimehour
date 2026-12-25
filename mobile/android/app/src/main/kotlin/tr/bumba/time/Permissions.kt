@@ -73,7 +73,6 @@ object AppPermissions {
             runCatching { Intent("androidx.health.ACTION_HEALTH_CONNECT_SETTINGS") }.getOrElse { appDetails(c) }
         })
         add(Item("overlay", "overlay", { Settings.canDrawOverlays(it) }) { c -> Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, pkg(c)) })
-        add(Item("usage", "chart", { FocusBlock.hasUsageAccess(it) }) { Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS) })
         add(Item("dnd", "moon", { (it.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).isNotificationPolicyAccessGranted }) {
             Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
         })

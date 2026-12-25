@@ -4379,5 +4379,6 @@
     <string name="bar_addTitle">افزودن به نوار پایین</string>
     <string name="bar_remove">حذف از نوار پایین</string>
     <string name="notify_adhanStop">توقف اذان</string>
+    <string name="readings_title">دعاها و خواندنی‌ها</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

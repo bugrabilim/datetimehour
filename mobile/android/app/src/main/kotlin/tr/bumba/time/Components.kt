@@ -183,8 +183,9 @@ fun ToolFrame(
 fun MoreMenu(items: List<Pair<String, () -> Unit>>) {
     var open by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     androidx.compose.foundation.layout.Box {
-        androidx.compose.material3.IconButton(onClick = { open = true }) {
-            Icon(androidx.compose.material.icons.Icons.Filled.MoreVert, L("timers.more"), tint = Theme.c.accent)
+        // "⋯" yerine yazıyla "Daha fazla" (25 Aralık 2026, patronun isteği)
+        androidx.compose.material3.TextButton(onClick = { open = true }) {
+            Text(L("common.more"), color = Theme.c.accent, fontWeight = FontWeight.Medium)
         }
         androidx.compose.material3.DropdownMenu(open, { open = false }) {
             for ((label, action) in items) {

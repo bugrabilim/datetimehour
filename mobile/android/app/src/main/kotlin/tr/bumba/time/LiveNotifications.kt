@@ -60,13 +60,6 @@ object LiveNotifications {
             items += Item("stopwatch", L("tools.hub.cards.stopwatch.name"), "", swStart - sp.getLong("sw.acc", 0L), false,
                 Tab.TOOLS, "stopwatch", R.drawable.ic_stat_alarm)
         }
-        val pomoEnd = sp.getLong("pomo.end", 0L)
-        // Arka plan sesi çalarken pomodoro bildirimini ses hizmeti çizer (tek bildirim)
-        if (pomoEnd > now && SoundService.source != "pomo") {
-            val phase = sp.getString("pomo.phase", "work")!!
-            items += Item("pomodoro", L("tools.pomodoro.$phase"), T("tools.pomodoro.round", sp.getInt("pomo.round", 1), sp.getInt("pomo.rounds", 4)),
-                pomoEnd, true, Tab.TOOLS, "pomodoro", R.drawable.ic_stat_alarm)
-        }
         val prayer = if (sp.getBoolean(PRAYER_KEY, false)) prayerItem(now) else null
         prayer?.let { items += it.first }
         val sun = if (sp.getBoolean(SUN_KEY, false)) sunItem(now) else null

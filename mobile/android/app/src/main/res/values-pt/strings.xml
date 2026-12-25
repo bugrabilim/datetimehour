@@ -4379,5 +4379,6 @@
     <string name="bar_addTitle">Adicionar à barra inferior</string>
     <string name="bar_remove">Remover da barra inferior</string>
     <string name="notify_adhanStop">Parar o adhan</string>
+    <string name="readings_title">Súplicas e leituras</string>
     <string name="app_name">Hora e Data</string>
 </resources>

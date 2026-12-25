@@ -151,7 +151,7 @@ private fun dateTimeText(t: Instant, zone: ZoneId = ZoneId.systemDefault()): Str
 
 /** Gruplar: liste, kur, kodla katıl; seçilince ayrıntı */
 @Composable
-fun GroupsScreen(onBack: () -> Unit, onAccount: () -> Unit) {
+fun GroupsScreen(onBack: () -> Unit, showBar: Boolean = true, onAccount: () -> Unit) {
     var groups by remember { mutableStateOf<List<JSONObject>?>(null) }
     var err by remember { mutableStateOf<String?>(null) }
     var open by remember { mutableStateOf<String?>(null) }
@@ -174,7 +174,7 @@ fun GroupsScreen(onBack: () -> Unit, onAccount: () -> Unit) {
         "join" -> { BackHandler { sheet = null }; GroupJoin({ sheet = null }) { id -> sheet = null; open = id }; return }
     }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("group.title"), onBack)
+        if (showBar) SubBar(L("group.title"), onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(L("group.intro"), color = Theme.c.muted, fontSize = 15.sp, lineHeight = 21.sp)

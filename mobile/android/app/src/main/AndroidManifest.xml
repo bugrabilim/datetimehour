@@ -40,8 +40,6 @@
     <uses-permission android:name="android.permission.health.WRITE_EXERCISE" />
     <!-- Yüzen saat (FloatingClock.kt): başka uygulamaların üstünde küçük saat penceresi; kullanıcı ayardan izin verir -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <!-- Odakta engelleme (FocusBlock.kt): pomodoro sürerken öne gelen uygulamayı okumak için; kullanıcı Ayarlar'dan verir -->
-    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
 
     <!-- Android TV (TvActivity): dokunmatik ekran ve leanback zorunlu değil, uygulama telefonda da kurulur -->
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
@@ -53,7 +51,7 @@
             <action android:name="android.speech.RecognitionService" />
         </intent>
         <package android:name="com.google.android.apps.healthdata" />
-        <!-- Odakta engelleme: engellenecek uygulama seçicisi yalnız ana ekranda simgesi olan uygulamaları listeler -->
+        <!-- Alarm kapanınca açılacak uygulama seçicisi: yalnız ana ekranda simgesi olan uygulamalar -->
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
@@ -351,20 +349,6 @@
                 android:resource="@xml/widget_timers_info" />
         </receiver>
         <receiver
-            android:name=".FocusWidget"
-            android:exported="false"
-            android:label="@string/widget_focus_name">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="android.intent.action.TIME_SET" />
-                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
-                <action android:name="android.intent.action.LOCALE_CHANGED" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_focus_info" />
-        </receiver>
-        <receiver
             android:name=".TimeWidgetReceiver"
             android:exported="false" />
         <receiver
@@ -641,14 +625,6 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Interval workout timer: speaks phase changes (work, rest, last round) and the 3-2-1 countdown while the screen is off; runs only during a workout the user started" />
         </service>
-        <service
-            android:name=".FocusBlockService"
-            android:exported="false"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Focus timer app blocking: while a pomodoro work session the user started is running, checks the foreground app once a second and shows a focus screen over apps the user chose to block; stops when the session ends" />
-        </service>
         <activity
             android:name=".TvActivity"
             android:exported="true"
@@ -660,12 +636,6 @@
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".FocusBlockActivity"
-            android:exported="false"
-            android:excludeFromRecents="true"
-            android:launchMode="singleTask"
-            android:taskAffinity="" />
         <service
             android:name=".FloatingClockService"
             android:exported="false"
@@ -710,7 +680,6 @@
         <receiver android:name=".GeoAlarmReceiver" android:exported="false" />
         <receiver android:name=".FeatureAlarmReceiver" android:exported="false" />
         <!-- Zaman çizelgeli odak engeli (2. analiz #27): başlangıç/bitişte engeli yeniden değerlendirir -->
-        <receiver android:name=".FocusScheduleReceiver" android:exported="false" />
         <!-- Sakin ön alarm (2. analiz #42) -->
         <receiver android:name=".PreAlarmReceiver" android:exported="false" />
         <receiver android:name=".PrayerRescheduleReceiver" android:exported="true">

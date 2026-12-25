@@ -478,7 +478,7 @@ fun TimersScreen() {
                         }
                         // ±10 dk, +1 sa, tekrar, renk (2. analiz #133)
                         Box {
-                            IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, L("timers.more"), tint = Theme.c.accent) }
+                            androidx.compose.material3.TextButton(onClick = { menu = true }) { Text(L("common.more"), color = Theme.c.accent, fontSize = 13.sp) }
                             androidx.compose.material3.DropdownMenu(menu, { menu = false }) {
                                 for ((label, d) in listOf("+10 " + L("tools.countdown.minutesShort") to 600_000L, "+1 " + L("tools.countdown.hoursShort") to 3_600_000L,
                                     "−1 " + L("tools.countdown.minutesShort") to -60_000L, "−10 " + L("tools.countdown.minutesShort") to -600_000L)) {

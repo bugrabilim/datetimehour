@@ -315,7 +315,7 @@ object Duas {
 }
 
 @Composable
-fun DuasScreen(onBack: () -> Unit) {
+fun DuasScreen(showBar: Boolean = true, onBack: () -> Unit) {
     val context = LocalContext.current
     val duas = remember { Duas.load(context) }
     // Sesle okuma (4 Kasım 2026, sahibin isteği): telefonun konuşma sesiyle Arapçası ve anlamı; insan sesi kaydı değil
@@ -353,7 +353,7 @@ fun DuasScreen(onBack: () -> Unit) {
     val ramadanDay = AppData.ramadans.firstOrNull { today in it }?.let { java.time.temporal.ChronoUnit.DAYS.between(it.start, today).toInt() + 1 }
     val quranDuas = duas.filter { it.refs.isNotEmpty() }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("dua.title"), onBack = onBack)
+        if (showBar) SubBar(L("dua.title"), onBack = onBack)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // Mihrap kemeri ve hatem şeridi (doğal tasarım madde 15)
             ArchBanner(Modifier.fillMaxWidth().height(50.dp), Theme.c.gold, 0.22f)

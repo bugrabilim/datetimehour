@@ -73,14 +73,8 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         "geo" -> Page(L("geo.title"), { onRoute("alarm") }) { GeoAlarmsScreen() }
         "timer" -> Page(L("tools.timer"), onRoute) { TimerScreen() }
         "stopwatch" -> Page(L("tools.hub.cards.stopwatch.name"), onRoute) { Stopwatch() }
-        "pomodoro" -> Page(L("tools.hub.cards.pomodoro.name"), onRoute) { PomodoroScreen() }
         "sleep" -> Page(L("sleep.title"), onRoute, back = !fromBar) { SleepScreen() }
-        "journal" -> Page(L("journal.title"), onRoute) { JournalScreen() }
-        "breath" -> Page(L("breath.title"), onRoute) { BreathScreen() }
-        "study" -> Page(L("study.title"), onRoute) { StudyScreen() }
-        "wakeGame" -> Page(L("wakegame.title"), onRoute) { WakeGameScreen() }
         "planner" -> Page(L("planner.h1"), onRoute) { MeetingPlannerScreen() }
-        "datecalc" -> Page(L("tools.hub.cards.datecalc.name"), onRoute) { DateCalcScreen() }
         "settings" -> Page(L("settings.title"), onRoute) { SettingsScreen(onRoute) }
         "color" -> Page(L("settings.color"), { onRoute("settings") }) { ColorScreen() }
         "appearance" -> Page(L("look.title"), { onRoute("settings") }) { AppearanceScreen { onRoute(it) } }
@@ -95,7 +89,7 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         "shareQr" -> Page(L("support.qr"), { onRoute("settings") }) { ShareQrScreen() }
         "reportProblem" -> Page(L("account.fbTitle"), { onRoute("settings") }) { FeedbackScreen() }
         "language" -> Page(L("lang.title"), { onRoute("settings") }) { LanguageScreen() }
-        "badges" -> Page(L("badges.h1"), onRoute) { BadgesScreen() }
+        "badges" -> Page(L("badges.h1"), { onRoute("settings") }) { BadgesScreen() }
         "notifications" -> Page(L("settings.notifications"), { onRoute("settings") }) { NotificationsScreen(onRoute) }
         "prayerNotify" -> {
             BackHandler { onRoute("notifications") }
@@ -104,20 +98,19 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         // Tümü'nden açılan ibadet, Ay ve takvim yaprağı sayfaları (kendi geri düğmeleriyle)
         "qibla" -> QiblaScreen { onRoute(null) }
         "quran" -> QuranScreen { onRoute(null) }
-        "duas" -> DuasScreen { onRoute(null) }
+        // Dualar, Esma ve hadis tek sayfa (25 Aralık 2026)
+        "duas", "esma", "hadith" -> ReadingsScreen(route) { onRoute(null) }
         "zikir" -> ZikirScreen { onRoute(null) }
-        "circles" -> CirclesScreen({ onRoute(null) }) { onRoute("account") }
-        "groups" -> GroupsScreen({ onRoute(null) }) { onRoute("account") }
+        // Halkalar ve gruplar tek sayfa (25 Aralık 2026)
+        "circles", "groups" -> GroupsHub(route) { onRoute(null) }
         "track" -> TrackerScreen { onRoute(null) }
         "zakat" -> ZakatScreen { onRoute(null) }
         "reldays" -> ReligiousDaysScreen { onRoute(null) }
         "greet" -> GreetingScreen(onBack = if (fromBar) null else ({ onRoute(null) }))
         // Kutlama kartları (nötr vesileler; 10 Kasım 2026)
         "greetN" -> GreetingScreen(neutral = true, onBack = if (fromBar) null else ({ onRoute(null) }))
-        "esma" -> EsmaScreen { onRoute(null) }
         // Kâbe canlı ve Cuma hutbesi (28 Kasım 2026)
         "kaaba" -> KaabaScreen { onRoute(null) }
-        "hadith" -> HadithScreen { onRoute(null) }
         "guide" -> PrayerGuideScreen({ onRoute(null) }) { onRoute("duas") }
         "leaf" -> CalendarLeafScreen { onRoute(null) }
         "moon" -> Page(L("moon.calendarLink"), onRoute) { MoonScreen() }
@@ -125,10 +118,8 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         "sunpath" -> Page(L("sunpath.title"), onRoute) { SunPathScreen() }
         // Fotoğraf ışığı (9 Kasım 2026): altın/mavi saat, gün doğumu ve batımı tahmini
         "photo" -> Page(L("photoApp.title"), onRoute) { PhotoLightScreen() }
-        // Panchang ve Rahu Kaal (10 Kasım 2026, Hindistan araştırması #9)
-        "panchang" -> Page(L("panchang.h1"), onRoute) { PanchangScreen() }
-        // Sitedeki dokuz araç (4 Kasım 2026)
-        in SITE_TOOL_TITLES.keys -> Page(L(SITE_TOOL_TITLES.getValue(route!!)), onRoute) { SiteToolScreen(route) }
+        // Satranç saati (sitedeki araçlardan uygulamada kalan tek araç; 25 Aralık 2026)
+        "chess" -> Page(L("chess.h1"), onRoute) { ChessClockScreen() }
         else -> if (route?.startsWith("quran:") == true) QuranScreen(route.removePrefix("quran:").toIntOrNull()) { onRoute(null) }
             else AllScreen(onRoute)
     }

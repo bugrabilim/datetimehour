@@ -189,7 +189,6 @@ class WorldMapWidget : BaseWidget() {
 
 object TimeWidgets {
     const val TIMER = "tr.bumba.time.WIDGET_TIMER"
-    const val FOCUS = "tr.bumba.time.WIDGET_FOCUS"
     val PRESETS = listOf(5, 10, 15, 30)
 
     fun pending(c: Context, action: String, code: Int, minutes: Int = 0): android.app.PendingIntent =
@@ -198,23 +197,10 @@ object TimeWidgets {
             android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE,
         )
 
-    /** Pomodoro çalışma süresini uygulamayı açmadan başlatır (PomodoroScreen'deki start ile aynı kayıtlar) */
-    fun startFocus(c: Context) {
-        val work = ToolState.int("pomo.work", 25)
-        val end = System.currentTimeMillis() + work * 60_000L
-        ToolState.putStr("pomo.phase", "work")
-        ToolState.putLong("pomo.end", end)
-        ToolState.putLong("pomo.left", 0L)
-        AlarmScheduler.schedule(c, AlarmScheduler.POMODORO, end, T("tools.pomodoro.phaseDone", L("tools.pomodoro.work")), AlarmScheduler.POMODORO)
-        PomoNoise.sync(c)
-        FocusBlock.sync(c)
-        LiveNotifications.sync(c)
-    }
-
     /** Süren sayaç değişince (LiveNotifications.sync çağırır) */
     fun refresh(c: Context) {
         val mgr = AppWidgetManager.getInstance(c) ?: return
-        for ((cls, w) in listOf(TimersWidget::class.java to TimersWidget(), FocusWidget::class.java to FocusWidget())) {
+        for ((cls, w) in listOf(TimersWidget::class.java to TimersWidget())) {
             val ids = runCatching { mgr.getAppWidgetIds(ComponentName(c, cls)) }.getOrDefault(IntArray(0))
             for (id in ids) mgr.updateAppWidget(id, w.views(c, id))
         }
@@ -228,7 +214,6 @@ class TimeWidgetReceiver : BroadcastReceiver() {
                 val m = intent.getIntExtra("min", 0)
                 if (m > 0) TimerItem.startNew(c, m * 60_000L, T("watch.minutes", m))
             }
-            TimeWidgets.FOCUS -> TimeWidgets.startFocus(c)
         }
         TimeWidgets.refresh(c)
     }
@@ -258,29 +243,6 @@ class TimersWidget : BaseWidget() {
             v.setTextViewText(btns[i], T("watch.minutes", m))
             v.setOnClickPendingIntent(btns[i], TimeWidgets.pending(c, TimeWidgets.TIMER, 7200 + i, m))
         }
-        v.setOnClickPendingIntent(R.id.root, WidgetUpdater.openApp(c, Tab.TOOLS, id))
-        return v
-    }
-}
-
-class FocusWidget : BaseWidget() {
-    override fun views(c: Context, id: Int): RemoteViews {
-        val v = RemoteViews(c.packageName, R.layout.widget_focus)
-        v.setTextViewText(R.id.title, L("widget.focus.name"))
-        val today = LocalDate.now().toString()
-        val minutes = PomoLog.load().filter { it.d == today }.sumOf { it.m }
-        v.setTextViewText(R.id.today, T("widget.focus.today", if (minutes < 60) T("watch.minutes", minutes) else Fmt.hm(minutes * 60)))
-        val end = ToolState.long("pomo.end")
-        val now = System.currentTimeMillis()
-        val running = end > now && ToolState.str("pomo.phase", "work") == "work"
-        v.setViewVisibility(R.id.run, if (running) View.VISIBLE else View.GONE)
-        v.setViewVisibility(R.id.start, if (running) View.GONE else View.VISIBLE)
-        if (running) {
-            v.setChronometer(R.id.run, SystemClock.elapsedRealtime() + (end - now), null, true)
-            v.setChronometerCountDown(R.id.run, true)
-        }
-        v.setTextViewText(R.id.start, L("widget.focus.start").let { s -> val w = ToolState.int("pomo.work", 25); if (w == 25) s else T("watch.minutes", w) + " ▶" })
-        v.setOnClickPendingIntent(R.id.start, TimeWidgets.pending(c, TimeWidgets.FOCUS, 7210))
         v.setOnClickPendingIntent(R.id.root, WidgetUpdater.openApp(c, Tab.TOOLS, id))
         return v
     }

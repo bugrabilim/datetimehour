@@ -70,17 +70,17 @@ fun PrayerScreen() {
         "method" -> { BackHandler { page = null }; PrayerMethodScreen { page = null }; return }
         // İbadet bölümü (Religion.kt)
         "quran" -> { BackHandler { page = null }; QuranScreen { page = null }; return }
-        "duas" -> { BackHandler { page = null }; DuasScreen { page = null }; return }
+        "duas", "esma", "hadith" -> { val start = page!!; ReadingsScreen(start) { page = null }; return }
+        // Ayrıntılar (25 Aralık 2026 sadeleştirmesi): Güneş-Ay yayı, ezani saat, kerahat, ek vakitler, Ramazan sayacı
+        "details" -> { BackHandler { page = null }; PrayerDetails { page = null }; return }
         "zikir" -> { BackHandler { page = null }; ZikirScreen { page = null }; return }
         // Halkalar (üyelik aşama 2b): ortak zikir ve hatim
-        "circles" -> { BackHandler { page = null }; CirclesScreen({ page = null }) { Nav.tool("account") }; return }
+        "circles" -> { BackHandler { page = null }; GroupsHub("circles") { page = null }; return }
         "track" -> { BackHandler { page = null }; TrackerScreen { page = null }; return }
         "zakat" -> { BackHandler { page = null }; ZakatScreen { page = null }; return }
         "reldays" -> { BackHandler { page = null }; ReligiousDaysScreen { page = null }; return }
         "greet" -> { BackHandler { page = null }; GreetingScreen { page = null }; return }
-        "esma" -> { BackHandler { page = null }; EsmaScreen { page = null }; return }
         "kaaba" -> { BackHandler { page = null }; KaabaScreen { page = null }; return }
-        "hadith" -> { BackHandler { page = null }; HadithScreen { page = null }; return }
         "guide" -> { BackHandler { page = null }; PrayerGuideScreen({ page = null }) { page = "duas" }; return }
         // İbadet sayfası (2. analiz #199): bütün ibadet bölümleri tek listede
         "worship" -> { BackHandler { page = null }; WorshipHub({ page = null }) { page = it }; return }
@@ -151,14 +151,8 @@ fun PrayerScreen() {
                 }
                 if (inline) PrayedSummary(today, entries, now, trackV) { trackV++ }
             }
-            PrayerVisual(now, place, entries)
-            // Bayram namazı (Diyanet: güneş + 38 dk), ezani saat ve Türkiye Takvimi ek vakitleri yalnız Diyanet yönteminde
-            val diyanet = PrayerMethod.isDiyanet(place)
-            if (diyanet) BayramRow(today, now, place)
-            if (diyanet) EzaniRow(today, now, place)
-            RamadanCountdown(now, place)
-            KerahatCard(entries, place)
-            if (diyanet) ExtraTimesCard(today, place)
+            // Bayram namazı (Diyanet: güneş + 38 dk) yalnız bayram ve arefe günü görünür
+            if (PrayerMethod.isDiyanet(place)) BayramRow(today, now, place)
             // İbadet satırı (2. analiz #199): dört kare, hepsi "İbadet" sayfasında; kilit ekranı anahtarı Bildirimler'de
             Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(L("worship.title"), Modifier.weight(1f), color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
@@ -170,8 +164,10 @@ fun PrayerScreen() {
                 WorshipTile("beads", L("zikir.title"), Modifier.weight(1f)) { page = "zikir" }
                 WorshipTile("checklist", L("track.title"), Modifier.weight(1f)) { page = "track" }
             }
-            // Eski "…" menüsü (sahibin isteği, 15 Kasım 2026: üstteki üç nokta kalktı, içindekiler İbadet'in altında)
+            // "Daha fazla" (25 Aralık 2026, patronun isteği: üstte ⋯ yerine en altta)
+            Text(L("common.more"), Modifier.padding(top = 6.dp), color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
             AppCard {
+                ToolRow("sun", L("settings.details")) { page = "details" }
                 ToolRow("share", L("share.prayer")) {
                     Share.image(shareCtx, ShareCards.prayer(place, java.time.Instant.now()), "vakitler-${place.today(now)}.png", L("share.prayer"))
                 }
@@ -222,16 +218,35 @@ private fun WorshipHub(onBack: () -> Unit, open: (String) -> Unit) {
             LinkCard("compass", L("qibla.link")) { open("qibla") }
             LinkCard("kaaba", L("kaaba.h1")) { open("kaaba") }
             LinkCard("book", L("quran.title")) { open("quran") }
-            LinkCard("hands", L("dua.title")) { open("duas") }
-            LinkCard("sparkles", L("esma.title")) { open("esma") }
-            LinkCard("scroll", L("hadith.title")) { open("hadith") }
+            LinkCard("hands", L("readings.title")) { open("duas") }
             LinkCard("guide", L("guide.title")) { open("guide") }
             LinkCard("beads", L("zikir.title")) { open("zikir") }
-            LinkCard("people", L("circle.title")) { open("circles") }
+            LinkCard("people", L("group.title")) { open("circles") }
             LinkCard("checklist", L("track.title")) { open("track") }
             LinkCard("star_crescent", L("relday.title")) { open("reldays") }
             LinkCard("love_letter", L("greet.title")) { open("greet") }
             LinkCard("coin", L("zakat.title")) { open("zakat") }
+        }
+    }
+}
+
+/** Vakitler › Daha fazla › Ayrıntılar: Güneş-Ay yayı, Ramazan sayacı, kerahat; Diyanet yönteminde ezani saat ve ek vakitler */
+@Composable
+private fun PrayerDetails(onBack: () -> Unit) {
+    val place = AppPlace.current()
+    val now = rememberNow()
+    val today = place.today(now)
+    val entries = place.entries(today)
+    val diyanet = PrayerMethod.isDiyanet(place)
+    Column(Modifier.fillMaxSize()) {
+        SubBar(L("settings.details"), onBack)
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            PrayerVisual(now, place, entries)
+            RamadanCountdown(now, place)
+            KerahatCard(entries, place)
+            if (diyanet) EzaniRow(today, now, place)
+            if (diyanet) ExtraTimesCard(today, place)
         }
     }
 }

@@ -4379,5 +4379,6 @@
     <string name="bar_addTitle">添加到底部栏</string>
     <string name="bar_remove">从底部栏移除</string>
     <string name="notify_adhanStop">停止宣礼</string>
+    <string name="readings_title">祈祷与阅读</string>
     <string name="app_name">时间与日期</string>
 </resources>

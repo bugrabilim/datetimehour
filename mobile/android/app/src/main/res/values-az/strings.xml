@@ -3597,7 +3597,7 @@
     <string name="settings_search">Parametrlərdə axtar</string>
     <string name="settings_noResult">Uyğun ayar yoxdur.</string>
     <string name="settings_details">Ətraflı</string>
-    <string name="common_more">Digər</string>
+    <string name="common_more">Daha çox</string>
     <string name="tab_all">Hamısı</string>
     <string name="all_search">Alət, ayar və ya məzmun axtarın</string>
     <string name="all_favs">Seçilmişlər</string>
@@ -4379,5 +4379,6 @@
     <string name="bar_addTitle">Alt panelə əlavə et</string>
     <string name="bar_remove">Alt paneldən çıxar</string>
     <string name="notify_adhanStop">Azanı dayandır</string>
+    <string name="readings_title">Dualar və oxumalar</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

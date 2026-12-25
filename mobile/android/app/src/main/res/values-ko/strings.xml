@@ -4379,5 +4379,6 @@
     <string name="bar_addTitle">하단 바에 추가</string>
     <string name="bar_remove">하단 바에서 제거</string>
     <string name="notify_adhanStop">아잔 중지</string>
+    <string name="readings_title">기도와 읽을거리</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

@@ -85,7 +85,7 @@ object Esma {
 }
 
 @Composable
-fun EsmaScreen(onBack: () -> Unit) {
+fun EsmaScreen(showBar: Boolean = true, onBack: () -> Unit) {
     val context = LocalContext.current
     val all = remember { Esma.load(context) }
     var q by rememberSaveable { mutableStateOf("") }
@@ -94,7 +94,7 @@ fun EsmaScreen(onBack: () -> Unit) {
     val list = q.trim().lowercase().let { s -> if (s.isEmpty()) all else all.filter { it.read.lowercase().contains(s) || it.meaning.lowercase().contains(s) || it.ar.contains(s) } }
     detail?.let { n -> EsmaCard(n) { detail = null } }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("esma.title"), onBack = onBack)
+        if (showBar) SubBar(L("esma.title"), onBack = onBack)
         OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp), placeholder = { Text(L("esma.search")) }, singleLine = true)
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
             items(list, key = { it.no }) { n ->
@@ -147,11 +147,11 @@ private fun HadithCard(h: Hadiths.Hadith) {
 }
 
 @Composable
-fun HadithScreen(onBack: () -> Unit) {
+fun HadithScreen(showBar: Boolean = true, onBack: () -> Unit) {
     val context = LocalContext.current
     val all = remember { Hadiths.load(context) }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("hadith.title"), onBack = onBack)
+        if (showBar) SubBar(L("hadith.title"), onBack = onBack)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Hadiths.today(context)?.let { SectionTitle(L("hadith.today")); HadithCard(it) }
             SectionTitle(L("hadith.title"))

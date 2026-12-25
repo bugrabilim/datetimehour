@@ -326,7 +326,14 @@ fun EnergyBlocksCard() {
 fun OpenAppRow(pkg: String, onChange: (String) -> Unit) {
     val context = LocalContext.current
     var open by remember { mutableStateOf(false) }
-    val apps = remember { FocusBlock.launchable(context) }
+    val apps = remember {
+        val pm = context.packageManager
+        pm.queryIntentActivities(android.content.Intent(android.content.Intent.ACTION_MAIN).addCategory(android.content.Intent.CATEGORY_LAUNCHER), 0)
+            .map { it.activityInfo.packageName to it.loadLabel(pm).toString() }
+            .filter { it.first != context.packageName }
+            .distinctBy { it.first }
+            .sortedBy { it.second.lowercase() }
+    }
     val name = apps.firstOrNull { it.first == pkg }?.second ?: L("alarm.openAppNone")
     Row(Modifier.fillMaxWidth().clickable { open = true }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(L("alarm.openApp"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
