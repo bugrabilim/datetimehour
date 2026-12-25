@@ -121,8 +121,9 @@ object Hadiths {
         val source: String get() = T("hadith.source", narrator, book, no.toString())
     }
 
-    private var cache: List<Hadith>? = null
-    fun load(c: Context): List<Hadith> = cache ?: runCatching {
+    // Önbellek dile bağlı: uygulama içinden dil değişince eski dildeki metin kalmasın
+    private var cache: Pair<String, List<Hadith>>? = null
+    fun load(c: Context): List<Hadith> = cache?.takeIf { it.first == Strings.lang }?.second ?: runCatching {
         val a = JSONArray(asset(c, "hadith.json") ?: "[]")
         val lang = Strings.lang
         fun JSONObject.l(k: String) = getJSONObject(k).let { o -> o.optString(lang).ifEmpty { o.optString("en") } }
@@ -130,7 +131,7 @@ object Hadiths {
             val o = a.getJSONObject(i)
             Hadith(o.getInt("n"), o.getString("ar"), o.l("r"), o.l("s"), if (lang == "ar") "" else o.l("t"))
         }
-    }.getOrDefault(emptyList()).also { cache = it }
+    }.getOrDefault(emptyList()).also { cache = Strings.lang to it }
 
     /** Günün hadisi: yılın gününe göre sırayla (iOS ile aynı: epoch günü mod sayı) */
     fun today(c: Context, day: LocalDate = LocalDate.now()): Hadith? = load(c).let { if (it.isEmpty()) null else it[Math.floorMod(day.toEpochDay(), it.size.toLong()).toInt()] }
