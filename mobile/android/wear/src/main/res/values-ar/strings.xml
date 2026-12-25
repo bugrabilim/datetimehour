@@ -181,5 +181,9 @@
     <string name="watch_countdown_name">العد التنازلي</string>
     <string name="watch_countdown_desc">أقرب عدّ تنازلي لديك من هاتفك.</string>
     <string name="watch_countdown_none">لا عدّ تنازلي</string>
+    <string name="prayer_adjust_title">تعديل الدقائق</string>
+    <string name="prayer_adjust_note">إذا اختلف تقويم مسجدك ببضع دقائق فعدّل الأوقات هنا. تستخدم الإشعارات والمنبهات والأدوات وإمساكية رمضان هذه القيمة أيضًا.</string>
+    <string name="prayer_adjust_reset">إعادة الضبط</string>
+    <string name="prayer_adjust_min">%1$s د</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

@@ -321,10 +321,18 @@ check(sm.split("<url>").slice(1).every((u) => (/\/namaz-vakitleri\/[a-z-]+\/[a-z
       const [hh, mm] = v.split(":").map(Number);
       check(mn[k] === hh * 60 + mm, `Kemenag Jakarta 10.11.2026 ${k}: ${mn[k]} ≠ ${v}`);
     }
-    const dm = (tz, lat, lon) => { const d = P.defaultMethod(tz, lat, lon); return d.m + (d.h ? "+h" : ""); };
+    const dm = (tz, lat, lon, lang) => { const d = P.defaultMethod(tz, lat, lon, lang); return d.m + (d.h ? "+h" : ""); };
     check(dm("Asia/Jakarta", -6.2, 106.8) === "kemenag" && dm("Asia/Makassar", -5.1, 119.4) === "kemenag" && dm("Asia/Kolkata", 28.6, 77.2) === "karachi+h"
       && dm("Asia/Kolkata", 9.9, 76.3) === "karachi" && dm("Asia/Karachi", 24.9, 67) === "karachi+h" && dm("Asia/Singapore", 1.3, 103.8) === "singapore"
-      && dm("Europe/Istanbul", 41, 29) === "diyanet" && dm("Europe/Berlin", 52.5, 13.4) === "diyanet", "bölgeye göre varsayılan yöntem");
+      && dm("Europe/Istanbul", 41, 29) === "diyanet" && dm("Europe/Berlin", 52.5, 13.4, "tr") === "diyanet" && dm("Europe/Berlin", 52.5, 13.4, "de") === "mwl"
+      && dm("Europe/London", 51.5, -0.1) === "mwl" && dm("Asia/Riyadh", 24.7, 46.7) === "makkah" && dm("Asia/Dubai", 25.2, 55.3) === "gulf"
+      && dm("Africa/Cairo", 30, 31.2) === "egypt" && dm("America/New_York", 40.7, -74, "tr") === "isna" && dm("Asia/Baku", 40.4, 49.9, "en") === "diyanet"
+      && dm("Europe/Moscow", 55.8, 37.6) === "russia" && dm("Asia/Tehran", 35.7, 51.4) === "tehran", "bölgeye göre varsayılan yöntem");
+    // Ümmü'l-Kura'da Ramazan'da yatsı akşamdan 120 dk sonra; kullanıcı düzeltmesi yöntemin düzeltmesine eklenir
+    const mk = P.methodParams("makkah", false), mkR = P.dayParams(mk, true), rr = P.times(2027, 2, 20, 21.42, 39.83, 3, mkR);
+    check(Math.round((rr.isha - rr.maghrib) * 60) === 120 && P.dayParams(mk, false) === mk && P.dayParams(P.PARAMS, true) === P.PARAMS, "Ümmü'l-Kura Ramazan yatsısı");
+    const ua = P.dayParams(P.PARAMS, false, { maghrib: 3, fajr: -2 });
+    check(ua.adj.maghrib === P.PARAMS.adj.maghrib + 3 && ua.adj.fajr === -2 && P.PARAMS.adj.fajr === 0, "kullanıcı dakika düzeltmesi");
   }
   const hl = m.exports.times(2027, 6, 21, 64.1, -21.9, 0); // Reykjavik: imsak/yatsı açısı oluşmaz, yedide bir kuralı
   check(Object.values(hl).every((x) => Number.isFinite(x)), "namaz hesabı: yüksek enlemde NaN");

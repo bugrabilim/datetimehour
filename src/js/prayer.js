@@ -13,6 +13,14 @@
   var months = CAL.monthsTitle || CAL.months || [];
   var order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"];
   var TR_TZ = "Europe/Istanbul";
+  var LANG = (doc.documentElement.lang || "").slice(0, 2);
+  /* Ramazan günleri (Ümmü'l-Kura'da yatsı 120 dk; P.dayParams) */
+  var RAMS = ((S.T.im || {}).ramadans) || [];
+  function inRamadan(y, m, d) {
+    var iso = y + "-" + pad(m) + "-" + pad(d);
+    for (var i = 0; i < RAMS.length; i++) if (RAMS[i].from <= iso && (!RAMS[i].to || iso <= RAMS[i].to)) return true;
+    return false;
+  }
 
   var placeEl = root.querySelector("[data-pr-place]");
   var labelEl = root.querySelector("[data-pr-nextlabel]");
@@ -34,7 +42,7 @@
   var mKem = doc.querySelector("[data-pr-kemenag]"), trOnly = doc.querySelectorAll("[data-pr-tr]");
   function resolveMethod() {
     if (stored.m && P.METHODS[stored.m]) { method = { m: stored.m, h: stored.h ? 1 : 0 }; fromRegion = false; }
-    else if (state) { method = P.defaultMethod(state.tz, state.lat, state.lon); fromRegion = method.m !== "diyanet" || !!method.h; }
+    else if (state) { method = P.defaultMethod(state.tz, state.lat, state.lon, LANG); fromRegion = method.m !== "diyanet" || !!method.h; }
     params = P.methodParams(method.m, !!method.h);
   }
   function showMethod() {
@@ -69,10 +77,11 @@
   /* Günün vakitleri: gece yarısından itibaren dakika (yuvarlanmış) */
   function dayTimes(y, m, d) {
     var off = offHours(y, m, d);
-    var r = P.times(y, m, d, state.lat, state.lon, off, params);
+    var dp = P.dayParams(params, inRamadan(y, m, d));
+    var r = P.times(y, m, d, state.lat, state.lon, off, dp);
     var out = { off: off };
-    order.forEach(function (k) { out[k] = P.toMin(r[k], params, k); });
-    var ex = P.methodRows(y, m, d, state.lat, state.lon, off, params, out.fajr);
+    order.forEach(function (k) { out[k] = P.toMin(r[k], dp, k); });
+    var ex = P.methodRows(y, m, d, state.lat, state.lon, off, dp, out.fajr);
     out.imsak = ex ? ex.imsak : null; out.duha = ex ? ex.duha : null;
     return out;
   }

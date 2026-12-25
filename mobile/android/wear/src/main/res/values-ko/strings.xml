@@ -181,5 +181,9 @@
     <string name="watch_countdown_name">카운트다운</string>
     <string name="watch_countdown_desc">휴대폰에 있는 가장 가까운 카운트다운.</string>
     <string name="watch_countdown_none">카운트다운 없음</string>
+    <string name="prayer_adjust_title">분 단위 조정</string>
+    <string name="prayer_adjust_note">다니는 모스크의 시간표와 몇 분 차이가 나면 여기서 시간을 옮기세요. 알림, 알람, 위젯, 라마단 시간표에도 적용됩니다.</string>
+    <string name="prayer_adjust_reset">초기화</string>
+    <string name="prayer_adjust_min">%1$s분</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

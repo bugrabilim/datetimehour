@@ -181,5 +181,9 @@
     <string name="watch_countdown_name">Cuenta atrás</string>
     <string name="watch_countdown_desc">Su cuenta atrás más cercana, desde el teléfono.</string>
     <string name="watch_countdown_none">Sin cuenta atrás</string>
+    <string name="prayer_adjust_title">Ajuste de minutos</string>
+    <string name="prayer_adjust_note">Si el horario de su mezquita difiere unos minutos, ajuste las horas aquí. Las notificaciones, alarmas, widgets y el calendario de Ramadán también lo usan.</string>
+    <string name="prayer_adjust_reset">Restablecer</string>
+    <string name="prayer_adjust_min">%1$s min</string>
     <string name="app_name">Hora y Fecha</string>
 </resources>

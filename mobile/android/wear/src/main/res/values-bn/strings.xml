@@ -181,5 +181,9 @@
     <string name="watch_countdown_name">কাউন্টডাউন</string>
     <string name="watch_countdown_desc">ফোন থেকে আপনার সবচেয়ে কাছের কাউন্টডাউন।</string>
     <string name="watch_countdown_none">কোনো কাউন্টডাউন নেই</string>
+    <string name="prayer_adjust_title">মিনিট সমন্বয়</string>
+    <string name="prayer_adjust_note">আপনার মসজিদের সময়সূচি কয়েক মিনিট আলাদা হলে এখানে সময় এগিয়ে-পিছিয়ে নিন। বিজ্ঞপ্তি, অ্যালার্ম, উইজেট ও রমজানের সময়সূচিও এই মান ব্যবহার করে।</string>
+    <string name="prayer_adjust_reset">রিসেট</string>
+    <string name="prayer_adjust_min">%1$s মিনিট</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

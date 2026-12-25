@@ -609,6 +609,7 @@ fun PrayedSummary(day: LocalDate, entries: List<AppPlace.Entry>, now: Instant, v
 /** Gökyüzü zeminli kalan süre bloğu (#65, #66): dokununca sözle/saat olarak */
 @Composable
 fun SkyCountdown(entries: List<AppPlace.Entry>, next: AppPlace.Entry, now: Instant) {
+    val nextName = next.prayer.ramadanTitle(next.at, AppPlace.current().zone)
     var words by remember { mutableStateOf(Prefs.store.getBoolean("prayer.words", false)) }
     val left = next.at.epochSecond - now.epochSecond
     val sky = skyColors(entries, now, Theme.c.dark)
@@ -616,7 +617,7 @@ fun SkyCountdown(entries: List<AppPlace.Entry>, next: AppPlace.Entry, now: Insta
     androidx.compose.foundation.layout.Box(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Brush.verticalGradient(sky.colors))
             .clickable { words = !words; Prefs.store.edit().putBoolean("prayer.words", words).apply() }
-            .semantics { contentDescription = countdownWords(left, next.prayer.title) + ". " + L("prayer.wordsHint") },
+            .semantics { contentDescription = countdownWords(left, nextName) + ". " + L("prayer.wordsHint") },
     ) {
     HatemMotif(Modifier.align(Alignment.TopEnd).offset(x = 28.dp, y = (-28).dp).size(110.dp), sky.text, 0.10f)
     SkylineMotif(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(34.dp), sky.text, 0.12f)
@@ -626,13 +627,13 @@ fun SkyCountdown(entries: List<AppPlace.Entry>, next: AppPlace.Entry, now: Insta
     ) {
         if (words) {
             LineIcon(LineIconMap.prayer(next.prayer), 26.dp, c1 = sky.text, c2 = sky.text)
-            Text(countdownWords(left, next.prayer.title), color = sky.text, fontSize = 30.sp, fontFamily = AppFonts.heading,
+            Text(countdownWords(left, nextName), color = sky.text, fontSize = 30.sp, fontFamily = AppFonts.heading,
                 fontWeight = FontWeight.Medium, textAlign = TextAlign.Center)
         } else {
             // Simge ve "… vaktine kalan süre" tek satırda (16 Kasım 2026: Vakitler ekranı Yatsı'ya kadar sığsın)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 LineIcon(LineIconMap.prayer(next.prayer), 22.dp, c1 = sky.text, c2 = sky.text)
-                Text(T("prayer.nextIn", next.prayer.title), color = sky.text.copy(alpha = 0.88f), fontSize = 15.sp)
+                Text(T("prayer.nextIn", nextName), color = sky.text.copy(alpha = 0.88f), fontSize = 15.sp)
             }
             // Büyük sayaç: ince (300) ve tablo rakamlı (doğal tasarım bölüm 3.2)
             Text(Fmt.countdown(left), color = sky.text, fontSize = 52.sp, fontWeight = FontWeight.Light, style = Tnum)

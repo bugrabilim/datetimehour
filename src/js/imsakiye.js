@@ -37,8 +37,8 @@
       var d = new Date(t), y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, dd = d.getUTCDate();
       var off = S.offsetMin(new Date(Date.UTC(y, m - 1, dd, 12)), place.tz) / 60;
       var pm = {}; try { pm = JSON.parse(S.store("sth-prayer") || "{}") || {}; } catch (e) {}
-      if (!pm.m || !P.METHODS[pm.m]) pm = P.defaultMethod(place.tz, place.lat, place.lon); // kullanıcı seçmediyse bölgeye göre
-      var prm = P.methodParams(pm.m, !!pm.h), r = P.times(y, m, dd, place.lat, place.lon, off, prm), wd = (d.getUTCDay() + 6) % 7;
+      if (!pm.m || !P.METHODS[pm.m]) pm = P.defaultMethod(place.tz, place.lat, place.lon, (document.documentElement.lang || "").slice(0, 2)); // kullanıcı seçmediyse bölgeye göre
+      var prm = P.dayParams(P.methodParams(pm.m, !!pm.h), true), r = P.times(y, m, dd, place.lat, place.lon, off, prm), wd = (d.getUTCDay() + 6) % 7;
       var mins = ORDER.map(function (k) { return P.toMin(r[k], prm, k); });
       // Kemenag'da sahur sütunu ihtiyat imsakıdır (sabahtan 10 dk önce)
       var ex = P.methodRows(y, m, dd, place.lat, place.lon, off, prm, mins[0]);

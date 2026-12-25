@@ -1,6 +1,12 @@
 package tr.bumba.time
 
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material3.Icon
 import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -68,6 +74,33 @@ import kotlin.math.sin
 
 // Hesap yöntemi
 
+/**
+ * Vakitlerin dakika düzeltmesi (26 Aralık 2026, Ramazan rakip analizi #3: "camim farklı okuyor"): imsak, güneş, öğle, ikindi,
+ * akşam, yatsı için −30…+30 dk; `prayer.adjust` = "f,s,d,a,m,i". iOS'ta aynı anahtar.
+ */
+object PrayerAdjust {
+    const val KEY = "prayer.adjust"
+    const val MAX = 30
+    val ORDER = listOf(Prayer.FAJR, Prayer.SUNRISE, Prayer.DHUHR, Prayer.ASR, Prayer.MAGHRIB, Prayer.ISHA)
+    fun values(): IntArray {
+        val raw = if (Prefs.ready) Prefs.store.getString(KEY, "") ?: "" else ""
+        val parts = raw.split(",").map { it.trim().toIntOrNull() ?: 0 }
+        return IntArray(6) { parts.getOrElse(it) { 0 }.coerceIn(-MAX, MAX) }
+    }
+    fun get(p: Prayer): Int = values()[ORDER.indexOf(p)]
+    fun set(p: Prayer, v: Int) {
+        val a = values(); a[ORDER.indexOf(p)] = v.coerceIn(-MAX, MAX)
+        if (a.all { it == 0 }) Prefs.store.edit().remove(KEY).apply() else Prefs.store.edit().putString(KEY, a.joinToString(",")).apply()
+    }
+    fun reset() = Prefs.store.edit().remove(KEY).apply()
+    val any: Boolean get() = values().any { it != 0 }
+    val adjustments: PrayerTimes.Adjustments? get() {
+        val a = values()
+        if (a.all { it == 0 }) return null
+        return PrayerTimes.Adjustments(a[0].toDouble(), a[1].toDouble(), a[2].toDouble(), a[3].toDouble(), a[4].toDouble(), a[5].toDouble())
+    }
+}
+
 object PrayerMethod {
     const val METHOD = "prayer.method"
     const val HANAFI = "prayer.hanafi"
@@ -75,10 +108,16 @@ object PrayerMethod {
     val chosen: Boolean get() = Prefs.ready && Prefs.store.contains(METHOD)
     private fun place(): AppPlace? = if (Prefs.ready) runCatching { AppPlace.current() }.getOrNull() else null
     fun regionDefault(place: AppPlace?): PrayerTimes.DefaultMethod =
-        place?.let { PrayerTimes.defaultMethod(it.zone.id, it.lat, it.lon) } ?: PrayerTimes.DefaultMethod("diyanet", false)
+        place?.let { PrayerTimes.defaultMethod(it.zone.id, it.lat, it.lon, Strings.lang) } ?: PrayerTimes.DefaultMethod("diyanet", false)
     fun id(place: AppPlace?): String = if (chosen) Prefs.store.getString(METHOD, "diyanet") ?: "diyanet" else regionDefault(place).id
     fun hanafi(place: AppPlace?): Boolean = if (chosen) Prefs.store.getBoolean(HANAFI, false) else regionDefault(place).hanafi
     fun params(place: AppPlace? = place()): PrayerTimes.Parameters = PrayerTimes.Parameters.method(id(place), hanafi(place))
+    /**
+     * Güne özel parametre (26 Aralık 2026, Ramazan rakip analizi #2–#3): Ümmü'l-Kura'da Ramazan'da yatsı 120 dk; kullanıcının
+     * dakika düzeltmesi (`prayer.adjust`). Vakit listesi, bildirimler, widget'lar ve imsakiye hep bundan geçer.
+     */
+    fun params(place: AppPlace?, day: java.time.LocalDate): PrayerTimes.Parameters =
+        params(place).forDay(Hijri.date(day)?.month == 9, PrayerAdjust.adjustments)
     /** Yöntem bölgeden mi geldi (Diyanet dışı bir varsayılan) */
     fun fromRegion(place: AppPlace?): Boolean = !chosen && regionDefault(place).let { it.id != "diyanet" || it.hanafi }
     val id: String get() = id(place())
@@ -133,13 +172,15 @@ fun PrayerMethodScreen(onBack: () -> Unit) {
                     Text(L(if (h) "prayer.method.asrHanafi" else "prayer.method.asrStd"), color = Theme.c.text, fontSize = 15.sp)
                 }
             }
+            // Dakika düzeltmesi (26 Aralık 2026, Ramazan rakip analizi #3): camiinin takvimine uymak için
+            PrayerAdjustCard { WidgetUpdater.updateAll(context); PrayerNotifier.reschedule(context) }
             if (regional) Text(PrayerMethod.label(place), color = Theme.c.muted, fontSize = 12.sp)
             if (method == "kemenag") Text(L("prayer.method.kemenagNote"), color = Theme.c.muted, fontSize = 12.sp)
             Text(L("prayer.method.appNote"), color = Theme.c.muted, fontSize = 12.sp)
             // Hicri takvim: Diyanet, Endonezya (Kemenag) ya da yere göre; ay başı ±1 gün (10 Kasım 2026)
             AppCard {
                 SectionTitle(L("hijriCal.title"))
-                for (c in listOf("auto", "diyanet", "kemenag")) Row(Modifier.fillMaxWidth().clickable { hijriCal = c; saveHijri() }, verticalAlignment = Alignment.CenterVertically) {
+                for (c in listOf("auto", "diyanet", "kemenag", "ummalqura")) Row(Modifier.fillMaxWidth().clickable { hijriCal = c; saveHijri() }, verticalAlignment = Alignment.CenterVertically) {
                     RadioButton(hijriCal == c, { hijriCal = c; saveHijri() }, colors = RadioButtonDefaults.colors(selectedColor = Theme.c.accent))
                     Text(L("hijriCal.$c"), color = Theme.c.text, fontSize = 15.sp)
                 }
@@ -153,6 +194,34 @@ fun PrayerMethodScreen(onBack: () -> Unit) {
             }
             Text((todayHijri?.text?.let { "☾ $it · " } ?: "") + L("hijriCal.note"), color = Theme.c.muted, fontSize = 12.sp)
         }
+    }
+}
+
+/** Vakitlerin dakika düzeltmesi kartı: her vakit için −/+ (±30 dk), "Sıfırla" */
+@Composable
+fun PrayerAdjustCard(onChange: () -> Unit) {
+    var v by remember { mutableStateOf(PrayerAdjust.values().toList()) }
+    AppCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(L("prayer.adjust.title"), Modifier.weight(1f), color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            if (v.any { it != 0 }) androidx.compose.material3.TextButton(onClick = { PrayerAdjust.reset(); v = PrayerAdjust.values().toList(); onChange() }) {
+                Text(L("prayer.adjust.reset"), color = Theme.c.accent)
+            }
+        }
+        PrayerAdjust.ORDER.forEachIndexed { i, p ->
+            Row(Modifier.fillMaxWidth().heightIn(min = 40.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(p.title, Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
+                androidx.compose.material3.IconButton(onClick = { PrayerAdjust.set(p, v[i] - 1); v = PrayerAdjust.values().toList(); onChange() }, enabled = v[i] > -PrayerAdjust.MAX) {
+                    Icon(Icons.Filled.Remove, "−", tint = Theme.c.accent)
+                }
+                Text((if (v[i] > 0) "+" else "") + T("prayer.adjust.min", v[i]), Modifier.widthIn(min = 64.dp),
+                    color = if (v[i] == 0) Theme.c.muted else Theme.c.text, fontSize = 15.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = Tnum)
+                androidx.compose.material3.IconButton(onClick = { PrayerAdjust.set(p, v[i] + 1); v = PrayerAdjust.values().toList(); onChange() }, enabled = v[i] < PrayerAdjust.MAX) {
+                    Icon(Icons.Filled.Add, "+", tint = Theme.c.accent)
+                }
+            }
+        }
+        Text(L("prayer.adjust.note"), color = Theme.c.muted, fontSize = 12.sp)
     }
 }
 

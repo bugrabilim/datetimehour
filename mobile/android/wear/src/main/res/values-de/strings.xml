@@ -181,5 +181,9 @@
     <string name="watch_countdown_name">Countdown</string>
     <string name="watch_countdown_desc">Ihr nächster Countdown vom Telefon.</string>
     <string name="watch_countdown_none">Kein Countdown</string>
+    <string name="prayer_adjust_title">Minutenkorrektur</string>
+    <string name="prayer_adjust_note">Weicht der Kalender Ihrer Moschee um einige Minuten ab, verschieben Sie die Zeiten hier. Benachrichtigungen, Wecker, Widgets und der Ramadan-Kalender übernehmen das.</string>
+    <string name="prayer_adjust_reset">Zurücksetzen</string>
+    <string name="prayer_adjust_min">%1$s Min.</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

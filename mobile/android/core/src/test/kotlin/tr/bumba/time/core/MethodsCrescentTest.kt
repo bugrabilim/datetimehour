@@ -56,9 +56,17 @@ class MethodsCrescentTest {
             }
         }
         for (r in file.getJSONArray("region").objects()) {
-            val dm = PrayerTimes.defaultMethod(r.getString("tz"), r.getDouble("lat"), r.getDouble("lon"))
-            assertEquals(r.getString("method"), dm.id, r.getString("tz"))
+            val dm = PrayerTimes.defaultMethod(r.getString("tz"), r.getDouble("lat"), r.getDouble("lon"), r.getString("lang"))
+            assertEquals(r.getString("method"), dm.id, r.getString("tz") + " " + r.getString("lang"))
             assertEquals(r.getBoolean("hanafi"), dm.hanafi, r.getString("tz") + " " + r.getDouble("lat"))
+        }
+        // Ümmü'l-Kura Ramazan yatsısı ve kullanıcı dakika düzeltmesi (sitedeki dayParams)
+        for (c in file.getJSONArray("dayParams").objects()) {
+            val u = c.getJSONArray("user").let { a -> PrayerTimes.Adjustments(a.getDouble(0), a.getDouble(1), a.getDouble(2), a.getDouble(3), a.getDouble(4), a.getDouble(5)) }
+            val p = PrayerTimes.Parameters.method(c.getString("method"), false).forDay(c.getBoolean("ramadan"), u)
+            val day = PrayerTimes.times(2027, 2, 20, c.getDouble("lat"), c.getDouble("lon"), c.getDouble("tz"), p)
+            val t = c.getJSONArray("times")
+            Prayer.entries.forEachIndexed { i, prayer -> assertEquals(t.getDouble(i), day[prayer]!!, 1e-6, "${c.getString("method")} ${c.getBoolean("ramadan")} ${prayer.key}") }
         }
     }
 

@@ -55,6 +55,8 @@ object PrayerTimes {
         val maghrib: Double = 7.9,
         val isha: Double = 0.9,
     ) {
+        operator fun plus(o: Adjustments) = Adjustments(fajr + o.fajr, sunrise + o.sunrise, dhuhr + o.dhuhr, asr + o.asr, maghrib + o.maghrib, isha + o.isha)
+        val isZero: Boolean get() = fajr == 0.0 && sunrise == 0.0 && dhuhr == 0.0 && asr == 0.0 && maghrib == 0.0 && isha == 0.0
         companion object {
             val ZERO = Adjustments(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
         }
@@ -86,7 +88,22 @@ object PrayerTimes {
         val imsakMinutes: Double = 0.0,
         val duhaAltitude: Double = 0.0,
         val duhaMinutes: Double = 0.0,
+        /** Ramazan'da yatsı akşamdan bu kadar dakika sonra (0 = değişmez; Ümmü'l-Kura 120) */
+        val ramadanIshaMinutes: Double = 0.0,
     ) {
+        /**
+         * Güne özel parametre (sitedeki `dayParams`; 26 Aralık 2026): Ramazan'da [ramadanIshaMinutes], kullanıcının dakika
+         * düzeltmesi yöntemin düzeltmesine eklenir.
+         */
+        fun forDay(ramadan: Boolean, user: Adjustments? = null): Parameters {
+            val useR = ramadan && ramadanIshaMinutes != 0.0
+            val useU = user != null && !user.isZero
+            if (!useR && !useU) return this
+            return copy(
+                ishaMinutes = if (useR) ramadanIshaMinutes else ishaMinutes,
+                adjustments = if (useU) adjustments + user!! else adjustments,
+            )
+        }
         companion object {
             /** Diyanet ile uyumlu varsayılanlar. */
             val DIYANET = Parameters()
@@ -99,6 +116,7 @@ object PrayerTimes {
                     fajrAngle = m.fajr, ishaAngle = m.isha, sunriseAngle = m.sunrise, sunsetAngle = m.maghrib, ishaMinutes = m.ishaMinutes,
                     asrFactor = if (hanafi) 2.0 else 1.0, adjustments = m.adjustments ?: Adjustments.ZERO, rounding = m.rounding,
                     imsakMinutes = m.imsakMinutes, duhaAltitude = m.duhaAltitude, duhaMinutes = m.duhaMinutes,
+                    ramadanIshaMinutes = m.ramadanIshaMinutes,
                 )
             }
         }
@@ -109,6 +127,7 @@ object PrayerTimes {
         val fajr: Double, val isha: Double, val ishaMinutes: Double = 0.0, val maghrib: Double = 0.833,
         val sunrise: Double = 0.833, val adjustments: Adjustments? = null, val rounding: Rounding = Rounding.NEAREST,
         val imsakMinutes: Double = 0.0, val duhaAltitude: Double = 0.0, val duhaMinutes: Double = 0.0,
+        val ramadanIshaMinutes: Double = 0.0,
     )
 
     val METHOD_IDS = listOf("diyanet", "mwl", "isna", "egypt", "makkah", "karachi", "tehran", "jafari", "gulf", "kuwait", "qatar", "singapore", "kemenag", "france", "russia")
@@ -117,7 +136,7 @@ object PrayerTimes {
         "mwl" to Method(18.0, 17.0),
         "isna" to Method(15.0, 15.0),
         "egypt" to Method(19.5, 17.5),
-        "makkah" to Method(18.5, 0.0, ishaMinutes = 90.0),
+        "makkah" to Method(18.5, 0.0, ishaMinutes = 90.0, ramadanIshaMinutes = 120.0),
         "karachi" to Method(18.0, 18.0),
         "tehran" to Method(17.7, 14.0, maghrib = 4.5),
         "jafari" to Method(16.0, 14.0, maghrib = 4.0),
@@ -215,23 +234,45 @@ object PrayerTimes {
     }
 
     /**
-     * Bölgeye göre varsayılan yöntem (sitedeki `defaultMethod`): kullanıcı seçmediyse yerin saat dilimine (Kerala için
-     * koordinata) bakılır. Endonezya Kemenag; Malezya, Singapur, Brunei Singapur; Pakistan, Hindistan, Bangladeş,
-     * Afganistan Karaçi + Hanefî (Kerala ve Lakşadvip'te standart ikindi); diğer her yer Diyanet.
+     * Bölgeye göre varsayılan yöntem (sitedeki `defaultMethod`; 26 Aralık 2026'da genişledi): kullanıcı seçmediyse yerin saat
+     * dilimine (Kerala için koordinata) bakılır; tablodaki bölgelerin yöntemi sitedeki REGION_METHOD, diğer yerlerde arayüz
+     * Türkçe ya da Azericeyse Diyanet, değilse MWL.
      */
     private val REGION_TZ = mapOf(
         "Asia/Jakarta" to "ID", "Asia/Pontianak" to "ID", "Asia/Makassar" to "ID", "Asia/Jayapura" to "ID", "Asia/Ujung_Pandang" to "ID",
         "Asia/Kuala_Lumpur" to "MY", "Asia/Kuching" to "MY", "Asia/Singapore" to "SG", "Singapore" to "SG", "Asia/Brunei" to "BN",
-        "Asia/Karachi" to "PK", "Asia/Kolkata" to "IN", "Asia/Calcutta" to "IN", "Asia/Dhaka" to "BD", "Asia/Dacca" to "BD", "Asia/Kabul" to "AF",
-        "Europe/Istanbul" to "TR", "Asia/Istanbul" to "TR", "Turkey" to "TR",
+        "Asia/Karachi" to "PK", "Asia/Kolkata" to "IN", "Asia/Calcutta" to "IN", "Asia/Dhaka" to "BD", "Asia/Dacca" to "BD",
+        "Asia/Kabul" to "AF", "Europe/Istanbul" to "TR", "Asia/Istanbul" to "TR", "Turkey" to "TR", "Asia/Famagusta" to "TR",
+        "Asia/Riyadh" to "SA", "Asia/Aden" to "YE", "Asia/Dubai" to "AE", "Asia/Muscat" to "OM", "Asia/Bahrain" to "BH",
+        "Asia/Kuwait" to "KW", "Asia/Qatar" to "QA", "Africa/Cairo" to "EG", "Egypt" to "EG", "Africa/Tripoli" to "LY",
+        "Libya" to "LY", "Africa/Khartoum" to "SD", "Asia/Damascus" to "SY", "Asia/Beirut" to "LB", "Asia/Amman" to "JO",
+        "Asia/Gaza" to "PS", "Asia/Hebron" to "PS", "Asia/Tehran" to "IR", "Iran" to "IR", "Africa/Casablanca" to "MA",
+        "Africa/El_Aaiun" to "MA", "Africa/Algiers" to "DZ", "Africa/Tunis" to "TN", "Asia/Baku" to "AZ", "Asia/Tashkent" to "UZ",
+        "Asia/Samarkand" to "UZ", "Asia/Almaty" to "KZ", "Asia/Qostanay" to "KZ", "Asia/Qyzylorda" to "KZ", "Asia/Aqtobe" to "KZ",
+        "Asia/Aqtau" to "KZ", "Asia/Atyrau" to "KZ", "Asia/Oral" to "KZ", "Asia/Bishkek" to "KG", "Asia/Dushanbe" to "TJ",
+        "Asia/Ashgabat" to "TM", "America/New_York" to "US", "America/Chicago" to "US", "America/Denver" to "US", "America/Phoenix" to "US",
+        "America/Los_Angeles" to "US", "America/Anchorage" to "US", "America/Detroit" to "US", "America/Boise" to "US", "America/Indiana/Indianapolis" to "US",
+        "America/Kentucky/Louisville" to "US", "America/Juneau" to "US", "Pacific/Honolulu" to "US", "US/Eastern" to "US", "US/Central" to "US",
+        "US/Mountain" to "US", "US/Pacific" to "US", "America/Toronto" to "CA", "America/Montreal" to "CA", "America/Vancouver" to "CA",
+        "America/Edmonton" to "CA", "America/Winnipeg" to "CA", "America/Halifax" to "CA", "America/St_Johns" to "CA", "America/Regina" to "CA",
+        "America/Moncton" to "CA", "Europe/Moscow" to "RU", "Europe/Kaliningrad" to "RU", "Europe/Samara" to "RU", "Europe/Volgograd" to "RU",
+        "Europe/Saratov" to "RU", "Europe/Ulyanovsk" to "RU", "Europe/Astrakhan" to "RU", "Europe/Kirov" to "RU", "Asia/Yekaterinburg" to "RU",
+        "Asia/Omsk" to "RU", "Asia/Novosibirsk" to "RU", "Asia/Barnaul" to "RU", "Asia/Tomsk" to "RU", "Asia/Novokuznetsk" to "RU",
+        "Asia/Krasnoyarsk" to "RU", "Asia/Irkutsk" to "RU", "Asia/Yakutsk" to "RU", "Asia/Vladivostok" to "RU", "W-SU" to "RU",
+    )
+    private val REGION_METHOD = mapOf(
+        "SA" to "makkah", "YE" to "makkah", "AE" to "gulf", "OM" to "gulf", "BH" to "gulf", "KW" to "kuwait", "QA" to "qatar",
+        "EG" to "egypt", "LY" to "egypt", "SD" to "egypt", "SY" to "egypt", "LB" to "egypt", "JO" to "egypt", "PS" to "egypt",
+        "IR" to "tehran", "MA" to "mwl", "DZ" to "mwl", "TN" to "mwl", "US" to "isna", "CA" to "isna", "RU" to "russia",
+        "TR" to "diyanet", "AZ" to "diyanet", "UZ" to "diyanet", "KZ" to "diyanet", "KG" to "diyanet", "TJ" to "diyanet", "TM" to "diyanet",
     )
     fun region(zoneId: String): String = REGION_TZ[zoneId] ?: ""
     data class DefaultMethod(val id: String, val hanafi: Boolean)
-    fun defaultMethod(zoneId: String, lat: Double, lon: Double): DefaultMethod = when (val r = region(zoneId)) {
+    fun defaultMethod(zoneId: String, lat: Double, lon: Double, lang: String = ""): DefaultMethod = when (val r = region(zoneId)) {
         "ID" -> DefaultMethod("kemenag", false)
         "MY", "SG", "BN" -> DefaultMethod("singapore", false)
         "PK", "IN", "BD", "AF" -> DefaultMethod("karachi", !(r == "IN" && lat >= 8 && lat <= 12.8 && lon >= 71.5 && lon <= 77.4))
-        else -> DefaultMethod("diyanet", false)
+        else -> REGION_METHOD[r]?.let { DefaultMethod(it, false) } ?: DefaultMethod(if (lang == "tr" || lang == "az") "diyanet" else "mwl", false)
     }
 
     /** Bir gün için vakitler; saat dilimi farkı sitedeki gibi o günün UTC öğlesindeki farktır. */

@@ -181,5 +181,9 @@
     <string name="watch_countdown_name">Contagem regressiva</string>
     <string name="watch_countdown_desc">Sua contagem regressiva mais próxima, do celular.</string>
     <string name="watch_countdown_none">Nenhuma contagem</string>
+    <string name="prayer_adjust_title">Ajuste de minutos</string>
+    <string name="prayer_adjust_note">Se o horário da sua mesquita difere alguns minutos, ajuste os horários aqui. Notificações, alarmes, widgets e o calendário do Ramadã também usam esse valor.</string>
+    <string name="prayer_adjust_reset">Redefinir</string>
+    <string name="prayer_adjust_min">%1$s min</string>
     <string name="app_name">Hora e Data</string>
 </resources>

@@ -181,5 +181,9 @@
     <string name="watch_countdown_name">Countdown</string>
     <string name="watch_countdown_desc">Ang pinakamalapit mong countdown mula sa telepono.</string>
     <string name="watch_countdown_none">Walang countdown</string>
+    <string name="prayer_adjust_title">Pag-aayos ng minuto</string>
+    <string name="prayer_adjust_note">Kung ilang minuto ang pagkakaiba ng iskedyul ng inyong moske, iusog dito ang mga oras. Gagamitin din ito ng mga notification, alarm, widget at iskedyul ng Ramadan.</string>
+    <string name="prayer_adjust_reset">I-reset</string>
+    <string name="prayer_adjust_min">%1$s min</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

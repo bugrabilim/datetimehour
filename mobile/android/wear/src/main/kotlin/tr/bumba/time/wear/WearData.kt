@@ -36,7 +36,7 @@ data class WPlace(val id: String, val name: String, val lat: Double, val lon: Do
 
     fun entries(day: LocalDate): List<Entry> {
         // Saatte yöntem ayarı yok: yerin saat dilimine göre varsayılan (Endonezya Kemenag, Güney Asya Karaçi + Hanefî, diğerleri Diyanet)
-        val m = PrayerTimes.defaultMethod(zone.id, lat, lon)
+        val m = PrayerTimes.defaultMethod(zone.id, lat, lon, Wear.lang)
         val t = PrayerTimes.times(day, lat, lon, zone, PrayerTimes.Parameters.method(m.id, m.hanafi))
         val start = day.atStartOfDay(zone).toInstant()
         return Prayer.entries.mapNotNull { p -> t.minutes(p)?.let { Entry(p, start.plusSeconds(it * 60L)) } }

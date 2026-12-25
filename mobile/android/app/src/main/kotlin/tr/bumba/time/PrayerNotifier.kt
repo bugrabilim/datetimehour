@@ -119,6 +119,7 @@ object PrayerNotifier {
         val app = context.applicationContext
         FeatureNotifier.reschedule(app)
         PrayerAlarms.sync(app)
+        RamadanAlarms.sync(app)
         PrayerSilent.sync(app)
         // Süren sayaçlar ve "sıradaki vakit" bildirimi (yer değişmiş olabilir)
         LiveNotifications.sync(app)
@@ -156,7 +157,8 @@ object PrayerNotifier {
     /** Vakit bildirimi; ezan çalarken "Ezanı durdur" düğmesiyle (AdhanService) */
     fun build(context: Context, channel: String, prayer: Prayer, prayerAt: Instant, lead: Int, stopAction: Boolean = false): android.app.Notification {
         val place = AppPlace.current()
-        val name = prayer.title
+        // Ramazan'da akşam "İftar", imsak "Sahur (imsak)" (26 Aralık 2026, Ramazan rakip analizi #4)
+        val name = prayer.ramadanTitle(prayerAt, place.zone)
         val title = if (lead > 0) T("notify.title.before", name, lead) else T("notify.title.now", name)
         val open = PendingIntent.getActivity(
             context, 100,

@@ -469,6 +469,7 @@ object AlarmScheduler {
     fun restoreAll(c: Context) {
         sync(c)
         GeoAlarms.sync(c)
+        RamadanAlarms.sync(c)
         LiveNotifications.sync(c)
         val now = System.currentTimeMillis()
         for (t in TimerItem.load()) if (t.end > now) schedule(c, t.alarmId, t.end, t.doneTitle, TIMER)
@@ -611,6 +612,7 @@ class AlarmReceiver : BroadcastReceiver() {
                 }
                 AlarmScheduler.ring(c, id, title, kind)
                 if (kind == PrayerAlarms.KIND) PrayerAlarms.sync(c, java.time.Instant.now().plusSeconds(60))
+                if (kind == RamadanAlarms.KIND) RamadanAlarms.sync(c, java.time.Instant.now().plusSeconds(60))
             }
         }
     }

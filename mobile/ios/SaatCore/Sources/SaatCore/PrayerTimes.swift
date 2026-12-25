@@ -48,6 +48,15 @@ public enum PrayerTimes {
             a.sunrise = 0; a.dhuhr = 0; a.asr = 0; a.maghrib = 0; a.isha = 0
             return a
         }()
+        /// Kullanıcının dakika düzeltmesi için (hepsi sıfırdan)
+        public init(fajr: Double, sunrise: Double, dhuhr: Double, asr: Double, maghrib: Double, isha: Double) {
+            self.fajr = fajr; self.sunrise = sunrise; self.dhuhr = dhuhr; self.asr = asr; self.maghrib = maghrib; self.isha = isha
+        }
+        public var isZero: Bool { fajr == 0 && sunrise == 0 && dhuhr == 0 && asr == 0 && maghrib == 0 && isha == 0 }
+        public static func + (a: Adjustments, b: Adjustments) -> Adjustments {
+            Adjustments(fajr: a.fajr + b.fajr, sunrise: a.sunrise + b.sunrise, dhuhr: a.dhuhr + b.dhuhr,
+                        asr: a.asr + b.asr, maghrib: a.maghrib + b.maghrib, isha: a.isha + b.isha)
+        }
     }
 
     /// Dakikaya yuvarlama: en yakın dakika ya da (Kemenag) başlangıçlar yukarı, güneş aşağı.
@@ -77,7 +86,20 @@ public enum PrayerTimes {
         public var imsakMinutes = 0.0
         public var duhaAltitude = 0.0
         public var duhaMinutes = 0.0
+        /// Ramazan'da yatsı akşamdan bu kadar dakika sonra (0 = değişmez; Ümmü'l-Kura 120)
+        public var ramadanIshaMinutes = 0.0
         public init() {}
+        /// Güne özel parametre (sitedeki `dayParams`; 26 Aralık 2026): Ramazan'da `ramadanIshaMinutes`, kullanıcının dakika
+        /// düzeltmesi yöntemin düzeltmesine eklenir.
+        public func forDay(ramadan: Bool, user: Adjustments? = nil) -> Parameters {
+            let useR = ramadan && ramadanIshaMinutes != 0
+            let useU = user.map { !$0.isZero } ?? false
+            if !useR && !useU { return self }
+            var p = self
+            if useR { p.ishaMinutes = ramadanIshaMinutes }
+            if useU, let u = user { p.adjustments = adjustments + u }
+            return p
+        }
         /// Diyanet ile uyumlu varsayılanlar.
         public static let diyanet = Parameters()
 
@@ -100,6 +122,7 @@ public enum PrayerTimes {
             p.imsakMinutes = m.imsakMinutes
             p.duhaAltitude = m.duhaAltitude
             p.duhaMinutes = m.duhaMinutes
+            p.ramadanIshaMinutes = m.ramadanIshaMinutes
             return p
         }
     }
@@ -111,6 +134,7 @@ public enum PrayerTimes {
         public var adjustments: Adjustments? = nil
         public var rounding = Rounding.nearest
         public var imsakMinutes = 0.0, duhaAltitude = 0.0, duhaMinutes = 0.0
+        public var ramadanIshaMinutes = 0.0
         public init(fajr: Double, isha: Double, ishaMinutes: Double, maghrib: Double) {
             self.fajr = fajr; self.isha = isha; self.ishaMinutes = ishaMinutes; self.maghrib = maghrib
         }
@@ -134,7 +158,7 @@ public enum PrayerTimes {
         "mwl": Method(fajr: 18, isha: 17, ishaMinutes: 0, maghrib: 0.833),
         "isna": Method(fajr: 15, isha: 15, ishaMinutes: 0, maghrib: 0.833),
         "egypt": Method(fajr: 19.5, isha: 17.5, ishaMinutes: 0, maghrib: 0.833),
-        "makkah": Method(fajr: 18.5, isha: 0, ishaMinutes: 90, maghrib: 0.833),
+        "makkah": { var m = Method(fajr: 18.5, isha: 0, ishaMinutes: 90, maghrib: 0.833); m.ramadanIshaMinutes = 120; return m }(),
         "karachi": Method(fajr: 18, isha: 18, ishaMinutes: 0, maghrib: 0.833),
         "tehran": Method(fajr: 17.7, isha: 14, ishaMinutes: 0, maghrib: 4.5),
         "jafari": Method(fajr: 16, isha: 14, ishaMinutes: 0, maghrib: 4),
@@ -208,24 +232,49 @@ public enum PrayerTimes {
                           duha: du.map { toMinutes($0 + P.duhaMinutes / 60, P.rounding) })
     }
 
-    /// Bölgeye göre varsayılan yöntem (sitedeki `defaultMethod`): kullanıcı seçmediyse yerin saat dilimine (Kerala için
-    /// koordinata) bakılır. Endonezya Kemenag; Malezya, Singapur, Brunei Singapur; Pakistan, Hindistan, Bangladeş,
-    /// Afganistan Karaçi + Hanefî (Kerala ve Lakşadvip'te standart ikindi); diğer her yer Diyanet.
+    /// Bölgeye göre varsayılan yöntem (sitedeki `defaultMethod`; 26 Aralık 2026'da genişledi): kullanıcı seçmediyse yerin saat
+    /// dilimine (Kerala için koordinata) bakılır; tablodaki bölgelerin yöntemi sitedeki REGION_METHOD, diğer yerlerde arayüz
+    /// Türkçe ya da Azericeyse Diyanet, değilse MWL.
     static let regionTimeZones: [String: String] = [
         "Asia/Jakarta": "ID", "Asia/Pontianak": "ID", "Asia/Makassar": "ID", "Asia/Jayapura": "ID", "Asia/Ujung_Pandang": "ID",
         "Asia/Kuala_Lumpur": "MY", "Asia/Kuching": "MY", "Asia/Singapore": "SG", "Singapore": "SG", "Asia/Brunei": "BN",
-        "Asia/Karachi": "PK", "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Asia/Dhaka": "BD", "Asia/Dacca": "BD", "Asia/Kabul": "AF",
-        "Europe/Istanbul": "TR", "Asia/Istanbul": "TR", "Turkey": "TR",
+        "Asia/Karachi": "PK", "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Asia/Dhaka": "BD", "Asia/Dacca": "BD",
+        "Asia/Kabul": "AF", "Europe/Istanbul": "TR", "Asia/Istanbul": "TR", "Turkey": "TR", "Asia/Famagusta": "TR",
+        "Asia/Riyadh": "SA", "Asia/Aden": "YE", "Asia/Dubai": "AE", "Asia/Muscat": "OM", "Asia/Bahrain": "BH",
+        "Asia/Kuwait": "KW", "Asia/Qatar": "QA", "Africa/Cairo": "EG", "Egypt": "EG", "Africa/Tripoli": "LY",
+        "Libya": "LY", "Africa/Khartoum": "SD", "Asia/Damascus": "SY", "Asia/Beirut": "LB", "Asia/Amman": "JO",
+        "Asia/Gaza": "PS", "Asia/Hebron": "PS", "Asia/Tehran": "IR", "Iran": "IR", "Africa/Casablanca": "MA",
+        "Africa/El_Aaiun": "MA", "Africa/Algiers": "DZ", "Africa/Tunis": "TN", "Asia/Baku": "AZ", "Asia/Tashkent": "UZ",
+        "Asia/Samarkand": "UZ", "Asia/Almaty": "KZ", "Asia/Qostanay": "KZ", "Asia/Qyzylorda": "KZ", "Asia/Aqtobe": "KZ",
+        "Asia/Aqtau": "KZ", "Asia/Atyrau": "KZ", "Asia/Oral": "KZ", "Asia/Bishkek": "KG", "Asia/Dushanbe": "TJ",
+        "Asia/Ashgabat": "TM", "America/New_York": "US", "America/Chicago": "US", "America/Denver": "US", "America/Phoenix": "US",
+        "America/Los_Angeles": "US", "America/Anchorage": "US", "America/Detroit": "US", "America/Boise": "US", "America/Indiana/Indianapolis": "US",
+        "America/Kentucky/Louisville": "US", "America/Juneau": "US", "Pacific/Honolulu": "US", "US/Eastern": "US", "US/Central": "US",
+        "US/Mountain": "US", "US/Pacific": "US", "America/Toronto": "CA", "America/Montreal": "CA", "America/Vancouver": "CA",
+        "America/Edmonton": "CA", "America/Winnipeg": "CA", "America/Halifax": "CA", "America/St_Johns": "CA", "America/Regina": "CA",
+        "America/Moncton": "CA", "Europe/Moscow": "RU", "Europe/Kaliningrad": "RU", "Europe/Samara": "RU", "Europe/Volgograd": "RU",
+        "Europe/Saratov": "RU", "Europe/Ulyanovsk": "RU", "Europe/Astrakhan": "RU", "Europe/Kirov": "RU", "Asia/Yekaterinburg": "RU",
+        "Asia/Omsk": "RU", "Asia/Novosibirsk": "RU", "Asia/Barnaul": "RU", "Asia/Tomsk": "RU", "Asia/Novokuznetsk": "RU",
+        "Asia/Krasnoyarsk": "RU", "Asia/Irkutsk": "RU", "Asia/Yakutsk": "RU", "Asia/Vladivostok": "RU", "W-SU": "RU",
+    ]
+    static let regionMethods: [String: String] = [
+        "SA": "makkah", "YE": "makkah", "AE": "gulf", "OM": "gulf", "BH": "gulf", "KW": "kuwait", "QA": "qatar",
+        "EG": "egypt", "LY": "egypt", "SD": "egypt", "SY": "egypt", "LB": "egypt", "JO": "egypt", "PS": "egypt",
+        "IR": "tehran", "MA": "mwl", "DZ": "mwl", "TN": "mwl", "US": "isna", "CA": "isna", "RU": "russia",
+        "TR": "diyanet", "AZ": "diyanet", "UZ": "diyanet", "KZ": "diyanet", "KG": "diyanet", "TJ": "diyanet", "TM": "diyanet",
     ]
     public static func region(timeZone id: String) -> String { regionTimeZones[id] ?? "" }
-    public static func defaultMethod(timeZone id: String, latitude lat: Double, longitude lon: Double) -> (id: String, hanafi: Bool) {
-        switch region(timeZone: id) {
+    public static func defaultMethod(timeZone id: String, latitude lat: Double, longitude lon: Double, lang: String = "") -> (id: String, hanafi: Bool) {
+        let r = region(timeZone: id)
+        switch r {
         case "ID": return ("kemenag", false)
         case "MY", "SG", "BN": return ("singapore", false)
         case "PK", "IN", "BD", "AF":
-            let shafii = region(timeZone: id) == "IN" && lat >= 8 && lat <= 12.8 && lon >= 71.5 && lon <= 77.4
+            let shafii = r == "IN" && lat >= 8 && lat <= 12.8 && lon >= 71.5 && lon <= 77.4
             return ("karachi", !shafii)
-        default: return ("diyanet", false)
+        default:
+            if let m = regionMethods[r] { return (m, false) }
+            return (lang == "tr" || lang == "az" ? "diyanet" : "mwl", false)
         }
     }
 

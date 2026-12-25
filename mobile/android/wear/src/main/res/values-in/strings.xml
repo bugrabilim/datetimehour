@@ -181,5 +181,9 @@
     <string name="watch_countdown_name">Hitung mundur</string>
     <string name="watch_countdown_desc">Hitung mundur terdekat dari ponsel Anda.</string>
     <string name="watch_countdown_none">Tidak ada hitung mundur</string>
+    <string name="prayer_adjust_title">Penyesuaian menit</string>
+    <string name="prayer_adjust_note">Jika jadwal masjid Anda berbeda beberapa menit, geser waktunya di sini. Notifikasi, alarm, widget, dan jadwal imsakiyah juga memakainya.</string>
+    <string name="prayer_adjust_reset">Atur ulang</string>
+    <string name="prayer_adjust_min">%1$s mnt</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

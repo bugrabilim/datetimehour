@@ -181,5 +181,9 @@
     <string name="watch_countdown_name">उलटी गिनती</string>
     <string name="watch_countdown_desc">फ़ोन से आपकी सबसे नज़दीकी उलटी गिनती।</string>
     <string name="watch_countdown_none">कोई उलटी गिनती नहीं</string>
+    <string name="prayer_adjust_title">मिनट का समायोजन</string>
+    <string name="prayer_adjust_note">अगर आपकी मस्जिद की समय-सारिणी कुछ मिनट अलग है, तो यहाँ समय आगे-पीछे करें। सूचनाएँ, अलार्म, विजेट और रमज़ान की समय-सारिणी भी यही मान इस्तेमाल करते हैं।</string>
+    <string name="prayer_adjust_reset">रीसेट करें</string>
+    <string name="prayer_adjust_min">%1$s मिनट</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

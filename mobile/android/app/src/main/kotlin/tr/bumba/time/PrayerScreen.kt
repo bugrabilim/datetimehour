@@ -116,6 +116,8 @@ fun PrayerScreen() {
             Hijri.date(today)?.let { Text(Fmt.longDate(today) + " · " + it.text, color = Theme.c.muted, fontSize = 13.sp) }
             UpcomingReligiousLine(today) { page = "reldays" }
             if (next != null) SkyCountdown(entries, next, now)
+            // Ramazan kartı (26 Aralık 2026): yalnız Şaban'ın son haftası, Ramazan ve bayramın ilk günü
+            RamadanCard(place, now) { page = it }
             var trackV by remember { androidx.compose.runtime.mutableIntStateOf(0) }
             val inline = TrackX.inline
             AppCard {
@@ -310,7 +312,7 @@ private fun EzaniRow(today: java.time.LocalDate, now: java.time.Instant, place: 
 
 /** Bayram namazı (2. analiz #56): bayramın ilk günü öğleye kadar, arefe günü "yarın"; Diyanet kuralı güneş + 38 dk */
 @Composable
-private fun BayramRow(today: java.time.LocalDate, now: java.time.Instant, place: AppPlace) {
+internal fun BayramRow(today: java.time.LocalDate, now: java.time.Instant, place: AppPlace) {
     fun isBayram(d: java.time.LocalDate) = AppData.events[d].orEmpty().any { (it.key == "rb1" || it.key == "kb1") && it.date == d }
     fun at(d: java.time.LocalDate): java.time.Instant? {
         val day = tr.bumba.time.core.PrayerTimes.times(d, place.lat, place.lon, place.zone)

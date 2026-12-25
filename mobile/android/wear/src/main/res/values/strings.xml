@@ -181,5 +181,9 @@
     <string name="watch_countdown_name">Countdown</string>
     <string name="watch_countdown_desc">Your nearest countdown from your phone.</string>
     <string name="watch_countdown_none">No countdown</string>
+    <string name="prayer_adjust_title">Minute adjustment</string>
+    <string name="prayer_adjust_note">If your mosque\'s timetable differs by a few minutes, shift the times here. Notifications, alarms, widgets and the Ramadan timetable use it too.</string>
+    <string name="prayer_adjust_reset">Reset</string>
+    <string name="prayer_adjust_min">%1$s min</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

@@ -181,5 +181,9 @@
     <string name="watch_countdown_name">Compte à rebours</string>
     <string name="watch_countdown_desc">Votre compte à rebours le plus proche, depuis le téléphone.</string>
     <string name="watch_countdown_none">Aucun compte à rebours</string>
+    <string name="prayer_adjust_title">Ajustement des minutes</string>
+    <string name="prayer_adjust_note">Si l\'horaire de votre mosquée diffère de quelques minutes, décalez les heures ici. Les notifications, alarmes, widgets et le calendrier du Ramadan en tiennent compte.</string>
+    <string name="prayer_adjust_reset">Réinitialiser</string>
+    <string name="prayer_adjust_min">%1$s min</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>
