@@ -334,42 +334,9 @@ struct AlarmsView: View {
 
     var body: some View {
         List {
-            // Uzun açıklamalar "Nasıl çalışır?" alt sayfasında (doğal tasarım madde 13)
-            Section {
-                HowItWorks(sections: [(L("alarm.fromCalendar"), L("alarm.fromCalendarNote"))])
-            }
-            .listRowBackground(Color.clear)
-            .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
             // Sıradaki alarm (2. analiz #51)
             if items.contains(where: \.enabled) {
                 Section { AlarmListHeadCard(items: items) }
-            }
-            // Hızlı alarm (rakip analizi #17): şu andan X dakika sonrasına bir kezlik alarm
-            Section(L("alarm.quick")) {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach([5, 10, 15, 20, 30, 45, 60], id: \.self) { m in
-                            Button(T("alarm.quickIn", m)) { quick(m) }
-                                .buttonStyle(.bordered)
-                                .tint(Theme.accent)
-                        }
-                    }
-                }
-                if !quickMsg.isEmpty { Text(quickMsg).font(.footnote).foregroundStyle(Theme.text) }
-            }
-            // Takvimdeki etkinliğe alarm ve konuma bağlı hatırlatıcı (rakip analizi listesi #93)
-            Section {
-                Picker(L("alarm.calLead"), selection: $calLead) {
-                    ForEach(CalendarAlarm.leads, id: \.self) { m in
-                        Text(m == 0 ? L("alarm.calLead.zero") : T("alarm.preMin", m)).tag(m)
-                    }
-                }
-                Button { pickingEvent = true } label: { Label { Text(L("alarm.fromCalendar")) } icon: { DuoIcon(name: "calendar", size: 20, color: Theme.accent) } }
-                NavigationLink {
-                    GeoAlarmsView()
-                } label: {
-                    Label { Text(L("geo.title")) } icon: { DuoIcon(name: "pin", size: 20, color: Theme.accent) }
-                }
             }
             if items.isEmpty {
                 // Boş durum (2. analiz #96)
@@ -410,9 +377,38 @@ struct AlarmsView: View {
                     .onDelete { items.remove(atOffsets: $0) }
                 }
             }
+            // Hızlı alarm (rakip analizi #17): şu andan X dakika sonrasına bir kezlik alarm
+            Section(L("alarm.quick")) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach([5, 10, 15, 20, 30, 45, 60], id: \.self) { m in
+                            Button(T("alarm.quickIn", m)) { quick(m) }
+                                .buttonStyle(.bordered)
+                                .tint(Theme.accent)
+                        }
+                    }
+                }
+                if !quickMsg.isEmpty { Text(quickMsg).font(.footnote).foregroundStyle(Theme.text) }
+            }
             // Tatil modu (2. analiz #44)
             VacationSection {
                 Task { await AlarmCenter.sync(items); await PrayerNotifier.reschedule() }
+            }
+            // Takvimdeki etkinliğe alarm ve konuma bağlı hatırlatıcı (rakip analizi listesi #93)
+            // "Daha fazla" (25 Aralık 2026 sadeleştirmesi): takvim ve konum alt seçenekleri sayfanın sonunda
+            Section(L("common.more")) {
+                Picker(L("alarm.calLead"), selection: $calLead) {
+                    ForEach(CalendarAlarm.leads, id: \.self) { m in
+                        Text(m == 0 ? L("alarm.calLead.zero") : T("alarm.preMin", m)).tag(m)
+                    }
+                }
+                Button { pickingEvent = true } label: { Label { Text(L("alarm.fromCalendar")) } icon: { DuoIcon(name: "calendar", size: 20, color: Theme.accent) } }
+                NavigationLink {
+                    GeoAlarmsView()
+                } label: {
+                    Label { Text(L("geo.title")) } icon: { DuoIcon(name: "pin", size: 20, color: Theme.accent) }
+                }
+                HowItWorks(sections: [(L("alarm.fromCalendar"), L("alarm.fromCalendarNote"))])
             }
             Section {
                 if denied { Text(L("alarm.denied")).foregroundStyle(Theme.err) }

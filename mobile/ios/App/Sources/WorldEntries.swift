@@ -184,7 +184,7 @@ struct WorldDetailView: View {
                 Form {
                     Section {
                         if !entry.country.isEmpty { Text(entry.country).foregroundStyle(Theme.muted) }
-                        Text(Fmt.time(now, tz: entry.zone) + (Fmt.ampm(now, tz: entry.zone).isEmpty ? "" : " " + Fmt.ampm(now, tz: entry.zone)))
+                        Text(Fmt.bare(now, tz: entry.zone) + (Fmt.ampm(now, tz: entry.zone).isEmpty ? "" : " " + Fmt.ampm(now, tz: entry.zone)))
                             .font(.system(size: 44, weight: .light, design: .rounded)).monospacedDigit()
                             .environment(\.layoutDirection, .leftToRight)
                         Text(Fmt.longDate(now, tz: entry.zone))

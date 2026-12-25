@@ -44,7 +44,7 @@ struct WorldClockView: View {
     /// Gök simgesi + saat (+ ÖÖ/ÖS); tür denetimi için parçalı
     static func clockText(light: String, date: Date, zone: TimeZone) -> String {
         let ampm: String = Fmt.ampm(date, tz: zone)
-        return Fmt.time(date, tz: zone) + (ampm.isEmpty ? "" : " " + ampm)
+        return Fmt.bare(date, tz: zone) + (ampm.isEmpty ? "" : " " + ampm)
     }
 
     @AppStorage("world") private var keysRaw = City.defaultKeys
@@ -59,7 +59,6 @@ struct WorldClockView: View {
     @State private var query = ""
     @AppStorage(WorldLabels.key) private var labelsRaw = ""
     /// Küre / harita / 24 saat kadranı (2. analiz #129, #131) ve şehir başına hava
-    @AppStorage("world.view") private var view = "globe"
     @ObservedObject private var weather = WorldWeather.shared
 
     private var cities: [WorldEntry] { WorldEntry.list(keysRaw) }
@@ -68,31 +67,6 @@ struct WorldClockView: View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
             let at = shift ? when : context.date
             List {
-                Section {
-                    WorldViewPicker(view: $view)
-                    switch view {
-                    case "map":
-                        WorldMapCard(entries: cities, date: at)
-                    case "dial":
-                        WorldDial(entries: cities, date: at) { d in
-                            shift = true
-                            when = d
-                        }
-                        .frame(maxWidth: .infinity)
-                    default:
-                        GlobeView()
-                            .frame(height: 340)
-                            .listRowInsets(EdgeInsets())
-                    }
-                }
-                Section {
-                    LabeledContent(L("settings.location")) { PlacePicker(font: .body) }
-                    Toggle(L("world.changeTime"), isOn: $shift)
-                    if shift {
-                        DatePicker(L("converter.whenLabel"), selection: $when)
-                            .onChange(of: when) { BadgeStore.shared.hit(.cevirici) }
-                    }
-                }
                 Section {
                     if hsc == .regular && !editMode.isEditing {
                         ForEach(Array(stride(from: 0, to: cities.count, by: 2)), id: \.self) { i in
@@ -151,6 +125,21 @@ struct WorldClockView: View {
                         Button(L("world.reset")) { keysRaw = City.defaultKeys }
                             .font(.footnote)
                     }
+                }
+                Section {
+                    LabeledContent(L("settings.location")) { PlacePicker(font: .body) }
+                    Toggle(L("world.changeTime"), isOn: $shift)
+                    if shift {
+                        DatePicker(L("converter.whenLabel"), selection: $when)
+                            .onChange(of: when) { BadgeStore.shared.hit(.cevirici) }
+                    }
+                }
+                // Küre listenin ve konum kartının altında; harita ve 24 saat kadranı seçimi kalktı (25 Aralık 2026)
+                Section {
+                    GlobeView()
+                        .frame(height: 260)
+                        .clipShape(RoundedRectangle(cornerRadius: 18))
+                        .listRowInsets(EdgeInsets())
                 }
             }
             .themedBackground()
@@ -254,37 +243,16 @@ struct SeasonsView: View {
         ScrollView {
             VStack(spacing: 16) {
                 hero(current: current, next: next, now: now, tz: tr)
-                card(L("kids.why.title"), emoji: "globe") {
-                    OrbitDiagram().frame(height: 230)
-                    Text(L("kids.why.text"))
-                    Text(L("kids.why.myth"))
-                        .font(.callout)
-                        .padding(12)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Theme.accentSoft, in: RoundedRectangle(cornerRadius: 12))
-                }
-                card(L("kids.light.title"), emoji: "flashlight") {
-                    LightAngleDiagram().frame(height: 170)
-                    Text(L("kids.light.text"))
-                }
-                card(L("kids.dates.title"), emoji: "calendar") {
-                    SeasonYearBars(year: year)
-                    Text(L("kids.dates.text"))
-                }
-                card(L("kids.south.title"), emoji: "beach") {
-                    HemispheresDiagram(north: current.0).frame(height: 150)
-                    Text(L("kids.south.text"))
-                }
-                card(L("kids.facts.title"), emoji: "idea") {
-                    // Madde imleri emoji yerine iki tonlu simge (8 Kasım 2026): en uzun gün, ekinoks, kutup, ekvator, yörünge
-                    ForEach(1...5, id: \.self) { i in
-                        HStack(alignment: .top, spacing: 10) {
-                            DuoIcon(name: ["sun", "halfmoon", "snowman", "umbrella", "telescope"][i - 1], size: 20, color: Theme.sky)
-                            Text(L("kids.fact\(i)")).fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
-                }
                 sunAndMoon(place: place, now: now)
+                // Ay, gece gökyüzü, Güneş yolu ve fotoğraf ışığı Tümü'nden buraya geldi (25 Aralık 2026)
+                VStack(spacing: 4) {
+                    NavigationLink { MoonView() } label: { skyRow("moon.stars", L("moon.calendarLink")) }
+                    NavigationLink { SkyView() } label: { skyRow("sparkles", L("sky.h1")) }
+                    NavigationLink { SunPathView() } label: { skyRow("sun.horizon", L("sunpath.title")) }
+                    NavigationLink { PhotoLightView() } label: { skyRow("camera.aperture", L("photoApp.title")) }
+                }
+                .buttonStyle(.plain)
+                .card(padding: 12)
                 // Kilit ekranında Güneş sayacı (2. analiz #150): sıradaki gün doğumu ya da batımına kalan süre
                 Toggle(isOn: $liveSun) {
                     VStack(alignment: .leading, spacing: 2) {
@@ -296,9 +264,49 @@ struct SeasonsView: View {
                 .padding(14)
                 .background(Theme.surface, in: RoundedRectangle(cornerRadius: 16))
                 .onChange(of: liveSun) { LiveActivities.sync() }
+                startsTable(year: year, tz: tr)
                 lightHours(place: place, now: now)
                 FolkCalendarCard(day: CalendarDay(now, timeZone: place.zone))
-                startsTable(year: year, tz: tr)
+                // Çocuklar için anlatım sayfanın sonunda, kapalı (25 Aralık 2026 sadeleştirmesi)
+                DisclosureGroup {
+                    VStack(spacing: 16) {
+                    card(L("kids.why.title"), emoji: "globe") {
+                        OrbitDiagram().frame(height: 230)
+                        Text(L("kids.why.text"))
+                        Text(L("kids.why.myth"))
+                            .font(.callout)
+                            .padding(12)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Theme.accentSoft, in: RoundedRectangle(cornerRadius: 12))
+                    }
+                    card(L("kids.light.title"), emoji: "flashlight") {
+                        LightAngleDiagram().frame(height: 170)
+                        Text(L("kids.light.text"))
+                    }
+                    card(L("kids.dates.title"), emoji: "calendar") {
+                        SeasonYearBars(year: year)
+                        Text(L("kids.dates.text"))
+                    }
+                    card(L("kids.south.title"), emoji: "beach") {
+                        HemispheresDiagram(north: current.0).frame(height: 150)
+                        Text(L("kids.south.text"))
+                    }
+                    card(L("kids.facts.title"), emoji: "idea") {
+                        // Madde imleri emoji yerine iki tonlu simge (8 Kasım 2026): en uzun gün, ekinoks, kutup, ekvator, yörünge
+                        ForEach(1...5, id: \.self) { i in
+                            HStack(alignment: .top, spacing: 10) {
+                                DuoIcon(name: ["sun", "halfmoon", "snowman", "umbrella", "telescope"][i - 1], size: 20, color: Theme.sky)
+                                Text(L("kids.fact\(i)")).fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
+                    }
+                    .padding(.top, 8)
+                } label: {
+                    Text(L("kids.why.title")).font(.headline).foregroundStyle(Theme.text)
+                }
+                .tint(Theme.accent)
+                .card(padding: 14)
             }
             .padding(16)
             .frame(maxWidth: 640)
@@ -310,6 +318,17 @@ struct SeasonsView: View {
     }
 
     // MARK: Bölümler
+
+    private func skyRow(_ icon: String, _ title: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon).foregroundStyle(Theme.sky).frame(width: 28)
+            Text(title).foregroundStyle(Theme.text)
+            Spacer(minLength: 8)
+            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
+        }
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
+    }
 
     /// Şu anki mevsim: büyük simge, ad, ilerleme çubuğu ve sıradaki mevsime kalan gün
     private func hero(current: (Int, Date), next: (Int, Date), now: Date, tz: TimeZone) -> some View {

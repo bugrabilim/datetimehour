@@ -39,8 +39,15 @@ enum Fmt {
         return f
     }
 
-    /// Saat: 24 ya da 12 saat ("h12" ayarı), saniyeli ya da saniyesiz; rakamlar her dilde Latin
+    /// Saat; 12 saat biçiminde ÖÖ/ÖS ekiyle (25 Aralık 2026: ekin olmadığı yerlerde 23:00 "11:00" görünüyordu)
     static func time(_ date: Date, seconds: Bool = false, tz: TimeZone = .current) -> String {
+        let a = ampm(date, tz: tz)
+        return bare(date, seconds: seconds, tz: tz) + (a.isEmpty ? "" : " " + a)
+    }
+
+    /// Eksiz saat: 24 ya da 12 saat ("h12" ayarı), saniyeli ya da saniyesiz; rakamlar her dilde Latin.
+    /// ÖÖ/ÖS'yi ayrıca (küçük) yazan büyük saatler için.
+    static func bare(_ date: Date, seconds: Bool = false, tz: TimeZone = .current) -> String {
         let h12 = UserDefaults.standard.bool(forKey: "h12")
         let f = make(h12 ? (seconds ? "h:mm:ss" : "h:mm") : (seconds ? "HH:mm:ss" : "HH:mm"), tz)
         return f.string(from: date)

@@ -672,8 +672,6 @@ struct ZikirView: View {
                 }
                 .tint(Theme.accent)
                 Text(L("zikir.undoHint")).font(.caption).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
-                Toggle(L("zikir.beads"), isOn: $beads).tint(Theme.accent)
-                Toggle(L("zikir.shakeUndo"), isOn: $shakeUndo).tint(Theme.accent)
                 VStack(spacing: 8) {
                     row(L("zikir.today"), todayCount)
                     row(L("zikir.total"), total)
@@ -687,6 +685,15 @@ struct ZikirView: View {
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("zikir.title"))
         .navigationBarTitleDisplayMode(.large)
+        // Tesbih görünümü ve sallayınca geri alma "Daha fazla"da (25 Aralık 2026)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Toggle(L("zikir.beads"), isOn: $beads)
+                    Toggle(L("zikir.shakeUndo"), isOn: $shakeUndo)
+                } label: { Text(L("common.more")) }
+            }
+        }
         .onAppear { if shakeUndo { shake.start(undo) } }
         .onDisappear { shake.stop() }
         .onChange(of: shakeUndo) { if shakeUndo { shake.start(undo) } else { shake.stop() } }

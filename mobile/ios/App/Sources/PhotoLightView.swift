@@ -122,7 +122,7 @@ struct PhotoDay {
     /// Saat (kullanıcının 24/12 seçimiyle)
     func clock(_ d: Date?) -> String {
         guard let d else { return "—" }
-        return [Fmt.time(d, tz: place.zone), Fmt.ampm(d, tz: place.zone)].filter { !$0.isEmpty }.joined(separator: " ")
+        return [Fmt.bare(d, tz: place.zone), Fmt.ampm(d, tz: place.zone)].filter { !$0.isEmpty }.joined(separator: " ")
     }
 
     /// "06:41–07:28" (12 saatte "6:41–7:28 AM"; öğleden önce ve sonra ayrıysa ikisi de)
@@ -134,7 +134,7 @@ struct PhotoDay {
             return [a, b].map { d in d.map { Fmt.time($0, tz: place.zone) } ?? "—" }.joined(separator: sep)
         }
         let pa = Fmt.ampm(a, tz: place.zone), pb = Fmt.ampm(b, tz: place.zone)
-        return Fmt.time(a, tz: place.zone) + (!pa.isEmpty && pa != pb ? " \(pa)" : "") + "–" + clock(b)
+        return Fmt.bare(a, tz: place.zone) + (!pa.isEmpty && pa != pb ? " \(pa)" : "") + "–" + clock(b)
     }
 
     /// "108° Doğu" (kuzeyden saat yönünde; 8 yönün adı)

@@ -157,7 +157,7 @@ struct DualClockPart: View {
                 BadgeStore.shared.hit(.saniye)
             }
             Text(title).font(.system(size: size * 0.09, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.6)
-            Text(Fmt.time(date, tz: zone) + (Fmt.ampm(date, tz: zone).isEmpty ? "" : " " + Fmt.ampm(date, tz: zone)))
+            Text(Fmt.bare(date, tz: zone) + (Fmt.ampm(date, tz: zone).isEmpty ? "" : " " + Fmt.ampm(date, tz: zone)))
                 .font(.system(size: size * 0.085, weight: .medium, design: .rounded)).monospacedDigit()
                 .foregroundStyle(Theme.muted)
                 .environment(\.layoutDirection, .leftToRight)

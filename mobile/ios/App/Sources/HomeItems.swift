@@ -56,7 +56,9 @@ enum HomeItem: String, CaseIterable, Identifiable {
     }
 
     /// Dönen dünya varsayılan olarak açık (18 Ekim 2026, sahibin isteği); "Düzenle" ile kapatılabilir
-    static let defaultRaw = "-date,-week,-hijri,-next,-prayers,-upcoming,-world,-weather,-sun,-globe,-battery,-alarm" // varsayılan: yalnız saat (30 Ekim 2026)
+    static let defaultRaw = "-date,-next,-prayers,-weather,-world,-upcoming,-alarm" // varsayılan: yalnız saat (30 Ekim 2026)
+    /// 25 Aralık 2026 sadeleştirmesi (Android ile aynı yedi alan): hafta, hicri, Güneş, dönen dünya ve pil kalktı
+    static let shown: [HomeItem] = [.date, .next, .prayers, .weather, .world, .upcoming, .alarm]
 }
 
 struct HomeLayout {
@@ -68,12 +70,13 @@ struct HomeLayout {
         var enabled = Set<HomeItem>()
         for part in raw.split(separator: ",") {
             let off = part.hasPrefix("-")
-            guard let item = HomeItem(rawValue: String(off ? part.dropFirst() : part)), !order.contains(item) else { continue }
+            guard let item = HomeItem(rawValue: String(off ? part.dropFirst() : part)), HomeItem.shown.contains(item),
+                  !order.contains(item) else { continue }
             order.append(item)
             if !off { enabled.insert(item) }
         }
         // sonradan eklenen alanlar sona; varsayılanda açıksa açık gelir
-        let added = HomeItem.allCases.filter { !order.contains($0) }
+        let added = HomeItem.shown.filter { !order.contains($0) }
         if !added.isEmpty {
             let defaults = HomeLayout(raw: HomeItem.defaultRaw).enabled
             enabled.formUnion(added.filter(defaults.contains))
@@ -340,7 +343,7 @@ private struct WorldMiniCard: View {
             ForEach(Array(cities)) { c in
                 VStack(alignment: .leading, spacing: 0) {
                     Text(c.displayName).font(.caption).foregroundStyle(Theme.muted).lineLimit(1)
-                    Text(Fmt.time(now, tz: c.zone) + (Fmt.ampm(now, tz: c.zone).isEmpty ? "" : " " + Fmt.ampm(now, tz: c.zone)))
+                    Text(Fmt.bare(now, tz: c.zone) + (Fmt.ampm(now, tz: c.zone).isEmpty ? "" : " " + Fmt.ampm(now, tz: c.zone)))
                         .font(.title3.weight(.semibold).monospacedDigit())
                         .foregroundStyle(Theme.text)
                         .environment(\.layoutDirection, .leftToRight)

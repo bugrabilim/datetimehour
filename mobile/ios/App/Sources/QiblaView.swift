@@ -86,7 +86,7 @@ struct QiblaView: View {
                 } else {
                     dial(bearing: q.bearing)
                     status(bearing: q.bearing)
-                    QiblaStylePicker()
+                    // Pusula görünümü seçimi kalktı, tek tasarım (25 Aralık 2026 sadeleştirmesi)
                 }
                 facts(place: place, q: q, atKaaba: atKaaba)
                 if !atKaaba {

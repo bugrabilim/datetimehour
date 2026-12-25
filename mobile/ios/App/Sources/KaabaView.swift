@@ -78,7 +78,7 @@ struct KaabaView: View {
                     HStack {
                         Text(L("kaaba.meccaTime")).foregroundStyle(Theme.muted)
                         Spacer()
-                        Text([Fmt.time(ctx.date, tz: Kaaba.mecca), Fmt.ampm(ctx.date, tz: Kaaba.mecca)].filter { !$0.isEmpty }.joined(separator: " "))
+                        Text([Fmt.bare(ctx.date, tz: Kaaba.mecca), Fmt.ampm(ctx.date, tz: Kaaba.mecca)].filter { !$0.isEmpty }.joined(separator: " "))
                             .font(.title2.weight(.semibold)).monospacedDigit().foregroundStyle(Theme.text)
                     }
                     .card()

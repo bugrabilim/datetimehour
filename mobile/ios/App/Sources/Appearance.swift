@@ -241,7 +241,7 @@ struct AppearanceView: View {
             }
             Section(L("look.font")) {
                 TimelineView(.periodic(from: .now, by: 1)) { context in
-                    Text(Fmt.time(context.date, seconds: true))
+                    Text(Fmt.bare(context.date, seconds: true))
                         .font((ClockFont(rawValue: clockFont) ?? .rounded).font(52))
                         .monospacedDigit()
                         .foregroundStyle(Theme.ink)
@@ -255,26 +255,10 @@ struct AppearanceView: View {
                 }
                 .pickerStyle(.inline)
                 .labelsHidden()
-                // Rakam rengi ve dış hatlı rakamlar (2. analiz #24): dijital saatlerde
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(L("look.digitColor")).font(.subheadline).foregroundStyle(Theme.muted)
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 10) {
-                            swatch(Theme.ink, L("wall.none"), digitColor == "theme") { digitColor = "theme" }
-                            ForEach(ClockDigits.colors.map(\.id), id: \.self) { id in digitSwatch(id) }
-                        }
-                        .padding(4)
-                    }
-                }
-                Toggle(L("look.outline"), isOn: $digitOutline)
             }
             // Yatayda saatin yanında (2. analiz #169)
             Section {
                 FsDuoPicker()
-            }
-            // Dijital rakam görünümü (2. analiz #9)
-            Section(L("digital.style")) {
-                DigitalStylePicker()
             }
             // Çevirmeli saat (2. analiz #20): iki rakam tek kart, köşede küçük saniye, kart çizgisi, kart rengi
             Section(L("stage.models.flip")) {
@@ -459,7 +443,7 @@ struct AppearanceView: View {
                 Theme.bg
             }
             TimelineView(.periodic(from: .now, by: 1)) { context in
-                Text(Fmt.time(context.date))
+                Text(Fmt.bare(context.date))
                     .font((ClockFont(rawValue: clockFont) ?? .rounded).font(44))
                     .monospacedDigit()
                     .foregroundStyle(Theme.ink)

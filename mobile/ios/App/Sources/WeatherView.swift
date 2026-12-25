@@ -19,6 +19,7 @@ struct WeatherView: View {
     @State private var openDay: Int?
     /// Kartların sırası (WeatherCards) ve sürüklerken üstünde durulan kart
     @AppStorage(WeatherCards.key) private var orderRaw = ""
+    @AppStorage(WeatherCards.onKey) private var onRaw = ""
     @State private var dropTarget: String?
     @State private var editingCards = false
     @Environment(\.colorScheme) private var colorScheme
@@ -39,7 +40,7 @@ struct WeatherView: View {
                     AppleWeatherMark()
                     // Kartlar kişinin sırasıyla (16 Kasım 2026, sahibin isteği): saatlik ve 10 günlük tahmin varsayılan olarak
                     // en üstte; bir kartı basılı tutup sürükleyerek ya da "Kartları sırala"dan yeri değişir
-                    ForEach(WeatherCards.order(orderRaw), id: \.self) { id in
+                    ForEach(WeatherCards.shown(orderRaw, onRaw), id: \.self) { id in
                         card(id, d, place)
                             .draggable(id) {
                                 Text(WeatherCards.title(id)).font(.headline).padding(12)
@@ -56,6 +57,13 @@ struct WeatherView: View {
                                 }
                             }
                     }
+                    // "⋯" yerine sayfanın sonunda "Daha fazla" (25 Aralık 2026, patronun kararı): paylaş ve kartlar
+                    SectionTitle(text: L("common.more")).frame(maxWidth: .infinity, alignment: .leading)
+                    VStack(spacing: 4) {
+                        MoreLinkRow(icon: "square.and.arrow.up", title: L("share.card")) { sharing = true }
+                        MoreLinkRow(icon: "slider.horizontal.3", title: L("weather.cards")) { editingCards = true }
+                    }
+                    .card(padding: 12)
                 } else if failed {
                     Text(L("weather.error")).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
                     Button(L("weather.retry")) { Task { await load(place) } }.tint(Theme.accent)
@@ -82,18 +90,7 @@ struct WeatherView: View {
         .environment(\.colorScheme, pageScene != nil ? .dark : colorScheme)
         .navigationTitle(L("weather.h1"))
         .navigationBarTitleDisplayMode(.large)
-        .toolbar {
-            if data != nil {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        Button { sharing = true } label: { Label(L("share.card"), systemImage: "square.and.arrow.up") }
-                        Button { editingCards = true } label: { Label(L("weather.cards"), systemImage: "arrow.up.arrow.down") }
-                    } label: { Text(L("common.more")) }
-                    .accessibilityLabel(L("common.more"))
-                }
-            }
-        }
-        .sheet(isPresented: $editingCards) { WeatherCardsEditor(orderRaw: $orderRaw) }
+        .sheet(isPresented: $editingCards) { WeatherCardsEditor(orderRaw: $orderRaw, onRaw: $onRaw) }
         .task(id: place.key) { await load(place) }
         .sheet(isPresented: Binding(get: { openDay != nil }, set: { if !$0 { openDay = nil } })) {
             if let d = data, let i = openDay, i < d.dailyForecast.count {
@@ -168,24 +165,17 @@ struct WeatherView: View {
     @ViewBuilder
     private func card(_ id: String, _ d: Weather, _ place: AppPlace) -> some View {
         switch id {
-        case "hourly": hourly(d)
+        case "hourly": HourlyChartCard(weather: d, zone: zone)
         case "daily": daily(d)
         case "now": nowCard(d)
         // Resmî uyarılar (2. analiz #112; WeatherKit, kaynak varsa)
         case "alerts": WeatherAlertsCard(alerts: d.weatherAlerts ?? [])
-        // Saatlik eğri (2. analiz #107)
-        case "chart": HourlyChartCard(weather: d, zone: zone)
-        // Dışarıdaki işlere uygunluk (2. analiz #113)
-        case "activities": ActivitiesCard(weather: d, zone: zone)
         case "details": details(d)
         // Hava kalitesi ve polen (2. analiz #111; Open-Meteo)
         case "air": AirCard(place: place)
         // Güneş yayı ve Ay (2. analiz #109)
         case "sun": SunMoonArc(now: Date(), place: place)
         case "moon": moonCard(place)
-        // Meteogram (WeatherKit) ve model karşılaştırma (Open-Meteo; 2. analiz #114)
-        case "meteogram": MeteogramCard(weather: d, zone: zone)
-        case "models": ModelsCard(place: place)
         case "report": WeatherReportCard(lat: place.lat, lon: place.lon)
         // Kilit ekranında ve Dynamic Island'da hava (4 Kasım 2026, sahibin isteği; kolay aç/kapa)
         case "live": LiveWeatherToggle().frame(maxWidth: .infinity, alignment: .leading).card()
@@ -349,8 +339,16 @@ struct WeatherView: View {
 /// Kayıtta olmayan yeni kart sona eklenir.
 enum WeatherCards {
     static let key = "weather.order"
-    static let all = ["hourly", "daily", "now", "alerts", "chart", "activities", "details", "air", "sun", "moon",
-                      "meteogram", "models", "report", "live"]
+    /// 25 Aralık 2026 sadeleştirmesi (Android ile aynı): etkinlik uygunluğu, meteogram ve model karşılaştırması kalktı;
+    /// saatlik eğri saatlik kartın yerine geçti; kartlar açılıp kapanır (`weather.on`), varsayılan beş kart + uyarılar
+    static let all = ["hourly", "daily", "now", "alerts", "air", "sun", "details", "moon", "report", "live"]
+    static let onKey = "weather.on"
+    static let defaultOn = ["hourly", "daily", "now", "alerts", "air", "sun"]
+
+    static func shown(_ orderRaw: String, _ onRaw: String) -> [String] {
+        let on = onRaw.isEmpty ? Set(defaultOn) : Set(onRaw.split(separator: ",").map(String.init))
+        return order(orderRaw).filter(on.contains)
+    }
 
     static func order(_ raw: String) -> [String] {
         var out: [String] = []
@@ -391,6 +389,16 @@ enum WeatherCards {
 /// "Kartları sırala": sürükleyerek sıralama listesi ve varsayılana dönüş
 struct WeatherCardsEditor: View {
     @Binding var orderRaw: String
+    @Binding var onRaw: String
+
+    private func isOn(_ id: String) -> Bool {
+        onRaw.isEmpty ? WeatherCards.defaultOn.contains(id) : onRaw.split(separator: ",").map(String.init).contains(id)
+    }
+    private func set(_ id: String, _ v: Bool) {
+        var s = Set(WeatherCards.all.filter(isOn))
+        if v { s.insert(id) } else { s.remove(id) }
+        onRaw = WeatherCards.all.filter(s.contains).joined(separator: ",")
+    }
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -398,7 +406,8 @@ struct WeatherCardsEditor: View {
             List {
                 Section {
                     ForEach(WeatherCards.order(orderRaw), id: \.self) { id in
-                        Text(WeatherCards.title(id))
+                        Toggle(WeatherCards.title(id), isOn: Binding(get: { isOn(id) }, set: { set(id, $0) }))
+                            .tint(Theme.accent)
                     }
                     .onMove { from, to in
                         var o = WeatherCards.order(orderRaw)
@@ -409,7 +418,7 @@ struct WeatherCardsEditor: View {
                     Text(L("weather.cardsHint"))
                 }
                 Section {
-                    Button(L("world.reset")) { orderRaw = "" }.tint(Theme.accent)
+                    Button(L("world.reset")) { orderRaw = ""; onRaw = "" }.tint(Theme.accent)
                 }
             }
             .environment(\.editMode, .constant(.active))

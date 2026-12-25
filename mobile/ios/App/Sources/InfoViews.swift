@@ -136,9 +136,8 @@ struct SettingsView: View {
                 SupportSection()
                 // Hakkında Ayarlar'dadır (Seçenek B); rozetler Tümü'nde, Tümü yokken (hiçbir özellik açık değil) burada
                 Section {
-                    if Features.parse(features).isEmpty {
-                        NavigationLink { BadgesView() } label: { BoxLabel(L("badges.h1"), duo: "medal", tint: Theme.gold) }
-                    }
+                    // Rozetler 25 Aralık 2026'dan beri yalnız burada (Tümü'nden çıktı)
+                    NavigationLink { BadgesView() } label: { BoxLabel(L("badges.h1"), duo: "medal", tint: Theme.gold) }
                     NavigationLink { AboutView() } label: { BoxLabel(L("settings.about"), duo: "info", tint: Theme.gold) }
                     // İlk kurulumdaki altı adımlık tanıtım (4 Kasım 2026, sahibin isteği)
                     Button { Onboarding.replay() } label: { BoxLabel(L("onboard.replay"), duo: "cap", tint: Theme.gold) }
@@ -361,10 +360,9 @@ struct AboutView: View {
             .tint(Theme.text)
             // E-posta listesi doğrudan burada (düğme değil, yazma alanı; 18 Ekim 2026, sahibin isteği)
             ListSignupSection()
-            // Gizlilik açık hâlde Hakkında'nın altında
-            Section(L("settings.privacy")) {
-                Text(L("settings.privacyNote")).font(.subheadline)
-                Link(L("privacy.full"), destination: SiteLinks.privacy)
+            // Gizlilik metni uygulamadan kalktı (25 Aralık 2026, patronun kararı): tek düğme sitenin gizlilik sayfasını açar
+            Section {
+                Link(L("settings.privacy"), destination: SiteLinks.privacy)
                     .tint(Theme.accent)
             }
             // Açık lisanslı parçalar (3D simgeler MIT, yazı tipleri OFL; 4 Kasım 2026; iki tonlu simgeler Phosphor MIT, 8 Kasım 2026)

@@ -10,7 +10,7 @@ enum QiblaStyle: String, CaseIterable {
     static let key = "qibla.style"
     static let kaaba = CLLocationCoordinate2D(latitude: 21.422487, longitude: 39.826206)
 
-    static var current: QiblaStyle { QiblaStyle(rawValue: UserDefaults.standard.string(forKey: key) ?? "") ?? .classic }
+    static var current: QiblaStyle { .classic } // tek tasarım (25 Aralık 2026)
 
     var label: String { L("qibla.style." + rawValue) }
 

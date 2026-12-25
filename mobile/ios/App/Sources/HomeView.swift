@@ -46,17 +46,7 @@ struct ClockTab: View {
                         }
                         // Yenilikler: yeni kadranlar bir kez tanıtılır (2. analiz #1)
                         DialNewsCard()
-                        // Hiçbir özellik açık değilse özellikleri açmaya çağıran tek satır
-                        if Features.parse(features).isEmpty {
-                            Button {
-                                Router.shared.sheet = .features
-                            } label: {
-                                Label(L("features.hint"), systemImage: "square.grid.2x2")
-                                    .font(.subheadline)
-                                    .multilineTextAlignment(.center)
-                            }
-                            .foregroundStyle(Theme.muted)
-                        }
+                        // "Özellikleri aç" satırı kalktı (25 Aralık 2026 sadeleştirmesi)
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 10)

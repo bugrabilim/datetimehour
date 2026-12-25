@@ -244,3 +244,24 @@ struct HowItWorksSheet: View {
         }
     }
 }
+
+/// Sayfa sonundaki "Daha fazla" bölümünün satırı (25 Aralık 2026 sadeleştirmesi; Android MoreRow)
+struct MoreLinkRow: View {
+    let icon: String
+    let title: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Image(systemName: icon).foregroundStyle(Theme.accent).frame(width: 28)
+                Text(title).foregroundStyle(Theme.text)
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}

@@ -216,11 +216,11 @@ private struct DigitalPart: View {
 
     /// Saniye küçük ve tabana hizalı (2. analiz #21)
     @AppStorage("secSmall") private var small = false
-    /// Rakam rengi ve dış hatlı rakamlar (2. analiz #24)
-    @AppStorage(ClockDigits.colorKey) private var digitColor = "theme"
-    @AppStorage(ClockDigits.outlineKey) private var outline = false
-    /// Dijital rakam görünümü (2. analiz #9)
-    @AppStorage(DigitalStyle.key) private var style = "plain"
+    /// Rakam rengi, dış hatlı rakam ve dijital rakam görünümü seçimleri 25 Aralık 2026 sadeleştirmesinde kalktı:
+    /// her zaman tema rengi, dolu ve sade rakam
+    private let digitColor = "theme"
+    private let outline = false
+    private let style = "plain"
 
     var body: some View {
         if style != "plain" {
@@ -232,7 +232,7 @@ private struct DigitalPart: View {
 
     private var styled: some View {
         let ink = ClockDigits.color(digitColor)
-        let t = Fmt.time(now, seconds: seconds)
+        let t = Fmt.bare(now, seconds: seconds)
         return HStack(alignment: .center, spacing: size * 0.08) {
             if style == "vertical" {
                 VerticalDigits(lines: t.split(separator: ":").map(String.init), height: size * 1.6, ink: ink,
@@ -256,13 +256,13 @@ private struct DigitalPart: View {
         return HStack(alignment: .firstTextBaseline, spacing: size * 0.08) {
             if seconds && small {
                 HStack(alignment: .firstTextBaseline, spacing: 0) {
-                    ClockDigits.text(Fmt.time(now), font: font.font(size), color: ink, outline: outline, width: size * 0.012)
+                    ClockDigits.text(Fmt.bare(now), font: font.font(size), color: ink, outline: outline, width: size * 0.012)
                     ClockDigits.text(String(format: ":%02d", Calendar.current.component(.second, from: now)), font: font.font(size * 0.45),
                                      color: ink, outline: outline, width: size * 0.008)
                 }
                 .monospacedDigit()
             } else {
-                ClockDigits.text(Fmt.time(now, seconds: seconds), font: font.font(size), color: ink, outline: outline, width: size * 0.012)
+                ClockDigits.text(Fmt.bare(now, seconds: seconds), font: font.font(size), color: ink, outline: outline, width: size * 0.012)
                     .monospacedDigit()
             }
             if h12 {
@@ -380,7 +380,7 @@ private struct FlipPart: View {
             BadgeStore.shared.hit(.saniye)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Fmt.time(now, seconds: seconds))
+        .accessibilityLabel(Fmt.bare(now, seconds: seconds))
     }
 }
 

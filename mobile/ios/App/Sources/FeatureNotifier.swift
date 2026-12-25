@@ -129,7 +129,7 @@ enum HourlyChime {
         sound != "weather" && slots.count * (days.count == 7 ? 1 : days.count) <= 24
     }
 
-    static func label(_ at: Date) -> String { [Fmt.time(at), Fmt.ampm(at)].filter { !$0.isEmpty }.joined(separator: " ") }
+    static func label(_ at: Date) -> String { [Fmt.bare(at), Fmt.ampm(at)].filter { !$0.isEmpty }.joined(separator: " ") }
 
     /// Konuşmalı bildirim sesi (kısa zil + metin, telefonun konuşma sesiyle); üretilemezse telefonun sesi
     static func sound(text: String, kind: String) async -> UNNotificationSound {
