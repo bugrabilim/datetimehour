@@ -185,5 +185,7 @@
     <string name="prayer_adjust_note">Si el horario de su mezquita difiere unos minutos, ajuste las horas aquí. Las notificaciones, alarmas, widgets y el calendario de Ramadán también lo usan.</string>
     <string name="prayer_adjust_reset">Restablecer</string>
     <string name="prayer_adjust_min">%1$s min</string>
+    <string name="prayer_asrShafi">Asr (shafií)</string>
+    <string name="prayer_asrHanafiAlt">Asr (hanafí)</string>
     <string name="app_name">Hora y Fecha</string>
 </resources>

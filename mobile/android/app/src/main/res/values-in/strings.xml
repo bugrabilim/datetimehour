@@ -4417,5 +4417,19 @@
     <string name="ramadan_imsakiye">Jadwal imsakiyah</string>
     <string name="zakat_fitreAmount">Zakat fitrah per orang (sesuai lembaga Anda)</string>
     <string name="zakat_fitreCustomNote">Besaran zakat fitrah diumumkan tiap tahun oleh lembaga keagamaan di negara Anda; masukkan jumlah itu. Jumlahnya hanya tersimpan di ponsel ini.</string>
+    <string name="ramadan_summaryTitle">Ramadan kali ini</string>
+    <string name="ramadan_summaryFast">%1$s hari puasa</string>
+    <string name="ramadan_summaryTarawih">%1$s malam tarawih</string>
+    <string name="ramadan_summaryExcused">%1$s hari uzur, ditambahkan ke qadha</string>
+    <string name="ramadan_summaryNote">Dihitung hanya dari tanda Anda di ponsel ini.</string>
+    <string name="ramadan_tomorrowTitle">Ramadan dimulai besok</string>
+    <string name="ramadan_tomorrowBody">Menurut kalender Anda, sahur pertama malam ini. Jika negara Anda berbeda, ubah di kartu Ramadan pada Jadwal sholat.</string>
+    <string name="prayer_asrShafi">Asar (Syafi\'i)</string>
+    <string name="prayer_asrHanafiAlt">Asar (Hanafi)</string>
+    <string name="ramadan_brandHint">Di ponsel %1$s juga: Setelan › Aplikasi › Jam &amp; Tanggal › Baterai › Tidak dibatasi; aktifkan mulai otomatis jika ada.</string>
+    <string name="quran_qurancom">Terjemahan surah ini (Quran.com)</string>
+    <string name="dua_qurancomRef">Terjemahan: %1$s (Quran.com)</string>
+    <string name="quran_creditQurancom">Untuk terjemahan Urdu, Bengali, Prancis, dan Rusia, aplikasi menautkan ke Quran.com; terjemahannya ada di situs itu.</string>
+    <string name="group_p_iftar">Tambahkan waktu berbuka berikutnya</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

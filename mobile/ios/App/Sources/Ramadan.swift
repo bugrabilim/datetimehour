@@ -27,7 +27,8 @@ enum Ramadan {
             let len = m?.length ?? 30
             return State(phase: .during, day: h.day, daysLeft: len - h.day, length: len, start: start)
         }
-        if h.month == 10 && h.day == 1 { return State(phase: .eid) }
+        // Bayram: Şevval'in ilk üç günü (bayram namazı ilk gün, Ramazan özeti üç gün)
+        if h.month == 10 && h.day <= 3 { return State(phase: .eid, day: h.day) }
         if h.month == 8, let m = Hijri.month(year: h.year, month: 9) {
             let start = CalendarDay(m.first.0, m.first.1, m.first.2)
             let left = start.dayNumber - today.dayNumber
@@ -84,6 +85,17 @@ enum Ramadan {
     /// Bugün okunacak cüz: kalan / kalan gün, yukarı yuvarlanır (geride kalınca artar)
     static func hatimToday(done: Int, daysLeft: Int) -> Int {
         done >= 30 ? 0 : Int((Double(30 - done) / Double(max(1, daysLeft))).rounded(.up))
+    }
+
+    /// Ramazan sonu özeti (yalnız cihazdaki işaretlerden): oruç, mazeret, teravih, hatim
+    struct Summary { var fasted = 0, excused = 0, tarawih = 0; var hatim: Int? }
+    static func summary(hijriYear: Int) -> Summary? {
+        guard let m = Hijri.month(year: hijriYear, month: 9) else { return nil }
+        let start = CalendarDay(m.first.0, m.first.1, m.first.2)
+        let days = (0..<m.length).map { start.adding(days: $0) }
+        let ex = obj(excusedKey), tr = obj(tarawihKey)
+        return Summary(fasted: days.filter { Tracker.fasted($0) }.count, excused: days.filter { ex[$0.iso] != nil }.count,
+                       tarawih: days.filter { tr[$0.iso] != nil }.count, hatim: hatim(hijriYear))
     }
 
     /// Gecenin son üçte biri (teheccüd) ve altıda biri (seher): akşamdan imsaka gece
@@ -164,7 +176,8 @@ struct RamadanCard: View {
                 case .soon:
                     Text(L("ramadan.soonNote")).font(.footnote).foregroundStyle(Theme.muted)
                 default:
-                    if PrayerMethod.isDiyanet(place) { BayramRow(place: place, now: now) }
+                    if st.day == 1 && PrayerMethod.isDiyanet(place) { BayramRow(place: place, now: now) }
+                    summaryBox(Hijri.date(year: today.year, month: today.month, day: today.day)?.year ?? 0)
                     Button { showGreet = true } label: { Label(L("greet.title"), systemImage: "envelope.open") }
                 }
                 if st.phase != .eid {
@@ -180,6 +193,25 @@ struct RamadanCard: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .card()
             .sheet(isPresented: $showGreet) { NavigationStack { GreetingView() } }
+        }
+    }
+
+    /// Bayram günlerinde biten Ramazan'ın özeti; hiç işaret yoksa görünmez
+    @ViewBuilder private func summaryBox(_ year: Int) -> some View {
+        if let s = Ramadan.summary(hijriYear: year), s.fasted + s.excused + s.tarawih > 0 || s.hatim != nil {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(L("ramadan.summaryTitle")).font(.subheadline.weight(.semibold))
+                if s.fasted > 0 { Text(T("ramadan.summaryFast", s.fasted)) }
+                if s.tarawih > 0 { Text(T("ramadan.summaryTarawih", s.tarawih)) }
+                if let h = s.hatim { Text(h >= 30 ? L("ramadan.hatimFinished") : T("ramadan.hatimDone", h)) }
+                if s.excused > 0 { Text(T("ramadan.summaryExcused", s.excused)).foregroundStyle(Theme.muted) }
+                Text(L("ramadan.summaryNote")).font(.caption).foregroundStyle(Theme.muted)
+            }
+            .font(.subheadline)
+            .foregroundStyle(Theme.text)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(12)
+            .background(Theme.accentSoft, in: RoundedRectangle(cornerRadius: 14))
         }
     }
 

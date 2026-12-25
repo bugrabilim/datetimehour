@@ -1,4 +1,5 @@
 import SwiftUI
+import SaatCore
 
 /*
  * Ortak gruplar (üyelik aşama 2d, 15 Kasım 2026; sahibin onayı "tüm önerilerin uygun"; docs/uyelik-ortak-ozellikler-2026-11.md):
@@ -95,6 +96,21 @@ enum Groups {
     }
 
     static func daysOf(_ mask: Int) -> [Int] { (0...6).filter { mask & (1 << $0) != 0 }.map { $0 + 1 } }
+
+    /// Önümüzdeki Ramazan günlerinin akşam (iftar) vakitleri; Vakitler kapalıysa ya da Ramazan değilse boş
+    @MainActor static func iftarSlots(now: Date = Date()) -> [Date] {
+        guard Features.isOn(.prayer) else { return [] }
+        let place = PlaceModel.shared.place
+        let today = CalendarDay(now, timeZone: place.zone)
+        var out: [Date] = []
+        for i in 0...40 where out.count < 7 {
+            let d = today.adding(days: i)
+            guard Hijri.date(year: d.year, month: d.month, day: d.day)?.month == 9,
+                  let m = place.schedule.entries(on: d.noon(in: place.zone)).first(where: { $0.prayer == .maghrib })?.at, m > now else { continue }
+            out.append(Date(timeIntervalSince1970: (m.timeIntervalSince1970 / 60).rounded(.down) * 60))
+        }
+        return out
+    }
 
     static func dateTime(_ d: Date, tz: TimeZone = .current) -> String { Fmt.longDate(d, tz: tz) + " · " + Fmt.time(d, tz: tz) }
 }
@@ -273,6 +289,12 @@ struct GroupCreateView: View {
                             if !slots.contains(s) { slots = (slots + [s]).sorted() }
                         }
                         .tint(Theme.accent)
+                    }
+                    // Birlikte iftar (26 Aralık 2026, Ramazan rakip analizi #22): önümüzdeki (en çok 7) iftar vakti tek dokunuşla
+                    let iftars = Groups.iftarSlots()
+                    if !iftars.isEmpty && slots.count < 12 {
+                        Button(L("group.p.iftar")) { slots = Array(Set(slots + iftars)).sorted().prefix(12).map { $0 } }
+                            .tint(Theme.accent)
                     }
                 }
             }

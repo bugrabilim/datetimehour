@@ -97,14 +97,23 @@ enum Quran {
         switch AppLocale.code {
         case "tr", "az": return "diyanet"
         case "id": return "kemenag"
+        // 26 Aralık 2026 (Ramazan rakip analizi #18): Urduca, Bengalce, Fransızca, Rusçada Quran.com'un o dildeki sayfası
+        case "ur", "bn", "fr", "ru": return "qurancom"
         default: return nil
         }
     }
+    /// Meal bağlantısının anahtar parçası: "quran.<k>" ve "dua.<k>Ref"
+    static var mealKey: String { mealSite == "kemenag" ? "kemenag" : mealSite == "qurancom" ? "qurancom" : "diyanet" }
 
-    /// Meal sitesinde ayet aralığı (Kemenag: quran.kemenag.go.id/quran/per-ayat/surah/S?from=A&to=B)
+    /// Meal sitesinde ayet aralığı (Kemenag: quran.kemenag.go.id/quran/per-ayat/surah/S?from=A&to=B; Quran.com: /dil/S/A-B)
     static func mealURL(_ sura: Int, _ aya: Int, to: Int? = nil) -> URL {
-        guard mealSite == "kemenag" else { return diyanetURL(sura, aya) }
-        return URL(string: "https://quran.kemenag.go.id/quran/per-ayat/surah/\(sura)?from=\(aya)&to=\(to ?? aya)")!
+        switch mealSite {
+        case "kemenag": return URL(string: "https://quran.kemenag.go.id/quran/per-ayat/surah/\(sura)?from=\(aya)&to=\(to ?? aya)")!
+        case "qurancom":
+            let range = (to ?? aya) > aya ? "\(aya)-\(to ?? aya)" : "\(aya)"
+            return URL(string: "https://quran.com/\(AppLocale.code)/\(sura)/\(range)")!
+        default: return diyanetURL(sura, aya)
+        }
     }
 
     static let bookmarkKey = "quran.bookmark"
@@ -140,6 +149,10 @@ private struct QuranCredits: View {
             if Quran.mealSite == "kemenag" {
                 Text(L("quran.creditKemenag")).font(.caption).foregroundStyle(Theme.muted)
                 Link("quran.kemenag.go.id", destination: URL(string: "https://quran.kemenag.go.id")!).font(.caption)
+            }
+            if Quran.mealSite == "qurancom" {
+                Text(L("quran.creditQurancom")).font(.caption).foregroundStyle(Theme.muted)
+                Link("quran.com", destination: URL(string: "https://quran.com/\(AppLocale.code)")!).font(.caption)
             }
         }
         .tint(Theme.accent)
@@ -241,7 +254,7 @@ struct SuraView: View {
                     Toggle(L("quran.showEn"), isOn: $showEn).tint(Theme.accent).font(.subheadline).foregroundStyle(pal.ink)
                     if let site = Quran.mealSite {
                         Link(destination: Quran.mealURL(sura, 1, to: s.ayas)) {
-                            Label(L(site == "kemenag" ? "quran.kemenag" : "quran.diyanet"), systemImage: "arrow.up.right.square")
+                            Label(L("quran.\(Quran.mealKey)"), systemImage: "arrow.up.right.square")
                         }
                         .tint(Theme.accent)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -456,7 +469,7 @@ struct DuasView: View {
                         if let site = Quran.mealSite {
                             ForEach(d.refs, id: \.self) { r in
                                 if let ref = Quran.parse(r) {
-                                    Link(T(site == "kemenag" ? "dua.kemenagRef" : "dua.diyanetRef", r), destination: Quran.mealURL(ref.0, ref.1)).font(.footnote).tint(Theme.accent)
+                                    Link(T("dua.\(Quran.mealKey)Ref", r), destination: Quran.mealURL(ref.0, ref.1)).font(.footnote).tint(Theme.accent)
                                 }
                             }
                         }

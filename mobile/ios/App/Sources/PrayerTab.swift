@@ -123,6 +123,9 @@ struct PrayerPanel: View {
                     .padding(.horizontal, 14)
                     .background(isNext ? Theme.accentSoft : .clear, in: RoundedRectangle(cornerRadius: 10))
                     if entry.prayer == .sunrise, let at = extra?.duha { PrayerSubRow(label: L("prayer.method.rowDuha"), time: place.hm(at)) }
+                    if entry.prayer == .asr, let alt = place.altAsr(on: now) {
+                        PrayerSubRow(label: L(alt.hanafi ? "prayer.asrHanafiAlt" : "prayer.asrShafi"), time: place.hm(alt.at))
+                    }
                 }
                 if inline {
                     PrayedSummary(day: CalendarDay(now, timeZone: place.zone), entries: schedule.entries(on: now), now: now, version: $trackVersion)

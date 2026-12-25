@@ -185,5 +185,7 @@
     <string name="prayer_adjust_note">Если расписание вашей мечети отличается на несколько минут, сдвиньте время здесь. Уведомления, будильники, виджеты и календарь Рамадана тоже учитывают это.</string>
     <string name="prayer_adjust_reset">Сбросить</string>
     <string name="prayer_adjust_min">%1$s мин</string>
+    <string name="prayer_asrShafi">Аср (шафиитский)</string>
+    <string name="prayer_asrHanafiAlt">Аср (ханафитский)</string>
     <string name="app_name">Время и дата</string>
 </resources>

@@ -67,7 +67,8 @@ object Ramadan {
             val (start, len) = Hijri.month(h.year, 9) ?: (today.minusDays(h.day - 1L) to 30)
             return State(Phase.DURING, h.day, len - h.day, len, start)
         }
-        if (h.month == 10 && h.day == 1) return State(Phase.EID)
+        // Bayram: Şevval'in ilk üç günü (bayram namazı ilk gün, Ramazan özeti üç gün görünür)
+        if (h.month == 10 && h.day <= 3) return State(Phase.EID, day = h.day)
         if (h.month == 8) {
             val start = Hijri.month(h.year, 9)?.first ?: return State(Phase.NONE)
             val left = (start.toEpochDay() - today.toEpochDay()).toInt()
@@ -102,6 +103,24 @@ object Ramadan {
         Prefs.store.edit().putString(TARAWIH, o.toString()).apply()
     }
     fun tarawihCount(): Int = tarObj().length()
+
+    /** Ramazan sonu özeti (yalnız cihazdaki işaretlerden): biten Ramazan'ın oruç, mazeret, teravih ve hatim sayısı */
+    data class Summary(val fasted: Int, val excused: Int, val tarawih: Int, val hatim: Int?)
+    fun summary(hijriYear: Int): Summary? {
+        val (start, len) = Hijri.month(hijriYear, 9) ?: return null
+        val days = (0 until len).map { start.plusDays(it.toLong()) }
+        val ex = excusedObj(); val tr = tarObj()
+        return Summary(days.count { Tracker.fasted(it) }, days.count { ex.has(it.toString()) },
+            days.count { tr.has(it.toString()) }, hatim(hijriYear)?.done)
+    }
+
+    /** Telefon markasına özel pil rehberi (Samsung, Xiaomi, Huawei…); bilinmeyen markada yok */
+    fun brand(): String? {
+        val m = android.os.Build.MANUFACTURER.lowercase()
+        return listOf("samsung" to "Samsung", "xiaomi" to "Xiaomi", "redmi" to "Xiaomi", "poco" to "Xiaomi", "huawei" to "Huawei",
+            "honor" to "Honor", "oppo" to "OPPO", "vivo" to "vivo", "realme" to "realme", "oneplus" to "OnePlus", "tecno" to "Tecno",
+            "infinix" to "Infinix").firstOrNull { m.contains(it.first) }?.second
+    }
 
     /**
      * Hatim planı: `ramadan.hatim` = {"y": hicri yıl, "done": okunan cüz}. Bugünkü pay kalan cüzlerin kalan günlere
@@ -217,7 +236,8 @@ fun RamadanCard(place: AppPlace, now: Instant, open: (String) -> Unit) {
                 if (!RamadanAlarms.batteryOk(context) || !AlarmScheduler.canExact(context)) ReadyRow(context)
             }
             else -> {
-                if (PrayerMethod.isDiyanet(place)) BayramRow(today, now, place)
+                if (st.day == 1 && PrayerMethod.isDiyanet(place)) BayramRow(today, now, place)
+                RamadanSummary(Hijri.date(today)?.year ?: 0)
                 RowLink("love_letter", L("greet.title")) { open("greet") }
             }
         }
@@ -357,5 +377,21 @@ private fun ReadyRow(context: Context) {
         if (!RamadanAlarms.batteryOk(context)) TextButton(onClick = { runCatching { context.startActivity(RamadanAlarms.batteryIntent()) } }) {
             Text(L("ramadan.battery"), color = Theme.c.accent)
         }
+        Ramadan.brand()?.let { Text(T("ramadan.brandHint", it), color = Theme.c.muted, fontSize = 12.sp) }
+    }
+}
+
+/** Bayram günlerinde biten Ramazan'ın özeti; hiç işaret yoksa görünmez */
+@Composable
+private fun RamadanSummary(hijriYear: Int) {
+    val s = remember(hijriYear) { Ramadan.summary(hijriYear) } ?: return
+    if (s.fasted + s.excused + s.tarawih == 0 && s.hatim == null) return
+    Column(Modifier.fillMaxWidth().background(Theme.c.accentSoft, RoundedCornerShape(14.dp)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Text(L("ramadan.summaryTitle"), color = Theme.c.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        if (s.fasted > 0) Text(T("ramadan.summaryFast", s.fasted), color = Theme.c.text, fontSize = 14.sp)
+        if (s.tarawih > 0) Text(T("ramadan.summaryTarawih", s.tarawih), color = Theme.c.text, fontSize = 14.sp)
+        s.hatim?.let { Text(if (it >= 30) L("ramadan.hatimFinished") else T("ramadan.hatimDone", it), color = Theme.c.text, fontSize = 14.sp) }
+        if (s.excused > 0) Text(T("ramadan.summaryExcused", s.excused), color = Theme.c.muted, fontSize = 13.sp)
+        Text(L("ramadan.summaryNote"), color = Theme.c.muted, fontSize = 12.sp)
     }
 }

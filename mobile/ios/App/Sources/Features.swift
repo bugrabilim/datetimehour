@@ -117,6 +117,8 @@ enum Features {
             // Yeni kurulum: ilk açılışta kurulum sihirbazı (Onboarding; 2. analiz #4); sorular boş başlar
             if !existing {
                 defaults.set(true, forKey: Onboarding.key); defaults.set(true, forKey: Onboarding.freshKey)
+                // Yeni kurulumda "kıldım" işaretleri kapalı başlar (26 Aralık 2026; Android'le aynı)
+                defaults.set(false, forKey: TrackX.inlineKey)
                 // Yeni kurulumda her şey yeni: "Yeni kadranlar" kartı çıkmaz (sahibin bildirimi, 16 Kasım 2026)
                 defaults.set(true, forKey: DialFace.seenKey)
             }

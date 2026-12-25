@@ -185,5 +185,7 @@
     <string name="prayer_adjust_note">إذا اختلف تقويم مسجدك ببضع دقائق فعدّل الأوقات هنا. تستخدم الإشعارات والمنبهات والأدوات وإمساكية رمضان هذه القيمة أيضًا.</string>
     <string name="prayer_adjust_reset">إعادة الضبط</string>
     <string name="prayer_adjust_min">%1$s د</string>
+    <string name="prayer_asrShafi">العصر (شافعي)</string>
+    <string name="prayer_asrHanafiAlt">العصر (حنفي)</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

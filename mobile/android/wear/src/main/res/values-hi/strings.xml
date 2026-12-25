@@ -185,5 +185,7 @@
     <string name="prayer_adjust_note">अगर आपकी मस्जिद की समय-सारिणी कुछ मिनट अलग है, तो यहाँ समय आगे-पीछे करें। सूचनाएँ, अलार्म, विजेट और रमज़ान की समय-सारिणी भी यही मान इस्तेमाल करते हैं।</string>
     <string name="prayer_adjust_reset">रीसेट करें</string>
     <string name="prayer_adjust_min">%1$s मिनट</string>
+    <string name="prayer_asrShafi">अस्र (शाफ़ई)</string>
+    <string name="prayer_asrHanafiAlt">अस्र (हनफ़ी)</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

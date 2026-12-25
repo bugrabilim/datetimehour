@@ -132,6 +132,18 @@ object Groups {
     }
 
     /** Alarm önerisinin günleri: bit i → ISO gün i+1 */
+    /** Önümüzdeki Ramazan günlerinin akşam (iftar) vakitleri, yerin saatiyle; Vakitler kapalıysa ya da Ramazan değilse boş */
+    fun iftarSlots(now: Instant = Instant.now()): List<ZonedDateTime> {
+        if (!Features.isOn(Tab.PRAYER)) return emptyList()
+        val place = AppPlace.current()
+        val today = place.today(now)
+        return (0..40).asSequence().map { today.plusDays(it.toLong()) }
+            .filter { Hijri.date(it)?.month == 9 }
+            .mapNotNull { d -> place.entries(d).firstOrNull { it.prayer == tr.bumba.time.core.Prayer.MAGHRIB }?.at }
+            .filter { it.isAfter(now) }.take(7)
+            .map { it.atZone(ZoneId.systemDefault()).withSecond(0).withNano(0) }.toList()
+    }
+
     fun daysOf(mask: Int) = (0..6).filter { mask and (1 shl it) != 0 }.map { it + 1 }
 }
 
@@ -285,6 +297,12 @@ internal fun GroupCreate(onBack: () -> Unit, onDone: (String) -> Unit) {
                     pickDateTime(context, slots.lastOrNull()?.plusHours(1) ?: ZonedDateTime.now().plusDays(1).withHour(10).withMinute(0)) { p ->
                         slots = (slots + p.withSecond(0).withNano(0)).distinct().sortedBy { it.toInstant() }
                     }
+                }
+                // Birlikte iftar (26 Aralık 2026, Ramazan rakip analizi #22): Ramazan'da ya da hazırlık haftasında önümüzdeki
+                // (en çok 7) iftar vakti tek dokunuşla aday olur; yer uygulamadaki konum
+                val iftars = remember { Groups.iftarSlots() }
+                if (iftars.isNotEmpty() && slots.size < 12) RoundButton(L("group.p.iftar"), false, Modifier.fillMaxWidth()) {
+                    slots = (slots + iftars).distinct().sortedBy { it.toInstant() }.take(12)
                 }
             }
             CommunityRules()

@@ -123,11 +123,17 @@ object Quran {
     fun diyanetUrl(sura: Int, aya: Int) = "https://kuran.diyanet.gov.tr/kuran?sure=$sura&ayet=$aya&mode=kuran-meal"
 
     /** Arayüz dilinde resmî meal sitesi (10 Kasım 2026): Türkçe ve Azerice Diyanet, Endonezce Kemenag; diğer dillerde yok */
-    val mealSite: String? get() = when (Strings.lang) { "tr", "az" -> "diyanet"; "id" -> "kemenag"; else -> null }
+    /** 26 Aralık 2026 (Ramazan rakip analizi #18): Urduca, Bengalce, Fransızca ve Rusçada Quran.com'un o dildeki sayfası */
+    val mealSite: String? get() = when (Strings.lang) { "tr", "az" -> "diyanet"; "id" -> "kemenag"; "ur", "bn", "fr", "ru" -> "qurancom"; else -> null }
 
-    /** Meal sitesinde ayet aralığı (Kemenag: quran.kemenag.go.id/quran/per-ayat/surah/S?from=A&to=B) */
-    fun mealUrl(sura: Int, aya: Int, to: Int = aya) =
-        if (mealSite == "kemenag") "https://quran.kemenag.go.id/quran/per-ayat/surah/$sura?from=$aya&to=$to" else diyanetUrl(sura, aya)
+    /** Meal sitesinde ayet aralığı (Kemenag: quran.kemenag.go.id/quran/per-ayat/surah/S?from=A&to=B; Quran.com: /dil/S/A-B) */
+    fun mealUrl(sura: Int, aya: Int, to: Int = aya) = when (mealSite) {
+        "kemenag" -> "https://quran.kemenag.go.id/quran/per-ayat/surah/$sura?from=$aya&to=$to"
+        "qurancom" -> "https://quran.com/${Strings.lang}/$sura/" + (if (to > aya) "$aya-$to" else "$aya")
+        else -> diyanetUrl(sura, aya)
+    }
+    /** Meal bağlantısının adı ("quran.diyanet", "quran.kemenag", "quran.qurancom") ve dua kaynağı ("dua.…Ref") */
+    val mealKey: String get() = when (mealSite) { "kemenag" -> "kemenag"; "qurancom" -> "qurancom"; else -> "diyanet" }
 
     /** Kaldığım yer "sure:ayet" */
     var bookmark: Pair<Int, Int>?
@@ -218,6 +224,10 @@ private fun QuranCredits() {
             Text(L("quran.creditKemenag"), color = Theme.c.muted, fontSize = 12.sp)
             Text("quran.kemenag.go.id", Modifier.clickable { openUrl(context, "https://quran.kemenag.go.id") }, color = Theme.c.accent, fontSize = 12.sp)
         }
+        if (Quran.mealSite == "qurancom") {
+            Text(L("quran.creditQurancom"), color = Theme.c.muted, fontSize = 12.sp)
+            Text("quran.com", Modifier.clickable { openUrl(context, "https://quran.com/${Strings.lang}") }, color = Theme.c.accent, fontSize = 12.sp)
+        }
     }
 }
 
@@ -252,7 +262,7 @@ fun SuraScreen(sura: Int, startAya: Int, onBack: () -> Unit) {
                 }
                 if (Quran.mealSite != null) {
                     TextButton(onClick = { openUrl(context, Quran.mealUrl(sura, 1, s.ayas)) }) {
-                        Text(L(if (Quran.mealSite == "kemenag") "quran.kemenag" else "quran.diyanet"), color = Theme.c.accent)
+                        Text(L("quran.${Quran.mealKey}"), color = Theme.c.accent)
                         Icon(Icons.AutoMirrored.Filled.OpenInNew, null, tint = Theme.c.accent, modifier = Modifier.size(16.dp))
                     }
                 }
@@ -407,7 +417,7 @@ fun DuasScreen(showBar: Boolean = true, onBack: () -> Unit) {
                 if (d.refs.isNotEmpty() && Quran.mealSite != null) {
                     for (r in d.refs) {
                         val (s, a) = r.split(":").map { it.toInt() }
-                        Text(T(if (Quran.mealSite == "kemenag") "dua.kemenagRef" else "dua.diyanetRef", r), Modifier.clickable { openUrl(context, Quran.mealUrl(s, a)) }, color = Theme.c.accent, fontSize = 13.sp)
+                        Text(T("dua.${Quran.mealKey}Ref", r), Modifier.clickable { openUrl(context, Quran.mealUrl(s, a)) }, color = Theme.c.accent, fontSize = 13.sp)
                     }
                 }
             }

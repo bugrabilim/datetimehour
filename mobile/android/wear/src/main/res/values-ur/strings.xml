@@ -185,5 +185,7 @@
     <string name="prayer_adjust_note">اگر آپ کی مسجد کا نظام الاوقات چند منٹ مختلف ہے تو یہاں اوقات آگے پیچھے کریں۔ اطلاعات، الارم، وجٹ اور رمضان کا نظام الاوقات بھی یہی قدر استعمال کرتے ہیں۔</string>
     <string name="prayer_adjust_reset">دوبارہ ترتیب دیں</string>
     <string name="prayer_adjust_min">%1$s منٹ</string>
+    <string name="prayer_asrShafi">عصر (شافعی)</string>
+    <string name="prayer_asrHanafiAlt">عصر (حنفی)</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

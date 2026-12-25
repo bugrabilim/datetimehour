@@ -86,11 +86,11 @@
     <string name="calendar_events_oct28">공화국의 날 전날</string>
     <string name="calendar_events_oct29">공화국의 날</string>
     <string name="calendar_events_ucAylar">성스러운 세 달의 시작</string>
-    <string name="calendar_events_regaib">레가입 칸딜</string>
-    <string name="calendar_events_mirac">미라즈 칸딜(승천의 밤)</string>
-    <string name="calendar_events_berat">베라트 칸딜</string>
+    <string name="calendar_events_regaib">라가이브의 밤</string>
+    <string name="calendar_events_mirac">미라즈의 밤(승천의 밤)</string>
+    <string name="calendar_events_berat">바라아의 밤(샤반 중순)</string>
     <string name="calendar_events_ramadanStart">라마단 첫날</string>
-    <string name="calendar_events_kadir">권능의 밤(카디르 게제시)</string>
+    <string name="calendar_events_kadir">권능의 밤(라일라트 알카드르)</string>
     <string name="calendar_events_rbEve">라마잔 바이람 전날</string>
     <string name="calendar_events_rb1">라마잔 바이람 1일째</string>
     <string name="calendar_events_rb2">라마잔 바이람 2일째</string>
@@ -102,7 +102,7 @@
     <string name="calendar_events_kb4">쿠르반 바이람 4일째</string>
     <string name="calendar_events_hijri">이슬람 새해</string>
     <string name="calendar_events_ashura">아슈라의 날</string>
-    <string name="calendar_events_mawlid">마울리드 칸딜(예언자 탄생의 밤)</string>
+    <string name="calendar_events_mawlid">마울리드(예언자 탄생일)</string>
     <string name="calendar_events_feb14">밸런타인데이</string>
     <string name="calendar_events_mar8">세계 여성의 날</string>
     <string name="calendar_events_mothers">어머니날</string>
@@ -4417,5 +4417,19 @@
     <string name="ramadan_imsakiye">라마단 시간표</string>
     <string name="zakat_fitreAmount">1인당 피트라 (기관 발표 금액)</string>
     <string name="zakat_fitreCustomNote">피트라 금액은 매년 해당 국가의 종교 기관이 발표합니다. 그 금액을 입력하세요. 금액은 이 휴대전화에만 남습니다.</string>
+    <string name="ramadan_summaryTitle">올해 라마단</string>
+    <string name="ramadan_summaryFast">금식 %1$s일</string>
+    <string name="ramadan_summaryTarawih">타라위 %1$s일 밤</string>
+    <string name="ramadan_summaryExcused">면제일 %1$s일, 보충 금식에 추가됨</string>
+    <string name="ramadan_summaryNote">이 휴대폰의 표시로만 계산됩니다.</string>
+    <string name="ramadan_tomorrowTitle">라마단이 내일 시작됩니다</string>
+    <string name="ramadan_tomorrowBody">달력에 따르면 첫 수후르는 오늘 밤입니다. 나라마다 다르면 예배 시간의 라마단 카드에서 바꾸세요.</string>
+    <string name="prayer_asrShafi">아스르 (샤피이)</string>
+    <string name="prayer_asrHanafiAlt">아스르 (하나피)</string>
+    <string name="ramadan_brandHint">%1$s 휴대폰에서는 설정 › 앱 › 시간과 날짜 › 배터리 › 제한 없음으로 하고, 자동 시작이 있으면 켜세요.</string>
+    <string name="quran_qurancom">이 장의 번역 (Quran.com)</string>
+    <string name="dua_qurancomRef">번역: %1$s (Quran.com)</string>
+    <string name="quran_creditQurancom">우르두어, 벵골어, 프랑스어, 러시아어 번역은 Quran.com으로 연결됩니다. 번역은 그 사이트에 있습니다.</string>
+    <string name="group_p_iftar">다가오는 이프타르 시간 추가</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

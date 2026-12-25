@@ -185,5 +185,7 @@
     <string name="prayer_adjust_note">如果您所在清真寺的时间表相差几分钟，请在此调整。通知、闹钟、小组件和斋月时间表也会使用此值。</string>
     <string name="prayer_adjust_reset">重置</string>
     <string name="prayer_adjust_min">%1$s分钟</string>
+    <string name="prayer_asrShafi">晡礼（沙斐仪）</string>
+    <string name="prayer_asrHanafiAlt">晡礼（哈乃斐）</string>
     <string name="app_name">时间与日期</string>
 </resources>

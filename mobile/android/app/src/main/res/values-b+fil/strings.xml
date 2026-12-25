@@ -86,11 +86,11 @@
     <string name="calendar_events_oct28">Bisperas ng Araw ng Republika</string>
     <string name="calendar_events_oct29">Araw ng Republika</string>
     <string name="calendar_events_ucAylar">Simula ng Tatlong Banal na Buwan</string>
-    <string name="calendar_events_regaib">Regaib Kandil</string>
-    <string name="calendar_events_mirac">Miraj Kandil</string>
-    <string name="calendar_events_berat">Berat Kandil</string>
+    <string name="calendar_events_regaib">Gabi ng Raghaib</string>
+    <string name="calendar_events_mirac">Gabi ng Isra at Miraj</string>
+    <string name="calendar_events_berat">Gabi ng Baraat (kalagitnaan ng Sha\'ban)</string>
     <string name="calendar_events_ramadanStart">Unang araw ng Ramadan</string>
-    <string name="calendar_events_kadir">Laylat al-Qadr (Kadir Gecesi)</string>
+    <string name="calendar_events_kadir">Laylat al-Qadr</string>
     <string name="calendar_events_rbEve">Bisperas ng Ramazan Bayramı</string>
     <string name="calendar_events_rb1">Ramazan Bayramı, unang araw</string>
     <string name="calendar_events_rb2">Ramazan Bayramı, ikalawang araw</string>
@@ -102,7 +102,7 @@
     <string name="calendar_events_kb4">Kurban Bayramı, ikaapat na araw</string>
     <string name="calendar_events_hijri">Bagong Taon ng Islam</string>
     <string name="calendar_events_ashura">Araw ng Ashura</string>
-    <string name="calendar_events_mawlid">Mawlid Kandil</string>
+    <string name="calendar_events_mawlid">Mawlid al-Nabi</string>
     <string name="calendar_events_feb14">Araw ng mga Puso</string>
     <string name="calendar_events_mar8">Pandaigdigang Araw ng Kababaihan</string>
     <string name="calendar_events_mothers">Araw ng mga Ina</string>
@@ -4417,5 +4417,19 @@
     <string name="ramadan_imsakiye">Iskedyul ng Ramadan</string>
     <string name="zakat_fitreAmount">Fitrah bawat tao (ayon sa inyong awtoridad)</string>
     <string name="zakat_fitreCustomNote">Inaanunsyo taun-taon ng awtoridad pangrelihiyon sa inyong bansa ang halaga ng fitrah; ilagay ang halagang iyon. Sa teleponong ito lang ito naiiwan.</string>
+    <string name="ramadan_summaryTitle">Ngayong Ramadan</string>
+    <string name="ramadan_summaryFast">%1$s araw ng pag-aayuno</string>
+    <string name="ramadan_summaryTarawih">%1$s gabi ng tarawih</string>
+    <string name="ramadan_summaryExcused">%1$s araw na may dahilan, idinagdag sa qada</string>
+    <string name="ramadan_summaryNote">Mula lamang sa iyong mga tanda sa teleponong ito.</string>
+    <string name="ramadan_tomorrowTitle">Magsisimula ang Ramadan bukas</string>
+    <string name="ramadan_tomorrowBody">Ayon sa iyong kalendaryo, ang unang suhoor ay ngayong gabi. Kung iba sa bansa mo, palitan ito sa Ramadan card sa Oras ng dasal.</string>
+    <string name="prayer_asrShafi">Asr (Shafi\'i)</string>
+    <string name="prayer_asrHanafiAlt">Asr (Hanafi)</string>
+    <string name="ramadan_brandHint">Sa mga %1$s na telepono, gayundin: Settings › Apps › Oras at Petsa › Battery › Unrestricted; buksan ang auto-start kung mayroon.</string>
+    <string name="quran_qurancom">Salin ng surah na ito (Quran.com)</string>
+    <string name="dua_qurancomRef">Salin: %1$s (Quran.com)</string>
+    <string name="quran_creditQurancom">Para sa salin sa Urdu, Bengali, French at Russian, may link sa Quran.com; nasa site na iyon ang mga salin.</string>
+    <string name="group_p_iftar">Idagdag ang mga susunod na oras ng iftar</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

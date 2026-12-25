@@ -4417,5 +4417,19 @@
     <string name="ramadan_imsakiye">إمساكية رمضان</string>
     <string name="zakat_fitreAmount">زكاة الفطر للفرد (كما تعلنه الجهة المختصة)</string>
     <string name="zakat_fitreCustomNote">تعلن الجهة الدينية في بلدك مقدار زكاة الفطر كل عام؛ أدخل ذلك المقدار. يبقى المبلغ على هذا الهاتف فقط.</string>
+    <string name="ramadan_summaryTitle">رمضان هذا العام</string>
+    <string name="ramadan_summaryFast">%1$s يوم صيام</string>
+    <string name="ramadan_summaryTarawih">%1$s ليلة تراويح</string>
+    <string name="ramadan_summaryExcused">%1$s أيام عذر، أُضيفت إلى القضاء</string>
+    <string name="ramadan_summaryNote">يُحسب فقط من علاماتك على هذا الهاتف.</string>
+    <string name="ramadan_tomorrowTitle">رمضان يبدأ غدًا</string>
+    <string name="ramadan_tomorrowBody">حسب تقويمك، أول سحور الليلة. إن اختلف بلدك فغيّره من بطاقة رمضان في المواقيت.</string>
+    <string name="prayer_asrShafi">العصر (شافعي)</string>
+    <string name="prayer_asrHanafiAlt">العصر (حنفي)</string>
+    <string name="ramadan_brandHint">في هواتف %1$s أيضًا: الإعدادات › التطبيقات › الوقت والتاريخ › البطارية › غير مقيد؛ وفعّل التشغيل التلقائي إن وُجد.</string>
+    <string name="quran_qurancom">ترجمة هذه السورة (Quran.com)</string>
+    <string name="dua_qurancomRef">الترجمة: %1$s (Quran.com)</string>
+    <string name="quran_creditQurancom">لترجمات الأردية والبنغالية والفرنسية والروسية يربط التطبيق بموقع Quran.com؛ والترجمات على ذلك الموقع.</string>
+    <string name="group_p_iftar">أضف أوقات الإفطار القادمة</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

@@ -86,11 +86,11 @@
     <string name="calendar_events_oct28">Véspera do Dia da República</string>
     <string name="calendar_events_oct29">Dia da República</string>
     <string name="calendar_events_ucAylar">Início dos Três Meses Sagrados</string>
-    <string name="calendar_events_regaib">Kandil de Regaib</string>
-    <string name="calendar_events_mirac">Kandil do Miraj</string>
-    <string name="calendar_events_berat">Kandil de Berat</string>
+    <string name="calendar_events_regaib">Noite de Ragaib</string>
+    <string name="calendar_events_mirac">Noite do Isra e Miraj</string>
+    <string name="calendar_events_berat">Noite de Baraat (meio de Shaaban)</string>
     <string name="calendar_events_ramadanStart">Primeiro dia do Ramadã</string>
-    <string name="calendar_events_kadir">Noite do Destino (Kadir Gecesi)</string>
+    <string name="calendar_events_kadir">Noite do Destino (Laylat al-Qadr)</string>
     <string name="calendar_events_rbEve">Véspera do Ramazan Bayramı</string>
     <string name="calendar_events_rb1">Ramazan Bayramı, 1º dia</string>
     <string name="calendar_events_rb2">Ramazan Bayramı, 2º dia</string>
@@ -102,7 +102,7 @@
     <string name="calendar_events_kb4">Kurban Bayramı, 4º dia</string>
     <string name="calendar_events_hijri">Ano-Novo islâmico</string>
     <string name="calendar_events_ashura">Dia de Ashura</string>
-    <string name="calendar_events_mawlid">Kandil do Mawlid</string>
+    <string name="calendar_events_mawlid">Mawlid (nascimento do Profeta)</string>
     <string name="calendar_events_feb14">Dia de São Valentim</string>
     <string name="calendar_events_mar8">Dia Internacional da Mulher</string>
     <string name="calendar_events_mothers">Dia das Mães</string>
@@ -4417,5 +4417,19 @@
     <string name="ramadan_imsakiye">Calendário do Ramadã</string>
     <string name="zakat_fitreAmount">Zakat al-fitr por pessoa (conforme sua autoridade)</string>
     <string name="zakat_fitreCustomNote">A autoridade religiosa do seu país anuncia o valor do zakat al-fitr todo ano; digite esse valor. Ele fica só neste celular.</string>
+    <string name="ramadan_summaryTitle">Este Ramadã</string>
+    <string name="ramadan_summaryFast">%1$s dias de jejum</string>
+    <string name="ramadan_summaryTarawih">%1$s noites de tarawih</string>
+    <string name="ramadan_summaryExcused">%1$s dias com impedimento, somados aos de reposição</string>
+    <string name="ramadan_summaryNote">Calculado só com as suas marcações neste telefone.</string>
+    <string name="ramadan_tomorrowTitle">O Ramadã começa amanhã</string>
+    <string name="ramadan_tomorrowBody">Pelo seu calendário, o primeiro suhur é hoje à noite. Se no seu país for diferente, mude no cartão do Ramadã nos horários de oração.</string>
+    <string name="prayer_asrShafi">Asr (shafi\'i)</string>
+    <string name="prayer_asrHanafiAlt">Asr (hanafi)</string>
+    <string name="ramadan_brandHint">Em celulares %1$s, também: Configurações › Apps › Hora e Data › Bateria › Sem restrições; ative a inicialização automática, se houver.</string>
+    <string name="quran_qurancom">Tradução desta surata (Quran.com)</string>
+    <string name="dua_qurancomRef">Tradução: %1$s (Quran.com)</string>
+    <string name="quran_creditQurancom">Para as traduções em urdu, bengali, francês e russo, o app leva ao Quran.com; as traduções estão nesse site.</string>
+    <string name="group_p_iftar">Adicionar os próximos horários do iftar</string>
     <string name="app_name">Hora e Data</string>
 </resources>

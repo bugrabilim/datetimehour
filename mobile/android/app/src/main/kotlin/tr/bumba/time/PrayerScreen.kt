@@ -124,6 +124,7 @@ fun PrayerScreen() {
                 SectionTitle(L("prayer.today"))
                 // Kemenag'ın ek satırları: ihtiyat imsakı sabahtan önce, duha güneşten sonra (yalnız o yöntemde)
                 val extraRows = remember(today, place) { place.extraRows(today) }
+                val altAsr = remember(today, place) { place.altAsr(today) }
                 @Composable fun SubRow(label: String, at: java.time.Instant?) {
                     if (at == null) return
                     Row(Modifier.fillMaxWidth().padding(start = 42.dp, end = 10.dp, top = 2.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -150,6 +151,7 @@ fun PrayerScreen() {
                         if (inline) PrayedMark(today, e, now, trackV) { trackV++ }
                     }
                     if (e.prayer == Prayer.SUNRISE) SubRow(L("prayer.method.rowDuha"), extraRows?.second)
+                    if (e.prayer == Prayer.ASR && altAsr != null) SubRow(L(if (altAsr.first) "prayer.asrHanafiAlt" else "prayer.asrShafi"), altAsr.second)
                 }
                 if (inline) PrayedSummary(today, entries, now, trackV) { trackV++ }
             }

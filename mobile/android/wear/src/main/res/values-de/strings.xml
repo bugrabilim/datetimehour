@@ -185,5 +185,7 @@
     <string name="prayer_adjust_note">Weicht der Kalender Ihrer Moschee um einige Minuten ab, verschieben Sie die Zeiten hier. Benachrichtigungen, Wecker, Widgets und der Ramadan-Kalender übernehmen das.</string>
     <string name="prayer_adjust_reset">Zurücksetzen</string>
     <string name="prayer_adjust_min">%1$s Min.</string>
+    <string name="prayer_asrShafi">Asr (schafiitisch)</string>
+    <string name="prayer_asrHanafiAlt">Asr (hanafitisch)</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

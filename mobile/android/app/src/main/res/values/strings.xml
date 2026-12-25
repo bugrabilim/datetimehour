@@ -86,11 +86,11 @@
     <string name="calendar_events_oct28">Republic Day eve</string>
     <string name="calendar_events_oct29">Republic Day</string>
     <string name="calendar_events_ucAylar">Start of the Three Holy Months</string>
-    <string name="calendar_events_regaib">Regaib Kandil</string>
-    <string name="calendar_events_mirac">Miraj Kandil</string>
-    <string name="calendar_events_berat">Berat Kandil</string>
+    <string name="calendar_events_regaib">Laylat al-Raghaib</string>
+    <string name="calendar_events_mirac">Laylat al-Miraj (Isra and Miraj)</string>
+    <string name="calendar_events_berat">Laylat al-Baraat (Mid-Sha\'ban)</string>
     <string name="calendar_events_ramadanStart">First day of Ramadan</string>
-    <string name="calendar_events_kadir">Laylat al-Qadr (Kadir Gecesi)</string>
+    <string name="calendar_events_kadir">Laylat al-Qadr</string>
     <string name="calendar_events_rbEve">Ramazan Bayramı eve</string>
     <string name="calendar_events_rb1">Ramazan Bayramı, day 1</string>
     <string name="calendar_events_rb2">Ramazan Bayramı, day 2</string>
@@ -102,7 +102,7 @@
     <string name="calendar_events_kb4">Kurban Bayramı, day 4</string>
     <string name="calendar_events_hijri">Islamic New Year</string>
     <string name="calendar_events_ashura">Day of Ashura</string>
-    <string name="calendar_events_mawlid">Mawlid Kandil</string>
+    <string name="calendar_events_mawlid">Mawlid al-Nabi</string>
     <string name="calendar_events_feb14">Valentine\'s Day</string>
     <string name="calendar_events_mar8">International Women\'s Day</string>
     <string name="calendar_events_mothers">Mother\'s Day</string>
@@ -4417,5 +4417,19 @@
     <string name="ramadan_imsakiye">Ramadan timetable</string>
     <string name="zakat_fitreAmount">Fitrah per person (as announced by your authority)</string>
     <string name="zakat_fitreCustomNote">The fitrah amount is announced each year by the religious authority in your country; enter that amount. It stays on this phone.</string>
+    <string name="ramadan_summaryTitle">This Ramadan</string>
+    <string name="ramadan_summaryFast">%1$s days of fasting</string>
+    <string name="ramadan_summaryTarawih">%1$s nights of tarawih</string>
+    <string name="ramadan_summaryExcused">%1$s excused days, added to make-up fasts</string>
+    <string name="ramadan_summaryNote">Counted only from your marks on this phone.</string>
+    <string name="ramadan_tomorrowTitle">Ramadan starts tomorrow</string>
+    <string name="ramadan_tomorrowBody">By your calendar, the first suhoor is tonight. If your country differs, change it on the Ramadan card in Prayer times.</string>
+    <string name="prayer_asrShafi">Asr (Shafi\'i)</string>
+    <string name="prayer_asrHanafiAlt">Asr (Hanafi)</string>
+    <string name="ramadan_brandHint">On %1$s phones also: Settings › Apps › Time &amp; Date › Battery › Unrestricted; turn on auto-start if offered.</string>
+    <string name="quran_qurancom">Translation of this surah (Quran.com)</string>
+    <string name="dua_qurancomRef">Translation: %1$s (Quran.com)</string>
+    <string name="quran_creditQurancom">For Urdu, Bengali, French and Russian translations the app links to Quran.com; the translations are on that site.</string>
+    <string name="group_p_iftar">Add the coming iftar times</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

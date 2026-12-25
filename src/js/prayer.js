@@ -163,7 +163,14 @@
     if (!nx) { nextAt = 0; nextKey = ""; labelEl.textContent = " "; cdEl.textContent = "–"; return; }
     nextAt = nx.at; nextKey = nx.key;
     if (nx.today && rows[nx.key]) rows[nx.key].classList.add("is-next");
-    labelEl.textContent = S.tpl(T.nextIn, { name: T.names[nx.key] });
+    // Ramazan'da akşam "İftar", imsak "Sahur" (26 Aralık 2026; uygulamalardaki ana sayaçla aynı)
+    var name = T.names[nx.key];
+    if ((nx.key === "maghrib" || nx.key === "fajr") && state) {
+      var q = S.parts(new Date(nx.at), state.tz);
+      if (inRamadan(q.year, q.month, q.day)) name = (nx.key === "maghrib" ? T.iftar : T.sahur) || name;
+      if (name && T.nextIn.indexOf("{name}") === 0) name = name.charAt(0).toLocaleUpperCase(LANG || "tr") + name.slice(1);
+    }
+    labelEl.textContent = S.tpl(T.nextIn, { name: name });
   }
   function tick() {
     if (!state) return;

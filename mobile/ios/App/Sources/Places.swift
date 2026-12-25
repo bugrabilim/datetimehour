@@ -24,6 +24,18 @@ struct AppPlace: Equatable {
     }
 
     /// Yöntemin ek satırları (Kemenag: ihtiyat imsakı ve duha) an olarak; diğer yöntemlerde nil
+    /// İkinci ikindi (26 Aralık 2026, Ramazan rakip analizi #14): Pakistan, Hindistan, Bangladeş, Afganistan'da seçili ikindinin
+    /// yanında öbürü küçük satırda (Hanefî seçiliyse Şâfiî, değilse Hanefî); başka yerde nil. Android'deki altAsr ile aynı.
+    func altAsr(on date: Date) -> (hanafi: Bool, at: Date)? {
+        guard ["PK", "IN", "BD", "AF"].contains(PrayerTimes.region(timeZone: zone.identifier)) else { return nil }
+        var p = PrayerMethod.parameters(for: self)
+        let hanafi = p.asrFactor != 1
+        p.asrFactor = hanafi ? 1 : 2
+        let s = PrayerSchedule(latitude: lat, longitude: lon, timeZone: zone, parameters: p)
+        guard let a = s.entries(on: date).first(where: { $0.prayer == .asr }) else { return nil }
+        return (!hanafi, a.at)
+    }
+
     func extraRows(on date: Date) -> (imsak: Date?, duha: Date?)? {
         let p = PrayerMethod.parameters(for: self)
         guard p.imsakMinutes != 0 else { return nil }

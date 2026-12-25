@@ -86,11 +86,11 @@
     <string name="calendar_events_oct28">روز پیش از روز جمهوری</string>
     <string name="calendar_events_oct29">روز جمهوری</string>
     <string name="calendar_events_ucAylar">آغاز سه ماه مقدس</string>
-    <string name="calendar_events_regaib">شب رغائب (رغائب قندیلی)</string>
-    <string name="calendar_events_mirac">شب معراج (معراج قندیلی)</string>
-    <string name="calendar_events_berat">شب برات (برات قندیلی)</string>
+    <string name="calendar_events_regaib">لیلة الرغائب</string>
+    <string name="calendar_events_mirac">شب معراج</string>
+    <string name="calendar_events_berat">شب نیمهٔ شعبان</string>
     <string name="calendar_events_ramadanStart">نخستین روز رمضان</string>
-    <string name="calendar_events_kadir">شب قدر (کادیر گجه‌سی)</string>
+    <string name="calendar_events_kadir">شب قدر</string>
     <string name="calendar_events_rbEve">روز پیش از عید فطر</string>
     <string name="calendar_events_rb1">عید فطر، روز 1</string>
     <string name="calendar_events_rb2">عید فطر، روز 2</string>
@@ -102,7 +102,7 @@
     <string name="calendar_events_kb4">عید قربان، روز 4</string>
     <string name="calendar_events_hijri">آغاز سال نو هجری قمری</string>
     <string name="calendar_events_ashura">روز عاشورا</string>
-    <string name="calendar_events_mawlid">شب میلاد پیامبر (مولید قندیلی)</string>
+    <string name="calendar_events_mawlid">میلاد پیامبر</string>
     <string name="calendar_events_feb14">روز ولنتاین</string>
     <string name="calendar_events_mar8">روز جهانی زن</string>
     <string name="calendar_events_mothers">روز مادر</string>
@@ -4417,5 +4417,19 @@
     <string name="ramadan_imsakiye">جدول اوقات رمضان</string>
     <string name="zakat_fitreAmount">فطریه هر نفر (طبق اعلام مرجع شما)</string>
     <string name="zakat_fitreCustomNote">مبلغ فطریه را هر سال مرجع دینی کشورتان اعلام می‌کند؛ همان مبلغ را وارد کنید. مبلغ فقط روی همین گوشی می‌ماند.</string>
+    <string name="ramadan_summaryTitle">این رمضان</string>
+    <string name="ramadan_summaryFast">%1$s روز روزه</string>
+    <string name="ramadan_summaryTarawih">%1$s شب تراویح</string>
+    <string name="ramadan_summaryExcused">%1$s روز عذر، به قضا افزوده شد</string>
+    <string name="ramadan_summaryNote">فقط از نشانه‌های شما در همین گوشی.</string>
+    <string name="ramadan_tomorrowTitle">رمضان از فردا آغاز می‌شود</string>
+    <string name="ramadan_tomorrowBody">طبق تقویم شما نخستین سحری امشب است. اگر در کشورتان فرق دارد، از کارت رمضان در اوقات شرعی تغییر دهید.</string>
+    <string name="prayer_asrShafi">عصر (شافعی)</string>
+    <string name="prayer_asrHanafiAlt">عصر (حنفی)</string>
+    <string name="ramadan_brandHint">در گوشی‌های %1$s همچنین: تنظیمات › برنامه‌ها › ساعت و تاریخ › باتری › بدون محدودیت؛ اگر شروع خودکار هست روشن کنید.</string>
+    <string name="quran_qurancom">ترجمهٔ این سوره (Quran.com)</string>
+    <string name="dua_qurancomRef">ترجمه: %1$s (Quran.com)</string>
+    <string name="quran_creditQurancom">برای ترجمهٔ اردو، بنگالی، فرانسوی و روسی به Quran.com پیوند داده می‌شود؛ ترجمه‌ها در همان سایت است.</string>
+    <string name="group_p_iftar">افزودن زمان‌های افطار پیش رو</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

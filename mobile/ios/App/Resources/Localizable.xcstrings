@@ -10128,13 +10128,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regaib Kandil"
+            "value": "Laylat al-Raghaib"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regaib-Nacht (Regaib Kandili)"
+            "value": "Nacht von Ragaib"
           }
         },
         "az": {
@@ -10158,79 +10158,79 @@
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "شبِ رغائب (رغائب قندیلی)"
+            "value": "شبِ رغائب"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "شب رغائب (رغائب قندیلی)"
+            "value": "لیلة الرغائب"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nuit de Ragaïb (Regaib Kandili)"
+            "value": "Nuit de Ragaïb"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ночь Рагаиб (Регаиб Кандили)"
+            "value": "Ночь Рагаиб"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "レガイプ・カンディル"
+            "value": "ラガーイブの夜"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "레가입 칸딜"
+            "value": "라가이브의 밤"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "热嘎伊卜夜（Regaib Kandil）"
+            "value": "热嘎伊卜夜"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regaib Kandil"
+            "value": "Gabi ng Raghaib"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "คืนเรไกบ์กันดิล"
+            "value": "คืนเราะฆออิบ"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kandil de Regaib"
+            "value": "Noche de Ragaib"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kandil de Regaib"
+            "value": "Noite de Ragaib"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "रग़ाइब कंदील"
+            "value": "शब-ए-रग़ाइब"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "রাগায়েব কান্দিল"
+            "value": "শবে রাগায়েব"
           }
         }
       }
@@ -10247,13 +10247,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Miraj Kandil"
+            "value": "Laylat al-Miraj (Isra and Miraj)"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Miradsch-Nacht (Miraç Kandili)"
+            "value": "Nacht der Himmelfahrt (Miradsch)"
           }
         },
         "az": {
@@ -10277,73 +10277,73 @@
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "شبِ معراج (معراج قندیلی)"
+            "value": "شبِ معراج"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "شب معراج (معراج قندیلی)"
+            "value": "شب معراج"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nuit du Miʿraj (Miraç Kandili)"
+            "value": "Nuit du Miʿraj (Isra et Miʿraj)"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ночь Мирадж (Мирач Кандили)"
+            "value": "Ночь Исра и Мирадж"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ミウラージュ・カンディル（昇天の夜）"
+            "value": "ミウラージュの夜（昇天の夜）"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "미라즈 칸딜(승천의 밤)"
+            "value": "미라즈의 밤(승천의 밤)"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "登霄夜（Miraç Kandil）"
+            "value": "登霄夜"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Miraj Kandil"
+            "value": "Gabi ng Isra at Miraj"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "คืนมิอ์รอจกันดิล"
+            "value": "คืนอิสรออ์และมิอ์รอจ"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kandil del Miraj"
+            "value": "Noche del Isra y Miraj"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kandil do Miraj"
+            "value": "Noite do Isra e Miraj"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मेराज कंदील"
+            "value": "शब-ए-मेराज"
           }
         },
         "bn": {
@@ -10366,13 +10366,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Berat Kandil"
+            "value": "Laylat al-Baraat (Mid-Sha'ban)"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Berat-Nacht (Berat Kandili)"
+            "value": "Nacht von Barāʾa (Mitte Schaʿbān)"
           }
         },
         "az": {
@@ -10396,73 +10396,73 @@
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "شبِ برات (برات قندیلی)"
+            "value": "شبِ برات"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "شب برات (برات قندیلی)"
+            "value": "شب نیمهٔ شعبان"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nuit de Barât (Berat Kandili)"
+            "value": "Nuit de Barâ'a (mi-chaabane)"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ночь Бараат (Берат Кандили)"
+            "value": "Ночь Бараат (середина шаабана)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ベラト・カンディル"
+            "value": "バラーアの夜（シャアバーン月半ば）"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "베라트 칸딜"
+            "value": "바라아의 밤(샤반 중순)"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "白拉特夜（Berat Kandil）"
+            "value": "白拉特夜（舍尔邦月中）"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Berat Kandil"
+            "value": "Gabi ng Baraat (kalagitnaan ng Sha'ban)"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "คืนเบราตกันดิล"
+            "value": "คืนนิศฟูชะอ์บาน"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kandil de Berat"
+            "value": "Noche de Baraat (mitad de Shaabán)"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kandil de Berat"
+            "value": "Noite de Baraat (meio de Shaaban)"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "बरात कंदील"
+            "value": "शब-ए-बरात"
           }
         },
         "bn": {
@@ -10604,13 +10604,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Laylat al-Qadr (Kadir Gecesi)"
+            "value": "Laylat al-Qadr"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kadir-Nacht (Laylat al-Qadr, Kadir Gecesi)"
+            "value": "Nacht der Bestimmung (Laylat al-Qadr)"
           }
         },
         "az": {
@@ -10634,73 +10634,73 @@
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "شبِ قدر (Kadir Gecesi)"
+            "value": "شبِ قدر"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "شب قدر (کادیر گجه‌سی)"
+            "value": "شب قدر"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nuit du Destin (Kadir Gecesi)"
+            "value": "Nuit du Destin (Laylat al-Qadr)"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ночь предопределения (Кадир Геджеси)"
+            "value": "Ночь предопределения (Лайлат аль-Кадр)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "カドルの夜（カディル・ゲジェスィ）"
+            "value": "カドルの夜"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "권능의 밤(카디르 게제시)"
+            "value": "권능의 밤(라일라트 알카드르)"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "盖德尔夜（Kadir Gecesi）"
+            "value": "盖德尔夜"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Laylat al-Qadr (Kadir Gecesi)"
+            "value": "Laylat al-Qadr"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "คืนลัยละตุลก็อดร์ (กาดีร์เกเจซี)"
+            "value": "คืนลัยละตุลก็อดร์"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Noche del Destino (Kadir Gecesi)"
+            "value": "Noche del Destino (Laylat al-Qadr)"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Noite do Destino (Kadir Gecesi)"
+            "value": "Noite do Destino (Laylat al-Qadr)"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शब-ए-क़द्र (कदिर गेजेसी)"
+            "value": "शब-ए-क़द्र"
           }
         },
         "bn": {
@@ -12032,13 +12032,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mawlid Kandil"
+            "value": "Mawlid al-Nabi"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mevlid-Nacht (Mevlid Kandili)"
+            "value": "Geburtsnacht des Propheten (Mawlid)"
           }
         },
         "az": {
@@ -12062,79 +12062,79 @@
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "شبِ میلاد النبی (مولد قندیلی)"
+            "value": "عید میلاد النبی"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "شب میلاد پیامبر (مولید قندیلی)"
+            "value": "میلاد پیامبر"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nuit du Mawlid (Mevlid Kandili)"
+            "value": "Mawlid (naissance du Prophète)"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ночь Мавлид (Мевлид Кандили)"
+            "value": "Мавлид (рождение Пророка)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "マウリド・カンディル（預言者生誕の夜）"
+            "value": "マウリド（預言者生誕祭）"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "마울리드 칸딜(예언자 탄생의 밤)"
+            "value": "마울리드(예언자 탄생일)"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "圣纪夜（Mevlid Kandil）"
+            "value": "圣纪节"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mawlid Kandil"
+            "value": "Mawlid al-Nabi"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "คืนเมาลิดกันดิล"
+            "value": "เมาลิดนบี"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kandil del Mawlid"
+            "value": "Mawlid (nacimiento del Profeta)"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kandil do Mawlid"
+            "value": "Mawlid (nascimento do Profeta)"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मौलिद कंदील"
+            "value": "ईद मीलाद-उन-नबी"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "মিলাদুন্নবী কান্দিল"
+            "value": "ঈদে মিলাদুন্নবী"
           }
         }
       }
@@ -525501,6 +525501,1672 @@
           "stringUnit": {
             "state": "translated",
             "value": "ফিতরার পরিমাণ প্রতি বছর আপনার দেশের ধর্মীয় প্রতিষ্ঠান ঘোষণা করে; সেই পরিমাণ লিখুন। পরিমাণটি শুধু এই ফোনে থাকে।"
+          }
+        }
+      }
+    },
+    "ramadan.summaryTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Ramazan"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Ramadan"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Ramadan"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Ramazan"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رمضان هذا العام"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ramadan kali ini"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اس رمضان"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "این رمضان"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce ramadan"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В этот Рамадан"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今年のラマダン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "올해 라마단"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今年斋月"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngayong Ramadan"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รอมฎอนนี้"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este Ramadán"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este Ramadã"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस रमज़ान"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এই রমজানে"
+          }
+        }
+      }
+    },
+    "ramadan.summaryFast": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ gün oruç"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ days of fasting"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ Fastentage"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ gün oruc"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ يوم صيام"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ hari puasa"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ دن روزہ"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ روز روزه"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ jours de jeûne"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дней поста: %1$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "断食 %1$@ 日"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "금식 %1$@일"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "斋戒 %1$@ 天"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ araw ng pag-aayuno"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ถือศีลอด %1$@ วัน"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ días de ayuno"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ dias de jejum"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ दिन रोज़ा"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ দিন রোজা"
+          }
+        }
+      }
+    },
+    "ramadan.summaryTarawih": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ gece teravih"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ nights of tarawih"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ Nächte Tarawih"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ gecə təravih"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ليلة تراويح"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ malam tarawih"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ راتیں تراویح"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ شب تراویح"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ nuits de tarawih"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ночей таравиха: %1$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タラーウィーフ %1$@ 夜"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "타라위 %1$@일 밤"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "塔拉威哈 %1$@ 晚"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ gabi ng tarawih"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตะรอเวียะห์ %1$@ คืน"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ noches de tarawih"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ noites de tarawih"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ रातें तरावीह"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ রাত তারাবি"
+          }
+        }
+      }
+    },
+    "ramadan.summaryExcused": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ gün mazeret, kaza listesine eklendi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ excused days, added to make-up fasts"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ Tage mit Entschuldigung, zum Nachholen eingetragen"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ gün üzürlü, qəza siyahısına əlavə olundu"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ أيام عذر، أُضيفت إلى القضاء"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ hari uzur, ditambahkan ke qadha"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ دن عذر، قضا میں شامل"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ روز عذر، به قضا افزوده شد"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ jours excusés, ajoutés aux jours à rattraper"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дней с уважительной причиной: %1$@, добавлены к возмещению"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "やむを得ない日 %1$@ 日、補い（カダー）に追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "면제일 %1$@일, 보충 금식에 추가됨"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有故 %1$@ 天，已加入补斋"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ araw na may dahilan, idinagdag sa qada"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ วันที่มีเหตุผ่อนผัน เพิ่มในรายการชดใช้แล้ว"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ días con excusa, añadidos a los de recuperar"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ dias com impedimento, somados aos de reposição"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ दिन उज़्र, क़ज़ा में जोड़े गए"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ দিন ওজর, কাজায় যোগ হয়েছে"
+          }
+        }
+      }
+    },
+    "ramadan.summaryNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnız bu telefondaki işaretlerinizden hesaplanır."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counted only from your marks on this phone."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur aus Ihren Markierungen auf diesem Telefon."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnız bu telefondakı qeydlərinizdən hesablanır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُحسب فقط من علاماتك على هذا الهاتف."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dihitung hanya dari tanda Anda di ponsel ini."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صرف اسی فون پر آپ کے نشانات سے۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فقط از نشانه‌های شما در همین گوشی."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculé uniquement à partir de vos marques sur ce téléphone."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Считается только по вашим отметкам на этом телефоне."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この端末の記録だけで集計しています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 휴대폰의 표시로만 계산됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅根据您在本机上的标记计算。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mula lamang sa iyong mga tanda sa teleponong ito."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำนวณจากการบันทึกในโทรศัพท์เครื่องนี้เท่านั้น"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculado solo con sus marcas en este teléfono."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculado só com as suas marcações neste telefone."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिर्फ़ इसी फ़ोन पर आपके निशानों से।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শুধু এই ফোনে আপনার চিহ্ন থেকে হিসাব।"
+          }
+        }
+      }
+    },
+    "ramadan.tomorrowTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ramazan yarın başlıyor"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ramadan starts tomorrow"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ramadan beginnt morgen"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ramazan sabah başlayır"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رمضان يبدأ غدًا"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ramadan dimulai besok"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رمضان کل سے شروع"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رمضان از فردا آغاز می‌شود"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le ramadan commence demain"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рамадан начинается завтра"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ラマダンは明日から"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "라마단이 내일 시작됩니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "斋月明天开始"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magsisimula ang Ramadan bukas"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รอมฎอนเริ่มพรุ่งนี้"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Ramadán empieza mañana"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Ramadã começa amanhã"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रमज़ान कल से शुरू"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "রমজান কাল থেকে শুরু"
+          }
+        }
+      }
+    },
+    "ramadan.tomorrowBody": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takviminize göre ilk sahur bu gece. Ülkenizde farklıysa Vakitler'deki Ramazan kartından değiştirin."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By your calendar, the first suhoor is tonight. If your country differs, change it on the Ramadan card in Prayer times."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laut Ihrem Kalender ist der erste Sahur heute Nacht. Weicht Ihr Land ab, ändern Sie es auf der Ramadan-Karte unter Gebetszeiten."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Təqviminizə görə ilk səhur bu gecədir. Ölkənizdə fərqlidirsə, Vaxtlar bölməsindəki Ramazan kartından dəyişin."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسب تقويمك، أول سحور الليلة. إن اختلف بلدك فغيّره من بطاقة رمضان في المواقيت."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menurut kalender Anda, sahur pertama malam ini. Jika negara Anda berbeda, ubah di kartu Ramadan pada Jadwal sholat."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کے کیلنڈر کے مطابق پہلی سحری آج رات ہے۔ آپ کے ملک میں مختلف ہو تو اوقات میں رمضان کارڈ سے بدلیں۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طبق تقویم شما نخستین سحری امشب است. اگر در کشورتان فرق دارد، از کارت رمضان در اوقات شرعی تغییر دهید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selon votre calendrier, le premier suhour est cette nuit. Si votre pays diffère, changez-le sur la carte Ramadan des horaires de prière."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По вашему календарю первый сухур сегодня ночью. Если в вашей стране иначе, измените это в карточке Рамадана во времени намаза."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたの暦では最初のスフールは今夜です。国によって異なる場合は、礼拝時刻のラマダンカードで変更してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "달력에 따르면 첫 수후르는 오늘 밤입니다. 나라마다 다르면 예배 시간의 라마단 카드에서 바꾸세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按您的历法，今晚是第一次封斋饭。若您所在国家不同，请在礼拜时间的斋月卡片中更改。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayon sa iyong kalendaryo, ang unang suhoor ay ngayong gabi. Kung iba sa bansa mo, palitan ito sa Ramadan card sa Oras ng dasal."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตามปฏิทินของคุณ ซะฮูรแรกคือคืนนี้ หากประเทศของคุณต่างออกไป เปลี่ยนได้ที่การ์ดรอมฎอนในเวลาละหมาด"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Según su calendario, el primer suhur es esta noche. Si en su país es distinto, cámbielo en la tarjeta de Ramadán de los horarios de oración."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelo seu calendário, o primeiro suhur é hoje à noite. Se no seu país for diferente, mude no cartão do Ramadã nos horários de oração."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके कैलेंडर के अनुसार पहली सहरी आज रात है। आपके देश में अलग हो तो नमाज़ के वक़्त में रमज़ान कार्ड से बदलें।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার ক্যালেন্ডার অনুযায়ী প্রথম সাহরি আজ রাতে। আপনার দেশে ভিন্ন হলে নামাজের সময়ে রমজান কার্ড থেকে বদলান।"
+          }
+        }
+      }
+    },
+    "prayer.asrShafi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İkindi (Şâfiî)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asr (Shafi'i)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asr (schafiitisch)"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İkindi (Şafii)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العصر (شافعي)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asar (Syafi'i)"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عصر (شافعی)"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عصر (شافعی)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asr (chaféite)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Аср (шафиитский)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アスル（シャーフィイー）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아스르 (샤피이)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "晡礼（沙斐仪）"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asr (Shafi'i)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อัศริ (ชาฟิอี)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asr (shafií)"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asr (shafi'i)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अस्र (शाफ़ई)"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আসর (শাফেয়ি)"
+          }
+        }
+      }
+    },
+    "prayer.asrHanafiAlt": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İkindi (Hanefî)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asr (Hanafi)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asr (hanafitisch)"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İkindi (Hənəfi)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العصر (حنفي)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asar (Hanafi)"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عصر (حنفی)"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عصر (حنفی)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asr (hanafite)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Аср (ханафитский)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アスル（ハナフィー）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아스르 (하나피)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "晡礼（哈乃斐）"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asr (Hanafi)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อัศริ (ฮะนะฟี)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asr (hanafí)"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asr (hanafi)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अस्र (हनफ़ी)"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আসর (হানাফি)"
+          }
+        }
+      }
+    },
+    "ramadan.brandHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ telefonlarda ayrıca: Ayarlar › Uygulamalar › Saat Tarih › Pil › Kısıtlamasız; otomatik başlatma varsa açın."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On %1$@ phones also: Settings › Apps › Time & Date › Battery › Unrestricted; turn on auto-start if offered."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf %1$@-Telefonen zusätzlich: Einstellungen › Apps › Uhr & Datum › Akku › Uneingeschränkt; Autostart erlauben, falls vorhanden."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ telefonlarında həmçinin: Parametrlər › Tətbiqlər › Saat Tarix › Batareya › Məhdudiyyətsiz; avtomatik başlatma varsa açın."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في هواتف %1$@ أيضًا: الإعدادات › التطبيقات › الوقت والتاريخ › البطارية › غير مقيد؛ وفعّل التشغيل التلقائي إن وُجد."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di ponsel %1$@ juga: Setelan › Aplikasi › Jam & Tanggal › Baterai › Tidak dibatasi; aktifkan mulai otomatis jika ada."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ فونز پر یہ بھی: سیٹنگز › ایپس › وقت اور تاریخ › بیٹری › غیر محدود؛ آٹو اسٹارٹ ہو تو آن کریں۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "در گوشی‌های %1$@ همچنین: تنظیمات › برنامه‌ها › ساعت و تاریخ › باتری › بدون محدودیت؛ اگر شروع خودکار هست روشن کنید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur les téléphones %1$@, aussi : Paramètres › Applications › Heure & Date › Batterie › Non restreinte ; activez le démarrage auto s'il existe."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На телефонах %1$@ также: Настройки › Приложения › Время и дата › Батарея › Без ограничений; включите автозапуск, если он есть."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ の端末では、設定 › アプリ › 時刻と日付 › バッテリー › 制限なし にし、自動起動があればオンにしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 휴대폰에서는 설정 › 앱 › 시간과 날짜 › 배터리 › 제한 없음으로 하고, 자동 시작이 있으면 켜세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 手机还需：设置 › 应用 › 时间与日期 › 电池 › 无限制；如有自启动，请开启。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sa mga %1$@ na telepono, gayundin: Settings › Apps › Oras at Petsa › Battery › Unrestricted; buksan ang auto-start kung mayroon."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ในโทรศัพท์ %1$@ ให้ตั้งค่าเพิ่ม: การตั้งค่า › แอป › เวลาและวันที่ › แบตเตอรี่ › ไม่จำกัด และเปิดการเริ่มอัตโนมัติถ้ามี"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En teléfonos %1$@, además: Ajustes › Aplicaciones › Hora y Fecha › Batería › Sin restricciones; active el inicio automático si existe."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em celulares %1$@, também: Configurações › Apps › Hora e Data › Bateria › Sem restrições; ative a inicialização automática, se houver."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ फ़ोनों में भी: सेटिंग्स › ऐप्स › समय और तारीख › बैटरी › अप्रतिबंधित; ऑटो-स्टार्ट हो तो चालू करें।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ফোনে আরও: সেটিংস › অ্যাপ › সময় ও তারিখ › ব্যাটারি › সীমাহীন; অটো-স্টার্ট থাকলে চালু করুন।"
+          }
+        }
+      }
+    },
+    "quran.qurancom": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu surenin meali (Quran.com)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translation of this surah (Quran.com)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersetzung dieser Sure (Quran.com)"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu surənin tərcüməsi (Quran.com)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترجمة هذه السورة (Quran.com)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terjemahan surah ini (Quran.com)"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اس سورت کا اردو ترجمہ (Quran.com)"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترجمهٔ این سوره (Quran.com)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traduction française de cette sourate (Quran.com)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевод этой суры на русский (Quran.com)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この章の翻訳（Quran.com）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 장의 번역 (Quran.com)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本章译文（Quran.com）"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin ng surah na ito (Quran.com)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำแปลซูเราะฮ์นี้ (Quran.com)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducción de esta sura (Quran.com)"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tradução desta surata (Quran.com)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस सूरह का अनुवाद (Quran.com)"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এই সূরার বাংলা অনুবাদ (Quran.com)"
+          }
+        }
+      }
+    },
+    "dua.qurancomRef": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meali: %1$@ (Quran.com)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translation: %1$@ (Quran.com)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersetzung: %1$@ (Quran.com)"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tərcüməsi: %1$@ (Quran.com)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الترجمة: %1$@ (Quran.com)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terjemahan: %1$@ (Quran.com)"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترجمہ: %1$@ (Quran.com)"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترجمه: %1$@ (Quran.com)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traduction : %1$@ (Quran.com)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевод: %1$@ (Quran.com)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翻訳：%1$@（Quran.com）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "번역: %1$@ (Quran.com)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "译文：%1$@（Quran.com）"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin: %1$@ (Quran.com)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำแปล: %1$@ (Quran.com)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducción: %1$@ (Quran.com)"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tradução: %1$@ (Quran.com)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अनुवाद: %1$@ (Quran.com)"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অনুবাদ: %1$@ (Quran.com)"
+          }
+        }
+      }
+    },
+    "quran.creditQurancom": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urduca, Bengalce, Fransızca ve Rusça meal için Quran.com sitesine bağlantı verilir; çeviriler o sitededir."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For Urdu, Bengali, French and Russian translations the app links to Quran.com; the translations are on that site."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für Übersetzungen ins Urdu, Bengalische, Französische und Russische verlinkt die App auf Quran.com; die Übersetzungen stehen dort."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urdu, benqal, fransız və rus tərcümələri üçün Quran.com saytına keçid verilir; tərcümələr o saytdadır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لترجمات الأردية والبنغالية والفرنسية والروسية يربط التطبيق بموقع Quran.com؛ والترجمات على ذلك الموقع."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk terjemahan Urdu, Bengali, Prancis, dan Rusia, aplikasi menautkan ke Quran.com; terjemahannya ada di situs itu."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اردو، بنگالی، فرانسیسی اور روسی ترجمے کے لیے Quran.com کا لنک دیا جاتا ہے؛ ترجمے اسی سائٹ پر ہیں۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برای ترجمهٔ اردو، بنگالی، فرانسوی و روسی به Quran.com پیوند داده می‌شود؛ ترجمه‌ها در همان سایت است."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour les traductions en ourdou, bengali, français et russe, l'application renvoie vers Quran.com ; les traductions sont sur ce site."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для переводов на урду, бенгальский, французский и русский приложение даёт ссылку на Quran.com; переводы находятся там."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウルドゥー語、ベンガル語、フランス語、ロシア語の翻訳は Quran.com へのリンクです。翻訳はそのサイトにあります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "우르두어, 벵골어, 프랑스어, 러시아어 번역은 Quran.com으로 연결됩니다. 번역은 그 사이트에 있습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "乌尔都语、孟加拉语、法语和俄语译文链接至 Quran.com，译文位于该网站。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para sa salin sa Urdu, Bengali, French at Russian, may link sa Quran.com; nasa site na iyon ang mga salin."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำแปลภาษาอูรดู เบงกาลี ฝรั่งเศส และรัสเซีย ลิงก์ไปที่ Quran.com คำแปลอยู่บนเว็บไซต์นั้น"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para las traducciones al urdu, bengalí, francés y ruso, la aplicación enlaza a Quran.com; las traducciones están en ese sitio."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para as traduções em urdu, bengali, francês e russo, o app leva ao Quran.com; as traduções estão nesse site."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उर्दू, बांग्ला, फ़्रांसीसी और रूसी अनुवाद के लिए Quran.com का लिंक दिया जाता है; अनुवाद उसी साइट पर हैं।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "উর্দু, বাংলা, ফরাসি ও রুশ অনুবাদের জন্য Quran.com-এর লিংক দেওয়া হয়; অনুবাদ সেই সাইটে আছে।"
+          }
+        }
+      }
+    },
+    "group.p.iftar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önümüzdeki iftar vakitlerini ekle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the coming iftar times"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kommende Iftar-Zeiten hinzufügen"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qarşıdakı iftar vaxtlarını əlavə et"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف أوقات الإفطار القادمة"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambahkan waktu berbuka berikutnya"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آنے والے افطار کے اوقات شامل کریں"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افزودن زمان‌های افطار پیش رو"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter les prochaines heures d'iftar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить ближайшие времена ифтара"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今後のイフタール時刻を追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다가오는 이프타르 시간 추가"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加接下来的开斋时间"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idagdag ang mga susunod na oras ng iftar"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เพิ่มเวลาละศีลอดที่จะมาถึง"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir las próximas horas del iftar"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar os próximos horários do iftar"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आने वाले इफ़्तार के वक़्त जोड़ें"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আসন্ন ইফতারের সময় যোগ করুন"
           }
         }
       }

@@ -122,7 +122,9 @@ object Onboarding {
     fun load(fresh: Boolean) {
         val sp = Prefs.store
         // Yeni kurulumda her şey yeni: "Yeni kadranlar" kartı çıkmaz (sahibin bildirimi, 16 Kasım 2026)
-        if (fresh) sp.edit().putBoolean(FRESH_KEY, true).putBoolean(DialFace.SEEN_KEY, true).apply()
+        // Yeni kurulumda Vakitler'deki "kıldım" işaretleri kapalı başlar (26 Aralık 2026, Ramazan rakip analizi: yalnız vakit
+        // görmek isteyene kalabalık); eski kullanıcının seçimi değişmez, Takip ekranından açılır
+        if (fresh) sp.edit().putBoolean(FRESH_KEY, true).putBoolean(DialFace.SEEN_KEY, true).putBoolean("track.inline", false).apply()
         this.fresh = sp.getBoolean(FRESH_KEY, false)
         if (fresh || sp.getInt(SEEN_KEY, 0) < VERSION) sp.edit().putBoolean(KEY, true).apply()
         pending = sp.getBoolean(KEY, false)

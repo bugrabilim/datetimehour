@@ -86,11 +86,11 @@
     <string name="calendar_events_oct28">Канун Дня Республики</string>
     <string name="calendar_events_oct29">День Республики</string>
     <string name="calendar_events_ucAylar">Начало трёх священных месяцев</string>
-    <string name="calendar_events_regaib">Ночь Рагаиб (Регаиб Кандили)</string>
-    <string name="calendar_events_mirac">Ночь Мирадж (Мирач Кандили)</string>
-    <string name="calendar_events_berat">Ночь Бараат (Берат Кандили)</string>
+    <string name="calendar_events_regaib">Ночь Рагаиб</string>
+    <string name="calendar_events_mirac">Ночь Исра и Мирадж</string>
+    <string name="calendar_events_berat">Ночь Бараат (середина шаабана)</string>
     <string name="calendar_events_ramadanStart">Первый день Рамадана</string>
-    <string name="calendar_events_kadir">Ночь предопределения (Кадир Геджеси)</string>
+    <string name="calendar_events_kadir">Ночь предопределения (Лайлат аль-Кадр)</string>
     <string name="calendar_events_rbEve">Канун Рамазан-байрама</string>
     <string name="calendar_events_rb1">Рамазан-байрам, 1-й день</string>
     <string name="calendar_events_rb2">Рамазан-байрам, 2-й день</string>
@@ -102,7 +102,7 @@
     <string name="calendar_events_kb4">Курбан-байрам, 4-й день</string>
     <string name="calendar_events_hijri">Исламский Новый год</string>
     <string name="calendar_events_ashura">День Ашура</string>
-    <string name="calendar_events_mawlid">Ночь Мавлид (Мевлид Кандили)</string>
+    <string name="calendar_events_mawlid">Мавлид (рождение Пророка)</string>
     <string name="calendar_events_feb14">День святого Валентина</string>
     <string name="calendar_events_mar8">Международный женский день</string>
     <string name="calendar_events_mothers">День матери</string>
@@ -4417,5 +4417,19 @@
     <string name="ramadan_imsakiye">Расписание Рамадана</string>
     <string name="zakat_fitreAmount">Закят аль-фитр на человека (по данным вашего управления)</string>
     <string name="zakat_fitreCustomNote">Размер закят аль-фитр ежегодно объявляет духовное управление вашей страны; введите эту сумму. Она остаётся только на этом телефоне.</string>
+    <string name="ramadan_summaryTitle">В этот Рамадан</string>
+    <string name="ramadan_summaryFast">Дней поста: %1$s</string>
+    <string name="ramadan_summaryTarawih">Ночей таравиха: %1$s</string>
+    <string name="ramadan_summaryExcused">Дней с уважительной причиной: %1$s, добавлены к возмещению</string>
+    <string name="ramadan_summaryNote">Считается только по вашим отметкам на этом телефоне.</string>
+    <string name="ramadan_tomorrowTitle">Рамадан начинается завтра</string>
+    <string name="ramadan_tomorrowBody">По вашему календарю первый сухур сегодня ночью. Если в вашей стране иначе, измените это в карточке Рамадана во времени намаза.</string>
+    <string name="prayer_asrShafi">Аср (шафиитский)</string>
+    <string name="prayer_asrHanafiAlt">Аср (ханафитский)</string>
+    <string name="ramadan_brandHint">На телефонах %1$s также: Настройки › Приложения › Время и дата › Батарея › Без ограничений; включите автозапуск, если он есть.</string>
+    <string name="quran_qurancom">Перевод этой суры на русский (Quran.com)</string>
+    <string name="dua_qurancomRef">Перевод: %1$s (Quran.com)</string>
+    <string name="quran_creditQurancom">Для переводов на урду, бенгальский, французский и русский приложение даёт ссылку на Quran.com; переводы находятся там.</string>
+    <string name="group_p_iftar">Добавить ближайшие времена ифтара</string>
     <string name="app_name">Время и дата</string>
 </resources>

@@ -185,5 +185,7 @@
     <string name="prayer_adjust_note">หากตารางเวลาของมัสยิดต่างกันไม่กี่นาที ปรับเวลาได้ที่นี่ การแจ้งเตือน นาฬิกาปลุก วิดเจ็ต และตารางรอมฎอนจะใช้ค่านี้ด้วย</string>
     <string name="prayer_adjust_reset">รีเซ็ต</string>
     <string name="prayer_adjust_min">%1$s นาที</string>
+    <string name="prayer_asrShafi">อัศริ (ชาฟิอี)</string>
+    <string name="prayer_asrHanafiAlt">อัศริ (ฮะนะฟี)</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

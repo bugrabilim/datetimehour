@@ -185,5 +185,7 @@
     <string name="prayer_adjust_note">اگر جدول مسجد شما چند دقیقه فرق دارد، اوقات را اینجا جابه‌جا کنید. اعلان‌ها، هشدارها، ابزارک‌ها و جدول رمضان هم از همین مقدار استفاده می‌کنند.</string>
     <string name="prayer_adjust_reset">بازنشانی</string>
     <string name="prayer_adjust_min">%1$s دقیقه</string>
+    <string name="prayer_asrShafi">عصر (شافعی)</string>
+    <string name="prayer_asrHanafiAlt">عصر (حنفی)</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

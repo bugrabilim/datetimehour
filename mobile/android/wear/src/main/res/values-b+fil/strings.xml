@@ -185,5 +185,7 @@
     <string name="prayer_adjust_note">Kung ilang minuto ang pagkakaiba ng iskedyul ng inyong moske, iusog dito ang mga oras. Gagamitin din ito ng mga notification, alarm, widget at iskedyul ng Ramadan.</string>
     <string name="prayer_adjust_reset">I-reset</string>
     <string name="prayer_adjust_min">%1$s min</string>
+    <string name="prayer_asrShafi">Asr (Shafi\'i)</string>
+    <string name="prayer_asrHanafiAlt">Asr (Hanafi)</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

@@ -86,11 +86,11 @@
     <string name="calendar_events_oct28">วันก่อนวันสาธารณรัฐ</string>
     <string name="calendar_events_oct29">วันสาธารณรัฐ</string>
     <string name="calendar_events_ucAylar">เริ่มสามเดือนศักดิ์สิทธิ์</string>
-    <string name="calendar_events_regaib">คืนเรไกบ์กันดิล</string>
-    <string name="calendar_events_mirac">คืนมิอ์รอจกันดิล</string>
-    <string name="calendar_events_berat">คืนเบราตกันดิล</string>
+    <string name="calendar_events_regaib">คืนเราะฆออิบ</string>
+    <string name="calendar_events_mirac">คืนอิสรออ์และมิอ์รอจ</string>
+    <string name="calendar_events_berat">คืนนิศฟูชะอ์บาน</string>
     <string name="calendar_events_ramadanStart">วันแรกของรอมฎอน</string>
-    <string name="calendar_events_kadir">คืนลัยละตุลก็อดร์ (กาดีร์เกเจซี)</string>
+    <string name="calendar_events_kadir">คืนลัยละตุลก็อดร์</string>
     <string name="calendar_events_rbEve">วันก่อนรามาซานไบรัม</string>
     <string name="calendar_events_rb1">รามาซานไบรัม วันที่ 1</string>
     <string name="calendar_events_rb2">รามาซานไบรัม วันที่ 2</string>
@@ -102,7 +102,7 @@
     <string name="calendar_events_kb4">กุรบานไบรัม วันที่ 4</string>
     <string name="calendar_events_hijri">วันขึ้นปีใหม่อิสลาม</string>
     <string name="calendar_events_ashura">วันอาชูรออ์</string>
-    <string name="calendar_events_mawlid">คืนเมาลิดกันดิล</string>
+    <string name="calendar_events_mawlid">เมาลิดนบี</string>
     <string name="calendar_events_feb14">วันวาเลนไทน์</string>
     <string name="calendar_events_mar8">วันสตรีสากล</string>
     <string name="calendar_events_mothers">วันแม่</string>
@@ -4417,5 +4417,19 @@
     <string name="ramadan_imsakiye">ตารางเวลารอมฎอน</string>
     <string name="zakat_fitreAmount">ซะกาตฟิฏเราะฮ์ต่อคน (ตามที่หน่วยงานประกาศ)</string>
     <string name="zakat_fitreCustomNote">หน่วยงานศาสนาในประเทศของคุณประกาศจำนวนซะกาตฟิฏเราะฮ์ทุกปี กรอกจำนวนนั้น ข้อมูลอยู่ในโทรศัพท์นี้เท่านั้น</string>
+    <string name="ramadan_summaryTitle">รอมฎอนนี้</string>
+    <string name="ramadan_summaryFast">ถือศีลอด %1$s วัน</string>
+    <string name="ramadan_summaryTarawih">ตะรอเวียะห์ %1$s คืน</string>
+    <string name="ramadan_summaryExcused">%1$s วันที่มีเหตุผ่อนผัน เพิ่มในรายการชดใช้แล้ว</string>
+    <string name="ramadan_summaryNote">คำนวณจากการบันทึกในโทรศัพท์เครื่องนี้เท่านั้น</string>
+    <string name="ramadan_tomorrowTitle">รอมฎอนเริ่มพรุ่งนี้</string>
+    <string name="ramadan_tomorrowBody">ตามปฏิทินของคุณ ซะฮูรแรกคือคืนนี้ หากประเทศของคุณต่างออกไป เปลี่ยนได้ที่การ์ดรอมฎอนในเวลาละหมาด</string>
+    <string name="prayer_asrShafi">อัศริ (ชาฟิอี)</string>
+    <string name="prayer_asrHanafiAlt">อัศริ (ฮะนะฟี)</string>
+    <string name="ramadan_brandHint">ในโทรศัพท์ %1$s ให้ตั้งค่าเพิ่ม: การตั้งค่า › แอป › เวลาและวันที่ › แบตเตอรี่ › ไม่จำกัด และเปิดการเริ่มอัตโนมัติถ้ามี</string>
+    <string name="quran_qurancom">คำแปลซูเราะฮ์นี้ (Quran.com)</string>
+    <string name="dua_qurancomRef">คำแปล: %1$s (Quran.com)</string>
+    <string name="quran_creditQurancom">คำแปลภาษาอูรดู เบงกาลี ฝรั่งเศส และรัสเซีย ลิงก์ไปที่ Quran.com คำแปลอยู่บนเว็บไซต์นั้น</string>
+    <string name="group_p_iftar">เพิ่มเวลาละศีลอดที่จะมาถึง</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

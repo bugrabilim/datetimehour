@@ -86,11 +86,11 @@
     <string name="calendar_events_oct28">गणतंत्र दिवस की पूर्व संध्या</string>
     <string name="calendar_events_oct29">गणतंत्र दिवस</string>
     <string name="calendar_events_ucAylar">तीन पवित्र महीनों की शुरुआत</string>
-    <string name="calendar_events_regaib">रग़ाइब कंदील</string>
-    <string name="calendar_events_mirac">मेराज कंदील</string>
-    <string name="calendar_events_berat">बरात कंदील</string>
+    <string name="calendar_events_regaib">शब-ए-रग़ाइब</string>
+    <string name="calendar_events_mirac">शब-ए-मेराज</string>
+    <string name="calendar_events_berat">शब-ए-बरात</string>
     <string name="calendar_events_ramadanStart">रमज़ान का पहला दिन</string>
-    <string name="calendar_events_kadir">शब-ए-क़द्र (कदिर गेजेसी)</string>
+    <string name="calendar_events_kadir">शब-ए-क़द्र</string>
     <string name="calendar_events_rbEve">रमज़ान बयराम की पूर्व संध्या</string>
     <string name="calendar_events_rb1">रमज़ान बयराम, पहला दिन</string>
     <string name="calendar_events_rb2">रमज़ान बयराम, दूसरा दिन</string>
@@ -102,7 +102,7 @@
     <string name="calendar_events_kb4">क़ुर्बान बयराम, चौथा दिन</string>
     <string name="calendar_events_hijri">इस्लामी नव वर्ष</string>
     <string name="calendar_events_ashura">आशूरा का दिन</string>
-    <string name="calendar_events_mawlid">मौलिद कंदील</string>
+    <string name="calendar_events_mawlid">ईद मीलाद-उन-नबी</string>
     <string name="calendar_events_feb14">वैलेंटाइन डे</string>
     <string name="calendar_events_mar8">अंतरराष्ट्रीय महिला दिवस</string>
     <string name="calendar_events_mothers">मातृ दिवस</string>
@@ -4417,5 +4417,19 @@
     <string name="ramadan_imsakiye">रमज़ान की समय-सारिणी</string>
     <string name="zakat_fitreAmount">प्रति व्यक्ति फ़ित्रा (आपकी संस्था के अनुसार)</string>
     <string name="zakat_fitreCustomNote">फ़ित्रे की रक़म आपके देश की धार्मिक संस्था हर साल घोषित करती है; वही रक़म लिखें। रक़म सिर्फ़ इसी फ़ोन पर रहती है।</string>
+    <string name="ramadan_summaryTitle">इस रमज़ान</string>
+    <string name="ramadan_summaryFast">%1$s दिन रोज़ा</string>
+    <string name="ramadan_summaryTarawih">%1$s रातें तरावीह</string>
+    <string name="ramadan_summaryExcused">%1$s दिन उज़्र, क़ज़ा में जोड़े गए</string>
+    <string name="ramadan_summaryNote">सिर्फ़ इसी फ़ोन पर आपके निशानों से।</string>
+    <string name="ramadan_tomorrowTitle">रमज़ान कल से शुरू</string>
+    <string name="ramadan_tomorrowBody">आपके कैलेंडर के अनुसार पहली सहरी आज रात है। आपके देश में अलग हो तो नमाज़ के वक़्त में रमज़ान कार्ड से बदलें।</string>
+    <string name="prayer_asrShafi">अस्र (शाफ़ई)</string>
+    <string name="prayer_asrHanafiAlt">अस्र (हनफ़ी)</string>
+    <string name="ramadan_brandHint">%1$s फ़ोनों में भी: सेटिंग्स › ऐप्स › समय और तारीख › बैटरी › अप्रतिबंधित; ऑटो-स्टार्ट हो तो चालू करें।</string>
+    <string name="quran_qurancom">इस सूरह का अनुवाद (Quran.com)</string>
+    <string name="dua_qurancomRef">अनुवाद: %1$s (Quran.com)</string>
+    <string name="quran_creditQurancom">उर्दू, बांग्ला, फ़्रांसीसी और रूसी अनुवाद के लिए Quran.com का लिंक दिया जाता है; अनुवाद उसी साइट पर हैं।</string>
+    <string name="group_p_iftar">आने वाले इफ़्तार के वक़्त जोड़ें</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

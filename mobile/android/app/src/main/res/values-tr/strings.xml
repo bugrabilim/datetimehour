@@ -4417,5 +4417,19 @@
     <string name="ramadan_imsakiye">İmsakiye</string>
     <string name="zakat_fitreAmount">Kişi başı fitre (kurumunuzun açıkladığı)</string>
     <string name="zakat_fitreCustomNote">Fitre tutarını ülkenizdeki dini kurum her yıl açıklar; o tutarı yazın. Tutar yalnız bu telefonda kalır.</string>
+    <string name="ramadan_summaryTitle">Bu Ramazan</string>
+    <string name="ramadan_summaryFast">%1$s gün oruç</string>
+    <string name="ramadan_summaryTarawih">%1$s gece teravih</string>
+    <string name="ramadan_summaryExcused">%1$s gün mazeret, kaza listesine eklendi</string>
+    <string name="ramadan_summaryNote">Yalnız bu telefondaki işaretlerinizden hesaplanır.</string>
+    <string name="ramadan_tomorrowTitle">Ramazan yarın başlıyor</string>
+    <string name="ramadan_tomorrowBody">Takviminize göre ilk sahur bu gece. Ülkenizde farklıysa Vakitler\'deki Ramazan kartından değiştirin.</string>
+    <string name="prayer_asrShafi">İkindi (Şâfiî)</string>
+    <string name="prayer_asrHanafiAlt">İkindi (Hanefî)</string>
+    <string name="ramadan_brandHint">%1$s telefonlarda ayrıca: Ayarlar › Uygulamalar › Saat Tarih › Pil › Kısıtlamasız; otomatik başlatma varsa açın.</string>
+    <string name="quran_qurancom">Bu surenin meali (Quran.com)</string>
+    <string name="dua_qurancomRef">Meali: %1$s (Quran.com)</string>
+    <string name="quran_creditQurancom">Urduca, Bengalce, Fransızca ve Rusça meal için Quran.com sitesine bağlantı verilir; çeviriler o sitededir.</string>
+    <string name="group_p_iftar">Önümüzdeki iftar vakitlerini ekle</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

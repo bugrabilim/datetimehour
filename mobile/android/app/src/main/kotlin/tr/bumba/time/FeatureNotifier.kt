@@ -178,6 +178,7 @@ object FeatureNotifier {
             if (FeaturePrefs.isOn(NotifyFeature.QIBLA)) out += rashdul(place, now)
             if (FeaturePrefs.isOn(NotifyFeature.FASTING)) out += fasting(place, now, days)
             if (FeaturePrefs.isOn(NotifyFeature.CALENDAR)) out += isbat(place, now, days)
+            if (FeaturePrefs.isOn(NotifyFeature.CALENDAR)) out += ramadanEve(place, now, days)
         }
         return out.filter { it.at.isAfter(now) }
     }
@@ -228,6 +229,20 @@ object FeatureNotifier {
             val fire = day.atTime(16, 0).atZone(place.zone).toInstant()
             if (!fire.isAfter(now)) return@mapNotNull null
             Planned("isbat-$day", fire, L("notify.n.isbat"), T("notify.n.isbatBody", L("hijri.month.${h.month + 1}"), Fmt.longDate(first)), Tab.CALENDAR)
+        }
+    }
+
+    /** Ramazan'dan önceki akşam (uygulamanın hicri takvimine göre, ±1 düzeltmesi dahil) 18.00'de "Ramazan yarın başlıyor";
+     *  dokununca Vakitler'deki Ramazan kartı (başlangıç günü oradan değiştirilir). 26 Aralık 2026, Ramazan rakip analizi. */
+    internal fun ramadanEve(place: AppPlace, now: Instant, days: Int): List<Planned> {
+        val today = place.today(now)
+        return (0..days).mapNotNull { i ->
+            val day = today.plusDays(i.toLong())
+            val h = Hijri.date(day.plusDays(1)) ?: return@mapNotNull null
+            if (h.month != 9 || h.day != 1) return@mapNotNull null
+            val fire = day.atTime(18, 0).atZone(place.zone).toInstant()
+            if (!fire.isAfter(now)) return@mapNotNull null
+            Planned("ramadan-eve-$day", fire, L("ramadan.tomorrowTitle"), L("ramadan.tomorrowBody"), Tab.PRAYER)
         }
     }
 

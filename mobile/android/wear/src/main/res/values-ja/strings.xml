@@ -185,5 +185,7 @@
     <string name="prayer_adjust_note">モスクの時刻表と数分ずれる場合は、ここで時刻をずらしてください。通知、アラーム、ウィジェット、ラマダン時刻表にも反映されます。</string>
     <string name="prayer_adjust_reset">リセット</string>
     <string name="prayer_adjust_min">%1$s分</string>
+    <string name="prayer_asrShafi">アスル（シャーフィイー）</string>
+    <string name="prayer_asrHanafiAlt">アスル（ハナフィー）</string>
     <string name="app_name">時刻と日付</string>
 </resources>

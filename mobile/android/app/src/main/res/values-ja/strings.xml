@@ -86,11 +86,11 @@
     <string name="calendar_events_oct28">共和国記念日の前日</string>
     <string name="calendar_events_oct29">共和国記念日</string>
     <string name="calendar_events_ucAylar">聖なる三か月の始まり</string>
-    <string name="calendar_events_regaib">レガイプ・カンディル</string>
-    <string name="calendar_events_mirac">ミウラージュ・カンディル（昇天の夜）</string>
-    <string name="calendar_events_berat">ベラト・カンディル</string>
+    <string name="calendar_events_regaib">ラガーイブの夜</string>
+    <string name="calendar_events_mirac">ミウラージュの夜（昇天の夜）</string>
+    <string name="calendar_events_berat">バラーアの夜（シャアバーン月半ば）</string>
     <string name="calendar_events_ramadanStart">ラマダン初日</string>
-    <string name="calendar_events_kadir">カドルの夜（カディル・ゲジェスィ）</string>
+    <string name="calendar_events_kadir">カドルの夜</string>
     <string name="calendar_events_rbEve">ラマザン・バイラムの前日</string>
     <string name="calendar_events_rb1">ラマザン・バイラム 1日目</string>
     <string name="calendar_events_rb2">ラマザン・バイラム 2日目</string>
@@ -102,7 +102,7 @@
     <string name="calendar_events_kb4">クルバン・バイラム 4日目</string>
     <string name="calendar_events_hijri">イスラム暦新年</string>
     <string name="calendar_events_ashura">アーシューラーの日</string>
-    <string name="calendar_events_mawlid">マウリド・カンディル（預言者生誕の夜）</string>
+    <string name="calendar_events_mawlid">マウリド（預言者生誕祭）</string>
     <string name="calendar_events_feb14">バレンタインデー</string>
     <string name="calendar_events_mar8">国際女性デー</string>
     <string name="calendar_events_mothers">母の日</string>
@@ -4417,5 +4417,19 @@
     <string name="ramadan_imsakiye">ラマダン時刻表</string>
     <string name="zakat_fitreAmount">1人あたりのフィトラ（地元機関の発表額）</string>
     <string name="zakat_fitreCustomNote">フィトラの額は毎年お住まいの国の宗教機関が発表します。その額を入力してください。金額はこの端末にのみ保存されます。</string>
+    <string name="ramadan_summaryTitle">今年のラマダン</string>
+    <string name="ramadan_summaryFast">断食 %1$s 日</string>
+    <string name="ramadan_summaryTarawih">タラーウィーフ %1$s 夜</string>
+    <string name="ramadan_summaryExcused">やむを得ない日 %1$s 日、補い（カダー）に追加</string>
+    <string name="ramadan_summaryNote">この端末の記録だけで集計しています。</string>
+    <string name="ramadan_tomorrowTitle">ラマダンは明日から</string>
+    <string name="ramadan_tomorrowBody">あなたの暦では最初のスフールは今夜です。国によって異なる場合は、礼拝時刻のラマダンカードで変更してください。</string>
+    <string name="prayer_asrShafi">アスル（シャーフィイー）</string>
+    <string name="prayer_asrHanafiAlt">アスル（ハナフィー）</string>
+    <string name="ramadan_brandHint">%1$s の端末では、設定 › アプリ › 時刻と日付 › バッテリー › 制限なし にし、自動起動があればオンにしてください。</string>
+    <string name="quran_qurancom">この章の翻訳（Quran.com）</string>
+    <string name="dua_qurancomRef">翻訳：%1$s（Quran.com）</string>
+    <string name="quran_creditQurancom">ウルドゥー語、ベンガル語、フランス語、ロシア語の翻訳は Quran.com へのリンクです。翻訳はそのサイトにあります。</string>
+    <string name="group_p_iftar">今後のイフタール時刻を追加</string>
     <string name="app_name">時刻と日付</string>
 </resources>

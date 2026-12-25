@@ -28,7 +28,7 @@
     for (var i = 0; i < list.length; i++) if (list[i].to && list[i].to >= today) return list[i];
     return null;
   }
-  var imsakRow = false;
+  var imsakRow = false, methodLabel = "";
   function rows() {
     imsakRow = false;
     var out = [], a = ram.from.split("-").map(Number), b = ram.to.split("-").map(Number);
@@ -38,6 +38,8 @@
       var off = S.offsetMin(new Date(Date.UTC(y, m - 1, dd, 12)), place.tz) / 60;
       var pm = {}; try { pm = JSON.parse(S.store("sth-prayer") || "{}") || {}; } catch (e) {}
       if (!pm.m || !P.METHODS[pm.m]) pm = P.defaultMethod(place.tz, place.lat, place.lon, (document.documentElement.lang || "").slice(0, 2)); // kullanıcı seçmediyse bölgeye göre
+      var PR = S.T.pr || {};
+      methodLabel = ((PR.mNames || {})[pm.m] || pm.m) + (pm.h && PR.hanafi ? " · " + PR.hanafi : "");
       var prm = P.dayParams(P.methodParams(pm.m, !!pm.h), true), r = P.times(y, m, dd, place.lat, place.lon, off, prm), wd = (d.getUTCDay() + 6) % 7;
       var mins = ORDER.map(function (k) { return P.toMin(r[k], prm, k); });
       // Kemenag'da sahur sütunu ihtiyat imsakıdır (sabahtan 10 dk önce)
@@ -162,7 +164,9 @@
     fit(c, title, 800, 56, 760); c.fillStyle = CREAM; c.fillText(title, W / 2, 266);
     fit(c, place.name, 700, 40, 700); c.fillStyle = GOLD; c.fillText(place.name, W / 2, 318);
     var range = dateFull(c0[0], c0[1], c0[2]) + " – " + dateFull(c1[0], c1[1], c1[2]);
-    fit(c, range, 500, 26, 860); c.fillStyle = "rgba(255,244,214,0.85)"; c.fillText(range, W / 2, 362);
+    fit(c, range, 500, 26, 860); c.fillStyle = "rgba(255,244,214,0.85)"; c.fillText(range, W / 2, 356);
+    // Hesap yöntemi (26 Aralık 2026: uygulamalardaki imsakiyeyle aynı; paylaşılan görselde hangi takvim olduğu yazar)
+    if (methodLabel) { fit(c, methodLabel, 500, 20, 860); c.fillStyle = GOLD; c.fillText(methodLabel, W / 2, 388); }
     c.direction = "ltr";
     // tablo başlığı
     var X0 = 50, cols = [104, 180, 116, 116, 116, 116, 116, 116], x = X0, xs = [];

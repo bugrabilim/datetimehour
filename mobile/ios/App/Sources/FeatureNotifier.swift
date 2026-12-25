@@ -196,6 +196,7 @@ enum FeatureNotifier {
             if NotifyFeature.qibla.isOn { out += rashdul(place: place, now: now) }
             if NotifyFeature.fasting.isOn { out += fasting(place: place, now: now, days: days) }
             if NotifyFeature.calendar.isOn { out += isbat(place: place, now: now, days: days) }
+            if NotifyFeature.calendar.isOn { out += ramadanEve(place: place, now: now, days: days) }
         }
         return out.filter { $0.fireAt > now }
     }
@@ -281,6 +282,20 @@ enum FeatureNotifier {
             let first = CalendarDay(m.first.0, m.first.1, m.first.2)
             return PlannedNotification(id: "\(featurePrefix)isbat-\(day.iso)", fireAt: fire, title: L("notify.n.isbat"),
                                        body: T("notify.n.isbatBody", L("hijri.month.\(h.month + 1)"), Fmt.day(first)))
+        }
+    }
+
+    /// Ramazan'dan önceki akşam 18.00'de "Ramazan yarın başlıyor" (uygulamanın hicri takvimi, ±1 dahil; Android'le aynı)
+    static func ramadanEve(place: AppPlace, now: Date, days: Int) -> [PlannedNotification] {
+        let today = CalendarDay(now, timeZone: place.zone)
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = place.zone
+        return (0...days).compactMap { i -> PlannedNotification? in
+            let day = today.adding(days: i), next = day.adding(days: 1)
+            guard let h = Hijri.date(year: next.year, month: next.month, day: next.day), h.month == 9, h.day == 1,
+                  let fire = cal.date(from: DateComponents(year: day.year, month: day.month, day: day.day, hour: 18)), fire > now else { return nil }
+            return PlannedNotification(id: "\(featurePrefix)ramadan-eve-\(day.iso)", fireAt: fire, title: L("ramadan.tomorrowTitle"),
+                                       body: L("ramadan.tomorrowBody"))
         }
     }
 

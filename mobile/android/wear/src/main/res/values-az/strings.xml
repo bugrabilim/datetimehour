@@ -185,5 +185,7 @@
     <string name="prayer_adjust_note">Məscidinizin təqvimi bir neçə dəqiqə fərqlidirsə, vaxtları buradan sürüşdürün. Bildirişlər, zəngli saatlar, vidcetlər və imsakiyyə də bu dəyəri istifadə edir.</string>
     <string name="prayer_adjust_reset">Sıfırla</string>
     <string name="prayer_adjust_min">%1$s dəq</string>
+    <string name="prayer_asrShafi">İkindi (Şafii)</string>
+    <string name="prayer_asrHanafiAlt">İkindi (Hənəfi)</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

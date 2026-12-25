@@ -185,5 +185,7 @@
     <string name="prayer_adjust_note">Jika jadwal masjid Anda berbeda beberapa menit, geser waktunya di sini. Notifikasi, alarm, widget, dan jadwal imsakiyah juga memakainya.</string>
     <string name="prayer_adjust_reset">Atur ulang</string>
     <string name="prayer_adjust_min">%1$s mnt</string>
+    <string name="prayer_asrShafi">Asar (Syafi\'i)</string>
+    <string name="prayer_asrHanafiAlt">Asar (Hanafi)</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

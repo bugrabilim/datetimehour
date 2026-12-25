@@ -86,7 +86,7 @@
     <string name="calendar_events_oct28">প্রজাতন্ত্র দিবসের আগের দিন</string>
     <string name="calendar_events_oct29">প্রজাতন্ত্র দিবস</string>
     <string name="calendar_events_ucAylar">তিন পবিত্র মাসের শুরু</string>
-    <string name="calendar_events_regaib">রাগায়েব কান্দিল</string>
+    <string name="calendar_events_regaib">শবে রাগায়েব</string>
     <string name="calendar_events_mirac">শবে মেরাজ</string>
     <string name="calendar_events_berat">শবে বরাত</string>
     <string name="calendar_events_ramadanStart">রমজানের প্রথম দিন</string>
@@ -102,7 +102,7 @@
     <string name="calendar_events_kb4">কুরবানির ঈদ, চতুর্থ দিন</string>
     <string name="calendar_events_hijri">হিজরি নববর্ষ</string>
     <string name="calendar_events_ashura">আশুরা</string>
-    <string name="calendar_events_mawlid">মিলাদুন্নবী কান্দিল</string>
+    <string name="calendar_events_mawlid">ঈদে মিলাদুন্নবী</string>
     <string name="calendar_events_feb14">ভালোবাসা দিবস</string>
     <string name="calendar_events_mar8">আন্তর্জাতিক নারী দিবস</string>
     <string name="calendar_events_mothers">মা দিবস</string>
@@ -4417,5 +4417,19 @@
     <string name="ramadan_imsakiye">রমজানের সময়সূচি</string>
     <string name="zakat_fitreAmount">জনপ্রতি ফিতরা (আপনার প্রতিষ্ঠানের ঘোষণা অনুযায়ী)</string>
     <string name="zakat_fitreCustomNote">ফিতরার পরিমাণ প্রতি বছর আপনার দেশের ধর্মীয় প্রতিষ্ঠান ঘোষণা করে; সেই পরিমাণ লিখুন। পরিমাণটি শুধু এই ফোনে থাকে।</string>
+    <string name="ramadan_summaryTitle">এই রমজানে</string>
+    <string name="ramadan_summaryFast">%1$s দিন রোজা</string>
+    <string name="ramadan_summaryTarawih">%1$s রাত তারাবি</string>
+    <string name="ramadan_summaryExcused">%1$s দিন ওজর, কাজায় যোগ হয়েছে</string>
+    <string name="ramadan_summaryNote">শুধু এই ফোনে আপনার চিহ্ন থেকে হিসাব।</string>
+    <string name="ramadan_tomorrowTitle">রমজান কাল থেকে শুরু</string>
+    <string name="ramadan_tomorrowBody">আপনার ক্যালেন্ডার অনুযায়ী প্রথম সাহরি আজ রাতে। আপনার দেশে ভিন্ন হলে নামাজের সময়ে রমজান কার্ড থেকে বদলান।</string>
+    <string name="prayer_asrShafi">আসর (শাফেয়ি)</string>
+    <string name="prayer_asrHanafiAlt">আসর (হানাফি)</string>
+    <string name="ramadan_brandHint">%1$s ফোনে আরও: সেটিংস › অ্যাপ › সময় ও তারিখ › ব্যাটারি › সীমাহীন; অটো-স্টার্ট থাকলে চালু করুন।</string>
+    <string name="quran_qurancom">এই সূরার বাংলা অনুবাদ (Quran.com)</string>
+    <string name="dua_qurancomRef">অনুবাদ: %1$s (Quran.com)</string>
+    <string name="quran_creditQurancom">উর্দু, বাংলা, ফরাসি ও রুশ অনুবাদের জন্য Quran.com-এর লিংক দেওয়া হয়; অনুবাদ সেই সাইটে আছে।</string>
+    <string name="group_p_iftar">আসন্ন ইফতারের সময় যোগ করুন</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

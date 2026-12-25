@@ -86,11 +86,11 @@
     <string name="calendar_events_oct28">共和国日前夕</string>
     <string name="calendar_events_oct29">共和国日</string>
     <string name="calendar_events_ucAylar">三个神圣月开始</string>
-    <string name="calendar_events_regaib">热嘎伊卜夜（Regaib Kandil）</string>
-    <string name="calendar_events_mirac">登霄夜（Miraç Kandil）</string>
-    <string name="calendar_events_berat">白拉特夜（Berat Kandil）</string>
+    <string name="calendar_events_regaib">热嘎伊卜夜</string>
+    <string name="calendar_events_mirac">登霄夜</string>
+    <string name="calendar_events_berat">白拉特夜（舍尔邦月中）</string>
     <string name="calendar_events_ramadanStart">斋月第一天</string>
-    <string name="calendar_events_kadir">盖德尔夜（Kadir Gecesi）</string>
+    <string name="calendar_events_kadir">盖德尔夜</string>
     <string name="calendar_events_rbEve">开斋节前夕</string>
     <string name="calendar_events_rb1">开斋节第1天</string>
     <string name="calendar_events_rb2">开斋节第2天</string>
@@ -102,7 +102,7 @@
     <string name="calendar_events_kb4">宰牲节第4天</string>
     <string name="calendar_events_hijri">伊斯兰新年</string>
     <string name="calendar_events_ashura">阿舒拉日</string>
-    <string name="calendar_events_mawlid">圣纪夜（Mevlid Kandil）</string>
+    <string name="calendar_events_mawlid">圣纪节</string>
     <string name="calendar_events_feb14">情人节</string>
     <string name="calendar_events_mar8">国际妇女节</string>
     <string name="calendar_events_mothers">母亲节</string>
@@ -4417,5 +4417,19 @@
     <string name="ramadan_imsakiye">斋月时间表</string>
     <string name="zakat_fitreAmount">每人开斋捐（以当地机构公布为准）</string>
     <string name="zakat_fitreCustomNote">开斋捐金额每年由您所在国家的宗教机构公布，请填写该金额。金额只保存在本机。</string>
+    <string name="ramadan_summaryTitle">今年斋月</string>
+    <string name="ramadan_summaryFast">斋戒 %1$s 天</string>
+    <string name="ramadan_summaryTarawih">塔拉威哈 %1$s 晚</string>
+    <string name="ramadan_summaryExcused">有故 %1$s 天，已加入补斋</string>
+    <string name="ramadan_summaryNote">仅根据您在本机上的标记计算。</string>
+    <string name="ramadan_tomorrowTitle">斋月明天开始</string>
+    <string name="ramadan_tomorrowBody">按您的历法，今晚是第一次封斋饭。若您所在国家不同，请在礼拜时间的斋月卡片中更改。</string>
+    <string name="prayer_asrShafi">晡礼（沙斐仪）</string>
+    <string name="prayer_asrHanafiAlt">晡礼（哈乃斐）</string>
+    <string name="ramadan_brandHint">%1$s 手机还需：设置 › 应用 › 时间与日期 › 电池 › 无限制；如有自启动，请开启。</string>
+    <string name="quran_qurancom">本章译文（Quran.com）</string>
+    <string name="dua_qurancomRef">译文：%1$s（Quran.com）</string>
+    <string name="quran_creditQurancom">乌尔都语、孟加拉语、法语和俄语译文链接至 Quran.com，译文位于该网站。</string>
+    <string name="group_p_iftar">添加接下来的开斋时间</string>
     <string name="app_name">时间与日期</string>
 </resources>

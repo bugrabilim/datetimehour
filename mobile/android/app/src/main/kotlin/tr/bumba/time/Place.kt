@@ -31,6 +31,20 @@ data class AppPlace(val id: String, val name: String, val lat: Double, val lon: 
         return Prayer.entries.mapNotNull { p -> t.minutes(p)?.let { Entry(p, start.plusSeconds(it * 60L)) } }
     }
 
+    /**
+     * İkinci ikindi (26 Aralık 2026, Ramazan rakip analizi #14): Pakistan, Hindistan, Bangladeş ve Afganistan'da iki mezhep yan
+     * yana yaşadığı için seçili ikindinin yanında öbürü de küçük satırda (Hanefî seçiliyse Şâfiî, değilse Hanefî).
+     * Diğer yerlerde null.
+     */
+    fun altAsr(day: LocalDate): Pair<Boolean, Instant>? {
+        if (PrayerTimes.region(zone.id) !in setOf("PK", "IN", "BD", "AF")) return null
+        val p = PrayerMethod.params(this, day)
+        val hanafi = p.asrFactor != 1.0
+        val t = PrayerTimes.times(day, lat, lon, zone, p.copy(asrFactor = if (hanafi) 1.0 else 2.0))
+        val m = t.minutes(tr.bumba.time.core.Prayer.ASR) ?: return null
+        return !hanafi to day.atStartOfDay(zone).toInstant().plusSeconds(m * 60L)
+    }
+
     /** Yöntemin ek satırları (Kemenag: ihtiyat imsakı ve duha) an olarak; diğer yöntemlerde null */
     fun extraRows(day: LocalDate): Pair<Instant?, Instant?>? {
         val p = PrayerMethod.params(this, day)

@@ -185,5 +185,7 @@
     <string name="prayer_adjust_note">If your mosque\'s timetable differs by a few minutes, shift the times here. Notifications, alarms, widgets and the Ramadan timetable use it too.</string>
     <string name="prayer_adjust_reset">Reset</string>
     <string name="prayer_adjust_min">%1$s min</string>
+    <string name="prayer_asrShafi">Asr (Shafi\'i)</string>
+    <string name="prayer_asrHanafiAlt">Asr (Hanafi)</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

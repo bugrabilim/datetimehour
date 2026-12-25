@@ -185,5 +185,7 @@
     <string name="prayer_adjust_note">Camiinizin takvimi birkaç dakika farklıysa vakitleri buradan kaydırın. Bildirimler, alarmlar, widget\'lar ve imsakiye de bu değeri kullanır.</string>
     <string name="prayer_adjust_reset">Sıfırla</string>
     <string name="prayer_adjust_min">%1$s dk</string>
+    <string name="prayer_asrShafi">İkindi (Şâfiî)</string>
+    <string name="prayer_asrHanafiAlt">İkindi (Hanefî)</string>
     <string name="app_name">Saat Tarih</string>
 </resources>
