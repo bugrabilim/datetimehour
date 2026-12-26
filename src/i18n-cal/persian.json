@@ -318,5 +318,37 @@
     },
     "month": ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"],
     "fmt": "{d} {m} {y}"
+  },
+  "uz": {
+    "name": "Fors taqvimi",
+    "desc": "Hijriy-shamsiy taqvim: quyosh yilining oylari va yillari, Navroʻz, Sizdah Bedar, Yalda kechasi va boshqa eroniy madaniy kunlar bilan.",
+    "note": "Yil mart tengkunligi Tehron vaqti (UTC+3:30) boʻyicha tushdan oldin boʻlsa shu kuni, aks holda keyingi kuni boshlanadi; bu yerdagi sanalar shu qoida bilan hisoblangan. Oylar eroniy nomlari bilan koʻrsatiladi; Afgʻonistonda oylar burj nomlarini oladi (Hamal, Savr…). Chorshanbe Suri yilning oxirgi chorshanbasi oldidan seshanba kechqurun, Yalda kechasi Ozar oyining oxirgi kechasida oʻtkaziladi; Mehrgon eski zardushtiy hisobda 16 Mehrga toʻgʻri keladi. Diniy va siyosiy xotira kunlari koʻrsatilmaydi.",
+    "ev": {
+      "nowruz": "Navroʻz",
+      "sizdahBedar": "Sizdah Bedar",
+      "chaharshanbeSuri": "Chorshanbe Suri",
+      "tirgan": "Tirgon",
+      "mehregan": "Mehrgon",
+      "yalda": "Yalda kechasi",
+      "sadeh": "Sada"
+    },
+    "month": ["Farvardin", "Ordibehesht", "Xordod", "Tir", "Mordod", "Shahrivar", "Mehr", "Obon", "Ozar", "Dey", "Bahman", "Esfand"],
+    "fmt": "{d} {m} {y}"
+  },
+  "kk": {
+    "name": "Парсы күнтізбесі",
+    "desc": "Күн-хижри күнтізбесі: күн жылының айлары мен жылдары, Наурыз, Сиздах Бедар, Ялда түні және басқа иран мәдени күндерімен.",
+    "note": "Жыл наурыздағы күн мен түннің теңелуі Тегеран уақыты (UTC+3:30) бойынша түске дейін болса сол күні, әйтпесе келесі күні басталады; мұндағы күндер осы ережемен есептелген. Айлар иран атауларымен көрсетіледі; Ауғанстанда айлар шоқжұлдыз атауларын алады (Хамал, Саур…). Чахаршанбе Сури жылдың соңғы сәрсенбісі алдындағы сейсенбі кешінде, Ялда түні Азар айының соңғы кешінде өтеді; Мехреган ескі зороастрлық есеп бойынша 16 Мехрге түседі. Діни және саяси еске алу күндері көрсетілмейді.",
+    "ev": {
+      "nowruz": "Наурыз",
+      "sizdahBedar": "Сиздах Бедар",
+      "chaharshanbeSuri": "Чахаршанбе Сури",
+      "tirgan": "Тирган",
+      "mehregan": "Мехреган",
+      "yalda": "Ялда түні",
+      "sadeh": "Саде"
+    },
+    "month": ["Фарвардин", "Ордибехешт", "Хордад", "Тир", "Мордад", "Шахривар", "Мехр", "Абан", "Азар", "Дей", "Бахман", "Эсфанд"],
+    "fmt": "{d} {m} {y}"
   }
 }

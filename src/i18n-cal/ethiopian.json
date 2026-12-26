@@ -298,5 +298,35 @@
     },
     "month": ["Meskerem", "Tikimt", "Hidar", "Tahsas", "Tir", "Yekatit", "Megabit", "Miyazya", "Ginbot", "Sene", "Hamle", "Nehase", "Pagume"],
     "fmt": "{d} {m} {y}"
+  },
+  "uz": {
+    "name": "Efiopiya taqvimi",
+    "desc": "Efiopiya sanasi va Enkutatash, Meskel, Genna, Timkat hamda Fasika kabi Efiopiya bayramlari.",
+    "note": "Efiopiya yilida 30 kunlik oʻn ikki oy va 5 yoki 6 kunlik Pagume bor; u 11-sentabrda (Grigorian kabisa yilidan oldingi yilda 12-sentabrda) boshlanadi va Grigorian yilidan 7–8 yil orqada. Bayramlar Efiopiya pravoslav Tevahedo cherkoviga amal qiladi: Genna har yili 7-yanvarga, Fasika pravoslav Pasxasiga toʻgʻri keladi.",
+    "ev": {
+      "genna": "Genna (Efiopiya Rojdestvosi)",
+      "timkat": "Timkat (Epifaniya)",
+      "siklet": "Siklet (Muqaddas juma)",
+      "fasika": "Fasika (Efiopiya Pasxasi)",
+      "enkutatash": "Enkutatash (Efiopiya yangi yili)",
+      "meskel": "Meskel (Haqiqiy xochning topilishi)"
+    },
+    "month": ["Meskerem", "Tikimt", "Hidar", "Tahsas", "Tir", "Yekatit", "Megabit", "Miyazya", "Ginbot", "Sene", "Hamle", "Nehase", "Pagume"],
+    "fmt": "{d} {m} {y}"
+  },
+  "kk": {
+    "name": "Эфиопия күнтізбесі",
+    "desc": "Эфиопия күні және Энкутаташ, Мескел, Генна, Тимкат, Фасика сияқты Эфиопия мерекелері.",
+    "note": "Эфиопия жылында 30 күндік он екі ай және 5 не 6 күндік Пагуме бар; ол 11 қыркүйекте (Григориан кібісе жылының алдындағы жылы 12 қыркүйекте) басталады және Григориан жылынан 7–8 жыл артта. Мерекелер Эфиопия православиелік Тевахедо шіркеуіне сай: Генна жыл сайын 7 қаңтарға, Фасика православиелік Пасхаға түседі.",
+    "ev": {
+      "genna": "Генна (Эфиопия Рождествосы)",
+      "timkat": "Тимкат (Эпифания)",
+      "siklet": "Сиклет (Қасиетті жұма)",
+      "fasika": "Фасика (Эфиопия Пасхасы)",
+      "enkutatash": "Энкутаташ (Эфиопия жаңа жылы)",
+      "meskel": "Мескел (Шынайы кресттің табылуы)"
+    },
+    "month": ["Мескерем", "Тикимт", "Хидар", "Тахсас", "Тир", "Екатит", "Мегабит", "Миязия", "Гинбот", "Сене", "Хамле", "Нехасе", "Пагуме"],
+    "fmt": "{d} {m} {y}"
   }
 }

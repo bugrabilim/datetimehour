@@ -758,5 +758,81 @@
    "Ilul"
   ],
   "fmt": "{d} {m} {y}"
+ },
+ "uz": {
+  "name": "Suryoniy taqvim",
+  "desc": "Suryoniy oy nomlari bilan sana, Salavkiylar (yunon) yili va Suryoniy pravoslav cherkovi bayramlari.",
+  "note": "Suryoniy pravoslav cherkovi oʻzgarmas bayramlarni Grigorian taqvimi, Pasxani Yulian hisobi (pravoslav Pasxasi) boʻyicha nishonlaydi. Quddusdagi jamoa Rojdestvoni 6-yanvarda nishonlaydi; Suryoniy katolik, Xaldey va Sharq Ossuriya cherkovi taqvimlari farq qiladi. Yillar Salavkiylar erasidan sanaladi va 1 Teshrin Qdemda (1-oktabr) oʻzgaradi. Akitu cherkov bayrami emas, suryoniy va ossuriy xalqining bahor bayrami.",
+  "ev": {
+   "circumcision": "Rabbimizning xatnasi (Yangi yil)",
+   "epiphany": "Denho (Epifaniya, Rabbimizning choʻqinishi)",
+   "presentation": "Mayalto (Ibodatxonaga olib kelinish)",
+   "nineveh": "Naynavo roʻzasi (Baʼutho, 3 kun)",
+   "greatLent": "Buyuk roʻza boshlanishi",
+   "annunciation": "Suboro (Xushxabar)",
+   "akitu": "Akitu (Kha b-Nisan, suryoniy va ossuriy yangi yili)",
+   "palmSunday": "Hosanna (Palma yakshanbasi)",
+   "goodFriday": "Muqaddas juma",
+   "easter": "Pasxa (Qyomto)",
+   "ascension": "Osmonga koʻtarilish (Suloqo)",
+   "pentecost": "Pyatidesyatnitsa",
+   "assumption": "Shunoyo (Bibi Maryamning vafoti)",
+   "cross": "Sliboh (Muqaddas xoch bayrami)",
+   "churchYear": "Cherkov yangi yili (Qudosh Idto)",
+   "christmas": "Rojdestvo (Yaldo)"
+  },
+  "month": [
+   "Teshrin Qdem",
+   "Teshrin Hray",
+   "Kanun Qdem",
+   "Kanun Hray",
+   "Shvat",
+   "Odar",
+   "Nisan",
+   "Iyar",
+   "Hziran",
+   "Tammuz",
+   "Ab",
+   "Ilul"
+  ],
+  "fmt": "{d} {m} {y}"
+ },
+ "kk": {
+  "name": "Сирия күнтізбесі",
+  "desc": "Сирия ай атауларымен күн, Селевкид (грек) жылы және Сирия православие шіркеуінің мерекелері.",
+  "note": "Сирия православие шіркеуі тұрақты мерекелерді Григориан күнтізбесімен, Пасханы Юлиан есебімен (православиелік Пасха) атап өтеді. Иерусалимдегі қауым Рождествоны 6 қаңтарда тойлайды; Сирия католик, Халдей және Шығыс Ассирия шіркеулерінің күнтізбелері өзгеше. Жылдар Селевкид дәуірінен саналады және 1 Тешрин Кдемде (1 қазан) ауысады. Акиту шіркеу мерекесі емес, сириялықтар мен ассириялықтардың көктем мерекесі.",
+  "ev": {
+   "circumcision": "Иеміздің сүндеттелуі (Жаңа жыл)",
+   "epiphany": "Денхо (Эпифания, Иеміздің шомылдыруы)",
+   "presentation": "Маялто (Ғибадатханаға әкелінуі)",
+   "nineveh": "Ниневия оразасы (Баутхо, 3 күн)",
+   "greatLent": "Ұлы оразаның басталуы",
+   "annunciation": "Суборо (Ізгі хабар)",
+   "akitu": "Акиту (Кха б-Нисан, сириялық және ассириялық жаңа жыл)",
+   "palmSunday": "Осанна (Пальма жексенбісі)",
+   "goodFriday": "Қасиетті жұма",
+   "easter": "Пасха (Кьомто)",
+   "ascension": "Көкке көтерілу (Сулоко)",
+   "pentecost": "Елуінші күн мерекесі",
+   "assumption": "Шуноё (Бибі Мәриямның қайтыс болуы)",
+   "cross": "Слибох (Қасиетті крест мерекесі)",
+   "churchYear": "Шіркеу жаңа жылы (Кудош Идто)",
+   "christmas": "Рождество (Ялдо)"
+  },
+  "month": [
+   "Тешрин Кдем",
+   "Тешрин Храй",
+   "Канун Кдем",
+   "Канун Храй",
+   "Шват",
+   "Одар",
+   "Нисан",
+   "Ияр",
+   "Хзиран",
+   "Таммуз",
+   "Аб",
+   "Илул"
+  ],
+  "fmt": "{d} {m} {y}"
  }
 }

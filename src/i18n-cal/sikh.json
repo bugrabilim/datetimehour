@@ -258,5 +258,31 @@
       "gurpurabNanak": "Gurpurab Guru Nanak (kelahiran Guru Nanak)",
       "martyrdomTeghBahadur": "Kesyahidan Guru Tegh Bahadur"
     }
+  },
+  "uz": {
+    "name": "Sikx taqvimi",
+    "desc": "Gurpurablar va sikx muqaddas kunlari: Guru Nanak va Guru Gobind Singxning tavalludlari, Vaysakxi, Hola Mohalla va Bandi Chhor Divas.",
+    "note": "Sanalar Hindistonda keng amal qilinadigan SGPC taqvimiga muvofiq (asosan oy taqvimi, Nyu-Dehlidagi quyosh chiqishi uchun hisoblangan). Asl 2003 Nanakshahi taqvimiga amal qiladigan gurdvaralar (masalan, Pokistonda) baʼzi kunlarni boshqa sanalarda nishonlaydi; gurdvarangiz taqvimini tekshiring.",
+    "ev": {
+      "gurpurabGobind": "Guru Gobind Singx Gurpurabi (tavallud)",
+      "holaMohalla": "Hola Mohalla",
+      "vaisakhi": "Vaysakxi (Xalsaning tashkil topishi)",
+      "bandiChhor": "Bandi Chhor Divas",
+      "gurpurabNanak": "Guru Nanak Gurpurabi (Guru Nanakning tavalludi)",
+      "martyrdomTeghBahadur": "Guru Tegh Bahodirning shahidligi"
+    }
+  },
+  "kk": {
+    "name": "Сикх күнтізбесі",
+    "desc": "Гурпурабтар және сикхтардың қасиетті күндері: Гуру Нанак пен Гуру Гобинд Сингхтың туған күндері, Вайсакхи, Хола Мохалла және Банди Чхор Дивас.",
+    "note": "Күндер Үндістанда кең ұсталатын SGPC күнтізбесіне сай (көбіне ай күнтізбесі, Нью-Делидегі күн шығуы үшін есептелген). 2003 жылғы түпнұсқа Нанакшахи күнтізбесін ұстанатын гурдвараларда (мысалы, Пәкістанда) кейбір күндер басқа күндерде аталады; гурдвараңыздың күнтізбесін тексеріңіз.",
+    "ev": {
+      "gurpurabGobind": "Гуру Гобинд Сингх Гурпурабы (туған күні)",
+      "holaMohalla": "Хола Мохалла",
+      "vaisakhi": "Вайсакхи (Халсаның құрылуы)",
+      "bandiChhor": "Банди Чхор Дивас",
+      "gurpurabNanak": "Гуру Нанак Гурпурабы (Гуру Нанактың туған күні)",
+      "martyrdomTeghBahadur": "Гуру Тегх Бахадурдың шейіт болуы"
+    }
   }
 }

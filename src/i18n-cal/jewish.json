@@ -478,5 +478,53 @@
     "fmt": "{d} {m} {y}",
     "candles": "Lilin Sabat: {t}",
     "havdalah": "Havdalah: {t}"
+  },
+  "uz": {
+    "name": "Yahudiy taqvimi",
+    "desc": "Yahudiy bayramlari va ibroniy sanasi: Rosh-ha-Shana, Yom-Kippur, Xanukka, Pesax va boshqalar.",
+    "note": "Yahudiy kunlari oldingi kechqurun quyosh botishi bilan boshlanadi; bayramlar birinchi toʻliq kunida koʻrsatiladi, ibroniy sanasi kunduzga amal qiladi. Davomiyliklar diasporaga koʻra: Isroilda Pesax 7 kun, Shavuot 1 kun davom etadi, Simxat-Tora Shmini-Atseretga toʻgʻri keladi. Sanalar ibroniy taqvimi qoidalari bilan hisoblanadi.",
+    "ev": {
+      "roshHashana": "Rosh-ha-Shana",
+      "yomKippur": "Yom-Kippur",
+      "sukkot": "Sukkot",
+      "sheminiAtzeret": "Shmini-Atseret",
+      "simchatTorah": "Simxat-Tora",
+      "hanukkah": "Xanukka",
+      "tuBishvat": "Tu-bi-Shvat",
+      "purim": "Purim",
+      "pesach": "Pesax (Fisih)",
+      "yomHashoah": "Yom ha-Shoa (Xolokost xotirasi kuni)",
+      "lagBaomer": "Lag ba-Omer",
+      "shavuot": "Shavuot",
+      "tishaBav": "Tisha be-Av"
+    },
+    "month": ["Tishrey", "Xeshvan", "Kislev", "Tevet", "Shvat", "Adar", "Adar I", "Adar II", "Nisan", "Iyar", "Sivan", "Tammuz", "Av", "Elul"],
+    "fmt": "{d} {m} {y}",
+    "candles": "Shabbat shamlari: {t}",
+    "havdalah": "Havdala: {t}"
+  },
+  "kk": {
+    "name": "Еврей күнтізбесі",
+    "desc": "Еврей мерекелері және иврит күні: Рош ха-Шана, Йом-Киппур, Ханука, Песах және басқалар.",
+    "note": "Еврей күндері алдыңғы кеште күн батқанда басталады; мерекелер бірінші толық күнінде көрсетіледі, иврит күні күндізгі уақытқа сай. Ұзақтықтар диаспора бойынша: Израильде Песах 7 күн, Шавуот 1 күн созылады, Симхат-Тора Шмини-Ацеретке түседі. Күндер иврит күнтізбесінің ережелерімен есептеледі.",
+    "ev": {
+      "roshHashana": "Рош ха-Шана",
+      "yomKippur": "Йом-Киппур",
+      "sukkot": "Суккот",
+      "sheminiAtzeret": "Шмини-Ацерет",
+      "simchatTorah": "Симхат-Тора",
+      "hanukkah": "Ханука",
+      "tuBishvat": "Ту би-Шват",
+      "purim": "Пурим",
+      "pesach": "Песах",
+      "yomHashoah": "Йом ха-Шоа (Холокостты еске алу күні)",
+      "lagBaomer": "Лаг ба-Омер",
+      "shavuot": "Шавуот",
+      "tishaBav": "Тиша бе-Ав"
+    },
+    "month": ["Тишрей", "Хешван", "Кислев", "Тевет", "Шват", "Адар", "Адар I", "Адар II", "Нисан", "Ияр", "Сиван", "Таммуз", "Ав", "Элул"],
+    "fmt": "{d} {m} {y}",
+    "candles": "Шаббат шамдары: {t}",
+    "havdalah": "Хавдала: {t}"
   }
 }

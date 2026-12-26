@@ -478,5 +478,53 @@
       "taian": "Taian (hari bertuah)",
       "shakko": "Shakkō (bertuah hanya pada tengah hari)"
     }
+  },
+  "uz": {
+    "name": "Yapon taqvimi",
+    "desc": "Anʼanaviy yapon kunlari, rokuyo (olti kunlik omad sikli) va Reyva davri yili.",
+    "note": "Rokuyo eski oy-quyosh taqvimidan (kyureki) olingan, Yaponiya vaqti (UTC+9) uchun hisoblangan. Obon Tokioning baʼzi qismlarida iyulda, Okinavada eski taqvim boʻyicha oʻtkaziladi.",
+    "ev": {
+      "setsubun": "Setsubun (bahor arafasi)",
+      "hinamatsuri": "Hinamatsuri (Qizlar kuni)",
+      "higanSpring": "Bahorgi Higan (tengkunlik haftasi)",
+      "tanabata": "Tanabata (Yulduzlar bayrami)",
+      "doyoUshi": "Doyo no Ushi no Hi (ilonbaliq kuni)",
+      "obon": "Obon (ajdodlarni yodlash)",
+      "higanAutumn": "Kuzgi Higan (tengkunlik haftasi)",
+      "shichiGoSan": "Shichi-Go-San (7-5-3 bolalar bayrami)"
+    },
+    "yearFmt": "Reyva {y}",
+    "daily": {
+      "sensho": "Sensho (tushdan oldin omadli)",
+      "tomobiki": "Tomobiki (dafn marosimi oʻtkazilmaydi)",
+      "senbu": "Senbu (tushdan keyin omadli)",
+      "butsumetsu": "Butsumetsu (omadsiz kun)",
+      "taian": "Tayan (omadli kun)",
+      "shakko": "Shakko (faqat tushda omadli)"
+    }
+  },
+  "kk": {
+    "name": "Жапон күнтізбесі",
+    "desc": "Дәстүрлі жапон күндері, рокуё (алты күндік сәттілік циклі) және Рэйва дәуірінің жылы.",
+    "note": "Рокуё ескі ай-күн күнтізбесінен (кюрэки) алынған, Жапония уақыты (UTC+9) үшін есептелген. Обон Токионың кейбір бөліктерінде шілдеде, Окинавада ескі күнтізбе бойынша өтеді.",
+    "ev": {
+      "setsubun": "Сэцубун (көктем қарсаңы)",
+      "hinamatsuri": "Хинамацури (Қыздар күні)",
+      "higanSpring": "Көктемгі Хиган (күн мен түн теңелу аптасы)",
+      "tanabata": "Танабата (Жұлдыздар мерекесі)",
+      "doyoUshi": "Доё но Уси но Хи (жыланбалық күні)",
+      "obon": "Обон (ата-бабаны еске алу)",
+      "higanAutumn": "Күзгі Хиган (күн мен түн теңелу аптасы)",
+      "shichiGoSan": "Сити-Го-Сан (7-5-3 балалар мерекесі)"
+    },
+    "yearFmt": "Рэйва {y}",
+    "daily": {
+      "sensho": "Сэнсё (түске дейін сәтті)",
+      "tomobiki": "Томобики (жерлеу өткізілмейді)",
+      "senbu": "Сэмбу (түстен кейін сәтті)",
+      "butsumetsu": "Буцумэцу (сәтсіз күн)",
+      "taian": "Тайан (сәтті күн)",
+      "shakko": "Сякко (тек түсте сәтті)"
+    }
   }
 }

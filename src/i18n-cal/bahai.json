@@ -438,5 +438,49 @@
     },
     "month": ["Bahá", "Jalál", "Jamál", "‘Aẓamat", "Núr", "Raḥmat", "Kalimát", "Kamál", "Asmá’", "‘Izzat", "Mashíyyat", "‘Ilm", "Qudrat", "Qawl", "Masá’il", "Sharaf", "Sulṭán", "Mulk", "‘Alá’", "Ayyám-i-Há"],
     "fmt": "{d} {m} {y}"
+  },
+  "uz": {
+    "name": "Bahoiy taqvimi",
+    "desc": "Bahoiy muqaddas kunlari va Badiʼ sanasi: Navroʻz, Rizvon, Egizak muqaddas tavalludlar va Roʻza.",
+    "note": "Bahoiy kuni oldingi kechqurun quyosh botishi bilan boshlanadi; bu yerda kunlar kunduzgi sanasi bilan koʻrsatiladi. Navroʻz (Tehronda mart tengkunligi kuni) va Egizak muqaddas tavalludlar (Navroʻzdan keyingi sakkizinchi yangi oydan keyingi ikki kun) Tehron uchun hisoblangan va Bahoiy Jahon Markazi jadvali bilan tekshirilgan.",
+    "ev": {
+      "nawRuz": "Navroʻz (Bahoiy yangi yili)",
+      "ridvan1": "Rizvonning birinchi kuni",
+      "ridvan9": "Rizvonning toʻqqizinchi kuni",
+      "ridvan12": "Rizvonning oʻn ikkinchi kuni",
+      "declarationBab": "Bobning daʼvati",
+      "ascensionBahaullah": "Bahoullohning vafoti",
+      "martyrdomBab": "Bobning shahidligi",
+      "birthBab": "Bobning tavalludi",
+      "birthBahaullah": "Bahoullohning tavalludi",
+      "covenant": "Ahd kuni",
+      "ascensionAbdulBaha": "Abdulbahoning vafoti",
+      "ayyamIHa": "Ayyomi Ho (qoʻshimcha kunlar)",
+      "fast": "Bahoiy roʻzasi"
+    },
+    "month": ["Baho", "Jalol", "Jamol", "Azamat", "Nur", "Rahmat", "Kalimot", "Kamol", "Asmo", "Izzat", "Mashiyyat", "Ilm", "Qudrat", "Qavl", "Masoil", "Sharaf", "Sulton", "Mulk", "Alo", "Ayyomi Ho"],
+    "fmt": "{d} {m} {y} B.E."
+  },
+  "kk": {
+    "name": "Бахаи күнтізбесі",
+    "desc": "Бахаи қасиетті күндері және Бади күні: Наурыз, Ризван, Егіз қасиетті туған күндер және Ораза.",
+    "note": "Бахаи күні алдыңғы кеште күн батқанда басталады; мұнда күндер күндізгі күнімен көрсетіледі. Наурыз (Тегерандағы наурыз күн мен түннің теңелуі) және Егіз қасиетті туған күндер (Наурыздан кейінгі сегізінші жаңа айдан кейінгі екі күн) Тегеран үшін есептелген және Бахаи Дүниежүзілік орталығының кестесімен тексерілген.",
+    "ev": {
+      "nawRuz": "Наурыз (Бахаи жаңа жылы)",
+      "ridvan1": "Ризванның бірінші күні",
+      "ridvan9": "Ризванның тоғызыншы күні",
+      "ridvan12": "Ризванның он екінші күні",
+      "declarationBab": "Бабтың жариялауы",
+      "ascensionBahaullah": "Бахауллаһтың қайтыс болуы",
+      "martyrdomBab": "Бабтың шейіт болуы",
+      "birthBab": "Бабтың туған күні",
+      "birthBahaullah": "Бахауллаһтың туған күні",
+      "covenant": "Келісім күні",
+      "ascensionAbdulBaha": "Абдул-Баһаның қайтыс болуы",
+      "ayyamIHa": "Айям-и-Ха (қосымша күндер)",
+      "fast": "Бахаи оразасы"
+    },
+    "month": ["Баһа", "Джалал", "Джамал", "Азамат", "Нұр", "Рахмат", "Калимат", "Камал", "Асма", "Иззат", "Машиййат", "Ильм", "Кудрат", "Кауль", "Масаиль", "Шараф", "Сұлтан", "Мульк", "Ала", "Айям-и-Ха"],
+    "fmt": "{d} {m} {y} B.E."
   }
 }

@@ -598,5 +598,65 @@
       "christmas": "Hari Krismas",
       "boxingDay": "Boxing Day (Hari St. Stefanus)"
     }
+  },
+  "uz": {
+    "name": "Xristian taqvimi",
+    "desc": "Pasxa, Rojdestvo va boshqa xristian bayramlari, Gʻarbiy va pravoslav sanalari bilan.",
+    "note": "Gʻarbiy cherkovlar Pasxani Grigorian taqvimi bilan, pravoslav cherkovlar Yulian taqvimi bilan hisoblaydi; barcha sanalar Grigorian taqvimida koʻrsatiladi. Baʼzi pravoslav cherkovlar Rojdestvo bilan birga oʻzgarmas bayramlarni Yulian taqvimi boʻyicha 13 kun keyin nishonlaydi.",
+    "ev": {
+      "ashWednesday": "Kul chorshanbasi",
+      "palmSunday": "Palma yakshanbasi",
+      "maundyThursday": "Muqaddas payshanba",
+      "goodFriday": "Muqaddas juma",
+      "easter": "Pasxa yakshanbasi",
+      "easterMonday": "Pasxa dushanbasi",
+      "ascension": "Osmonga koʻtarilish kuni",
+      "pentecost": "Pyatidesyatnitsa",
+      "whitMonday": "Muqaddas Ruh dushanbasi",
+      "corpusChristi": "Masih tanasi bayrami",
+      "orthodoxGoodFriday": "Pravoslav Muqaddas juma",
+      "orthodoxEaster": "Pravoslav Pasxasi",
+      "orthodoxEasterMonday": "Pravoslav Pasxa dushanbasi",
+      "orthodoxPentecost": "Pravoslav Pyatidesyatnitsa",
+      "epiphany": "Kreshcheniye (Epifaniya)",
+      "orthodoxChristmas": "Pravoslav Rojdestvosi",
+      "annunciation": "Xushxabar bayrami",
+      "assumption": "Bibi Maryamning osmonga koʻtarilishi",
+      "allSaints": "Barcha avliyolar kuni",
+      "advent1": "Adventning birinchi yakshanbasi",
+      "christmasEve": "Rojdestvo arafasi",
+      "christmas": "Rojdestvo",
+      "boxingDay": "Boxing Day (Avliyo Stefan kuni)"
+    }
+  },
+  "kk": {
+    "name": "Христиан күнтізбесі",
+    "desc": "Пасха, Рождество және басқа христиан мерекелері, батыстық және православиелік күндерімен.",
+    "note": "Батыс шіркеулері Пасханы Григориан күнтізбесімен, православие шіркеулері Юлиан күнтізбесімен есептейді; барлық күндер Григориан күнтізбесінде көрсетіледі. Кейбір православие шіркеулері Рождествоны қоса тұрақты мерекелерді Юлиан күнтізбесі бойынша 13 күн кейін атап өтеді.",
+    "ev": {
+      "ashWednesday": "Күл сәрсенбісі",
+      "palmSunday": "Пальма жексенбісі",
+      "maundyThursday": "Қасиетті бейсенбі",
+      "goodFriday": "Қасиетті жұма",
+      "easter": "Пасха жексенбісі",
+      "easterMonday": "Пасха дүйсенбісі",
+      "ascension": "Көкке көтерілу күні",
+      "pentecost": "Елуінші күн мерекесі",
+      "whitMonday": "Киелі Рух дүйсенбісі",
+      "corpusChristi": "Мәсіх денесі мерекесі",
+      "orthodoxGoodFriday": "Православиелік Қасиетті жұма",
+      "orthodoxEaster": "Православиелік Пасха",
+      "orthodoxEasterMonday": "Православиелік Пасха дүйсенбісі",
+      "orthodoxPentecost": "Православиелік Елуінші күн",
+      "epiphany": "Шомылдыру (Эпифания)",
+      "orthodoxChristmas": "Православиелік Рождество",
+      "annunciation": "Ізгі хабар мерекесі",
+      "assumption": "Бибі Мәриямның көкке алынуы",
+      "allSaints": "Барлық әулиелер күні",
+      "advent1": "Адвенттің бірінші жексенбісі",
+      "christmasEve": "Рождество қарсаңы",
+      "christmas": "Рождество",
+      "boxingDay": "Boxing Day (Әулие Стефан күні)"
+    }
   }
 }

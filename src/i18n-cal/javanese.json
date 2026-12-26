@@ -618,5 +618,67 @@
    "p4": "Pasaran: Wage",
    "p5": "Pasaran: Kliwon"
   }
+ },
+ "uz": {
+  "name": "Yava taqvimi",
+  "desc": "Yava taqvimidagi sana (Anno Javanico, AJ), besh kunlik pasaran haftasi va Yava yangi yili 1 Suro.",
+  "note": "1633-yilda Sulton Agung asos solgan arifmetik oy taqvimi, 8 yillik vindu va 120 yillik kurup sikllarida yuradi. 1 Suro Indoneziya hukumatining 1 Muharramidan bir kun farq qilishi mumkin; Yogyakarta va Surakarta saroylari baʼzan oʻz sanalarini eʼlon qiladi.",
+  "ev": {
+   "suro": "1 Suro (Yava yangi yili)",
+   "grebegMulud": "Grebeg Mulud (Yogyakarta va Surakarta saroylari)"
+  },
+  "month": [
+   "Sura",
+   "Sapar",
+   "Mulud",
+   "Bakda Mulud",
+   "Jumadilawal",
+   "Jumadilakir",
+   "Rejeb",
+   "Ruwah",
+   "Pasa",
+   "Sawal",
+   "Sela",
+   "Besar"
+  ],
+  "fmt": "{d} {m} {y} AJ",
+  "daily": {
+   "p1": "Pasaran: Legi",
+   "p2": "Pasaran: Pahing",
+   "p3": "Pasaran: Pon",
+   "p4": "Pasaran: Wage",
+   "p5": "Pasaran: Kliwon"
+  }
+ },
+ "kk": {
+  "name": "Ява күнтізбесі",
+  "desc": "Ява күнтізбесіндегі күн (Anno Javanico, AJ), бес күндік пасаран аптасы және Ява жаңа жылы 1 Суро.",
+  "note": "1633 жылы Сұлтан Агунг негізін қалаған арифметикалық ай күнтізбесі, 8 жылдық винду және 120 жылдық куруп циклдарымен жүреді. 1 Суро Индонезия үкіметінің 1 Мұхарремінен бір күн өзгеше болуы мүмкін; Джокьякарта және Суракарта сарайлары кейде өз күндерін жариялайды.",
+  "ev": {
+   "suro": "1 Суро (Ява жаңа жылы)",
+   "grebegMulud": "Гребег Мулуд (Джокьякарта және Суракарта сарайлары)"
+  },
+  "month": [
+   "Сура",
+   "Сапар",
+   "Мулуд",
+   "Бакда Мулуд",
+   "Джумадилавал",
+   "Джумадилакир",
+   "Реджеб",
+   "Рувах",
+   "Паса",
+   "Савал",
+   "Села",
+   "Бесар"
+  ],
+  "fmt": "{d} {m} {y} AJ",
+  "daily": {
+   "p1": "Пасаран: Леги",
+   "p2": "Пасаран: Пахинг",
+   "p3": "Пасаран: Пон",
+   "p4": "Пасаран: Ваге",
+   "p5": "Пасаран: Кливон"
+  }
  }
 }

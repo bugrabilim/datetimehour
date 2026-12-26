@@ -398,5 +398,45 @@
       "r14": "Uposatha (anak bulan)",
       "r15": "Uposatha (anak bulan)"
     }
+  },
+  "uz": {
+    "name": "Buddaviy taqvim",
+    "desc": "Tailand oy taqvimi boʻyicha buddaviy muqaddas kunlar va uposatha kunlari: Magha Puja, Vesak, Asalha Puja va Vassa.",
+    "note": "Sanalar Tailand oy taqvimining anʼanaviy hisobiga amal qiladi (Tailand rasmiy sanalarni har yili eʼlon qiladi, shuning uchun 2027 dan keyingi yillar hisoblangan); uposatha kunlari astronomik oy fazasidan bir kun farq qilishi mumkin. Shri-Lanka, Myanma va boshqa joylarda bayram bir oy farq bilan kelishi va buddaviy yil bittaga farq qilishi mumkin; BMT Vesakni may oyidagi toʻlin oyda nishonlaydi. 2030-yil iyulidan 2032-yil iyuligacha sanalar qoʻshimcha kun qoʻshilgan yilga qarab bir kun oldin boʻlishi mumkin.",
+    "ev": {
+      "maghaPuja": "Magha Puja",
+      "vesak": "Vesak (Visakha Puja)",
+      "asalhaPuja": "Asalha Puja",
+      "vassaStart": "Vassa boshlanishi (Khao Phansa)",
+      "vassaEnd": "Vassa tugashi (Ok Phansa)"
+    },
+    "yearFmt": "Buddaviy era {y}",
+    "daily": {
+      "k8": "Uposatha (birinchi chorak)",
+      "k15": "Uposatha (toʻlin oy)",
+      "r8": "Uposatha (oxirgi chorak)",
+      "r14": "Uposatha (yangi oy)",
+      "r15": "Uposatha (yangi oy)"
+    }
+  },
+  "kk": {
+    "name": "Буддалық күнтізбе",
+    "desc": "Тай ай күнтізбесі бойынша буддалық қасиетті күндер және упосатха күндері: Магха Пуджа, Весак, Асалха Пуджа және Васса.",
+    "note": "Күндер Тай ай күнтізбесінің дәстүрлі есебіне сай (Тайланд ресми күндерді жыл сайын жариялайды, сондықтан 2027 жылдан кейінгі жылдар есептелген); упосатха күндері астрономиялық ай фазасынан бір күн өзгеше болуы мүмкін. Шри-Ланкада, Мьянмада және басқа жерлерде мереке бір ай айырмамен келуі, буддалық жыл бір жылға өзгеше болуы мүмкін; БҰҰ Весакты мамырдағы толған айда атап өтеді. 2030 жылғы шілде мен 2032 жылғы шілде аралығында күндер қосымша күн қосылатын жылға қарай бір күн ерте болуы мүмкін.",
+    "ev": {
+      "maghaPuja": "Магха Пуджа",
+      "vesak": "Весак (Висакха Пуджа)",
+      "asalhaPuja": "Асалха Пуджа",
+      "vassaStart": "Васса басталуы (Кхао Пханса)",
+      "vassaEnd": "Васса аяқталуы (Ок Пханса)"
+    },
+    "yearFmt": "Буддалық дәуір {y}",
+    "daily": {
+      "k8": "Упосатха (бірінші ширек)",
+      "k15": "Упосатха (толған ай)",
+      "r8": "Упосатха (соңғы ширек)",
+      "r14": "Упосатха (жаңа ай)",
+      "r15": "Упосатха (жаңа ай)"
+    }
   }
 }

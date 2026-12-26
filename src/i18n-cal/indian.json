@@ -498,5 +498,55 @@
       "Phalguna"
     ],
     "fmt": "{d} {m} {y}"
+  },
+  "uz": {
+    "name": "Hindiston milliy taqvimi",
+    "desc": "Hindistonning rasmiy Saka taqvimidagi sana, Saka yangi yili hamda bengal va tamil yangi yillari.",
+    "note": "Saka taqvimi Hindistonning rasmiy fuqarolik taqvimi: 1 Chaitra 22-martga (kabisa yillarda 21-martga) toʻgʻri keladi va yil Grigorian yilidan 78 yil orqada. Bengal yangi yili (Pohela Boishakh) Hindistonda qoʻllaniladigan qoidaga amal qiladi; Bangladesh uni har yili 14-aprelda nishonlaydi. Tamil yangi yili (Puthandu) Quyoshning yulduzli Hamal burjiga kirishiga amal qiladi.",
+    "ev": {
+      "sakaNewYear": "Saka yangi yili (1 Chaitra)",
+      "bengaliNewYear": "Pohela Boishakh (Bengal yangi yili)",
+      "tamilNewYear": "Puthandu (Tamil yangi yili)"
+    },
+    "month": [
+      "Chaitra",
+      "Vaishakha",
+      "Jyeshtha",
+      "Ashadha",
+      "Shravana",
+      "Bhadra",
+      "Ashwin",
+      "Kartika",
+      "Agrahayana",
+      "Pausha",
+      "Magha",
+      "Phalguna"
+    ],
+    "fmt": "{d} {m} {y}"
+  },
+  "kk": {
+    "name": "Үндістан ұлттық күнтізбесі",
+    "desc": "Үндістанның ресми Сака күнтізбесіндегі күн, Сака жаңа жылы және бенгал мен тамил жаңа жылдары.",
+    "note": "Сака күнтізбесі — Үндістанның ресми азаматтық күнтізбесі: 1 Чайтра 22 наурызға (кібісе жылдары 21 наурызға) түседі, жыл Григориан жылынан 78 жыл артта. Бенгал жаңа жылы (Похела Бойшакх) Үндістанда қолданылатын ережеге сай; Бангладеш оны жыл сайын 14 сәуірде тойлайды. Тамил жаңа жылы (Путханду) Күннің жұлдыздық Тоқты шоқжұлдызына кіруіне сай.",
+    "ev": {
+      "sakaNewYear": "Сака жаңа жылы (1 Чайтра)",
+      "bengaliNewYear": "Похела Бойшакх (Бенгал жаңа жылы)",
+      "tamilNewYear": "Путханду (Тамил жаңа жылы)"
+    },
+    "month": [
+      "Чайтра",
+      "Вайшакха",
+      "Джьештха",
+      "Ашадха",
+      "Шравана",
+      "Бхадра",
+      "Ашвин",
+      "Картика",
+      "Аграхаяна",
+      "Пауша",
+      "Магха",
+      "Пхалгуна"
+    ],
+    "fmt": "{d} {m} {y}"
   }
 }

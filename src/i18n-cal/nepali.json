@@ -538,5 +538,59 @@
    "Chaitra"
   ],
   "fmt": "{d} {m} {y} BS"
+ },
+ "uz": {
+  "name": "Nepal taqvimi",
+  "desc": "Nepalning rasmiy taqvimi Bikram Sambatdagi (BS) sana, Nepal yangi yili va unga bogʻliq rasmiy kunlar bilan.",
+  "note": "Bikram Sambat quyosh taqvimi; oy uzunliklari (29–32 kun) Nepal panchang qoʻmitasi har yili eʼlon qiladigan taqvimdan olinadi. Rasmiy taqvimlar 2083 BS (2027-yil aprel) gacha eʼlon qilingan; keyingi yillar keng tarqalgan taxminiy jadvaldan foydalanadi va rasmiy taqvim chiqqach bir kunga siljishi mumkin. Oy bayramlari (Dashain, Tihar…) hind taqvimida.",
+  "ev": {
+   "newYear": "Nepal yangi yili (1 Baisakh)",
+   "republicDay": "Respublika kuni (Nepal)",
+   "constitutionDay": "Konstitutsiya kuni (Nepal)",
+   "maghe": "Maghe Sankranti",
+   "democracyDay": "Demokratiya kuni (Nepal)"
+  },
+  "month": [
+   "Baisakh",
+   "Jestha",
+   "Asar",
+   "Shrawan",
+   "Bhadra",
+   "Asoj",
+   "Kartik",
+   "Mangsir",
+   "Poush",
+   "Magh",
+   "Falgun",
+   "Chaitra"
+  ],
+  "fmt": "{d} {m} {y} BS"
+ },
+ "kk": {
+  "name": "Непал күнтізбесі",
+  "desc": "Непалдың ресми күнтізбесі Бикрам Самбаттағы (BS) күн, Непал жаңа жылы және оған байланысты ресми күндермен.",
+  "note": "Бикрам Самбат — күн күнтізбесі; ай ұзақтығы (29–32 күн) Непалдың панчанг комитеті жыл сайын жариялайтын күнтізбеден алынады. Ресми күнтізбелер 2083 BS (2027 жылғы сәуір) дейін жарияланған; кейінгі жылдар кең тараған болжамды кестені қолданады және ресми күнтізбе шыққанда бір күнге жылжуы мүмкін. Ай мерекелері (Дашайн, Тихар…) үнді күнтізбесінде.",
+  "ev": {
+   "newYear": "Непал жаңа жылы (1 Байсакх)",
+   "republicDay": "Республика күні (Непал)",
+   "constitutionDay": "Конституция күні (Непал)",
+   "maghe": "Магхе Санкранти",
+   "democracyDay": "Демократия күні (Непал)"
+  },
+  "month": [
+   "Байсакх",
+   "Джештха",
+   "Асар",
+   "Шраван",
+   "Бхадра",
+   "Асодж",
+   "Картик",
+   "Мангсир",
+   "Пауш",
+   "Магх",
+   "Фалгун",
+   "Чайтра"
+  ],
+  "fmt": "{d} {m} {y} BS"
  }
 }

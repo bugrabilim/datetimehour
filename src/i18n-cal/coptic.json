@@ -318,5 +318,37 @@
     },
     "month": ["Thout", "Paopi", "Hathor", "Koiak", "Tobi", "Meshir", "Paremhat", "Parmouti", "Pashons", "Paoni", "Epip", "Mesori", "Nasie"],
     "fmt": "{d} {m} {y}"
+  },
+  "uz": {
+    "name": "Qibtiy taqvim",
+    "desc": "Qibtiy sana va Qibtiy pravoslav cherkovi bayramlari: Nayruz, Rojdestvo, Epifaniya va Pasxa.",
+    "note": "Qibtiy yillar Shahidlar erasidan (milodiy 284) sanaladi; oylar Efiopiya taqvimidagi kunlarda boshlanadi va yil 11-sentabrda (Grigorian kabisa yilidan oldingi yilda 12-sentabrda) boshlanadi. Rojdestvo 29 Koiakda, kabisa yilidan keyingi yilda 28 Koiakda nishonlanadi, shuning uchun u doim 7-yanvarga toʻgʻri keladi; Pasxa pravoslav hisobiga amal qiladi.",
+    "ev": {
+      "christmas": "Qibtiy Rojdestvo",
+      "epiphany": "Qibtiy Epifaniya",
+      "greatLent": "Buyuk roʻza boshlanishi",
+      "palmSunday": "Palma yakshanbasi",
+      "goodFriday": "Muqaddas juma",
+      "easter": "Qibtiy Pasxa",
+      "nayrouz": "Nayruz (Qibtiy yangi yili)"
+    },
+    "month": ["Tut", "Babeh", "Hatur", "Koiak", "Tuba", "Amshir", "Baramhat", "Baramuda", "Bashans", "Baʼuna", "Abib", "Misra", "Nasie"],
+    "fmt": "{d} {m} {y}"
+  },
+  "kk": {
+    "name": "Копт күнтізбесі",
+    "desc": "Копт күні және Копт православие шіркеуінің мерекелері: Найруз, Рождество, Эпифания және Пасха.",
+    "note": "Копт жылдары Шейіттер дәуірінен (біздің заманымыздың 284 жылы) саналады; айлар Эфиопия күнтізбесіндегі күндерде басталады, жыл 11 қыркүйекте (Григориан кібісе жылының алдындағы жылы 12 қыркүйекте) басталады. Рождество 29 Кояхта, кібісе жылдан кейінгі жылы 28 Кояхта тойланады, сондықтан әрдайым 7 қаңтарға түседі; Пасха православиелік есепке сай.",
+    "ev": {
+      "christmas": "Копт Рождествосы",
+      "epiphany": "Копт Эпифаниясы",
+      "greatLent": "Ұлы оразаның басталуы",
+      "palmSunday": "Пальма жексенбісі",
+      "goodFriday": "Қасиетті жұма",
+      "easter": "Копт Пасхасы",
+      "nayrouz": "Найруз (Копт жаңа жылы)"
+    },
+    "month": ["Тут", "Бабе", "Хатур", "Кояк", "Туба", "Амшир", "Барамхат", "Барамуда", "Башанс", "Бауна", "Абиб", "Мисра", "Наси"],
+    "fmt": "{d} {m} {y}"
   }
 }

@@ -718,5 +718,77 @@
    "Gatha"
   ],
   "fmt": "{d} {m} {y} YZ"
+ },
+ "uz": {
+  "name": "Zardushtiy taqvim",
+  "desc": "Koʻpchilik parsilar foydalanadigan Shahanshohiy taqvimdagi sana, Navroʻz, Xurdod Sol, Muktad va oltita Gahambar bilan.",
+  "note": "Shahanshohiy taqvimda 30 kunlik oʻn ikki oy va besh Gato kuni bor; kabisa kuni boʻlmagani uchun Yangi yil har toʻrt yilda bir kun orqaga suriladi. Qadimiy Yangi yil Shahanshohiydan 30 kun oldin keladi. Erondagi koʻpchilik zardushtiylar Fasli (Bostoniy) taqvimidan foydalanadi va Yangi yilni 21-martda nishonlaydi. Yillar Yazdigard erasidan (YZ) sanaladi.",
+  "ev": {
+   "navroz": "Navroʻz (Parsi yangi yili)",
+   "khordadSal": "Xurdod Sol (Zardushtning tugʻilgan kuni)",
+   "farvardegan": "Farvardagon (Fravashilar — ajdodlar kuni)",
+   "maidyozarem": "Maidyozarem Gahambar (bahor oʻrtasi)",
+   "maidyoshahem": "Maidyoshahem Gahambar (yoz oʻrtasi)",
+   "paitishahem": "Paitishahem Gahambar (hosil)",
+   "ayathrem": "Ayathrem Gahambar (podalar qaytishi)",
+   "zarthostNoDiso": "Zarthost no Diso (Zardushtning vafoti yilligi)",
+   "maidyarem": "Maidyarem Gahambar (qish oʻrtasi)",
+   "muktad": "Muktad (marhumlar ruhini yodlash, 10 kun)",
+   "hamaspathmaedem": "Hamaspathmaedem Gahambar (Gato kunlari)",
+   "kadmiNavroz": "Qadimiy Yangi yil (Navroʻz)",
+   "jamshediNavroz": "Jamshidiy Navroʻz (Fasli yangi yili)"
+  },
+  "month": [
+   "Farvardin",
+   "Ardibehesht",
+   "Xordod",
+   "Tir",
+   "Amardod",
+   "Shahrevar",
+   "Mehr",
+   "Obon",
+   "Ozar",
+   "Dey",
+   "Bahman",
+   "Aspandarmad",
+   "Gato"
+  ],
+  "fmt": "{d} {m} {y} YZ"
+ },
+ "kk": {
+  "name": "Зороастр күнтізбесі",
+  "desc": "Парсылардың көбі қолданатын Шаханшахи күнтізбесіндегі күн, Навруз, Хордад Сал, Муктад және алты Гахамбармен.",
+  "note": "Шаханшахи күнтізбесінде 30 күндік он екі ай және бес Гатха күні бар; кібісе күні болмағандықтан Жаңа жыл әр төрт жыл сайын бір күн кейін жылжиды. Кадми Жаңа жылы Шаханшахиден 30 күн бұрын келеді. Ирандағы зороастрлықтардың көбі Фасли (Бастани) күнтізбесін қолданады және Жаңа жылды 21 наурызда тойлайды. Жылдар Йездигерд дәуірінен (YZ) саналады.",
+  "ev": {
+   "navroz": "Навруз (Парсы жаңа жылы)",
+   "khordadSal": "Хордад Сал (Заратуштраның туған күні)",
+   "farvardegan": "Фарвардеган (Фраваши — ата-бабалар күні)",
+   "maidyozarem": "Майдьозарем Гахамбар (көктем ортасы)",
+   "maidyoshahem": "Майдьошахем Гахамбар (жаз ортасы)",
+   "paitishahem": "Пайтишахем Гахамбар (егін)",
+   "ayathrem": "Аятрем Гахамбар (малдың қайтуы)",
+   "zarthostNoDiso": "Зартхост но Дисо (Заратуштраның қайтыс болған күні)",
+   "maidyarem": "Майдьярем Гахамбар (қыс ортасы)",
+   "muktad": "Муктад (марқұмдардың рухын еске алу, 10 күн)",
+   "hamaspathmaedem": "Хамаспатмаэдем Гахамбар (Гатха күндері)",
+   "kadmiNavroz": "Кадми Жаңа жылы (Навруз)",
+   "jamshediNavroz": "Джамшеди Навруз (Фасли жаңа жылы)"
+  },
+  "month": [
+   "Фравардин",
+   "Ардибехешт",
+   "Хордад",
+   "Тир",
+   "Амардад",
+   "Шехревар",
+   "Мехер",
+   "Аван",
+   "Адар",
+   "Дэ",
+   "Бахман",
+   "Аспандармад",
+   "Гатха"
+  ],
+  "fmt": "{d} {m} {y} YZ"
  }
 }
