@@ -412,7 +412,7 @@
     <string name="kaaba_description">मक्का में काबा और मस्जिद अल-हराम का आधिकारिक सीधा प्रसारण देखें, मक्का का समय जानें और इस हफ़्ते का जुमे का ख़ुत्बा उसके मूल स्रोत पर पढ़ें।</string>
     <string name="kaaba_h1">काबा लाइव</string>
     <string name="kaaba_lead">मक्का की मस्जिद अल-हराम से आधिकारिक सीधा प्रसारण, मक्का का समय और इस हफ़्ते का जुमे का ख़ुत्बा कहाँ पढ़ें।</string>
-    <string name="kaaba_search">काबा लाइव मक्का लाइव मस्जिद अल हराम सीधा प्रसारण जुमे का ख़ुत्बा kaaba live makkah live</string>
+    <string name="kaaba_search">काबा लाइव मक्का लाइव मस्जिद अल हराम सीधा प्रसारण जुमे का ख़ुत्बा kaaba live makkah live मदीना लाइव मस्जिद नबवी</string>
     <string name="kaaba_liveHeading">मस्जिद अल-हराम से सीधा</string>
     <string name="kaaba_blocked">सीधा प्रसारण YouTube (youtube-nocookie.com) से लोड होता है; तब आपका IP पता YouTube तक पहुँचता है।</string>
     <string name="kaaba_show">सीधा प्रसारण दिखाएँ</string>
@@ -426,6 +426,11 @@
     <string name="kaaba_khutbaOther">दूसरी भाषाएँ</string>
     <string name="kaaba_khutbaArchive">ख़ुत्बों का संग्रह (तुर्की)</string>
     <string name="kaaba_meccaKhutba">जुमे के दिन मस्जिद अल-हराम का ख़ुत्बा और जुमे की नमाज़ ऊपर के सीधे प्रसारण में दिखते हैं; ख़ुत्बा अरबी में होता है।</string>
+    <string name="kaaba_pick">प्रसारण</string>
+    <string name="kaaba_mecca">मक्का · मस्जिद अल-हराम</string>
+    <string name="kaaba_medina">मदीना · मस्जिद-ए-नबवी</string>
+    <string name="kaaba_liveHeadingMedina">मस्जिद-ए-नबवी से सीधा प्रसारण</string>
+    <string name="kaaba_sourceMedina">प्रसारण: सऊदी प्रसारण प्राधिकरण का सऊदी सुन्नत टीवी, YouTube पर। वीडियो YouTube से सीधे आपके ब्राउज़र में आता है, हमारे सर्वर से नहीं गुज़रता।</string>
     <string name="weather_h1">मौसम</string>
     <string name="weather_now">अभी</string>
     <string name="weather_feelsLike">महसूस होता है</string>

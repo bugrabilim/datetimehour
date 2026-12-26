@@ -412,7 +412,7 @@
     <string name="kaaba_description">Məkkədəki Kəbə və Məscidül-Haramdan rəsmi canlı yayımı izləyin, Məkkədə saatı görün, bu həftənin cümə xütbəsini mənbəyində oxuyun.</string>
     <string name="kaaba_h1">Kəbə canlı</string>
     <string name="kaaba_lead">Məkkədəki Məscidül-Haramdan rəsmi canlı yayım, Məkkədə saat və bu həftənin cümə xütbəsini harada oxuyacağınız.</string>
-    <string name="kaaba_search">kəbə canlı kabe canlı yayım məkkə canlı məscidül-haram canlı izlə cümə xütbəsi diyanət xütbə</string>
+    <string name="kaaba_search">kəbə canlı kabe canlı yayım məkkə canlı məscidül-haram canlı izlə cümə xütbəsi diyanət xütbə mədinə canlı məscidün-nəbəvi canlı</string>
     <string name="kaaba_liveHeading">Məscidül-Haramdan canlı</string>
     <string name="kaaba_blocked">Canlı yayım YouTube-dan (youtube-nocookie.com) yüklənir; bu zaman IP ünvanınız YouTube-a çatır.</string>
     <string name="kaaba_show">Canlı yayımı göstər</string>
@@ -426,6 +426,11 @@
     <string name="kaaba_khutbaOther">Digər dillər</string>
     <string name="kaaba_khutbaArchive">Xütbə arxivi (türkcə)</string>
     <string name="kaaba_meccaKhutba">Cümə günləri Məscidül-Haramdakı xütbə və cümə namazı yuxarıdakı canlı yayımda izlənilir; xütbə ərəbcədir.</string>
+    <string name="kaaba_pick">Yayım</string>
+    <string name="kaaba_mecca">Məkkə · Məscidül-Həram</string>
+    <string name="kaaba_medina">Mədinə · Məscidün-Nəbəvi</string>
+    <string name="kaaba_liveHeadingMedina">Məscidün-Nəbəvidən canlı</string>
+    <string name="kaaba_sourceMedina">Yayım: Səudiyyə Ərəbistanı Yayım Qurumunun Sünnə kanalı (Saudi Sunnah TV), YouTube-da. Görüntü YouTube-dan birbaşa brauzerinizə gəlir, serverimizdən keçmir.</string>
     <string name="weather_h1">Hava</string>
     <string name="weather_now">İndi</string>
     <string name="weather_feelsLike">Hiss olunan</string>

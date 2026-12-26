@@ -82,7 +82,7 @@ enum AllPrefs {
                  words: ["dua.title", "esma.title", "hadith.title"]),
         AllEntry(id: "guide", titleKey: "guide.title", icon: "figure.mind.and.body", cat: .faith, feature: .prayer, route: .guide),
         AllEntry(id: "kaaba", titleKey: "kaaba.h1", icon: "play.rectangle", cat: .faith, feature: .prayer, route: .kaaba,
-                 words: ["kaaba.friday"]),
+                 words: ["kaaba.fridayHeading", "kaaba.liveHeading", "kaaba.medina", "kaaba.liveHeadingMedina"]),
         AllEntry(id: "zakat", titleKey: "zakat.title", icon: "percent", cat: .faith, feature: .prayer, route: .zakat),
     ]
 

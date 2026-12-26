@@ -2428,7 +2428,7 @@
     "description": "Watch the official live stream from the Kaaba and Masjid al-Haram in Mecca, see the time in Mecca and read this week's Friday sermon at its source.",
     "h1": "Kaaba live",
     "lead": "The official live stream from Masjid al-Haram in Mecca, the time in Mecca and where to read this week's Friday sermon.",
-    "search": "kaaba live mecca live makkah live masjid al haram live stream friday sermon khutbah this week diyanet",
+    "search": "kaaba live mecca live makkah live masjid al haram live stream friday sermon khutbah this week diyanet medina live madinah live masjid nabawi live stream prophet's mosque live",
     "liveHeading": "Live from Masjid al-Haram",
     "blocked": "The live stream loads from YouTube (youtube-nocookie.com); your IP address then reaches YouTube.",
     "show": "Show the live stream",
@@ -2455,7 +2455,12 @@
         "q": "Where can I read this week's Friday sermon?",
         "a": "Türkiye's Presidency of Religious Affairs (Diyanet) publishes the sermon read in mosques in Türkiye on its own site in Turkish, English and Arabic; the links are on this page. The Friday sermon in Mecca is in Arabic and is shown on the live stream."
       }
-    ]
+    ],
+    "pick": "Stream",
+    "mecca": "Mecca · Masjid al-Haram",
+    "medina": "Medina · Al-Masjid an-Nabawi",
+    "liveHeadingMedina": "Live from Al-Masjid an-Nabawi",
+    "sourceMedina": "Stream: Saudi Sunnah TV of the Saudi Broadcasting Authority, on YouTube. The video comes straight from YouTube to your browser, not through our server."
   },
   "bridge": {
     "title": "Long weekend planner for Turkey: leave days vs days off | Saat Tarih",

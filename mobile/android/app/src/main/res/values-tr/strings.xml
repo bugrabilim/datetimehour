@@ -412,7 +412,7 @@
     <string name="kaaba_description">Mekke\'deki Kâbe ve Mescid-i Haram\'dan resmî canlı yayını izleyin, Mekke\'deki saati görün, bu haftanın Cuma hutbesini kaynağında okuyun.</string>
     <string name="kaaba_h1">Kâbe canlı</string>
     <string name="kaaba_lead">Mekke\'deki Mescid-i Haram\'dan resmî canlı yayın, Mekke\'de saat ve bu haftanın Cuma hutbesini nerede okuyacağınız.</string>
-    <string name="kaaba_search">kabe canlı kâbe canlı yayın mekke canlı mescid-i haram canlı izle cuma hutbesi bu haftanın hutbesi diyanet hutbe</string>
+    <string name="kaaba_search">kabe canlı kâbe canlı yayın mekke canlı mescid-i haram canlı izle cuma hutbesi bu haftanın hutbesi diyanet hutbe medine canlı mescid-i nebevi canlı medine canlı yayın ravza canlı</string>
     <string name="kaaba_liveHeading">Mescid-i Haram\'dan canlı</string>
     <string name="kaaba_blocked">Canlı yayın YouTube\'dan (youtube-nocookie.com) yüklenir; bu sırada IP adresiniz YouTube\'a ulaşır.</string>
     <string name="kaaba_show">Canlı yayını göster</string>
@@ -426,6 +426,11 @@
     <string name="kaaba_khutbaOther">Diğer diller</string>
     <string name="kaaba_khutbaArchive">Hutbe arşivi</string>
     <string name="kaaba_meccaKhutba">Cuma günleri Mescid-i Haram\'daki hutbe ve Cuma namazı yukarıdaki canlı yayında izlenir; hutbe Arapçadır.</string>
+    <string name="kaaba_pick">Yayın</string>
+    <string name="kaaba_mecca">Mekke · Mescid-i Haram</string>
+    <string name="kaaba_medina">Medine · Mescid-i Nebevî</string>
+    <string name="kaaba_liveHeadingMedina">Mescid-i Nebevî\'den canlı</string>
+    <string name="kaaba_sourceMedina">Yayın: Suudi Arabistan Yayın Kurumu\'nun Sünnet kanalı (Saudi Sunnah TV), YouTube\'da. Görüntü YouTube\'dan doğrudan tarayıcınıza gelir, sunucumuzdan geçmez.</string>
     <string name="weather_h1">Hava durumu</string>
     <string name="weather_now">Şimdi</string>
     <string name="weather_feelsLike">Hissedilen</string>

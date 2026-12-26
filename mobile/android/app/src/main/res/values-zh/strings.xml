@@ -412,7 +412,7 @@
     <string name="kaaba_description">观看麦加克尔白和禁寺的官方直播，查看麦加时间，并在原始来源阅读本周聚礼（主麻）演讲。</string>
     <string name="kaaba_h1">克尔白直播</string>
     <string name="kaaba_lead">麦加禁寺的官方直播、麦加时间，以及本周聚礼演讲的阅读来源。</string>
-    <string name="kaaba_search">克尔白直播 天房直播 麦加直播 禁寺直播 主麻演讲 聚礼 呼图白 kaaba live</string>
+    <string name="kaaba_search">克尔白直播 天房直播 麦加直播 禁寺直播 主麻演讲 聚礼 呼图白 kaaba live 麦地那 直播 先知寺</string>
     <string name="kaaba_liveHeading">禁寺现场直播</string>
     <string name="kaaba_blocked">直播从 YouTube（youtube-nocookie.com）加载，此时您的 IP 地址会传到 YouTube。</string>
     <string name="kaaba_show">显示直播</string>
@@ -426,6 +426,11 @@
     <string name="kaaba_khutbaOther">其他语言</string>
     <string name="kaaba_khutbaArchive">演讲存档（土耳其语）</string>
     <string name="kaaba_meccaKhutba">每逢星期五，禁寺的演讲和聚礼在上方直播中播出；演讲用阿拉伯语。</string>
+    <string name="kaaba_pick">直播</string>
+    <string name="kaaba_mecca">麦加 · 禁寺</string>
+    <string name="kaaba_medina">麦地那 · 先知寺</string>
+    <string name="kaaba_liveHeadingMedina">先知寺直播</string>
+    <string name="kaaba_sourceMedina">直播：沙特广播局旗下的沙特圣训电视台（YouTube）。视频直接从YouTube传到你的浏览器，不经过我们的服务器。</string>
     <string name="weather_h1">天气</string>
     <string name="weather_now">现在</string>
     <string name="weather_feelsLike">体感</string>

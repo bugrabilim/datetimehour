@@ -2494,7 +2494,7 @@
     "description": "Panoorin ang opisyal na live stream mula sa Kaaba at Masjid al-Haram, tingnan ang oras sa Mecca at basahin ang sermon sa Biyernes sa pinagmulan nito.",
     "h1": "Kaaba live",
     "lead": "Ang opisyal na live stream mula sa Masjid al-Haram sa Mecca, ang oras sa Mecca at kung saan babasahin ang sermon sa Biyernes ngayong linggo.",
-    "search": "kaaba live mecca live masjid al haram live stream sermon sa biyernes khutbah jumu'ah diyanet",
+    "search": "kaaba live mecca live masjid al haram live stream sermon sa biyernes khutbah jumu'ah diyanet medina live masjid nabawi",
     "liveHeading": "Live mula sa Masjid al-Haram",
     "blocked": "Ang live stream ay nilo-load mula sa YouTube (youtube-nocookie.com); umaabot noon sa YouTube ang iyong IP address.",
     "show": "Ipakita ang live stream",
@@ -2521,7 +2521,12 @@
         "q": "Saan ko mababasa ang sermon sa Biyernes ngayong linggo?",
         "a": "Inilalathala ng Panguluhan ng mga Gawaing Panrelihiyon ng Türkiye (Diyanet) sa sarili nitong site ang sermong binabasa sa mga moske sa Türkiye, sa Turkish, Ingles at Arabic; nasa pahinang ito ang mga link. Nasa Arabic ang sermon sa Biyernes sa Mecca at ipinapakita ito sa live stream."
       }
-    ]
+    ],
+    "pick": "Live",
+    "mecca": "Mecca · Masjid al-Haram",
+    "medina": "Medina · Masjid an-Nabawi",
+    "liveHeadingMedina": "Live mula sa Masjid an-Nabawi",
+    "sourceMedina": "Live: Saudi Sunnah TV ng Saudi Broadcasting Authority, sa YouTube. Diretso mula sa YouTube papunta sa browser mo ang video, hindi dumadaan sa aming server."
   },
   "bridge": {
     "title": "Planner ng mahabang weekend sa Türkiye: leave at pahinga | Saat Tarih",

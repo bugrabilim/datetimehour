@@ -2428,7 +2428,7 @@
     "description": "Mekke'deki Kâbe ve Mescid-i Haram'dan resmî canlı yayını izleyin, Mekke'deki saati görün, bu haftanın Cuma hutbesini kaynağında okuyun.",
     "h1": "Kâbe canlı",
     "lead": "Mekke'deki Mescid-i Haram'dan resmî canlı yayın, Mekke'de saat ve bu haftanın Cuma hutbesini nerede okuyacağınız.",
-    "search": "kabe canlı kâbe canlı yayın mekke canlı mescid-i haram canlı izle cuma hutbesi bu haftanın hutbesi diyanet hutbe",
+    "search": "kabe canlı kâbe canlı yayın mekke canlı mescid-i haram canlı izle cuma hutbesi bu haftanın hutbesi diyanet hutbe medine canlı mescid-i nebevi canlı medine canlı yayın ravza canlı",
     "liveHeading": "Mescid-i Haram'dan canlı",
     "blocked": "Canlı yayın YouTube'dan (youtube-nocookie.com) yüklenir; bu sırada IP adresiniz YouTube'a ulaşır.",
     "show": "Canlı yayını göster",
@@ -2455,7 +2455,12 @@
         "q": "Bu haftanın Cuma hutbesini nerede okurum?",
         "a": "Diyanet İşleri Başkanlığı, Türkiye'deki camilerde okunan hutbeyi kendi sitesinde Türkçe, İngilizce ve Arapça yayımlar; bağlantılar bu sayfada. Mekke'deki Cuma hutbesi Arapçadır ve canlı yayında izlenir."
       }
-    ]
+    ],
+    "pick": "Yayın",
+    "mecca": "Mekke · Mescid-i Haram",
+    "medina": "Medine · Mescid-i Nebevî",
+    "liveHeadingMedina": "Mescid-i Nebevî'den canlı",
+    "sourceMedina": "Yayın: Suudi Arabistan Yayın Kurumu'nun Sünnet kanalı (Saudi Sunnah TV), YouTube'da. Görüntü YouTube'dan doğrudan tarayıcınıza gelir, sunucumuzdan geçmez."
   },
   "bridge": {
     "title": "Köprü tatil planlayıcı: kaç gün izinle kaç gün tatil? | Saat Tarih",

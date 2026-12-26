@@ -2469,7 +2469,7 @@
     "description": "Regardez le direct officiel depuis la Kaaba et la Grande Mosquée de La Mecque, voyez l'heure à La Mecque et lisez le sermon du vendredi de la semaine à sa source.",
     "h1": "Kaaba en direct",
     "lead": "Le direct officiel depuis la Grande Mosquée de La Mecque (Masjid al-Haram), l'heure à La Mecque et où lire le sermon du vendredi de cette semaine.",
-    "search": "kaaba en direct la mecque direct masjid al haram live sermon du vendredi khoutba diyanet",
+    "search": "kaaba en direct la mecque direct masjid al haram live sermon du vendredi khoutba diyanet médine direct mosquée du prophète direct",
     "liveHeading": "En direct de Masjid al-Haram",
     "blocked": "Le direct est chargé depuis YouTube (youtube-nocookie.com) ; votre adresse IP parvient alors à YouTube.",
     "show": "Afficher le direct",
@@ -2496,7 +2496,12 @@
         "q": "Où lire le sermon du vendredi de cette semaine ?",
         "a": "La Présidence des affaires religieuses de Turquie (Diyanet) publie le sermon lu dans les mosquées de Turquie sur son site, en turc, en anglais et en arabe ; les liens sont sur cette page. Le sermon du vendredi à La Mecque est en arabe et passe dans le direct."
       }
-    ]
+    ],
+    "pick": "Diffusion",
+    "mecca": "La Mecque · Masjid al-Haram",
+    "medina": "Médine · Mosquée du Prophète",
+    "liveHeadingMedina": "En direct de la Mosquée du Prophète",
+    "sourceMedina": "Diffusion : Saudi Sunnah TV de l'Autorité saoudienne de radiodiffusion, sur YouTube. La vidéo arrive directement de YouTube dans votre navigateur, sans passer par notre serveur."
   },
   "bridge": {
     "title": "Ponts en Turquie : jours de congé et jours libres | Saat Tarih",

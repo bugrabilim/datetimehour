@@ -412,7 +412,7 @@
     <string name="kaaba_description">ชมการถ่ายทอดสดอย่างเป็นทางการจากกะอ์บะฮ์และมัสยิดอัลฮะรอมในมักกะฮ์ ดูเวลาในมักกะฮ์ และอ่านคุฏบะฮ์วันศุกร์ของสัปดาห์นี้จากแหล่งที่มา</string>
     <string name="kaaba_h1">กะอ์บะฮ์สด</string>
     <string name="kaaba_lead">การถ่ายทอดสดอย่างเป็นทางการจากมัสยิดอัลฮะรอมในมักกะฮ์ เวลาในมักกะฮ์ และที่อ่านคุฏบะฮ์วันศุกร์ของสัปดาห์นี้</string>
-    <string name="kaaba_search">กะอ์บะฮ์สด ถ่ายทอดสดมักกะฮ์ มัสยิดอัลฮะรอม สด คุฏบะฮ์วันศุกร์ kaaba live</string>
+    <string name="kaaba_search">กะอ์บะฮ์สด ถ่ายทอดสดมักกะฮ์ มัสยิดอัลฮะรอม สด คุฏบะฮ์วันศุกร์ kaaba live มะดีนะฮ์ สด มัสยิดนะบะวี</string>
     <string name="kaaba_liveHeading">สดจากมัสยิดอัลฮะรอม</string>
     <string name="kaaba_blocked">การถ่ายทอดสดโหลดจาก YouTube (youtube-nocookie.com) ขณะนั้นที่อยู่ IP ของคุณจะไปถึง YouTube</string>
     <string name="kaaba_show">แสดงการถ่ายทอดสด</string>
@@ -426,6 +426,11 @@
     <string name="kaaba_khutbaOther">ภาษาอื่น</string>
     <string name="kaaba_khutbaArchive">คลังคุฏบะฮ์ (ภาษาตุรกี)</string>
     <string name="kaaba_meccaKhutba">ทุกวันศุกร์ คุฏบะฮ์และการละหมาดวันศุกร์ที่มัสยิดอัลฮะรอมจะปรากฏในการถ่ายทอดสดด้านบน คุฏบะฮ์เป็นภาษาอาหรับ</string>
+    <string name="kaaba_pick">ถ่ายทอด</string>
+    <string name="kaaba_mecca">มักกะฮ์ · มัสยิดอัลฮะรอม</string>
+    <string name="kaaba_medina">มะดีนะฮ์ · มัสยิดอันนะบะวี</string>
+    <string name="kaaba_liveHeadingMedina">ถ่ายทอดสดจากมัสยิดอันนะบะวี</string>
+    <string name="kaaba_sourceMedina">ถ่ายทอด: ช่อง Saudi Sunnah TV ขององค์การกระจายเสียงซาอุดีอาระเบีย บน YouTube ภาพมาจาก YouTube ถึงเบราว์เซอร์ของคุณโดยตรง ไม่ผ่านเซิร์ฟเวอร์ของเรา</string>
     <string name="weather_h1">สภาพอากาศ</string>
     <string name="weather_now">ตอนนี้</string>
     <string name="weather_feelsLike">รู้สึกเหมือน</string>

@@ -412,7 +412,7 @@
     <string name="kaaba_description">메카의 카바와 마스지드 알하람에서 보내는 공식 생중계를 보고, 메카 시각을 확인하고, 이번 주 금요 설교를 원문 출처에서 읽으세요.</string>
     <string name="kaaba_h1">카바 생중계</string>
     <string name="kaaba_lead">메카 마스지드 알하람의 공식 생중계, 메카 시각, 이번 주 금요 설교를 읽을 수 있는 곳.</string>
-    <string name="kaaba_search">카바 생중계 메카 생중계 마스지드 알하람 라이브 금요 설교 쿠트바 kaaba live</string>
+    <string name="kaaba_search">카바 생중계 메카 생중계 마스지드 알하람 라이브 금요 설교 쿠트바 kaaba live 메디나 라이브 예언자의 모스크</string>
     <string name="kaaba_liveHeading">마스지드 알하람 생중계</string>
     <string name="kaaba_blocked">생중계는 YouTube(youtube-nocookie.com)에서 불러오며, 이때 IP 주소가 YouTube에 전달됩니다.</string>
     <string name="kaaba_show">생중계 보기</string>
@@ -426,6 +426,11 @@
     <string name="kaaba_khutbaOther">다른 언어</string>
     <string name="kaaba_khutbaArchive">설교 보관함(튀르키예어)</string>
     <string name="kaaba_meccaKhutba">금요일에는 마스지드 알하람의 설교와 금요 예배를 위 생중계에서 볼 수 있습니다. 설교는 아랍어입니다.</string>
+    <string name="kaaba_pick">방송</string>
+    <string name="kaaba_mecca">메카 · 마스지드 알하람</string>
+    <string name="kaaba_medina">메디나 · 예언자의 모스크</string>
+    <string name="kaaba_liveHeadingMedina">예언자의 모스크 생중계</string>
+    <string name="kaaba_sourceMedina">방송: 사우디 방송청의 Saudi Sunnah TV, YouTube. 영상은 YouTube에서 브라우저로 바로 전송되며 저희 서버를 거치지 않습니다.</string>
     <string name="weather_h1">날씨</string>
     <string name="weather_now">지금</string>
     <string name="weather_feelsLike">체감</string>

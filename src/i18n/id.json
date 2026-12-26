@@ -2428,7 +2428,7 @@
     "description": "Tonton siaran langsung resmi dari Ka'bah dan Masjidil Haram di Makkah, lihat waktu di Makkah, dan baca khotbah Jumat pekan ini dari sumbernya.",
     "h1": "Ka'bah live",
     "lead": "Siaran langsung resmi dari Masjidil Haram di Makkah, waktu di Makkah, dan tempat membaca khotbah Jumat pekan ini.",
-    "search": "kabah live kakbah live makkah live masjidil haram live streaming khotbah jumat khutbah jumat diyanet",
+    "search": "kabah live kakbah live makkah live masjidil haram live streaming khotbah jumat khutbah jumat diyanet madinah live masjid nabawi live",
     "liveHeading": "Langsung dari Masjidil Haram",
     "blocked": "Siaran langsung dimuat dari YouTube (youtube-nocookie.com); alamat IP Anda pun sampai ke YouTube.",
     "show": "Tampilkan siaran langsung",
@@ -2455,7 +2455,12 @@
         "q": "Di mana saya membaca khotbah Jumat pekan ini?",
         "a": "Direktorat Urusan Agama Turki (Diyanet) menerbitkan khotbah yang dibacakan di masjid-masjid Turki di situsnya dalam bahasa Turki, Inggris, dan Arab; tautannya ada di halaman ini. Khotbah Jumat di Makkah berbahasa Arab dan tampil di siaran langsung."
       }
-    ]
+    ],
+    "pick": "Siaran",
+    "mecca": "Mekah · Masjidil Haram",
+    "medina": "Madinah · Masjid Nabawi",
+    "liveHeadingMedina": "Langsung dari Masjid Nabawi",
+    "sourceMedina": "Siaran: Saudi Sunnah TV milik Otoritas Penyiaran Saudi, di YouTube. Video datang langsung dari YouTube ke peramban Anda, tidak melalui server kami."
   },
   "bridge": {
     "title": "Perencana libur panjang di Turki: cuti vs hari libur | Saat Tarih",

@@ -412,7 +412,7 @@
     <string name="kaaba_description">پخش زندهٔ رسمی کعبه و مسجدالحرام در مکه را تماشا کنید، ساعت مکه را ببینید و خطبهٔ جمعهٔ این هفته را در منبع اصلی آن بخوانید.</string>
     <string name="kaaba_h1">کعبه زنده</string>
     <string name="kaaba_lead">پخش زندهٔ رسمی مسجدالحرام در مکه، ساعت مکه و اینکه خطبهٔ جمعهٔ این هفته را کجا بخوانید.</string>
-    <string name="kaaba_search">کعبه زنده پخش زنده مکه مسجدالحرام زنده خطبه نماز جمعه kaaba live makkah live</string>
+    <string name="kaaba_search">کعبه زنده پخش زنده مکه مسجدالحرام زنده خطبه نماز جمعه kaaba live makkah live مدینه زنده مسجدالنبی پخش زنده</string>
     <string name="kaaba_liveHeading">زنده از مسجدالحرام</string>
     <string name="kaaba_blocked">پخش زنده از یوتیوب (youtube-nocookie.com) بارگیری می‌شود؛ در این هنگام نشانی IP شما به یوتیوب می‌رسد.</string>
     <string name="kaaba_show">نمایش پخش زنده</string>
@@ -426,6 +426,11 @@
     <string name="kaaba_khutbaOther">زبان‌های دیگر</string>
     <string name="kaaba_khutbaArchive">بایگانی خطبه‌ها (ترکی)</string>
     <string name="kaaba_meccaKhutba">روزهای جمعه خطبه و نماز جمعهٔ مسجدالحرام در پخش زندهٔ بالا دیده می‌شود؛ خطبه به عربی است.</string>
+    <string name="kaaba_pick">پخش</string>
+    <string name="kaaba_mecca">مکه · مسجدالحرام</string>
+    <string name="kaaba_medina">مدینه · مسجدالنبی</string>
+    <string name="kaaba_liveHeadingMedina">پخش زنده از مسجدالنبی</string>
+    <string name="kaaba_sourceMedina">پخش: شبکهٔ سنت (Saudi Sunnah TV) سازمان صداوسیمای عربستان، در یوتیوب. تصویر مستقیم از یوتیوب به مرورگر شما می‌رسد و از سرور ما نمی‌گذرد.</string>
     <string name="weather_h1">آب‌وهوا</string>
     <string name="weather_now">اکنون</string>
     <string name="weather_feelsLike">دمای احساسی</string>

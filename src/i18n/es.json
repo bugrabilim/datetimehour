@@ -2508,7 +2508,7 @@
     "description": "Vea la retransmisión oficial en directo desde la Kaaba y la Gran Mezquita de La Meca, consulte la hora en La Meca y lea el sermón del viernes de esta semana en su fuente.",
     "h1": "La Kaaba en directo",
     "lead": "La retransmisión oficial en directo desde la Gran Mezquita de La Meca (Masjid al-Haram), la hora en La Meca y dónde leer el sermón del viernes de esta semana.",
-    "search": "kaaba en directo la meca en vivo masjid al haram directo sermón del viernes jutba diyanet",
+    "search": "kaaba en directo la meca en vivo masjid al haram directo sermón del viernes jutba diyanet medina en vivo mezquita del profeta",
     "liveHeading": "En directo desde Masjid al-Haram",
     "blocked": "La retransmisión se carga desde YouTube (youtube-nocookie.com); su dirección IP llega entonces a YouTube.",
     "show": "Mostrar el directo",
@@ -2535,7 +2535,12 @@
         "q": "¿Dónde leo el sermón del viernes de esta semana?",
         "a": "La Presidencia de Asuntos Religiosos de Turquía (Diyanet) publica en su sitio el sermón que se lee en las mezquitas de Turquía, en turco, inglés y árabe; los enlaces están en esta página. El sermón del viernes en La Meca es en árabe y se ve en el directo."
       }
-    ]
+    ],
+    "pick": "Transmisión",
+    "mecca": "La Meca · Masjid al-Haram",
+    "medina": "Medina · Mezquita del Profeta",
+    "liveHeadingMedina": "En directo desde la Mezquita del Profeta",
+    "sourceMedina": "Transmisión: Saudi Sunnah TV de la Autoridad de Radiodifusión Saudí, en YouTube. El vídeo llega directamente de YouTube a su navegador, sin pasar por nuestro servidor."
   },
   "bridge": {
     "title": "Puentes en Turquía: días de permiso y días libres | Saat Tarih",

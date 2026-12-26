@@ -412,7 +412,7 @@
     <string name="kaaba_description">Tonton siaran langsung resmi dari Ka\'bah dan Masjidil Haram di Makkah, lihat waktu di Makkah, dan baca khotbah Jumat pekan ini dari sumbernya.</string>
     <string name="kaaba_h1">Ka\'bah live</string>
     <string name="kaaba_lead">Siaran langsung resmi dari Masjidil Haram di Makkah, waktu di Makkah, dan tempat membaca khotbah Jumat pekan ini.</string>
-    <string name="kaaba_search">kabah live kakbah live makkah live masjidil haram live streaming khotbah jumat khutbah jumat diyanet</string>
+    <string name="kaaba_search">kabah live kakbah live makkah live masjidil haram live streaming khotbah jumat khutbah jumat diyanet madinah live masjid nabawi live</string>
     <string name="kaaba_liveHeading">Langsung dari Masjidil Haram</string>
     <string name="kaaba_blocked">Siaran langsung dimuat dari YouTube (youtube-nocookie.com); alamat IP Anda pun sampai ke YouTube.</string>
     <string name="kaaba_show">Tampilkan siaran langsung</string>
@@ -426,6 +426,11 @@
     <string name="kaaba_khutbaOther">Bahasa lain</string>
     <string name="kaaba_khutbaArchive">Arsip khotbah (bahasa Turki)</string>
     <string name="kaaba_meccaKhutba">Pada hari Jumat, khotbah dan salat Jumat di Masjidil Haram tampil di siaran langsung di atas; khotbahnya berbahasa Arab.</string>
+    <string name="kaaba_pick">Siaran</string>
+    <string name="kaaba_mecca">Mekah · Masjidil Haram</string>
+    <string name="kaaba_medina">Madinah · Masjid Nabawi</string>
+    <string name="kaaba_liveHeadingMedina">Langsung dari Masjid Nabawi</string>
+    <string name="kaaba_sourceMedina">Siaran: Saudi Sunnah TV milik Otoritas Penyiaran Saudi, di YouTube. Video datang langsung dari YouTube ke peramban Anda, tidak melalui server kami.</string>
     <string name="weather_h1">Cuaca</string>
     <string name="weather_now">Sekarang</string>
     <string name="weather_feelsLike">Terasa seperti</string>

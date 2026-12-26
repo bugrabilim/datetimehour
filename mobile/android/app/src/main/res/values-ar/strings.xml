@@ -412,7 +412,7 @@
     <string name="kaaba_description">شاهد البث المباشر الرسمي من الكعبة والمسجد الحرام في مكة المكرمة، واعرف الوقت في مكة، واقرأ خطبة الجمعة لهذا الأسبوع من مصدرها.</string>
     <string name="kaaba_h1">الكعبة مباشر</string>
     <string name="kaaba_lead">البث المباشر الرسمي من المسجد الحرام في مكة المكرمة، والوقت في مكة، وأين تقرأ خطبة الجمعة لهذا الأسبوع.</string>
-    <string name="kaaba_search">الكعبة مباشر بث مباشر مكة المسجد الحرام مباشر خطبة الجمعة خطبة هذا الأسبوع ديانت kaaba live</string>
+    <string name="kaaba_search">الكعبة مباشر بث مباشر مكة المسجد الحرام مباشر خطبة الجمعة خطبة هذا الأسبوع ديانت kaaba live المدينة مباشر المسجد النبوي بث مباشر قناة السنة</string>
     <string name="kaaba_liveHeading">مباشر من المسجد الحرام</string>
     <string name="kaaba_blocked">يُحمَّل البث المباشر من يوتيوب (youtube-nocookie.com)، فيصل عنوان IP الخاص بك إلى يوتيوب.</string>
     <string name="kaaba_show">اعرض البث المباشر</string>
@@ -426,6 +426,11 @@
     <string name="kaaba_khutbaOther">لغات أخرى</string>
     <string name="kaaba_khutbaArchive">أرشيف الخطب (بالتركية)</string>
     <string name="kaaba_meccaKhutba">في أيام الجمعة تُبث خطبة الجمعة وصلاتها في المسجد الحرام في البث المباشر أعلاه؛ والخطبة بالعربية.</string>
+    <string name="kaaba_pick">البث</string>
+    <string name="kaaba_mecca">مكة · المسجد الحرام</string>
+    <string name="kaaba_medina">المدينة · المسجد النبوي</string>
+    <string name="kaaba_liveHeadingMedina">بث مباشر من المسجد النبوي</string>
+    <string name="kaaba_sourceMedina">البث: قناة السنة النبوية التابعة لهيئة الإذاعة والتلفزيون السعودية، على يوتيوب. تصل الصورة من يوتيوب إلى متصفحك مباشرة، ولا تمر عبر خادمنا.</string>
     <string name="weather_h1">الطقس</string>
     <string name="weather_now">الآن</string>
     <string name="weather_feelsLike">الحرارة المحسوسة</string>

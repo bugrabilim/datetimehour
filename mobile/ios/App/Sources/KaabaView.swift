@@ -26,10 +26,14 @@ enum Kaaba {
     /// Oynatıcı sayfası sitede (betiksiz, dizinlenmez): YouTube kanal adresiyle gömmeyi oynatmadığı için video kimliğiyle gömer;
     /// yayın yeniden başlayıp kimlik değişince uygulama güncellemesi gerekmez (src/data/kaaba.json, site yayınıyla)
     static let player = URL(string: "https://time.bumba.tr/kabe-canli/oynatici/")!
+    /// Medine (26 Aralık 2026, Ramazan rakip analizi #17): aynı kurumun Saudi Sunnah TV kanalı (sitedeki kaaba.json medina)
+    static let channelMedina = "UCROKYPep-UuODNwyipe6JMw"
+    static let youtubeMedina = URL(string: "https://www.youtube.com/channel/\(channelMedina)/live")!
+    static let playerMedina = URL(string: "https://time.bumba.tr/kabe-canli/oynatici-medine/")!
 }
 
 struct KaabaPlayer: UIViewRepresentable {
-    let lang: String
+    let url: URL
     func makeUIView(context: Context) -> WKWebView {
         let c = WKWebViewConfiguration()
         c.allowsInlineMediaPlayback = true
@@ -39,7 +43,7 @@ struct KaabaPlayer: UIViewRepresentable {
         w.isOpaque = false
         w.backgroundColor = .black
         w.scrollView.isScrollEnabled = false
-        w.load(URLRequest(url: Kaaba.player))
+        w.load(URLRequest(url: url))
         return w
     }
     func updateUIView(_ view: WKWebView, context: Context) {}
@@ -47,6 +51,7 @@ struct KaabaPlayer: UIViewRepresentable {
 
 struct KaabaView: View {
     @AppStorage("kaaba.ok") private var ok = false
+    @State private var medina = false
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -55,11 +60,16 @@ struct KaabaView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 VStack(alignment: .leading, spacing: 10) {
-                    SectionTitle(text: L("kaaba.liveHeading"))
+                    SectionTitle(text: L(medina ? "kaaba.liveHeadingMedina" : "kaaba.liveHeading"))
+                    Picker(L("kaaba.pick"), selection: $medina) {
+                        Text(L("kaaba.mecca")).tag(false)
+                        Text(L("kaaba.medina")).tag(true)
+                    }
+                    .pickerStyle(.segmented)
                     ZStack {
                         RoundedRectangle(cornerRadius: 14).fill(ok ? Color.black : Theme.surface2)
                         if ok {
-                            KaabaPlayer(lang: lang).clipShape(RoundedRectangle(cornerRadius: 14))
+                            KaabaPlayer(url: medina ? Kaaba.playerMedina : Kaaba.player).id(medina).clipShape(RoundedRectangle(cornerRadius: 14))
                         } else {
                             VStack(spacing: 10) {
                                 Text(L("kaaba.blocked")).font(.footnote).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
@@ -69,8 +79,8 @@ struct KaabaView: View {
                         }
                     }
                     .aspectRatio(16 / 9, contentMode: .fit)
-                    Text(L("kaaba.source")).font(.footnote).foregroundStyle(Theme.muted)
-                    Button(L("kaaba.ytLink")) { openURL(Kaaba.youtube) }.font(.subheadline.weight(.medium))
+                    Text(L(medina ? "kaaba.sourceMedina" : "kaaba.source")).font(.footnote).foregroundStyle(Theme.muted)
+                    Button(L("kaaba.ytLink")) { openURL(medina ? Kaaba.youtubeMedina : Kaaba.youtube) }.font(.subheadline.weight(.medium))
                     Text(L("kaaba.offline")).font(.footnote).foregroundStyle(Theme.muted)
                 }
                 .card()

@@ -2508,7 +2508,7 @@
     "description": "Assista à transmissão oficial ao vivo da Caaba e da Grande Mesquita de Meca, veja a hora em Meca e leia o sermão de sexta-feira desta semana na fonte.",
     "h1": "Caaba ao vivo",
     "lead": "A transmissão oficial ao vivo da Grande Mesquita de Meca (Masjid al-Haram), a hora em Meca e onde ler o sermão de sexta-feira desta semana.",
-    "search": "caaba ao vivo kaaba ao vivo meca ao vivo masjid al haram transmissão sermão de sexta khutbah diyanet",
+    "search": "caaba ao vivo kaaba ao vivo meca ao vivo masjid al haram transmissão sermão de sexta khutbah diyanet medina ao vivo mesquita do profeta",
     "liveHeading": "Ao vivo de Masjid al-Haram",
     "blocked": "A transmissão é carregada do YouTube (youtube-nocookie.com); seu endereço IP chega então ao YouTube.",
     "show": "Mostrar a transmissão",
@@ -2535,7 +2535,12 @@
         "q": "Onde leio o sermão de sexta-feira desta semana?",
         "a": "A Presidência de Assuntos Religiosos da Turquia (Diyanet) publica no site dela o sermão lido nas mesquitas da Turquia, em turco, inglês e árabe; os links estão nesta página. O sermão de sexta-feira em Meca é em árabe e aparece na transmissão."
       }
-    ]
+    ],
+    "pick": "Transmissão",
+    "mecca": "Meca · Masjid al-Haram",
+    "medina": "Medina · Mesquita do Profeta",
+    "liveHeadingMedina": "Ao vivo da Mesquita do Profeta",
+    "sourceMedina": "Transmissão: Saudi Sunnah TV da Autoridade de Radiodifusão Saudita, no YouTube. O vídeo vem direto do YouTube para o seu navegador, sem passar pelo nosso servidor."
   },
   "bridge": {
     "title": "Feriadões na Turquia: dias de folga por dias de licença | Saat Tarih",

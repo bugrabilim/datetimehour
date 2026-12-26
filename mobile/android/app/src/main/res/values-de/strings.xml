@@ -412,7 +412,7 @@
     <string name="kaaba_description">Sehen Sie den offiziellen Livestream von der Kaaba und der Heiligen Moschee in Mekka, die Uhrzeit in Mekka und die Freitagspredigt dieser Woche an ihrer Quelle.</string>
     <string name="kaaba_h1">Kaaba live</string>
     <string name="kaaba_lead">Der offizielle Livestream aus der Heiligen Moschee (al-Masdschid al-Haram) in Mekka, die Uhrzeit in Mekka und wo Sie die Freitagspredigt dieser Woche lesen.</string>
-    <string name="kaaba_search">kaaba live mekka live heilige moschee livestream masjid al haram freitagspredigt khutba diyanet</string>
+    <string name="kaaba_search">kaaba live mekka live heilige moschee livestream masjid al haram freitagspredigt khutba diyanet medina live prophetenmoschee live</string>
     <string name="kaaba_liveHeading">Live aus der Heiligen Moschee</string>
     <string name="kaaba_blocked">Der Livestream wird von YouTube (youtube-nocookie.com) geladen; dabei erreicht Ihre IP-Adresse YouTube.</string>
     <string name="kaaba_show">Livestream anzeigen</string>
@@ -426,6 +426,11 @@
     <string name="kaaba_khutbaOther">Weitere Sprachen</string>
     <string name="kaaba_khutbaArchive">Predigtarchiv (Türkisch)</string>
     <string name="kaaba_meccaKhutba">Freitags werden Predigt und Freitagsgebet in der Heiligen Moschee im Livestream oben übertragen; die Predigt ist auf Arabisch.</string>
+    <string name="kaaba_pick">Übertragung</string>
+    <string name="kaaba_mecca">Mekka · Masdschid al-Haram</string>
+    <string name="kaaba_medina">Medina · Prophetenmoschee</string>
+    <string name="kaaba_liveHeadingMedina">Live aus der Prophetenmoschee</string>
+    <string name="kaaba_sourceMedina">Übertragung: Saudi Sunnah TV der saudischen Rundfunkbehörde, auf YouTube. Das Video kommt direkt von YouTube in Ihren Browser, nicht über unseren Server.</string>
     <string name="weather_h1">Wetter</string>
     <string name="weather_now">Jetzt</string>
     <string name="weather_feelsLike">Gefühlt</string>

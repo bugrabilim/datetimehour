@@ -412,7 +412,7 @@
     <string name="kaaba_description">Watch the official live stream from the Kaaba and Masjid al-Haram in Mecca, see the time in Mecca and read this week\'s Friday sermon at its source.</string>
     <string name="kaaba_h1">Kaaba live</string>
     <string name="kaaba_lead">The official live stream from Masjid al-Haram in Mecca, the time in Mecca and where to read this week\'s Friday sermon.</string>
-    <string name="kaaba_search">kaaba live mecca live makkah live masjid al haram live stream friday sermon khutbah this week diyanet</string>
+    <string name="kaaba_search">kaaba live mecca live makkah live masjid al haram live stream friday sermon khutbah this week diyanet medina live madinah live masjid nabawi live stream prophet\'s mosque live</string>
     <string name="kaaba_liveHeading">Live from Masjid al-Haram</string>
     <string name="kaaba_blocked">The live stream loads from YouTube (youtube-nocookie.com); your IP address then reaches YouTube.</string>
     <string name="kaaba_show">Show the live stream</string>
@@ -426,6 +426,11 @@
     <string name="kaaba_khutbaOther">Other languages</string>
     <string name="kaaba_khutbaArchive">Sermon archive (Turkish)</string>
     <string name="kaaba_meccaKhutba">On Fridays the sermon and Friday prayer at Masjid al-Haram are shown on the live stream above; the sermon is in Arabic.</string>
+    <string name="kaaba_pick">Stream</string>
+    <string name="kaaba_mecca">Mecca · Masjid al-Haram</string>
+    <string name="kaaba_medina">Medina · Al-Masjid an-Nabawi</string>
+    <string name="kaaba_liveHeadingMedina">Live from Al-Masjid an-Nabawi</string>
+    <string name="kaaba_sourceMedina">Stream: Saudi Sunnah TV of the Saudi Broadcasting Authority, on YouTube. The video comes straight from YouTube to your browser, not through our server.</string>
     <string name="weather_h1">Weather</string>
     <string name="weather_now">Now</string>
     <string name="weather_feelsLike">Feels like</string>

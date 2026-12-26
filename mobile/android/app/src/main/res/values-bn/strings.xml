@@ -412,7 +412,7 @@
     <string name="kaaba_description">মক্কার কাবা ও মসজিদুল হারাম থেকে সরকারি সরাসরি সম্প্রচার দেখুন, মক্কার সময় জানুন এবং এই সপ্তাহের জুমার খুতবা তার মূল উৎসে পড়ুন।</string>
     <string name="kaaba_h1">কাবা লাইভ</string>
     <string name="kaaba_lead">মক্কার মসজিদুল হারাম থেকে সরকারি সরাসরি সম্প্রচার, মক্কার সময় এবং এই সপ্তাহের জুমার খুতবা কোথায় পড়বেন।</string>
-    <string name="kaaba_search">কাবা লাইভ মক্কা লাইভ মসজিদুল হারাম সরাসরি জুমার খুতবা kaaba live makkah live</string>
+    <string name="kaaba_search">কাবা লাইভ মক্কা লাইভ মসজিদুল হারাম সরাসরি জুমার খুতবা kaaba live makkah live মদিনা লাইভ মসজিদে নববী</string>
     <string name="kaaba_liveHeading">মসজিদুল হারাম থেকে সরাসরি</string>
     <string name="kaaba_blocked">সরাসরি সম্প্রচার YouTube (youtube-nocookie.com) থেকে লোড হয়; তখন আপনার IP ঠিকানা YouTube-এ পৌঁছায়।</string>
     <string name="kaaba_show">সরাসরি সম্প্রচার দেখান</string>
@@ -426,6 +426,11 @@
     <string name="kaaba_khutbaOther">অন্য ভাষা</string>
     <string name="kaaba_khutbaArchive">খুতবার সংগ্রহ (তুর্কি)</string>
     <string name="kaaba_meccaKhutba">জুমার দিনে মসজিদুল হারামের খুতবা ও জুমার নামাজ ওপরের সরাসরি সম্প্রচারে দেখা যায়; খুতবা আরবিতে।</string>
+    <string name="kaaba_pick">সম্প্রচার</string>
+    <string name="kaaba_mecca">মক্কা · মসজিদুল হারাম</string>
+    <string name="kaaba_medina">মদিনা · মসজিদে নববী</string>
+    <string name="kaaba_liveHeadingMedina">মসজিদে নববী থেকে সরাসরি</string>
+    <string name="kaaba_sourceMedina">সম্প্রচার: সৌদি সম্প্রচার কর্তৃপক্ষের সৌদি সুন্নাহ টিভি, ইউটিউবে। ভিডিও ইউটিউব থেকে সরাসরি আপনার ব্রাউজারে আসে, আমাদের সার্ভারের মধ্য দিয়ে যায় না।</string>
     <string name="weather_h1">আবহাওয়া</string>
     <string name="weather_now">এখন</string>
     <string name="weather_feelsLike">অনুভূত</string>

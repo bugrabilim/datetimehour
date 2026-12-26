@@ -2980,9 +2980,13 @@ function buildQibla(lang) {
 const KAABA = JSON.parse(fs.readFileSync("src/data/kaaba.json", "utf8"));
 const KAABA_CHANNEL = KAABA.channel;
 const KAABA_EMBED = `https://www.youtube-nocookie.com/embed/${KAABA.video}?rel=0&playsinline=1`;
+/* Medine canlı (26 Aralık 2026, Ramazan rakip analizi #17): aynı kurumun Saudi Sunnah TV kanalı, Kâbe sayfasında seçimle */
+const MEDINA_EMBED = `https://www.youtube-nocookie.com/embed/${KAABA.medina.video}?rel=0&playsinline=1`;
+const playerPage = (embed, title) => `<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><title>${title}</title><link rel="stylesheet" href="/assets/kaaba-player.css"></head><body><iframe src="${embed}" title="${title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></body></html>\n`;
 /* Uygulamaların oynatıcı sayfası (betiksiz, dizinlenmez): uygulamalar bunu açar, video kimliği değişince yeni uygulama sürümü
    gerekmez. YouTube yönlendiren (Referer) ister; sayfa sitenin kendi adresinde olduğu için gider. */
-write("kabe-canli/oynatici/index.html", `<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Kaaba live</title><link rel="stylesheet" href="/assets/kaaba-player.css"></head><body><iframe src="${KAABA_EMBED}" title="Kaaba live" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></body></html>\n`);
+write("kabe-canli/oynatici/index.html", playerPage(KAABA_EMBED, "Kaaba live"));
+write("kabe-canli/oynatici-medine/index.html", playerPage(MEDINA_EMBED, "Madinah live"));
 write("assets/kaaba-player.css", "html,body{margin:0;height:100%;background:#000}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}\n");
 const KHUTBA_BASE = "https://dinhizmetleri.diyanet.gov.tr/kategoriler/yayinlarimiz/hutbeler/";
 const KHUTBA = [
@@ -2996,13 +3000,16 @@ function buildKaaba(lang) {
   const s = t.kaaba;
   const trail = [{ name: t.ui.home, path: ROUTES[lang].home }, { name: s.h1, path: ROUTES[lang].kaaba }];
   const yt = `https://www.youtube.com/channel/${KAABA_CHANNEL}/live`;
-  const hero = `<section class="kb" data-kaaba data-kb-src="${esc(KAABA_EMBED)}" aria-labelledby="kb-h">
-      <h2 id="kb-h">${esc(s.liveHeading)}</h2>
+  const ytMd = `https://www.youtube.com/channel/${KAABA.medina.channel}/live`;
+  const hero = `<section class="kb" data-kaaba data-kb-src="${esc(KAABA_EMBED)}" data-kb-src-medina="${esc(MEDINA_EMBED)}" aria-labelledby="kb-h">
+      <h2 id="kb-h" data-kb-heading data-kb-h-medina="${esc(s.liveHeadingMedina)}">${esc(s.liveHeading)}</h2>
+      <div class="seg kb-pick" role="group" aria-label="${esc(s.pick)}"><button type="button" class="btn btn-sm" data-kb-pick="mecca" aria-pressed="true">${esc(s.mecca)}</button><button type="button" class="btn btn-sm btn-ghost" data-kb-pick="medina" aria-pressed="false">${esc(s.medina)}</button></div>
       <div class="kb-player" data-kb-player>
         <p class="meta consent-ph kb-ph" data-kb-ph>${esc(s.blocked)} <button type="button" class="btn btn-sm" data-consent-allow-ext>${esc(s.show)}</button></p>
       </div>
       <noscript><p class="meta">${esc(t.ui.noscript)} <a href="${yt}" target="_blank" rel="noopener">${esc(s.ytLink)}</a></p></noscript>
-      <p class="meta">${esc(s.source)} <a href="${yt}" target="_blank" rel="noopener">${esc(s.ytLink)}</a></p>
+      <p class="meta" data-kb-for="mecca">${esc(s.source)} <a href="${yt}" target="_blank" rel="noopener">${esc(s.ytLink)}</a></p>
+      <p class="meta" data-kb-for="medina" hidden>${esc(s.sourceMedina)} <a href="${ytMd}" target="_blank" rel="noopener">${esc(s.ytLink)}</a></p>
       <p class="meta">${esc(s.offline)}</p>
       <dl class="qb-facts"><div class="fact"><dt>${esc(s.meccaTime)}</dt><dd data-live="time" data-tz="Asia/Riyadh">--:--</dd></div></dl>
     </section>`;

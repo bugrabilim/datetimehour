@@ -412,7 +412,7 @@
     <string name="kaaba_description">Смотрите официальную прямую трансляцию от Каабы и Запретной мечети в Мекке, узнайте время в Мекке и прочитайте пятничную проповедь этой недели в первоисточнике.</string>
     <string name="kaaba_h1">Кааба онлайн</string>
     <string name="kaaba_lead">Официальная прямая трансляция из Запретной мечети (аль-Масджид аль-Харам) в Мекке, время в Мекке и где прочитать пятничную проповедь этой недели.</string>
-    <string name="kaaba_search">кааба онлайн мекка прямой эфир запретная мечеть трансляция пятничная проповедь хутба diyanet</string>
+    <string name="kaaba_search">кааба онлайн мекка прямой эфир запретная мечеть трансляция пятничная проповедь хутба diyanet медина онлайн мечеть пророка прямой эфир</string>
     <string name="kaaba_liveHeading">Прямой эфир из Запретной мечети</string>
     <string name="kaaba_blocked">Трансляция загружается с YouTube (youtube-nocookie.com); при этом ваш IP-адрес попадает к YouTube.</string>
     <string name="kaaba_show">Показать трансляцию</string>
@@ -426,6 +426,11 @@
     <string name="kaaba_khutbaOther">Другие языки</string>
     <string name="kaaba_khutbaArchive">Архив проповедей (на турецком)</string>
     <string name="kaaba_meccaKhutba">По пятницам проповедь и пятничный намаз в Запретной мечети идут в трансляции выше; проповедь на арабском.</string>
+    <string name="kaaba_pick">Трансляция</string>
+    <string name="kaaba_mecca">Мекка · Масджид аль-Харам</string>
+    <string name="kaaba_medina">Медина · Мечеть Пророка</string>
+    <string name="kaaba_liveHeadingMedina">Прямой эфир из Мечети Пророка</string>
+    <string name="kaaba_sourceMedina">Трансляция: канал Saudi Sunnah TV Управления радиовещания Саудовской Аравии на YouTube. Видео идёт напрямую с YouTube в ваш браузер, не через наш сервер.</string>
     <string name="weather_h1">Погода</string>
     <string name="weather_now">Сейчас</string>
     <string name="weather_feelsLike">Ощущается как</string>

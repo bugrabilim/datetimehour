@@ -47,6 +47,10 @@ import java.time.ZoneId
 object Kaaba {
     const val CHANNEL = "UCos52azQNBgW63_9uDJoPDA"
     const val YOUTUBE = "https://www.youtube.com/channel/$CHANNEL/live"
+    /** Medine (26 Aralık 2026, Ramazan rakip analizi #17): aynı kurumun Saudi Sunnah TV kanalı (sitedeki kaaba.json medina) */
+    const val CHANNEL_MEDINA = "UCROKYPep-UuODNwyipe6JMw"
+    const val YOUTUBE_MEDINA = "https://www.youtube.com/channel/$CHANNEL_MEDINA/live"
+    const val PLAYER_MEDINA = "https://time.bumba.tr/kabe-canli/oynatici-medine/"
     val MECCA: ZoneId = ZoneId.of("Asia/Riyadh")
     private const val BASE = "https://dinhizmetleri.diyanet.gov.tr/kategoriler/yayinlarimiz/hutbeler/"
 
@@ -73,8 +77,8 @@ object Kaaba {
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
-private fun KaabaPlayer(lang: String) {
-    AndroidView(
+private fun KaabaPlayer(url: String) {
+    androidx.compose.runtime.key(url) { AndroidView(
         factory = { ctx ->
             WebView(ctx).apply {
                 setBackgroundColor(AColor.BLACK)
@@ -82,12 +86,12 @@ private fun KaabaPlayer(lang: String) {
                 settings.domStorageEnabled = true
                 settings.mediaPlaybackRequiresUserGesture = true
                 webChromeClient = WebChromeClient()
-                loadUrl(Kaaba.PLAYER)
+                loadUrl(url)
             }
         },
         onRelease = { it.destroy() },
         modifier = Modifier.fillMaxSize(),
-    )
+    ) }
 }
 
 @Composable
@@ -97,6 +101,7 @@ fun KaabaScreen(onBack: () -> Unit) {
     val lang = Strings.lang
     val main = Kaaba.main(lang)
     var ok by remember { mutableStateOf(Kaaba.allowed) }
+    var medina by remember { mutableStateOf(false) }
     val now = rememberNow()
     fun open(url: String) = runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     Column(Modifier.fillMaxSize()) {
@@ -104,17 +109,21 @@ fun KaabaScreen(onBack: () -> Unit) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
             AppCard {
-                SectionTitle(L("kaaba.liveHeading"))
+                SectionTitle(L(if (medina) "kaaba.liveHeadingMedina" else "kaaba.liveHeading"))
+                SoftSegmentedRow(Modifier.fillMaxWidth()) {
+                    SoftSegment(!medina, { medina = false }) { Text(L("kaaba.mecca"), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
+                    SoftSegment(medina, { medina = true }) { Text(L("kaaba.medina"), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
+                }
                 Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(14.dp)).background(if (ok) Color.Black else c.surface2),
                     contentAlignment = Alignment.Center) {
-                    if (ok) KaabaPlayer(lang)
+                    if (ok) KaabaPlayer(if (medina) Kaaba.PLAYER_MEDINA else Kaaba.PLAYER)
                     else Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(L("kaaba.blocked"), color = c.muted, fontSize = 13.sp, textAlign = TextAlign.Center)
                         RoundButton(L("kaaba.show"), prominent = true) { Kaaba.allowed = true; ok = true }
                     }
                 }
-                Text(L("kaaba.source"), color = c.muted, fontSize = 13.sp)
-                Text(L("kaaba.ytLink"), Modifier.clickable { open(Kaaba.YOUTUBE) }, color = c.accent, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                Text(L(if (medina) "kaaba.sourceMedina" else "kaaba.source"), color = c.muted, fontSize = 13.sp)
+                Text(L("kaaba.ytLink"), Modifier.clickable { open(if (medina) Kaaba.YOUTUBE_MEDINA else Kaaba.YOUTUBE) }, color = c.accent, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                 Text(L("kaaba.offline"), color = c.muted, fontSize = 13.sp)
             }
             AppCard {

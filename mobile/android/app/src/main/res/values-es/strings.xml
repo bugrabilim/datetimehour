@@ -412,7 +412,7 @@
     <string name="kaaba_description">Vea la retransmisión oficial en directo desde la Kaaba y la Gran Mezquita de La Meca, consulte la hora en La Meca y lea el sermón del viernes de esta semana en su fuente.</string>
     <string name="kaaba_h1">La Kaaba en directo</string>
     <string name="kaaba_lead">La retransmisión oficial en directo desde la Gran Mezquita de La Meca (Masjid al-Haram), la hora en La Meca y dónde leer el sermón del viernes de esta semana.</string>
-    <string name="kaaba_search">kaaba en directo la meca en vivo masjid al haram directo sermón del viernes jutba diyanet</string>
+    <string name="kaaba_search">kaaba en directo la meca en vivo masjid al haram directo sermón del viernes jutba diyanet medina en vivo mezquita del profeta</string>
     <string name="kaaba_liveHeading">En directo desde Masjid al-Haram</string>
     <string name="kaaba_blocked">La retransmisión se carga desde YouTube (youtube-nocookie.com); su dirección IP llega entonces a YouTube.</string>
     <string name="kaaba_show">Mostrar el directo</string>
@@ -426,6 +426,11 @@
     <string name="kaaba_khutbaOther">Otros idiomas</string>
     <string name="kaaba_khutbaArchive">Archivo de sermones (turco)</string>
     <string name="kaaba_meccaKhutba">Los viernes, el sermón y la oración del viernes en Masjid al-Haram se ven en el directo de arriba; el sermón es en árabe.</string>
+    <string name="kaaba_pick">Transmisión</string>
+    <string name="kaaba_mecca">La Meca · Masjid al-Haram</string>
+    <string name="kaaba_medina">Medina · Mezquita del Profeta</string>
+    <string name="kaaba_liveHeadingMedina">En directo desde la Mezquita del Profeta</string>
+    <string name="kaaba_sourceMedina">Transmisión: Saudi Sunnah TV de la Autoridad de Radiodifusión Saudí, en YouTube. El vídeo llega directamente de YouTube a su navegador, sin pasar por nuestro servidor.</string>
     <string name="weather_h1">El tiempo</string>
     <string name="weather_now">Ahora</string>
     <string name="weather_feelsLike">Sensación térmica</string>

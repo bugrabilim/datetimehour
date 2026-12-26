@@ -2428,7 +2428,7 @@
     "description": "Məkkədəki Kəbə və Məscidül-Haramdan rəsmi canlı yayımı izləyin, Məkkədə saatı görün, bu həftənin cümə xütbəsini mənbəyində oxuyun.",
     "h1": "Kəbə canlı",
     "lead": "Məkkədəki Məscidül-Haramdan rəsmi canlı yayım, Məkkədə saat və bu həftənin cümə xütbəsini harada oxuyacağınız.",
-    "search": "kəbə canlı kabe canlı yayım məkkə canlı məscidül-haram canlı izlə cümə xütbəsi diyanət xütbə",
+    "search": "kəbə canlı kabe canlı yayım məkkə canlı məscidül-haram canlı izlə cümə xütbəsi diyanət xütbə mədinə canlı məscidün-nəbəvi canlı",
     "liveHeading": "Məscidül-Haramdan canlı",
     "blocked": "Canlı yayım YouTube-dan (youtube-nocookie.com) yüklənir; bu zaman IP ünvanınız YouTube-a çatır.",
     "show": "Canlı yayımı göstər",
@@ -2455,7 +2455,12 @@
         "q": "Bu həftənin cümə xütbəsini harada oxuyum?",
         "a": "Türkiyə Diyanət İşləri Başqanlığı Türkiyədəki məscidlərdə oxunan xütbəni öz saytında türk, ingilis və ərəb dillərində dərc edir; keçidlər bu səhifədədir. Məkkədəki cümə xütbəsi ərəbcədir və canlı yayımda izlənilir."
       }
-    ]
+    ],
+    "pick": "Yayım",
+    "mecca": "Məkkə · Məscidül-Həram",
+    "medina": "Mədinə · Məscidün-Nəbəvi",
+    "liveHeadingMedina": "Məscidün-Nəbəvidən canlı",
+    "sourceMedina": "Yayım: Səudiyyə Ərəbistanı Yayım Qurumunun Sünnə kanalı (Saudi Sunnah TV), YouTube-da. Görüntü YouTube-dan birbaşa brauzerinizə gəlir, serverimizdən keçmir."
   },
   "bridge": {
     "title": "Körpü tətili planlayıcısı: məzuniyyət və bayram günləri | Saat Tarih",

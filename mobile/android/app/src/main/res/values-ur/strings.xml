@@ -412,7 +412,7 @@
     <string name="kaaba_description">مکہ میں خانہ کعبہ اور مسجد الحرام سے سرکاری براہِ راست نشریات دیکھیں، مکہ کا وقت جانیں اور اس ہفتے کا خطبۂ جمعہ اس کے اصل ماخذ پر پڑھیں۔</string>
     <string name="kaaba_h1">خانہ کعبہ براہِ راست</string>
     <string name="kaaba_lead">مکہ کی مسجد الحرام سے سرکاری براہِ راست نشریات، مکہ کا وقت اور اس ہفتے کا خطبۂ جمعہ کہاں پڑھیں۔</string>
-    <string name="kaaba_search">خانہ کعبہ لائیو مکہ لائیو مسجد الحرام براہ راست خطبہ جمعہ kaaba live makkah live</string>
+    <string name="kaaba_search">خانہ کعبہ لائیو مکہ لائیو مسجد الحرام براہ راست خطبہ جمعہ kaaba live makkah live مدینہ لائیو مسجد نبوی براہ راست</string>
     <string name="kaaba_liveHeading">مسجد الحرام سے براہِ راست</string>
     <string name="kaaba_blocked">براہِ راست نشریات یوٹیوب (youtube-nocookie.com) سے لوڈ ہوتی ہیں؛ اس دوران آپ کا IP پتہ یوٹیوب تک پہنچتا ہے۔</string>
     <string name="kaaba_show">براہِ راست نشریات دکھائیں</string>
@@ -426,6 +426,11 @@
     <string name="kaaba_khutbaOther">دوسری زبانیں</string>
     <string name="kaaba_khutbaArchive">خطبات کا ذخیرہ (ترکی)</string>
     <string name="kaaba_meccaKhutba">جمعہ کے دن مسجد الحرام کا خطبہ اور نمازِ جمعہ اوپر کی براہِ راست نشریات میں دکھائے جاتے ہیں؛ خطبہ عربی میں ہوتا ہے۔</string>
+    <string name="kaaba_pick">نشریات</string>
+    <string name="kaaba_mecca">مکہ · مسجد الحرام</string>
+    <string name="kaaba_medina">مدینہ · مسجد نبوی</string>
+    <string name="kaaba_liveHeadingMedina">مسجد نبوی سے براہ راست</string>
+    <string name="kaaba_sourceMedina">نشریات: سعودی نشریاتی ادارے کا سنت چینل (Saudi Sunnah TV)، یوٹیوب پر۔ ویڈیو یوٹیوب سے سیدھی آپ کے براؤزر تک آتی ہے، ہمارے سرور سے نہیں گزرتی۔</string>
     <string name="weather_h1">موسمی حال</string>
     <string name="weather_now">ابھی</string>
     <string name="weather_feelsLike">محسوس ہوتا ہے</string>

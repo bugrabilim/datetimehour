@@ -412,7 +412,7 @@
     <string name="kaaba_description">メッカのカアバとマスジド・ハラームからの公式ライブ中継を視聴し、メッカの時刻を確認し、今週の金曜説教を発行元で読めます。</string>
     <string name="kaaba_h1">カアバ ライブ</string>
     <string name="kaaba_lead">メッカのマスジド・ハラームからの公式ライブ中継、メッカの時刻、今週の金曜説教を読める場所。</string>
-    <string name="kaaba_search">カアバ ライブ メッカ 中継 マスジド・ハラーム 生中継 金曜説教 フトバ kaaba live</string>
+    <string name="kaaba_search">カアバ ライブ メッカ 中継 マスジド・ハラーム 生中継 金曜説教 フトバ kaaba live メディナ ライブ 預言者のモスク</string>
     <string name="kaaba_liveHeading">マスジド・ハラームから生中継</string>
     <string name="kaaba_blocked">ライブ中継は YouTube（youtube-nocookie.com）から読み込まれ、その際に IP アドレスが YouTube に届きます。</string>
     <string name="kaaba_show">ライブ中継を表示</string>
@@ -426,6 +426,11 @@
     <string name="kaaba_khutbaOther">ほかの言語</string>
     <string name="kaaba_khutbaArchive">説教アーカイブ（トルコ語）</string>
     <string name="kaaba_meccaKhutba">金曜日には、マスジド・ハラームでの説教と金曜礼拝が上のライブ中継で見られます。説教はアラビア語です。</string>
+    <string name="kaaba_pick">配信</string>
+    <string name="kaaba_mecca">メッカ · マスジド・ハラーム</string>
+    <string name="kaaba_medina">メディナ · 預言者のモスク</string>
+    <string name="kaaba_liveHeadingMedina">預言者のモスクから生中継</string>
+    <string name="kaaba_sourceMedina">配信：サウジアラビア放送局のサウジ・スンナTV（YouTube）。映像はYouTubeから直接ブラウザーに届き、当サイトのサーバーを通りません。</string>
     <string name="weather_h1">天気</string>
     <string name="weather_now">現在</string>
     <string name="weather_feelsLike">体感</string>

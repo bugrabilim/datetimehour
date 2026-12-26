@@ -7,7 +7,26 @@
   var root = doc.querySelector("[data-kaaba]");
   if (!root) return;
   var box = root.querySelector("[data-kb-player]"), ph = root.querySelector("[data-kb-ph]");
-  var src = root.getAttribute("data-kb-src") || "";
+  /* Mekke ya da Medine (26 Aralık 2026): seçim yalnız bu sayfada, kaydedilmez */
+  var SRC = { mecca: root.getAttribute("data-kb-src") || "", medina: root.getAttribute("data-kb-src-medina") || "" };
+  var src = SRC.mecca, pick = "mecca";
+  var heading = root.querySelector("[data-kb-heading]"), h0 = heading ? heading.textContent : "";
+  Array.prototype.forEach.call(root.querySelectorAll("[data-kb-pick]"), function (b) {
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-kb-pick");
+      if (v === pick || !SRC[v]) return;
+      pick = v; src = SRC[v];
+      Array.prototype.forEach.call(root.querySelectorAll("[data-kb-pick]"), function (o) {
+        var on = o.getAttribute("data-kb-pick") === v;
+        o.setAttribute("aria-pressed", on ? "true" : "false");
+        o.classList.toggle("btn-ghost", !on);
+      });
+      Array.prototype.forEach.call(root.querySelectorAll("[data-kb-for]"), function (p) { p.hidden = p.getAttribute("data-kb-for") !== v; });
+      if (heading) heading.textContent = v === "medina" ? heading.getAttribute("data-kb-h-medina") : h0;
+      if (frame) { frame.remove(); frame = null; }
+      show();
+    });
+  });
   var S = window.sth || {}, X = (S.T && S.T.kb) || {};
   var allowed = function () { return !!(window.sthConsent && window.sthConsent.ext()); };
   var frame = null;

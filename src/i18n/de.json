@@ -2455,7 +2455,7 @@
     "description": "Sehen Sie den offiziellen Livestream von der Kaaba und der Heiligen Moschee in Mekka, die Uhrzeit in Mekka und die Freitagspredigt dieser Woche an ihrer Quelle.",
     "h1": "Kaaba live",
     "lead": "Der offizielle Livestream aus der Heiligen Moschee (al-Masdschid al-Haram) in Mekka, die Uhrzeit in Mekka und wo Sie die Freitagspredigt dieser Woche lesen.",
-    "search": "kaaba live mekka live heilige moschee livestream masjid al haram freitagspredigt khutba diyanet",
+    "search": "kaaba live mekka live heilige moschee livestream masjid al haram freitagspredigt khutba diyanet medina live prophetenmoschee live",
     "liveHeading": "Live aus der Heiligen Moschee",
     "blocked": "Der Livestream wird von YouTube (youtube-nocookie.com) geladen; dabei erreicht Ihre IP-Adresse YouTube.",
     "show": "Livestream anzeigen",
@@ -2482,7 +2482,12 @@
         "q": "Wo lese ich die Freitagspredigt dieser Woche?",
         "a": "Das türkische Präsidium für Religionsangelegenheiten (Diyanet) veröffentlicht die Predigt für die Moscheen in der Türkei auf seiner Website auf Türkisch, Englisch und Arabisch; die Links stehen auf dieser Seite. Die Freitagspredigt in Mekka ist auf Arabisch und läuft im Livestream."
       }
-    ]
+    ],
+    "pick": "Übertragung",
+    "mecca": "Mekka · Masdschid al-Haram",
+    "medina": "Medina · Prophetenmoschee",
+    "liveHeadingMedina": "Live aus der Prophetenmoschee",
+    "sourceMedina": "Übertragung: Saudi Sunnah TV der saudischen Rundfunkbehörde, auf YouTube. Das Video kommt direkt von YouTube in Ihren Browser, nicht über unseren Server."
   },
   "bridge": {
     "title": "Brückentage-Planer Türkei: mit wenig Urlaub lange frei | Saat Tarih",
