@@ -271,7 +271,7 @@ private fun WeatherCardsDialog(order: List<String>, on: Set<String>, onOrder: (L
     var sel by remember { mutableStateOf(on) }
     androidx.compose.material3.AlertDialog(
         onDismissRequest = { onOrder(list, sel); onDismiss() },
-        title = { Text(L("weather.cards")) },
+        title = { Text(L("common.more")) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(L("weather.cardsHint"), color = Theme.c.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp))

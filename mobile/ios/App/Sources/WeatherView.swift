@@ -440,7 +440,7 @@ struct WeatherCardsEditor: View {
                 }
             }
             .environment(\.editMode, .constant(.active))
-            .navigationTitle(L("weather.cards"))
+            .navigationTitle(L("common.more"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("common.done")) { dismiss() } } }
         }
