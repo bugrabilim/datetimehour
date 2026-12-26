@@ -176,7 +176,6 @@ struct WeatherView: View {
         case "daily": daily(d)
         case "now": nowCard(d)
         // Resmî uyarılar (2. analiz #112; WeatherKit, kaynak varsa)
-        case "alerts": WeatherAlertsCard(alerts: d.weatherAlerts ?? [])
         case "details": details(d)
         // Hava kalitesi ve polen (2. analiz #111; Open-Meteo)
         case "air": AirCard(place: place)
@@ -355,10 +354,11 @@ struct WeatherView: View {
 enum WeatherCards {
     static let key = "weather.order"
     /// 25 Aralık 2026 sadeleştirmesi (Android ile aynı): etkinlik uygunluğu, meteogram ve model karşılaştırması kalktı;
-    /// saatlik eğri saatlik kartın yerine geçti; kartlar açılıp kapanır (`weather.on`), varsayılan beş kart + uyarılar
-    static let all = ["hourly", "daily", "now", "alerts", "air", "sun", "details", "moon", "report", "live"]
+    /// saatlik eğri saatlik kartın yerine geçti; kartlar açılıp kapanır (`weather.on`), varsayılan beş kart. WeatherKit'in
+    /// resmî uyarı kartı 27 Aralık 2026'da Android ile eşitlemede kalktı (Open-Meteo'da yok)
+    static let all = ["hourly", "daily", "now", "air", "sun", "details", "moon", "report", "live"]
     static let onKey = "weather.on"
-    static let defaultOn = ["hourly", "daily", "now", "alerts", "air", "sun"]
+    static let defaultOn = ["hourly", "daily", "now", "air", "sun"]
 
     /// Bir kezlik (27 Aralık 2026, patronun isteği: saatlik kart 10 günlüğün üstünde olsun): eski kayıtta saatlik kart
     /// kapalıysa ya da aşağıdaysa açılır ve günlük tahminin hemen üstüne alınır

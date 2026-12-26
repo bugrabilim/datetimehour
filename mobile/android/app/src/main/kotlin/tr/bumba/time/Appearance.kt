@@ -406,8 +406,7 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
         // Gece / yatak başı modu (tam ekran saat)
         AppCard {
             SectionTitle(L("night.title"))
-            val ctx = androidx.compose.ui.platform.LocalContext.current
-            for (m in NightMode.choices(remember { hasLightSensor(ctx) })) {
+            for (m in NightMode.CHOICES_MODE) {
                 Row(Modifier.fillMaxWidth().clickable { Prefs.saveNightMode(m) }.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                     RadioButton(Prefs.nightMode == m, { Prefs.saveNightMode(m) }, colors = RadioButtonDefaults.colors(selectedColor = Theme.c.accent))
                     Text(L("night.$m"), color = Theme.c.text, fontSize = 15.sp)

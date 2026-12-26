@@ -218,7 +218,7 @@
     <string name="tools_alarm_ytNote">เมื่อนาฬิกาปลุกดัง วิดีโอนี้จะเล่น หากไม่ปิดภายใน 1 นาที เสียงปลุกจะดังด้วย (รวมถึงกรณีที่เบราว์เซอร์ไม่เล่นวิดีโอเอง) วิดีโอโหลดจาก YouTube จึงต้องอนุญาตกลุ่ม “แผนที่และข้อมูลภายนอก” </string>
     <string name="tools_alarm_ytInvalid">นี่ไม่ใช่ลิงก์ YouTube</string>
     <string name="tools_alarm_ytBlocked">เพลงจาก YouTube โหลดจาก youtube-nocookie.com หากไม่อนุญาต นาฬิกาปลุกจะดังด้วยเสียงของตัวเอง</string>
-    <string name="tools_alarm_spotifyNote">Spotify ไม่เล่นเองในเบราว์เซอร์ คุณใช้ Spotify เป็นเพลงปลุกได้ในแอป Android</string>
+    <string name="tools_alarm_spotifyNote">Spotify ไม่เล่นเองในเบราว์เซอร์</string>
     <string name="tools_alarm_snoozeLabel">เลื่อนปลุก</string>
     <string name="tools_alarm_snoozeMin">%1$s นาที</string>
     <string name="tools_alarm_volume">ระดับเสียง</string>
@@ -4451,5 +4451,7 @@
     <string name="ramadan_travelFail">ไม่สามารถระบุตำแหน่งได้ โปรดเปลี่ยนสถานที่จากตัวเลือกด้านบน</string>
     <string name="weather_nowShort">ตอนนี้</string>
     <string name="weather_lowHigh">ต่ำ:%1$s  สูง:%2$s</string>
+    <string name="alarm_music_noteAll">ช่วง 30 วินาทีของเพลงที่คุณเลือกจะกลายเป็นเสียงปลุก ใช้ได้เฉพาะไฟล์เสียงที่อยู่ในโทรศัพท์ และเพลงจะอยู่ในโทรศัพท์เท่านั้น หากเปิดการบอกเวลาด้วยเสียง เสียงนั้นจะดังแทน</string>
+    <string name="smart_howAll">เซสชันจะทำงานขณะเปิดแอปอยู่ (หน้าจอหรี่ลง) หรือขณะเปิดเสียงช่วยนอน หากออกจากแอป นาฬิกาปลุกจะดังตามเวลาปกติ</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

@@ -218,7 +218,7 @@
     <string name="tools_alarm_ytNote">闹钟响起时会播放此视频；如果您在 1 分钟内没有关闭，闹钟铃声也会响起（浏览器没有自动播放视频时也是如此）。视频从 YouTube 加载，因此需要允许“地图和外部数据”。</string>
     <string name="tools_alarm_ytInvalid">这不是 YouTube 链接。</string>
     <string name="tools_alarm_ytBlocked">YouTube 音乐从 youtube-nocookie.com 加载；未经许可时，闹钟会用自己的铃声响起。</string>
-    <string name="tools_alarm_spotifyNote">Spotify 在浏览器中不会自动播放；您可以在 Android 应用中把 Spotify 用作闹钟音乐。</string>
+    <string name="tools_alarm_spotifyNote">Spotify 在浏览器中不会自动播放。</string>
     <string name="tools_alarm_snoozeLabel">贪睡</string>
     <string name="tools_alarm_snoozeMin">%1$s 分钟</string>
     <string name="tools_alarm_volume">音量</string>
@@ -4451,5 +4451,7 @@
     <string name="ramadan_travelFail">无法获取位置；请用上方的选择器更改地点。</string>
     <string name="weather_nowShort">现在</string>
     <string name="weather_lowHigh">最低:%1$s  最高:%2$s</string>
+    <string name="alarm_music_noteAll">所选歌曲的30秒片段将成为闹钟铃声。只能使用手机中保存的音频文件，歌曲只保留在手机上。如果开启了报时，则播放报时。</string>
+    <string name="smart_howAll">会话在应用打开时（屏幕变暗）或播放助眠声音时持续；如果离开应用，闹钟会在原定时间响起。</string>
     <string name="app_name">时间与日期</string>
 </resources>

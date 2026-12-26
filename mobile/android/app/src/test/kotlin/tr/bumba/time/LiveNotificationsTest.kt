@@ -42,13 +42,17 @@ class LiveNotificationsTest {
     @Test fun weather() {
         val now = System.currentTimeMillis()
         Prefs.saveUnits("metric")
-        Prefs.store.edit().putBoolean(LiveNotifications.WEATHER_KEY, true)
+        Prefs.store.edit().putBoolean(LiveNotifications.WEATHER_KEY, true).putLong(LiveNotifications.WEATHER_SINCE, now)
             .putString("live.weather.snap", """{"t":18.4,"c":2,"d":true,"p":"İstanbul","at":${now - 60_000},"hi":21,"lo":12}""").apply()
         LiveNotifications.sync(c, now)
         val n = active().single()
         assertTrue(n.extras.getString("android.title")!!.startsWith("18°"))
         assertTrue(n.extras.getString("android.text")!!.contains("Open-Meteo.com"))
         assertTrue(n.actions.isNullOrEmpty())
+        // iPhone'daki gibi en çok 8 saat (uygulama açılınca yeniden başlar)
+        LiveNotifications.sync(c, now + 8 * 3_600_000L + 60_000)
+        assertEquals(0, active().size)
+        LiveNotifications.weatherTouch(now + 13 * 3_600_000L)
         // 12 saatten eski özet gösterilmez
         LiveNotifications.sync(c, now + 13 * 3_600_000L)
         assertEquals(0, active().size)

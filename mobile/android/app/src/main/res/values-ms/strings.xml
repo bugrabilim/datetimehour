@@ -218,7 +218,7 @@
     <string name="tools_alarm_ytNote">Apabila penggera berbunyi, video ini dimainkan; jika anda tidak mematikannya dalam 1 minit, bunyi penggera juga berbunyi (juga jika pelayar tidak memainkan video dengan sendirinya). Video dimuatkan daripada YouTube, jadi kumpulan “Peta dan data luar” mesti dibenarkan.</string>
     <string name="tools_alarm_ytInvalid">Ini bukan pautan YouTube.</string>
     <string name="tools_alarm_ytBlocked">Muzik YouTube dimuatkan daripada youtube-nocookie.com; tanpa kebenaran, penggera berbunyi dengan bunyinya sendiri.</string>
-    <string name="tools_alarm_spotifyNote">Spotify tidak dimainkan dengan sendirinya dalam pelayar; anda boleh menggunakan Spotify sebagai muzik penggera dalam aplikasi Android.</string>
+    <string name="tools_alarm_spotifyNote">Spotify tidak dimainkan dengan sendirinya dalam pelayar.</string>
     <string name="tools_alarm_snoozeLabel">Tunda</string>
     <string name="tools_alarm_snoozeMin">%1$s min</string>
     <string name="tools_alarm_volume">Kelantangan</string>
@@ -4451,5 +4451,7 @@
     <string name="ramadan_travelFail">Lokasi tidak diperoleh; tukar tempat melalui pemilih di atas.</string>
     <string name="weather_nowShort">Kini</string>
     <string name="weather_lowHigh">Min:%1$s  Maks:%2$s</string>
+    <string name="alarm_music_noteAll">Bahagian 30 saat daripada lagu yang anda pilih menjadi bunyi penggera. Hanya fail audio yang disimpan dalam telefon boleh digunakan; lagu kekal dalam telefon. Jika sebutan masa dihidupkan, itulah yang dimainkan.</string>
+    <string name="smart_howAll">Sesi berjalan selagi aplikasi dibuka (skrin malap) atau selagi bunyi tidur dimainkan; jika anda keluar dari aplikasi, penggera berbunyi pada masa biasa.</string>
     <string name="app_name">Masa &amp; Tarikh</string>
 </resources>

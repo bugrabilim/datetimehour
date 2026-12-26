@@ -218,7 +218,7 @@
     <string name="tools_alarm_ytNote">Quand l’alarme sonne, cette vidéo se lance ; si vous ne l’arrêtez pas dans la minute, le son de l’alarme retentit aussi (y compris si le navigateur ne lance pas la vidéo tout seul). La vidéo est chargée depuis YouTube : « Cartes et données externes » doit être autorisé.</string>
     <string name="tools_alarm_ytInvalid">Ce n’est pas un lien YouTube.</string>
     <string name="tools_alarm_ytBlocked">La musique YouTube est chargée depuis youtube-nocookie.com ; sans autorisation, l’alarme sonne avec son propre son.</string>
-    <string name="tools_alarm_spotifyNote">Spotify ne démarre pas tout seul dans le navigateur ; vous pouvez utiliser Spotify comme musique de réveil dans l’application Android.</string>
+    <string name="tools_alarm_spotifyNote">Spotify ne démarre pas tout seul dans le navigateur.</string>
     <string name="tools_alarm_snoozeLabel">Répétition</string>
     <string name="tools_alarm_snoozeMin">%1$s min</string>
     <string name="tools_alarm_volume">Volume</string>
@@ -4451,5 +4451,7 @@
     <string name="ramadan_travelFail">Position introuvable ; changez le lieu avec le sélecteur ci-dessus.</string>
     <string name="weather_nowShort">Maint.</string>
     <string name="weather_lowHigh">Min:%1$s  Max:%2$s</string>
+    <string name="alarm_music_noteAll">Un extrait de 30 secondes du morceau choisi devient la sonnerie. Seuls les fichiers audio enregistrés sur le téléphone sont utilisables ; le morceau reste sur le téléphone. Si l\'annonce de l\'heure est activée, c\'est elle qui est jouée.</string>
+    <string name="smart_howAll">La session dure tant que l\'app est ouverte (l\'écran s\'assombrit) ou qu\'un son de sommeil joue ; si vous quittez l\'app, l\'alarme sonne à l\'heure normale.</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

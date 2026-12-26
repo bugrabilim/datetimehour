@@ -218,7 +218,7 @@
     <string name="tools_alarm_ytNote">अलार्म बजने पर यह वीडियो चलता है; 1 मिनट में बंद न करने पर अलार्म की आवाज़ भी बजती है (ब्राउज़र वीडियो अपने-आप न चलाए तब भी)। वीडियो YouTube से लोड होता है, इसलिए “मानचित्र और बाहरी डेटा” की अनुमति ज़रूरी है।</string>
     <string name="tools_alarm_ytInvalid">यह YouTube लिंक नहीं है।</string>
     <string name="tools_alarm_ytBlocked">YouTube संगीत youtube-nocookie.com से लोड होता है; अनुमति के बिना अलार्म अपनी आवाज़ में बजता है।</string>
-    <string name="tools_alarm_spotifyNote">ब्राउज़र में Spotify अपने-आप शुरू नहीं होता; Android ऐप में आप Spotify को अलार्म संगीत के रूप में इस्तेमाल कर सकते हैं।</string>
+    <string name="tools_alarm_spotifyNote">ब्राउज़र में Spotify अपने-आप शुरू नहीं होता।</string>
     <string name="tools_alarm_snoozeLabel">स्नूज़</string>
     <string name="tools_alarm_snoozeMin">%1$s मिनट</string>
     <string name="tools_alarm_volume">वॉल्यूम</string>
@@ -4451,5 +4451,7 @@
     <string name="ramadan_travelFail">जगह पता नहीं चल सकी; ऊपर के चुनाव से जगह बदलें।</string>
     <string name="weather_nowShort">अभी</string>
     <string name="weather_lowHigh">न्यूनतम:%1$s  अधिकतम:%2$s</string>
+    <string name="alarm_music_noteAll">आपके चुने गाने का 30 सेकंड का हिस्सा अलार्म की आवाज़ बनता है। केवल फ़ोन में सहेजी गई ऑडियो फ़ाइलें इस्तेमाल हो सकती हैं; गाना फ़ोन में ही रहता है। अगर समय बोलकर बताना चालू है तो वही बजता है।</string>
+    <string name="smart_howAll">सत्र तब तक चलता है जब तक ऐप खुला हो (स्क्रीन धीमी हो जाती है) या नींद की आवाज़ चल रही हो; ऐप से बाहर निकलने पर अलार्म अपने सामान्य समय पर बजता है।</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

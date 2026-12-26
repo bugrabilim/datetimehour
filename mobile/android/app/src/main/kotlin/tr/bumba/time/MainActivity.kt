@@ -114,7 +114,9 @@ class MainActivity : ComponentActivity() {
         HiitService.sync(this)
         // Biten antrenman Health Connect'e (açıksa ve daha önce yazılmadıysa)
         HealthLog.recordHiitIfDone(this)
-        // Bildirim alanındaki hava: açıksa ve eskidiyse yenilenir
+        // Bildirim alanındaki hava: uygulama açılınca 8 saatlik süre yeniden başlar; eskidiyse yenilenir
+        LiveNotifications.weatherTouch()
+        if (LiveNotifications.weatherLive() && !LiveNotifications.weatherDue()) LiveNotifications.sync(this)
         if (LiveNotifications.weatherDue()) {
             val app = applicationContext
             kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Default).launch {
@@ -125,8 +127,14 @@ class MainActivity : ComponentActivity() {
     }
 
     /** Uygulamadan çıkarken widget'lar güncel konum ve dille yeniden çizilir */
+    override fun onStart() {
+        super.onStart()
+        SmartSleep.appVisible = true
+    }
+
     override fun onStop() {
         super.onStop()
+        if (!isChangingConfigurations) SmartSleep.onAppHidden(this)
         WidgetUpdater.updateAll(this)
     }
 }

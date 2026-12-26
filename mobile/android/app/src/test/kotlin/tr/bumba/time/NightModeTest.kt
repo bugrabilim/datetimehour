@@ -34,11 +34,11 @@ class NightModeTest {
         // Başlangıç = bitiş: hiç
         assertFalse(NightMode.inSchedule(10 * 60, 10 * 60, 10 * 60))
         // Ortam ışığı: yalnız "light" modunda sensöre bakılır
-        assertTrue(NightMode.active("light", 41.0, 29.0, ms("2026-10-30T12:00:00+03:00"), dark = true))
-        assertFalse(NightMode.active("light", 41.0, 29.0, ms("2026-10-30T23:00:00+03:00"), dark = false))
-        assertFalse(NightMode.active("off", 41.0, 29.0, ms("2026-10-30T23:00:00+03:00"), dark = true))
+        // Eski "light" (ışık sensörü) kaydı Güneş batınca sayılır (27 Aralık 2026, iOS ile eşitleme)
+        assertFalse(NightMode.active("light", 41.0, 29.0, ms("2026-10-30T12:00:00+03:00")))
+        assertTrue(NightMode.active("light", 41.0, 29.0, ms("2026-10-30T23:00:00+03:00")))
         assertEquals(7, NightMode.COLORS.size)
-        assertEquals(listOf("off", "on", "auto", "schedule", "light"), NightMode.choices(true))
+        assertEquals(listOf("off", "on", "auto", "schedule"), NightMode.CHOICES_MODE)
     }
 
     @Test fun shiftAndToggle() {

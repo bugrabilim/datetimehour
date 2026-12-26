@@ -403,10 +403,12 @@ struct AlarmsView: View {
                     }
                 }
                 Button { pickingEvent = true } label: { Label { Text(L("alarm.fromCalendar")) } icon: { DuoIcon(name: "calendar", size: 20, color: Theme.accent) } }
-                NavigationLink {
-                    GeoAlarmsView()
-                } label: {
-                    Label { Text(L("geo.title")) } icon: { DuoIcon(name: "pin", size: 20, color: Theme.accent) }
+                if GeoAlarms.enabled {
+                    NavigationLink {
+                        GeoAlarmsView()
+                    } label: {
+                        Label { Text(L("geo.title")) } icon: { DuoIcon(name: "pin", size: 20, color: Theme.accent) }
+                    }
                 }
                 HowItWorks(sections: [(L("alarm.fromCalendar"), L("alarm.fromCalendarNote"))])
             }
@@ -760,7 +762,6 @@ private struct AlarmEditor: View {
                             if item.snoozeShrink { Text(L("alarm.snoozeShrinkNote")) }
                         }
                     }
-                    AlarmWallSection(item: $item)
                     Section {
                         Toggle(L("alarm.rise"), isOn: $item.rise)
                             .tint(Theme.accent)

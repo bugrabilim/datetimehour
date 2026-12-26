@@ -218,7 +218,7 @@
     <string name="tools_alarm_ytNote">Quando o alarme tocar, este vídeo será reproduzido; se você não desligar em 1 minuto, o som do alarme também toca (inclusive se o navegador não iniciar o vídeo sozinho). O vídeo é carregado do YouTube, por isso “Mapas e dados externos” precisa estar permitido.</string>
     <string name="tools_alarm_ytInvalid">Isto não é um link do YouTube.</string>
     <string name="tools_alarm_ytBlocked">A música do YouTube é carregada de youtube-nocookie.com; sem permissão, o alarme toca com o próprio som.</string>
-    <string name="tools_alarm_spotifyNote">O Spotify não começa sozinho no navegador; você pode usar o Spotify como música de alarme no app para Android.</string>
+    <string name="tools_alarm_spotifyNote">O Spotify não começa sozinho no navegador.</string>
     <string name="tools_alarm_snoozeLabel">Soneca</string>
     <string name="tools_alarm_snoozeMin">%1$s min</string>
     <string name="tools_alarm_volume">Volume</string>
@@ -4451,5 +4451,7 @@
     <string name="ramadan_travelFail">Não foi possível obter a localização; troque o lugar no seletor acima.</string>
     <string name="weather_nowShort">Agora</string>
     <string name="weather_lowHigh">Mín:%1$s  Máx:%2$s</string>
+    <string name="alarm_music_noteAll">Um trecho de 30 segundos da música escolhida vira o som do alarme. Só podem ser usados arquivos de áudio guardados no telefone; a música fica no telefone. Se falar a hora estiver ativado, é isso que toca.</string>
+    <string name="smart_howAll">A sessão continua enquanto o app está aberto (a tela escurece) ou enquanto toca um som para dormir; se você sair do app, o alarme toca no horário normal.</string>
     <string name="app_name">Hora e Data</string>
 </resources>

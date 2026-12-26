@@ -29736,133 +29736,133 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify tarayıcıda kendiliğinden çalmaz; Spotify'ı alarm müziği olarak Android uygulamasında kullanabilirsiniz."
+            "value": "Spotify tarayıcıda kendiliğinden çalmaz."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify doesn't start by itself in the browser; you can use Spotify as alarm music in the Android app."
+            "value": "Spotify doesn't start by itself in the browser."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify startet im Browser nicht von selbst; in der Android-App können Sie Spotify als Weckermusik verwenden."
+            "value": "Spotify startet im Browser nicht von selbst."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify brauzerdə özü başlamır; Spotify-ı zəng musiqisi kimi Android tətbiqində istifadə edə bilərsiniz."
+            "value": "Spotify brauzerdə özü başlamır."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا يبدأ Spotify تلقائيًا في المتصفح؛ يمكنك استخدام Spotify موسيقى للمنبّه في تطبيق Android."
+            "value": "لا يبدأ Spotify تلقائيًا في المتصفح."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify tidak diputar dengan sendirinya di peramban; Anda dapat memakai Spotify sebagai musik alarm di aplikasi Android."
+            "value": "Spotify tidak diputar dengan sendirinya di peramban."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify براؤزر میں خود نہیں چلتا؛ آپ Android ایپ میں Spotify کو الارم کی موسیقی کے طور پر استعمال کر سکتے ہیں۔"
+            "value": "Spotify براؤزر میں خود نہیں چلتا۔"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify در مرورگر خودبه‌خود پخش نمی‌شود؛ می‌توانید در برنامهٔ Android از Spotify به‌عنوان موسیقی زنگ استفاده کنید."
+            "value": "Spotify در مرورگر خودبه‌خود پخش نمی‌شود."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify ne démarre pas tout seul dans le navigateur ; vous pouvez utiliser Spotify comme musique de réveil dans l’application Android."
+            "value": "Spotify ne démarre pas tout seul dans le navigateur."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify не запускается в браузере сам; Spotify можно использовать как музыку будильника в приложении для Android."
+            "value": "Spotify не запускается в браузере сам."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify はブラウザでは自動で再生されません。Android アプリでは Spotify をアラームの音楽に使えます。"
+            "value": "Spotify はブラウザでは自動で再生されません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify는 브라우저에서 자동으로 재생되지 않습니다. Android 앱에서는 Spotify를 알람 음악으로 쓸 수 있습니다."
+            "value": "Spotify는 브라우저에서 자동으로 재생되지 않습니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify 在浏览器中不会自动播放；您可以在 Android 应用中把 Spotify 用作闹钟音乐。"
+            "value": "Spotify 在浏览器中不会自动播放。"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hindi kusang tumutugtog ang Spotify sa browser; magagamit mo ang Spotify bilang musika ng alarma sa Android app."
+            "value": "Hindi kusang tumutugtog ang Spotify sa browser."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify ไม่เล่นเองในเบราว์เซอร์ คุณใช้ Spotify เป็นเพลงปลุกได้ในแอป Android"
+            "value": "Spotify ไม่เล่นเองในเบราว์เซอร์"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify no se inicia solo en el navegador; puede usar Spotify como música de alarma en la app para Android."
+            "value": "Spotify no se inicia solo en el navegador."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Spotify não começa sozinho no navegador; você pode usar o Spotify como música de alarme no app para Android."
+            "value": "O Spotify não começa sozinho no navegador."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ब्राउज़र में Spotify अपने-आप शुरू नहीं होता; Android ऐप में आप Spotify को अलार्म संगीत के रूप में इस्तेमाल कर सकते हैं।"
+            "value": "ब्राउज़र में Spotify अपने-आप शुरू नहीं होता।"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ব্রাউজারে Spotify নিজে থেকে চালু হয় না; Android অ্যাপে Spotify অ্যালার্মের গান হিসেবে ব্যবহার করতে পারেন।"
+            "value": "ব্রাউজারে Spotify নিজে থেকে চালু হয় না।"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify tidak dimainkan dengan sendirinya dalam pelayar; anda boleh menggunakan Spotify sebagai muzik penggera dalam aplikasi Android."
+            "value": "Spotify tidak dimainkan dengan sendirinya dalam pelayar."
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify brauzerda oʻzi boshlanmaydi; Spotify ni budilnik musiqasi sifatida Android ilovasida ishlatishingiz mumkin."
+            "value": "Spotify brauzerda oʻzi boshlanmaydi."
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify браузерде өзі басталмайды; Spotify-ды оятқыш музыкасы ретінде Android қолданбасында пайдалана аласыз."
+            "value": "Spotify браузерде өзі басталмайды."
           }
         }
       }
@@ -609647,6 +609647,280 @@
           "stringUnit": {
             "state": "translated",
             "value": "Мин:%1$@  Макс:%2$@"
+          }
+        }
+      }
+    },
+    "alarm.music.noteAll": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçtiğiniz şarkının 30 saniyelik bir bölümü alarm sesi olur. Yalnız telefonda duran ses dosyaları kullanılabilir; şarkı telefonda kalır. Saati sesli söyleme açıksa o çalar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A 30-second part of the song you choose becomes the alarm sound. Only audio files stored on the phone can be used; the song stays on the phone. If speaking the time is on, that plays instead."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein 30-Sekunden-Ausschnitt des gewählten Lieds wird zum Weckton. Nur auf dem Telefon gespeicherte Audiodateien sind möglich; das Lied bleibt auf dem Telefon. Ist die Zeitansage an, wird diese abgespielt."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçdiyiniz mahnının 30 saniyəlik hissəsi zəngli saat səsi olur. Yalnız telefonda olan səs faylları istifadə oluna bilər; mahnı telefonda qalır. Saatı səsli demək açıqdırsa, o çalınır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يصبح جزء مدته 30 ثانية من الأغنية التي تختارها صوت المنبّه. لا يمكن استخدام إلا الملفات الصوتية المحفوظة على الهاتف، وتبقى الأغنية على الهاتف. إذا كان نطق الوقت مفعّلًا فهو الذي يُشغَّل."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagian 30 detik dari lagu yang Anda pilih menjadi suara alarm. Hanya file audio yang tersimpan di ponsel yang dapat digunakan; lagu tetap di ponsel. Jika pengucapan jam aktif, itulah yang diputar."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کے منتخب گانے کا 30 سیکنڈ کا حصہ الارم کی آواز بن جاتا ہے۔ صرف فون میں محفوظ آڈیو فائلیں استعمال ہو سکتی ہیں؛ گانا فون ہی میں رہتا ہے۔ اگر وقت بول کر بتانا آن ہو تو وہی چلتا ہے۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بخشی 30 ثانیه‌ای از آهنگی که انتخاب می‌کنید صدای زنگ هشدار می‌شود. فقط فایل‌های صوتی ذخیره‌شده در تلفن قابل استفاده‌اند؛ آهنگ در تلفن می‌ماند. اگر گفتن ساعت روشن باشد، همان پخش می‌شود."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un extrait de 30 secondes du morceau choisi devient la sonnerie. Seuls les fichiers audio enregistrés sur le téléphone sont utilisables ; le morceau reste sur le téléphone. Si l'annonce de l'heure est activée, c'est elle qui est jouée."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фрагмент выбранной песни длиной 30 секунд станет звуком будильника. Подходят только аудиофайлы, сохранённые на телефоне; песня остаётся на телефоне. Если включено озвучивание времени, звучит оно."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選んだ曲の30秒間がアラーム音になります。使えるのは端末に保存された音声ファイルだけで、曲は端末内にとどまります。時刻の読み上げがオンの場合はそちらが鳴ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 노래의 30초 구간이 알람 소리가 됩니다. 휴대폰에 저장된 오디오 파일만 사용할 수 있으며, 노래는 휴대폰에만 남습니다. 시간 읽어 주기가 켜져 있으면 그것이 재생됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选歌曲的30秒片段将成为闹钟铃声。只能使用手机中保存的音频文件，歌曲只保留在手机上。如果开启了报时，则播放报时。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ang 30 segundong bahagi ng kantang pinili mo ang magiging tunog ng alarm. Mga audio file lang na nasa telepono ang magagamit; nananatili ang kanta sa telepono. Kapag naka-on ang pagbigkas ng oras, iyon ang tutunog."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ช่วง 30 วินาทีของเพลงที่คุณเลือกจะกลายเป็นเสียงปลุก ใช้ได้เฉพาะไฟล์เสียงที่อยู่ในโทรศัพท์ และเพลงจะอยู่ในโทรศัพท์เท่านั้น หากเปิดการบอกเวลาด้วยเสียง เสียงนั้นจะดังแทน"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un fragmento de 30 segundos de la canción elegida será el sonido de la alarma. Solo pueden usarse archivos de audio guardados en el teléfono; la canción se queda en el teléfono. Si decir la hora está activado, sonará eso."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um trecho de 30 segundos da música escolhida vira o som do alarme. Só podem ser usados arquivos de áudio guardados no telefone; a música fica no telefone. Se falar a hora estiver ativado, é isso que toca."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके चुने गाने का 30 सेकंड का हिस्सा अलार्म की आवाज़ बनता है। केवल फ़ोन में सहेजी गई ऑडियो फ़ाइलें इस्तेमाल हो सकती हैं; गाना फ़ोन में ही रहता है। अगर समय बोलकर बताना चालू है तो वही बजता है।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার বেছে নেওয়া গানের 30 সেকেন্ডের একটি অংশ অ্যালার্মের শব্দ হয়। শুধু ফোনে রাখা অডিও ফাইল ব্যবহার করা যায়; গানটি ফোনেই থাকে। সময় বলে দেওয়া চালু থাকলে সেটিই বাজে।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bahagian 30 saat daripada lagu yang anda pilih menjadi bunyi penggera. Hanya fail audio yang disimpan dalam telefon boleh digunakan; lagu kekal dalam telefon. Jika sebutan masa dihidupkan, itulah yang dimainkan."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanlagan qo‘shig‘ingizning 30 soniyalik qismi budilnik ovozi bo‘ladi. Faqat telefonda saqlangan audio fayllardan foydalanish mumkin; qo‘shiq telefonda qoladi. Vaqtni ovozda aytish yoqilgan bo‘lsa, o‘sha chalinadi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Таңдаған әніңіздің 30 секундтық бөлігі оятқыш дыбысы болады. Тек телефонда сақталған аудиофайлдарды қолдануға болады; ән телефонда қалады. Уақытты дауыстап айту қосулы болса, сол ойнатылады."
+          }
+        }
+      }
+    },
+    "smart.howAll": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oturum, uygulama açıkken (ekran kararır) ya da uyku sesi çalarken sürer; uygulamadan çıkarsanız alarm normal saatinde çalar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The session runs while the app is open (the screen dims) or while a sleep sound is playing; if you leave the app, the alarm rings at its normal time."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sitzung läuft, solange die App geöffnet ist (der Bildschirm wird gedimmt) oder ein Schlafklang spielt; verlassen Sie die App, klingelt der Wecker zur normalen Zeit."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessiya tətbiq açıq olanda (ekran qaralır) və ya yuxu səsi çalınanda davam edir; tətbiqdən çıxsanız, zəngli saat adi vaxtında çalır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تستمر الجلسة ما دام التطبيق مفتوحًا (تخفت الشاشة) أو ما دام صوت النوم يعمل؛ وإذا خرجت من التطبيق يرنّ المنبّه في وقته المعتاد."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesi berjalan selama aplikasi terbuka (layar meredup) atau selama suara tidur diputar; jika Anda keluar dari aplikasi, alarm berbunyi pada waktu biasanya."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سیشن اس وقت تک چلتا ہے جب تک ایپ کھلی ہو (اسکرین مدھم ہو جاتی ہے) یا نیند کی آواز چل رہی ہو؛ ایپ سے باہر نکلیں تو الارم اپنے معمول کے وقت پر بجتا ہے۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جلسه تا وقتی برنامه باز است (صفحه کم‌نور می‌شود) یا صدای خواب پخش می‌شود ادامه دارد؛ اگر از برنامه خارج شوید، زنگ در زمان معمول خود به صدا درمی‌آید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La session dure tant que l'app est ouverte (l'écran s'assombrit) ou qu'un son de sommeil joue ; si vous quittez l'app, l'alarme sonne à l'heure normale."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сеанс идёт, пока приложение открыто (экран затемняется) или играет звук для сна; если выйти из приложения, будильник прозвонит в обычное время."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セッションはアプリを開いている間（画面は暗くなります）か、睡眠サウンドの再生中に続きます。アプリを離れると、アラームは通常の時刻に鳴ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세션은 앱이 열려 있는 동안(화면이 어두워짐) 또는 수면 소리가 재생되는 동안 계속됩니다. 앱에서 나가면 알람은 원래 시간에 울립니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会话在应用打开时（屏幕变暗）或播放助眠声音时持续；如果离开应用，闹钟会在原定时间响起。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuloy ang session habang bukas ang app (dumidilim ang screen) o habang tumutugtog ang tunog sa pagtulog; kapag umalis ka sa app, tutunog ang alarm sa karaniwang oras."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เซสชันจะทำงานขณะเปิดแอปอยู่ (หน้าจอหรี่ลง) หรือขณะเปิดเสียงช่วยนอน หากออกจากแอป นาฬิกาปลุกจะดังตามเวลาปกติ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sesión sigue mientras la app está abierta (la pantalla se oscurece) o mientras suena un sonido para dormir; si sale de la app, la alarma suena a su hora normal."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A sessão continua enquanto o app está aberto (a tela escurece) ou enquanto toca um som para dormir; se você sair do app, o alarme toca no horário normal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सत्र तब तक चलता है जब तक ऐप खुला हो (स्क्रीन धीमी हो जाती है) या नींद की आवाज़ चल रही हो; ऐप से बाहर निकलने पर अलार्म अपने सामान्य समय पर बजता है।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অ্যাপ খোলা থাকা পর্যন্ত (স্ক্রিন অনুজ্জ্বল হয়) বা ঘুমের শব্দ বাজা পর্যন্ত সেশন চলে; অ্যাপ থেকে বের হলে অ্যালার্ম স্বাভাবিক সময়ে বাজে।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesi berjalan selagi aplikasi dibuka (skrin malap) atau selagi bunyi tidur dimainkan; jika anda keluar dari aplikasi, penggera berbunyi pada masa biasa."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seans ilova ochiq turganda (ekran xiralashadi) yoki uyqu ovozi chalinayotganda davom etadi; ilovadan chiqsangiz, budilnik odatdagi vaqtida chaladi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сеанс қолданба ашық тұрғанда (экран күңгірттенеді) немесе ұйқы дыбысы ойнап тұрғанда жалғасады; қолданбадан шықсаңыз, оятқыш әдеттегі уақытында шырылдайды."
           }
         }
       }

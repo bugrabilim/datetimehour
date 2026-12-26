@@ -42,11 +42,22 @@ enum GeoAlarms {
         if let d = try? JSONEncoder().encode(Array(list.prefix(limit))) { UserDefaults.standard.set(String(decoding: d, as: UTF8.self), forKey: key) }
     }
 
-    /// Bekleyen bildirim yerinden düşülecek sayı (PrayerNotifier 64 sınırını paylaştırır)
-    static var activeCount: Int { load().filter(\.enabled).count }
+    /// Konuma bağlı hatırlatıcılar kapalı (27 Aralık 2026, Android ile eşitleme: Android'de ilk Play sürümünde kapalı,
+    /// arka planda konum izni beyanı ister). Açmak için iki platformda birlikte: burası, Android `GeoAlarms.ENABLED`.
+    static let enabled = false
 
-    /// Uygulama öne gelince: bir kezlik hatırlatıcı çaldıysa (bekleyen bildirimi kalmadıysa) kapatılır
+    /// Bekleyen bildirim yerinden düşülecek sayı (PrayerNotifier 64 sınırını paylaştırır)
+    static var activeCount: Int { enabled ? load().filter(\.enabled).count : 0 }
+
+    /// Uygulama öne gelince: bir kezlik hatırlatıcı çaldıysa (bekleyen bildirimi kalmadıysa) kapatılır. Özellik kapalıyken
+    /// önceki sürümden kalan konum bildirimleri silinir.
     static func refresh() async {
+        guard enabled else {
+            let c = UNUserNotificationCenter.current()
+            let ids = await c.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(prefix) }
+            if !ids.isEmpty { c.removePendingNotificationRequests(withIdentifiers: ids) }
+            return
+        }
         let list = load()
         guard list.contains(where: { $0.enabled && !$0.repeats }),
               await PrayerNotifier.isAllowed(PrayerNotifier.authorizationStatus()) else { return }
@@ -64,6 +75,7 @@ enum GeoAlarms {
 
     /// Bölge bildirimlerini baştan kurar
     static func sync() async {
+        guard enabled else { await refresh(); return }
         let center = UNUserNotificationCenter.current()
         let old = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(prefix) }
         center.removePendingNotificationRequests(withIdentifiers: old)

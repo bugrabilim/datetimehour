@@ -218,7 +218,7 @@
     <string name="tools_alarm_ytNote">Cuando suena la alarma se reproduce este vídeo; si no lo apaga en 1 minuto, también suena la alarma (y lo mismo si el navegador no inicia el vídeo solo). El vídeo se carga desde YouTube, así que hay que permitir «Mapas y datos externos».</string>
     <string name="tools_alarm_ytInvalid">Esto no es un enlace de YouTube.</string>
     <string name="tools_alarm_ytBlocked">La música de YouTube se carga desde youtube-nocookie.com; sin permiso, la alarma suena con su propio sonido.</string>
-    <string name="tools_alarm_spotifyNote">Spotify no se inicia solo en el navegador; puede usar Spotify como música de alarma en la app para Android.</string>
+    <string name="tools_alarm_spotifyNote">Spotify no se inicia solo en el navegador.</string>
     <string name="tools_alarm_snoozeLabel">Aplazar</string>
     <string name="tools_alarm_snoozeMin">%1$s min</string>
     <string name="tools_alarm_volume">Volumen</string>
@@ -4451,5 +4451,7 @@
     <string name="ramadan_travelFail">No se pudo obtener la ubicación; cambie el lugar con el selector de arriba.</string>
     <string name="weather_nowShort">Ahora</string>
     <string name="weather_lowHigh">Mín:%1$s  Máx:%2$s</string>
+    <string name="alarm_music_noteAll">Un fragmento de 30 segundos de la canción elegida será el sonido de la alarma. Solo pueden usarse archivos de audio guardados en el teléfono; la canción se queda en el teléfono. Si decir la hora está activado, sonará eso.</string>
+    <string name="smart_howAll">La sesión sigue mientras la app está abierta (la pantalla se oscurece) o mientras suena un sonido para dormir; si sale de la app, la alarma suena a su hora normal.</string>
     <string name="app_name">Hora y Fecha</string>
 </resources>

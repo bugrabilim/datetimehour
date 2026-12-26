@@ -34,6 +34,19 @@ object LiveNotifications {
     /** Bildirim alanında ve kilit ekranında hava (varsayılan kapalı) */
     const val WEATHER_KEY = "live.weather"
     private const val WEATHER_SNAP = "live.weather.snap"
+    /** Uygulamanın en son açıldığı an (hava açıkken). iPhone'daki canlı etkinlik gibi en çok 8 saat sürer, uygulama
+     *  açılınca yeniden başlar (27 Aralık 2026, iOS ile eşitleme) */
+    const val WEATHER_SINCE = "live.weather.since"
+    const val WEATHER_MAX_MS = 8 * 3_600_000L
+
+    /** Hava bildirimi açık ve süresi dolmadı mı */
+    fun weatherLive(now: Long = System.currentTimeMillis()): Boolean =
+        Prefs.store.getBoolean(WEATHER_KEY, false) && now - Prefs.store.getLong(WEATHER_SINCE, 0L) < WEATHER_MAX_MS
+
+    /** Uygulama öne gelince: 8 saatlik süre yeniden başlar */
+    fun weatherTouch(now: Long = System.currentTimeMillis()) {
+        if (Prefs.store.getBoolean(WEATHER_KEY, false)) Prefs.store.edit().putLong(WEATHER_SINCE, now).apply()
+    }
     private const val WEATHER_EVERY = 60 * 60_000L
     private const val IDS_KEY = "live.ids"
 
@@ -64,7 +77,7 @@ object LiveNotifications {
         prayer?.let { items += it.first }
         val sun = if (sp.getBoolean(SUN_KEY, false)) sunItem(now) else null
         sun?.let { items += it.first }
-        val weather = if (sp.getBoolean(WEATHER_KEY, false)) weatherItem(now) else null
+        val weather = if (weatherLive(now)) weatherItem(now) else null
         weather?.let { items += it }
 
         val wanted = items.map { nid(it.key) }.toSet()
@@ -77,7 +90,8 @@ object LiveNotifications {
 
         // Bir sonraki değişim: en yakın bitiş ya da vakit (geçenler kalksın, vakit ileri taşınsın)
         // Hava açıksa en geç saatte bir yenilenir (alıcı Open-Meteo'dan yeni veri alır)
-        val weatherNext = if (sp.getBoolean(WEATHER_KEY, false)) maxOf(now + 60_000, weatherBase() + WEATHER_EVERY) else null
+        val weatherNext = if (weatherLive(now)) minOf(maxOf(now + 60_000, weatherBase() + WEATHER_EVERY),
+            sp.getLong(WEATHER_SINCE, 0L) + WEATHER_MAX_MS) else null
         val next = (items.filter { it.countDown }.map { it.whenMs } + listOfNotNull(prayer?.second, sun?.second, weatherNext)).filter { it > now }.minOrNull()
         schedule(app, next)
     }
@@ -89,7 +103,7 @@ object LiveNotifications {
 
     /** Hava özeti eskidi mi (yenileme zamanı geldi mi) */
     fun weatherDue(now: Long = System.currentTimeMillis()): Boolean =
-        Prefs.store.getBoolean(WEATHER_KEY, false) && now - weatherBase() >= WEATHER_EVERY - 5 * 60_000
+        weatherLive(now) && now - weatherBase() >= WEATHER_EVERY - 5 * 60_000
 
     /** Seçili yerin güncel havası alınır ve son özet olarak saklanır (sayılar °C; yazı çizerken dile ve birime göre) */
     suspend fun refreshWeather(@Suppress("UNUSED_PARAMETER") c: Context) {
@@ -105,7 +119,7 @@ object LiveNotifications {
     /** Aç/kapa (Hava ekranı, bildirimdeki Kapat, Hızlı Ayarlar kutucuğu): açınca güncel hava alınıp bildirim çizilir */
     fun setWeather(c: Context, on: Boolean) {
         val app = c.applicationContext
-        Prefs.store.edit().putBoolean(WEATHER_KEY, on).apply()
+        Prefs.store.edit().putBoolean(WEATHER_KEY, on).putLong(WEATHER_SINCE, System.currentTimeMillis()).apply()
         sync(app)
         if (on) CoroutineScope(Dispatchers.Default).launch {
             withTimeoutOrNull(15_000) { refreshWeather(app) }

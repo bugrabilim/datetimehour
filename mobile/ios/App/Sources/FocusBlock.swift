@@ -44,7 +44,7 @@ enum FocusBlock {
 
     static var isEmpty: Bool {
         let s = selection
-        return s.applicationTokens.isEmpty && s.categoryTokens.isEmpty && s.webDomainTokens.isEmpty
+        return s.applicationTokens.isEmpty && s.categoryTokens.isEmpty
     }
 
     /// Pomodoro çalışma süresi işliyor mu (pomo.end: Date referans saniyesi)
@@ -65,8 +65,9 @@ enum FocusBlock {
         let s = selection
         store.shield.applications = s.applicationTokens.isEmpty ? nil : s.applicationTokens
         store.shield.applicationCategories = s.categoryTokens.isEmpty ? nil : .specific(s.categoryTokens)
-        store.shield.webDomains = s.webDomainTokens.isEmpty ? nil : s.webDomainTokens
-        store.shield.webDomainCategories = s.categoryTokens.isEmpty ? nil : .specific(s.categoryTokens)
+        // Site engelleme 27 Aralık 2026'da Android ile eşitlemede kalktı (Android yalnız uygulamayı engeller)
+        store.shield.webDomains = nil
+        store.shield.webDomainCategories = nil
     }
 
     static func requestAuthorization() async -> Bool {

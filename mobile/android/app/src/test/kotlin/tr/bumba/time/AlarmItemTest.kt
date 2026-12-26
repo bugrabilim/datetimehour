@@ -40,10 +40,9 @@ class AlarmItemTest {
         assertEquals((1..7).toList(), legacy("every").days)
         assertEquals(listOf(1, 2, 3, 4, 5), legacy("weekdays").days)
         assertEquals(5, legacy("once").snooze)
-        val round = AlarmItem.fromJson(AlarmItem(id = "y", hour = 6, minute = 30, days = listOf(2, 4), snooze = 15, vibrate = false).toJson())
+        val round = AlarmItem.fromJson(AlarmItem(id = "y", hour = 6, minute = 30, days = listOf(2, 4), snooze = 15).toJson())
         assertEquals(listOf(2, 4), round.days)
         assertEquals(15, round.snooze)
-        assertEquals(false, round.vibrate)
     }
 
     /** Yaklaşan alarm bildirimi ve sesli saat (rakip analizi #19, #20): yeni alarmda 30 dk, eski kayıtta kapalı */
@@ -159,28 +158,18 @@ class AlarmRiseSnoozeTest {
         assertEquals(g, back)
     }
 
-    /** Müzik bağlantısı (Spotify/YouTube) ve akıllı alarm penceresi (31 Ekim 2026): tanıma, JSON'da korunma, erken çalma */
-    @Test fun musicLinkAndSmart() {
-        val sp = "https://open.spotify.com/intl-tr/playlist/37i9dQZF1DXcBWIGoYBM5M?si=abc"
-        assertEquals(sp, MusicLink.normalize("  $sp "))
-        assertEquals("spotify:playlist:37i9dQZF1DXcBWIGoYBM5M:play", MusicLink.spotifyUri(sp))
-        assertEquals("spotify", MusicLink.kind(sp))
-        assertEquals("spotify:track:4uLU6hMCjMI75M1A2tKUQC:play", MusicLink.spotifyUri("spotify:track:4uLU6hMCjMI75M1A2tKUQC"))
-        for (yt in listOf("https://www.youtube.com/watch?v=dQw4w9WgXcQ", "https://youtu.be/dQw4w9WgXcQ", "https://music.youtube.com/watch?v=dQw4w9WgXcQ&list=RDAMVM",
-                "https://www.youtube.com/playlist?list=PL590L5WQmH8fJ54F369BLDSqIwcs-TCfs", "youtube.com/shorts/dQw4w9WgXcQ")) {
-            org.junit.Assert.assertNotNull(yt, MusicLink.normalize(yt))
-            assertEquals("youtube", MusicLink.kind(MusicLink.normalize(yt)!!))
-        }
-        assertEquals("", MusicLink.normalize("   "))
-        for (bad in listOf("https://example.com/x", "https://youtu.be/kisa", "not a link", "https://open.spotify.com/user/abc")) {
-            assertEquals(bad, null, MusicLink.normalize(bad))
-        }
-        val a = AlarmItem(hour = 7, minute = 0, days = listOf(1, 2, 3, 4, 5), link = sp, smart = 20)
+    /** Telefondaki şarkı (27 Aralık 2026, iOS'taki gibi) ve akıllı alarm penceresi: JSON'da korunma; eski Spotify/YouTube
+     *  bağlantısı okunmaz */
+    @Test fun musicAndSmart() {
+        val a = AlarmItem(hour = 7, minute = 0, days = listOf(1, 2, 3, 4, 5), music = "ab12cd34", musicName = "Şarkı", musicStart = 42, smart = 20)
         val back = AlarmItem.fromJson(JSONObject(a.toJson().toString()))
-        assertEquals(sp, back.link); assertEquals(20, back.smart)
-        // Eski kayıt: alanlar yok → kapalı
-        val old = AlarmItem.fromJson(JSONObject().put("id", "x").put("hour", 7).put("minute", 0))
-        assertEquals("", old.link); assertEquals(0, old.smart)
+        assertEquals("ab12cd34", back.music); assertEquals("Şarkı", back.musicName); assertEquals(42, back.musicStart)
+        assertEquals(20, back.smart)
+        val old = AlarmItem.fromJson(JSONObject().put("id", "x").put("hour", 7).put("minute", 0).put("link", "https://youtu.be/dQw4w9WgXcQ")
+            .put("vibrate", false).put("volume", 50).put("task", "light"))
+        assertEquals("", old.music); assertEquals(0, old.smart)
+        assertEquals("math", old.effectiveTask) // ışık görevi kalktı
+        org.junit.Assert.assertFalse(old.toJson().has("link")); org.junit.Assert.assertFalse(old.toJson().has("volume"))
     }
 
     /** Akıllı alarmla erken çalma: tekrarlayan alarmın o çalması atlanır, bir kezlik alarm kapanır */
@@ -239,10 +228,9 @@ class AlarmRiseSnoozeTest {
         assertEquals("rise", back.sun); assertEquals(-15, back.sunOffset)
     }
 
-    /** 2. analiz #34: görev zinciri ve rastgele görev; #40: kısalan erteleme ve ses düzeyi; #39 tuşlar JSON'da */
+    /** 2. analiz #34: görev zinciri ve rastgele görev; #40: kısalan erteleme */
     @Test fun chainShrinkKeys() {
-        val a = AlarmItem(hour = 7, minute = 0, task = "math", chain = listOf("random", "code"), snoozeShrink = true, snooze = 10,
-            volume = 50, snoozeTask = "memory", keyAction = "snooze", powerAction = "dismiss")
+        val a = AlarmItem(hour = 7, minute = 0, task = "math", chain = listOf("random", "code"), snoozeShrink = true, snooze = 10)
         val chain = a.taskChain(kotlin.random.Random(1))
         assertEquals(3, chain.size)
         assertEquals("math", chain[0])
@@ -250,8 +238,7 @@ class AlarmRiseSnoozeTest {
         assertEquals("math", chain[2]) // kamera görevi (kalktı) matematiğe döner
         val back = AlarmItem.fromJson(a.toJson())
         assertEquals(listOf("random", "code"), back.chain)
-        assertEquals(true, back.snoozeShrink); assertEquals(50, back.volume)
-        assertEquals("memory", back.snoozeTask); assertEquals("snooze", back.keyAction); assertEquals("dismiss", back.powerAction)
+        assertEquals(true, back.snoozeShrink)
         // Kısalan erteleme: 10 → 5 → 2 → 1
         Prefs.init(org.robolectric.RuntimeEnvironment.getApplication())
         AlarmItem.save(listOf(a))
@@ -265,6 +252,6 @@ class AlarmRiseSnoozeTest {
         assertEquals(0, AlarmScheduler.snoozeMinutes(a.id, "alarm"))
         // Eski kayıt: alanlar yok
         val old = AlarmItem.fromJson(JSONObject().put("id", "x").put("hour", 7).put("minute", 0))
-        assertEquals(emptyList<String>(), old.chain); assertEquals("none", old.snoozeTask); assertEquals("", old.sun)
+        assertEquals(emptyList<String>(), old.chain); assertEquals("", old.sun)
     }
 }

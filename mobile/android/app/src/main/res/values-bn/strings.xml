@@ -218,7 +218,7 @@
     <string name="tools_alarm_ytNote">অ্যালার্ম বাজলে এই ভিডিও চলে; 1 মিনিটের মধ্যে বন্ধ না করলে অ্যালার্মের শব্দও বাজে (ব্রাউজার নিজে থেকে ভিডিও চালু না করলেও)। ভিডিওটি YouTube থেকে লোড হয়, তাই “মানচিত্র ও বাইরের ডেটা”-র অনুমতি থাকতে হবে।</string>
     <string name="tools_alarm_ytInvalid">এটি YouTube লিংক নয়।</string>
     <string name="tools_alarm_ytBlocked">YouTube গান youtube-nocookie.com থেকে লোড হয়; অনুমতি না থাকলে অ্যালার্ম নিজের শব্দে বাজে।</string>
-    <string name="tools_alarm_spotifyNote">ব্রাউজারে Spotify নিজে থেকে চালু হয় না; Android অ্যাপে Spotify অ্যালার্মের গান হিসেবে ব্যবহার করতে পারেন।</string>
+    <string name="tools_alarm_spotifyNote">ব্রাউজারে Spotify নিজে থেকে চালু হয় না।</string>
     <string name="tools_alarm_snoozeLabel">স্নুজ</string>
     <string name="tools_alarm_snoozeMin">%1$s মিনিট</string>
     <string name="tools_alarm_volume">ভলিউম</string>
@@ -4451,5 +4451,7 @@
     <string name="ramadan_travelFail">অবস্থান পাওয়া যায়নি; ওপরের নির্বাচক থেকে জায়গা বদলান।</string>
     <string name="weather_nowShort">এখন</string>
     <string name="weather_lowHigh">সর্বনিম্ন:%1$s  সর্বোচ্চ:%2$s</string>
+    <string name="alarm_music_noteAll">আপনার বেছে নেওয়া গানের 30 সেকেন্ডের একটি অংশ অ্যালার্মের শব্দ হয়। শুধু ফোনে রাখা অডিও ফাইল ব্যবহার করা যায়; গানটি ফোনেই থাকে। সময় বলে দেওয়া চালু থাকলে সেটিই বাজে।</string>
+    <string name="smart_howAll">অ্যাপ খোলা থাকা পর্যন্ত (স্ক্রিন অনুজ্জ্বল হয়) বা ঘুমের শব্দ বাজা পর্যন্ত সেশন চলে; অ্যাপ থেকে বের হলে অ্যালার্ম স্বাভাবিক সময়ে বাজে।</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

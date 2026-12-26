@@ -122,50 +122,11 @@ fun WakeTaskPanel(item: AlarmItem, tasks: List<String>? = null, title: String = 
                 "speak" -> SpeakTask(next) { other = "typing" }
                 "memory" -> MemoryTask(level, next)
                 "typing" -> TypingTask(next)
-                "light" -> LightTask(next) { other = "math"; level = 3 }
                 else -> MathTask(level, next)
             }
         }
         if (kind != "math") TextButton(onClick = { other = "math"; level = 3 }) { Text(L("wake.other"), color = Theme.c.muted) }
     }
-}
-
-/** Işık görevi (2. analiz #38; yalnız Android): ortam ışığı sensörü 3 sn boyunca aydınlık (≥ 100 lüks ve başlangıcın
- *  3 katı) görmeli; sensör yoksa [onUnavailable] (zor matematik) */
-@Composable
-private fun LightTask(onSolved: () -> Unit, onUnavailable: () -> Unit) {
-    val c = LocalContext.current
-    val sm = remember { c.getSystemService(Context.SENSOR_SERVICE) as? SensorManager }
-    val sensor = remember { sm?.getDefaultSensor(Sensor.TYPE_LIGHT) }
-    if (sensor == null) {
-        androidx.compose.runtime.LaunchedEffect(Unit) { onUnavailable() }
-        return
-    }
-    var lux by remember { mutableStateOf(0f) }
-    var held by remember { mutableStateOf(0f) }
-    DisposableEffect(sensor) {
-        var base = -1f
-        var since = 0L
-        var done = false
-        val listener = object : SensorEventListener {
-            override fun onSensorChanged(e: SensorEvent) {
-                val v = e.values[0]
-                lux = v
-                if (base < 0) base = v
-                val need = maxOf(WakeTask.LIGHT_LUX, base * 3)
-                val now = android.os.SystemClock.elapsedRealtime()
-                if (v >= need) { if (since == 0L) since = now } else since = 0L
-                held = if (since == 0L) 0f else ((now - since) / 3000f).coerceIn(0f, 1f)
-                if (!done && held >= 1f) { done = true; onSolved() }
-            }
-            override fun onAccuracyChanged(s: Sensor?, a: Int) {}
-        }
-        sm?.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_UI)
-        onDispose { sm?.unregisterListener(listener) }
-    }
-    Text(L("wake.light"), color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
-    IconText("sun", T("wake.lux", lux.toInt()), Theme.c.muted, fontSize = 15.sp, iconColor = Theme.c.gold)
-    LinearProgressIndicator(progress = { held }, modifier = Modifier.fillMaxWidth().widthIn(max = 320.dp), color = Theme.c.accent, trackColor = Theme.c.surface2)
 }
 
 @Composable

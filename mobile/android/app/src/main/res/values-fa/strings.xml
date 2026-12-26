@@ -218,7 +218,7 @@
     <string name="tools_alarm_ytNote">هنگام زنگ این ویدیو پخش می‌شود؛ اگر ظرف 1 دقیقه خاموشش نکنید، صدای زنگ هم پخش می‌شود (حتی اگر مرورگر ویدیو را خودبه‌خود پخش نکند). ویدیو از YouTube بارگیری می‌شود، پس اجازهٔ «نقشه و داده‌های بیرونی» لازم است.</string>
     <string name="tools_alarm_ytInvalid">این پیوند YouTube نیست.</string>
     <string name="tools_alarm_ytBlocked">موسیقی YouTube از youtube-nocookie.com بارگیری می‌شود؛ بدون اجازه زنگ با صدای خودش به صدا درمی‌آید.</string>
-    <string name="tools_alarm_spotifyNote">Spotify در مرورگر خودبه‌خود پخش نمی‌شود؛ می‌توانید در برنامهٔ Android از Spotify به‌عنوان موسیقی زنگ استفاده کنید.</string>
+    <string name="tools_alarm_spotifyNote">Spotify در مرورگر خودبه‌خود پخش نمی‌شود.</string>
     <string name="tools_alarm_snoozeLabel">تعویق</string>
     <string name="tools_alarm_snoozeMin">%1$s دقیقه</string>
     <string name="tools_alarm_volume">بلندی صدا</string>
@@ -4451,5 +4451,7 @@
     <string name="ramadan_travelFail">موقعیت پیدا نشد؛ مکان را از انتخابگر بالا عوض کنید.</string>
     <string name="weather_nowShort">اکنون</string>
     <string name="weather_lowHigh">کمینه:%1$s  بیشینه:%2$s</string>
+    <string name="alarm_music_noteAll">بخشی 30 ثانیه‌ای از آهنگی که انتخاب می‌کنید صدای زنگ هشدار می‌شود. فقط فایل‌های صوتی ذخیره‌شده در تلفن قابل استفاده‌اند؛ آهنگ در تلفن می‌ماند. اگر گفتن ساعت روشن باشد، همان پخش می‌شود.</string>
+    <string name="smart_howAll">جلسه تا وقتی برنامه باز است (صفحه کم‌نور می‌شود) یا صدای خواب پخش می‌شود ادامه دارد؛ اگر از برنامه خارج شوید، زنگ در زمان معمول خود به صدا درمی‌آید.</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

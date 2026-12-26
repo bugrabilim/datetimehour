@@ -218,7 +218,7 @@
     <string name="tools_alarm_ytNote">الارم بجنے پر یہ ویڈیو چلتی ہے؛ اگر آپ 1 منٹ میں اسے بند نہ کریں تو الارم کی آواز بھی بجتی ہے (اگر براؤزر ویڈیو خود نہ چلائے تب بھی)۔ ویڈیو YouTube سے لوڈ ہوتی ہے، اس لیے “نقشے اور بیرونی ڈیٹا” کی اجازت ضروری ہے۔</string>
     <string name="tools_alarm_ytInvalid">یہ YouTube کا لنک نہیں ہے۔</string>
     <string name="tools_alarm_ytBlocked">YouTube موسیقی youtube-nocookie.com سے لوڈ ہوتی ہے؛ اجازت کے بغیر الارم اپنی آواز سے بجتا ہے۔</string>
-    <string name="tools_alarm_spotifyNote">Spotify براؤزر میں خود نہیں چلتا؛ آپ Android ایپ میں Spotify کو الارم کی موسیقی کے طور پر استعمال کر سکتے ہیں۔</string>
+    <string name="tools_alarm_spotifyNote">Spotify براؤزر میں خود نہیں چلتا۔</string>
     <string name="tools_alarm_snoozeLabel">اسنوز</string>
     <string name="tools_alarm_snoozeMin">%1$s منٹ</string>
     <string name="tools_alarm_volume">آواز کی سطح</string>
@@ -4451,5 +4451,7 @@
     <string name="ramadan_travelFail">مقام معلوم نہیں ہو سکا؛ اوپر والے انتخاب سے جگہ بدلیں۔</string>
     <string name="weather_nowShort">ابھی</string>
     <string name="weather_lowHigh">کم:%1$s  زیادہ:%2$s</string>
+    <string name="alarm_music_noteAll">آپ کے منتخب گانے کا 30 سیکنڈ کا حصہ الارم کی آواز بن جاتا ہے۔ صرف فون میں محفوظ آڈیو فائلیں استعمال ہو سکتی ہیں؛ گانا فون ہی میں رہتا ہے۔ اگر وقت بول کر بتانا آن ہو تو وہی چلتا ہے۔</string>
+    <string name="smart_howAll">سیشن اس وقت تک چلتا ہے جب تک ایپ کھلی ہو (اسکرین مدھم ہو جاتی ہے) یا نیند کی آواز چل رہی ہو؛ ایپ سے باہر نکلیں تو الارم اپنے معمول کے وقت پر بجتا ہے۔</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

@@ -191,12 +191,9 @@ struct WakeTaskView: View {
     @State private var wrong = false
     @State private var count = 0
     @State private var motion = MotionReader()
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(spacing: 22) {
-            // El feneri (2. analiz #41)
-            if !preview { TorchButton() }
             Spacer(minLength: 12)
             Image(systemName: "alarm.waves.left.and.right").font(.system(size: 52)).foregroundStyle(Theme.accent)
             Text(L("wake.title")).font(.title2.weight(.semibold)).foregroundStyle(Theme.text).multilineTextAlignment(.center)
@@ -220,11 +217,8 @@ struct WakeTaskView: View {
         .padding(24)
         .frame(maxWidth: 520)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        // Duvar kâğıdı seçiliyse zemin o, yazılar koyu temanın açık renkleri (2. analiz #2)
-        .background {
-            if let w = task.wall, !w.isEmpty { AlarmWall(id: w).ignoresSafeArea() } else { AppBackdrop().ignoresSafeArea() }
-        }
-        .environment(\.colorScheme, (task.wall ?? "").isEmpty ? colorScheme : .dark)
+        // Duvar kâğıdı ve el feneri 27 Aralık 2026'da Android ile eşitlemede kalktı
+        .background { AppBackdrop().ignoresSafeArea() }
         .interactiveDismissDisabled()
         .onAppear {
             steps = only ?? task.steps
@@ -323,7 +317,6 @@ struct WakeTaskView: View {
             return
         }
         if preview { onDone(); return }
-        Torch.set(false)
         SleepLogStore.recordWake()
         WakeGame.record(wake: Date(), alarm: nil, task: true) // uyanma oyunu (2. analiz #7)
         BadgeStore.shared.hit(.uyanik)

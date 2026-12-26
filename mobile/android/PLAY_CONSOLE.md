@@ -119,6 +119,8 @@ zamanı" ekranını açar (`SYSTEM_ALERT_WINDOW` ile, aşağıda 6). Süre bitin
 alarm penceresinde (10–30 dk) ivmeölçeri okur, hafif uyku belirtisi (iki dakika hareket) görünce alarmı erken çalar;
 alarmdan 2 dk sonra ya da bildirimdeki "Durdur" ile kapanır. Tür `health`, izin `FOREGROUND_SERVICE_HEALTH`, önkoşul
 `HIGH_SAMPLING_RATE_SENSORS` (normal izin, sorulmaz; vücut sensörü ve etkinlik tanıma izni yok). Mikrofon ve kayıt yok.
+27 Aralık 2026'dan beri (iOS ile eşitleme) oturum yalnız uygulama açıkken (ekran kararır) ya da uyku sesi çalarken sürer;
+ikisi de yoksa kapanır ve alarm normal saatinde çalar.
 
 - **Tür:** Health
 - **Açıklama, yapıştır:**
@@ -135,9 +137,9 @@ alarmdan 2 dk sonra ya da bildirimdeki "Durdur" ile kapanır. Tür `health`, izi
 
 - **Video:** Alarm düzenle › Akıllı alarm "30 dk" → Uyku › Akıllı alarmla uyu → bildirim görünür → telefonu sallayınca
   (emülatörde sanal sensörle) alarm erken çalar. 30–60 sn.
-- **Alarm müziği bağlantısı** (Spotify/YouTube, `MusicLink`): yeni izin yok; alarm çalınca bağlantı `ACTION_VIEW` ile o
-  uygulamada açılır, alarm sesi `AlarmRingService`'te 1 dk sonra başlar (1b'deki mediaPlayback kullanımı). Veri güvenliği:
-  bağlantı cihazdan çıkmaz (yalnız kullanıcının seçtiği uygulamada açılır).
+- **Telefondaki şarkıyla alarm** (27 Aralık 2026, `AlarmSong`; Spotify/YouTube bağlantısının yerine): yeni izin yok; şarkı
+  sistemin dosya seçicisiyle seçilir, uygulamanın kendi klasörüne kopyalanır ve 30 saniyelik bölümü `AlarmRingService`'te
+  çalar (1b'deki mediaPlayback kullanımı). Veri güvenliği: şarkı cihazdan çıkmaz.
 
 ## 2. Tam ekran bildirim izni (Full-screen intent)
 

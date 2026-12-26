@@ -218,7 +218,7 @@
     <string name="tools_alarm_ytNote">Alarm çalınca bu video oynar; 1 dakika içinde kapatmazsanız alarm sesi de çalar (tarayıcı videoyu kendiliğinden oynatmazsa da). Video YouTube\'dan yüklendiği için “Harita ve dış veri” grubuna izin gerekir.</string>
     <string name="tools_alarm_ytInvalid">Bu bir YouTube bağlantısı değil.</string>
     <string name="tools_alarm_ytBlocked">YouTube müziği youtube-nocookie.com\'dan yüklenir; izin yoksa alarm kendi sesiyle çalar.</string>
-    <string name="tools_alarm_spotifyNote">Spotify tarayıcıda kendiliğinden çalmaz; Spotify\'ı alarm müziği olarak Android uygulamasında kullanabilirsiniz.</string>
+    <string name="tools_alarm_spotifyNote">Spotify tarayıcıda kendiliğinden çalmaz.</string>
     <string name="tools_alarm_snoozeLabel">Erteleme</string>
     <string name="tools_alarm_snoozeMin">%1$s dk</string>
     <string name="tools_alarm_volume">Ses düzeyi</string>
@@ -4451,5 +4451,7 @@
     <string name="ramadan_travelFail">Konum alınamadı; yeri yukarıdaki seçiciden değiştirin.</string>
     <string name="weather_nowShort">Şu an</string>
     <string name="weather_lowHigh">D:%1$s  Y:%2$s</string>
+    <string name="alarm_music_noteAll">Seçtiğiniz şarkının 30 saniyelik bir bölümü alarm sesi olur. Yalnız telefonda duran ses dosyaları kullanılabilir; şarkı telefonda kalır. Saati sesli söyleme açıksa o çalar.</string>
+    <string name="smart_howAll">Oturum, uygulama açıkken (ekran kararır) ya da uyku sesi çalarken sürer; uygulamadan çıkarsanız alarm normal saatinde çalar.</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

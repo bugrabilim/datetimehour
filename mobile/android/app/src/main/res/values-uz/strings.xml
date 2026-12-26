@@ -218,7 +218,7 @@
     <string name="tools_alarm_ytNote">Budilnik chalinganda bu video ijro etiladi; 1 daqiqa ichida oʻchirmasangiz, budilnik ovozi ham chalinadi (brauzer videoni oʻzi boshlamasa ham). Video YouTube dan yuklanadi, shuning uchun «Xarita va tashqi maʼlumotlar»ga ruxsat berilgan boʻlishi kerak.</string>
     <string name="tools_alarm_ytInvalid">Bu YouTube havolasi emas.</string>
     <string name="tools_alarm_ytBlocked">YouTube musiqasi youtube-nocookie.com dan yuklanadi; ruxsatsiz budilnik oʻz ovozi bilan chalinadi.</string>
-    <string name="tools_alarm_spotifyNote">Spotify brauzerda oʻzi boshlanmaydi; Spotify ni budilnik musiqasi sifatida Android ilovasida ishlatishingiz mumkin.</string>
+    <string name="tools_alarm_spotifyNote">Spotify brauzerda oʻzi boshlanmaydi.</string>
     <string name="tools_alarm_snoozeLabel">Kechiktirish</string>
     <string name="tools_alarm_snoozeMin">%1$s daq</string>
     <string name="tools_alarm_volume">Balandlik</string>
@@ -4451,5 +4451,7 @@
     <string name="ramadan_travelFail">Joylashuvingizni aniqlab boʻlmadi; joyni yuqoridagi tanlagich bilan oʻzgartiring.</string>
     <string name="weather_nowShort">Hozir</string>
     <string name="weather_lowHigh">Min:%1$s  Maks:%2$s</string>
+    <string name="alarm_music_noteAll">Tanlagan qo‘shig‘ingizning 30 soniyalik qismi budilnik ovozi bo‘ladi. Faqat telefonda saqlangan audio fayllardan foydalanish mumkin; qo‘shiq telefonda qoladi. Vaqtni ovozda aytish yoqilgan bo‘lsa, o‘sha chalinadi.</string>
+    <string name="smart_howAll">Seans ilova ochiq turganda (ekran xiralashadi) yoki uyqu ovozi chalinayotganda davom etadi; ilovadan chiqsangiz, budilnik odatdagi vaqtida chaladi.</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

@@ -202,14 +202,6 @@ class MoreScreensTest {
                 WakeTaskPanel(AlarmItem(id = "v", hour = 7, minute = 0, task = "speak")) {}
             }
         }
-        // Alarm duvar kâğıdı (2. analiz #2): gün batımı zemini, yazılar koyu temanın açık renkleri
-        shot("tr-alarm-gorevi-duvar") {
-            AlarmWallScreen("sunset") {
-                androidx.compose.foundation.layout.Column(Modifier.padding(24.dp)) {
-                    WakeTaskPanel(AlarmItem(id = "w", hour = 7, minute = 0, task = "math", wall = "sunset")) {}
-                }
-            }
-        }
     }
 
     /** 2. analiz #34 görev zinciri (1/2), #45 uyanma denetimi halkası */

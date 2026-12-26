@@ -100,7 +100,7 @@ struct SleepView: View {
                 HowItWorks(sections: [
                     (L("sleep.plan"), L("sleep.plan.note")),
                     (L("sleep.cycles"), L("sleep.cycles.note")),
-                    (L("alarm.smart"), L("smart.how") + " " + L("smart.howIOS")),
+                    (L("alarm.smart"), L("smart.how") + " " + L("smart.howAll")),
                     (L("sleep.sounds"), L("sleep.sounds.note") + " " + L("sleep.mixNote")),
                     (L("alarm.sunrise"), L("sleep.sunriseInfo")),
                     (L("settings.privacy"), L("sleep.privacy")),

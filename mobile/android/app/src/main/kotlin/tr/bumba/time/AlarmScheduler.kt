@@ -39,7 +39,6 @@ data class AlarmItem(
     val snooze: Int = 5,
     val skipUntil: Long = 0,
     val sound: String = "",
-    val vibrate: Boolean = true,
     val snoozeMax: Int = 0,
     val rise: Boolean = false,
     val skipHolidays: Boolean = false,
@@ -62,42 +61,37 @@ data class AlarmItem(
     val every: Int = 1,
     val anchor: String = "",
     val until: String = "",
-    /** Müzik bağlantısı (31 Ekim 2026; yalnız Android): çalınca Spotify ya da YouTube'da açılır, alarm sesi 1 dk sonra (MusicLink) */
-    val link: String = "",
+    /** Telefondaki şarkıyla alarm (27 Aralık 2026; iOS'taki AlarmMusic ile aynı): `music` uygulamanın kopyasının anahtarı
+     *  (files/alarm-music/<anahtar>), `musicName` gösterilen ad, `musicStart` çalan 30 saniyelik bölümün başı (sn) */
+    val music: String = "",
+    val musicName: String = "",
+    val musicStart: Int = 0,
     /** Akıllı alarm (31 Ekim 2026; iOS ile aynı alan): alarmdan önceki bu kadar dakikada uyku oturumu hafif uyku (hareket)
      *  algılarsa erken çalar; 0 = kapalı (SmartSleep) */
     val smart: Int = 0,
-    /** 2. analiz #41: çalarken sallayınca ertele; #42: sakin ön alarm (dk; 0 = kapalı); #43: kapanınca açılacak uygulama
-     *  (paket adı; yalnız Android); #52: uyku planının kalkış alarmı (plan değişince güncellenir, listede ayrı başlıkta) */
-    val shakeSnooze: Boolean = false,
+    /** 2. analiz #42: sakin ön alarm (dk; 0 = kapalı); #52: uyku planının kalkış alarmı (plan değişince güncellenir).
+     *  27 Aralık 2026 (iOS ile eşitleme): sallayınca erteleme, kapanınca uygulama açma, duvar kâğıdı, ses düzeyi, titreşim
+     *  seçimi, ertelemek için görev ve ses/güç tuşu kalktı; eski kayıtlardaki bu alanlar okunmaz. */
     val preAlarm: Int = 0,
-    val openApp: String = "",
     val sleepPlan: Boolean = false,
-    /** 2. analiz #2: çalma ekranının duvar kâğıdı (AlarmWalls; boş = tema rengi); #79: kulaklık bağlıysa yalnız kulaklıkta */
-    val wall: String = "",
-    /** 2. analiz #40: her ertelemede süre yarıya iner (en az 1 dk); "HH:MM" sonrasında erteleme kapalı; ses düzeyi % (0 = telefonun) */
+    /** 2. analiz #40: her ertelemede süre yarıya iner (en az 1 dk); "HH:MM" sonrasında erteleme kapalı */
     val snoozeShrink: Boolean = false,
     val snoozeEnd: String = "",
-    val volume: Int = 0,
     /** 2. analiz #132: bu şehrin saatiyle çalar (IANA; boş = telefonun saat dilimi) */
     val tz: String = "",
     /** 2. analiz #153: güneşe bağlı (rise/set) ± dakika; saat her gün seçili yerin doğuş/batışından hesaplanır */
     val sun: String = "",
     val sunOffset: Int = 0,
-    /** 2. analiz #34: asıl görevden sonra yapılacak görevler (en çok 2; "random" her çalmada rastgele seçilir);
-     *  #39: ertelemek için görev (none = serbest), ses tuşu ve güç tuşu ne yapsın (none, snooze, dismiss; yalnız Android) */
+    /** 2. analiz #34: asıl görevden sonra yapılacak görevler (en çok 2; "random" her çalmada rastgele seçilir) */
     val chain: List<String> = emptyList(),
-    val snoozeTask: String = "none",
-    val keyAction: String = "none",
-    val powerAction: String = "none",
 ) {
     /** Kapatırken sırayla istenecek görevler (asıl görev + zincir; rastgele olanlar çözülmüş) */
     fun taskChain(random: kotlin.random.Random = kotlin.random.Random.Default): List<String> =
         (listOf(effectiveTask) + chain.map { fix(it) }).filter { it != "none" }.map { if (it == "random") RANDOM_TASKS.random(random) else it }
 
-    /** Kamera kullanan görevler (kod okutma, yer ve nesne fotoğrafı) 24 Aralık 2026'da kalktı (patronun kararı, soru 115):
-     *  eski kayıtlarda matematik sorulur */
-    private fun fix(t: String) = if (t in CAMERA_TASKS) "math" else t
+    /** Kamera kullanan görevler (kod okutma, yer ve nesne fotoğrafı) 24 Aralık 2026'da, ışık görevi 27 Aralık 2026'da
+     *  (iOS'ta ışık algılayıcısı yok) kalktı: eski kayıtlarda matematik sorulur */
+    private fun fix(t: String) = if (t in CAMERA_TASKS || t == "light") "math" else t
 
     /** Kapatırken istenecek görev; yoksa "none" */
     val effectiveTask: String get() = fix(task)
@@ -221,13 +215,13 @@ data class AlarmItem(
 
     fun toJson(): JSONObject = JSONObject().put("id", id).put("hour", hour).put("minute", minute).put("label", label)
         .put("days", JSONArray(days)).put("enabled", enabled).put("snooze", snooze).put("skipUntil", skipUntil)
-        .put("sound", sound).put("vibrate", vibrate).put("snoozeMax", snoozeMax).put("rise", rise).put("skipHolidays", skipHolidays)
+        .put("sound", sound).put("snoozeMax", snoozeMax).put("rise", rise).put("skipHolidays", skipHolidays)
         .put("sunrise", sunrise).put("task", task).put("taskLevel", taskLevel).put("code", code).put("wakeCheck", wakeCheck)
         .put("preNotify", preNotify).put("speak", speak).put("date", date).put("every", every).put("anchor", anchor).put("until", until)
-        .put("link", link).put("smart", smart).put("shakeSnooze", shakeSnooze).put("preAlarm", preAlarm).put("openApp", openApp)
-        .put("sleepPlan", sleepPlan).put("wall", wall)
-        .put("snoozeShrink", snoozeShrink).put("snoozeEnd", snoozeEnd).put("volume", volume).put("tz", tz).put("sun", sun).put("sunOffset", sunOffset)
-        .put("chain", JSONArray(chain)).put("snoozeTask", snoozeTask).put("keyAction", keyAction).put("powerAction", powerAction)
+        .put("music", music).put("musicName", musicName).put("musicStart", musicStart).put("smart", smart).put("preAlarm", preAlarm)
+        .put("sleepPlan", sleepPlan)
+        .put("snoozeShrink", snoozeShrink).put("snoozeEnd", snoozeEnd).put("tz", tz).put("sun", sun).put("sunOffset", sunOffset)
+        .put("chain", JSONArray(chain))
 
     companion object {
         private const val KEY = "alarms"
@@ -241,7 +235,6 @@ data class AlarmItem(
         val PRE_NOTIFY_CHOICES = listOf(0, 15, 30, 60)
         val SMART_CHOICES = listOf(0, 10, 20, 30)
         val PRE_ALARM_CHOICES = listOf(0, 10, 20, 30)
-        val VOLUME_CHOICES = listOf(0, 30, 50, 70, 100)
         fun sunOffsetText(m: Int): String = when {
             m == 0 -> L("alarm.sunExact")
             m < 0 -> T("alarm.sunBefore", -m)
@@ -253,7 +246,6 @@ data class AlarmItem(
         val CAMERA_TASKS = setOf("code", "photo", "object")
         /** Seçilebilen görevler (kamera kullananlar hariç) */
         val TASK_KINDS: List<String> get() = tr.bumba.time.core.WakeTask.KINDS.filter { it !in CAMERA_TASKS }
-        val KEY_ACTIONS = listOf("none", "snooze", "dismiss")
         val SUN_OFFSETS = listOf(-60, -30, -15, 0, 15, 30, 60)
         /** Şehre bağlı alarmda seçilebilen dilimler: dünya saatleri şehirleri */
         val TZ_CHOICES: List<String> get() = City.all.map { it.zone.id }.distinct()
@@ -289,19 +281,17 @@ data class AlarmItem(
             return AlarmItem(
                 o.getString("id"), o.getInt("hour"), o.getInt("minute"), o.optString("label"), days,
                 o.optBoolean("enabled", true), o.optInt("snooze", 5), o.optLong("skipUntil", 0),
-                o.optString("sound", ""), o.optBoolean("vibrate", true), o.optInt("snoozeMax", 0), o.optBoolean("rise", false),
+                o.optString("sound", ""), o.optInt("snoozeMax", 0), o.optBoolean("rise", false),
                 o.optBoolean("skipHolidays", false), o.optInt("sunrise", 0),
                 o.optString("task", "none"), o.optInt("taskLevel", 2), o.optString("code", ""), o.optBoolean("wakeCheck", false),
                 o.optInt("preNotify", 0), o.optBoolean("speak", false),
                 o.optString("date", ""), o.optInt("every", 1), o.optString("anchor", ""), o.optString("until", ""),
-                link = o.optString("link", ""), smart = o.optInt("smart", 0),
-                shakeSnooze = o.optBoolean("shakeSnooze", false), preAlarm = o.optInt("preAlarm", 0), openApp = o.optString("openApp", ""),
-                sleepPlan = o.optBoolean("sleepPlan", false), wall = o.optString("wall", ""),
-                snoozeShrink = o.optBoolean("snoozeShrink", false), snoozeEnd = o.optString("snoozeEnd", ""), volume = o.optInt("volume", 0),
+                music = o.optString("music", ""), musicName = o.optString("musicName", ""), musicStart = o.optInt("musicStart", 0),
+                smart = o.optInt("smart", 0), preAlarm = o.optInt("preAlarm", 0),
+                sleepPlan = o.optBoolean("sleepPlan", false),
+                snoozeShrink = o.optBoolean("snoozeShrink", false), snoozeEnd = o.optString("snoozeEnd", ""),
                 tz = o.optString("tz", ""), sun = o.optString("sun", ""), sunOffset = o.optInt("sunOffset", 0),
                 chain = o.optJSONArray("chain")?.let { a -> (0 until a.length()).map { a.getString(it) } } ?: emptyList(),
-                snoozeTask = o.optString("snoozeTask", "none"), keyAction = o.optString("keyAction", "none"),
-                powerAction = o.optString("powerAction", "none"),
             )
         }
 
@@ -392,17 +382,17 @@ object AlarmScheduler {
         return id
     }
 
-    /** Alarmın kanalı: varsayılan ses ve titreşimde "alarm"; başka ses ya da titreşimsiz için ayrı kanal */
+    /** Alarmın kanalı: varsayılan seste "alarm"; başka ses için ayrı kanal (titreşim her zaman açık) */
     fun channelFor(c: Context, item: AlarmItem?): String {
-        if (item == null || (item.sound.isEmpty() && item.vibrate) || Build.VERSION.SDK_INT < 26) return CHANNEL_ALARM
-        val id = "alarm-" + Integer.toHexString((item.sound + "|" + item.vibrate).hashCode())
+        if (item == null || item.sound.isEmpty() || Build.VERSION.SDK_INT < 26) return CHANNEL_ALARM
+        val id = "alarm-" + Integer.toHexString((item.sound + "|true").hashCode())
         val nm = c.getSystemService(NotificationManager::class.java)
         if (nm.getNotificationChannel(id) == null) {
             val uri = item.sound.takeIf { it.isNotEmpty() }?.let(android.net.Uri::parse) ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
             val ch = NotificationChannel(id, L("tools.hub.cards.alarm.name") + " · " + soundTitle(c, item.sound), NotificationManager.IMPORTANCE_HIGH)
             ch.setSound(uri, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
-            ch.enableVibration(item.vibrate)
-            if (item.vibrate) ch.vibrationPattern = longArrayOf(0, 600, 400, 600, 400, 600)
+            ch.enableVibration(true)
+            ch.vibrationPattern = longArrayOf(0, 600, 400, 600, 400, 600)
             ch.lockscreenVisibility = NotificationCompat.VISIBILITY_PUBLIC
             nm.createNotificationChannel(ch)
         }
@@ -505,9 +495,8 @@ object AlarmScheduler {
         if (!canNotify(c)) return
         if (kind == WakeCheck.KIND) { WakeCheck.ask(c, id); return }
         val item = if (kind == "alarm") AlarmItem.find(id) else null
-        // Kademeli ses, saati sesli söyleme ya da müzik bağlantısı: ses hizmette çalar
-        // Kulaklıkta çal (2. analiz #79): kulaklık bağlıysa ses hizmette, medya akışında çalar
-        if ((item?.rise == true || item?.speak == true || item?.link?.isNotEmpty() == true || (item?.volume ?: 0) in 1..99) && AlarmRingService.start(c, id, title, kind)) return
+        // Kademeli ses, saati sesli söyleme ya da telefondaki şarkı: ses hizmette çalar
+        if ((item?.rise == true || item?.speak == true || item?.music?.isNotEmpty() == true) && AlarmRingService.start(c, id, title, kind)) return
         runCatching { NotificationManagerCompat.from(c).notify(id.hashCode(), notification(c, id, title, kind, silent = false)) }
     }
 

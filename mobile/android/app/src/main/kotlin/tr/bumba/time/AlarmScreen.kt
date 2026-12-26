@@ -92,6 +92,7 @@ fun AlarmScreen(onGeo: () -> Unit = {}) {
         items = list.sortedWith(compareBy({ it.hour }, { it.minute }))
         AlarmItem.save(items)
         AlarmScheduler.sync(context, items)
+        AlarmSong.cleanup(context, items)
         // Bildirim izni ilk alarm eklenirken istenir (Android 13+)
         if (!notify && !primed && Build.VERSION.SDK_INT >= 33 && items.any { it.enabled }) { primed = true; primer = true }
     }
@@ -152,7 +153,7 @@ fun AlarmScreen(onGeo: () -> Unit = {}) {
                                         Spacer(Modifier.width(5.dp))
                                     }
                                     Text((if (item.chain.isNotEmpty()) "+${item.chain.size} " else "") + item.title + " · " + item.repeatText +
-                                        (if (item.link.isNotEmpty()) " · ▶ " + (if (MusicLink.kind(item.link) == "spotify") "Spotify" else "YouTube") else "") +
+                                        (if (item.music.isNotEmpty()) " · ♪ " + item.musicName else "") +
                                         (if (item.smart > 0) " · " + L("alarm.smart") else "") + (if (item.preAlarm > 0) " · " + L("alarm.preAlarm") else ""),
                                         color = Theme.c.muted, fontSize = 14.sp)
                                 }
@@ -284,7 +285,6 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
     var pickDate by remember { mutableStateOf(0) }
     var snooze by remember { mutableStateOf(item.snooze) }
     var sound by remember { mutableStateOf(item.sound) }
-    var vibrate by remember { mutableStateOf(item.vibrate) }
     var snoozeMax by remember { mutableStateOf(item.snoozeMax) }
     var rise by remember { mutableStateOf(item.rise) }
     var skipHolidays by remember { mutableStateOf(item.skipHolidays) }
@@ -296,26 +296,18 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
     var wakeCheck by remember { mutableStateOf(item.wakeCheck) }
     var preNotify by remember { mutableStateOf(item.preNotify) }
     var speak by remember { mutableStateOf(item.speak) }
-    // Müzik bağlantısı (Spotify/YouTube) ve akıllı alarm penceresi (31 Ekim 2026)
-    var link by remember { mutableStateOf(item.link) }
+    // Telefondaki şarkı (27 Aralık 2026, iOS'taki gibi) ve akıllı alarm penceresi
+    var music by remember { mutableStateOf(Triple(item.music, item.musicName, item.musicStart)) }
     var smart by remember { mutableStateOf(item.smart) }
-    var shakeSnooze by remember { mutableStateOf(item.shakeSnooze) }
     var preAlarm by remember { mutableStateOf(item.preAlarm) }
-    var openApp by remember { mutableStateOf(item.openApp) }
-    var wall by remember { mutableStateOf(item.wall) }
     // 2. analiz #40, #132, #153, #34, #39
     var snoozeShrink by remember { mutableStateOf(item.snoozeShrink) }
     var snoozeEnd by remember { mutableStateOf(item.snoozeEnd) }
-    var volume by remember { mutableStateOf(item.volume) }
     var tz by remember { mutableStateOf(item.tz) }
     var sun by remember { mutableStateOf(item.sun) }
     var sunOffset by remember { mutableStateOf(item.sunOffset) }
     var chain by remember { mutableStateOf(item.chain) }
-    var snoozeTask by remember { mutableStateOf(item.snoozeTask) }
-    var keyAction by remember { mutableStateOf(item.keyAction) }
-    var powerAction by remember { mutableStateOf(item.powerAction) }
     var tryTask by remember { mutableStateOf(false) }
-    val linkNorm = MusicLink.normalize(link)
     // Zil sesi seçici (sistem penceresi); "Sessiz" seçilirse varsayılana dönülür
     val pickSound = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         if (r.resultCode == android.app.Activity.RESULT_OK) {
@@ -382,10 +374,6 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
                 }
                 ChoiceRow(L("alarm.snooze"), if (snooze == 0) L("alarm.snoozeOff") else T("alarm.snoozeMin", snooze),
                     AlarmItem.SNOOZE_CHOICES.map { it to (if (it == 0) L("alarm.snoozeOff") else T("alarm.snoozeMin", it)) }) { snooze = it }
-                // Ses düzeyi (2. analiz #40): alarm ses düzeyinin yüzdesi
-                fun volText(v: Int) = if (v == 0) L("alarm.volume.phone") else Fmt.percent(v)
-                ChoiceRow(L("alarm.volume"), volText(volume), AlarmItem.VOLUME_CHOICES.map { it to volText(it) }) { volume = it }
-                Text(L("alarm.volumeNote"), color = Theme.c.muted, fontSize = 12.sp)
                 Row(
                     Modifier.fillMaxWidth().clickable {
                         val current = sound.takeIf { it.isNotEmpty() }?.let(Uri::parse) ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
@@ -409,17 +397,8 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
                     Text(AlarmTones.id(sound)?.let { L("tone.$it") } ?: "›", color = Theme.c.text, fontSize = 15.sp, maxLines = 1)
                 }
                 if (toneLibrary) AlarmToneDialog(sound, { sound = it; toneLibrary = false }, { toneLibrary = false })
-                // Alarm ekranı duvar kâğıdı (2. analiz #2)
-                var wallPicker by remember { mutableStateOf(false) }
-                Row(Modifier.fillMaxWidth().clickable { wallPicker = true }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(L("wall.title"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-                    Text(AlarmWalls.title(wall), color = Theme.c.text, fontSize = 15.sp, maxLines = 1)
-                }
-                if (wallPicker) AlarmWallDialog(wall, time.hour, time.minute, { wall = it; wallPicker = false }, { wallPicker = false })
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(L("alarm.vibrate"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-                    SoftSwitch(vibrate, { vibrate = it }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-                }
+                // Telefondaki şarkı (iOS'taki "Müzik" bölümü ile aynı): seçilen şarkının 30 saniyelik bölümü çalar
+                AlarmSongRow(music.first, music.second) { key, name, start -> music = Triple(key, name, start) }
                 // Gelişmiş (2. analiz #201): kapalı gelir; saat, günler, ses ve erteleme üstte kalır
                 Row(
                     Modifier.fillMaxWidth().clickable { advanced = !advanced }.padding(vertical = 6.dp),
@@ -435,7 +414,6 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
                     HowItWorks(listOf(
                         L("alarm.smart") to L("alarm.smart.note"),
                         L("alarm.sunrise") to L("alarm.sunriseNote"),
-                        L("alarm.keys") to L("alarm.keysNote"),
                         L("alarm.task.heading") to (L("alarm.task.note") + " " + L("alarm.code.hint")),
                         L("alarm.wakeCheck") to L("alarm.wakeCheck.note"),
                     ))
@@ -480,9 +458,6 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
                         val endChoices = (if (snoozeEnd !in ends) ends + snoozeEnd else ends)
                         fun endText(e: String) = if (e.isEmpty()) L("alarm.snoozeEnd.none") else e
                         ChoiceRow(L("alarm.snoozeEnd"), endText(snoozeEnd), endChoices.indices.map { it to endText(endChoices[it]) }) { snoozeEnd = endChoices[it] }
-                        // 2. analiz #39: ertelemek için görev
-                        val snoozeKinds = listOf("none", "math", "memory", "typing", "shake", "random")
-                        ChoiceRow(L("alarm.snoozeTask"), L("alarm.task.$snoozeTask"), snoozeKinds.indices.map { it to L("alarm.task.${snoozeKinds[it]}") }) { snoozeTask = snoozeKinds[it] }
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
@@ -490,16 +465,6 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
                             Text(L("alarm.riseNote"), color = Theme.c.muted, fontSize = 12.sp)
                         }
                         SoftSwitch(rise, { rise = it }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-                    }
-                    // Müzik bağlantısı: çalınca Spotify ya da YouTube'da açılır, alarm sesi 1 dk sonra (MusicLink)
-                    OutlinedTextField(link, { link = it.take(300) }, Modifier.fillMaxWidth(), singleLine = true,
-                        label = { Text(L("alarm.link")) }, placeholder = { Text(L("alarm.link.placeholder")) },
-                        isError = linkNorm == null,
-                        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Uri))
-                    Text(L(if (linkNorm == null) "alarm.link.invalid" else "alarm.link.note"),
-                        color = if (linkNorm == null) Theme.c.err else Theme.c.muted, fontSize = 12.sp)
-                    if (!linkNorm.isNullOrEmpty()) TextButton(onClick = { MusicLink.open(context, linkNorm) }) {
-                        Text("▶ " + L("alarm.link.try"), color = Theme.c.accent)
                     }
                     // Akıllı alarm (SmartSleep): Uyku ekranındaki oturum açıkken pencerede hafif uyku algılanırsa erken çalar
                     fun smartText(m: Int) = if (m == 0) L("alarm.snoozeOff") else T("alarm.smartMin", m)
@@ -515,27 +480,14 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
                     fun preText(m: Int) = if (m == 0) L("alarm.preOff") else T("alarm.preMin", m)
                     ChoiceRow(L("alarm.pre"), preText(preNotify), AlarmItem.PRE_NOTIFY_CHOICES.map { it to preText(it) }) { preNotify = it }
                     Text(L("alarm.preNote"), color = Theme.c.muted, fontSize = 12.sp)
-                    // Sakin ön alarm (2. analiz #42), sallayınca ertele (#41), kapanınca uygulama aç (#43)
+                    // Sakin ön alarm (2. analiz #42)
                     ChoiceRow(L("alarm.preAlarm"), preText(preAlarm), AlarmItem.PRE_ALARM_CHOICES.map { it to preText(it) }) { preAlarm = it }
                     Text(L("alarm.preAlarmNote"), color = Theme.c.muted, fontSize = 12.sp)
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(L("alarm.shakeSnooze"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-                        SoftSwitch(shakeSnooze, { shakeSnooze = it }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-                    }
-                    // Ses tuşu ve güç tuşu (2. analiz #39)
-                    val keyNames = AlarmItem.KEY_ACTIONS
-                    ChoiceRow(L("alarm.keys"), L("alarm.key.$keyAction"), keyNames.indices.map { it to L("alarm.key.${keyNames[it]}") }) { keyAction = keyNames[it] }
-                    ChoiceRow(L("alarm.power"), L("alarm.key.$powerAction"), keyNames.indices.map { it to L("alarm.key.${keyNames[it]}") }) { powerAction = keyNames[it] }
-                    OpenAppRow(openApp) { openApp = it }
                     // Gün doğumu ışığı (rakip analizi #17): tam ekran saat açıkken alarmdan önce ekran yavaşça aydınlanır
                     fun sunriseText(m: Int) = if (m == 0) L("alarm.snoozeOff") else T("alarm.sunriseMin", m)
                     ChoiceRow(L("alarm.sunrise"), sunriseText(sunrise), AlarmItem.SUNRISE_CHOICES.map { it to sunriseText(it) }) { sunrise = it }
                     // Kapatma görevi ve uyanma denetimi (rakip analizi #13)
-                    val hasLight = remember {
-                        (context.getSystemService(android.content.Context.SENSOR_SERVICE) as? android.hardware.SensorManager)
-                            ?.getDefaultSensor(android.hardware.Sensor.TYPE_LIGHT) != null
-                    }
-                    val kinds = AlarmItem.TASK_KINDS + (if (hasLight) listOf("light") else emptyList()) + "random"
+                    val kinds = AlarmItem.TASK_KINDS + "random"
                     ChoiceRow(L("alarm.task"), L("alarm.task.$task"), kinds.indices.map { it to L("alarm.task.${kinds[it]}") }) { task = kinds[it] }
                     // Görev zinciri (2. analiz #34): asıl görevden sonra en çok iki görev daha
                     if (task != "none") {
@@ -569,17 +521,16 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
             }
         },
         confirmButton = {
-            TextButton(enabled = linkNorm != null, onClick = {
+            TextButton(onClick = {
                 onSave(item.copy(hour = time.hour, minute = time.minute, label = label.trim(), days = days, enabled = true,
-                    link = linkNorm ?: "", smart = smart, shakeSnooze = shakeSnooze, preAlarm = preAlarm, openApp = openApp, wall = wall,
-                    snooze = snooze, skipUntil = 0, sound = sound, vibrate = vibrate, snoozeMax = snoozeMax, rise = rise,
+                    music = music.first, musicName = music.second, musicStart = music.third, smart = smart, preAlarm = preAlarm,
+                    snooze = snooze, skipUntil = 0, sound = sound, snoozeMax = snoozeMax, rise = rise,
                     skipHolidays = skipHolidays && days.isNotEmpty(), sunrise = sunrise, task = task, taskLevel = taskLevel,
                     code = code, wakeCheck = wakeCheck, preNotify = preNotify, speak = speak,
                     date = if (days.isEmpty()) onDate else "", every = if (days.isEmpty()) 1 else every, anchor = anchor,
                     until = if (days.isEmpty()) "" else until,
-                    snoozeShrink = snoozeShrink, snoozeEnd = snoozeEnd, volume = volume, tz = if (sun.isEmpty()) tz else "", sun = sun,
-                    sunOffset = sunOffset, chain = if (task == "none") emptyList() else chain.filter { it != "none" },
-                    snoozeTask = snoozeTask, keyAction = keyAction, powerAction = powerAction))
+                    snoozeShrink = snoozeShrink, snoozeEnd = snoozeEnd, tz = if (sun.isEmpty()) tz else "", sun = sun,
+                    sunOffset = sunOffset, chain = if (task == "none") emptyList() else chain.filter { it != "none" }))
             }) { Text(L("alarm.save"), color = Theme.c.accent) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(L("alarm.cancel"), color = Theme.c.muted) } },

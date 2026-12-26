@@ -218,7 +218,7 @@
     <string name="tools_alarm_ytNote">عند رنين المنبّه يُشغَّل هذا الفيديو؛ وإن لم توقفه خلال دقيقة واحدة يرنّ صوت المنبّه أيضًا (وكذلك إن لم يبدأ المتصفح تشغيل الفيديو تلقائيًا). يُحمَّل الفيديو من YouTube، لذا يلزم السماح بمجموعة «الخرائط والبيانات الخارجية».</string>
     <string name="tools_alarm_ytInvalid">هذا ليس رابط YouTube.</string>
     <string name="tools_alarm_ytBlocked">تُحمَّل موسيقى YouTube من youtube-nocookie.com؛ ومن دون إذن يرنّ المنبّه بصوته الخاص.</string>
-    <string name="tools_alarm_spotifyNote">لا يبدأ Spotify تلقائيًا في المتصفح؛ يمكنك استخدام Spotify موسيقى للمنبّه في تطبيق Android.</string>
+    <string name="tools_alarm_spotifyNote">لا يبدأ Spotify تلقائيًا في المتصفح.</string>
     <string name="tools_alarm_snoozeLabel">الغفوة</string>
     <string name="tools_alarm_snoozeMin">%1$s د</string>
     <string name="tools_alarm_volume">مستوى الصوت</string>
@@ -4451,5 +4451,7 @@
     <string name="ramadan_travelFail">تعذّر تحديد موقعك؛ غيّر المكان من القائمة أعلاه.</string>
     <string name="weather_nowShort">الآن</string>
     <string name="weather_lowHigh">الصغرى:%1$s  العظمى:%2$s</string>
+    <string name="alarm_music_noteAll">يصبح جزء مدته 30 ثانية من الأغنية التي تختارها صوت المنبّه. لا يمكن استخدام إلا الملفات الصوتية المحفوظة على الهاتف، وتبقى الأغنية على الهاتف. إذا كان نطق الوقت مفعّلًا فهو الذي يُشغَّل.</string>
+    <string name="smart_howAll">تستمر الجلسة ما دام التطبيق مفتوحًا (تخفت الشاشة) أو ما دام صوت النوم يعمل؛ وإذا خرجت من التطبيق يرنّ المنبّه في وقته المعتاد.</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

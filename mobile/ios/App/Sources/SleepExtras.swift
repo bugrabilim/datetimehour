@@ -69,35 +69,6 @@ enum SleepLogStore {
     }
 }
 
-/// El feneri (2. analiz #41): iPhone'da alarm sistemin ekranında çaldığı için yalnız uygulamadaki alarm görevi ekranında
-@MainActor
-enum Torch {
-    static var available: Bool { AVCaptureDevice.default(for: .video)?.hasTorch == true }
-
-    static func set(_ on: Bool) {
-        guard let d = AVCaptureDevice.default(for: .video), d.hasTorch, (try? d.lockForConfiguration()) != nil else { return }
-        d.torchMode = on ? .on : .off
-        d.unlockForConfiguration()
-    }
-}
-
-struct TorchButton: View {
-    @State private var on = false
-    var body: some View {
-        if Torch.available {
-            Button {
-                on.toggle()
-                Torch.set(on)
-            } label: {
-                Label(L("alarm.torch"), systemImage: on ? "flashlight.on.fill" : "flashlight.off.fill")
-            }
-            .buttonStyle(.bordered)
-            .tint(on ? Theme.accent : Theme.muted)
-            .onDisappear { Torch.set(false) }
-        }
-    }
-}
-
 /// Uyku planının kalkış alarmı (2. analiz #52): tek alarm, `sleepPlan` işaretli; plan değişince saati ve günleri güncellenir
 @MainActor
 enum SleepPlanAlarm {

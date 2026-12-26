@@ -22,10 +22,9 @@ class AlarmSleepExtrasTest {
     }
 
     @Test fun newFieldsRoundTrip() {
-        val a = AlarmItem(hour = 7, minute = 0, shakeSnooze = true, preAlarm = 20, openApp = "com.example", sleepPlan = true)
+        val a = AlarmItem(hour = 7, minute = 0, preAlarm = 20, sleepPlan = true)
         val b = AlarmItem.fromJson(a.toJson())
-        assertEquals(a.shakeSnooze, b.shakeSnooze); assertEquals(20, b.preAlarm)
-        assertEquals("com.example", b.openApp); assertTrue(b.sleepPlan)
+        assertEquals(20, b.preAlarm); assertTrue(b.sleepPlan)
     }
 
     @Test fun vacationPause() {

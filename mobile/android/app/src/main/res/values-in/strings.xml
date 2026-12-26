@@ -218,7 +218,7 @@
     <string name="tools_alarm_ytNote">Saat alarm berbunyi, video ini diputar; jika tidak Anda matikan dalam 1 menit, suara alarm juga berbunyi (juga bila peramban tidak memutar video dengan sendirinya). Video dimuat dari YouTube, jadi grup “Peta dan data eksternal” harus diizinkan.</string>
     <string name="tools_alarm_ytInvalid">Ini bukan tautan YouTube.</string>
     <string name="tools_alarm_ytBlocked">Musik YouTube dimuat dari youtube-nocookie.com; tanpa izin, alarm berbunyi dengan suaranya sendiri.</string>
-    <string name="tools_alarm_spotifyNote">Spotify tidak diputar dengan sendirinya di peramban; Anda dapat memakai Spotify sebagai musik alarm di aplikasi Android.</string>
+    <string name="tools_alarm_spotifyNote">Spotify tidak diputar dengan sendirinya di peramban.</string>
     <string name="tools_alarm_snoozeLabel">Tunda</string>
     <string name="tools_alarm_snoozeMin">%1$s mnt</string>
     <string name="tools_alarm_volume">Volume</string>
@@ -4451,5 +4451,7 @@
     <string name="ramadan_travelFail">Lokasi tidak didapat; ubah tempat lewat pemilih di atas.</string>
     <string name="weather_nowShort">Kini</string>
     <string name="weather_lowHigh">Min:%1$s  Maks:%2$s</string>
+    <string name="alarm_music_noteAll">Bagian 30 detik dari lagu yang Anda pilih menjadi suara alarm. Hanya file audio yang tersimpan di ponsel yang dapat digunakan; lagu tetap di ponsel. Jika pengucapan jam aktif, itulah yang diputar.</string>
+    <string name="smart_howAll">Sesi berjalan selama aplikasi terbuka (layar meredup) atau selama suara tidur diputar; jika Anda keluar dari aplikasi, alarm berbunyi pada waktu biasanya.</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

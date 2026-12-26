@@ -60,7 +60,7 @@ object Prefs {
         clockFont = sp.getString("clockFont", "rounded")!!
         fsPhoto = sp.getLong("fsPhoto", 0L)
         fsBg = sp.getString(FullscreenBackground.KEY, null)
-        nightMode = sp.getString(NightMode.KEY, "off")!!
+        nightMode = sp.getString(NightMode.KEY, "off")!!.let { if (it == "light") "auto" else it }
         FsLook.load()
         ClockLook.load()
         world = sp.getString("world", City.DEFAULT_KEYS)!!
