@@ -62,6 +62,7 @@ struct HourlyChartCard: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
+                    Text(L("weather.hourlyHeading")).font(.headline)
                     Text(labels[metric] + (metric == 0 ? (Units.imperial ? " (°F)" : " (°C)") : metric == 1 ? " (%)" : ""))
                         .font(.footnote).foregroundStyle(Theme.muted)
                 }

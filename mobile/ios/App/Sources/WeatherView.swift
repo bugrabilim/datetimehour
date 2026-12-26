@@ -56,12 +56,11 @@ struct WeatherView: View {
                                 }
                             }
                     }
-                    // "⋯" yerine sayfanın sonunda "Daha fazla" (25 Aralık 2026, patronun kararı): paylaş ve kartlar
-                    SectionTitle(text: L("common.more")).frame(maxWidth: .infinity, alignment: .leading)
-                    VStack(spacing: 4) {
-                        MoreLinkRow(icon: "slider.horizontal.3", title: L("weather.cards")) { editingCards = true }
+                    // En altta yalnız "Kartları sırala" düğmesi (27 Aralık 2026, patronun isteği; "Daha fazla" bölümü kalktı)
+                    Button { editingCards = true } label: {
+                        Label(L("weather.cards"), systemImage: "slider.horizontal.3").frame(maxWidth: .infinity).padding(.vertical, 6)
                     }
-                    .card(padding: 12)
+                    .buttonStyle(.bordered).buttonBorderShape(.capsule).tint(Theme.accent)
                     // Apple Hava Durumu işareti aynı sayfanın en altında (27 Aralık 2026, patronun isteği; App Review 5.2.5:
                     // WeatherKit verisinin gösterildiği ekranda görünür olmalı)
                     AppleWeatherMark().padding(.top, 8)
@@ -329,10 +328,10 @@ enum WeatherCards {
     /// saatlik eğri saatlik kartın yerine geçti; kartlar açılıp kapanır (`weather.on`), varsayılan beş kart. WeatherKit'in
     /// resmî uyarı kartı 27 Aralık 2026'da Android ile eşitlemede kalktı (Open-Meteo'da yok)
     /// 27 Aralık 2026 (patronun isteği; Android ile aynı): "Şimdi" kartı ve hava etkinliğinin anahtarı (Saat görünümü'nde
-    /// duruyor) kalktı; Ayrıntılar, Güneş ve Ay ile Ay varsayılan açık, Güneş ve Ay sondan bir önce, Ay en altta
+    /// duruyor) kalktı; Ay varsayılan açık ve en altta, Güneş ve Ay sondan bir önce; Ayrıntılar ile Güneş ve Ay kapalı
     static let all = ["hourly", "daily", "air", "details", "report", "sun", "moon"]
     static let onKey = "weather.on"
-    static let defaultOn = ["hourly", "daily", "air", "details", "sun", "moon"]
+    static let defaultOn = ["hourly", "daily", "air", "moon"]
 
     /// Bir kezlik (27 Aralık 2026, patronun isteği: saatlik kart 10 günlüğün üstünde olsun): eski kayıtta saatlik kart
     /// kapalıysa ya da aşağıdaysa açılır ve günlük tahminin hemen üstüne alınır
@@ -349,12 +348,12 @@ enum WeatherCards {
                 onRaw = all.filter(on.contains).joined(separator: ",")
             }
         }
-        // İkinci kez (27 Aralık 2026): Ayrıntılar, Güneş ve Ay, Ay açılır; Güneş ve Ay ile Ay en alta alınır
+        // İkinci kez (27 Aralık 2026): Ay açılır; Güneş ve Ay ile Ay en alta alınır
         guard !d.bool(forKey: "weather.order.v3") else { return }
         d.set(true, forKey: "weather.order.v3")
         if !orderRaw.isEmpty { orderRaw = (order(orderRaw).filter { $0 != "sun" && $0 != "moon" } + ["sun", "moon"]).joined(separator: ",") }
         if !onRaw.isEmpty {
-            let on = Set(onRaw.split(separator: ",").map(String.init)).union(["details", "sun", "moon"])
+            let on = Set(onRaw.split(separator: ",").map(String.init)).union(["moon"])
             onRaw = all.filter(on.contains).joined(separator: ",")
         }
     }

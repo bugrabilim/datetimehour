@@ -115,11 +115,8 @@ fun WeatherScreen() {
                     orderRaw = list.joinToString(","); Prefs.store.edit().putString(WeatherCards.KEY, orderRaw).apply()
                     onSet = on; WeatherCards.saveOn(on)
                 }, onDismiss = { editing = false })
-                // "Daha fazla" en altta (25 Aralık 2026, patronun isteği): paylaşım kartı ve kartlar
-                Text(L("common.more"), Modifier.fillMaxWidth(), color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-                AppCard(padding = 4) {
-                    MoreRow("sliders", L("weather.cards")) { editing = true }
-                }
+                // En altta yalnız "Kartları sırala" düğmesi (27 Aralık 2026, patronun isteği; "Daha fazla" bölümü kalktı)
+                RoundButton(L("weather.cards"), false, "sliders", Modifier.fillMaxWidth()) { editing = true }
             }
             failed -> {
                 Text(L("weather.error"), color = Theme.c.muted, textAlign = TextAlign.Center)
@@ -141,9 +138,9 @@ object WeatherCards {
     /** 25 Aralık 2026 sadeleştirmesi: saatlik şerit ve grafik tek kart, meteogram, model karşılaştırması ve "Dışarıda ne
      *  yapılır?" kalktı; varsayılan olarak 5 kart açık ([DEFAULT_ON]), öbürleri "Kartlar"dan açılır (`weather.on`). */
     // 27 Aralık 2026 (patronun isteği): "Şimdi" kartı ve hava etkinliğinin anahtarı (artık Ayarlar › Saat görünümü'nde)
-    // kalktı; Ayrıntılar, Güneş ve Ay ile Ay varsayılan açık, Güneş ve Ay sondan bir önce, Ay en altta
+    // kalktı; Ay varsayılan açık ve en altta, Güneş ve Ay sondan bir önce; Ayrıntılar ile Güneş ve Ay varsayılan kapalı
     val ALL = listOf("hourly", "daily", "air", "details", "report", "sun", "moon")
-    val DEFAULT_ON = listOf("hourly", "daily", "air", "details", "sun", "moon")
+    val DEFAULT_ON = listOf("hourly", "daily", "air", "moon")
     const val ON_KEY = "weather.on"
     fun on(): Set<String> = Prefs.store.getString(ON_KEY, null)?.split(",")?.filter { it in ALL }?.toSet() ?: DEFAULT_ON.toSet()
     fun saveOn(v: Set<String>) { Prefs.store.edit().putString(ON_KEY, ALL.filter { it in v }.joinToString(",")).apply() }
@@ -161,14 +158,14 @@ object WeatherCards {
         }
         s.getString(ON_KEY, null)?.let { raw -> e.putString(ON_KEY, ALL.filter { it in raw.split(",") || it == "hourly" }.joinToString(",")) }
         e.apply()
-        // İkinci kez (27 Aralık 2026): Ayrıntılar, Güneş ve Ay, Ay açılır; Güneş ve Ay ile Ay en alta alınır
+        // İkinci kez (27 Aralık 2026): Ay açılır; Güneş ve Ay ile Ay en alta alınır
         if (s.getBoolean("weather.order.v3", false)) return
         val e3 = s.edit().putBoolean("weather.order.v3", true)
         s.getString(KEY, null)?.takeIf { it.isNotEmpty() }?.let { raw ->
             e3.putString(KEY, (order(raw).filter { it != "sun" && it != "moon" } + listOf("sun", "moon")).joinToString(","))
         }
         s.getString(ON_KEY, null)?.let { raw ->
-            val on = raw.split(",").toSet() + setOf("details", "sun", "moon")
+            val on = raw.split(",").toSet() + "moon"
             e3.putString(ON_KEY, ALL.filter { it in on }.joinToString(","))
         }
         e3.apply()

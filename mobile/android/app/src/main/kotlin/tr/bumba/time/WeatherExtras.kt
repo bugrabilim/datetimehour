@@ -70,7 +70,7 @@ fun HourlyChart(d: WeatherData) {
     AppCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                // Başlık yok (27 Aralık 2026, patronun isteği); yalnız gösterilen ölçü
+                Text(L("weather.hourlyHeading"), color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
                 Text(labels[metric] + when (metric) { 0 -> if (Units.imperial) " (°F)" else " (°C)"; 1 -> " (%)"; else -> "" },
                     color = Theme.c.muted, fontSize = 13.sp)
             }
