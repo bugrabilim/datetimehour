@@ -280,7 +280,7 @@ const catalog = (s, source = "en") => JSON.stringify({ sourceLanguage: source, s
 const xcstrings = catalog(strings);
 
 const provinces = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/provinces.json"), "utf8"))
-  .map(({ slug, name, lat, lon, ar, ru, fa, ja, ko, zh, th, hi, bn }) => ({ slug, name, lat, lon, ar, ru, fa, ja, ko, zh, th, hi, bn }));
+  .map(({ slug, name, lat, lon, ar, ru, fa, ja, ko, zh, th, hi, bn, kk }) => ({ slug, name, lat, lon, ar, ru, fa, ja, ko, zh, th, hi, bn, kk }));
 const provincesJson = JSON.stringify(provinces) + "\n";
 
 /* Takvim: resmî tatiller, arifeler, dini ve özel günler, okul takvimi (sitenin takvim sayfalarıyla aynı kaynak). Sınav takvimi

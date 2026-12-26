@@ -125,6 +125,9 @@ class ScreenshotTest {
     // Dördüncü dalga (10 Kasım 2026): Bengalce
     @Test fun bengali() = shot("bn-vakitler", Tab.PRAYER, "bn")
     @Test fun malay() = shot("ms-vakitler", Tab.PRAYER, "ms")
+    // Özbekçe ve Kazakça (26 Aralık 2026)
+    @Test fun uzbek() = shot("uz-vakitler", Tab.PRAYER, "uz")
+    @Test fun kazakh() = shot("kk-vakitler", Tab.PRAYER, "kk")
     // Araçlar alt sayfaları
     private fun tool(name: String, route: String) {
         RuntimeEnvironment.setQualifiers("+tr")

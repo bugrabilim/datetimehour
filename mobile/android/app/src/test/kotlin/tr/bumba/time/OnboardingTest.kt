@@ -55,7 +55,7 @@ class OnboardingTest {
 
     /** Vakitler ekranı dil grubuna göre (9 Kasım 2026, sahibin kararı): diğer dillerde tanıtım hava ekranında biter */
     @Test fun pagesByLanguage() {
-        for (l in listOf("tr", "ar", "in", "ur", "fa", "bn", "ms")) {
+        for (l in listOf("tr", "ar", "in", "ur", "fa", "bn", "ms", "uz", "kk")) {
             RuntimeEnvironment.setQualifiers("+$l")
             assertEquals(l, listOf("promise", "info", "weather", "prayer"), Onboarding.PAGES)
         }
