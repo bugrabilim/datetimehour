@@ -4012,8 +4012,8 @@
     <string name="live_weather_control">लॉक स्क्रीन पर मौसम</string>
     <string name="live_weather_toggleAndroid">स्टेटस बार और लॉक स्क्रीन पर दिखाएँ</string>
     <string name="live_weather_noteAndroid">तापमान स्टेटस बार और लॉक स्क्रीन पर दिखता है; क्विक सेटिंग्स से या यहाँ से बंद करें। हर घंटे ताज़ा होता है।</string>
-    <string name="about_credits">आइकन: Microsoft Fluent Emoji और Phosphor Icons (MIT लाइसेंस)। फ़ॉन्ट: Literata और Amiri (SIL Open Font License)।</string>
-    <string name="about_license">Fluent Emoji का लाइसेंस</string>
+    <string name="about_credits">आइकन: Meteocons और Phosphor Icons (MIT लाइसेंस)। फ़ॉन्ट: Literata और Amiri (SIL Open Font License)।</string>
+    <string name="about_license">Meteocons का लाइसेंस</string>
     <string name="about_licensePhosphor">Phosphor Icons का लाइसेंस</string>
     <string name="about_licenseFonts">फ़ॉन्ट का लाइसेंस (SIL OFL)</string>
     <string name="onboard_go">चलिए शुरू करें</string>
@@ -4449,5 +4449,7 @@
     <string name="ramadan_travelNote">यात्रा में इफ़्तार और सहरी उसी जगह के समय से होती है जहाँ आप हैं। हवाई जहाज़ में स्थिति अलग हो सकती है; अपनी स्थानीय मस्जिद या संस्था से पूछें।</string>
     <string name="ramadan_travelUse">मेरी मौजूदा जगह के अनुसार करें</string>
     <string name="ramadan_travelFail">जगह पता नहीं चल सकी; ऊपर के चुनाव से जगह बदलें।</string>
+    <string name="weather_nowShort">अभी</string>
+    <string name="weather_lowHigh">न्यूनतम:%1$s  अधिकतम:%2$s</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

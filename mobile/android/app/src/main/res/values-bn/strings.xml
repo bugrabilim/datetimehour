@@ -4012,8 +4012,8 @@
     <string name="live_weather_control">লক স্ক্রিনে আবহাওয়া</string>
     <string name="live_weather_toggleAndroid">নোটিফিকেশন প্যানেলে ও লক স্ক্রিনে দেখান</string>
     <string name="live_weather_noteAndroid">তাপমাত্রা স্ট্যাটাস বারে ও লক স্ক্রিনে দেখা যায়; কুইক সেটিংস থেকে বা এখান থেকে বন্ধ করুন। প্রতি ঘণ্টায় হালনাগাদ হয়।</string>
-    <string name="about_credits">আইকন: Microsoft Fluent Emoji ও Phosphor Icons (MIT লাইসেন্স)। ফন্ট: Literata ও Amiri (SIL Open Font License)।</string>
-    <string name="about_license">Fluent Emoji লাইসেন্স</string>
+    <string name="about_credits">আইকন: Meteocons ও Phosphor Icons (MIT লাইসেন্স)। ফন্ট: Literata ও Amiri (SIL Open Font License)।</string>
+    <string name="about_license">Meteocons লাইসেন্স</string>
     <string name="about_licensePhosphor">Phosphor Icons লাইসেন্স</string>
     <string name="about_licenseFonts">ফন্ট লাইসেন্স (SIL OFL)</string>
     <string name="onboard_go">চলুন শুরু করি</string>
@@ -4449,5 +4449,7 @@
     <string name="ramadan_travelNote">সফরে ইফতার ও সাহরি আপনি যেখানে আছেন সেখানকার সময় অনুযায়ী। বিমানে ভিন্ন হতে পারে; আপনার স্থানীয় মসজিদ বা প্রতিষ্ঠানের কাছে জেনে নিন।</string>
     <string name="ramadan_travelUse">আমার বর্তমান অবস্থান অনুযায়ী করুন</string>
     <string name="ramadan_travelFail">অবস্থান পাওয়া যায়নি; ওপরের নির্বাচক থেকে জায়গা বদলান।</string>
+    <string name="weather_nowShort">এখন</string>
+    <string name="weather_lowHigh">সর্বনিম্ন:%1$s  সর্বোচ্চ:%2$s</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

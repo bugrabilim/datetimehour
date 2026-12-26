@@ -339,7 +339,7 @@ private fun QiblaDial(bearing: Double, heading: Double, aligned: Boolean) {
                     }
                 }
                 Box(Modifier.fillMaxSize().rotate(bearing.toFloat()), contentAlignment = Alignment.TopCenter) {
-                    Text("🕋", Modifier.rotate(-dial - bearing.toFloat()), fontSize = 26.sp)
+                    Box(Modifier.rotate(-dial - bearing.toFloat())) { DuoIcon("kaaba", 28.dp, Theme.c.gold) }
                 }
             }
             // Kıble iğnesi: uç kıbleyi, soluk kuyruk ters yönü gösterir

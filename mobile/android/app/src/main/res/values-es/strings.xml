@@ -4012,8 +4012,8 @@
     <string name="live_weather_control">Tiempo en pantalla bloqueada</string>
     <string name="live_weather_toggleAndroid">Mostrar en la barra de estado y en la pantalla de bloqueo</string>
     <string name="live_weather_noteAndroid">La temperatura aparece en la barra de estado y en la pantalla de bloqueo; desactívela desde Ajustes rápidos o aquí. Se actualiza cada hora.</string>
-    <string name="about_credits">Iconos: Microsoft Fluent Emoji y Phosphor Icons (licencia MIT). Tipografías: Literata y Amiri (SIL Open Font License).</string>
-    <string name="about_license">Licencia de Fluent Emoji</string>
+    <string name="about_credits">Iconos: Meteocons y Phosphor Icons (licencia MIT). Tipografías: Literata y Amiri (SIL Open Font License).</string>
+    <string name="about_license">Licencia de Meteocons</string>
     <string name="about_licensePhosphor">Licencia de Phosphor Icons</string>
     <string name="about_licenseFonts">Licencia de las tipografías (SIL OFL)</string>
     <string name="onboard_go">Empecemos</string>
@@ -4449,5 +4449,7 @@
     <string name="ramadan_travelNote">De viaje, el iftar y el suhur siguen la hora del lugar donde está. En un avión puede ser distinto; consulte a su mezquita u organización local.</string>
     <string name="ramadan_travelUse">Ajustar a mi ubicación</string>
     <string name="ramadan_travelFail">No se pudo obtener la ubicación; cambie el lugar con el selector de arriba.</string>
+    <string name="weather_nowShort">Ahora</string>
+    <string name="weather_lowHigh">Mín:%1$s  Máx:%2$s</string>
     <string name="app_name">Hora y Fecha</string>
 </resources>

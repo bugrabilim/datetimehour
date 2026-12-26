@@ -4012,8 +4012,8 @@
     <string name="live_weather_control">لاک اسکرین پر موسم</string>
     <string name="live_weather_toggleAndroid">اسٹیٹس بار اور لاک اسکرین پر دکھائیں</string>
     <string name="live_weather_noteAndroid">درجۂ حرارت اسٹیٹس بار اور لاک اسکرین پر دکھتا ہے؛ فوری ترتیبات سے یا یہاں سے بند کریں۔ ہر گھنٹے تازہ ہوتا ہے۔</string>
-    <string name="about_credits">آئیکن: Microsoft Fluent Emoji اور Phosphor Icons (MIT لائسنس)۔ فونٹ: Literata اور Amiri (SIL Open Font License)۔</string>
-    <string name="about_license">Fluent Emoji کا لائسنس</string>
+    <string name="about_credits">آئیکن: Meteocons اور Phosphor Icons (MIT لائسنس)۔ فونٹ: Literata اور Amiri (SIL Open Font License)۔</string>
+    <string name="about_license">Meteocons کا لائسنس</string>
     <string name="about_licensePhosphor">Phosphor Icons کا لائسنس</string>
     <string name="about_licenseFonts">فونٹ کا لائسنس (SIL OFL)</string>
     <string name="onboard_go">شروع کرتے ہیں</string>
@@ -4449,5 +4449,7 @@
     <string name="ramadan_travelNote">سفر میں افطار اور سحری اسی جگہ کے وقت کے مطابق ہوتی ہے جہاں آپ ہیں۔ ہوائی جہاز میں صورت مختلف ہو سکتی ہے؛ اپنی مقامی مسجد یا ادارے سے پوچھیں۔</string>
     <string name="ramadan_travelUse">میری موجودہ جگہ کے مطابق کریں</string>
     <string name="ramadan_travelFail">مقام معلوم نہیں ہو سکا؛ اوپر والے انتخاب سے جگہ بدلیں۔</string>
+    <string name="weather_nowShort">ابھی</string>
+    <string name="weather_lowHigh">کم:%1$s  زیادہ:%2$s</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

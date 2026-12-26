@@ -230,7 +230,7 @@ private fun GroupCard(g: JSONObject, onClick: () -> Unit) {
         val line = when (kind) {
             "geri-sayim" -> {
                 val days = java.time.temporal.ChronoUnit.DAYS.between(LocalDate.now(), Groups.target(g, now).atZone(ZoneId.systemDefault()).toLocalDate())
-                g.optString("simge") + " " + if (days <= 0) L("group.cd.today") else T("group.cd.days", days)
+                if (days <= 0) L("group.cd.today") else T("group.cd.days", days)
             }
             "odak" -> if (g.has("oturum")) L("group.f.left") + ": " + hms((g.getJSONObject("oturum").getLong("bas") + g.getJSONObject("oturum").getInt("dk") * 60_000L - now.toEpochMilli()) / 1000) else null
             "alarm" -> g.optInt("bekleyen").takeIf { it > 0 }?.let { L("group.a.incoming") + ": " + it }
@@ -282,7 +282,7 @@ internal fun GroupCreate(onBack: () -> Unit, onDone: (String) -> Unit) {
                 Text(L("group.cd.icon"), color = Theme.c.muted, fontSize = 13.sp)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     for (e in Groups.ICONS) Box(Modifier.clip(RoundedCornerShape(10.dp)).clickable { icon = e }
-                        .then(if (e == icon) Modifier.paper(Theme.c.accentSoft, 10) else Modifier).padding(8.dp)) { Text(e, fontSize = 22.sp) }
+                        .then(if (e == icon) Modifier.paper(Theme.c.accentSoft, 10) else Modifier).padding(8.dp)) { EventIcon(e, 24.dp) }
                 }
             }
             if (kind == "oylama") AppCard {
@@ -470,7 +470,7 @@ private fun CountdownSection(g: JSONObject, onAdded: () -> Unit, onEdit: (Long) 
     val t = Groups.target(g, now)
     val left = maxOf(0L, (t.toEpochMilli() - now.toEpochMilli()) / 1000)
     AppCard {
-        Text(g.optString("simge", "🎉"), fontSize = 34.sp)
+        EventIcon(g.optString("simge", "🎉"), 34.dp)
         Text(if (left == 0L) L("group.cd.today") else T("group.cd.days", left / 86_400), color = Theme.c.text, fontSize = 28.sp, fontWeight = FontWeight.Light, style = Tnum)
         if (left > 0) Text(hms(left % 86_400), color = Theme.c.muted, fontSize = 16.sp, style = Tnum)
         Text(dateTimeText(t), color = Theme.c.muted, fontSize = 14.sp)

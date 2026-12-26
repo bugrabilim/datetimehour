@@ -83,10 +83,10 @@ struct LineIcon: View {
     var dim = false
 
     var body: some View {
+        // 27 Aralık 2026'dan beri emoji yok: hava ve gökyüzü adları Meteocons, öbürleri iki tonlu, ikisi de yoksa çizgi çizim
         if Icons3D.has(name) {
             Icon3D(name: name, size: size, dim: dim)
-        } else if LineIcons.all[name] == nil, DuoIcons.has(name) {
-            // Ne 3D ne çizgi çizimi olan ad (privacy, language…): iki tonlu çizilir, hiçbir simge kaybolmasın
+        } else if DuoIcons.has(name) {
             DuoIcon(name: name, size: size, color: dim ? Theme.muted : c1)
         } else {
             lines

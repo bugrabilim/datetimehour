@@ -59,55 +59,46 @@ data class WeatherData(
 }
 
 /** WMO hava kodu → sitedeki anahtar ("weather.codes.<key>") ve simge (gündüz, gece) */
-enum class WeatherCode(val key: String, val day: String, val night: String) {
-    CLEAR("clear", "☀️", "🌙"),
-    MOSTLY_CLEAR("mostlyClear", "🌤️", "🌙"),
-    PARTLY("partly", "⛅", "☁️"),
-    OVERCAST("overcast", "☁️", "☁️"),
-    FOG("fog", "🌫️", "🌫️"),
-    DRIZZLE("drizzle", "🌦️", "🌧️"),
-    FREEZING_DRIZZLE("freezingDrizzle", "🌧️", "🌧️"),
-    RAIN("rain", "🌧️", "🌧️"),
-    FREEZING_RAIN("freezingRain", "🌧️", "🌧️"),
-    SNOW("snow", "🌨️", "🌨️"),
-    SNOW_GRAINS("snowGrains", "❄️", "❄️"),
-    SHOWERS("showers", "🌦️", "🌧️"),
-    SNOW_SHOWERS("snowShowers", "🌨️", "🌨️"),
-    THUNDER("thunder", "⛈️", "⛈️"),
-    THUNDER_HAIL("thunderHail", "⛈️", "⛈️");
+enum class WeatherCode(val key: String) {
+    CLEAR("clear"),
+    MOSTLY_CLEAR("mostlyClear"),
+    PARTLY("partly"),
+    OVERCAST("overcast"),
+    FOG("fog"),
+    DRIZZLE("drizzle"),
+    FREEZING_DRIZZLE("freezingDrizzle"),
+    RAIN("rain"),
+    FREEZING_RAIN("freezingRain"),
+    SNOW("snow"),
+    SNOW_GRAINS("snowGrains"),
+    SHOWERS("showers"),
+    SNOW_SHOWERS("snowShowers"),
+    THUNDER("thunder"),
+    THUNDER_HAIL("thunderHail");
 
     val label: String get() = L("weather.codes.$key")
-    fun icon(isDay: Boolean = true) = if (isDay) day else night
 
     /**
-     * 3D simge adı (4 Kasım 2026, sahibin seçimi: gerçekçi bulut; Icons3D): açık gündüz güneş, gece ay; az bulutlu,
-     * parçalı bulutlu ve sağanakta gündüz güneşli bulut; kapalı bulut; yağmur, kar, sis, fırtına.
+     * Hava simgesi adı (27 Aralık 2026, patronun kararı: emoji yok, hareketli Meteocons; Meteocons.kt): gündüz ve gece eşleri
+     * ayrı (az/parçalı bulutlu, sağanak, kar sağanağı gece ay ile).
      */
     fun line(isDay: Boolean = true): String = when (this) {
         CLEAR -> if (isDay) "sun" else "moon"
-        MOSTLY_CLEAR -> if (isDay) "sun_small_cloud" else "moon"
-        PARTLY -> if (isDay) "sun_cloud" else "cloud"
+        MOSTLY_CLEAR -> if (isDay) "sun_small_cloud" else "moon_cloud"
+        PARTLY -> if (isDay) "sun_cloud" else "moon_cloud"
         OVERCAST -> "cloud"
         FOG -> "fog"
-        SHOWERS -> if (isDay) "sun_rain" else "rain"
-        DRIZZLE, FREEZING_DRIZZLE, RAIN, FREEZING_RAIN -> "rain"
-        SNOW, SNOW_GRAINS, SNOW_SHOWERS -> "snow"
-        THUNDER, THUNDER_HAIL -> "storm"
+        SHOWERS -> if (isDay) "sun_rain" else "moon_rain"
+        DRIZZLE, FREEZING_DRIZZLE -> "drizzle"
+        RAIN -> "rain"
+        FREEZING_RAIN -> "sleet"
+        SNOW, SNOW_GRAINS -> "snow"
+        SNOW_SHOWERS -> if (isDay) "sun_snow" else "moon_snow"
+        THUNDER, THUNDER_HAIL -> if (isDay) "storm_day" else "storm_night"
     }
 
-    /** Widget'taki karşılığı (aynı 3D görsel: res/drawable-nodpi/e3d_*.png) */
-    fun widgetIcon(isDay: Boolean = true): Int = when (line(isDay)) {
-        "sun" -> R.drawable.e3d_sun
-        "moon" -> R.drawable.e3d_moon
-        "sun_small_cloud" -> R.drawable.e3d_sun_small_cloud
-        "sun_cloud" -> R.drawable.e3d_sun_cloud
-        "sun_rain" -> R.drawable.e3d_sun_rain
-        "fog" -> R.drawable.e3d_fog
-        "rain" -> R.drawable.e3d_rain
-        "snow" -> R.drawable.e3d_snow
-        "storm" -> R.drawable.e3d_storm
-        else -> R.drawable.e3d_cloud
-    }
+    /** Widget'taki karşılığı (Meteocons'un durağan görseli: res/drawable-nodpi/mc_*.png) */
+    fun widgetIcon(isDay: Boolean = true): Int = Meteocons.png(line(isDay)).takeIf { it != 0 } ?: R.drawable.mc_cloud
 
     companion object {
         fun of(c: Int): WeatherCode = when (c) {
@@ -363,7 +354,7 @@ object AirCache {
 
 
 /**
- * Hava simgesi: gerçekçi 3D görsel (4 Kasım 2026, sahibin seçimi; Icons3D, Fluent Emoji 3D). Ekran okuyucuya durumun
+ * Hava simgesi: hareketli Meteocons (27 Aralık 2026, patronun kararı; Meteocons.kt). Ekran okuyucuya durumun
  * adı söylenir. `color` artık kullanılmıyor (eski çağrılar için duruyor).
  */
 @Composable

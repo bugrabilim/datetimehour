@@ -4012,8 +4012,8 @@
     <string name="live_weather_control">Құлып экранындағы ауа райы</string>
     <string name="live_weather_toggleAndroid">Хабарландыру тақтасында және құлып экранында көрсету</string>
     <string name="live_weather_noteAndroid">Температура күй жолағында және құлып экранында шығады; оны Жылдам параметрлерден не осында өшіріңіз. Сағат сайын жаңартылады.</string>
-    <string name="about_credits">Белгішелер: Microsoft Fluent Emoji және Phosphor Icons (MIT лицензиясы). Қаріптер: Literata және Amiri (SIL Open Font License).</string>
-    <string name="about_license">Fluent Emoji лицензиясы</string>
+    <string name="about_credits">Белгішелер: Meteocons және Phosphor Icons (MIT лицензиясы). Қаріптер: Literata және Amiri (SIL Open Font License).</string>
+    <string name="about_license">Meteocons лицензиясы</string>
     <string name="about_licensePhosphor">Phosphor Icons лицензиясы</string>
     <string name="about_licenseFonts">Қаріп лицензиясы (SIL OFL)</string>
     <string name="onboard_go">Бастайық</string>
@@ -4449,5 +4449,7 @@
     <string name="ramadan_travelNote">Сапарда ауызашар мен сәресі сіз тұрған жердің уақытына сай. Ұшақта өзгеше болуы мүмкін; жергілікті мешітіңізден не ұйымыңыздан сұраңыз.</string>
     <string name="ramadan_travelUse">Қазір тұрған жерімді пайдалану</string>
     <string name="ramadan_travelFail">Орныңызды анықтау мүмкін болмады; жерді жоғарыдағы таңдағышпен өзгертіңіз.</string>
+    <string name="weather_nowShort">Қазір</string>
+    <string name="weather_lowHigh">Мин:%1$s  Макс:%2$s</string>
     <string name="app_name">Уақыт және дата</string>
 </resources>

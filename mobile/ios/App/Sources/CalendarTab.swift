@@ -432,7 +432,7 @@ struct MonthGrid: View {
         for k in k0...(k0 + 3) {
             for full in [false, true] {
                 let d = CalendarDay(Date(timeIntervalSince1970: Double(Nature.phaseMilliseconds(k: k, full: full)) / 1000))
-                if d.year == month.year && d.month == month.month { out[d.dayNumber] = full ? "🌕" : "🌑" }
+                if d.year == month.year && d.month == month.month { out[d.dayNumber] = full ? "full" : "new" }
             }
         }
         return out
@@ -527,7 +527,8 @@ struct MonthGrid: View {
             }
         }
         .overlay(alignment: .topTrailing) {
-            if let moon { Text(moon).font(.system(size: 9)).padding(.trailing, 1) }
+            // Yeni ay ve dolunay küçük Meteocons simgesiyle (27 Aralık 2026'dan beri emoji yok)
+            if let moon { moonPhaseStill(moon == "full" ? 4 : 0, size: 11).padding(.trailing, 1) }
         }
         .overlay(alignment: .topLeading) {
             // Saat değişimi günü: "⏱" emojisinin yerine iki tonlu simge (8 Kasım 2026)

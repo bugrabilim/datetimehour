@@ -4012,8 +4012,8 @@
     <string name="live_weather_control">Wetter auf dem Sperrbildschirm</string>
     <string name="live_weather_toggleAndroid">In der Statusleiste und auf dem Sperrbildschirm zeigen</string>
     <string name="live_weather_noteAndroid">Die Temperatur erscheint in der Statusleiste und auf dem Sperrbildschirm; in den Schnelleinstellungen oder hier ausschalten. Stündlich aktualisiert.</string>
-    <string name="about_credits">Symbole: Microsoft Fluent Emoji und Phosphor Icons (MIT-Lizenz). Schriften: Literata und Amiri (SIL Open Font License).</string>
-    <string name="about_license">Lizenz von Fluent Emoji</string>
+    <string name="about_credits">Symbole: Meteocons und Phosphor Icons (MIT-Lizenz). Schriften: Literata und Amiri (SIL Open Font License).</string>
+    <string name="about_license">Lizenz von Meteocons</string>
     <string name="about_licensePhosphor">Lizenz von Phosphor Icons</string>
     <string name="about_licenseFonts">Schriftlizenz (SIL OFL)</string>
     <string name="onboard_go">Los geht\'s</string>
@@ -4449,5 +4449,7 @@
     <string name="ramadan_travelNote">Auf Reisen richten sich Iftar und Suhur nach der Zeit am Aufenthaltsort. Im Flugzeug kann es anders sein; fragen Sie Ihre Moschee oder Organisation.</string>
     <string name="ramadan_travelUse">Auf meinen Standort stellen</string>
     <string name="ramadan_travelFail">Standort nicht verfügbar; ändern Sie den Ort oben in der Auswahl.</string>
+    <string name="weather_nowShort">Jetzt</string>
+    <string name="weather_lowHigh">T:%1$s  H:%2$s</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

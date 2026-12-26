@@ -135,7 +135,7 @@ fun CountdownDetail(item: CountdownItem, onDismiss: () -> Unit, onEdit: () -> Un
             }
             Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically)) {
-                Text(item.emoji, fontSize = 64.sp)
+                EventIcon(item.emoji, 64.dp, Color.White)
                 Text(item.title.ifBlank { L("tools.hub.cards.countdown.name") }, color = Color.White, fontSize = 28.sp,
                     fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                 val local = at.atZone(ZoneId.systemDefault())

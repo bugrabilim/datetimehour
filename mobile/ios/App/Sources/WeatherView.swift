@@ -32,7 +32,8 @@ struct WeatherView: View {
         let place = PlaceModel.shared.place
         ScrollView {
             VStack(spacing: 18) {
-                // Başlık yok, konum sağ üstte küçük (27 Aralık 2026, patronun isteği)
+                // Başlık yok; konum adı üst alanın içinde (27 Aralık 2026, patronun isteği: Apple Hava gibi)
+                if data == nil { PlacePicker(font: .headline) }
                 if let d = data {
                     current(d)
                     // Kartlar kişinin sırasıyla (16 Kasım 2026, sahibin isteği): saatlik ve 10 günlük tahmin varsayılan olarak
@@ -89,7 +90,6 @@ struct WeatherView: View {
         }
         .environment(\.colorScheme, pageScene != nil ? .dark : colorScheme)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .topBarTrailing) { PlacePicker(font: .subheadline) } }
         .sheet(isPresented: $editingCards) { WeatherCardsEditor(orderRaw: $orderRaw, onRaw: $onRaw) }
         .task(id: place.key) { await load(place) }
         .onAppear { WeatherCards.migrate(&orderRaw, &onRaw) }
@@ -115,19 +115,25 @@ struct WeatherView: View {
 
     private func current(_ d: Weather) -> some View {
         let c = d.currentWeather
-        return VStack(spacing: 6) {
-            // Simge ve sıcaklık yan yana (16 Kasım 2026): tahminler ilk ekrana sığsın
-            HStack(spacing: 14) {
-                icon(c.symbolName, size: 52)
-                    .accessibilityLabel(c.condition.description)
-                Text(temp(c.temperature))
-                    .font(AppFonts.numerals(56))
+        // Apple Hava'daki düzen (27 Aralık 2026, patronun isteği): konum adı, büyük ince sıcaklık, hissedilen, en düşük ve
+        // en yüksek; durum adı yazılmaz (zeminden ve simgelerden belli). Konum adına dokununca konum değişir.
+        return VStack(spacing: 2) {
+            if PlaceModel.shared.place.isAuto {
+                Text(L("place.myLocation").uppercased()).font(.footnote.weight(.semibold)).tracking(0.6)
             }
-            .environment(\.layoutDirection, .leftToRight)
-            // Durum adı ve en yüksek/en düşük burada yazmaz (27 Aralık 2026, patronun isteği: simgeden, zeminden ve
-            // günlük tahminden belli); sözlü özet yalnız yeni bilgi verirse (yağmur saati, rüzgâr, yarın soğuk/sıcak)
+            PlacePicker(font: .system(size: 30, weight: .regular))
+            Text(temp(c.temperature))
+                .font(.system(size: 96, weight: .thin))
+                .environment(\.layoutDirection, .leftToRight)
+                .accessibilityLabel(c.condition.description + ", " + temp(c.temperature))
+            Text(L("weather.feelsLike") + ": " + temp(c.apparentTemperature)).font(.title3.weight(.medium))
+            if let today = d.dailyForecast.first {
+                Text(T("weather.lowHigh", temp(today.lowTemperature), temp(today.highTemperature))).font(.title3.weight(.medium))
+                    .environment(\.layoutDirection, .leftToRight)
+            }
+            // Sözlü özet yalnız yeni bilgi verirse (yağmur saati, rüzgâr, yarın soğuk/sıcak)
             let sum = WeatherSpeech.summary(d, zone: zone, skipDefault: true)
-            if !sum.isEmpty { Text(sum).font(.subheadline).multilineTextAlignment(.center).padding(.top, 2) }
+            if !sum.isEmpty { Text(sum).font(.subheadline).foregroundStyle(Theme.muted).multilineTextAlignment(.center).padding(.top, 6) }
         }
         .frame(maxWidth: .infinity)
         .modifier(WeatherHero(scene: animate ? WeatherScene(c) : nil))
@@ -239,7 +245,7 @@ struct WeatherView: View {
             VStack(alignment: .leading, spacing: 8) {
                 SectionTitle(text: L("nature.moonHeading"))
                 HStack(spacing: 12) {
-                    Text(moonPhaseEmoji[moon.phaseIndex]).font(.system(size: 40))
+                    MoonPhaseIcon(index: moon.phaseIndex, size: 40)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(L("nature.phases.\(moonPhaseKeys[moon.phaseIndex])")).font(.headline)
                         Text(T("nature.illumination", Int((moon.illumination * 100).rounded()))).font(.caption).foregroundStyle(Theme.muted)
@@ -248,8 +254,8 @@ struct WeatherView: View {
                     }
                     Spacer()
                     VStack(alignment: .trailing, spacing: 2) {
-                        Text("🌑 " + T("weather.moonDays", days(moon.nextNewMoon))).font(.caption).foregroundStyle(Theme.muted)
-                        Text("🌕 " + T("weather.moonDays", days(moon.nextFullMoon))).font(.caption).foregroundStyle(Theme.muted)
+                        Text(L("nature.phases.new") + ": " + T("weather.moonDays", days(moon.nextNewMoon))).font(.caption).foregroundStyle(Theme.muted)
+                        Text(L("nature.phases.full") + ": " + T("weather.moonDays", days(moon.nextFullMoon))).font(.caption).foregroundStyle(Theme.muted)
                     }
                 }
             }
@@ -295,7 +301,15 @@ struct WeatherView: View {
                 HStack(spacing: 10) {
                     Text(i == 0 ? L("client.today") : L("calendar.weekdaysShort.\(CalendarDay(day.date, timeZone: zone).weekday)"))
                         .frame(width: 52, alignment: .leading)
-                    icon(day.symbolName, size: 20).frame(width: 28)
+                    // Simgenin altında yağış ihtimali (%20 ve üstü; Apple Hava gibi)
+                    VStack(spacing: 0) {
+                        icon(day.symbolName, size: 22)
+                        if day.precipitationChance >= 0.2 {
+                            Text(Fmt.percent(Int((day.precipitationChance * 100).rounded())))
+                                .font(.caption2.weight(.semibold)).foregroundStyle(Color(red: 0.23, green: 0.61, blue: 0.92))
+                        }
+                    }
+                    .frame(width: 40)
                     Text(temp(day.lowTemperature)).foregroundStyle(Theme.muted).frame(width: 40)
                     GeometryReader { g in
                         let w = g.size.width

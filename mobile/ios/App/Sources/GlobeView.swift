@@ -613,7 +613,7 @@ private final class PlaceLabelView: MKAnnotationView {
                                                     .foregroundColor: UIColor.white, .paragraphStyle: p]))
         // Saatin hemen yanında gerçekçi 3D hava simgesi (bulut, güneş…; 4 Kasım 2026) ve derece
         if big, let w = GlobeWeather.shared.cached(item.key), Date().timeIntervalSince(w.at) < 6 * 3600 {
-            if let img = UIImage(named: "e3d-" + Icons3D.weather(symbol: w.symbol)) {
+            if let img = UIImage(named: "mc-" + Icons3D.weather(symbol: w.symbol)) {
                 let att = NSTextAttachment(image: img)
                 att.bounds = CGRect(x: 0, y: -4, width: 16, height: 16)
                 text.append(NSAttributedString(string: " "))

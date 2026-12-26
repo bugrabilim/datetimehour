@@ -385,7 +385,7 @@ fun AboutScreen() {
         RoundButton(L("settings.privacy"), false, Modifier.fillMaxWidth()) { open(privacyUrl()) }
         // Açık lisanslı parçalar (3D simgeler MIT, yazı tipleri OFL; 4 Kasım 2026; iki tonlu simgeler Phosphor MIT, 8 Kasım 2026)
         Text(L("about.credits"), color = Theme.c.muted, fontSize = 12.sp)
-        Text(L("about.license"), Modifier.clickable { open("https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE") },
+        Text(L("about.license"), Modifier.clickable { open("https://github.com/basmilius/meteocons/blob/main/LICENSE") },
             color = Theme.c.accent, fontSize = 12.sp)
         Text(L("about.licensePhosphor"), Modifier.clickable { open("https://github.com/phosphor-icons/core/blob/main/LICENSE") },
             color = Theme.c.accent, fontSize = 12.sp)

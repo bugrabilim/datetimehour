@@ -70,34 +70,14 @@ object LineIcons {
 }
 
 /**
- * Gerçekçi 3D simgeler (4 Kasım 2026, sahibin seçimi: "çizgi simge istemiyorum, gerçekçi bulut gibi"): Microsoft Fluent
- * Emoji 3D (MIT), mobile/shared/icons3d/gen-icons3d.py üretir (res/drawable-nodpi/e3d_<ad>.png). Adlar çizgi
- * simgelerle aynı; hava için ek adlar: sun_small_cloud, sun_cloud, sun_rain.
- */
-object Icons3D {
-    private val cache = HashMap<String, Int>()
-
-    /** Görselin kaynak kimliği (yoksa 0) */
-    fun res(name: String): Int = cache.getOrPut(name) {
-        runCatching {
-            val c = Strings.appContext
-            c.resources.getIdentifier("e3d_$name", "drawable", c.packageName)
-        }.getOrDefault(0)
-    }
-}
-
-/**
- * Uygulamanın 3D simgesi (Icons3D; 8 Kasım 2026'dan beri yalnız hava, vakit satırları, büyük çizimler ve boş durumlar);
- * görseli olmayan ad için eski çizgi çizimi. `c1`/`c2` yalnız çizgi çizimde kullanılır. `label` verilirse ekran okuyucu için ad.
- * Küçük simgeler için [DuoIcon].
+ * Uygulamanın simgesi (27 Aralık 2026, patronun kararı: emoji yok): hava ve gökyüzü adları hareketli Meteocons
+ * ([MeteoIcon]), öbürleri iki tonlu simge ([DuoIcon], renk `c1`), ikisi de yoksa eski çizgi çizim. `label` verilirse
+ * ekran okuyucu için ad.
  */
 @Composable
 fun LineIcon(name: String, size: Dp = 28.dp, c1: Color = Theme.c.accent, c2: Color = Theme.c.accent2, label: String? = null) {
-    val res = Icons3D.res(name)
-    if (res != 0) {
-        Image(painterResource(res), contentDescription = label, modifier = Modifier.size(size))
-        return
-    }
+    if (Meteocons.has(name)) { MeteoIcon(name, size, label); return }
+    if (DuoIcons.has(name)) { DuoIcon(name, size, c1, label); return }
     val parts = LineIcons.get(name)
     Canvas(Modifier.size(size).semantics { if (label != null) contentDescription = label }) {
         val k = this.size.minDimension / 24f
@@ -198,16 +178,16 @@ object LineIconMap {
         // İki tonlu simgelerle eklenenler (8 Kasım 2026)
         "Filled.Bed" to "bed", "Filled.Update" to "dst", "Filled.Lock" to "privacy", "Filled.Shortcut" to "shortcut",
         "Filled.QrCode2" to "qr", "Filled.Umbrella" to "umbrella",
-        // Boş durumlar (3D kalır)
+        // Boş durumlar
         "Outlined.Alarm" to "alarm", "Outlined.HourglassEmpty" to "hourglass", "Outlined.EditNote" to "memo",
         "Outlined.WhereToVote" to "pin", "Filled.DateRange" to "calendar",
     )
 
     fun of(vectorName: String): String? =
-        byVector[vectorName]?.takeIf { DuoIcons.has(it) || Icons3D.res(it) != 0 || LineIcons.get(it).isNotEmpty() }
+        byVector[vectorName]?.takeIf { DuoIcons.has(it) || Meteocons.has(it) || LineIcons.get(it).isNotEmpty() }
 
-    /** Yalnız 3D görseli olan eşleme (boş durumlar 3D kalır) */
-    fun of3D(vectorName: String): String? = byVector[vectorName]?.takeIf { Icons3D.res(it) != 0 }
+    /** Boş durumların büyük simgesi (27 Aralık 2026'dan beri iki tonlu ya da Meteocons; emoji yok) */
+    fun of3D(vectorName: String): String? = of(vectorName)
 
     /** Alt çubuktaki sekmeler */
     fun tab(t: Tab): String = when (t) {

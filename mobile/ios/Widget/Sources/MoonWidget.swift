@@ -75,7 +75,7 @@ private struct MoonWidgetView: View {
             MoonImage(fraction: m.fraction, size: size)
             Text(L("nature.phases.\(phaseKeys[m.phaseIndex])")).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
             Text(String(format: L("nature.illumination"), "\(Int((m.illumination * 100).rounded()))")).font(.caption).foregroundStyle(Theme.muted)
-            Text((full ? "🌕 " : "🌑 ") + dayMonth(next)).font(.caption.weight(.semibold)).foregroundStyle(Theme.accent)
+            Text((full ? "● " : "○ ") + dayMonth(next)).font(.caption.weight(.semibold)).foregroundStyle(Theme.accent)
         }
     }
 

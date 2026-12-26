@@ -4012,8 +4012,8 @@
     <string name="live_weather_control">Kilid ekranında hava</string>
     <string name="live_weather_toggleAndroid">Bildiriş sahəsində və kilid ekranında göstər</string>
     <string name="live_weather_noteAndroid">Temperatur status sətrində və kilid ekranında görünür; Sürətli Ayarlardan ya da buradan bağlanır. Saatda bir yenilənir.</string>
-    <string name="about_credits">İkonlar: Microsoft Fluent Emoji və Phosphor Icons (MIT lisenziyası). Şriftlər: Literata və Amiri (SIL Open Font License).</string>
-    <string name="about_license">Fluent Emoji lisenziyası</string>
+    <string name="about_credits">İkonlar: Meteocons və Phosphor Icons (MIT lisenziyası). Şriftlər: Literata və Amiri (SIL Open Font License).</string>
+    <string name="about_license">Meteocons lisenziyası</string>
     <string name="about_licensePhosphor">Phosphor Icons lisenziyası</string>
     <string name="about_licenseFonts">Şrift lisenziyası (SIL OFL)</string>
     <string name="onboard_go">Başlayaq</string>
@@ -4449,5 +4449,7 @@
     <string name="ramadan_travelNote">Səfərdəsinizsə, iftar və sahur olduğunuz yerin vaxtına görədir. Təyyarədə vəziyyət fərqli ola bilər; yerli məscidinizdən soruşun.</string>
     <string name="ramadan_travelUse">Olduğum yerə görə qur</string>
     <string name="ramadan_travelFail">Məkan alınmadı; yeri yuxarıdakı seçicidən dəyişin.</string>
+    <string name="weather_nowShort">İndi</string>
+    <string name="weather_lowHigh">Min:%1$s  Maks:%2$s</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

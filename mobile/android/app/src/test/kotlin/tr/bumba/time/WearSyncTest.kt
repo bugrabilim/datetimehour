@@ -40,8 +40,8 @@ class WearSyncTest {
         assertEquals(ms("2026-12-06T07:00"), alarms.getJSONArray(2).getLong(1))
         val cds = o.getJSONArray("cds")
         assertEquals(2, cds.length())
-        assertEquals("🎂 Doğum günü", cds.getJSONArray(0).getString(0))
+        assertEquals("Doğum günü", cds.getJSONArray(0).getString(0))
         assertEquals(ms("2026-12-08T00:00"), cds.getJSONArray(0).getLong(1))
-        assertEquals("🏖️ Tatil", cds.getJSONArray(1).getString(0))
+        assertEquals("Tatil", cds.getJSONArray(1).getString(0))
     }
 }

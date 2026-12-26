@@ -4012,8 +4012,8 @@
     <string name="live_weather_control">Météo sur l\'écran verrouillé</string>
     <string name="live_weather_toggleAndroid">Afficher dans la barre d\'état et sur l\'écran de verrouillage</string>
     <string name="live_weather_noteAndroid">La température s\'affiche dans la barre d\'état et sur l\'écran de verrouillage ; désactivez-la depuis les Réglages rapides ou ici. Actualisée toutes les heures.</string>
-    <string name="about_credits">Icônes : Microsoft Fluent Emoji et Phosphor Icons (licence MIT). Polices : Literata et Amiri (SIL Open Font License).</string>
-    <string name="about_license">Licence de Fluent Emoji</string>
+    <string name="about_credits">Icônes : Meteocons et Phosphor Icons (licence MIT). Polices : Literata et Amiri (SIL Open Font License).</string>
+    <string name="about_license">Licence de Meteocons</string>
     <string name="about_licensePhosphor">Licence de Phosphor Icons</string>
     <string name="about_licenseFonts">Licence des polices (SIL OFL)</string>
     <string name="onboard_go">C\'est parti</string>
@@ -4449,5 +4449,7 @@
     <string name="ramadan_travelNote">En voyage, l\'iftar et le suhour suivent l\'heure du lieu où vous êtes. En avion, cela peut différer ; renseignez-vous auprès de votre mosquée ou organisation.</string>
     <string name="ramadan_travelUse">Régler sur ma position</string>
     <string name="ramadan_travelFail">Position introuvable ; changez le lieu avec le sélecteur ci-dessus.</string>
+    <string name="weather_nowShort">Maint.</string>
+    <string name="weather_lowHigh">Min:%1$s  Max:%2$s</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

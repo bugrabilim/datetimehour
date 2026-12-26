@@ -206,7 +206,7 @@ struct FocusStartWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "focus-start", provider: PresetProvider()) { _ in
             VStack(spacing: 10) {
-                Text("🍅").font(.system(size: 34))
+                Image(systemName: "timer").font(.system(size: 30)).foregroundStyle(Theme.accent)
                 Text(L("widget.focus.name")).font(.caption.weight(.semibold)).foregroundStyle(Theme.muted)
                 Text(L("widget.focus.start"))
                     .font(.subheadline.weight(.bold))

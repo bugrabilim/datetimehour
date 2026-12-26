@@ -4012,8 +4012,8 @@
     <string name="live_weather_control">ロック画面に天気</string>
     <string name="live_weather_toggleAndroid">ステータスバーとロック画面に表示</string>
     <string name="live_weather_noteAndroid">気温がステータスバーとロック画面に表示されます。クイック設定またはここでオフにできます。1時間ごとに更新します。</string>
-    <string name="about_credits">アイコン：Microsoft Fluent Emoji、Phosphor Icons（MITライセンス）。フォント：Literata、Amiri（SIL Open Font License）。</string>
-    <string name="about_license">Fluent Emoji のライセンス</string>
+    <string name="about_credits">アイコン：Meteocons、Phosphor Icons（MITライセンス）。フォント：Literata、Amiri（SIL Open Font License）。</string>
+    <string name="about_license">Meteocons のライセンス</string>
     <string name="about_licensePhosphor">Phosphor Icons のライセンス</string>
     <string name="about_licenseFonts">フォントのライセンス（SIL OFL）</string>
     <string name="onboard_go">はじめましょう</string>
@@ -4449,5 +4449,7 @@
     <string name="ramadan_travelNote">旅行中のイフタールとスフールは、今いる場所の時刻に従います。機内では異なる場合があるので、地元のモスクや団体に確認してください。</string>
     <string name="ramadan_travelUse">現在地に合わせる</string>
     <string name="ramadan_travelFail">現在地を取得できませんでした。上の選択から場所を変更してください。</string>
+    <string name="weather_nowShort">今</string>
+    <string name="weather_lowHigh">最低:%1$s  最高:%2$s</string>
     <string name="app_name">時刻と日付</string>
 </resources>

@@ -4012,8 +4012,8 @@
     <string name="live_weather_control">Weather on Lock Screen</string>
     <string name="live_weather_toggleAndroid">Show in the notification shade and on the lock screen</string>
     <string name="live_weather_noteAndroid">The temperature appears in the status bar and on the lock screen; turn it off from Quick Settings or here. It refreshes hourly.</string>
-    <string name="about_credits">Icons: Microsoft Fluent Emoji and Phosphor Icons (MIT License). Fonts: Literata and Amiri (SIL Open Font License).</string>
-    <string name="about_license">Fluent Emoji license</string>
+    <string name="about_credits">Icons: Meteocons and Phosphor Icons (MIT License). Fonts: Literata and Amiri (SIL Open Font License).</string>
+    <string name="about_license">Meteocons license</string>
     <string name="about_licensePhosphor">Phosphor Icons license</string>
     <string name="about_licenseFonts">Font license (SIL OFL)</string>
     <string name="onboard_go">Let\'s begin</string>
@@ -4449,5 +4449,7 @@
     <string name="ramadan_travelNote">When travelling, iftar and suhoor follow the times where you are. On a plane it can differ; ask your local mosque or organisation.</string>
     <string name="ramadan_travelUse">Use where I am now</string>
     <string name="ramadan_travelFail">Couldn\'t get your location; change the place with the picker above.</string>
+    <string name="weather_nowShort">Now</string>
+    <string name="weather_lowHigh">L:%1$s  H:%2$s</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

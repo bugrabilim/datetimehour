@@ -4012,8 +4012,8 @@
     <string name="live_weather_control">Kilit ekranında hava</string>
     <string name="live_weather_toggleAndroid">Bildirim alanında ve kilit ekranında göster</string>
     <string name="live_weather_noteAndroid">Sıcaklık durum çubuğunda ve kilit ekranında görünür; Hızlı Ayarlar\'dan ya da buradan kapatılır. Saatte bir yenilenir.</string>
-    <string name="about_credits">Simgeler: Microsoft Fluent Emoji ve Phosphor Icons (MIT lisansı). Yazı tipleri: Literata ve Amiri (SIL Open Font License).</string>
-    <string name="about_license">Fluent Emoji lisansı</string>
+    <string name="about_credits">Simgeler: Meteocons ve Phosphor Icons (MIT lisansı). Yazı tipleri: Literata ve Amiri (SIL Open Font License).</string>
+    <string name="about_license">Meteocons lisansı</string>
     <string name="about_licensePhosphor">Phosphor Icons lisansı</string>
     <string name="about_licenseFonts">Yazı tipi lisansı (SIL OFL)</string>
     <string name="onboard_go">Başlayalım</string>
@@ -4449,5 +4449,7 @@
     <string name="ramadan_travelNote">Yolculuktaysanız iftar ve sahur bulunduğunuz yerin vaktine göredir. Uçakta durum farklı olabilir; yerel caminize ya da kurumunuza danışın.</string>
     <string name="ramadan_travelUse">Bulunduğum yere göre ayarla</string>
     <string name="ramadan_travelFail">Konum alınamadı; yeri yukarıdaki seçiciden değiştirin.</string>
+    <string name="weather_nowShort">Şu an</string>
+    <string name="weather_lowHigh">D:%1$s  Y:%2$s</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

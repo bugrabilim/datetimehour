@@ -234,7 +234,10 @@ private fun SunMoon(place: AppPlace, now: Instant, openMoon: () -> Unit) {
         }
         AppCard(Modifier.weight(1f).clickable(onClick = openMoon)) {
             Text(L("nature.moonHeading"), color = Theme.c.text, fontWeight = FontWeight.SemiBold)
-            Text("${MOON_PHASE_EMOJI[moon.phaseIndex]} ${L("nature.phases.${MOON_PHASE_KEYS[moon.phaseIndex]}")}", color = Theme.c.text)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MoonPhaseIcon(moon.phaseIndex, 26.dp)
+                Text(L("nature.phases.${MOON_PHASE_KEYS[moon.phaseIndex]}"), color = Theme.c.text)
+            }
             Text(T("nature.illumination", Math.round(moon.illumination * 100)), color = Theme.c.muted, fontSize = 12.sp)
             // Ay doğuşu ve batışı (yerin bugünü)
             val rs = moonRiseSet(place, day)

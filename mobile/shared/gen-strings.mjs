@@ -403,8 +403,8 @@ const iconsJson = JSON.stringify(iconsSrc) + "\n";
 const duotoneSrc = JSON.parse(fs.readFileSync(path.join(ROOT, "mobile/shared/icons/duotone.json"), "utf8"));
 delete duotoneSrc._note;
 const duotoneJson = JSON.stringify(duotoneSrc) + "\n";
-/* Widget'lardaki hava ve gök simgeleri 4 Kasım 2026'dan beri 3D görsel (res/drawable-nodpi/e3d_*.png,
-   mobile/shared/icons3d/gen-icons3d.py); eski çizgi vektörleri (wi_*.xml) kaldırıldı. */
+/* Widget'lardaki hava ve gök simgeleri 27 Aralık 2026'dan beri Meteocons durağan görselleri (res/drawable-nodpi/mc_*.png,
+   mobile/shared/meteocons/gen-meteocons.mjs); eski çizgi vektörleri (wi_*.xml) kaldırıldı. */
 /* NASA SVS CGI Moon Kit dokusu (kamu malı; 2. analiz #103): ikili dosya, uygulamalara kopyalanır */
 const moonJpg = fs.readFileSync(path.join(ROOT, "src/assets/moon.jpg"));
 

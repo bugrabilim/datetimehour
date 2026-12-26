@@ -34,112 +34,98 @@ private struct HourPoint: Identifiable {
 
 // MARK: Saatlik eğri
 
+/// Apple Hava'daki saatlik şerit (27 Aralık 2026, patronun isteği; Android HourlyChart ile aynı): saat, simge, yağış
+/// ihtimali (%20 ve üstü) ve seçilen ölçü (sıcaklık, yağış, rüzgâr); gün doğumu ve batımı araya girer.
 struct HourlyChartCard: View {
     let weather: Weather
     let zone: TimeZone
     @State private var metric = 0
-    @State private var selected: Date?
+    @AppStorage("h12") private var h12 = false
 
-    private var hours: [HourWeather] {
-        let now = Date().addingTimeInterval(-3600)
-        return Array(weather.hourlyForecast.filter { $0.date > now }.prefix(24))
-    }
+    private enum Col { case hour(HourWeather), sun(Date, Bool) }
 
-    private func value(_ h: HourWeather) -> Double {
-        switch metric {
-        case 0: return Double(Units.tempValue(h.temperature))
-        case 1: return Double(Units.tempValue(h.apparentTemperature))
-        case 2: return (h.precipitationChance * 100).rounded()
-        default: return Double(Units.windValue(h.wind.speed))
+    private var cols: [(Date, Col)] {
+        let now = Date()
+        let hours = Array(weather.hourlyForecast.filter { $0.date > now.addingTimeInterval(-3600) }.prefix(24))
+        guard let end = hours.last?.date else { return [] }
+        var out: [(Date, Col)] = hours.map { ($0.date, .hour($0)) }
+        for d in weather.dailyForecast {
+            if let t = d.sun.sunrise, t > now, t < end { out.append((t, .sun(t, true))) }
+            if let t = d.sun.sunset, t > now, t < end { out.append((t, .sun(t, false))) }
         }
+        return out.sorted { $0.0 < $1.0 }
     }
 
-    private var color: Color { metric == 2 ? rainBlue : metric == 3 ? Theme.muted : Theme.accent }
+    private var labels: [String] { [L("wx.temp"), L("weather.precipitation"), L("weather.wind")] }
 
     var body: some View {
-        let list = hours
-        let points = list.map { HourPoint(date: $0.date, value: value($0)) }
-        VStack(alignment: .leading, spacing: 10) {
-            SectionTitle(text: L("weather.hourlyHeading"))
-            chips
-            if points.count > 1 {
-                chart(points)
-                    .frame(height: 130)
-                    .environment(\.layoutDirection, .leftToRight)
-                if let h = nearest(list) { detail(h) }
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L("weather.hourlyHeading")).font(.headline)
+                    Text(labels[metric] + (metric == 0 ? (Units.imperial ? " (°F)" : " (°C)") : metric == 1 ? " (%)" : ""))
+                        .font(.footnote).foregroundStyle(Theme.muted)
+                }
+                Spacer()
+                HStack(spacing: 2) {
+                    ForEach(0..<3, id: \.self) { i in
+                        Button { metric = i } label: {
+                            DuoIcon(name: ["cloud", "rain", "wind"][i], size: 20, color: i == metric ? Theme.ink : Theme.muted)
+                                .padding(.horizontal, 12).padding(.vertical, 6)
+                                .background(i == metric ? Theme.surface : .clear, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(labels[i])
+                    }
+                }
+                .padding(3)
+                .background(Theme.surface2, in: Capsule())
             }
-            Text(L("wx.tapHint")).font(.caption).foregroundStyle(Theme.muted)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 4) {
+                    ForEach(Array(cols.enumerated()), id: \.offset) { i, c in column(i, c.0, c.1) }
+                }
+            }
+            .environment(\.layoutDirection, .leftToRight)
         }
         .card()
     }
 
-    private var chips: some View {
-        let labels = [L("wx.temp"), L("weather.feelsLike"), L("weather.precipitation"), L("weather.wind")]
-        return ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(0..<labels.count, id: \.self) { i in
-                    Button { metric = i } label: {
-                        Text(labels[i])
-                            .font(.footnote.weight(i == metric ? .semibold : .regular))
-                            .padding(.horizontal, 12).padding(.vertical, 6)
-                            .background(Capsule().fill(i == metric ? Theme.accentSoft : Theme.surface2))
-                            .foregroundStyle(i == metric ? Theme.accent : Theme.text)
+    @ViewBuilder private func column(_ i: Int, _ at: Date, _ c: Col) -> some View {
+        VStack(spacing: 6) {
+            switch c {
+            case .hour(let h):
+                Text(i == 0 ? L("weather.nowShort") : hourLabel(at)).font(.subheadline.weight(.medium)).lineLimit(1)
+                VStack(spacing: 0) {
+                    WeatherIcon3D(symbol: h.symbolName, size: 30)
+                    if h.precipitationChance >= 0.2 {
+                        Text(Fmt.percent(Int((h.precipitationChance * 100).rounded())))
+                            .font(.caption.weight(.semibold)).foregroundStyle(Color(red: 0.23, green: 0.61, blue: 0.92))
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(i == metric ? .isSelected : [])
                 }
+                .frame(height: 48)
+                Text(value(h)).font(.body.weight(.medium)).lineLimit(1)
+            case .sun(_, let rise):
+                Text(Fmt.time(at, tz: zone)).font(.subheadline.weight(.medium)).lineLimit(1)
+                Icon3D(name: rise ? "sunrise" : "sunset", size: 30).frame(height: 48)
+                Text(L(rise ? "weather.sunrise" : "weather.sunset")).font(.caption.weight(.medium)).lineLimit(1).minimumScaleFactor(0.7)
             }
         }
+        .frame(width: 58)
     }
 
-    @ViewBuilder private func chart(_ points: [HourPoint]) -> some View {
-        if metric == 2 {
-            Chart(points) { p in
-                BarMark(x: .value("t", p.date, unit: .hour), y: .value("v", p.value))
-                    .foregroundStyle(rainBlue.opacity(0.6))
-            }
-            .chartYScale(domain: 0...100)
-            .chartXSelection(value: $selected)
-        } else {
-            Chart(points) { p in
-                AreaMark(x: .value("t", p.date), y: .value("v", p.value))
-                    .foregroundStyle(color.opacity(0.12))
-                LineMark(x: .value("t", p.date), y: .value("v", p.value))
-                    .foregroundStyle(color)
-                    .lineStyle(StrokeStyle(lineWidth: 3))
-            }
-            .chartYScale(domain: .automatic(includesZero: false))
-            .chartXSelection(value: $selected)
+    private func hourLabel(_ d: Date) -> String {
+        if h12 { return Fmt.time(d, tz: zone) }
+        var cal = Calendar(identifier: .gregorian); cal.timeZone = zone
+        return String(format: "%02d", cal.component(.hour, from: d))
+    }
+
+    private func value(_ h: HourWeather) -> String {
+        switch metric {
+        case 0: return Units.temp(h.temperature)
+        case 1: return Fmt.percent(Int((h.precipitationChance * 100).rounded()))
+        default: return Units.wind(h.wind.speed)
         }
-    }
-
-    private func nearest(_ list: [HourWeather]) -> HourWeather? {
-        guard let s = selected else { return list.first }
-        return list.min { abs($0.date.timeIntervalSince(s)) < abs($1.date.timeIntervalSince(s)) }
-    }
-
-    private func detail(_ h: HourWeather) -> some View {
-        let part = L(h.isDaylight ? "wx.day" : "wx.night")
-        let rain = Fmt.percent(Int((h.precipitationChance * 100).rounded()))
-        let mm = h.precipitationAmount.converted(to: .millimeters).value
-        let mmText: String = mm > 0 ? " (" + Units.precip(mm) + ")" : ""
-        let feels: String = L("weather.feelsLike") + " " + Units.temp(h.apparentTemperature)
-        let line2: String = Units.temp(h.temperature) + " · " + feels + " · " + rain + mmText
-        let dirText: String = T("weather.windFrom", compassName(h.wind.direction.converted(to: .degrees).value))
-        let hum: String = L("weather.humidity") + " " + Fmt.percent(Int((h.humidity * 100).rounded()))
-        let line3: String = L("weather.wind") + " " + Units.wind(h.wind.speed) + " · " + dirText + " · " + hum
-        let head: String = Fmt.time(h.date, tz: zone) + " · " + h.condition.description + " · " + part
-        return HStack(spacing: 10) {
-            WeatherIcon3D(symbol: h.symbolName, size: 32)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(head).font(.subheadline.weight(.semibold))
-                Text(line2).font(.footnote).foregroundStyle(Theme.muted)
-                Text(line3).font(.footnote).foregroundStyle(Theme.muted)
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(10)
-        .background(RoundedRectangle(cornerRadius: 12).fill(Theme.surface2.opacity(0.5)))
     }
 }
 

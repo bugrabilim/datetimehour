@@ -52,7 +52,7 @@ struct LanguageView: View {
             Section {
                 row(nil, L("lang.system"), on: selected.isEmpty) { pick("") }
                 ForEach(AppLanguage.all) { o in
-                    row(o.flag, o.native, on: selected == o.code) { pick(o.code) }
+                    row(o.code.uppercased(), o.native, on: selected == o.code) { pick(o.code) }
                 }
             } footer: {
                 Text(L("lang.noteIOS"))
@@ -74,8 +74,10 @@ struct LanguageView: View {
         Button(action: action) {
             HStack(spacing: 14) {
                 Group {
+                    // Bayrak emojisi yerine dil kodu (27 Aralık 2026, emoji yok)
                     if let flag {
-                        Text(flag).font(.title2)
+                        Text(flag).font(.caption.weight(.bold)).foregroundStyle(Theme.muted)
+                            .frame(width: 34, height: 24).background(Theme.surface2, in: RoundedRectangle(cornerRadius: 6))
                     } else {
                         DuoIcon(name: "language", size: 26, color: Theme.sage)
                     }

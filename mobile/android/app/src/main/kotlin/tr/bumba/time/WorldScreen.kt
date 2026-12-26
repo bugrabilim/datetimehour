@@ -313,7 +313,10 @@ private fun WorldDetailDialog(c: WorldEntry, now: Instant, onClose: () -> Unit) 
                     }
                 }
                 val moon = tr.bumba.time.core.Nature.moon(now.toEpochMilli())
-                Text(MOON_PHASE_EMOJI[moon.phaseIndex] + " " + L("nature.phases.${MOON_PHASE_KEYS[moon.phaseIndex]}"), color = Theme.c.text)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    MoonPhaseIcon(moon.phaseIndex, 26.dp)
+                    Text(L("nature.phases.${MOON_PHASE_KEYS[moon.phaseIndex]}"), color = Theme.c.text)
+                }
                 c.dstNote(now, 60)?.let { Text("⟳ $it", color = Theme.c.accent, fontSize = 13.sp) }
                 androidx.compose.material3.OutlinedTextField(label, { label = it.take(30) }, Modifier.fillMaxWidth(), singleLine = true,
                     label = { Text(L("world.label")) }, placeholder = { Text(L("world.labelHint")) })

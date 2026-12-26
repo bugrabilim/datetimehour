@@ -4012,8 +4012,8 @@
     <string name="live_weather_control">آب‌وهوا روی صفحهٔ قفل</string>
     <string name="live_weather_toggleAndroid">نمایش در نوار وضعیت و صفحهٔ قفل</string>
     <string name="live_weather_noteAndroid">دما در نوار وضعیت و صفحهٔ قفل دیده می‌شود؛ از تنظیمات سریع یا همین‌جا خاموشش کنید. هر ساعت به‌روز می‌شود.</string>
-    <string name="about_credits">نمادها: Microsoft Fluent Emoji و Phosphor Icons (مجوز MIT). قلم‌ها: Literata و Amiri (SIL Open Font License).</string>
-    <string name="about_license">مجوز Fluent Emoji</string>
+    <string name="about_credits">نمادها: Meteocons و Phosphor Icons (مجوز MIT). قلم‌ها: Literata و Amiri (SIL Open Font License).</string>
+    <string name="about_license">مجوز Meteocons</string>
     <string name="about_licensePhosphor">مجوز Phosphor Icons</string>
     <string name="about_licenseFonts">مجوز قلم‌ها (SIL OFL)</string>
     <string name="onboard_go">شروع کنیم</string>
@@ -4449,5 +4449,7 @@
     <string name="ramadan_travelNote">در سفر، افطار و سحر به وقت جایی است که در آن هستید. در هواپیما ممکن است فرق کند؛ از مسجد یا نهاد محلی بپرسید.</string>
     <string name="ramadan_travelUse">تنظیم بر اساس جای فعلی‌ام</string>
     <string name="ramadan_travelFail">موقعیت پیدا نشد؛ مکان را از انتخابگر بالا عوض کنید.</string>
+    <string name="weather_nowShort">اکنون</string>
+    <string name="weather_lowHigh">کمینه:%1$s  بیشینه:%2$s</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

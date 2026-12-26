@@ -102,7 +102,8 @@ data class CountdownItem(
         return t.toInstant()
     }
 
-    val label: String get() = "$emoji $title".trim()
+    /** Bildirim ve paylaşımdaki ad (27 Aralık 2026'dan beri emoji yok) */
+    val label: String get() = title.trim()
 
     fun toJson(): JSONObject = JSONObject().put("id", id).put("title", title).put("emoji", emoji).put("target", target)
         .put("yearly", yearly).put("remind", remind).put("photo", photo)
@@ -229,7 +230,7 @@ fun CountdownsScreen() {
             AppCard(Modifier.clickable { detail = c }.then(if (photo != null) Modifier.heightIn(min = 120.dp) else Modifier),
                 background = if (photo != null) Color.Transparent else c.tint?.copy(alpha = 0.16f)?.compositeOver(Theme.c.surface) ?: Theme.c.surface) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(c.emoji, fontSize = 34.sp)
+                    EventIcon(c.emoji, 34.dp, c.tint ?: Theme.c.accent)
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(c.title.ifBlank { L("tools.hub.cards.countdown.name") }, color = Theme.c.text, fontSize = 16.sp,
@@ -326,7 +327,7 @@ private fun CountdownEditor(item: CountdownItem, isNew: Boolean, onDismiss: () -
                                 .then(if (e == emoji) Modifier.border(2.dp, Theme.c.accent, CircleShape) else Modifier)
                                 .clickable { emoji = e },
                             contentAlignment = Alignment.Center,
-                        ) { Text(e, fontSize = 20.sp) }
+                        ) { EventIcon(e, 22.dp) }
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

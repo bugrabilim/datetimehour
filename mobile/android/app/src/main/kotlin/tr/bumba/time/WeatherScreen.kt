@@ -85,9 +85,9 @@ fun WeatherScreen() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        // Başlık yok, konum sağ üstte küçük (27 Aralık 2026, patronun isteği)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { PlacePicker(size = 14.sp) }
+        // Başlık yok; konum adı üst alanın içinde (27 Aralık 2026, patronun isteği: Apple Hava gibi)
         val d = data
+        if (d == null) PlacePicker()
         when {
             d != null -> {
                 Current(d)
@@ -325,19 +325,19 @@ private fun WeatherHero(scene: WeatherScene?, content: @Composable androidx.comp
 @Composable
 private fun Current(d: WeatherData) {
     val c = d.current
+    // Apple Hava'daki düzen (27 Aralık 2026, patronun isteği): konum adı, büyük ince sıcaklık, hissedilen, en düşük ve en
+    // yüksek; durum adı yazılmaz (zeminden ve simgelerden belli). Konum adına dokununca konum değişir.
     WeatherHero(if (Prefs.store.getBoolean(WeatherScene.TAB_KEY, true)) WeatherScene.of(c) else null) {
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            // Simge ve sıcaklık yan yana (16 Kasım 2026): tahminler ilk ekrana sığsın
-            Ltr {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    WeatherIcon(d.condition, c.isDay, 52.dp)
-                    Text(Units.temp(c.temp), color = Theme.c.text, fontSize = 56.sp, fontFamily = AppFonts.numerals, fontWeight = FontWeight.Medium)
-                }
-            }
-            // Durum adı ve en yüksek/en düşük burada yazmaz (27 Aralık 2026, patronun isteği: simgeden, zeminden ve günlük
-            // tahminden belli); sözlü özet yalnız yeni bilgi verirse (yağmur saati, rüzgâr, yarın soğuk/sıcak)
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            if (AppPlace.current().isAuto) Text(L("place.myLocation").uppercase(), color = Theme.c.text, fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold, letterSpacing = 0.6.sp)
+            PlacePicker(size = 30.sp)
+            Ltr { Text(Units.temp(c.temp), color = Theme.c.text, fontSize = 96.sp, fontWeight = FontWeight.Thin, lineHeight = 100.sp) }
+            Ltr { Text(L("weather.feelsLike") + ": " + Units.temp(c.feels), color = Theme.c.text, fontSize = 19.sp, fontWeight = FontWeight.Medium) }
+            d.today?.let { Ltr { Text(T("weather.lowHigh", Units.temp(it.min), Units.temp(it.max)), color = Theme.c.text, fontSize = 19.sp, fontWeight = FontWeight.Medium) } }
+            // Sözlü özet yalnız yeni bilgi verirse (yağmur saati, rüzgâr, yarın soğuk/sıcak)
             val sum = WeatherSpeech.summary(d, skipDefault = true)
-            if (sum.isNotEmpty()) Text(sum, color = Theme.c.text, fontSize = 15.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
+            if (sum.isNotEmpty()) Text(sum, color = Theme.c.muted, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
         }
     }
 }
@@ -422,7 +422,7 @@ private fun WeatherMoonCard(place: AppPlace, onOpen: () -> Unit) {
     AppCard(Modifier.clickable(onClick = onOpen)) {
         SectionTitle(L("nature.moonHeading"))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(MOON_PHASE_EMOJI[moon.phaseIndex], fontSize = 40.sp)
+            MoonPhaseIcon(moon.phaseIndex, 40.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(L("nature.phases.${MOON_PHASE_KEYS[moon.phaseIndex]}"), color = Theme.c.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
@@ -430,8 +430,8 @@ private fun WeatherMoonCard(place: AppPlace, onOpen: () -> Unit) {
                 Text("↑ ${moonTime(rs.rise, place, "nature.moonNoRise")}   ↓ ${moonTime(rs.set, place, "nature.moonNoSet")}", color = Theme.c.text, fontSize = 13.sp)
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text("🌑 " + T("weather.moonDays", days(moon.nextNewMoon)), color = Theme.c.muted, fontSize = 13.sp)
-                Text("🌕 " + T("weather.moonDays", days(moon.nextFullMoon)), color = Theme.c.muted, fontSize = 13.sp)
+                Text(L("nature.phases.new") + ": " + T("weather.moonDays", days(moon.nextNewMoon)), color = Theme.c.muted, fontSize = 13.sp)
+                Text(L("nature.phases.full") + ": " + T("weather.moonDays", days(moon.nextFullMoon)), color = Theme.c.muted, fontSize = 13.sp)
             }
         }
     }
@@ -470,9 +470,13 @@ private fun Daily(d: WeatherData) {
         SectionTitle(L("weather.dailyHeading"))
         days.forEachIndexed { i, day ->
             Ltr {
-                Row(Modifier.fillMaxWidth().height(36.dp).clickable { open = day }, verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (i == 0) L("client.today") else Fmt.weekdayShort(day.date), Modifier.width(56.dp), color = Theme.c.text)
-                    Box(Modifier.width(32.dp)) { WeatherIcon(WeatherCode.of(day.code), size = 22.dp) }
+                Row(Modifier.fillMaxWidth().height(48.dp).clickable { open = day }, verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (i == 0) L("client.today") else Fmt.weekdayShort(day.date), Modifier.width(56.dp), color = Theme.c.text, fontSize = 17.sp)
+                    // Simgenin altında yağış ihtimali (%20 ve üstü; Apple Hava gibi)
+                    Column(Modifier.width(44.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        WeatherIcon(WeatherCode.of(day.code), size = 26.dp)
+                        if (day.rain >= 20) Text(Fmt.percent(day.rain), color = RAIN_TEXT, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    }
                     Text(Units.temp(day.min), Modifier.width(42.dp), color = Theme.c.muted, textAlign = TextAlign.Center)
                     BoxWithConstraints(Modifier.weight(1f).height(6.dp)) {
                         val w = maxWidth.value
@@ -491,6 +495,9 @@ private fun Daily(d: WeatherData) {
         }
     }
 }
+
+/** Yağış ihtimali yazısı (açık mavi; iki temada okunur) */
+val RAIN_TEXT = Color(0xFF3B9BEA)
 
 /** Sayılar ve saatler Arapçada da soldan sağa */
 @Composable

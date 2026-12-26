@@ -257,8 +257,11 @@ fun QiblaRouteMap(lat: Double, lon: Double, placeName: String) {
             typeface = android.graphics.Typeface.DEFAULT_BOLD
             setShadowLayer(3f * d, 0f, 0f, android.graphics.Color.BLACK)
         }
-        val k = android.graphics.Paint(paint).apply { textSize = 20f * d; textAlign = android.graphics.Paint.Align.CENTER }
-        drawContext.canvas.nativeCanvas.drawText("🕋", end.x, end.y + 7f * d, k)
+        // Kâbe işareti: siyah küp ve altın kuşak (27 Aralık 2026'dan beri emoji yerine çizim)
+        val s2 = 8f * d
+        drawRect(Color.Black, Offset(end.x - s2, end.y - s2), androidx.compose.ui.geometry.Size(2 * s2, 2 * s2))
+        drawRect(Color(0xFFE0B040), Offset(end.x - s2, end.y - s2 * 0.45f), androidx.compose.ui.geometry.Size(2 * s2, s2 * 0.3f))
+        drawRect(Color.White, Offset(end.x - s2, end.y - s2), androidx.compose.ui.geometry.Size(2 * s2, 2 * s2), style = androidx.compose.ui.graphics.drawscope.Stroke(1.2f * d))
         val label = placeName.take(18)
         val tw = paint.measureText(label)
         val lx = if (start.x + 8 * d + tw > wpx) start.x - 8 * d - tw else start.x + 8 * d

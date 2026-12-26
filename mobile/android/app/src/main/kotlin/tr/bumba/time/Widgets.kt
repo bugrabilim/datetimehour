@@ -245,7 +245,7 @@ class MoonWidget : BaseWidget() {
         v.setTextViewText(R.id.illum, T("nature.illumination", Math.round(m.illumination * 100)))
         val full = m.nextFullMoon < m.nextNewMoon
         val at = Instant.ofEpochMilli(if (full) m.nextFullMoon else m.nextNewMoon).atZone(ZoneId.systemDefault()).toLocalDate()
-        v.setTextViewText(R.id.next, (if (full) "🌕 " else "🌑 ") + Fmt.shortDate(at))
+        v.setTextViewText(R.id.next, L(if (full) "nature.phases.full" else "nature.phases.new") + " · " + Fmt.shortDate(at))
         v.setOnClickPendingIntent(R.id.root, WidgetUpdater.openApp(c, Tab.SEASONS, id))
         return v
     }

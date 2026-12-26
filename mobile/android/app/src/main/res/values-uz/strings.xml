@@ -4012,8 +4012,8 @@
     <string name="live_weather_control">Qulflangan ekranda ob-havo</string>
     <string name="live_weather_toggleAndroid">Bildirishnomalar panelida va qulflangan ekranda koʻrsatish</string>
     <string name="live_weather_noteAndroid">Harorat holat panelida va qulflangan ekranda chiqadi; uni Tezkor sozlamalardan yoki shu yerdan oʻchiring. Har soatda yangilanadi.</string>
-    <string name="about_credits">Belgilar: Microsoft Fluent Emoji va Phosphor Icons (MIT litsenziyasi). Shriftlar: Literata va Amiri (SIL Open Font License).</string>
-    <string name="about_license">Fluent Emoji litsenziyasi</string>
+    <string name="about_credits">Belgilar: Meteocons va Phosphor Icons (MIT litsenziyasi). Shriftlar: Literata va Amiri (SIL Open Font License).</string>
+    <string name="about_license">Meteocons litsenziyasi</string>
     <string name="about_licensePhosphor">Phosphor Icons litsenziyasi</string>
     <string name="about_licenseFonts">Shrift litsenziyasi (SIL OFL)</string>
     <string name="onboard_go">Boshladik</string>
@@ -4449,5 +4449,7 @@
     <string name="ramadan_travelNote">Safarda iftor va saharlik siz turgan joy vaqtiga amal qiladi. Samolyotda farq qilishi mumkin; mahalliy masjid yoki tashkilotingizdan soʻrang.</string>
     <string name="ramadan_travelUse">Hozir turgan joyimdan foydalanish</string>
     <string name="ramadan_travelFail">Joylashuvingizni aniqlab boʻlmadi; joyni yuqoridagi tanlagich bilan oʻzgartiring.</string>
+    <string name="weather_nowShort">Hozir</string>
+    <string name="weather_lowHigh">Min:%1$s  Maks:%2$s</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

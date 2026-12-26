@@ -202,7 +202,7 @@ struct WorldDetailView: View {
                             }
                         }
                         let moon = Nature.moon(at: now)
-                        Text(moonPhaseEmoji[moon.phaseIndex] + " " + L("nature.phases.\(moonPhaseKeys[moon.phaseIndex])"))
+                        Label { Text(L("nature.phases.\(moonPhaseKeys[moon.phaseIndex])")) } icon: { MoonPhaseIcon(index: moon.phaseIndex, size: 24) }
                         if let note = entry.dstNote(now: now, days: 60) {
                             Label(note, systemImage: "clock.arrow.2.circlepath").foregroundStyle(Theme.accent)
                         }

@@ -45,7 +45,6 @@ import java.time.format.FormatStyle
 import kotlin.math.floor
 
 val MOON_PHASE_KEYS = listOf("new", "waxingCrescent", "firstQuarter", "waxingGibbous", "full", "waningGibbous", "lastQuarter", "waningCrescent")
-val MOON_PHASE_EMOJI = listOf("🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘")
 
 /** Yerin o günü (gece yarısından ertesi gece yarısına) içinde Ay'ın doğuşu ve batışı */
 fun moonRiseSet(place: AppPlace, day: LocalDate): Nature.MoonRiseSet {
@@ -238,7 +237,7 @@ private fun YearMoonsCard(place: AppPlace, now: Instant) {
             color = Theme.c.text, fontSize = 14.sp)
         for (m in list) {
             Row(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
-                Text((if (m.blue) "🔵 " else "🌕 ") + m.name, Modifier.weight(1f), color = if (m.ms < now.toEpochMilli()) Theme.c.muted else Theme.c.text, fontSize = 15.sp)
+                Text(m.name, Modifier.weight(1f), color = if (m.ms < now.toEpochMilli()) Theme.c.muted else Theme.c.text, fontSize = 15.sp)
                 Text(Fmt.shortDateTime(Instant.ofEpochMilli(m.ms), place.zone), color = Theme.c.muted, fontSize = 14.sp, style = Tnum)
             }
         }
@@ -306,6 +305,6 @@ private fun MoonDataCard(place: AppPlace, now: Instant) {
         data.first.second?.let { Row2(L("sky.apogee"), dt(it.at) + " · " + km(it.km)) }
         Row2(L("moon.firstQuarter"), dt(data.third.first))
         Row2(L("moon.lastQuarter"), dt(data.third.second))
-        data.second?.let { Text("🌕 " + T("sky.superMoon", Fmt.longDate(Instant.ofEpochMilli(it).atZone(place.zone).toLocalDate())), color = Theme.c.accent, fontSize = 13.sp) }
+        data.second?.let { Text(T("sky.superMoon", Fmt.longDate(Instant.ofEpochMilli(it).atZone(place.zone).toLocalDate())), color = Theme.c.accent, fontSize = 13.sp) }
     }
 }

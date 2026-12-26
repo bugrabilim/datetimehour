@@ -416,7 +416,7 @@ private struct PhotoMoonCard: View {
         VStack(alignment: .leading, spacing: 8) {
             SectionTitle(text: L("nature.moonHeading"))
             HStack(spacing: 10) {
-                Text(moonPhaseEmoji[m.phaseIndex]).font(.system(size: 30))
+                MoonPhaseIcon(index: m.phaseIndex, size: 30)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(L("nature.phases.\(moonPhaseKeys[m.phaseIndex])")).font(.headline).foregroundStyle(Theme.text)
                     Text(T("photoApp.lit", Fmt.percent(Int((m.illumination * 100).rounded())))).font(.caption).foregroundStyle(Theme.muted)

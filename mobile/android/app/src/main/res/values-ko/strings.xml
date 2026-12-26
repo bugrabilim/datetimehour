@@ -4012,8 +4012,8 @@
     <string name="live_weather_control">잠금 화면 날씨</string>
     <string name="live_weather_toggleAndroid">상태 표시줄과 잠금 화면에 표시</string>
     <string name="live_weather_noteAndroid">기온이 상태 표시줄과 잠금 화면에 표시됩니다. 빠른 설정 또는 여기에서 끌 수 있습니다. 1시간마다 새로 고칩니다.</string>
-    <string name="about_credits">아이콘: Microsoft Fluent Emoji, Phosphor Icons (MIT 라이선스). 글꼴: Literata, Amiri (SIL Open Font License).</string>
-    <string name="about_license">Fluent Emoji 라이선스</string>
+    <string name="about_credits">아이콘: Meteocons, Phosphor Icons (MIT 라이선스). 글꼴: Literata, Amiri (SIL Open Font License).</string>
+    <string name="about_license">Meteocons 라이선스</string>
     <string name="about_licensePhosphor">Phosphor Icons 라이선스</string>
     <string name="about_licenseFonts">글꼴 라이선스 (SIL OFL)</string>
     <string name="onboard_go">시작해요</string>
@@ -4449,5 +4449,7 @@
     <string name="ramadan_travelNote">여행 중에는 이프타르와 수후르를 지금 있는 곳의 시간에 맞춥니다. 기내에서는 다를 수 있으니 지역 모스크나 단체에 문의하세요.</string>
     <string name="ramadan_travelUse">현재 위치로 설정</string>
     <string name="ramadan_travelFail">위치를 가져오지 못했습니다. 위의 선택기에서 장소를 바꾸세요.</string>
+    <string name="weather_nowShort">지금</string>
+    <string name="weather_lowHigh">최저:%1$s  최고:%2$s</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

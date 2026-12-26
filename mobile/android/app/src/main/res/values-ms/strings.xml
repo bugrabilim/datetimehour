@@ -4012,8 +4012,8 @@
     <string name="live_weather_control">Cuaca pada Skrin Kunci</string>
     <string name="live_weather_toggleAndroid">Paparkan pada bar status dan skrin kunci</string>
     <string name="live_weather_noteAndroid">Suhu dipaparkan pada bar status dan skrin kunci; matikan daripada Tetapan Pantas atau di sini. Dikemas kini setiap jam.</string>
-    <string name="about_credits">Ikon: Microsoft Fluent Emoji dan Phosphor Icons (Lesen MIT). Fon: Literata dan Amiri (SIL Open Font License).</string>
-    <string name="about_license">Lesen Fluent Emoji</string>
+    <string name="about_credits">Ikon: Meteocons dan Phosphor Icons (Lesen MIT). Fon: Literata dan Amiri (SIL Open Font License).</string>
+    <string name="about_license">Lesen Meteocons</string>
     <string name="about_licensePhosphor">Lesen Phosphor Icons</string>
     <string name="about_licenseFonts">Lesen fon (SIL OFL)</string>
     <string name="onboard_go">Jom mula</string>
@@ -4449,5 +4449,7 @@
     <string name="ramadan_travelNote">Ketika bermusafir, berbuka dan sahur mengikut waktu di tempat anda berada. Dalam pesawat boleh berbeza; tanya masjid atau institusi tempatan.</string>
     <string name="ramadan_travelUse">Laraskan mengikut lokasi saya</string>
     <string name="ramadan_travelFail">Lokasi tidak diperoleh; tukar tempat melalui pemilih di atas.</string>
+    <string name="weather_nowShort">Kini</string>
+    <string name="weather_lowHigh">Min:%1$s  Maks:%2$s</string>
     <string name="app_name">Masa &amp; Tarikh</string>
 </resources>

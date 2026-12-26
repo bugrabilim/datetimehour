@@ -147,7 +147,7 @@ struct WatchPomodoro: View {
                     }
                     .tint(.orange)
                 }
-                Text("🍅 \(done)").font(.footnote).foregroundStyle(.secondary)
+                (Text(Image(systemName: "timer")) + Text(" \(done)")).font(.footnote).foregroundStyle(.secondary)
             }
         }
         .navigationTitle(L("watch.pomodoro"))

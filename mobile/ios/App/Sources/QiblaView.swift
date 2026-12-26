@@ -172,8 +172,7 @@ struct QiblaView: View {
                         .offset(y: -108)
                         .rotationEffect(.degrees(Double(d)))
                 }
-                Text("🕋")
-                    .font(.system(size: 30))
+                DuoIcon(name: "kaaba", size: 30, color: Theme.gold)
                     .rotationEffect(.degrees(heading - bearing))
                     .offset(y: -150)
                     .rotationEffect(.degrees(bearing))

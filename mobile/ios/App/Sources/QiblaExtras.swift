@@ -118,7 +118,7 @@ struct QiblaRouteMap: View {
         Map(initialPosition: .rect(rect), interactionModes: [.pan, .zoom]) {
             MapPolyline(line).stroke(Theme.accent, lineWidth: 4)
             Marker(place.name, systemImage: "mappin", coordinate: here).tint(Theme.accent)
-            Annotation(L("qibla.kaabaName"), coordinate: QiblaStyle.kaaba) { Text("🕋").font(.title) }
+            Annotation(L("qibla.kaabaName"), coordinate: QiblaStyle.kaaba) { DuoIcon(name: "kaaba", size: 28, color: Theme.gold).padding(4).background(.black.opacity(0.6), in: Circle()) }
         }
         .mapStyle(.hybrid(elevation: .flat))
         .frame(height: 240)

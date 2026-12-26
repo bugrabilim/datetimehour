@@ -369,7 +369,7 @@ struct AboutView: View {
             // Açık lisanslı parçalar (3D simgeler MIT, yazı tipleri OFL; 4 Kasım 2026; iki tonlu simgeler Phosphor MIT, 8 Kasım 2026)
             Section {
                 Text(L("about.credits")).font(.footnote).foregroundStyle(Theme.muted)
-                Link(L("about.license"), destination: URL(string: "https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE")!)
+                Link(L("about.license"), destination: URL(string: "https://github.com/basmilius/meteocons/blob/main/LICENSE")!)
                     .font(.footnote)
                     .tint(Theme.accent)
                 Link(L("about.licensePhosphor"), destination: URL(string: "https://github.com/phosphor-icons/core/blob/main/LICENSE")!)

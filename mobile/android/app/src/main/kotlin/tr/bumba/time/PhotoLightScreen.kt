@@ -307,7 +307,7 @@ private fun MoonCard(p: PhotoDay, isToday: Boolean) {
     AppCard {
         SectionTitle(L("nature.moonHeading"))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(MOON_PHASE_EMOJI[m.phaseIndex], fontSize = 30.sp)
+            MoonPhaseIcon(m.phaseIndex, 30.dp)
             Spacer(Modifier.width(10.dp))
             Column {
                 Text(L("nature.phases.${MOON_PHASE_KEYS[m.phaseIndex]}"), color = Theme.c.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)

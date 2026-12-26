@@ -273,7 +273,8 @@ fun PlacePicker(modifier: Modifier = Modifier, size: TextUnit = 17.sp) {
                                                 Box(Modifier.weight(1f)) { PlaceRow("★ " + sp.name, id == place.id) { pick(id) } }
                                                 // Anlık sıcaklık (2. analiz #115; aynı yer 15 dk önbellekte)
                                                 if (Features.isOn(Tab.WEATHER)) rememberWeather(sp.lat, sp.lon)?.let { w ->
-                                                    Text(WeatherCode.of(w.current.code).icon(w.current.isDay) + " " + Units.temp(w.current.temp), color = Theme.c.text, fontSize = 14.sp)
+                                                    MeteoIcon(WeatherCode.of(w.current.code).line(w.current.isDay), 22.dp)
+                                                    Text(Units.temp(w.current.temp), color = Theme.c.text, fontSize = 14.sp)
                                                 }
                                                 IconButton(onClick = { Prefs.saveSavedPlaces(Prefs.savedPlaces - id) }) {
                                                     Icon(Icons.Filled.Close, L("place.remove"), tint = Theme.c.muted, modifier = Modifier.size(18.dp))

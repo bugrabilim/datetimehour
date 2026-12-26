@@ -19,6 +19,10 @@ settings:
 packages:
   SaatCore:
     path: SaatCore
+  # Hareketli hava simgeleri (Meteocons Lottie; 27 Aralık 2026)
+  Lottie:
+    url: https://github.com/airbnb/lottie-spm.git
+    exactVersion: 4.6.1
 targets:
   SaatTarih:
     type: application
@@ -26,10 +30,11 @@ targets:
     sources:
       - path: App/Sources
       - path: App/Resources
-      # 3D simgeler (4 Kasım 2026; mobile/shared/icons3d/gen-icons3d.py üretir)
-      - path: Icons3D.xcassets
+      # Hava simgelerinin durağan görselleri (Meteocons; mobile/shared/meteocons/gen-meteocons.mjs üretir)
+      - path: Meteocons.xcassets
     dependencies:
       - package: SaatCore
+      - package: Lottie
       - target: SaatTarihWidget
       # Vakit bildiriminde uzun basınca açılan içerik (2. analiz #164)
       - target: SaatTarihNotify
@@ -94,9 +99,9 @@ targets:
       - path: App/Sources/LiveActivityModel.swift
       # Hava etkinliğinin × ve Denetim Merkezi düğmesi (LiveActivityIntent: iki hedefte de derlenir, uygulamada çalışır)
       - path: App/Sources/LiveWeather.swift
-      # 3D simgeler (4 Kasım 2026; hava etkinliği ve dünya widget'ı)
+      # Hava simgeleri (Meteocons durağan görselleri; hava etkinliği ve dünya widget'ı)
       - path: App/Sources/Icons3D.swift
-      - path: Icons3D.xcassets
+      - path: Meteocons.xcassets
       - path: App/Sources/WorldMath.swift
       # Şeffaf widget (2. analiz #76): App Group'tan duvar kâğıdı parçası
       - path: App/Sources/WallpaperWidget.swift

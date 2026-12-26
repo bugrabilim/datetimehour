@@ -4012,8 +4012,8 @@
     <string name="live_weather_control">Погода на экране блокировки</string>
     <string name="live_weather_toggleAndroid">Показывать в строке состояния и на экране блокировки</string>
     <string name="live_weather_noteAndroid">Температура видна в строке состояния и на экране блокировки; выключается в быстрых настройках или здесь. Обновляется раз в час.</string>
-    <string name="about_credits">Значки: Microsoft Fluent Emoji и Phosphor Icons (лицензия MIT). Шрифты: Literata и Amiri (SIL Open Font License).</string>
-    <string name="about_license">Лицензия Fluent Emoji</string>
+    <string name="about_credits">Значки: Meteocons и Phosphor Icons (лицензия MIT). Шрифты: Literata и Amiri (SIL Open Font License).</string>
+    <string name="about_license">Лицензия Meteocons</string>
     <string name="about_licensePhosphor">Лицензия Phosphor Icons</string>
     <string name="about_licenseFonts">Лицензия шрифтов (SIL OFL)</string>
     <string name="onboard_go">Начнём</string>
@@ -4449,5 +4449,7 @@
     <string name="ramadan_travelNote">В пути ифтар и сухур совершаются по времени того места, где вы находитесь. В самолёте может быть иначе; уточните в местной мечети или организации.</string>
     <string name="ramadan_travelUse">Настроить по моему местоположению</string>
     <string name="ramadan_travelFail">Не удалось определить местоположение; смените место в списке выше.</string>
+    <string name="weather_nowShort">Сейчас</string>
+    <string name="weather_lowHigh">Мин:%1$s  Макс:%2$s</string>
     <string name="app_name">Время и дата</string>
 </resources>

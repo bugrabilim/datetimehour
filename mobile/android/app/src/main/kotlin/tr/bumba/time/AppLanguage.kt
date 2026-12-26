@@ -1,5 +1,10 @@
 package tr.bumba.time
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
 import android.app.Activity
 import android.app.LocaleManager
 import android.content.Context
@@ -102,7 +107,7 @@ fun LanguageScreen() {
             LanguageRow(null, L("lang.system"), current.isEmpty()) { activity?.let { AppLanguage.set(it, "") } }
             AppLanguage.ALL.forEach { o ->
                 HorizontalDivider(color = Theme.c.border.copy(alpha = 0.4f))
-                LanguageRow(o.flag, o.native, current == o.code) { activity?.let { AppLanguage.set(it, o.code) } }
+                LanguageRow(o.code.uppercase(), o.native, current == o.code) { activity?.let { AppLanguage.set(it, o.code) } }
             }
         }
         Text(L("lang.note"), color = Theme.c.muted, fontSize = 12.sp)
@@ -112,8 +117,11 @@ fun LanguageScreen() {
 @Composable
 private fun LanguageRow(flag: String?, name: String, on: Boolean, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-        // Sistem dili: bayrak yerine iki tonlu simge (8 Kasım 2026)
-        if (flag == null) DuoIcon("language", 26.dp, Theme.c.sage) else Text(flag, fontSize = 22.sp)
+        // Bayrak emojisi yerine dil kodu (27 Aralık 2026, emoji yok); sistem dili iki tonlu simge
+        if (flag == null) DuoIcon("language", 26.dp, Theme.c.sage)
+        else Box(Modifier.size(width = 34.dp, height = 24.dp).clip(RoundedCornerShape(6.dp)).background(Theme.c.surface2), contentAlignment = Alignment.Center) {
+            Text(flag, color = Theme.c.muted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        }
         Spacer(Modifier.width(14.dp))
         Text(name, Modifier.weight(1f), color = if (on) Theme.c.accent else Theme.c.text, fontSize = 16.sp,
             fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal)
@@ -126,7 +134,7 @@ private fun LanguageRow(flag: String?, name: String, on: Boolean, onClick: () ->
 fun LanguageSettingsRow(onClick: () -> Unit) {
     val context = LocalContext.current
     val code = AppLanguage.current(context)
-    val name = AppLanguage.ALL.firstOrNull { it.code == code }?.let { "${it.flag}  ${it.native}" } ?: L("lang.system")
+    val name = AppLanguage.ALL.firstOrNull { it.code == code }?.let { it.native } ?: L("lang.system")
     AppCard(padding = 4) {
         Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             DuoChip("language", Theme.c.sage)

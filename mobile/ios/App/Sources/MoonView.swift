@@ -2,7 +2,6 @@ import SwiftUI
 import SaatCore
 
 let moonPhaseKeys = ["new", "waxingCrescent", "firstQuarter", "waxingGibbous", "full", "waningGibbous", "lastQuarter", "waningCrescent"]
-let moonPhaseEmoji = ["🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘"]
 
 extension AppPlace {
     /// Yerin o gününün gece yarısı
@@ -92,7 +91,7 @@ struct MoonView: View {
                 Text(T("nature.eclipseLead", place.name)).font(.footnote).foregroundStyle(Theme.muted)
                 ForEach(Eclipse.all.filter { $0.date > now.addingTimeInterval(-6 * 3600) }.prefix(6)) { e in
                     VStack(alignment: .leading, spacing: 4) {
-                        Text((e.kind == "solar" ? "☀️ " : "🌕 ") + e.title).font(.headline)
+                        Text(e.title).font(.headline)
                         Text("\(Fmt.longDate(e.date, tz: place.zone)) · \(place.hm(Date(unixMilliseconds: (e.ut + 30_000) / 60_000 * 60_000)))")
                             .font(.subheadline.weight(.semibold))
                         Text(T("nature.eclipseRegions", Eclipse.names(e.regions))).font(.caption).foregroundStyle(Theme.muted)
@@ -246,7 +245,7 @@ private struct YearMoonsSection: View {
             Text(summary).font(.footnote).foregroundStyle(Theme.text)
             ForEach(items) { m in
                 HStack {
-                    Text((m.blue ? "🔵 " : "🌕 ") + m.name)
+                    Text(m.name)
                         .foregroundStyle(m.date < now ? Theme.muted : Theme.text)
                     Spacer()
                     Text(Fmt.shortDateTime(m.date, tz: place.zone)).monospacedDigit().foregroundStyle(Theme.muted)

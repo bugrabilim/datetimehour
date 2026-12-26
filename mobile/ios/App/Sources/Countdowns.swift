@@ -32,7 +32,8 @@ struct CountdownItem: Codable, Identifiable, Equatable {
         get { Date(timeIntervalSince1970: Double(target) / 1000) }
         set { target = Int64(newValue.timeIntervalSince1970 * 1000) }
     }
-    var label: String { "\(emoji) \(title)".trimmingCharacters(in: .whitespaces) }
+    /// Bildirim ve paylaşımdaki ad (27 Aralık 2026'dan beri emoji yok)
+    var label: String { title.trimmingCharacters(in: .whitespaces) }
     var photoName: String { "cd-\(id).jpg" }
     var image: UIImage? { photo.flatMap { PhotoFile.image(photoName, version: $0) } }
 
@@ -170,7 +171,7 @@ struct CountdownsView: View {
                         let at = c.effective(now: context.date)
                         let photo = c.image
                         HStack(spacing: 12) {
-                            Text(c.emoji).font(.system(size: 34))
+                            EventIcon(code: c.emoji, size: 34, color: c.tint ?? Theme.accent)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(c.title.isEmpty ? L("tools.hub.cards.countdown.name") : c.title).font(.headline).lineLimit(1)
                                 Text(countdownDisplay(c, at: at, now: context.date))
@@ -285,7 +286,7 @@ private struct CountdownEditor: View {
                         HStack(spacing: 6) {
                             ForEach(CountdownItem.emojis, id: \.self) { e in
                                 Button { item.emoji = e } label: {
-                                    Text(e).font(.title2)
+                                    EventIcon(code: e, size: 22)
                                         .frame(width: 42, height: 42)
                                         .background(e == item.emoji ? Theme.accentSoft : Theme.surface2, in: Circle())
                                         .overlay(Circle().stroke(e == item.emoji ? Theme.accent : .clear, lineWidth: 2))

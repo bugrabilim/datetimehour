@@ -276,7 +276,8 @@ private fun DayCell(d: LocalDate, isToday: Boolean, isSelected: Boolean, mine: B
         Row(verticalAlignment = Alignment.CenterVertically) {
             // Saat değişimi günü iki tonlu simgeyle (8 Kasım 2026; "⏱" yerine)
             if (dst) DuoIcon("dst", 10.dp, Theme.c.terra)
-            if (moon != null) Text(moon, fontSize = 10.sp)
+            // Yeni ay ve dolunay küçük Meteocons simgesiyle (27 Aralık 2026'dan beri emoji yok)
+            if (moon != null) MoonPhaseIcon(if (moon == "full") 4 else 0, 11.dp)
         }
     }
 }
@@ -349,7 +350,7 @@ object CalView {
     /** Vakitler kapalıyken dini günler varsayılan gizli */
     fun defaultHidden(): Set<String> = if (Features.isOn(Tab.PRAYER)) emptySet() else setOf("religious")
 
-    /** Ayın yeni ay ve dolunay günleri (telefonun saat diliminde): gün → emoji */
+    /** Ayın yeni ay ve dolunay günleri (telefonun saat diliminde): gün → "new" / "full" */
     fun moonMarks(month: YearMonth): Map<Int, String> {
         val zone = java.time.ZoneId.systemDefault()
         val start = month.atDay(1).atStartOfDay(zone).toInstant().toEpochMilli().toDouble()
@@ -357,7 +358,7 @@ object CalView {
         val out = HashMap<Int, String>()
         for (k in k0..k0 + 3) for (full in listOf(false, true)) {
             val d = java.time.Instant.ofEpochMilli(tr.bumba.time.core.Nature.phaseMillis(k, full)).atZone(zone).toLocalDate()
-            if (YearMonth.from(d) == month) out[d.dayOfMonth] = if (full) "🌕" else "🌑"
+            if (YearMonth.from(d) == month) out[d.dayOfMonth] = if (full) "full" else "new"
         }
         return out
     }
@@ -448,7 +449,7 @@ internal fun DayDetail(d: LocalDate, today: LocalDate, device: List<DeviceCalend
             val place = AppPlace.current()
             val w = rememberWeather(place.lat, place.lon)
             w?.daily?.firstOrNull { it.date == d }?.let { day ->
-                Text(T("cal.weather", WeatherCode.of(day.code).icon() + " " + Units.temp(day.max) + " / " + Units.temp(day.min)) + " · " + L("weather.attribution"),
+                Text(T("cal.weather", Units.temp(day.max) + " / " + Units.temp(day.min)) + " · " + L("weather.attribution"),
                     color = Theme.c.text, fontSize = 13.sp)
             }
         }

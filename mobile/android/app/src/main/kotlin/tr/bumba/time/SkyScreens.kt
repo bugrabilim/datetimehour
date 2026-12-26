@@ -120,14 +120,14 @@ object MoonTexture {
     }
 }
 
-/** Dokulu Ay görseli; doku yoksa evre emojisi */
+/** Dokulu Ay görseli; doku yoksa evre simgesi */
 @Composable
 fun MoonImage(frac: Double, size: Dp, south: Boolean = AppPlace.current().lat < 0) {
     val c = LocalContext.current
     val px = with(androidx.compose.ui.platform.LocalDensity.current) { size.toPx().roundToInt().coerceIn(16, 512) }
     val bmp = remember(frac, south, px) { MoonTexture.bitmap(c, frac, south, px) }
     if (bmp != null) Image(bmp.asImageBitmap(), null, Modifier.size(size))
-    else Text(MOON_PHASE_EMOJI[((frac * 8 + 0.5).toInt()) % 8], fontSize = (size.value * 0.8).sp)
+    else MoonPhaseIcon(((frac * 8 + 0.5).toInt()) % 8, size)
 }
 
 /* ---------------- Gökyüzü olayları (2. analiz #154) ---------------- */

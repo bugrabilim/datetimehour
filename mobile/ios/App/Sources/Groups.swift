@@ -212,7 +212,7 @@ private struct GroupCard: View {
         case "geri-sayim":
             let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: now),
                                                        to: Calendar.current.startOfDay(for: Groups.target(g, now: now))).day ?? 0
-            return (g["simge"] as? String ?? "") + " " + (days <= 0 ? L("group.cd.today") : T("group.cd.days", days))
+            return (days <= 0 ? L("group.cd.today") : T("group.cd.days", days))
         case "odak":
             guard let s = g["oturum"] as? Groups.Obj else { return nil }
             let left = (Double(Groups.int64(s["bas"])) / 1000 + Double(Groups.int(s["dk"]) * 60)) - now.timeIntervalSince1970
@@ -266,7 +266,7 @@ struct GroupCreateView: View {
                         HStack(spacing: 4) {
                             ForEach(Groups.icons, id: \.self) { e in
                                 Button { icon = e } label: {
-                                    Text(e).font(.title2).padding(6)
+                                    EventIcon(code: e, size: 24).padding(6)
                                         .background(RoundedRectangle(cornerRadius: 10).fill(e == icon ? Theme.accentSoft : .clear))
                                 }
                                 .buttonStyle(.plain)
@@ -536,7 +536,7 @@ private struct GroupCountdownSection: View {
             let t = Groups.target(g, now: ctx.date)
             let left = max(0, Int(t.timeIntervalSince(ctx.date)))
             VStack(alignment: .leading, spacing: 8) {
-                Text(g["simge"] as? String ?? "🎉").font(.system(size: 34))
+                EventIcon(code: g["simge"] as? String ?? "🎉", size: 34)
                 Text(left == 0 ? L("group.cd.today") : T("group.cd.days", left / 86_400)).font(.system(size: 28, weight: .light)).monospacedDigit()
                 if left > 0 { Text(groupHms(left % 86_400)).monospacedDigit().foregroundStyle(Theme.muted) }
                 Text(Groups.dateTime(t)).font(.subheadline).foregroundStyle(Theme.muted)

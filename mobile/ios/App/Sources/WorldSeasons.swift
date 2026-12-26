@@ -227,7 +227,8 @@ struct SeasonsView: View {
     @AppStorage(LiveActivities.sunKey) private var liveSun = false
 
     static let seasonKeys = ["spring", "summer", "autumn", "winter"]
-    static let seasonEmoji = ["🌸", "☀️", "🍂", "⛄"]
+    /// Mevsim simgeleri (iki tonlu; 27 Aralık 2026'dan beri emoji yok): ilkbahar, yaz, sonbahar, kış
+    static let seasonIcon = ["flower", "sun", "leaf", "snowman"]
     static let seasonColor: [Color] = [Color(red: 0.30, green: 0.69, blue: 0.31), Color(red: 0.98, green: 0.62, blue: 0.11),
                                        Color(red: 0.80, green: 0.42, blue: 0.16), Color(red: 0.25, green: 0.53, blue: 0.85)]
 
@@ -413,7 +414,7 @@ struct SeasonsView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(L("nature.moonHeading")).font(.headline)
                     HStack(spacing: 8) {
-                        Text(moonPhaseEmoji[moon.phaseIndex]).font(.system(size: 36))
+                        MoonPhaseIcon(index: moon.phaseIndex, size: 36)
                         Text(L("nature.phases.\(moonPhaseKeys[moon.phaseIndex])")).font(.subheadline)
                     }
                     Text(T("nature.illumination", Int((moon.illumination * 100).rounded())))
@@ -577,7 +578,7 @@ private struct OrbitDiagram: View {
                 ctx.stroke(axis, with: .color(Theme.text), lineWidth: 1.5)
                 ctx.fill(Path(ellipseIn: CGRect(x: p.x - dx - 2.5, y: p.y - dy - 2.5, width: 5, height: 5)), with: .color(.red))
                 // ay adı ve mevsim (kuzey yarımküre)
-                let label = Text(SeasonsView.seasonEmoji[season] + " " + L("calendar.months.\(month)"))
+                let label = Text(L("calendar.months.\(month)"))
                     .font(.caption2.weight(.semibold))
                 ctx.draw(label, at: CGPoint(x: p.x, y: p.y + er + 12))
             }
@@ -685,7 +686,7 @@ private struct SeasonYearBars: View {
                         .fill(SeasonsView.seasonColor[s.0].opacity(0.85))
                         .frame(width: max(0, s.2 - s.1), height: 22)
                         .overlay {
-                            if s.2 - s.1 > 30 { Text(SeasonsView.seasonEmoji[s.0]).font(.system(size: 12)) }
+                            if s.2 - s.1 > 30 { DuoIcon(name: SeasonsView.seasonIcon[s.0], size: 12, color: .white) }
                         }
                         .offset(x: s.1)
                 }
@@ -718,8 +719,8 @@ private struct HemispheresDiagram: View {
                                              startPoint: .top, endPoint: .bottom))
                 Rectangle().fill(.white.opacity(0.8)).frame(height: 2)
                 VStack(spacing: 0) {
-                    Text(SeasonsView.seasonEmoji[north]).font(.system(size: 34)).frame(maxHeight: .infinity)
-                    Text(south == 1 ? "🏖️" : SeasonsView.seasonEmoji[south]).font(.system(size: 34)).frame(maxHeight: .infinity)
+                    DuoIcon(name: SeasonsView.seasonIcon[north], size: 34, color: Theme.accent).frame(maxHeight: .infinity)
+                    DuoIcon(name: south == 1 ? "beach" : SeasonsView.seasonIcon[south], size: 34, color: Theme.accent).frame(maxHeight: .infinity)
                 }
                 .padding(.vertical, 8)
             }

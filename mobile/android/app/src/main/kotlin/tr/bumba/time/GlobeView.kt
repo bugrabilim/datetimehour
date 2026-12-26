@@ -585,7 +585,7 @@ private fun DrawScope.drawLabels(
             p.time.textSize = (if (l.city) 13f else 11f) * d
             var line2 = Fmt.time(now, l.zone)
             if (l.city) GlobeWeather.cached(l.key)?.let {
-                line2 += "  " + WeatherCode.of(it.code).icon(it.isDay) + " " + Units.temp(it.celsius)
+                line2 += "  " + Units.temp(it.celsius)
             }
             val w1 = p.name.measureText(l.name)
             val w2 = p.time.measureText(line2)
