@@ -4444,5 +4444,7 @@
     <string name="prayer_highLat_midnight">กึ่งกลางคืน</string>
     <string name="prayer_highLat_angle">สัดส่วนตามมุม</string>
     <string name="prayer_highLat_note">ในฤดูร้อนที่กลางคืนสั้น ฟัจญ์รอาจเร็วมากและอิชาอ์อาจดึกมาก กฎที่เลือกจะคงฟัจญ์รและอิชาอ์ไว้ภายในสัดส่วนนี้ของกลางคืนนับจากดวงอาทิตย์ขึ้นและตก โปรดสอบถามมัสยิดหรือองค์กรในท้องถิ่นว่าใช้กฎใด</string>
+    <string name="all_faithOff">เวลาละหมาด กิบลัต อัลกุรอาน รอมฎอน และเครื่องมือการละหมาดอื่น ๆ ปิดอยู่ เปิดเพื่อเพิ่มละหมาดในแถบด้านล่างและแสดงส่วนนี้</string>
+    <string name="all_faithOn">เปิดเวลาละหมาด</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

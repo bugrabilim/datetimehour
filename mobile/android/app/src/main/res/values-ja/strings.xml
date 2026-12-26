@@ -4444,5 +4444,7 @@
     <string name="prayer_highLat_midnight">夜の中間</string>
     <string name="prayer_highLat_angle">角度に応じた割合</string>
     <string name="prayer_highLat_note">夏に夜が短いと、ファジュルがとても早く、イシャーがとても遅くなることがあります。選んだ規則は、日の出と日没から夜のこの割合の範囲にファジュルとイシャーを収めます。地元のモスクや団体にどの規則を使っているか確認してください。</string>
+    <string name="all_faithOff">礼拝時刻、キブラ、クルアーン、ラマダーンなどの礼拝ツールは現在オフです。オンにすると下のバーに礼拝が追加され、このセクションが表示されます。</string>
+    <string name="all_faithOn">礼拝時刻をオンにする</string>
     <string name="app_name">時刻と日付</string>
 </resources>

@@ -4444,5 +4444,7 @@
     <string name="prayer_highLat_midnight">Pertengahan malam</string>
     <string name="prayer_highLat_angle">Porsi menurut sudut</string>
     <string name="prayer_highLat_note">Di musim panas, saat malam pendek, Subuh bisa sangat awal dan Isya sangat larut. Aturan yang dipilih menjaga Subuh dan Isya dalam porsi malam ini dari terbit dan terbenam. Tanyakan masjid atau lembaga setempat aturan mana yang dipakai.</string>
+    <string name="all_faithOff">Jadwal salat, kiblat, Al-Qur\'an, Ramadan, dan alat ibadah lain sedang nonaktif. Aktifkan agar Salat muncul di bilah bawah dan bagian ini terlihat.</string>
+    <string name="all_faithOn">Aktifkan jadwal salat</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

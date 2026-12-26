@@ -4444,5 +4444,7 @@
     <string name="prayer_highLat_midnight">Mitte der Nacht</string>
     <string name="prayer_highLat_angle">Anteil nach Winkel</string>
     <string name="prayer_highLat_note">Im Sommer, wenn die Nächte kurz sind, kann Fadschr sehr früh und Ischa sehr spät liegen. Die gewählte Regel hält Fadschr und Ischa innerhalb dieses Anteils der Nacht vom Sonnenaufgang bzw. -untergang. Fragen Sie Ihre Moschee oder Organisation, welche Regel sie verwendet.</string>
+    <string name="all_faithOff">Gebetszeiten, Qibla, Koran, Ramadan und weitere Werkzeuge für das Gebet sind aus. Schalten Sie sie ein, dann kommt Gebet in die untere Leiste und dieser Bereich erscheint.</string>
+    <string name="all_faithOn">Gebetszeiten einschalten</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

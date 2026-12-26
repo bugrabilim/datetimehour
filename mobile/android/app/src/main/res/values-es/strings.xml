@@ -4444,5 +4444,7 @@
     <string name="prayer_highLat_midnight">Mitad de la noche</string>
     <string name="prayer_highLat_angle">Proporción según el ángulo</string>
     <string name="prayer_highLat_note">En verano, cuando las noches son cortas, el fajr puede caer muy temprano y el isha muy tarde. La regla elegida mantiene el fajr y el isha dentro de esta parte de la noche desde la salida y la puesta del sol. Pregunte a su mezquita u organización local qué regla sigue.</string>
+    <string name="all_faithOff">Los horarios de oración, la alquibla, el Corán, el Ramadán y otras herramientas de oración están desactivados. Actívelos para añadir Oración a la barra inferior y mostrar esta sección.</string>
+    <string name="all_faithOn">Activar horarios de oración</string>
     <string name="app_name">Hora y Fecha</string>
 </resources>

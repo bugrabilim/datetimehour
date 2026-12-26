@@ -133,7 +133,8 @@ enum AllPrefs {
         guard !words.isEmpty else { return [] }
         func hit(_ text: String) -> Bool { let t = District.fold(text); return words.allSatisfy { t.contains($0) } }
         var out: [(AllEntry, String)] = []
-        for e in entries.filter(visible) + settings {
+        // Vakitler kapalıyken de ibadet araçları aramada çıkar (26 Aralık 2026, Ramazan rakip analizi #20); açınca Vakitler açılır
+        for e in entries + settings {
             let hay = ([title(e), e.cat.title] + e.words.map { L($0) }).joined(separator: " ")
             if hit(hay) { out.append((e, e.cat.title)) }
         }
@@ -211,6 +212,19 @@ struct AllView: View {
             if !list.isEmpty {
                 sectionTitle(cat.title, key: "\(cat)").padding(.top, 8)
                 if isOpen("\(cat)") { grid(list, fav: false) }
+            }
+        }
+        // Vakitler kapalıyken görünür giriş (26 Aralık 2026, Ramazan rakip analizi #20): tanıtımda sorulmayan dillerde de
+        // namaz vakitleri ve ibadet araçları tek dokunuşla açılır; kimsenin inancı tahmin edilmez, yalnız kapı görünür.
+        if !Features.isOn(.prayer) {
+            sectionTitle(AllCat.faith.title, key: "\(AllCat.faith)").padding(.top, 8)
+            if isOpen("\(AllCat.faith)") {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(L("all.faithOff")).font(.subheadline).foregroundStyle(Theme.muted)
+                    RoundButton(title: L("all.faithOn"), prominent: true) { Features.set(.prayer, on: true) }
+                }
+                .padding(16)
+                .background(RoundedRectangle(cornerRadius: 22).fill(Theme.surface))
             }
         }
     }
@@ -309,6 +323,7 @@ struct AllView: View {
 
     private func open(_ e: AllEntry) {
         if !e.id.hasPrefix("s:") { AllPrefs.used(e.id) }
+        if let f = e.feature, !Features.isOn(f) { Features.set(f, on: true) }
         if let t = e.tab {
             router.tab = t
         } else if let r = AllPrefs.route(e) {

@@ -4444,5 +4444,7 @@
     <string name="prayer_highLat_midnight">آدھی رات</string>
     <string name="prayer_highLat_angle">زاویے کے مطابق حصہ</string>
     <string name="prayer_highLat_note">گرمیوں میں جب راتیں چھوٹی ہوں تو فجر بہت جلد اور عشاء بہت دیر سے آ سکتی ہے۔ منتخب اصول فجر اور عشاء کو طلوع و غروب سے رات کے اس حصے کے اندر رکھتا ہے۔ اپنی مقامی مسجد یا ادارے سے پوچھیں کہ وہ کون سا اصول اپناتے ہیں۔</string>
+    <string name="all_faithOff">نماز کے اوقات، قبلہ، قرآن، رمضان اور عبادت کے دوسرے اوزار ابھی بند ہیں۔ انہیں کھولیں تو نیچے کی پٹی میں نماز آ جائے گی اور یہ حصہ نظر آئے گا۔</string>
+    <string name="all_faithOn">نماز کے اوقات کھولیں</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

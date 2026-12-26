@@ -528717,6 +528717,244 @@
           }
         }
       }
+    },
+    "all.faithOff": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namaz vakitleri, kıble, Kur'an, Ramazan ve diğer ibadet araçları şu an kapalı. Açarsanız alt çubuğa Vakitler gelir ve bu bölüm görünür."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayer times, qibla, Quran, Ramadan and other worship tools are off. Turn them on to add Prayer to the bottom bar and show this section."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebetszeiten, Qibla, Koran, Ramadan und weitere Werkzeuge für das Gebet sind aus. Schalten Sie sie ein, dann kommt Gebet in die untere Leiste und dieser Bereich erscheint."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namaz vaxtları, qiblə, Quran, Ramazan və digər ibadət alətləri hazırda bağlıdır. Açsanız alt panelə Vaxtlar gəlir və bu bölmə görünür."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مواقيت الصلاة والقبلة والقرآن ورمضان وأدوات العبادة الأخرى مغلقة الآن. فعّلها لتظهر الصلاة في الشريط السفلي ويظهر هذا القسم."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jadwal salat, kiblat, Al-Qur'an, Ramadan, dan alat ibadah lain sedang nonaktif. Aktifkan agar Salat muncul di bilah bawah dan bagian ini terlihat."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نماز کے اوقات، قبلہ، قرآن، رمضان اور عبادت کے دوسرے اوزار ابھی بند ہیں۔ انہیں کھولیں تو نیچے کی پٹی میں نماز آ جائے گی اور یہ حصہ نظر آئے گا۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اوقات نماز، قبله، قرآن، رمضان و دیگر ابزارهای عبادت اکنون خاموش است. اگر روشن کنید، نماز به نوار پایین می‌آید و این بخش دیده می‌شود."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les horaires de prière, la qibla, le Coran, le Ramadan et les autres outils de prière sont désactivés. Activez-les pour ajouter Prière à la barre du bas et afficher cette section."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Время намаза, кибла, Коран, Рамадан и другие инструменты для молитвы сейчас выключены. Включите их, чтобы Намаз появился в нижней панели и этот раздел стал виден."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "礼拝時刻、キブラ、クルアーン、ラマダーンなどの礼拝ツールは現在オフです。オンにすると下のバーに礼拝が追加され、このセクションが表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기도 시간, 키블라, 꾸란, 라마단 등 예배 도구가 꺼져 있습니다. 켜면 하단 막대에 기도가 추가되고 이 항목이 표시됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "礼拜时间、朝向、古兰经、斋月等礼拜工具目前已关闭。开启后，底部栏会出现礼拜，并显示此部分。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naka-off ang oras ng pagdarasal, qibla, Quran, Ramadan at iba pang kasangkapan sa pagsamba. I-on para lumabas ang Dasal sa ibabang bar at makita ang seksiyong ito."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เวลาละหมาด กิบลัต อัลกุรอาน รอมฎอน และเครื่องมือการละหมาดอื่น ๆ ปิดอยู่ เปิดเพื่อเพิ่มละหมาดในแถบด้านล่างและแสดงส่วนนี้"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los horarios de oración, la alquibla, el Corán, el Ramadán y otras herramientas de oración están desactivados. Actívelos para añadir Oración a la barra inferior y mostrar esta sección."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os horários de oração, a qibla, o Alcorão, o Ramadã e outras ferramentas de oração estão desativados. Ative-os para adicionar Oração à barra inferior e mostrar esta seção."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नमाज़ के समय, क़िबला, क़ुरआन, रमज़ान और इबादत के दूसरे टूल अभी बंद हैं। इन्हें चालू करें तो नीचे की पट्टी में नमाज़ आ जाएगी और यह भाग दिखेगा।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "নামাজের সময়, কিবলা, কুরআন, রমজান ও ইবাদতের অন্য সরঞ্জাম এখন বন্ধ। চালু করলে নিচের বারে নামাজ আসবে এবং এই অংশটি দেখা যাবে।"
+          }
+        }
+      }
+    },
+    "all.faithOn": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namaz vakitlerini aç"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on prayer times"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebetszeiten einschalten"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namaz vaxtlarını aç"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تفعيل مواقيت الصلاة"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktifkan jadwal salat"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نماز کے اوقات کھولیں"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "روشن کردن اوقات نماز"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer les horaires de prière"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включить время намаза"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "礼拝時刻をオンにする"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기도 시간 켜기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启礼拜时间"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I-on ang oras ng pagdarasal"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดเวลาละหมาด"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activar horarios de oración"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ativar horários de oração"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नमाज़ के समय चालू करें"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "নামাজের সময় চালু করুন"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

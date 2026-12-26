@@ -4444,5 +4444,7 @@
     <string name="prayer_highLat_midnight">منتصف الليل</string>
     <string name="prayer_highLat_angle">حصة حسب الزاوية</string>
     <string name="prayer_highLat_note">في الصيف حين يقصر الليل قد يأتي الفجر مبكرًا جدًا والعشاء متأخرًا جدًا. تُبقي القاعدة المختارة الفجر والعشاء ضمن هذه الحصة من الليل بعد الغروب وقبل الشروق. اسأل مسجدك أو مؤسستك المحلية عن القاعدة التي تتبعها.</string>
+    <string name="all_faithOff">مواقيت الصلاة والقبلة والقرآن ورمضان وأدوات العبادة الأخرى مغلقة الآن. فعّلها لتظهر الصلاة في الشريط السفلي ويظهر هذا القسم.</string>
+    <string name="all_faithOn">تفعيل مواقيت الصلاة</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

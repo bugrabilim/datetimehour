@@ -255,7 +255,8 @@ object AllPrefs {
         val words = f.split(" ").filter { it.isNotEmpty() }
         fun hit(text: String) = District.fold(text).let { t -> words.all { it in t } }
         val out = mutableListOf<Pair<AllEntry, String>>()
-        for (e in entries.filter { visible(it) } + settings) {
+        // Vakitler kapalıyken de ibadet araçları aramada çıkar (26 Aralık 2026, Ramazan rakip analizi #20); açınca Vakitler açılır
+        for (e in entries + settings) {
             val hay = e.title + " " + L(e.cat.key) + " " + e.words.split(" ").filter { it.isNotEmpty() }.joinToString(" ") { L(it) }
             if (hit(hay)) out += e to L(e.cat.key)
         }
@@ -266,6 +267,7 @@ object AllPrefs {
     /** Bir girişi açar: özellik sekmesi ya da Araçlar yolu; son kullanılanlara yazılır */
     fun open(e: AllEntry, onRoute: (String?) -> Unit, route: String? = null) {
         if (!e.id.startsWith("s:")) used(e.id)
+        if (e.feature != null && !Features.isOn(e.feature)) Features.set(e.feature, true)
         when {
             e.tab != null -> Nav.tab = e.tab
             else -> onRoute(route ?: route(e))
@@ -338,6 +340,15 @@ fun AllScreen(onRoute: (String?) -> Unit) {
                 Spacer(Modifier.height(10.dp))
                 if (SectionTitle(L(cat.key), cat.name)) {
                     TileGrid(list, columns = 4, fav = false, onOpen = { AllPrefs.open(it, onRoute) }, onLong = {})
+                }
+            }
+            // Vakitler kapalıyken görünür giriş (26 Aralık 2026, Ramazan rakip analizi #20): tanıtımda sorulmayan dillerde de
+            // namaz vakitleri ve ibadet araçları tek dokunuşla açılır; kimsenin inancı tahmin edilmez, yalnız kapı görünür.
+            if (!Features.isOn(Tab.PRAYER)) {
+                Spacer(Modifier.height(10.dp))
+                if (SectionTitle(L(AllCat.FAITH.key), AllCat.FAITH.name)) AppCard {
+                    Text(L("all.faithOff"), color = Theme.c.muted, fontSize = 14.sp)
+                    RoundButton(L("all.faithOn"), prominent = true, modifier = Modifier.fillMaxWidth()) { Features.set(Tab.PRAYER, true) }
                 }
             }
         }

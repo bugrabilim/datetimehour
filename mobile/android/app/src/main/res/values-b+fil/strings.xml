@@ -4444,5 +4444,7 @@
     <string name="prayer_highLat_midnight">Kalahati ng gabi</string>
     <string name="prayer_highLat_angle">Bahagi ayon sa anggulo</string>
     <string name="prayer_highLat_note">Sa tag-araw, kapag maikli ang gabi, maaaring napakaaga ng Fajr at napakagabi ng Isha. Pinananatili ng napiling panuntunan ang Fajr at Isha sa bahaging ito ng gabi mula sa pagsikat at paglubog ng araw. Tanungin ang lokal na masjid o organisasyon kung aling panuntunan ang sinusunod nila.</string>
+    <string name="all_faithOff">Naka-off ang oras ng pagdarasal, qibla, Quran, Ramadan at iba pang kasangkapan sa pagsamba. I-on para lumabas ang Dasal sa ibabang bar at makita ang seksiyong ito.</string>
+    <string name="all_faithOn">I-on ang oras ng pagdarasal</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

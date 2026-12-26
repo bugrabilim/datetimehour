@@ -4444,5 +4444,7 @@
     <string name="prayer_highLat_midnight">夜晚的一半</string>
     <string name="prayer_highLat_angle">按角度比例</string>
     <string name="prayer_highLat_note">夏季夜短时，晨礼可能很早、宵礼可能很晚。所选规则使晨礼和宵礼与日出、日落的间隔不超过夜晚的这一比例。请向当地清真寺或机构询问采用哪种规则。</string>
+    <string name="all_faithOff">礼拜时间、朝向、古兰经、斋月等礼拜工具目前已关闭。开启后，底部栏会出现礼拜，并显示此部分。</string>
+    <string name="all_faithOn">开启礼拜时间</string>
     <string name="app_name">时间与日期</string>
 </resources>

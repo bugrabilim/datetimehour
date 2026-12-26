@@ -4444,5 +4444,7 @@
     <string name="prayer_highLat_midnight">Gecənin yarısı</string>
     <string name="prayer_highLat_angle">Bucağa görə pay</string>
     <string name="prayer_highLat_note">Yayda gecə qısalanda imsak çox erkən, işa çox gec düşə bilər. Seçilən qayda imsakı gün çıxandan, işanı axşamdan bu paydan uzağa qoymur. Hansı qaydanın tətbiq edildiyini yerli məscidinizdən soruşun.</string>
+    <string name="all_faithOff">Namaz vaxtları, qiblə, Quran, Ramazan və digər ibadət alətləri hazırda bağlıdır. Açsanız alt panelə Vaxtlar gəlir və bu bölmə görünür.</string>
+    <string name="all_faithOn">Namaz vaxtlarını aç</string>
     <string name="app_name">Saat Tarix</string>
 </resources>
