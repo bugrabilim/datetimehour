@@ -27,7 +27,6 @@ Saat Tarih'in sonraya kalan bütün işleri (standart "Bekleyen işler dosyası"
 - Bağış (bahşiş) satın alması (2. rakip analizi #25): ayrıca değerlendirilecek. (10 Kasım 2026)
 
 ## Bu oturumda
-- App Store metinlerinde (24 dil sürümü, `description.txt` ve `promotional_text.txt`) "hesap yok / No account" ifadesi 1.1 gönderiminden önce "üyelik şart değil" anlamına çevrilir (Play metinlerinde 22 Aralık 2026'da yapıldı; uygulamada isteğe bağlı üyelik var). (22 Aralık 2026)
 - App Store 1.1 ve ilk Play gönderiminden önce standart "Mobil yayın" kontrol listesini (5.48 dersleriyle) sahibe maddeleriyle raporla. 30 Kasım 2026 gözden geçirmesi: Play "Uygulama içeriği" listesi `PLAY_CONSOLE.md` 9; uzantı App ID'leri ve yetkiler kayıtlı; 1.1 onaylanınca `MARKETING_VERSION` hemen 1.2; Mac/TV/Vision App ID'leri ilk gönderimlerinden önce. Mobil derlemeler patronun kararıyla bekliyor (26 Kasım 2026). (14 Kasım 2026)
 
 ## Başkasında
