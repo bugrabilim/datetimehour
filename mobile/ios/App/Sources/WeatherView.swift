@@ -92,6 +92,7 @@ struct WeatherView: View {
         .toolbar { ToolbarItem(placement: .topBarTrailing) { PlacePicker(font: .subheadline) } }
         .sheet(isPresented: $editingCards) { WeatherCardsEditor(orderRaw: $orderRaw, onRaw: $onRaw) }
         .task(id: place.key) { await load(place) }
+        .onAppear { WeatherCards.migrate(&orderRaw, &onRaw) }
         .sheet(isPresented: Binding(get: { openDay != nil }, set: { if !$0 { openDay = nil } })) {
             if let d = data, let i = openDay, i < d.dailyForecast.count {
                 DayDetailSheet(weather: d, day: d.dailyForecast[i], zone: zone)
@@ -340,6 +341,22 @@ enum WeatherCards {
     static let all = ["hourly", "daily", "now", "alerts", "air", "sun", "details", "moon", "report", "live"]
     static let onKey = "weather.on"
     static let defaultOn = ["hourly", "daily", "now", "alerts", "air", "sun"]
+
+    /// Bir kezlik (27 Aralık 2026, patronun isteği: saatlik kart 10 günlüğün üstünde olsun): eski kayıtta saatlik kart
+    /// kapalıysa ya da aşağıdaysa açılır ve günlük tahminin hemen üstüne alınır
+    static let fixKey = "weather.order.v2"
+    static func migrate(_ orderRaw: inout String, _ onRaw: inout String) {
+        let d = UserDefaults.standard
+        guard !d.bool(forKey: fixKey) else { return }
+        d.set(true, forKey: fixKey)
+        var o = order(orderRaw).filter { $0 != "hourly" }
+        o.insert("hourly", at: o.firstIndex(of: "daily") ?? 0)
+        if !orderRaw.isEmpty { orderRaw = o.joined(separator: ",") }
+        if !onRaw.isEmpty {
+            var on = Set(onRaw.split(separator: ",").map(String.init)); on.insert("hourly")
+            onRaw = all.filter(on.contains).joined(separator: ",")
+        }
+    }
 
     static func shown(_ orderRaw: String, _ onRaw: String) -> [String] {
         let on = onRaw.isEmpty ? Set(defaultOn) : Set(onRaw.split(separator: ",").map(String.init))

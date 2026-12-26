@@ -85,6 +85,17 @@ class MoreScreensTest {
         shot("tr-hava") { WeatherScreen() }
     }
 
+    /** Eski kayıtta saatlik kart kapalı ve aşağıdaysa bir kez açılıp 10 günlüğün üstüne gelir (27 Aralık 2026) */
+    @Test fun weatherHourlyMigration() {
+        Prefs.saveProvince("istanbul")
+        Prefs.store.edit().putString(WeatherCards.KEY, "daily,now,hourly").putString(WeatherCards.ON_KEY, "daily,now").remove("weather.order.v2").commit()
+        WeatherCards.migrate()
+        org.junit.Assert.assertEquals(listOf("hourly", "daily", "now"), WeatherCards.order(Prefs.store.getString(WeatherCards.KEY, "")!!).take(3))
+        org.junit.Assert.assertTrue("hourly" in WeatherCards.on())
+        seedWeather(precip = 1.2, cloud = 95)
+        shot("tr-hava-yagmur") { WeatherScreen() }
+    }
+
     /** 2. analiz #107, #111, #113, #114: saatlik eğri, etkinlik uygunluğu, hava kalitesi ve polen, meteogram, modeller */
     @Test fun weatherExtras() {
         Prefs.saveProvince("istanbul")

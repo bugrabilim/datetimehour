@@ -93,6 +93,7 @@ fun WeatherScreen() {
                 Current(d)
                 val ctx = LocalContext.current
                 var editing by remember { mutableStateOf(false) }
+                remember { WeatherCards.migrate() }
                 var onSet by remember { mutableStateOf(WeatherCards.on()) }
                 // Kartlar kişinin sırasıyla (16 Kasım 2026, sahibin isteği): saatlik ve 10 günlük tahmin varsayılan olarak en
                 // üstte; bir kartı basılı tutup sürükleyerek ya da "Kartları sırala"dan yeri değişir
@@ -137,6 +138,21 @@ object WeatherCards {
     const val ON_KEY = "weather.on"
     fun on(): Set<String> = Prefs.store.getString(ON_KEY, null)?.split(",")?.filter { it in ALL }?.toSet() ?: DEFAULT_ON.toSet()
     fun saveOn(v: Set<String>) { Prefs.store.edit().putString(ON_KEY, ALL.filter { it in v }.joinToString(",")).apply() }
+
+    /** Bir kezlik (27 Aralık 2026, patronun isteği: saatlik kart 10 günlüğün üstünde olsun): eski kayıtta saatlik kart
+     *  kapalıysa ya da aşağıdaysa açılır ve günlük tahminin hemen üstüne alınır */
+    fun migrate() {
+        val s = Prefs.store
+        if (s.getBoolean("weather.order.v2", false)) return
+        val e = s.edit().putBoolean("weather.order.v2", true)
+        s.getString(KEY, null)?.takeIf { it.isNotEmpty() }?.let { raw ->
+            val o = order(raw).filter { it != "hourly" }.toMutableList()
+            o.add(o.indexOf("daily").coerceAtLeast(0), "hourly")
+            e.putString(KEY, o.joinToString(","))
+        }
+        s.getString(ON_KEY, null)?.let { raw -> e.putString(ON_KEY, ALL.filter { it in raw.split(",") || it == "hourly" }.joinToString(",")) }
+        e.apply()
+    }
 
     fun order(raw: String): List<String> {
         val out = raw.split(",").filter { it in ALL }.distinct().toMutableList()
