@@ -40,7 +40,9 @@ class RamadanTest {
         Ramadan.state(d("2027-02-08")).let { assertEquals(Ramadan.Phase.DURING, it.phase); assertEquals(1, it.day) }
         Ramadan.state(d("2027-03-08")).let { assertEquals(Ramadan.Phase.DURING, it.phase); assertEquals(29, it.day); assertEquals(29, it.length) }
         assertEquals(Ramadan.Phase.EID, Ramadan.state(d("2027-03-09")).phase)
-        assertEquals(Ramadan.Phase.NONE, Ramadan.state(d("2027-03-10")).phase)
+        // Bayram üç gün (Ramazan özeti), dördüncü gün kart kalkar
+        assertEquals(Ramadan.Phase.EID, Ramadan.state(d("2027-03-11")).phase)
+        assertEquals(Ramadan.Phase.NONE, Ramadan.state(d("2027-03-12")).phase)
         // Ramazan başlangıcı bir gün sonra (Güney Asya gibi): kart da bir gün kayar
         Prefs.store.edit().putInt(Hijri.OFFSET, 1).commit()
         assertEquals(Ramadan.Phase.SOON, Ramadan.state(d("2027-02-08")).phase)
@@ -70,6 +72,26 @@ class RamadanTest {
         assertEquals(1, Tracker.kaza("fast.illness"))
         Ramadan.setExcused(day, null)
         assertEquals(0, Tracker.kaza("fast.illness"))
+        // Ramazan sonu özeti: oruç, mazeret, teravih, hatim
+        Tracker.setFasted(d("2027-02-09"), true); Tracker.setFasted(d("2027-02-11"), true)
+        Ramadan.setExcused(d("2027-02-12"), "period")
+        Ramadan.setTarawih(d("2027-02-09"), 20)
+        val sum = Ramadan.summary(1448)!!
+        assertEquals(2, sum.fasted); assertEquals(1, sum.excused); assertEquals(1, sum.tarawih); assertEquals(3, sum.hatim)
+        reset()
+    }
+
+    @Test fun ramadanEveAndIftarSlots() {
+        reset()
+        val place = AppPlace.current()
+        val eve = d("2027-02-07").atTime(12, 0).atZone(place.zone).toInstant()
+        val n = FeatureNotifier.ramadanEve(place, eve, 3)
+        assertEquals(1, n.size)
+        assertEquals(d("2027-02-07").atTime(18, 0).atZone(place.zone).toInstant(), n[0].at)
+        Features.set(Tab.PRAYER, true)
+        val slots = Groups.iftarSlots(d("2027-02-07").atTime(12, 0).atZone(place.zone).toInstant())
+        assertEquals(7, slots.size)
+        assertEquals(d("2027-02-08"), slots[0].withZoneSameInstant(place.zone).toLocalDate())
         reset()
     }
 

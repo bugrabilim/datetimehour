@@ -108,7 +108,7 @@ object PrayerMethod {
     val chosen: Boolean get() = Prefs.ready && Prefs.store.contains(METHOD)
     private fun place(): AppPlace? = if (Prefs.ready) runCatching { AppPlace.current() }.getOrNull() else null
     fun regionDefault(place: AppPlace?): PrayerTimes.DefaultMethod =
-        place?.let { PrayerTimes.defaultMethod(it.zone.id, it.lat, it.lon, Strings.lang) } ?: PrayerTimes.DefaultMethod("diyanet", false)
+        place?.let { PrayerTimes.defaultMethod(it.zone.id, it.lat, it.lon, runCatching { Strings.lang }.getOrDefault("")) } ?: PrayerTimes.DefaultMethod("diyanet", false)
     fun id(place: AppPlace?): String = if (chosen) Prefs.store.getString(METHOD, "diyanet") ?: "diyanet" else regionDefault(place).id
     fun hanafi(place: AppPlace?): Boolean = if (chosen) Prefs.store.getBoolean(HANAFI, false) else regionDefault(place).hanafi
     fun params(place: AppPlace? = place()): PrayerTimes.Parameters = PrayerTimes.Parameters.method(id(place), hanafi(place))
