@@ -4446,5 +4446,8 @@
     <string name="prayer_highLat_note">En verano, cuando las noches son cortas, el fajr puede caer muy temprano y el isha muy tarde. La regla elegida mantiene el fajr y el isha dentro de esta parte de la noche desde la salida y la puesta del sol. Pregunte a su mezquita u organización local qué regla sigue.</string>
     <string name="all_faithOff">Los horarios de oración, la alquibla, el Corán, el Ramadán y otras herramientas de oración están desactivados. Actívelos para añadir Oración a la barra inferior y mostrar esta sección.</string>
     <string name="all_faithOn">Activar horarios de oración</string>
+    <string name="ramadan_travelNote">De viaje, el iftar y el suhur siguen la hora del lugar donde está. En un avión puede ser distinto; consulte a su mezquita u organización local.</string>
+    <string name="ramadan_travelUse">Ajustar a mi ubicación</string>
+    <string name="ramadan_travelFail">No se pudo obtener la ubicación; cambie el lugar con el selector de arriba.</string>
     <string name="app_name">Hora y Fecha</string>
 </resources>

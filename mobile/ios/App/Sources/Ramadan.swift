@@ -187,6 +187,14 @@ struct RamadanCard: View {
                         HStack { Text(L("ramadan.imsakiye")); Spacer(); Image(systemName: "chevron.forward").foregroundStyle(Theme.muted) }
                     }
                     .foregroundStyle(Theme.text)
+                    // Yolculukta (26 Aralık 2026): iftar ve sahur bulunulan yerin vaktine göre; yer telefonun konumuna çevrilir
+                    if st.phase == .during {
+                        Text(L("ramadan.travelNote")).font(.footnote).foregroundStyle(Theme.muted)
+                        Button { Task { await PlaceModel.shared.useLocation() } } label: {
+                            Label(PlaceModel.shared.locating ? "…" : L("ramadan.travelUse"), systemImage: "location")
+                        }
+                        if PlaceModel.shared.failed { Text(L("ramadan.travelFail")).font(.footnote).foregroundStyle(Theme.err) }
+                    }
                 }
             }
             .id(version)

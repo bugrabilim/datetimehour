@@ -4446,5 +4446,8 @@
     <string name="prayer_highLat_note">여름에 밤이 짧으면 파즈르가 매우 이르고 이샤가 매우 늦을 수 있습니다. 선택한 규칙은 파즈르와 이샤를 일출과 일몰로부터 밤의 이 비율 안에 둡니다. 지역 모스크나 단체에 어떤 규칙을 쓰는지 물어보세요.</string>
     <string name="all_faithOff">기도 시간, 키블라, 꾸란, 라마단 등 예배 도구가 꺼져 있습니다. 켜면 하단 막대에 기도가 추가되고 이 항목이 표시됩니다.</string>
     <string name="all_faithOn">기도 시간 켜기</string>
+    <string name="ramadan_travelNote">여행 중에는 이프타르와 수후르를 지금 있는 곳의 시간에 맞춥니다. 기내에서는 다를 수 있으니 지역 모스크나 단체에 문의하세요.</string>
+    <string name="ramadan_travelUse">현재 위치로 설정</string>
+    <string name="ramadan_travelFail">위치를 가져오지 못했습니다. 위의 선택기에서 장소를 바꾸세요.</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

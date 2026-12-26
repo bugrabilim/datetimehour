@@ -4446,5 +4446,8 @@
     <string name="prayer_highLat_note">Im Sommer, wenn die Nächte kurz sind, kann Fadschr sehr früh und Ischa sehr spät liegen. Die gewählte Regel hält Fadschr und Ischa innerhalb dieses Anteils der Nacht vom Sonnenaufgang bzw. -untergang. Fragen Sie Ihre Moschee oder Organisation, welche Regel sie verwendet.</string>
     <string name="all_faithOff">Gebetszeiten, Qibla, Koran, Ramadan und weitere Werkzeuge für das Gebet sind aus. Schalten Sie sie ein, dann kommt Gebet in die untere Leiste und dieser Bereich erscheint.</string>
     <string name="all_faithOn">Gebetszeiten einschalten</string>
+    <string name="ramadan_travelNote">Auf Reisen richten sich Iftar und Suhur nach der Zeit am Aufenthaltsort. Im Flugzeug kann es anders sein; fragen Sie Ihre Moschee oder Organisation.</string>
+    <string name="ramadan_travelUse">Auf meinen Standort stellen</string>
+    <string name="ramadan_travelFail">Standort nicht verfügbar; ändern Sie den Ort oben in der Auswahl.</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

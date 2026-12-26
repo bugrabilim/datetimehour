@@ -4446,5 +4446,8 @@
     <string name="prayer_highLat_note">En été, quand les nuits sont courtes, le fajr peut tomber très tôt et l\'icha très tard. La règle choisie garde le fajr et l\'icha dans cette part de la nuit à partir du lever et du coucher du soleil. Demandez à votre mosquée ou organisation locale quelle règle elle suit.</string>
     <string name="all_faithOff">Les horaires de prière, la qibla, le Coran, le Ramadan et les autres outils de prière sont désactivés. Activez-les pour ajouter Prière à la barre du bas et afficher cette section.</string>
     <string name="all_faithOn">Activer les horaires de prière</string>
+    <string name="ramadan_travelNote">En voyage, l\'iftar et le suhour suivent l\'heure du lieu où vous êtes. En avion, cela peut différer ; renseignez-vous auprès de votre mosquée ou organisation.</string>
+    <string name="ramadan_travelUse">Régler sur ma position</string>
+    <string name="ramadan_travelFail">Position introuvable ; changez le lieu avec le sélecteur ci-dessus.</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

@@ -1,5 +1,7 @@
 package tr.bumba.time
 
+import kotlinx.coroutines.launch
+
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -246,8 +248,38 @@ fun RamadanCard(place: AppPlace, now: Instant, open: (String) -> Unit) {
             SahurAlarmRow { v++ }
             if (st.phase == Ramadan.Phase.DURING && (!RamadanAlarms.batteryOk(context) || !AlarmScheduler.canExact(context))) ReadyRow(context)
             RowLink("night", L("ramadan.imsakiye")) { open("imsakiye") }
+            if (st.phase == Ramadan.Phase.DURING) TravelRow()
         }
     }
+}
+
+/**
+ * Yolculukta (26 Aralık 2026, Ramazan rakip analizi: uçakta ve yolda oruç): iftar ve sahur bulunulan yerin vaktine göre;
+ * tek dokunuşla yer telefonun konumuna çevrilir (izin yoksa istenir). Uçaktaki hüküm için kuruma danışılması söylenir.
+ */
+@Composable
+private fun TravelRow() {
+    val context = LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+    fun locate() {
+        busy = true; failed = false
+        scope.launch {
+            val loc = AppPlace.locate(context)
+            busy = false
+            if (loc != null) AppPlace.save(loc.latitude, loc.longitude) else failed = true
+        }
+    }
+    val permission = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok ->
+        if (ok) locate() else failed = true
+    }
+    Text(L("ramadan.travelNote"), color = Theme.c.muted, fontSize = 13.sp)
+    RowLink("pin", if (busy) "…" else L("ramadan.travelUse")) {
+        val granted = androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_COARSE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        if (granted) locate() else permission.launch(android.Manifest.permission.ACCESS_COARSE_LOCATION)
+    }
+    if (failed) Text(L("ramadan.travelFail"), color = Theme.c.err, fontSize = 13.sp)
 }
 
 @Composable

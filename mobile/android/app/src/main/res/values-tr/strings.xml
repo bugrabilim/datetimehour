@@ -4446,5 +4446,8 @@
     <string name="prayer_highLat_note">Yazın gece kısaldığında imsak çok erken, yatsı çok geç çıkabilir. Seçilen kural imsakı gün doğumundan, yatsıyı akşamdan bu paydan daha uzağa koymaz. Hangi kuralın uygulandığını yerel caminize ya da kurumunuza sorun.</string>
     <string name="all_faithOff">Namaz vakitleri, kıble, Kur\'an, Ramazan ve diğer ibadet araçları şu an kapalı. Açarsanız alt çubuğa Vakitler gelir ve bu bölüm görünür.</string>
     <string name="all_faithOn">Namaz vakitlerini aç</string>
+    <string name="ramadan_travelNote">Yolculuktaysanız iftar ve sahur bulunduğunuz yerin vaktine göredir. Uçakta durum farklı olabilir; yerel caminize ya da kurumunuza danışın.</string>
+    <string name="ramadan_travelUse">Bulunduğum yere göre ayarla</string>
+    <string name="ramadan_travelFail">Konum alınamadı; yeri yukarıdaki seçiciden değiştirin.</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

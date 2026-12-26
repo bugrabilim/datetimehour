@@ -4446,5 +4446,8 @@
     <string name="prayer_highLat_note">In summer, when nights are short, fajr can come very early and isha very late. The chosen rule keeps fajr and isha within this portion of the night from sunrise and sunset. Ask your local mosque or organisation which rule it follows.</string>
     <string name="all_faithOff">Prayer times, qibla, Quran, Ramadan and other worship tools are off. Turn them on to add Prayer to the bottom bar and show this section.</string>
     <string name="all_faithOn">Turn on prayer times</string>
+    <string name="ramadan_travelNote">When travelling, iftar and suhoor follow the times where you are. On a plane it can differ; ask your local mosque or organisation.</string>
+    <string name="ramadan_travelUse">Use where I am now</string>
+    <string name="ramadan_travelFail">Couldn\'t get your location; change the place with the picker above.</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

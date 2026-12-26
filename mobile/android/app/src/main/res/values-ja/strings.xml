@@ -4446,5 +4446,8 @@
     <string name="prayer_highLat_note">夏に夜が短いと、ファジュルがとても早く、イシャーがとても遅くなることがあります。選んだ規則は、日の出と日没から夜のこの割合の範囲にファジュルとイシャーを収めます。地元のモスクや団体にどの規則を使っているか確認してください。</string>
     <string name="all_faithOff">礼拝時刻、キブラ、クルアーン、ラマダーンなどの礼拝ツールは現在オフです。オンにすると下のバーに礼拝が追加され、このセクションが表示されます。</string>
     <string name="all_faithOn">礼拝時刻をオンにする</string>
+    <string name="ramadan_travelNote">旅行中のイフタールとスフールは、今いる場所の時刻に従います。機内では異なる場合があるので、地元のモスクや団体に確認してください。</string>
+    <string name="ramadan_travelUse">現在地に合わせる</string>
+    <string name="ramadan_travelFail">現在地を取得できませんでした。上の選択から場所を変更してください。</string>
     <string name="app_name">時刻と日付</string>
 </resources>

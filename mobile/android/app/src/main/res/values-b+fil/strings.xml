@@ -4446,5 +4446,8 @@
     <string name="prayer_highLat_note">Sa tag-araw, kapag maikli ang gabi, maaaring napakaaga ng Fajr at napakagabi ng Isha. Pinananatili ng napiling panuntunan ang Fajr at Isha sa bahaging ito ng gabi mula sa pagsikat at paglubog ng araw. Tanungin ang lokal na masjid o organisasyon kung aling panuntunan ang sinusunod nila.</string>
     <string name="all_faithOff">Naka-off ang oras ng pagdarasal, qibla, Quran, Ramadan at iba pang kasangkapan sa pagsamba. I-on para lumabas ang Dasal sa ibabang bar at makita ang seksiyong ito.</string>
     <string name="all_faithOn">I-on ang oras ng pagdarasal</string>
+    <string name="ramadan_travelNote">Kapag naglalakbay, ang iftar at suhoor ay ayon sa oras ng lugar kung nasaan ka. Sa eroplano maaaring iba; magtanong sa lokal na masjid o organisasyon.</string>
+    <string name="ramadan_travelUse">Itakda ayon sa kinaroroonan ko</string>
+    <string name="ramadan_travelFail">Hindi makuha ang lokasyon; palitan ang lugar sa pagpipilian sa itaas.</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

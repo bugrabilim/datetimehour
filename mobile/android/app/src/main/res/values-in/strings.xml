@@ -4446,5 +4446,8 @@
     <string name="prayer_highLat_note">Di musim panas, saat malam pendek, Subuh bisa sangat awal dan Isya sangat larut. Aturan yang dipilih menjaga Subuh dan Isya dalam porsi malam ini dari terbit dan terbenam. Tanyakan masjid atau lembaga setempat aturan mana yang dipakai.</string>
     <string name="all_faithOff">Jadwal salat, kiblat, Al-Qur\'an, Ramadan, dan alat ibadah lain sedang nonaktif. Aktifkan agar Salat muncul di bilah bawah dan bagian ini terlihat.</string>
     <string name="all_faithOn">Aktifkan jadwal salat</string>
+    <string name="ramadan_travelNote">Saat bepergian, berbuka dan sahur mengikuti waktu di tempat Anda berada. Di pesawat bisa berbeda; tanyakan masjid atau lembaga setempat.</string>
+    <string name="ramadan_travelUse">Sesuaikan dengan lokasi saya</string>
+    <string name="ramadan_travelFail">Lokasi tidak didapat; ubah tempat lewat pemilih di atas.</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

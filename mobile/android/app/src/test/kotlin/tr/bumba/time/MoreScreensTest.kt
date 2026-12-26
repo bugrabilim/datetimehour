@@ -451,6 +451,9 @@ class MoreScreensTest {
         shot("tr-esma") { EsmaScreen {} }
         shot("ar-esma", "ar") { EsmaScreen {} }
         shot("ur-esma", "ur") { EsmaScreen {} }
+        // Urduca koyu temada okunurluk (26 Aralık 2026, Ramazan rakip analizi: rakiplerde koyu temada okunmayan Urduca şikâyeti)
+        shot("ur-dualar-koyu", "ur", dark = true) { DuasScreen {} }
+        shot("ur-esma-koyu", "ur", dark = true) { EsmaScreen {} }
         shot("id-esma", "in") { EsmaScreen {} }
         shot("ru-hadis", "ru") { HadithScreen {} }
         shot("fa-namaz-rehberi", "fa") { PrayerGuideScreen({}) {} }

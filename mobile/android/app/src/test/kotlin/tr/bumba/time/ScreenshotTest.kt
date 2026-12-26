@@ -109,6 +109,7 @@ class ScreenshotTest {
     // İlk dalga yeni diller (31 Ekim 2026): Endonezce (Android kaynak kodu "in"), Urduca ve Farsça (sağdan sola), Fransızca, Rusça
     @Test fun indonesian() = shot("id-vakitler", Tab.PRAYER, "in")
     @Test fun urdu() = shot("ur-saat", Tab.CLOCK, "ur")
+    @Test fun urduPrayerDark() = shot("ur-vakitler-koyu", Tab.PRAYER, "ur", dark = true)
     @Test fun persian() = shot("fa-vakitler", Tab.PRAYER, "fa")
     @Test fun french() = shot("fr-araclar", Tab.TOOLS, "fr")
     @Test fun russian() = shot("ru-takvim", Tab.CALENDAR, "ru")

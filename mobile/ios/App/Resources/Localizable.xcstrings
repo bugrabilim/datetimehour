@@ -528955,6 +528955,363 @@
           }
         }
       }
+    },
+    "ramadan.travelNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yolculuktaysanız iftar ve sahur bulunduğunuz yerin vaktine göredir. Uçakta durum farklı olabilir; yerel caminize ya da kurumunuza danışın."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When travelling, iftar and suhoor follow the times where you are. On a plane it can differ; ask your local mosque or organisation."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf Reisen richten sich Iftar und Suhur nach der Zeit am Aufenthaltsort. Im Flugzeug kann es anders sein; fragen Sie Ihre Moschee oder Organisation."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Səfərdəsinizsə, iftar və sahur olduğunuz yerin vaxtına görədir. Təyyarədə vəziyyət fərqli ola bilər; yerli məscidinizdən soruşun."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في السفر يكون الإفطار والسحور حسب توقيت المكان الذي أنت فيه. قد يختلف الأمر في الطائرة؛ اسأل مسجدك أو مؤسستك المحلية."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat bepergian, berbuka dan sahur mengikuti waktu di tempat Anda berada. Di pesawat bisa berbeda; tanyakan masjid atau lembaga setempat."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سفر میں افطار اور سحری اسی جگہ کے وقت کے مطابق ہوتی ہے جہاں آپ ہیں۔ ہوائی جہاز میں صورت مختلف ہو سکتی ہے؛ اپنی مقامی مسجد یا ادارے سے پوچھیں۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "در سفر، افطار و سحر به وقت جایی است که در آن هستید. در هواپیما ممکن است فرق کند؛ از مسجد یا نهاد محلی بپرسید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En voyage, l'iftar et le suhour suivent l'heure du lieu où vous êtes. En avion, cela peut différer ; renseignez-vous auprès de votre mosquée ou organisation."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В пути ифтар и сухур совершаются по времени того места, где вы находитесь. В самолёте может быть иначе; уточните в местной мечети или организации."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旅行中のイフタールとスフールは、今いる場所の時刻に従います。機内では異なる場合があるので、地元のモスクや団体に確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여행 중에는 이프타르와 수후르를 지금 있는 곳의 시간에 맞춥니다. 기내에서는 다를 수 있으니 지역 모스크나 단체에 문의하세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旅行时，开斋和封斋饭以所在地的时间为准。在飞机上可能不同，请向当地清真寺或机构询问。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapag naglalakbay, ang iftar at suhoor ay ayon sa oras ng lugar kung nasaan ka. Sa eroplano maaaring iba; magtanong sa lokal na masjid o organisasyon."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ระหว่างเดินทาง การละศีลอดและสะฮูรให้ถือเวลาของสถานที่ที่คุณอยู่ บนเครื่องบินอาจต่างออกไป โปรดสอบถามมัสยิดหรือองค์กรในท้องถิ่น"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De viaje, el iftar y el suhur siguen la hora del lugar donde está. En un avión puede ser distinto; consulte a su mezquita u organización local."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em viagem, o iftar e o suhur seguem o horário do lugar onde você está. No avião pode ser diferente; consulte sua mesquita ou organização local."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यात्रा में इफ़्तार और सहरी उसी जगह के समय से होती है जहाँ आप हैं। हवाई जहाज़ में स्थिति अलग हो सकती है; अपनी स्थानीय मस्जिद या संस्था से पूछें।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সফরে ইফতার ও সাহরি আপনি যেখানে আছেন সেখানকার সময় অনুযায়ী। বিমানে ভিন্ন হতে পারে; আপনার স্থানীয় মসজিদ বা প্রতিষ্ঠানের কাছে জেনে নিন।"
+          }
+        }
+      }
+    },
+    "ramadan.travelUse": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulunduğum yere göre ayarla"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use where I am now"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf meinen Standort stellen"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olduğum yerə görə qur"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضبط حسب مكاني الحالي"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesuaikan dengan lokasi saya"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "میری موجودہ جگہ کے مطابق کریں"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنظیم بر اساس جای فعلی‌ام"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Régler sur ma position"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настроить по моему местоположению"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在地に合わせる"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 위치로 설정"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按我所在位置设置"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itakda ayon sa kinaroroonan ko"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตั้งตามตำแหน่งปัจจุบัน"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustar a mi ubicación"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustar à minha localização"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेरी मौजूदा जगह के अनुसार करें"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আমার বর্তমান অবস্থান অনুযায়ী করুন"
+          }
+        }
+      }
+    },
+    "ramadan.travelFail": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konum alınamadı; yeri yukarıdaki seçiciden değiştirin."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't get your location; change the place with the picker above."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standort nicht verfügbar; ändern Sie den Ort oben in der Auswahl."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Məkan alınmadı; yeri yuxarıdakı seçicidən dəyişin."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر تحديد موقعك؛ غيّر المكان من القائمة أعلاه."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokasi tidak didapat; ubah tempat lewat pemilih di atas."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقام معلوم نہیں ہو سکا؛ اوپر والے انتخاب سے جگہ بدلیں۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موقعیت پیدا نشد؛ مکان را از انتخابگر بالا عوض کنید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position introuvable ; changez le lieu avec le sélecteur ci-dessus."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось определить местоположение; смените место в списке выше."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在地を取得できませんでした。上の選択から場所を変更してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "위치를 가져오지 못했습니다. 위의 선택기에서 장소를 바꾸세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法获取位置；请用上方的选择器更改地点。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hindi makuha ang lokasyon; palitan ang lugar sa pagpipilian sa itaas."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่สามารถระบุตำแหน่งได้ โปรดเปลี่ยนสถานที่จากตัวเลือกด้านบน"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo obtener la ubicación; cambie el lugar con el selector de arriba."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível obter a localização; troque o lugar no seletor acima."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जगह पता नहीं चल सकी; ऊपर के चुनाव से जगह बदलें।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অবস্থান পাওয়া যায়নি; ওপরের নির্বাচক থেকে জায়গা বদলান।"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
