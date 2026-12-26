@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">Min:%1$s  Maks:%2$s</string>
     <string name="alarm_music_noteAll">Seçdiyiniz mahnının 30 saniyəlik hissəsi zəngli saat səsi olur. Yalnız telefonda olan səs faylları istifadə oluna bilər; mahnı telefonda qalır. Saatı səsli demək açıqdırsa, o çalınır.</string>
     <string name="smart_howAll">Sessiya tətbiq açıq olanda (ekran qaralır) və ya yuxu səsi çalınanda davam edir; tətbiqdən çıxsanız, zəngli saat adi vaxtında çalır.</string>
+    <string name="wxc_uvPeak">Bu gün ən yüksək %1$s, saat %2$s</string>
+    <string name="wxc_feelsSame">Həqiqi temperatura yaxın hiss olunur</string>
+    <string name="wxc_next24">Növbəti 24 saat</string>
+    <string name="wxc_rainPeak">Ən yüksək ehtimal %1$s, saat %2$s</string>
+    <string name="wxc_rainNone">Yağıntı gözlənilmir.</string>
+    <string name="wxc_pRising">Artır</string>
+    <string name="wxc_pFalling">Azalır</string>
+    <string name="wxc_pSteady">Sabit</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

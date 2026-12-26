@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">最低:%1$s  最高:%2$s</string>
     <string name="alarm_music_noteAll">所选歌曲的30秒片段将成为闹钟铃声。只能使用手机中保存的音频文件，歌曲只保留在手机上。如果开启了报时，则播放报时。</string>
     <string name="smart_howAll">会话在应用打开时（屏幕变暗）或播放助眠声音时持续；如果离开应用，闹钟会在原定时间响起。</string>
+    <string name="wxc_uvPeak">今日最高 %1$s，%2$s</string>
+    <string name="wxc_feelsSame">体感接近实际气温</string>
+    <string name="wxc_next24">未来24小时</string>
+    <string name="wxc_rainPeak">最高概率 %1$s，%2$s</string>
+    <string name="wxc_rainNone">预计无降水。</string>
+    <string name="wxc_pRising">上升</string>
+    <string name="wxc_pFalling">下降</string>
+    <string name="wxc_pSteady">稳定</string>
     <string name="app_name">时间与日期</string>
 </resources>

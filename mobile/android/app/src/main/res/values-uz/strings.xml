@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">Min:%1$s  Maks:%2$s</string>
     <string name="alarm_music_noteAll">Tanlagan qo‘shig‘ingizning 30 soniyalik qismi budilnik ovozi bo‘ladi. Faqat telefonda saqlangan audio fayllardan foydalanish mumkin; qo‘shiq telefonda qoladi. Vaqtni ovozda aytish yoqilgan bo‘lsa, o‘sha chalinadi.</string>
     <string name="smart_howAll">Seans ilova ochiq turganda (ekran xiralashadi) yoki uyqu ovozi chalinayotganda davom etadi; ilovadan chiqsangiz, budilnik odatdagi vaqtida chaladi.</string>
+    <string name="wxc_uvPeak">Bugun eng yuqori %1$s, soat %2$s</string>
+    <string name="wxc_feelsSame">Haqiqiy haroratga yaqin seziladi</string>
+    <string name="wxc_next24">Keyingi 24 soat</string>
+    <string name="wxc_rainPeak">Eng yuqori ehtimol %1$s, soat %2$s</string>
+    <string name="wxc_rainNone">Yogʻingarchilik kutilmaydi.</string>
+    <string name="wxc_pRising">Oshmoqda</string>
+    <string name="wxc_pFalling">Tushmoqda</string>
+    <string name="wxc_pSteady">Barqaror</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

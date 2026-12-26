@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">Min:%1$s  Maks:%2$s</string>
     <string name="alarm_music_noteAll">Bahagian 30 saat daripada lagu yang anda pilih menjadi bunyi penggera. Hanya fail audio yang disimpan dalam telefon boleh digunakan; lagu kekal dalam telefon. Jika sebutan masa dihidupkan, itulah yang dimainkan.</string>
     <string name="smart_howAll">Sesi berjalan selagi aplikasi dibuka (skrin malap) atau selagi bunyi tidur dimainkan; jika anda keluar dari aplikasi, penggera berbunyi pada masa biasa.</string>
+    <string name="wxc_uvPeak">Tertinggi hari ini %1$s pada %2$s</string>
+    <string name="wxc_feelsSame">Terasa hampir sama dengan suhu sebenar</string>
+    <string name="wxc_next24">24 jam akan datang</string>
+    <string name="wxc_rainPeak">Peluang tertinggi %1$s pada %2$s</string>
+    <string name="wxc_rainNone">Tiada hujan dijangka.</string>
+    <string name="wxc_pRising">Meningkat</string>
+    <string name="wxc_pFalling">Menurun</string>
+    <string name="wxc_pSteady">Stabil</string>
     <string name="app_name">Masa &amp; Tarikh</string>
 </resources>

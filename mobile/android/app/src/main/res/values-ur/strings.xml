@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">کم:%1$s  زیادہ:%2$s</string>
     <string name="alarm_music_noteAll">آپ کے منتخب گانے کا 30 سیکنڈ کا حصہ الارم کی آواز بن جاتا ہے۔ صرف فون میں محفوظ آڈیو فائلیں استعمال ہو سکتی ہیں؛ گانا فون ہی میں رہتا ہے۔ اگر وقت بول کر بتانا آن ہو تو وہی چلتا ہے۔</string>
     <string name="smart_howAll">سیشن اس وقت تک چلتا ہے جب تک ایپ کھلی ہو (اسکرین مدھم ہو جاتی ہے) یا نیند کی آواز چل رہی ہو؛ ایپ سے باہر نکلیں تو الارم اپنے معمول کے وقت پر بجتا ہے۔</string>
+    <string name="wxc_uvPeak">آج سب سے زیادہ %1$s، %2$s بجے</string>
+    <string name="wxc_feelsSame">اصل درجہ حرارت کے قریب محسوس ہوتا ہے</string>
+    <string name="wxc_next24">اگلے 24 گھنٹے</string>
+    <string name="wxc_rainPeak">سب سے زیادہ امکان %1$s، %2$s بجے</string>
+    <string name="wxc_rainNone">بارش متوقع نہیں۔</string>
+    <string name="wxc_pRising">بڑھ رہا ہے</string>
+    <string name="wxc_pFalling">گھٹ رہا ہے</string>
+    <string name="wxc_pSteady">مستحکم</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

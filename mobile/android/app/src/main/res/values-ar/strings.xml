@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">الصغرى:%1$s  العظمى:%2$s</string>
     <string name="alarm_music_noteAll">يصبح جزء مدته 30 ثانية من الأغنية التي تختارها صوت المنبّه. لا يمكن استخدام إلا الملفات الصوتية المحفوظة على الهاتف، وتبقى الأغنية على الهاتف. إذا كان نطق الوقت مفعّلًا فهو الذي يُشغَّل.</string>
     <string name="smart_howAll">تستمر الجلسة ما دام التطبيق مفتوحًا (تخفت الشاشة) أو ما دام صوت النوم يعمل؛ وإذا خرجت من التطبيق يرنّ المنبّه في وقته المعتاد.</string>
+    <string name="wxc_uvPeak">أعلى قيمة اليوم %1$s الساعة %2$s</string>
+    <string name="wxc_feelsSame">يُشعر بقرب درجة الحرارة الفعلية</string>
+    <string name="wxc_next24">الـ 24 ساعة القادمة</string>
+    <string name="wxc_rainPeak">أعلى احتمال %1$s الساعة %2$s</string>
+    <string name="wxc_rainNone">لا يُتوقع هطول.</string>
+    <string name="wxc_pRising">في ارتفاع</string>
+    <string name="wxc_pFalling">في انخفاض</string>
+    <string name="wxc_pSteady">مستقر</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

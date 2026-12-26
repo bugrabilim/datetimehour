@@ -87,6 +87,10 @@ class MoreScreensTest {
         org.junit.Assert.assertEquals(listOf("hourly", "daily", "air", "moon"),
             WeatherCards.order("").filter { it in WeatherCards.on() })
         shot("tr-hava-tam", qualifiers = "tr-h3400dp") { WeatherScreen() }
+        // Yeni tek konulu kartlar (varsayılan kapalı): hepsi açıkken
+        WeatherCards.saveOn(WeatherCards.on() + WeatherTiles.IDS)
+        org.junit.Assert.assertEquals("wxc.pFalling", WeatherTiles.pressureTrend(WeatherCache.cached(AppPlace.current().lat, AppPlace.current().lon)!!))
+        shot("tr-hava-kartlar", qualifiers = "tr-h5200dp") { WeatherScreen() }
     }
 
     /** Eski kayıtta saatlik kart kapalı ve aşağıdaysa bir kez açılıp 10 günlüğün üstüne gelir (27 Aralık 2026) */

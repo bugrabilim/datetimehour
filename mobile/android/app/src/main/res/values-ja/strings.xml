@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">最低:%1$s  最高:%2$s</string>
     <string name="alarm_music_noteAll">選んだ曲の30秒間がアラーム音になります。使えるのは端末に保存された音声ファイルだけで、曲は端末内にとどまります。時刻の読み上げがオンの場合はそちらが鳴ります。</string>
     <string name="smart_howAll">セッションはアプリを開いている間（画面は暗くなります）か、睡眠サウンドの再生中に続きます。アプリを離れると、アラームは通常の時刻に鳴ります。</string>
+    <string name="wxc_uvPeak">今日の最大 %1$s（%2$s）</string>
+    <string name="wxc_feelsSame">実際の気温に近い体感です</string>
+    <string name="wxc_next24">今後24時間</string>
+    <string name="wxc_rainPeak">最大確率 %1$s（%2$s）</string>
+    <string name="wxc_rainNone">降水は予想されていません。</string>
+    <string name="wxc_pRising">上昇中</string>
+    <string name="wxc_pFalling">下降中</string>
+    <string name="wxc_pSteady">横ばい</string>
     <string name="app_name">時刻と日付</string>
 </resources>

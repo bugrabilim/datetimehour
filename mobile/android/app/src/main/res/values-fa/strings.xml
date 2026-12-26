@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">کمینه:%1$s  بیشینه:%2$s</string>
     <string name="alarm_music_noteAll">بخشی 30 ثانیه‌ای از آهنگی که انتخاب می‌کنید صدای زنگ هشدار می‌شود. فقط فایل‌های صوتی ذخیره‌شده در تلفن قابل استفاده‌اند؛ آهنگ در تلفن می‌ماند. اگر گفتن ساعت روشن باشد، همان پخش می‌شود.</string>
     <string name="smart_howAll">جلسه تا وقتی برنامه باز است (صفحه کم‌نور می‌شود) یا صدای خواب پخش می‌شود ادامه دارد؛ اگر از برنامه خارج شوید، زنگ در زمان معمول خود به صدا درمی‌آید.</string>
+    <string name="wxc_uvPeak">بیشترین امروز %1$s، ساعت %2$s</string>
+    <string name="wxc_feelsSame">نزدیک به دمای واقعی حس می‌شود</string>
+    <string name="wxc_next24">24 ساعت آینده</string>
+    <string name="wxc_rainPeak">بیشترین احتمال %1$s، ساعت %2$s</string>
+    <string name="wxc_rainNone">بارشی پیش‌بینی نمی‌شود.</string>
+    <string name="wxc_pRising">در حال افزایش</string>
+    <string name="wxc_pFalling">در حال کاهش</string>
+    <string name="wxc_pSteady">ثابت</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

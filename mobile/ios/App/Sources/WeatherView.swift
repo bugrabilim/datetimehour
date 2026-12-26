@@ -149,6 +149,7 @@ struct WeatherView: View {
         case "daily": daily(d)
         // Resmî uyarılar (2. analiz #112; WeatherKit, kaynak varsa)
         case "details": details(d)
+        case _ where WeatherTiles.ids.contains(id): WeatherTile(id: id, weather: d, zone: zone)
         // Hava kalitesi ve polen (2. analiz #111; Open-Meteo)
         case "air": AirCard(place: place)
         // Güneş yayı ve Ay (2. analiz #109)
@@ -329,7 +330,8 @@ enum WeatherCards {
     /// resmî uyarı kartı 27 Aralık 2026'da Android ile eşitlemede kalktı (Open-Meteo'da yok)
     /// 27 Aralık 2026 (patronun isteği; Android ile aynı): "Şimdi" kartı ve hava etkinliğinin anahtarı (Saat görünümü'nde
     /// duruyor) kalktı; Ay varsayılan açık ve en altta, Güneş ve Ay sondan bir önce; Ayrıntılar ile Güneş ve Ay kapalı
-    static let all = ["hourly", "daily", "air", "details", "report", "sun", "moon"]
+    /// Tek konulu kartlar (WeatherTiles: UV, rüzgâr, nem, hissedilen, 24 saatlik yağış, basınç, görüş) varsayılan kapalı
+    static let all = ["hourly", "daily", "air", "details"] + WeatherTiles.ids + ["report", "sun", "moon"]
     static let onKey = "weather.on"
     static let defaultOn = ["hourly", "daily", "air", "moon"]
 
@@ -366,7 +368,10 @@ enum WeatherCards {
     static func order(_ raw: String) -> [String] {
         var out: [String] = []
         for id in raw.split(separator: ",").map(String.init) where all.contains(id) && !out.contains(id) { out.append(id) }
-        for id in all where !out.contains(id) { out.append(id) }
+        // Kayıtta olmayan yeni kart Güneş ve Ay'ın üstüne girer (Ay en altta kalsın)
+        for id in all where !out.contains(id) {
+            if id != "sun", id != "moon", let i = out.firstIndex(of: "sun") { out.insert(id, at: i) } else { out.append(id) }
+        }
         return out
     }
 
@@ -387,6 +392,7 @@ enum WeatherCards {
         case "chart": return L("weather.card.chart")
         case "activities": return L("act.title")
         case "details": return L("weather.details")
+        case _ where WeatherTiles.ids.contains(id): return WeatherTiles.title(id)
         case "air": return L("aqi.title")
         case "sun": return L("weather.card.sun")
         case "moon": return L("nature.moonHeading")

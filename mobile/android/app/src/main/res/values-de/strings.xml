@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">T:%1$s  H:%2$s</string>
     <string name="alarm_music_noteAll">Ein 30-Sekunden-Ausschnitt des gewählten Lieds wird zum Weckton. Nur auf dem Telefon gespeicherte Audiodateien sind möglich; das Lied bleibt auf dem Telefon. Ist die Zeitansage an, wird diese abgespielt.</string>
     <string name="smart_howAll">Die Sitzung läuft, solange die App geöffnet ist (der Bildschirm wird gedimmt) oder ein Schlafklang spielt; verlassen Sie die App, klingelt der Wecker zur normalen Zeit.</string>
+    <string name="wxc_uvPeak">Heute höchstens %1$s um %2$s</string>
+    <string name="wxc_feelsSame">Fühlt sich wie die tatsächliche Temperatur an</string>
+    <string name="wxc_next24">Nächste 24 Stunden</string>
+    <string name="wxc_rainPeak">Höchste Wahrscheinlichkeit %1$s um %2$s</string>
+    <string name="wxc_rainNone">Kein Niederschlag erwartet.</string>
+    <string name="wxc_pRising">Steigend</string>
+    <string name="wxc_pFalling">Fallend</string>
+    <string name="wxc_pSteady">Gleichbleibend</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">Мин:%1$s  Макс:%2$s</string>
     <string name="alarm_music_noteAll">Фрагмент выбранной песни длиной 30 секунд станет звуком будильника. Подходят только аудиофайлы, сохранённые на телефоне; песня остаётся на телефоне. Если включено озвучивание времени, звучит оно.</string>
     <string name="smart_howAll">Сеанс идёт, пока приложение открыто (экран затемняется) или играет звук для сна; если выйти из приложения, будильник прозвонит в обычное время.</string>
+    <string name="wxc_uvPeak">Сегодня максимум %1$s в %2$s</string>
+    <string name="wxc_feelsSame">Ощущается близко к фактической</string>
+    <string name="wxc_next24">Ближайшие 24 часа</string>
+    <string name="wxc_rainPeak">Наибольшая вероятность %1$s в %2$s</string>
+    <string name="wxc_rainNone">Осадков не ожидается.</string>
+    <string name="wxc_pRising">Растёт</string>
+    <string name="wxc_pFalling">Падает</string>
+    <string name="wxc_pSteady">Без изменений</string>
     <string name="app_name">Время и дата</string>
 </resources>

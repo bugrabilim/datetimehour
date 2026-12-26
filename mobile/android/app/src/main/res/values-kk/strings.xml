@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">Мин:%1$s  Макс:%2$s</string>
     <string name="alarm_music_noteAll">Таңдаған әніңіздің 30 секундтық бөлігі оятқыш дыбысы болады. Тек телефонда сақталған аудиофайлдарды қолдануға болады; ән телефонда қалады. Уақытты дауыстап айту қосулы болса, сол ойнатылады.</string>
     <string name="smart_howAll">Сеанс қолданба ашық тұрғанда (экран күңгірттенеді) немесе ұйқы дыбысы ойнап тұрғанда жалғасады; қолданбадан шықсаңыз, оятқыш әдеттегі уақытында шырылдайды.</string>
+    <string name="wxc_uvPeak">Бүгін ең жоғары %1$s, сағат %2$s</string>
+    <string name="wxc_feelsSame">Нақты температураға жақын сезіледі</string>
+    <string name="wxc_next24">Алдағы 24 сағат</string>
+    <string name="wxc_rainPeak">Ең жоғары ықтималдық %1$s, сағат %2$s</string>
+    <string name="wxc_rainNone">Жауын-шашын күтілмейді.</string>
+    <string name="wxc_pRising">Өсіп жатыр</string>
+    <string name="wxc_pFalling">Төмендеп жатыр</string>
+    <string name="wxc_pSteady">Тұрақты</string>
     <string name="app_name">Уақыт және дата</string>
 </resources>

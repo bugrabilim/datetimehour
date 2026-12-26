@@ -139,7 +139,8 @@ object WeatherCards {
      *  yapılır?" kalktı; varsayılan olarak 5 kart açık ([DEFAULT_ON]), öbürleri "Kartlar"dan açılır (`weather.on`). */
     // 27 Aralık 2026 (patronun isteği): "Şimdi" kartı ve hava etkinliğinin anahtarı (artık Ayarlar › Saat görünümü'nde)
     // kalktı; Ay varsayılan açık ve en altta, Güneş ve Ay sondan bir önce; Ayrıntılar ile Güneş ve Ay varsayılan kapalı
-    val ALL = listOf("hourly", "daily", "air", "details", "report", "sun", "moon")
+    // Tek konulu kartlar (WeatherTiles: UV, rüzgâr, nem, hissedilen, 24 saatlik yağış, basınç, görüş) varsayılan kapalı
+    val ALL = listOf("hourly", "daily", "air", "details") + WeatherTiles.IDS + listOf("report", "sun", "moon")
     val DEFAULT_ON = listOf("hourly", "daily", "air", "moon")
     const val ON_KEY = "weather.on"
     fun on(): Set<String> = Prefs.store.getString(ON_KEY, null)?.split(",")?.filter { it in ALL }?.toSet() ?: DEFAULT_ON.toSet()
@@ -173,7 +174,8 @@ object WeatherCards {
 
     fun order(raw: String): List<String> {
         val out = raw.split(",").filter { it in ALL }.distinct().toMutableList()
-        ALL.forEach { if (it !in out) out += it }
+        // Kayıtta olmayan yeni kart Güneş ve Ay'ın üstüne girer (Ay en altta kalsın)
+        ALL.forEach { if (it !in out) { val i = out.indexOf("sun"); if (i >= 0 && it != "sun" && it != "moon") out.add(i, it) else out += it } }
         return out
     }
 
@@ -181,6 +183,7 @@ object WeatherCards {
         "hourly" -> L("weather.hourlyHeading")
         "daily" -> L("weather.dailyHeading10")
         "details" -> L("weather.details")
+        in WeatherTiles.IDS -> WeatherTiles.title(id)
         "air" -> L("aqi.title")
         "sun" -> L("weather.card.sun")
         "moon" -> L("nature.moonHeading")
@@ -195,6 +198,7 @@ private fun WeatherCardContent(id: String, d: WeatherData, place: AppPlace, open
         "hourly" -> HourlyChart(d)
         "daily" -> Daily(d)
         "details" -> Details(d)
+        in WeatherTiles.IDS -> WeatherTile(id, d)
         // Hava kalitesi ve polen (2. analiz #111)
         "air" -> AirCard(place)
         // Güneş yayı ve Ay (2. analiz #109)

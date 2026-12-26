@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">L:%1$s  H:%2$s</string>
     <string name="alarm_music_noteAll">A 30-second part of the song you choose becomes the alarm sound. Only audio files stored on the phone can be used; the song stays on the phone. If speaking the time is on, that plays instead.</string>
     <string name="smart_howAll">The session runs while the app is open (the screen dims) or while a sleep sound is playing; if you leave the app, the alarm rings at its normal time.</string>
+    <string name="wxc_uvPeak">Today\'s peak %1$s at %2$s</string>
+    <string name="wxc_feelsSame">Feels close to the actual temperature</string>
+    <string name="wxc_next24">Next 24 hours</string>
+    <string name="wxc_rainPeak">Highest chance %1$s at %2$s</string>
+    <string name="wxc_rainNone">No rain expected.</string>
+    <string name="wxc_pRising">Rising</string>
+    <string name="wxc_pFalling">Falling</string>
+    <string name="wxc_pSteady">Steady</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

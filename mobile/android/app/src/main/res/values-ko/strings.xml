@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">최저:%1$s  최고:%2$s</string>
     <string name="alarm_music_noteAll">선택한 노래의 30초 구간이 알람 소리가 됩니다. 휴대폰에 저장된 오디오 파일만 사용할 수 있으며, 노래는 휴대폰에만 남습니다. 시간 읽어 주기가 켜져 있으면 그것이 재생됩니다.</string>
     <string name="smart_howAll">세션은 앱이 열려 있는 동안(화면이 어두워짐) 또는 수면 소리가 재생되는 동안 계속됩니다. 앱에서 나가면 알람은 원래 시간에 울립니다.</string>
+    <string name="wxc_uvPeak">오늘 최고 %1$s, %2$s</string>
+    <string name="wxc_feelsSame">실제 기온과 비슷하게 느껴집니다</string>
+    <string name="wxc_next24">앞으로 24시간</string>
+    <string name="wxc_rainPeak">최고 확률 %1$s, %2$s</string>
+    <string name="wxc_rainNone">강수가 예상되지 않습니다.</string>
+    <string name="wxc_pRising">상승 중</string>
+    <string name="wxc_pFalling">하강 중</string>
+    <string name="wxc_pSteady">안정</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

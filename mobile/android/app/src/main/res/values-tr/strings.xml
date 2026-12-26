@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">D:%1$s  Y:%2$s</string>
     <string name="alarm_music_noteAll">Seçtiğiniz şarkının 30 saniyelik bir bölümü alarm sesi olur. Yalnız telefonda duran ses dosyaları kullanılabilir; şarkı telefonda kalır. Saati sesli söyleme açıksa o çalar.</string>
     <string name="smart_howAll">Oturum, uygulama açıkken (ekran kararır) ya da uyku sesi çalarken sürer; uygulamadan çıkarsanız alarm normal saatinde çalar.</string>
+    <string name="wxc_uvPeak">Bugün en yüksek %1$s, saat %2$s</string>
+    <string name="wxc_feelsSame">Gerçek sıcaklığa yakın hissettiriyor</string>
+    <string name="wxc_next24">Önümüzdeki 24 saat</string>
+    <string name="wxc_rainPeak">En yüksek ihtimal %1$s, saat %2$s</string>
+    <string name="wxc_rainNone">Yağış beklenmiyor.</string>
+    <string name="wxc_pRising">Yükseliyor</string>
+    <string name="wxc_pFalling">Düşüyor</string>
+    <string name="wxc_pSteady">Sabit</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

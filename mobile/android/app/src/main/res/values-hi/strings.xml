@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">न्यूनतम:%1$s  अधिकतम:%2$s</string>
     <string name="alarm_music_noteAll">आपके चुने गाने का 30 सेकंड का हिस्सा अलार्म की आवाज़ बनता है। केवल फ़ोन में सहेजी गई ऑडियो फ़ाइलें इस्तेमाल हो सकती हैं; गाना फ़ोन में ही रहता है। अगर समय बोलकर बताना चालू है तो वही बजता है।</string>
     <string name="smart_howAll">सत्र तब तक चलता है जब तक ऐप खुला हो (स्क्रीन धीमी हो जाती है) या नींद की आवाज़ चल रही हो; ऐप से बाहर निकलने पर अलार्म अपने सामान्य समय पर बजता है।</string>
+    <string name="wxc_uvPeak">आज अधिकतम %1$s, %2$s बजे</string>
+    <string name="wxc_feelsSame">असली तापमान के करीब महसूस होता है</string>
+    <string name="wxc_next24">अगले 24 घंटे</string>
+    <string name="wxc_rainPeak">सबसे अधिक संभावना %1$s, %2$s बजे</string>
+    <string name="wxc_rainNone">बारिश की संभावना नहीं।</string>
+    <string name="wxc_pRising">बढ़ रहा है</string>
+    <string name="wxc_pFalling">घट रहा है</string>
+    <string name="wxc_pSteady">स्थिर</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

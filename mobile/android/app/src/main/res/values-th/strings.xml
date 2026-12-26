@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">ต่ำ:%1$s  สูง:%2$s</string>
     <string name="alarm_music_noteAll">ช่วง 30 วินาทีของเพลงที่คุณเลือกจะกลายเป็นเสียงปลุก ใช้ได้เฉพาะไฟล์เสียงที่อยู่ในโทรศัพท์ และเพลงจะอยู่ในโทรศัพท์เท่านั้น หากเปิดการบอกเวลาด้วยเสียง เสียงนั้นจะดังแทน</string>
     <string name="smart_howAll">เซสชันจะทำงานขณะเปิดแอปอยู่ (หน้าจอหรี่ลง) หรือขณะเปิดเสียงช่วยนอน หากออกจากแอป นาฬิกาปลุกจะดังตามเวลาปกติ</string>
+    <string name="wxc_uvPeak">สูงสุดวันนี้ %1$s เวลา %2$s</string>
+    <string name="wxc_feelsSame">รู้สึกใกล้เคียงอุณหภูมิจริง</string>
+    <string name="wxc_next24">24 ชั่วโมงข้างหน้า</string>
+    <string name="wxc_rainPeak">โอกาสสูงสุด %1$s เวลา %2$s</string>
+    <string name="wxc_rainNone">ไม่คาดว่าจะมีฝน</string>
+    <string name="wxc_pRising">กำลังเพิ่มขึ้น</string>
+    <string name="wxc_pFalling">กำลังลดลง</string>
+    <string name="wxc_pSteady">คงที่</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

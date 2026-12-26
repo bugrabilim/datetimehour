@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">Min:%1$s  Max:%2$s</string>
     <string name="alarm_music_noteAll">Ang 30 segundong bahagi ng kantang pinili mo ang magiging tunog ng alarm. Mga audio file lang na nasa telepono ang magagamit; nananatili ang kanta sa telepono. Kapag naka-on ang pagbigkas ng oras, iyon ang tutunog.</string>
     <string name="smart_howAll">Tuloy ang session habang bukas ang app (dumidilim ang screen) o habang tumutugtog ang tunog sa pagtulog; kapag umalis ka sa app, tutunog ang alarm sa karaniwang oras.</string>
+    <string name="wxc_uvPeak">Pinakamataas ngayon %1$s, alas %2$s</string>
+    <string name="wxc_feelsSame">Halos kapareho ng aktuwal na temperatura</string>
+    <string name="wxc_next24">Susunod na 24 oras</string>
+    <string name="wxc_rainPeak">Pinakamataas na tsansa %1$s, alas %2$s</string>
+    <string name="wxc_rainNone">Walang inaasahang ulan.</string>
+    <string name="wxc_pRising">Tumataas</string>
+    <string name="wxc_pFalling">Bumababa</string>
+    <string name="wxc_pSteady">Matatag</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

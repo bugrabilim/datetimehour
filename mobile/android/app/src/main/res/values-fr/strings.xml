@@ -4453,5 +4453,13 @@
     <string name="weather_lowHigh">Min:%1$s  Max:%2$s</string>
     <string name="alarm_music_noteAll">Un extrait de 30 secondes du morceau choisi devient la sonnerie. Seuls les fichiers audio enregistrés sur le téléphone sont utilisables ; le morceau reste sur le téléphone. Si l\'annonce de l\'heure est activée, c\'est elle qui est jouée.</string>
     <string name="smart_howAll">La session dure tant que l\'app est ouverte (l\'écran s\'assombrit) ou qu\'un son de sommeil joue ; si vous quittez l\'app, l\'alarme sonne à l\'heure normale.</string>
+    <string name="wxc_uvPeak">Maximum aujourd\'hui %1$s à %2$s</string>
+    <string name="wxc_feelsSame">Ressenti proche de la température réelle</string>
+    <string name="wxc_next24">Prochaines 24 heures</string>
+    <string name="wxc_rainPeak">Probabilité maximale %1$s à %2$s</string>
+    <string name="wxc_rainNone">Aucune précipitation prévue.</string>
+    <string name="wxc_pRising">En hausse</string>
+    <string name="wxc_pFalling">En baisse</string>
+    <string name="wxc_pSteady">Stable</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

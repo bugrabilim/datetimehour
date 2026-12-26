@@ -42,6 +42,8 @@ data class WeatherData(
         val at: Instant, val temp: Double, val code: Int, val rain: Int, val isDay: Boolean, val wind: Double = 0.0,
         val feels: Double = temp, val mm: Double = 0.0, val gust: Double = -1.0, val dir: Double = 0.0,
         val humidity: Double = -1.0, val uv: Double = 0.0,
+        /** hPa (bilinmiyorsa NaN; basınç kartındaki eğilim için) */
+        val pressure: Double = Double.NaN,
     )
     data class Day(
         val date: LocalDate, val code: Int, val max: Double, val min: Double, val rain: Int,
@@ -157,7 +159,7 @@ object WeatherCache {
             "&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m," +
             "wind_direction_10m,pressure_msl,is_day,uv_index,cloud_cover,wind_gusts_10m,visibility,dew_point_2m" +
             "&hourly=temperature_2m,precipitation_probability,weather_code,is_day,wind_speed_10m," +
-            "apparent_temperature,precipitation,wind_gusts_10m,wind_direction_10m,relative_humidity_2m,uv_index" +
+            "apparent_temperature,precipitation,wind_gusts_10m,wind_direction_10m,relative_humidity_2m,uv_index,pressure_msl" +
             "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max,precipitation_sum," +
             "wind_speed_10m_max,wind_direction_10m_dominant" +
             "&timezone=auto&forecast_days=10"
@@ -211,6 +213,7 @@ object WeatherCache {
                 dir = hd("wind_direction_10m", i, 0.0),
                 humidity = hd("relative_humidity_2m", i, -1.0),
                 uv = hd("uv_index", i, 0.0),
+                pressure = hd("pressure_msl", i, Double.NaN),
             )
         }
         val d = o.getJSONObject("daily")
