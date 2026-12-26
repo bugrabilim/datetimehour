@@ -32,8 +32,10 @@ struct WeatherView: View {
         let place = PlaceModel.shared.place
         ScrollView {
             VStack(spacing: 18) {
-                // Başlık yok; konum adı üst alanın içinde (27 Aralık 2026, patronun isteği: Apple Hava gibi)
-                if data == nil { PlacePicker(font: .headline) }
+                // Başlık yok; konum sağ üstte, köşeden içeride (27 Aralık 2026, patronun isteği: bazı telefonlarda en köşeye
+                // dokunulamıyor). Android'de de aynı yerde.
+                HStack { Spacer(minLength: 40); PlacePicker(font: .headline).lineLimit(1).frame(minHeight: 44) }
+                    .padding(.trailing, 6).padding(.top, 4)
                 if let d = data {
                     current(d)
                     // Kartlar kişinin sırasıyla (16 Kasım 2026, sahibin isteği): saatlik ve 10 günlük tahmin varsayılan olarak
@@ -113,24 +115,26 @@ struct WeatherView: View {
         }
     }
 
+    private func feelsLine(_ d: Weather) -> String {
+        var line = L("weather.feelsLike") + ": " + temp(d.currentWeather.apparentTemperature)
+        if let today = d.dailyForecast.first {
+            line += "   " + T("weather.lowHigh", temp(today.lowTemperature), temp(today.highTemperature))
+        }
+        return line
+    }
+
     private func current(_ d: Weather) -> some View {
         let c = d.currentWeather
         // Apple Hava'daki düzen (27 Aralık 2026, patronun isteği): konum adı, büyük ince sıcaklık, hissedilen, en düşük ve
         // en yüksek; durum adı yazılmaz (zeminden ve simgelerden belli). Konum adına dokununca konum değişir.
         return VStack(spacing: 2) {
-            if PlaceModel.shared.place.isAuto {
-                Text(L("place.myLocation").uppercased()).font(.footnote.weight(.semibold)).tracking(0.6)
-            }
-            PlacePicker(font: .system(size: 30, weight: .regular))
             Text(temp(c.temperature))
                 .font(.system(size: 96, weight: .thin))
                 .environment(\.layoutDirection, .leftToRight)
                 .accessibilityLabel(c.condition.description + ", " + temp(c.temperature))
-            Text(L("weather.feelsLike") + ": " + temp(c.apparentTemperature)).font(.title3.weight(.medium))
-            if let today = d.dailyForecast.first {
-                Text(T("weather.lowHigh", temp(today.lowTemperature), temp(today.highTemperature))).font(.title3.weight(.medium))
-                    .environment(\.layoutDirection, .leftToRight)
-            }
+            // Hissedilen ile en düşük/en yüksek tek satırda (27 Aralık 2026, patronun isteği)
+            Text(feelsLine(d)).font(.title3.weight(.medium)).lineLimit(1).minimumScaleFactor(0.7)
+                .environment(\.layoutDirection, .leftToRight)
             // Sözlü özet yalnız yeni bilgi verirse (yağmur saati, rüzgâr, yarın soğuk/sıcak)
             let sum = WeatherSpeech.summary(d, zone: zone, skipDefault: true)
             if !sum.isEmpty { Text(sum).font(.subheadline).foregroundStyle(Theme.muted).multilineTextAlignment(.center).padding(.top, 6) }

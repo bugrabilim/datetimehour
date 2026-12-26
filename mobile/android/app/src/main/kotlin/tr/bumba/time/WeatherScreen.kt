@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -85,9 +86,12 @@ fun WeatherScreen() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        // Başlık yok; konum adı üst alanın içinde (27 Aralık 2026, patronun isteği: Apple Hava gibi)
+        // Başlık yok; konum sağ üstte, köşeden içeride (27 Aralık 2026, patronun isteği: bazı telefonlarda en köşeye
+        // dokunulamıyor). iOS'ta da aynı yerde.
         val d = data
-        if (d == null) PlacePicker()
+        Row(Modifier.fillMaxWidth().padding(start = 40.dp, end = 6.dp, top = 4.dp), horizontalArrangement = Arrangement.End) {
+            PlacePicker(Modifier.heightIn(min = 48.dp))
+        }
         when {
             d != null -> {
                 Current(d)
@@ -329,12 +333,11 @@ private fun Current(d: WeatherData) {
     // yüksek; durum adı yazılmaz (zeminden ve simgelerden belli). Konum adına dokununca konum değişir.
     WeatherHero(if (Prefs.store.getBoolean(WeatherScene.TAB_KEY, true)) WeatherScene.of(c) else null) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            if (AppPlace.current().isAuto) Text(L("place.myLocation").uppercase(), color = Theme.c.text, fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold, letterSpacing = 0.6.sp)
-            PlacePicker(size = 30.sp)
             Ltr { Text(Units.temp(c.temp), color = Theme.c.text, fontSize = 96.sp, fontWeight = FontWeight.Thin, lineHeight = 100.sp) }
-            Ltr { Text(L("weather.feelsLike") + ": " + Units.temp(c.feels), color = Theme.c.text, fontSize = 19.sp, fontWeight = FontWeight.Medium) }
-            d.today?.let { Ltr { Text(T("weather.lowHigh", Units.temp(it.min), Units.temp(it.max)), color = Theme.c.text, fontSize = 19.sp, fontWeight = FontWeight.Medium) } }
+            // Hissedilen ile en düşük/en yüksek tek satırda (27 Aralık 2026, patronun isteği)
+            val line = L("weather.feelsLike") + ": " + Units.temp(c.feels) +
+                (d.today?.let { "   " + T("weather.lowHigh", Units.temp(it.min), Units.temp(it.max)) } ?: "")
+            Ltr { Text(line, color = Theme.c.text, fontSize = 19.sp, fontWeight = FontWeight.Medium, maxLines = 1, softWrap = false) }
             // Sözlü özet yalnız yeni bilgi verirse (yağmur saati, rüzgâr, yarın soğuk/sıcak)
             val sum = WeatherSpeech.summary(d, skipDefault = true)
             if (sum.isNotEmpty()) Text(sum, color = Theme.c.muted, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
@@ -460,14 +463,14 @@ private fun Hourly(d: WeatherData) {
 
 @Composable
 private fun Daily(d: WeatherData) {
-    val days = d.daily.take(14)
+    val days = d.daily.take(10)  // iOS ile aynı: WeatherKit en çok 10 gün verir
     // Güne dokununca ayrıntı (2. analiz #107)
     var open by remember { mutableStateOf<WeatherData.Day?>(null) }
     open?.let { DayDetailDialog(d, it) { open = null } }
     val lo = days.minOfOrNull { it.min } ?: 0.0
     val hi = days.maxOfOrNull { it.max } ?: 1.0
     AppCard {
-        SectionTitle(L("weather.dailyHeading"))
+        SectionTitle(L("weather.dailyHeading10"))
         days.forEachIndexed { i, day ->
             Ltr {
                 Row(Modifier.fillMaxWidth().height(48.dp).clickable { open = day }, verticalAlignment = Alignment.CenterVertically) {

@@ -160,7 +160,7 @@ object WeatherCache {
             "apparent_temperature,precipitation,wind_gusts_10m,wind_direction_10m,relative_humidity_2m,uv_index" +
             "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max,precipitation_sum," +
             "wind_speed_10m_max,wind_direction_10m_dominant" +
-            "&timezone=auto&forecast_days=14"
+            "&timezone=auto&forecast_days=10"
         val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = 10_000
         c.readTimeout = 15_000
