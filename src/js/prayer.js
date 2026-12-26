@@ -35,6 +35,8 @@
   var state = null, view = null, lastDay = "", nextAt = 0, nextKey = "";
   /* Hesap yöntemi ve ikindi (sth-prayer: { m, h }); varsayılan Diyanet, standart ikindi */
   var mSel = doc.querySelector("[data-pr-method]"), aSel = doc.querySelector("[data-pr-asr]"), mAct = doc.querySelector("[data-pr-method-active]");
+  /* Yüksek enlem kuralı (26 Aralık 2026; sth-prayer.l): yalnız 48°'nin ötesinde ya da seçilmişse görünür */
+  var lSel = doc.querySelector("[data-pr-highlat]"), lBox = doc.querySelector("[data-pr-highlat-box]");
   /* Kullanıcı seçmediyse yöntem yerin saat dilimine göre (10 Kasım 2026, P.defaultMethod): Endonezya Kemenag,
      Güney Asya Karaçi + Hanefî … Seçim yapılınca (Diyanet dahil) saklanır ve her yerde o kullanılır. */
   var stored = {}; try { stored = JSON.parse(S.store("sth-prayer") || "{}") || {}; } catch (e) {}
@@ -43,12 +45,14 @@
   function resolveMethod() {
     if (stored.m && P.METHODS[stored.m]) { method = { m: stored.m, h: stored.h ? 1 : 0 }; fromRegion = false; }
     else if (state) { method = P.defaultMethod(state.tz, state.lat, state.lon, LANG); fromRegion = method.m !== "diyanet" || !!method.h; }
-    params = P.methodParams(method.m, !!method.h);
+    params = P.dayParams(P.methodParams(method.m, !!method.h), false, null, stored.l);
   }
   function showMethod() {
     if (mSel) mSel.value = P.METHODS[method.m] ? method.m : "diyanet";
     if (aSel) aSel.value = method.h ? "1" : "0";
     if (mKem) mKem.hidden = method.m !== "kemenag";
+    if (lSel) lSel.value = P.HIGH_LAT.indexOf(stored.l) >= 0 ? stored.l : "";
+    if (lBox) lBox.hidden = !(lSel && lSel.value) && !(state && Math.abs(state.lat) >= 48);
     // Türkiye Takvimi ek vakitleri ve ezani saat Diyanet'e özgü: başka yöntemde gizlenir
     Array.prototype.forEach.call(trOnly, function (el) { el.hidden = method.m !== "diyanet"; });
     if (!mAct) return;
@@ -58,6 +62,7 @@
   }
   function setMethod() {
     stored = { m: mSel ? mSel.value : "diyanet", h: aSel && aSel.value === "1" ? 1 : 0 };
+    if (lSel && lSel.value) stored.l = lSel.value;
     S.store("sth-prayer", JSON.stringify(stored));
     resolveMethod();
     showMethod();
@@ -66,6 +71,7 @@
   }
   if (mSel) mSel.addEventListener("change", setMethod);
   if (aSel) aSel.addEventListener("change", setMethod);
+  if (lSel) lSel.addEventListener("change", setMethod);
 
   function pad(n) { return String(n).padStart(2, "0"); }
   function fmt(min) {

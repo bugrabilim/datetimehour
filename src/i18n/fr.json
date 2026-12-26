@@ -1958,7 +1958,15 @@
       "region": "selon votre région",
       "kemenagNote": "La méthode Kemenag vaut pour les lieux de faible altitude : en altitude (au-dessus d’environ 600 m), Kemenag publie le lever du soleil et le maghrib avec 4 à 5 minutes d’écart. L’imsak est 10 minutes avant le fajr, par précaution.",
       "rowImsak": "Imsak",
-      "rowDuha": "Duha"
+      "rowDuha": "Duha",
+      "highLatLabel": "Règle des hautes latitudes",
+      "highLat": {
+        "auto": "Automatique (un septième de la nuit seulement si nécessaire)",
+        "seventh": "Un septième de la nuit",
+        "midnight": "Milieu de la nuit",
+        "angle": "Part selon l'angle"
+      },
+      "highLatNote": "En été, quand les nuits sont courtes, le fajr peut tomber très tôt et l'icha très tard. La règle choisie garde le fajr et l'icha dans cette part de la nuit à partir du lever et du coucher du soleil. Demandez à votre mosquée ou organisation locale quelle règle elle suit."
     },
     "ezani": "Heure ezani (alla turca) : {t}",
     "ezaniNote": "Dans l'heure ezani (alla turca), la prière du soir (coucher du soleil) vaut 12 h 00 ; on compte à partir de là."

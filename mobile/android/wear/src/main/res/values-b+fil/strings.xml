@@ -82,6 +82,8 @@
     <string name="prayer_method_kemenagNote">Para sa mabababang lugar ang paraang Kemenag: sa kabundukan (higit sa mga 600 m), iba nang 4–5 minuto ang inilalathalang pagsikat ng araw at maghrib ng Kemenag. Ang imsak ay 10 minuto bago ang fajr bilang pag-iingat.</string>
     <string name="prayer_method_rowImsak">Imsak</string>
     <string name="prayer_method_rowDuha">Duha</string>
+    <string name="prayer_method_highLatLabel">Panuntunan sa mataas na latitude</string>
+    <string name="prayer_method_highLatNote">Sa tag-araw, kapag maikli ang gabi, maaaring napakaaga ng Fajr at napakagabi ng Isha. Pinananatili ng napiling panuntunan ang Fajr at Isha sa bahaging ito ng gabi mula sa pagsikat at paglubog ng araw. Tanungin ang lokal na masjid o organisasyon kung aling panuntunan ang sinusunod nila.</string>
     <string name="prayer_method_names_diyanet">Diyanet (Türkiye)</string>
     <string name="prayer_method_names_mwl">Muslim World League</string>
     <string name="prayer_method_names_isna">Islamic Society of North America (ISNA)</string>
@@ -187,5 +189,11 @@
     <string name="prayer_adjust_min">%1$s min</string>
     <string name="prayer_asrShafi">Asr (Shafi\'i)</string>
     <string name="prayer_asrHanafiAlt">Asr (Hanafi)</string>
+    <string name="prayer_highLat_title">Panuntunan sa mataas na latitude</string>
+    <string name="prayer_highLat_auto">Awtomatiko (ikapitong bahagi ng gabi kapag kailangan lang)</string>
+    <string name="prayer_highLat_seventh">Ikapitong bahagi ng gabi</string>
+    <string name="prayer_highLat_midnight">Kalahati ng gabi</string>
+    <string name="prayer_highLat_angle">Bahagi ayon sa anggulo</string>
+    <string name="prayer_highLat_note">Sa tag-araw, kapag maikli ang gabi, maaaring napakaaga ng Fajr at napakagabi ng Isha. Pinananatili ng napiling panuntunan ang Fajr at Isha sa bahaging ito ng gabi mula sa pagsikat at paglubog ng araw. Tanungin ang lokal na masjid o organisasyon kung aling panuntunan ang sinusunod nila.</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

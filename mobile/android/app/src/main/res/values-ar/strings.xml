@@ -785,6 +785,8 @@
     <string name="prayer_method_kemenagNote">طريقة وزارة الشؤون الدينية الإندونيسية للأماكن المنخفضة: في المرتفعات (فوق نحو 600 متر) تنشر الوزارة الشروق والمغرب بفارق 4–5 دقائق. والإمساك قبل الفجر بعشر دقائق احتياطًا.</string>
     <string name="prayer_method_rowImsak">الإمساك</string>
     <string name="prayer_method_rowDuha">الضحى</string>
+    <string name="prayer_method_highLatLabel">قاعدة خطوط العرض العليا</string>
+    <string name="prayer_method_highLatNote">في الصيف حين يقصر الليل قد يأتي الفجر مبكرًا جدًا والعشاء متأخرًا جدًا. تُبقي القاعدة المختارة الفجر والعشاء ضمن هذه الحصة من الليل بعد الغروب وقبل الشروق. اسأل مسجدك أو مؤسستك المحلية عن القاعدة التي تتبعها.</string>
     <string name="prayer_method_names_diyanet">ديانت (تركيا)</string>
     <string name="prayer_method_names_mwl">رابطة العالم الإسلامي</string>
     <string name="prayer_method_names_isna">الجمعية الإسلامية لأمريكا الشمالية (ISNA)</string>
@@ -4431,5 +4433,11 @@
     <string name="dua_qurancomRef">الترجمة: %1$s (Quran.com)</string>
     <string name="quran_creditQurancom">لترجمات الأردية والبنغالية والفرنسية والروسية يربط التطبيق بموقع Quran.com؛ والترجمات على ذلك الموقع.</string>
     <string name="group_p_iftar">أضف أوقات الإفطار القادمة</string>
+    <string name="prayer_highLat_title">قاعدة خطوط العرض العليا</string>
+    <string name="prayer_highLat_auto">تلقائي (سُبع الليل عند الحاجة فقط)</string>
+    <string name="prayer_highLat_seventh">سُبع الليل</string>
+    <string name="prayer_highLat_midnight">منتصف الليل</string>
+    <string name="prayer_highLat_angle">حصة حسب الزاوية</string>
+    <string name="prayer_highLat_note">في الصيف حين يقصر الليل قد يأتي الفجر مبكرًا جدًا والعشاء متأخرًا جدًا. تُبقي القاعدة المختارة الفجر والعشاء ضمن هذه الحصة من الليل بعد الغروب وقبل الشروق. اسأل مسجدك أو مؤسستك المحلية عن القاعدة التي تتبعها.</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

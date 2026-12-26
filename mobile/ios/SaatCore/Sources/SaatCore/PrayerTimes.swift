@@ -88,14 +88,18 @@ public enum PrayerTimes {
         public var duhaMinutes = 0.0
         /// Ramazan'da yatsı akşamdan bu kadar dakika sonra (0 = değişmez; Ümmü'l-Kura 120)
         public var ramadanIshaMinutes = 0.0
+        /// Yüksek enlem kuralı ("" = yalnız açı oluşmazsa gecenin yedide biri; seventh, midnight, angle)
+        public var highLat = ""
         public init() {}
         /// Güne özel parametre (sitedeki `dayParams`; 26 Aralık 2026): Ramazan'da `ramadanIshaMinutes`, kullanıcının dakika
         /// düzeltmesi yöntemin düzeltmesine eklenir.
-        public func forDay(ramadan: Bool, user: Adjustments? = nil) -> Parameters {
+        public func forDay(ramadan: Bool, user: Adjustments? = nil, highLat: String? = nil) -> Parameters {
             let useR = ramadan && ramadanIshaMinutes != 0
             let useU = user.map { !$0.isZero } ?? false
-            if !useR && !useU { return self }
+            let useL = highLat.map { PrayerTimes.highLatRules.contains($0) } ?? false
+            if !useR && !useU && !useL { return self }
             var p = self
+            if useL, let l = highLat { p.highLat = l }
             if useR { p.ishaMinutes = ramadanIshaMinutes }
             if useU, let u = user { p.adjustments = adjustments + u }
             return p
@@ -126,6 +130,9 @@ public enum PrayerTimes {
             return p
         }
     }
+
+    /// Yüksek enlem kuralları (sitedeki HIGH_LAT)
+    public static let highLatRules = ["seventh", "midnight", "angle"]
 
     /// Hesap yöntemleri (sitedeki METHODS ile aynı sıra ve değerler). Diyanet varsayılandır; Türkiye'de resmî vakit odur.
     public struct Method: Sendable, Equatable {
@@ -200,11 +207,20 @@ public enum PrayerTimes {
         let off = tz - lon / 15
         fajr += off; sunrise += off; dhuhr += off; asr += off; maghrib += off; isha += off
 
-        // Yüksek enlemlerde (beyaz geceler) imsak/yatsı açısı hiç oluşmuyorsa: gecenin yedide biri kuralı
+        // Yüksek enlemlerde imsak/yatsı açısı hiç oluşmuyorsa gecenin yedide biri; kullanıcı kural seçtiyse (sitedeki
+        // P.highLat) imsak güneşten, yatsı akşamdan gecenin şu payından uzak düşemez: seventh 1/7, midnight 1/2, angle açı/60.
         if !sunrise.isNaN && !maghrib.isNaN {
             let night = 24 - (maghrib - sunrise)
-            if fajr.isNaN { fajr = sunrise - night / 7 }
-            if isha.isNaN { isha = maghrib + night / 7 }
+            let rule = P.highLat
+            if rule.isEmpty {
+                if fajr.isNaN { fajr = sunrise - night / 7 }
+                if isha.isNaN { isha = maghrib + night / 7 }
+            } else {
+                func part(_ angle: Double) -> Double { rule == "midnight" ? 0.5 : rule == "angle" ? angle / 60 : 1.0 / 7 }
+                let pf = night * part(P.fajrAngle), pi = night * part(P.ishaAngle)
+                if fajr.isNaN || sunrise - fajr > pf { fajr = sunrise - pf }
+                if isha.isNaN || isha - maghrib > pi { isha = maghrib + pi }
+            }
         }
         // Yatsı akşamdan sabit dakika sonra (Ümmü'l-Kura, Körfez, Katar)
         if P.ishaMinutes != 0 { isha = maghrib + P.ishaMinutes / 60 }

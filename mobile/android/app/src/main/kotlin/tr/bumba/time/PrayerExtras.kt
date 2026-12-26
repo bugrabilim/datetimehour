@@ -101,6 +101,16 @@ object PrayerAdjust {
     }
 }
 
+/** Yüksek enlem kuralı (26 Aralık 2026, Ramazan rakip analizi #15): "" otomatik, seventh, midnight, angle (sitedeki HIGH_LAT) */
+object PrayerHighLat {
+    const val KEY = "prayer.highLat"
+    val OPTIONS = listOf("") + PrayerTimes.HIGH_LAT
+    val value: String get() = (if (Prefs.ready) Prefs.store.getString(KEY, "") else "")?.takeIf { it in PrayerTimes.HIGH_LAT } ?: ""
+    fun set(v: String) { if (v.isEmpty()) Prefs.store.edit().remove(KEY).apply() else Prefs.store.edit().putString(KEY, v).apply() }
+    /** Ayar yalnız 48° kuzeyde ya da güneyde (yaz gecesi kısalınca açı oluşmayabilir) ya da kural seçilmişse görünür */
+    fun relevant(place: AppPlace?): Boolean = value.isNotEmpty() || (place != null && kotlin.math.abs(place.lat) >= 48)
+}
+
 object PrayerMethod {
     const val METHOD = "prayer.method"
     const val HANAFI = "prayer.hanafi"
@@ -117,7 +127,7 @@ object PrayerMethod {
      * dakika düzeltmesi (`prayer.adjust`). Vakit listesi, bildirimler, widget'lar ve imsakiye hep bundan geçer.
      */
     fun params(place: AppPlace?, day: java.time.LocalDate): PrayerTimes.Parameters =
-        params(place).forDay(Hijri.date(day)?.month == 9, PrayerAdjust.adjustments)
+        params(place).forDay(Hijri.date(day)?.month == 9, PrayerAdjust.adjustments, PrayerHighLat.value.ifEmpty { null })
     /** Yöntem bölgeden mi geldi (Diyanet dışı bir varsayılan) */
     fun fromRegion(place: AppPlace?): Boolean = !chosen && regionDefault(place).let { it.id != "diyanet" || it.hanafi }
     val id: String get() = id(place())
@@ -170,6 +180,18 @@ fun PrayerMethodScreen(onBack: () -> Unit) {
                 for (h in listOf(false, true)) Row(Modifier.fillMaxWidth().clickable { hanafi = h; save() }, verticalAlignment = Alignment.CenterVertically) {
                     RadioButton(hanafi == h, { hanafi = h; save() }, colors = RadioButtonDefaults.colors(selectedColor = Theme.c.accent))
                     Text(L(if (h) "prayer.method.asrHanafi" else "prayer.method.asrStd"), color = Theme.c.text, fontSize = 15.sp)
+                }
+            }
+            // Yüksek enlem kuralı (26 Aralık 2026, Ramazan rakip analizi #15): yalnız 48°'nin ötesinde
+            if (PrayerHighLat.relevant(place)) {
+                var hl by remember { mutableStateOf(PrayerHighLat.value) }
+                AppCard {
+                    SectionTitle(L("prayer.highLat.title"))
+                    for (o in PrayerHighLat.OPTIONS) Row(Modifier.fillMaxWidth().clickable { hl = o; PrayerHighLat.set(o); WidgetUpdater.updateAll(context); PrayerNotifier.reschedule(context) }, verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(hl == o, { hl = o; PrayerHighLat.set(o); WidgetUpdater.updateAll(context); PrayerNotifier.reschedule(context) }, colors = RadioButtonDefaults.colors(selectedColor = Theme.c.accent))
+                        Text(L("prayer.highLat." + o.ifEmpty { "auto" }), color = Theme.c.text, fontSize = 15.sp)
+                    }
+                    Text(L("prayer.highLat.note"), color = Theme.c.muted, fontSize = 12.sp)
                 }
             }
             // Dakika düzeltmesi (26 Aralık 2026, Ramazan rakip analizi #3): camiinin takvimine uymak için

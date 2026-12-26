@@ -106,8 +106,16 @@ struct KemenagVectors: Decodable {
     }
     let keys: [String]
     let cases: [Case]
+    struct HighLat: Decodable {
+        let method: String
+        let rule: String
+        let lat: Double, lon: Double, tz: Double
+        let date: [Int]
+        let times: [Double?]
+    }
     let region: [Region]
     let dayParams: [DayParam]
+    let highLat: [HighLat]
 }
 
 struct KaalVectors: Decodable {

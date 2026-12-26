@@ -40,7 +40,7 @@
       if (!pm.m || !P.METHODS[pm.m]) pm = P.defaultMethod(place.tz, place.lat, place.lon, (document.documentElement.lang || "").slice(0, 2)); // kullanıcı seçmediyse bölgeye göre
       var PR = S.T.pr || {};
       methodLabel = ((PR.mNames || {})[pm.m] || pm.m) + (pm.h && PR.hanafi ? " · " + PR.hanafi : "");
-      var prm = P.dayParams(P.methodParams(pm.m, !!pm.h), true), r = P.times(y, m, dd, place.lat, place.lon, off, prm), wd = (d.getUTCDay() + 6) % 7;
+      var prm = P.dayParams(P.methodParams(pm.m, !!pm.h), true, null, pm.l), r = P.times(y, m, dd, place.lat, place.lon, off, prm), wd = (d.getUTCDay() + 6) % 7;
       var mins = ORDER.map(function (k) { return P.toMin(r[k], prm, k); });
       // Kemenag'da sahur sütunu ihtiyat imsakıdır (sabahtan 10 dk önce)
       var ex = P.methodRows(y, m, dd, place.lat, place.lon, off, prm, mins[0]);

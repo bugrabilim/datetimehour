@@ -82,6 +82,8 @@
     <string name="prayer_method_kemenagNote">روش کمناگ برای مناطق کم‌ارتفاع است: در مناطق مرتفع (بالای حدود 600 متر) کمناگ طلوع و مغرب را 4 تا 5 دقیقه متفاوت منتشر می‌کند. امساک از روی احتیاط 10 دقیقه پیش از صبح است.</string>
     <string name="prayer_method_rowImsak">امساک</string>
     <string name="prayer_method_rowDuha">ضحی</string>
+    <string name="prayer_method_highLatLabel">قاعدهٔ عرض‌های بالا</string>
+    <string name="prayer_method_highLatNote">در تابستان که شب کوتاه است، صبح ممکن است خیلی زود و عشا خیلی دیر باشد. قاعدهٔ انتخابی صبح و عشا را در این سهم از شب نسبت به طلوع و غروب نگه می‌دارد. از مسجد یا نهاد محلی بپرسید کدام قاعده را به کار می‌برد.</string>
     <string name="prayer_method_names_diyanet">دیانت (ترکیه)</string>
     <string name="prayer_method_names_mwl">رابطهٔ جهان اسلام</string>
     <string name="prayer_method_names_isna">انجمن اسلامی آمریکای شمالی (ISNA)</string>
@@ -187,5 +189,11 @@
     <string name="prayer_adjust_min">%1$s دقیقه</string>
     <string name="prayer_asrShafi">عصر (شافعی)</string>
     <string name="prayer_asrHanafiAlt">عصر (حنفی)</string>
+    <string name="prayer_highLat_title">قاعدهٔ عرض‌های بالا</string>
+    <string name="prayer_highLat_auto">خودکار (فقط در صورت نیاز یک‌هفتم شب)</string>
+    <string name="prayer_highLat_seventh">یک‌هفتم شب</string>
+    <string name="prayer_highLat_midnight">نیمه‌شب</string>
+    <string name="prayer_highLat_angle">سهم بر پایهٔ زاویه</string>
+    <string name="prayer_highLat_note">در تابستان که شب کوتاه است، صبح ممکن است خیلی زود و عشا خیلی دیر باشد. قاعدهٔ انتخابی صبح و عشا را در این سهم از شب نسبت به طلوع و غروب نگه می‌دارد. از مسجد یا نهاد محلی بپرسید کدام قاعده را به کار می‌برد.</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

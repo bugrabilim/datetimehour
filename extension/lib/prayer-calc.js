@@ -64,11 +64,21 @@
     };
     var off = tz - lon / 15;
     for (var n in r) r[n] = r[n] + off;
-    // Yüksek enlemlerde (beyaz geceler) imsak/yatsı açısı hiç oluşmuyorsa: gecenin yedide biri kuralı
+    // Yüksek enlemlerde (beyaz geceler) imsak/yatsı açısı hiç oluşmuyorsa: gecenin yedide biri kuralı.
+    // Kullanıcı kural seçtiyse (P.highLat, 26 Aralık 2026; PrayTimes.org'daki yüksek enlem yöntemleri) imsak güneşten,
+    // yatsı akşamdan gecenin şu payından uzak düşemez: "seventh" 1/7, "midnight" 1/2, "angle" açı/60.
     if (!isNaN(r.sunrise) && !isNaN(r.maghrib)) {
       var night = 24 - (r.maghrib - r.sunrise);
-      if (isNaN(r.fajr)) r.fajr = r.sunrise - night / 7;
-      if (isNaN(r.isha)) r.isha = r.maghrib + night / 7;
+      var rule = P.highLat;
+      if (!rule) {
+        if (isNaN(r.fajr)) r.fajr = r.sunrise - night / 7;
+        if (isNaN(r.isha)) r.isha = r.maghrib + night / 7;
+      } else {
+        var part = function (angle) { return rule === "midnight" ? 0.5 : rule === "angle" ? angle / 60 : 1 / 7; };
+        var pf = night * part(P.fajr), pi = night * part(P.isha);
+        if (isNaN(r.fajr) || r.sunrise - r.fajr > pf) r.fajr = r.sunrise - pf;
+        if (isNaN(r.isha) || r.isha - r.maghrib > pi) r.isha = r.maghrib + pi;
+      }
     }
     // Yatsı akşamdan sabit dakika sonra (Ümmü'l-Kura, Körfez, Katar)
     if (P.ishaMin) r.isha = r.maghrib + P.ishaMin / 60;
@@ -241,14 +251,17 @@
   /* Güne özel parametre (26 Aralık 2026, Ramazan rakip analizi #2–#3): Ümmü'l-Kura'da Ramazan'da yatsı akşamdan 120 dk
      sonra (ramadanIshaMin); kullanıcının dakika düzeltmesi (user: {fajr, sunrise, dhuhr, asr, maghrib, isha}, ±dakika)
      yöntemin düzeltmesine eklenir. Değişiklik yoksa aynı nesne döner. */
-  function dayParams(P, ramadan, user) {
+  var HIGH_LAT = ["seventh", "midnight", "angle"];
+  function dayParams(P, ramadan, user, highLat) {
     P = P || PARAMS;
     var useR = !!(ramadan && P.ramadanIshaMin);
     var hasU = false;
     if (user) for (var k in user) if (user[k]) hasU = true;
-    if (!useR && !hasU) return P;
+    var useL = HIGH_LAT.indexOf(highLat) >= 0;
+    if (!useR && !hasU && !useL) return P;
     var q = {};
     for (var n in P) q[n] = P[n];
+    if (useL) q.highLat = highLat;
     if (useR) q.ishaMin = P.ramadanIshaMin;
     if (hasU) {
       var a = P.adj || ZERO_ADJ, b = {};
@@ -331,7 +344,7 @@
     return { m: (lang === "tr" || lang === "az") ? "diyanet" : "mwl", h: 0 };
   }
 
-  var api = { times: times, PARAMS: PARAMS, METHODS: METHODS, METHOD_IDS: METHOD_IDS, methodParams: methodParams, dayParams: dayParams, toMin: toMin, methodRows: methodRows, regionOf: regionOf, defaultMethod: defaultMethod, julian: julian, sunPos: sunPos, qibla: qibla, qiblaTime: qiblaTime, rashdulQiblat: rashdulQiblat, sunAltAz: sunAltAz, KAABA: KAABA, sunAltTimes: sunAltTimes, lightHours: lightHours, LIGHT: LIGHT, hinduKaal: hinduKaal, KAAL: KAAL, kerahat: kerahat, KERAHAT_MIN: KERAHAT_MIN, bayram: bayram, BAYRAM_MIN: BAYRAM_MIN, extraTimes: extraTimes, EXTRA: EXTRA };
+  var api = { times: times, PARAMS: PARAMS, METHODS: METHODS, METHOD_IDS: METHOD_IDS, methodParams: methodParams, dayParams: dayParams, HIGH_LAT: HIGH_LAT, toMin: toMin, methodRows: methodRows, regionOf: regionOf, defaultMethod: defaultMethod, julian: julian, sunPos: sunPos, qibla: qibla, qiblaTime: qiblaTime, rashdulQiblat: rashdulQiblat, sunAltAz: sunAltAz, KAABA: KAABA, sunAltTimes: sunAltTimes, lightHours: lightHours, LIGHT: LIGHT, hinduKaal: hinduKaal, KAAL: KAAL, kerahat: kerahat, KERAHAT_MIN: KERAHAT_MIN, bayram: bayram, BAYRAM_MIN: BAYRAM_MIN, extraTimes: extraTimes, EXTRA: EXTRA };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.sthPrayer = api;
 })(typeof window !== "undefined" ? window : globalThis);

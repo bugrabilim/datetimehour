@@ -53,6 +53,16 @@ final class MethodsCrescentTests: XCTestCase {
                 XCTAssertEqual(day[prayer] ?? .nan, c.times[i], accuracy: 1e-6, "\(c.method) \(c.ramadan) \(prayer.rawValue)")
             }
         }
+        // Yüksek enlem kuralı (sitedeki dayParams highLat)
+        XCTAssertGreaterThanOrEqual(file.highLat.count, 40)
+        for c in file.highLat {
+            let p = PrayerTimes.Parameters.method(c.method, hanafi: false).forDay(ramadan: false, user: nil, highLat: c.rule.isEmpty ? nil : c.rule)
+            let day = PrayerTimes.times(year: c.date[0], month: c.date[1], day: c.date[2], latitude: c.lat, longitude: c.lon, utcOffset: c.tz, parameters: p)
+            for (i, prayer) in Prayer.allCases.enumerated() {
+                let msg = "\(c.method) \(c.rule) \(c.lat) \(c.date) \(prayer.rawValue)"
+                if let want = c.times[i] { XCTAssertEqual(day[prayer] ?? .nan, want, accuracy: 1e-6, msg) } else { XCTAssertNil(day[prayer], msg) }
+            }
+        }
     }
 
     /// Hilal görünürlüğü (Yallop): sitedeki crescent ile aynı gün batımı, Ay batımı (±1 sn), q ve sınıf

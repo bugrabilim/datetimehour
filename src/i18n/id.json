@@ -1917,7 +1917,15 @@
       "region": "sesuai wilayah Anda",
       "kemenagNote": "Metode Kemenag berlaku untuk dataran rendah: di dataran tinggi (di atas sekitar 600 m) Kemenag menerbitkan waktu terbit dan magrib berbeda 4–5 menit. Imsak 10 menit sebelum subuh sebagai kehati-hatian.",
       "rowImsak": "Imsak",
-      "rowDuha": "Dhuha"
+      "rowDuha": "Dhuha",
+      "highLatLabel": "Aturan lintang tinggi",
+      "highLat": {
+        "auto": "Otomatis (sepertujuh malam hanya bila perlu)",
+        "seventh": "Sepertujuh malam",
+        "midnight": "Pertengahan malam",
+        "angle": "Porsi menurut sudut"
+      },
+      "highLatNote": "Di musim panas, saat malam pendek, Subuh bisa sangat awal dan Isya sangat larut. Aturan yang dipilih menjaga Subuh dan Isya dalam porsi malam ini dari terbit dan terbenam. Tanyakan masjid atau lembaga setempat aturan mana yang dipakai."
     },
     "ezani": "Waktu ezani (alaturka): {t}",
     "ezaniNote": "Pada waktu ezani (alaturka), waktu magrib dianggap pukul 12.00 dan jam dihitung dari sana."

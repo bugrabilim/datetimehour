@@ -93297,6 +93297,244 @@
         }
       }
     },
+    "prayer.method.highLatLabel": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüksek enlem kuralı"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High-latitude rule"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regel für hohe Breiten"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüksək enlik qaydası"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قاعدة خطوط العرض العليا"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aturan lintang tinggi"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلند عرض البلد کا اصول"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قاعدهٔ عرض‌های بالا"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Règle des hautes latitudes"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Правило для высоких широт"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高緯度の規則"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고위도 규칙"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高纬度规则"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panuntunan sa mataas na latitude"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กฎสำหรับละติจูดสูง"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regla de latitudes altas"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regra para latitudes altas"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उच्च अक्षांश नियम"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "উচ্চ অক্ষাংশের নিয়ম"
+          }
+        }
+      }
+    },
+    "prayer.method.highLatNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazın gece kısaldığında imsak çok erken, yatsı çok geç çıkabilir. Seçilen kural imsakı gün doğumundan, yatsıyı akşamdan bu paydan daha uzağa koymaz. Hangi kuralın uygulandığını yerel caminize ya da kurumunuza sorun."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In summer, when nights are short, fajr can come very early and isha very late. The chosen rule keeps fajr and isha within this portion of the night from sunrise and sunset. Ask your local mosque or organisation which rule it follows."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Sommer, wenn die Nächte kurz sind, kann Fadschr sehr früh und Ischa sehr spät liegen. Die gewählte Regel hält Fadschr und Ischa innerhalb dieses Anteils der Nacht vom Sonnenaufgang bzw. -untergang. Fragen Sie Ihre Moschee oder Organisation, welche Regel sie verwendet."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayda gecə qısalanda imsak çox erkən, işa çox gec düşə bilər. Seçilən qayda imsakı gün çıxandan, işanı axşamdan bu paydan uzağa qoymur. Hansı qaydanın tətbiq edildiyini yerli məscidinizdən soruşun."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في الصيف حين يقصر الليل قد يأتي الفجر مبكرًا جدًا والعشاء متأخرًا جدًا. تُبقي القاعدة المختارة الفجر والعشاء ضمن هذه الحصة من الليل بعد الغروب وقبل الشروق. اسأل مسجدك أو مؤسستك المحلية عن القاعدة التي تتبعها."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di musim panas, saat malam pendek, Subuh bisa sangat awal dan Isya sangat larut. Aturan yang dipilih menjaga Subuh dan Isya dalam porsi malam ini dari terbit dan terbenam. Tanyakan masjid atau lembaga setempat aturan mana yang dipakai."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گرمیوں میں جب راتیں چھوٹی ہوں تو فجر بہت جلد اور عشاء بہت دیر سے آ سکتی ہے۔ منتخب اصول فجر اور عشاء کو طلوع و غروب سے رات کے اس حصے کے اندر رکھتا ہے۔ اپنی مقامی مسجد یا ادارے سے پوچھیں کہ وہ کون سا اصول اپناتے ہیں۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "در تابستان که شب کوتاه است، صبح ممکن است خیلی زود و عشا خیلی دیر باشد. قاعدهٔ انتخابی صبح و عشا را در این سهم از شب نسبت به طلوع و غروب نگه می‌دارد. از مسجد یا نهاد محلی بپرسید کدام قاعده را به کار می‌برد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En été, quand les nuits sont courtes, le fajr peut tomber très tôt et l'icha très tard. La règle choisie garde le fajr et l'icha dans cette part de la nuit à partir du lever et du coucher du soleil. Demandez à votre mosquée ou organisation locale quelle règle elle suit."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Летом, когда ночи короткие, фаджр может наступать очень рано, а иша очень поздно. Выбранное правило удерживает фаджр и иша в этой доле ночи от восхода и заката. Уточните в местной мечети или организации, какое правило там используется."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夏に夜が短いと、ファジュルがとても早く、イシャーがとても遅くなることがあります。選んだ規則は、日の出と日没から夜のこの割合の範囲にファジュルとイシャーを収めます。地元のモスクや団体にどの規則を使っているか確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여름에 밤이 짧으면 파즈르가 매우 이르고 이샤가 매우 늦을 수 있습니다. 선택한 규칙은 파즈르와 이샤를 일출과 일몰로부터 밤의 이 비율 안에 둡니다. 지역 모스크나 단체에 어떤 규칙을 쓰는지 물어보세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夏季夜短时，晨礼可能很早、宵礼可能很晚。所选规则使晨礼和宵礼与日出、日落的间隔不超过夜晚的这一比例。请向当地清真寺或机构询问采用哪种规则。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sa tag-araw, kapag maikli ang gabi, maaaring napakaaga ng Fajr at napakagabi ng Isha. Pinananatili ng napiling panuntunan ang Fajr at Isha sa bahaging ito ng gabi mula sa pagsikat at paglubog ng araw. Tanungin ang lokal na masjid o organisasyon kung aling panuntunan ang sinusunod nila."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ในฤดูร้อนที่กลางคืนสั้น ฟัจญ์รอาจเร็วมากและอิชาอ์อาจดึกมาก กฎที่เลือกจะคงฟัจญ์รและอิชาอ์ไว้ภายในสัดส่วนนี้ของกลางคืนนับจากดวงอาทิตย์ขึ้นและตก โปรดสอบถามมัสยิดหรือองค์กรในท้องถิ่นว่าใช้กฎใด"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En verano, cuando las noches son cortas, el fajr puede caer muy temprano y el isha muy tarde. La regla elegida mantiene el fajr y el isha dentro de esta parte de la noche desde la salida y la puesta del sol. Pregunte a su mezquita u organización local qué regla sigue."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No verão, quando as noites são curtas, o fajr pode cair muito cedo e o isha muito tarde. A regra escolhida mantém o fajr e o isha dentro desta parte da noite a partir do nascer e do pôr do sol. Pergunte à sua mesquita ou organização local qual regra ela segue."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गर्मियों में जब रातें छोटी होती हैं, फ़ज्र बहुत जल्दी और इशा बहुत देर से आ सकती है। चुना गया नियम फ़ज्र और इशा को सूर्योदय और सूर्यास्त से रात के इस भाग के भीतर रखता है। अपनी स्थानीय मस्जिद या संस्था से पूछें कि वे कौन सा नियम अपनाते हैं।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গ্রীষ্মে রাত ছোট হলে ফজর খুব আগে আর এশা খুব দেরিতে আসতে পারে। বেছে নেওয়া নিয়মটি ফজর ও এশাকে সূর্যোদয় ও সূর্যাস্ত থেকে রাতের এই ভাগের মধ্যে রাখে। আপনার স্থানীয় মসজিদ বা প্রতিষ্ঠান কোন নিয়ম মানে তা জেনে নিন।"
+          }
+        }
+      }
+    },
     "prayer.method.names.diyanet": {
       "extractionState": "manual",
       "localizations": {
@@ -527167,6 +527405,720 @@
           "stringUnit": {
             "state": "translated",
             "value": "আসন্ন ইফতারের সময় যোগ করুন"
+          }
+        }
+      }
+    },
+    "prayer.highLat.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüksek enlem kuralı"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High-latitude rule"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regel für hohe Breiten"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüksək enlik qaydası"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قاعدة خطوط العرض العليا"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aturan lintang tinggi"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلند عرض البلد کا اصول"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قاعدهٔ عرض‌های بالا"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Règle des hautes latitudes"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Правило для высоких широт"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高緯度の規則"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고위도 규칙"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高纬度规则"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panuntunan sa mataas na latitude"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กฎสำหรับละติจูดสูง"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regla de latitudes altas"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regra para latitudes altas"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उच्च अक्षांश नियम"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "উচ্চ অক্ষাংশের নিয়ম"
+          }
+        }
+      }
+    },
+    "prayer.highLat.auto": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik (yalnız gerekince gecenin yedide biri)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic (one-seventh of the night only when needed)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisch (ein Siebtel der Nacht nur bei Bedarf)"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avtomatik (yalnız lazım olanda gecənin yeddidə biri)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تلقائي (سُبع الليل عند الحاجة فقط)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatis (sepertujuh malam hanya bila perlu)"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خودکار (ضرورت پر رات کا ساتواں حصہ)"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خودکار (فقط در صورت نیاز یک‌هفتم شب)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatique (un septième de la nuit seulement si nécessaire)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автоматически (седьмая часть ночи только при необходимости)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動（必要なときだけ夜の7分の1）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동 (필요할 때만 밤의 7분의 1)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动（仅在需要时取夜晚的七分之一）"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Awtomatiko (ikapitong bahagi ng gabi kapag kailangan lang)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อัตโนมัติ (หนึ่งในเจ็ดของกลางคืนเมื่อจำเป็นเท่านั้น)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automática (un séptimo de la noche solo si hace falta)"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automática (um sétimo da noite só quando necessário)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्वचालित (ज़रूरत पड़ने पर ही रात का सातवाँ भाग)"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "স্বয়ংক্রিয় (প্রয়োজন হলেই রাতের সাত ভাগের এক ভাগ)"
+          }
+        }
+      }
+    },
+    "prayer.highLat.seventh": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gecenin yedide biri"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One-seventh of the night"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Siebtel der Nacht"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gecənin yeddidə biri"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سُبع الليل"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sepertujuh malam"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رات کا ساتواں حصہ"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یک‌هفتم شب"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un septième de la nuit"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Седьмая часть ночи"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜の7分の1"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "밤의 7분의 1"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜晚的七分之一"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikapitong bahagi ng gabi"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หนึ่งในเจ็ดของกลางคืน"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un séptimo de la noche"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um sétimo da noite"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रात का सातवाँ भाग"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "রাতের সাত ভাগের এক ভাগ"
+          }
+        }
+      }
+    },
+    "prayer.highLat.midnight": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gecenin yarısı"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Middle of the night"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitte der Nacht"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gecənin yarısı"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منتصف الليل"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pertengahan malam"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آدھی رات"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نیمه‌شب"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Milieu de la nuit"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Середина ночи"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜の中間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "밤의 중간"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜晚的一半"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalahati ng gabi"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กึ่งกลางคืน"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitad de la noche"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metade da noite"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आधी रात"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মধ্যরাত"
+          }
+        }
+      }
+    },
+    "prayer.highLat.angle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açıya göre pay"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angle-based portion"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anteil nach Winkel"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bucağa görə pay"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حصة حسب الزاوية"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porsi menurut sudut"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زاویے کے مطابق حصہ"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سهم بر پایهٔ زاویه"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Part selon l'angle"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доля по углу"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "角度に応じた割合"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "각도 기준 비율"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按角度比例"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bahagi ayon sa anggulo"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สัดส่วนตามมุม"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proporción según el ángulo"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proporção pelo ângulo"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोण के अनुसार भाग"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কোণ অনুযায়ী ভাগ"
+          }
+        }
+      }
+    },
+    "prayer.highLat.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazın gece kısaldığında imsak çok erken, yatsı çok geç çıkabilir. Seçilen kural imsakı gün doğumundan, yatsıyı akşamdan bu paydan daha uzağa koymaz. Hangi kuralın uygulandığını yerel caminize ya da kurumunuza sorun."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In summer, when nights are short, fajr can come very early and isha very late. The chosen rule keeps fajr and isha within this portion of the night from sunrise and sunset. Ask your local mosque or organisation which rule it follows."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Sommer, wenn die Nächte kurz sind, kann Fadschr sehr früh und Ischa sehr spät liegen. Die gewählte Regel hält Fadschr und Ischa innerhalb dieses Anteils der Nacht vom Sonnenaufgang bzw. -untergang. Fragen Sie Ihre Moschee oder Organisation, welche Regel sie verwendet."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayda gecə qısalanda imsak çox erkən, işa çox gec düşə bilər. Seçilən qayda imsakı gün çıxandan, işanı axşamdan bu paydan uzağa qoymur. Hansı qaydanın tətbiq edildiyini yerli məscidinizdən soruşun."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في الصيف حين يقصر الليل قد يأتي الفجر مبكرًا جدًا والعشاء متأخرًا جدًا. تُبقي القاعدة المختارة الفجر والعشاء ضمن هذه الحصة من الليل بعد الغروب وقبل الشروق. اسأل مسجدك أو مؤسستك المحلية عن القاعدة التي تتبعها."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di musim panas, saat malam pendek, Subuh bisa sangat awal dan Isya sangat larut. Aturan yang dipilih menjaga Subuh dan Isya dalam porsi malam ini dari terbit dan terbenam. Tanyakan masjid atau lembaga setempat aturan mana yang dipakai."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گرمیوں میں جب راتیں چھوٹی ہوں تو فجر بہت جلد اور عشاء بہت دیر سے آ سکتی ہے۔ منتخب اصول فجر اور عشاء کو طلوع و غروب سے رات کے اس حصے کے اندر رکھتا ہے۔ اپنی مقامی مسجد یا ادارے سے پوچھیں کہ وہ کون سا اصول اپناتے ہیں۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "در تابستان که شب کوتاه است، صبح ممکن است خیلی زود و عشا خیلی دیر باشد. قاعدهٔ انتخابی صبح و عشا را در این سهم از شب نسبت به طلوع و غروب نگه می‌دارد. از مسجد یا نهاد محلی بپرسید کدام قاعده را به کار می‌برد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En été, quand les nuits sont courtes, le fajr peut tomber très tôt et l'icha très tard. La règle choisie garde le fajr et l'icha dans cette part de la nuit à partir du lever et du coucher du soleil. Demandez à votre mosquée ou organisation locale quelle règle elle suit."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Летом, когда ночи короткие, фаджр может наступать очень рано, а иша очень поздно. Выбранное правило удерживает фаджр и иша в этой доле ночи от восхода и заката. Уточните в местной мечети или организации, какое правило там используется."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夏に夜が短いと、ファジュルがとても早く、イシャーがとても遅くなることがあります。選んだ規則は、日の出と日没から夜のこの割合の範囲にファジュルとイシャーを収めます。地元のモスクや団体にどの規則を使っているか確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여름에 밤이 짧으면 파즈르가 매우 이르고 이샤가 매우 늦을 수 있습니다. 선택한 규칙은 파즈르와 이샤를 일출과 일몰로부터 밤의 이 비율 안에 둡니다. 지역 모스크나 단체에 어떤 규칙을 쓰는지 물어보세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夏季夜短时，晨礼可能很早、宵礼可能很晚。所选规则使晨礼和宵礼与日出、日落的间隔不超过夜晚的这一比例。请向当地清真寺或机构询问采用哪种规则。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sa tag-araw, kapag maikli ang gabi, maaaring napakaaga ng Fajr at napakagabi ng Isha. Pinananatili ng napiling panuntunan ang Fajr at Isha sa bahaging ito ng gabi mula sa pagsikat at paglubog ng araw. Tanungin ang lokal na masjid o organisasyon kung aling panuntunan ang sinusunod nila."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ในฤดูร้อนที่กลางคืนสั้น ฟัจญ์รอาจเร็วมากและอิชาอ์อาจดึกมาก กฎที่เลือกจะคงฟัจญ์รและอิชาอ์ไว้ภายในสัดส่วนนี้ของกลางคืนนับจากดวงอาทิตย์ขึ้นและตก โปรดสอบถามมัสยิดหรือองค์กรในท้องถิ่นว่าใช้กฎใด"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En verano, cuando las noches son cortas, el fajr puede caer muy temprano y el isha muy tarde. La regla elegida mantiene el fajr y el isha dentro de esta parte de la noche desde la salida y la puesta del sol. Pregunte a su mezquita u organización local qué regla sigue."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No verão, quando as noites são curtas, o fajr pode cair muito cedo e o isha muito tarde. A regra escolhida mantém o fajr e o isha dentro desta parte da noite a partir do nascer e do pôr do sol. Pergunte à sua mesquita ou organização local qual regra ela segue."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गर्मियों में जब रातें छोटी होती हैं, फ़ज्र बहुत जल्दी और इशा बहुत देर से आ सकती है। चुना गया नियम फ़ज्र और इशा को सूर्योदय और सूर्यास्त से रात के इस भाग के भीतर रखता है। अपनी स्थानीय मस्जिद या संस्था से पूछें कि वे कौन सा नियम अपनाते हैं।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গ্রীষ্মে রাত ছোট হলে ফজর খুব আগে আর এশা খুব দেরিতে আসতে পারে। বেছে নেওয়া নিয়মটি ফজর ও এশাকে সূর্যোদয় ও সূর্যাস্ত থেকে রাতের এই ভাগের মধ্যে রাখে। আপনার স্থানীয় মসজিদ বা প্রতিষ্ঠান কোন নিয়ম মানে তা জেনে নিন।"
           }
         }
       }

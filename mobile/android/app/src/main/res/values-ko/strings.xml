@@ -785,6 +785,8 @@
     <string name="prayer_method_kemenagNote">Kemenag 방식은 저지대 기준입니다. 고지대(해발 약 600m 이상)에서는 Kemenag의 일출과 마그립 시각이 4~5분 다릅니다. 임삭은 예방 차원에서 파즈르 10분 전입니다.</string>
     <string name="prayer_method_rowImsak">임삭</string>
     <string name="prayer_method_rowDuha">두하</string>
+    <string name="prayer_method_highLatLabel">고위도 규칙</string>
+    <string name="prayer_method_highLatNote">여름에 밤이 짧으면 파즈르가 매우 이르고 이샤가 매우 늦을 수 있습니다. 선택한 규칙은 파즈르와 이샤를 일출과 일몰로부터 밤의 이 비율 안에 둡니다. 지역 모스크나 단체에 어떤 규칙을 쓰는지 물어보세요.</string>
     <string name="prayer_method_names_diyanet">디야넷(튀르키예)</string>
     <string name="prayer_method_names_mwl">무슬림 세계 연맹</string>
     <string name="prayer_method_names_isna">북미 이슬람 협회(ISNA)</string>
@@ -4431,5 +4433,11 @@
     <string name="dua_qurancomRef">번역: %1$s (Quran.com)</string>
     <string name="quran_creditQurancom">우르두어, 벵골어, 프랑스어, 러시아어 번역은 Quran.com으로 연결됩니다. 번역은 그 사이트에 있습니다.</string>
     <string name="group_p_iftar">다가오는 이프타르 시간 추가</string>
+    <string name="prayer_highLat_title">고위도 규칙</string>
+    <string name="prayer_highLat_auto">자동 (필요할 때만 밤의 7분의 1)</string>
+    <string name="prayer_highLat_seventh">밤의 7분의 1</string>
+    <string name="prayer_highLat_midnight">밤의 중간</string>
+    <string name="prayer_highLat_angle">각도 기준 비율</string>
+    <string name="prayer_highLat_note">여름에 밤이 짧으면 파즈르가 매우 이르고 이샤가 매우 늦을 수 있습니다. 선택한 규칙은 파즈르와 이샤를 일출과 일몰로부터 밤의 이 비율 안에 둡니다. 지역 모스크나 단체에 어떤 규칙을 쓰는지 물어보세요.</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

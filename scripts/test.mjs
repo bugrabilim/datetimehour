@@ -331,6 +331,12 @@ check(sm.split("<url>").slice(1).every((u) => (/\/namaz-vakitleri\/[a-z-]+\/[a-z
     // Ümmü'l-Kura'da Ramazan'da yatsı akşamdan 120 dk sonra; kullanıcı düzeltmesi yöntemin düzeltmesine eklenir
     const mk = P.methodParams("makkah", false), mkR = P.dayParams(mk, true), rr = P.times(2027, 2, 20, 21.42, 39.83, 3, mkR);
     check(Math.round((rr.isha - rr.maghrib) * 60) === 120 && P.dayParams(mk, false) === mk && P.dayParams(P.PARAMS, true) === P.PARAMS, "Ümmü'l-Kura Ramazan yatsısı");
+    // Yüksek enlem kuralı (26 Aralık 2026): Oslo yaz gündönümünde gece yarısı kuralıyla imsak güneşten, yatsı akşamdan gecenin yarısı kadar uzak
+    { const mw = P.methodParams("mwl", false), hm = P.times(2027, 6, 21, 59.91, 10.75, 2, P.dayParams(mw, false, null, "midnight")), h0 = P.times(2027, 6, 21, 59.91, 10.75, 2, mw);
+      const night = 24 - (hm.maghrib - hm.sunrise);
+      check(Math.abs((hm.sunrise - hm.fajr) - night / 2) < 1e-9 && Math.abs((hm.isha - hm.maghrib) - night / 2) < 1e-9 && P.dayParams(mw, false, null, "x") === mw && h0.fajr !== hm.fajr, "yüksek enlem kuralı");
+      const html = fs.readFileSync(path.join(DIST, "en/prayer-times/index.html"), "utf8");
+      check(html.includes("data-pr-highlat") && html.includes("High-latitude rule"), "namaz sayfasında yüksek enlem seçimi"); }
     const ua = P.dayParams(P.PARAMS, false, { maghrib: 3, fajr: -2 });
     check(ua.adj.maghrib === P.PARAMS.adj.maghrib + 3 && ua.adj.fajr === -2 && P.PARAMS.adj.fajr === 0, "kullanıcı dakika düzeltmesi");
   }

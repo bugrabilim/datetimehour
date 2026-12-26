@@ -68,6 +68,20 @@ class MethodsCrescentTest {
             val t = c.getJSONArray("times")
             Prayer.entries.forEachIndexed { i, prayer -> assertEquals(t.getDouble(i), day[prayer]!!, 1e-6, "${c.getString("method")} ${c.getBoolean("ramadan")} ${prayer.key}") }
         }
+        // Yüksek enlem kuralı (sitedeki dayParams highLat)
+        val hl = file.getJSONArray("highLat").objects()
+        assertTrue(hl.size >= 40)
+        for (c in hl) {
+            val rule = c.getString("rule")
+            val p = PrayerTimes.Parameters.method(c.getString("method"), false).forDay(false, null, rule.ifEmpty { null })
+            val d = c.getJSONArray("date")
+            val day = PrayerTimes.times(d.getInt(0), d.getInt(1), d.getInt(2), c.getDouble("lat"), c.getDouble("lon"), c.getDouble("tz"), p)
+            val t = c.getJSONArray("times")
+            Prayer.entries.forEachIndexed { i, prayer ->
+                val msg = "${c.getString("method")} $rule ${c.getDouble("lat")} $d ${prayer.key}"
+                if (t.isNull(i)) assertEquals(null, day[prayer], msg) else assertEquals(t.getDouble(i), day[prayer]!!, 1e-6, msg)
+            }
+        }
     }
 
     /** Hilal görünürlüğü (Yallop): sitedeki crescent ile aynı gün batımı, Ay batımı (±1 sn), q ve sınıf */

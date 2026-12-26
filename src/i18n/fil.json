@@ -1983,7 +1983,15 @@
       "region": "ayon sa inyong rehiyon",
       "kemenagNote": "Para sa mabababang lugar ang paraang Kemenag: sa kabundukan (higit sa mga 600 m), iba nang 4–5 minuto ang inilalathalang pagsikat ng araw at maghrib ng Kemenag. Ang imsak ay 10 minuto bago ang fajr bilang pag-iingat.",
       "rowImsak": "Imsak",
-      "rowDuha": "Duha"
+      "rowDuha": "Duha",
+      "highLatLabel": "Panuntunan sa mataas na latitude",
+      "highLat": {
+        "auto": "Awtomatiko (ikapitong bahagi ng gabi kapag kailangan lang)",
+        "seventh": "Ikapitong bahagi ng gabi",
+        "midnight": "Kalahati ng gabi",
+        "angle": "Bahagi ayon sa anggulo"
+      },
+      "highLatNote": "Sa tag-araw, kapag maikli ang gabi, maaaring napakaaga ng Fajr at napakagabi ng Isha. Pinananatili ng napiling panuntunan ang Fajr at Isha sa bahaging ito ng gabi mula sa pagsikat at paglubog ng araw. Tanungin ang lokal na masjid o organisasyon kung aling panuntunan ang sinusunod nila."
     },
     "ezani": "Oras na ezani (alaturka): {t}",
     "ezaniNote": "Sa oras na ezani (alaturka), 12:00 ang oras ng dasal sa paglubog ng araw at doon nagsisimula ang bilang."

@@ -785,6 +785,8 @@
     <string name="prayer_method_kemenagNote">কেমেনাগ পদ্ধতি নিচু এলাকার জন্য: উঁচু এলাকায় (প্রায় 600 মিটারের ওপরে) কেমেনাগ সূর্যোদয় ও মাগরিবের সময় 4–5 মিনিট আলাদা প্রকাশ করে। সতর্কতা হিসেবে ইমসাক ফজরের 10 মিনিট আগে।</string>
     <string name="prayer_method_rowImsak">ইমসাক</string>
     <string name="prayer_method_rowDuha">চাশত (দুহা)</string>
+    <string name="prayer_method_highLatLabel">উচ্চ অক্ষাংশের নিয়ম</string>
+    <string name="prayer_method_highLatNote">গ্রীষ্মে রাত ছোট হলে ফজর খুব আগে আর এশা খুব দেরিতে আসতে পারে। বেছে নেওয়া নিয়মটি ফজর ও এশাকে সূর্যোদয় ও সূর্যাস্ত থেকে রাতের এই ভাগের মধ্যে রাখে। আপনার স্থানীয় মসজিদ বা প্রতিষ্ঠান কোন নিয়ম মানে তা জেনে নিন।</string>
     <string name="prayer_method_names_diyanet">দিয়ানেত (তুরস্ক)</string>
     <string name="prayer_method_names_mwl">মুসলিম ওয়ার্ল্ড লীগ</string>
     <string name="prayer_method_names_isna">ইসলামিক সোসাইটি অব নর্থ আমেরিকা (ISNA)</string>
@@ -4431,5 +4433,11 @@
     <string name="dua_qurancomRef">অনুবাদ: %1$s (Quran.com)</string>
     <string name="quran_creditQurancom">উর্দু, বাংলা, ফরাসি ও রুশ অনুবাদের জন্য Quran.com-এর লিংক দেওয়া হয়; অনুবাদ সেই সাইটে আছে।</string>
     <string name="group_p_iftar">আসন্ন ইফতারের সময় যোগ করুন</string>
+    <string name="prayer_highLat_title">উচ্চ অক্ষাংশের নিয়ম</string>
+    <string name="prayer_highLat_auto">স্বয়ংক্রিয় (প্রয়োজন হলেই রাতের সাত ভাগের এক ভাগ)</string>
+    <string name="prayer_highLat_seventh">রাতের সাত ভাগের এক ভাগ</string>
+    <string name="prayer_highLat_midnight">মধ্যরাত</string>
+    <string name="prayer_highLat_angle">কোণ অনুযায়ী ভাগ</string>
+    <string name="prayer_highLat_note">গ্রীষ্মে রাত ছোট হলে ফজর খুব আগে আর এশা খুব দেরিতে আসতে পারে। বেছে নেওয়া নিয়মটি ফজর ও এশাকে সূর্যোদয় ও সূর্যাস্ত থেকে রাতের এই ভাগের মধ্যে রাখে। আপনার স্থানীয় মসজিদ বা প্রতিষ্ঠান কোন নিয়ম মানে তা জেনে নিন।</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

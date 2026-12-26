@@ -82,6 +82,8 @@
     <string name="prayer_method_kemenagNote">El método Kemenag es para lugares bajos: en zonas altas (por encima de unos 600 m), Kemenag publica la salida del sol y el magrib con 4–5 minutos de diferencia. El imsak es 10 minutos antes del fayr, por precaución.</string>
     <string name="prayer_method_rowImsak">Imsak</string>
     <string name="prayer_method_rowDuha">Duha</string>
+    <string name="prayer_method_highLatLabel">Regla de latitudes altas</string>
+    <string name="prayer_method_highLatNote">En verano, cuando las noches son cortas, el fajr puede caer muy temprano y el isha muy tarde. La regla elegida mantiene el fajr y el isha dentro de esta parte de la noche desde la salida y la puesta del sol. Pregunte a su mezquita u organización local qué regla sigue.</string>
     <string name="prayer_method_names_diyanet">Diyanet (Turquía)</string>
     <string name="prayer_method_names_mwl">Liga Mundial Musulmana</string>
     <string name="prayer_method_names_isna">Sociedad Islámica de Norteamérica (ISNA)</string>
@@ -187,5 +189,11 @@
     <string name="prayer_adjust_min">%1$s min</string>
     <string name="prayer_asrShafi">Asr (shafií)</string>
     <string name="prayer_asrHanafiAlt">Asr (hanafí)</string>
+    <string name="prayer_highLat_title">Regla de latitudes altas</string>
+    <string name="prayer_highLat_auto">Automática (un séptimo de la noche solo si hace falta)</string>
+    <string name="prayer_highLat_seventh">Un séptimo de la noche</string>
+    <string name="prayer_highLat_midnight">Mitad de la noche</string>
+    <string name="prayer_highLat_angle">Proporción según el ángulo</string>
+    <string name="prayer_highLat_note">En verano, cuando las noches son cortas, el fajr puede caer muy temprano y el isha muy tarde. La regla elegida mantiene el fajr y el isha dentro de esta parte de la noche desde la salida y la puesta del sol. Pregunte a su mezquita u organización local qué regla sigue.</string>
     <string name="app_name">Hora y Fecha</string>
 </resources>

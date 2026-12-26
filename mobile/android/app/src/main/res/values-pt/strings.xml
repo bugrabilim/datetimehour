@@ -785,6 +785,8 @@
     <string name="prayer_method_kemenagNote">O método Kemenag vale para lugares baixos: em áreas altas (acima de cerca de 600 m), o Kemenag publica o nascer do sol e o maghrib com 4–5 minutos de diferença. O imsak é 10 minutos antes do fajr, por precaução.</string>
     <string name="prayer_method_rowImsak">Imsak</string>
     <string name="prayer_method_rowDuha">Duha</string>
+    <string name="prayer_method_highLatLabel">Regra para latitudes altas</string>
+    <string name="prayer_method_highLatNote">No verão, quando as noites são curtas, o fajr pode cair muito cedo e o isha muito tarde. A regra escolhida mantém o fajr e o isha dentro desta parte da noite a partir do nascer e do pôr do sol. Pergunte à sua mesquita ou organização local qual regra ela segue.</string>
     <string name="prayer_method_names_diyanet">Diyanet (Turquia)</string>
     <string name="prayer_method_names_mwl">Liga Mundial Muçulmana</string>
     <string name="prayer_method_names_isna">Sociedade Islâmica da América do Norte (ISNA)</string>
@@ -4431,5 +4433,11 @@
     <string name="dua_qurancomRef">Tradução: %1$s (Quran.com)</string>
     <string name="quran_creditQurancom">Para as traduções em urdu, bengali, francês e russo, o app leva ao Quran.com; as traduções estão nesse site.</string>
     <string name="group_p_iftar">Adicionar os próximos horários do iftar</string>
+    <string name="prayer_highLat_title">Regra para latitudes altas</string>
+    <string name="prayer_highLat_auto">Automática (um sétimo da noite só quando necessário)</string>
+    <string name="prayer_highLat_seventh">Um sétimo da noite</string>
+    <string name="prayer_highLat_midnight">Metade da noite</string>
+    <string name="prayer_highLat_angle">Proporção pelo ângulo</string>
+    <string name="prayer_highLat_note">No verão, quando as noites são curtas, o fajr pode cair muito cedo e o isha muito tarde. A regra escolhida mantém o fajr e o isha dentro desta parte da noite a partir do nascer e do pôr do sol. Pergunte à sua mesquita ou organização local qual regra ela segue.</string>
     <string name="app_name">Hora e Data</string>
 </resources>

@@ -1917,7 +1917,15 @@
       "region": "bölgənizə görə",
       "kemenagNote": "Kemenag üsulu alçaq yerlər üçündür: yaylada (təxminən 600 metrdən yuxarı) Kemenag gün çıxanı və axşam vaxtını 4–5 dəqiqə fərqli dərc edir. İhtiyat imsakı sübhdən 10 dəqiqə əvvəldir.",
       "rowImsak": "İhtiyat imsakı",
-      "rowDuha": "Çaşt (duha)"
+      "rowDuha": "Çaşt (duha)",
+      "highLatLabel": "Yüksək enlik qaydası",
+      "highLat": {
+        "auto": "Avtomatik (yalnız lazım olanda gecənin yeddidə biri)",
+        "seventh": "Gecənin yeddidə biri",
+        "midnight": "Gecənin yarısı",
+        "angle": "Bucağa görə pay"
+      },
+      "highLatNote": "Yayda gecə qısalanda imsak çox erkən, işa çox gec düşə bilər. Seçilən qayda imsakı gün çıxandan, işanı axşamdan bu paydan uzağa qoymur. Hansı qaydanın tətbiq edildiyini yerli məscidinizdən soruşun."
     },
     "ezani": "Əzani saat: {t}",
     "ezaniNote": "Əzani (alaturka) saatda axşam vaxtı 12:00 sayılır; saat oradan hesablanır."

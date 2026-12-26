@@ -82,6 +82,8 @@
     <string name="prayer_method_kemenagNote">Kemenag üsulu alçaq yerlər üçündür: yaylada (təxminən 600 metrdən yuxarı) Kemenag gün çıxanı və axşam vaxtını 4–5 dəqiqə fərqli dərc edir. İhtiyat imsakı sübhdən 10 dəqiqə əvvəldir.</string>
     <string name="prayer_method_rowImsak">İhtiyat imsakı</string>
     <string name="prayer_method_rowDuha">Çaşt (duha)</string>
+    <string name="prayer_method_highLatLabel">Yüksək enlik qaydası</string>
+    <string name="prayer_method_highLatNote">Yayda gecə qısalanda imsak çox erkən, işa çox gec düşə bilər. Seçilən qayda imsakı gün çıxandan, işanı axşamdan bu paydan uzağa qoymur. Hansı qaydanın tətbiq edildiyini yerli məscidinizdən soruşun.</string>
     <string name="prayer_method_names_diyanet">Diyanət (Türkiyə)</string>
     <string name="prayer_method_names_mwl">Müsəlman Dünya Liqası</string>
     <string name="prayer_method_names_isna">Şimali Amerika İslam Cəmiyyəti (ISNA)</string>
@@ -187,5 +189,11 @@
     <string name="prayer_adjust_min">%1$s dəq</string>
     <string name="prayer_asrShafi">İkindi (Şafii)</string>
     <string name="prayer_asrHanafiAlt">İkindi (Hənəfi)</string>
+    <string name="prayer_highLat_title">Yüksək enlik qaydası</string>
+    <string name="prayer_highLat_auto">Avtomatik (yalnız lazım olanda gecənin yeddidə biri)</string>
+    <string name="prayer_highLat_seventh">Gecənin yeddidə biri</string>
+    <string name="prayer_highLat_midnight">Gecənin yarısı</string>
+    <string name="prayer_highLat_angle">Bucağa görə pay</string>
+    <string name="prayer_highLat_note">Yayda gecə qısalanda imsak çox erkən, işa çox gec düşə bilər. Seçilən qayda imsakı gün çıxandan, işanı axşamdan bu paydan uzağa qoymur. Hansı qaydanın tətbiq edildiyini yerli məscidinizdən soruşun.</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

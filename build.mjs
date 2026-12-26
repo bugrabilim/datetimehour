@@ -2135,6 +2135,9 @@ function prayerBody(lang, prov, extra = "") {
           <select id="pr-method" data-pr-method>${Object.keys(s.method.names).map((k) => `<option value="${k}">${esc(s.method.names[k])}</option>`).join("")}</select>
           <label class="field-label" for="pr-asr">${esc(s.method.asrLabel)}</label>
           <select id="pr-asr" data-pr-asr><option value="0">${esc(s.method.asrStd)}</option><option value="1">${esc(s.method.asrHanafi)}</option></select>
+          <div data-pr-highlat-box hidden><label class="field-label" for="pr-highlat">${esc(s.method.highLatLabel)}</label>
+          <select id="pr-highlat" data-pr-highlat>${["", "seventh", "midnight", "angle"].map((k) => `<option value="${k}">${esc(s.method.highLat[k || "auto"])}</option>`).join("")}</select>
+          <p class="meta">${esc(s.method.highLatNote)}</p></div>
           <p class="meta">${esc(s.method.note)}</p>
         </details>
       </div>

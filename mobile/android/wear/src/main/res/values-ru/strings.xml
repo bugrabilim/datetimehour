@@ -82,6 +82,8 @@
     <string name="prayer_method_kemenagNote">Метод Kemenag рассчитан на низменности: в высокогорье (выше примерно 600 м) Kemenag публикует восход и магриб с разницей в 4–5 минут. Имсак — за 10 минут до фаджра, для предосторожности.</string>
     <string name="prayer_method_rowImsak">Имсак</string>
     <string name="prayer_method_rowDuha">Духа</string>
+    <string name="prayer_method_highLatLabel">Правило для высоких широт</string>
+    <string name="prayer_method_highLatNote">Летом, когда ночи короткие, фаджр может наступать очень рано, а иша очень поздно. Выбранное правило удерживает фаджр и иша в этой доле ночи от восхода и заката. Уточните в местной мечети или организации, какое правило там используется.</string>
     <string name="prayer_method_names_diyanet">Diyanet (Турция)</string>
     <string name="prayer_method_names_mwl">Всемирная исламская лига</string>
     <string name="prayer_method_names_isna">Исламское общество Северной Америки (ISNA)</string>
@@ -187,5 +189,11 @@
     <string name="prayer_adjust_min">%1$s мин</string>
     <string name="prayer_asrShafi">Аср (шафиитский)</string>
     <string name="prayer_asrHanafiAlt">Аср (ханафитский)</string>
+    <string name="prayer_highLat_title">Правило для высоких широт</string>
+    <string name="prayer_highLat_auto">Автоматически (седьмая часть ночи только при необходимости)</string>
+    <string name="prayer_highLat_seventh">Седьмая часть ночи</string>
+    <string name="prayer_highLat_midnight">Середина ночи</string>
+    <string name="prayer_highLat_angle">Доля по углу</string>
+    <string name="prayer_highLat_note">Летом, когда ночи короткие, фаджр может наступать очень рано, а иша очень поздно. Выбранное правило удерживает фаджр и иша в этой доле ночи от восхода и заката. Уточните в местной мечети или организации, какое правило там используется.</string>
     <string name="app_name">Время и дата</string>
 </resources>

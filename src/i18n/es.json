@@ -1997,7 +1997,15 @@
       "region": "según su región",
       "kemenagNote": "El método Kemenag es para lugares bajos: en zonas altas (por encima de unos 600 m), Kemenag publica la salida del sol y el magrib con 4–5 minutos de diferencia. El imsak es 10 minutos antes del fayr, por precaución.",
       "rowImsak": "Imsak",
-      "rowDuha": "Duha"
+      "rowDuha": "Duha",
+      "highLatLabel": "Regla de latitudes altas",
+      "highLat": {
+        "auto": "Automática (un séptimo de la noche solo si hace falta)",
+        "seventh": "Un séptimo de la noche",
+        "midnight": "Mitad de la noche",
+        "angle": "Proporción según el ángulo"
+      },
+      "highLatNote": "En verano, cuando las noches son cortas, el fajr puede caer muy temprano y el isha muy tarde. La regla elegida mantiene el fajr y el isha dentro de esta parte de la noche desde la salida y la puesta del sol. Pregunte a su mezquita u organización local qué regla sigue."
     },
     "ezani": "Hora ezani (a la turca): {t}",
     "ezaniNote": "En la hora ezani (a la turca), la oración del atardecer (puesta del sol) es a las 12:00 y las horas se cuentan desde ahí."

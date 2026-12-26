@@ -785,6 +785,8 @@
     <string name="prayer_method_kemenagNote">The Kemenag method is for low-lying places: in highlands (above about 600 m) Kemenag publishes sunrise and maghrib 4–5 minutes differently. Imsak is 10 minutes before fajr as a precaution.</string>
     <string name="prayer_method_rowImsak">Imsak</string>
     <string name="prayer_method_rowDuha">Duha</string>
+    <string name="prayer_method_highLatLabel">High-latitude rule</string>
+    <string name="prayer_method_highLatNote">In summer, when nights are short, fajr can come very early and isha very late. The chosen rule keeps fajr and isha within this portion of the night from sunrise and sunset. Ask your local mosque or organisation which rule it follows.</string>
     <string name="prayer_method_names_diyanet">Diyanet (Türkiye)</string>
     <string name="prayer_method_names_mwl">Muslim World League</string>
     <string name="prayer_method_names_isna">Islamic Society of North America (ISNA)</string>
@@ -4431,5 +4433,11 @@
     <string name="dua_qurancomRef">Translation: %1$s (Quran.com)</string>
     <string name="quran_creditQurancom">For Urdu, Bengali, French and Russian translations the app links to Quran.com; the translations are on that site.</string>
     <string name="group_p_iftar">Add the coming iftar times</string>
+    <string name="prayer_highLat_title">High-latitude rule</string>
+    <string name="prayer_highLat_auto">Automatic (one-seventh of the night only when needed)</string>
+    <string name="prayer_highLat_seventh">One-seventh of the night</string>
+    <string name="prayer_highLat_midnight">Middle of the night</string>
+    <string name="prayer_highLat_angle">Angle-based portion</string>
+    <string name="prayer_highLat_note">In summer, when nights are short, fajr can come very early and isha very late. The chosen rule keeps fajr and isha within this portion of the night from sunrise and sunset. Ask your local mosque or organisation which rule it follows.</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

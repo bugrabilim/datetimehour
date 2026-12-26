@@ -100,6 +100,17 @@ const dayParamCases = [
   return { ...c, times: keys.map((k) => num(r[k])) };
 });
 
+/* Yüksek enlem kuralı (P.dayParams highLat): Oslo, Reykjavik ve Londra, Haziran ve Aralık, ham saatler */
+const highLatCases = [];
+for (const [lat, lon, tz, m] of [[59.91, 10.75, 2, "mwl"], [64.15, -21.94, 0, "isna"], [51.51, -0.13, 1, "makkah"], [59.91, 10.75, 1, "diyanet"]]) {
+  for (const [y, mo, d] of [[2027, 6, 21], [2027, 12, 21], [2027, 3, 20]]) {
+    for (const rule of ["", "seventh", "midnight", "angle"]) {
+      const r = P.times(y, mo, d, lat, lon, tz, P.dayParams(P.methodParams(m, false), false, null, rule));
+      highLatCases.push({ method: m, rule, lat, lon, tz, date: [y, mo, d], times: KEYS.map((k) => num(r[k])) });
+    }
+  }
+}
+
 /* Kıble: yön (derece) ve uzaklık (km) her yer için; kıble saati (yerel ondalık saat) dört tarihte */
 const qiblaCases = [];
 for (const pl of places) {
@@ -202,7 +213,8 @@ const files = {
   "keys": ${JSON.stringify(KEM_KEYS)},
   "cases": ${lines(kemenagCases)},
   "region": ${lines(regionCases)},
-  "dayParams": ${lines(dayParamCases)}
+  "dayParams": ${lines(dayParamCases)},
+  "highLat": ${lines(highLatCases)}
 }
 `,
   "qibla.json": `{

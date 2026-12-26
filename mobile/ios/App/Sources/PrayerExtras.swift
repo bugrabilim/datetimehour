@@ -41,6 +41,22 @@ enum PrayerAdjust {
     }
 }
 
+/// Yüksek enlem kuralı (26 Aralık 2026, Ramazan rakip analizi #15): "" otomatik, seventh, midnight, angle (sitedeki HIGH_LAT)
+enum PrayerHighLat {
+    static let key = "prayer.highLat"
+    static let options = [""] + PrayerTimes.highLatRules
+    static func value(_ d: UserDefaults = .standard) -> String {
+        let v = d.string(forKey: key) ?? ""
+        return PrayerTimes.highLatRules.contains(v) ? v : ""
+    }
+    static func set(_ v: String) {
+        if v.isEmpty { UserDefaults.standard.removeObject(forKey: key) } else { UserDefaults.standard.set(v, forKey: key) }
+        PrayerMethod.publish()
+    }
+    /// Ayar yalnız 48° kuzeyde ya da güneyde ya da kural seçilmişse görünür
+    static func relevant(_ p: AppPlace) -> Bool { !value().isEmpty || abs(p.lat) >= 48 }
+}
+
 enum PrayerMethod {
     static let methodKey = "prayer.method"
     static let hanafiKey = "prayer.hanafi"
@@ -57,7 +73,8 @@ enum PrayerMethod {
     }
     /// Yöntem, ikindi ve kullanıcının dakika düzeltmesi; Ramazan yatsısı günlük (`AppPlace.schedule`)
     static func parameters(for p: AppPlace) -> PrayerTimes.Parameters {
-        PrayerTimes.Parameters.method(id(for: p), hanafi: hanafi(for: p)).forDay(ramadan: false, user: PrayerAdjust.adjustments())
+        PrayerTimes.Parameters.method(id(for: p), hanafi: hanafi(for: p))
+            .forDay(ramadan: false, user: PrayerAdjust.adjustments(), highLat: PrayerHighLat.value().isEmpty ? nil : PrayerHighLat.value())
     }
     /// Yöntem bölgeden mi geldi (Diyanet dışı bir varsayılan)
     static func fromRegion(_ p: AppPlace) -> Bool {
@@ -91,6 +108,8 @@ enum PrayerMethod {
         }
         if let a = UserDefaults.standard.string(forKey: PrayerAdjust.key) { g.set(a, forKey: PrayerAdjust.key) }
         else { g.removeObject(forKey: PrayerAdjust.key) }
+        let hl = PrayerHighLat.value()
+        if hl.isEmpty { g.removeObject(forKey: PrayerHighLat.key) } else { g.set(hl, forKey: PrayerHighLat.key) }
         g.set(AppLocale.code, forKey: "app.lang")
     }
 }
@@ -102,6 +121,7 @@ struct PrayerMethodView: View {
     @State private var regional = PrayerMethod.fromRegion(AppPlace.stored())
     @State private var hijriCal = Hijri.setting
     @State private var hijriOffset = Hijri.offset
+    @State private var highLat = PrayerHighLat.value()
 
     var body: some View {
         Form {
@@ -125,6 +145,17 @@ struct PrayerMethodView: View {
                     if method == "kemenag" { Text(L("prayer.method.kemenagNote")) }
                     Text(L("prayer.method.appNote"))
                 }
+            }
+            // Yüksek enlem kuralı (26 Aralık 2026, Ramazan rakip analizi #15): yalnız 48°'nin ötesinde
+            if PrayerHighLat.relevant(place) {
+                Section {
+                    Picker(L("prayer.highLat.title"), selection: $highLat) {
+                        ForEach(PrayerHighLat.options, id: \.self) { Text(L("prayer.highLat." + ($0.isEmpty ? "auto" : $0))).tag($0) }
+                    }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
+                    .onChange(of: highLat) { _, v in PrayerHighLat.set(v); refresh() }
+                } header: { Text(L("prayer.highLat.title")) } footer: { Text(L("prayer.highLat.note")) }
             }
             // Dakika düzeltmesi (26 Aralık 2026, Ramazan rakip analizi #3)
             PrayerAdjustSection { refresh() }

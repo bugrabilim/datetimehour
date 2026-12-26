@@ -785,6 +785,8 @@
     <string name="prayer_method_kemenagNote">Die Kemenag-Methode gilt für tief gelegene Orte: im Hochland (über etwa 600 m) veröffentlicht Kemenag Sonnenaufgang und Maghrib um 4–5 Minuten anders. Imsak liegt zur Vorsicht 10 Minuten vor Fadschr.</string>
     <string name="prayer_method_rowImsak">Imsak</string>
     <string name="prayer_method_rowDuha">Duha</string>
+    <string name="prayer_method_highLatLabel">Regel für hohe Breiten</string>
+    <string name="prayer_method_highLatNote">Im Sommer, wenn die Nächte kurz sind, kann Fadschr sehr früh und Ischa sehr spät liegen. Die gewählte Regel hält Fadschr und Ischa innerhalb dieses Anteils der Nacht vom Sonnenaufgang bzw. -untergang. Fragen Sie Ihre Moschee oder Organisation, welche Regel sie verwendet.</string>
     <string name="prayer_method_names_diyanet">Diyanet (Türkei)</string>
     <string name="prayer_method_names_mwl">Islamische Weltliga</string>
     <string name="prayer_method_names_isna">Islamic Society of North America (ISNA)</string>
@@ -4431,5 +4433,11 @@
     <string name="dua_qurancomRef">Übersetzung: %1$s (Quran.com)</string>
     <string name="quran_creditQurancom">Für Übersetzungen ins Urdu, Bengalische, Französische und Russische verlinkt die App auf Quran.com; die Übersetzungen stehen dort.</string>
     <string name="group_p_iftar">Kommende Iftar-Zeiten hinzufügen</string>
+    <string name="prayer_highLat_title">Regel für hohe Breiten</string>
+    <string name="prayer_highLat_auto">Automatisch (ein Siebtel der Nacht nur bei Bedarf)</string>
+    <string name="prayer_highLat_seventh">Ein Siebtel der Nacht</string>
+    <string name="prayer_highLat_midnight">Mitte der Nacht</string>
+    <string name="prayer_highLat_angle">Anteil nach Winkel</string>
+    <string name="prayer_highLat_note">Im Sommer, wenn die Nächte kurz sind, kann Fadschr sehr früh und Ischa sehr spät liegen. Die gewählte Regel hält Fadschr und Ischa innerhalb dieses Anteils der Nacht vom Sonnenaufgang bzw. -untergang. Fragen Sie Ihre Moschee oder Organisation, welche Regel sie verwendet.</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

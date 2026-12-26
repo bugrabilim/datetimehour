@@ -82,6 +82,8 @@
     <string name="prayer_method_kemenagNote">La méthode Kemenag vaut pour les lieux de faible altitude : en altitude (au-dessus d’environ 600 m), Kemenag publie le lever du soleil et le maghrib avec 4 à 5 minutes d’écart. L’imsak est 10 minutes avant le fajr, par précaution.</string>
     <string name="prayer_method_rowImsak">Imsak</string>
     <string name="prayer_method_rowDuha">Duha</string>
+    <string name="prayer_method_highLatLabel">Règle des hautes latitudes</string>
+    <string name="prayer_method_highLatNote">En été, quand les nuits sont courtes, le fajr peut tomber très tôt et l\'icha très tard. La règle choisie garde le fajr et l\'icha dans cette part de la nuit à partir du lever et du coucher du soleil. Demandez à votre mosquée ou organisation locale quelle règle elle suit.</string>
     <string name="prayer_method_names_diyanet">Diyanet (Turquie)</string>
     <string name="prayer_method_names_mwl">Ligue islamique mondiale</string>
     <string name="prayer_method_names_isna">Islamic Society of North America (ISNA)</string>
@@ -187,5 +189,11 @@
     <string name="prayer_adjust_min">%1$s min</string>
     <string name="prayer_asrShafi">Asr (chaféite)</string>
     <string name="prayer_asrHanafiAlt">Asr (hanafite)</string>
+    <string name="prayer_highLat_title">Règle des hautes latitudes</string>
+    <string name="prayer_highLat_auto">Automatique (un septième de la nuit seulement si nécessaire)</string>
+    <string name="prayer_highLat_seventh">Un septième de la nuit</string>
+    <string name="prayer_highLat_midnight">Milieu de la nuit</string>
+    <string name="prayer_highLat_angle">Part selon l\'angle</string>
+    <string name="prayer_highLat_note">En été, quand les nuits sont courtes, le fajr peut tomber très tôt et l\'icha très tard. La règle choisie garde le fajr et l\'icha dans cette part de la nuit à partir du lever et du coucher du soleil. Demandez à votre mosquée ou organisation locale quelle règle elle suit.</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

@@ -90,18 +90,22 @@ object PrayerTimes {
         val duhaMinutes: Double = 0.0,
         /** Ramazan'da yatsı akşamdan bu kadar dakika sonra (0 = değişmez; Ümmü'l-Kura 120) */
         val ramadanIshaMinutes: Double = 0.0,
+        /** Yüksek enlem kuralı ("" = yalnız açı oluşmazsa gecenin yedide biri; seventh, midnight, angle) */
+        val highLat: String = "",
     ) {
         /**
          * Güne özel parametre (sitedeki `dayParams`; 26 Aralık 2026): Ramazan'da [ramadanIshaMinutes], kullanıcının dakika
          * düzeltmesi yöntemin düzeltmesine eklenir.
          */
-        fun forDay(ramadan: Boolean, user: Adjustments? = null): Parameters {
+        fun forDay(ramadan: Boolean, user: Adjustments? = null, highLat: String? = null): Parameters {
             val useR = ramadan && ramadanIshaMinutes != 0.0
             val useU = user != null && !user.isZero
-            if (!useR && !useU) return this
+            val useL = highLat != null && highLat in HIGH_LAT
+            if (!useR && !useU && !useL) return this
             return copy(
                 ishaMinutes = if (useR) ramadanIshaMinutes else ishaMinutes,
                 adjustments = if (useU) adjustments + user!! else adjustments,
+                highLat = if (useL) highLat!! else this.highLat,
             )
         }
         companion object {
@@ -129,6 +133,9 @@ object PrayerTimes {
         val imsakMinutes: Double = 0.0, val duhaAltitude: Double = 0.0, val duhaMinutes: Double = 0.0,
         val ramadanIshaMinutes: Double = 0.0,
     )
+
+    /** Yüksek enlem kuralları (sitedeki HIGH_LAT) */
+    val HIGH_LAT = listOf("seventh", "midnight", "angle")
 
     val METHOD_IDS = listOf("diyanet", "mwl", "isna", "egypt", "makkah", "karachi", "tehran", "jafari", "gulf", "kuwait", "qatar", "singapore", "kemenag", "france", "russia")
     val METHODS: Map<String, Method> = mapOf(
@@ -199,11 +206,21 @@ object PrayerTimes {
         val off = utcOffset - lon / 15
         fajr += off; sunrise += off; dhuhr += off; asr += off; maghrib += off; isha += off
 
-        // Yüksek enlemlerde (beyaz geceler) imsak/yatsı açısı hiç oluşmuyorsa: gecenin yedide biri kuralı
+        // Yüksek enlemlerde imsak/yatsı açısı hiç oluşmuyorsa gecenin yedide biri; kullanıcı kural seçtiyse (sitedeki
+        // P.highLat) imsak güneşten, yatsı akşamdan gecenin şu payından uzak düşemez: seventh 1/7, midnight 1/2, angle açı/60.
         if (!sunrise.isNaN() && !maghrib.isNaN()) {
             val night = 24 - (maghrib - sunrise)
-            if (fajr.isNaN()) fajr = sunrise - night / 7
-            if (isha.isNaN()) isha = maghrib + night / 7
+            val rule = p.highLat
+            if (rule.isEmpty()) {
+                if (fajr.isNaN()) fajr = sunrise - night / 7
+                if (isha.isNaN()) isha = maghrib + night / 7
+            } else {
+                fun part(angle: Double) = when (rule) { "midnight" -> 0.5; "angle" -> angle / 60; else -> 1.0 / 7 }
+                val pf = night * part(p.fajrAngle)
+                val pi = night * part(p.ishaAngle)
+                if (fajr.isNaN() || sunrise - fajr > pf) fajr = sunrise - pf
+                if (isha.isNaN() || isha - maghrib > pi) isha = maghrib + pi
+            }
         }
         // Yatsı akşamdan sabit dakika sonra (Ümmü'l-Kura, Körfez, Katar)
         if (p.ishaMinutes != 0.0) isha = maghrib + p.ishaMinutes / 60

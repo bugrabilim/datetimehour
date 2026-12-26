@@ -785,6 +785,8 @@
     <string name="prayer_method_kemenagNote">کیمیناگ کا طریقہ نشیبی علاقوں کے لیے ہے: پہاڑی علاقوں میں (تقریباً 600 میٹر سے اوپر) کیمیناگ طلوع اور مغرب کے اوقات 4–5 منٹ مختلف شائع کرتا ہے۔ احتیاطاً امساک فجر سے 10 منٹ پہلے ہے۔</string>
     <string name="prayer_method_rowImsak">امساک</string>
     <string name="prayer_method_rowDuha">چاشت</string>
+    <string name="prayer_method_highLatLabel">بلند عرض البلد کا اصول</string>
+    <string name="prayer_method_highLatNote">گرمیوں میں جب راتیں چھوٹی ہوں تو فجر بہت جلد اور عشاء بہت دیر سے آ سکتی ہے۔ منتخب اصول فجر اور عشاء کو طلوع و غروب سے رات کے اس حصے کے اندر رکھتا ہے۔ اپنی مقامی مسجد یا ادارے سے پوچھیں کہ وہ کون سا اصول اپناتے ہیں۔</string>
     <string name="prayer_method_names_diyanet">دیانت (ترکی)</string>
     <string name="prayer_method_names_mwl">رابطہ عالمِ اسلامی</string>
     <string name="prayer_method_names_isna">اسلامک سوسائٹی آف نارتھ امریکہ (ISNA)</string>
@@ -4431,5 +4433,11 @@
     <string name="dua_qurancomRef">ترجمہ: %1$s (Quran.com)</string>
     <string name="quran_creditQurancom">اردو، بنگالی، فرانسیسی اور روسی ترجمے کے لیے Quran.com کا لنک دیا جاتا ہے؛ ترجمے اسی سائٹ پر ہیں۔</string>
     <string name="group_p_iftar">آنے والے افطار کے اوقات شامل کریں</string>
+    <string name="prayer_highLat_title">بلند عرض البلد کا اصول</string>
+    <string name="prayer_highLat_auto">خودکار (ضرورت پر رات کا ساتواں حصہ)</string>
+    <string name="prayer_highLat_seventh">رات کا ساتواں حصہ</string>
+    <string name="prayer_highLat_midnight">آدھی رات</string>
+    <string name="prayer_highLat_angle">زاویے کے مطابق حصہ</string>
+    <string name="prayer_highLat_note">گرمیوں میں جب راتیں چھوٹی ہوں تو فجر بہت جلد اور عشاء بہت دیر سے آ سکتی ہے۔ منتخب اصول فجر اور عشاء کو طلوع و غروب سے رات کے اس حصے کے اندر رکھتا ہے۔ اپنی مقامی مسجد یا ادارے سے پوچھیں کہ وہ کون سا اصول اپناتے ہیں۔</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

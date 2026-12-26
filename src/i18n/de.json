@@ -1944,7 +1944,15 @@
       "region": "für Ihre Region",
       "kemenagNote": "Die Kemenag-Methode gilt für tief gelegene Orte: im Hochland (über etwa 600 m) veröffentlicht Kemenag Sonnenaufgang und Maghrib um 4–5 Minuten anders. Imsak liegt zur Vorsicht 10 Minuten vor Fadschr.",
       "rowImsak": "Imsak",
-      "rowDuha": "Duha"
+      "rowDuha": "Duha",
+      "highLatLabel": "Regel für hohe Breiten",
+      "highLat": {
+        "auto": "Automatisch (ein Siebtel der Nacht nur bei Bedarf)",
+        "seventh": "Ein Siebtel der Nacht",
+        "midnight": "Mitte der Nacht",
+        "angle": "Anteil nach Winkel"
+      },
+      "highLatNote": "Im Sommer, wenn die Nächte kurz sind, kann Fadschr sehr früh und Ischa sehr spät liegen. Die gewählte Regel hält Fadschr und Ischa innerhalb dieses Anteils der Nacht vom Sonnenaufgang bzw. -untergang. Fragen Sie Ihre Moschee oder Organisation, welche Regel sie verwendet."
     },
     "ezani": "Ezani-Zeit (alla turca): {t}",
     "ezaniNote": "In der Ezani-Zeit (alla turca) gilt das Abendgebet (Sonnenuntergang) als 12:00; von dort wird gezählt."

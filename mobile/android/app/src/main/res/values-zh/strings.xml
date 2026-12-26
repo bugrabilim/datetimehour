@@ -785,6 +785,8 @@
     <string name="prayer_method_kemenagNote">Kemenag 方法适用于低地：在高地（海拔约 600 米以上），Kemenag 公布的日出和昏礼时间相差 4–5 分钟。为谨慎起见，伊姆萨克在晨礼前 10 分钟。</string>
     <string name="prayer_method_rowImsak">伊姆萨克</string>
     <string name="prayer_method_rowDuha">上午礼</string>
+    <string name="prayer_method_highLatLabel">高纬度规则</string>
+    <string name="prayer_method_highLatNote">夏季夜短时，晨礼可能很早、宵礼可能很晚。所选规则使晨礼和宵礼与日出、日落的间隔不超过夜晚的这一比例。请向当地清真寺或机构询问采用哪种规则。</string>
     <string name="prayer_method_names_diyanet">迪亚内特（土耳其）</string>
     <string name="prayer_method_names_mwl">世界穆斯林联盟</string>
     <string name="prayer_method_names_isna">北美伊斯兰协会（ISNA）</string>
@@ -4431,5 +4433,11 @@
     <string name="dua_qurancomRef">译文：%1$s（Quran.com）</string>
     <string name="quran_creditQurancom">乌尔都语、孟加拉语、法语和俄语译文链接至 Quran.com，译文位于该网站。</string>
     <string name="group_p_iftar">添加接下来的开斋时间</string>
+    <string name="prayer_highLat_title">高纬度规则</string>
+    <string name="prayer_highLat_auto">自动（仅在需要时取夜晚的七分之一）</string>
+    <string name="prayer_highLat_seventh">夜晚的七分之一</string>
+    <string name="prayer_highLat_midnight">夜晚的一半</string>
+    <string name="prayer_highLat_angle">按角度比例</string>
+    <string name="prayer_highLat_note">夏季夜短时，晨礼可能很早、宵礼可能很晚。所选规则使晨礼和宵礼与日出、日落的间隔不超过夜晚的这一比例。请向当地清真寺或机构询问采用哪种规则。</string>
     <string name="app_name">时间与日期</string>
 </resources>

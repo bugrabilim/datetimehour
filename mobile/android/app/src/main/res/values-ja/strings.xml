@@ -785,6 +785,8 @@
     <string name="prayer_method_kemenagNote">Kemenag方式は低地向けです。高地（標高約600 m以上）ではKemenagの日の出とマグリブの時刻が4〜5分異なります。イムサークは用心のためファジュルの10分前です。</string>
     <string name="prayer_method_rowImsak">イムサーク</string>
     <string name="prayer_method_rowDuha">ドゥハー</string>
+    <string name="prayer_method_highLatLabel">高緯度の規則</string>
+    <string name="prayer_method_highLatNote">夏に夜が短いと、ファジュルがとても早く、イシャーがとても遅くなることがあります。選んだ規則は、日の出と日没から夜のこの割合の範囲にファジュルとイシャーを収めます。地元のモスクや団体にどの規則を使っているか確認してください。</string>
     <string name="prayer_method_names_diyanet">ディヤーネット（トルコ）</string>
     <string name="prayer_method_names_mwl">ムスリム世界連盟</string>
     <string name="prayer_method_names_isna">北米イスラム協会（ISNA）</string>
@@ -4431,5 +4433,11 @@
     <string name="dua_qurancomRef">翻訳：%1$s（Quran.com）</string>
     <string name="quran_creditQurancom">ウルドゥー語、ベンガル語、フランス語、ロシア語の翻訳は Quran.com へのリンクです。翻訳はそのサイトにあります。</string>
     <string name="group_p_iftar">今後のイフタール時刻を追加</string>
+    <string name="prayer_highLat_title">高緯度の規則</string>
+    <string name="prayer_highLat_auto">自動（必要なときだけ夜の7分の1）</string>
+    <string name="prayer_highLat_seventh">夜の7分の1</string>
+    <string name="prayer_highLat_midnight">夜の中間</string>
+    <string name="prayer_highLat_angle">角度に応じた割合</string>
+    <string name="prayer_highLat_note">夏に夜が短いと、ファジュルがとても早く、イシャーがとても遅くなることがあります。選んだ規則は、日の出と日没から夜のこの割合の範囲にファジュルとイシャーを収めます。地元のモスクや団体にどの規則を使っているか確認してください。</string>
     <string name="app_name">時刻と日付</string>
 </resources>

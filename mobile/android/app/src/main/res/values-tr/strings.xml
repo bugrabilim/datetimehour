@@ -785,6 +785,8 @@
     <string name="prayer_method_kemenagNote">Kemenag yöntemi alçak yerler içindir: yaylada (yaklaşık 600 metrenin üstünde) Kemenag güneş ve akşam vakitlerini 4–5 dakika farklı yayımlar. İhtiyat imsakı sabahtan 10 dakika öncedir.</string>
     <string name="prayer_method_rowImsak">İhtiyat imsakı</string>
     <string name="prayer_method_rowDuha">Kuşluk (duha)</string>
+    <string name="prayer_method_highLatLabel">Yüksek enlem kuralı</string>
+    <string name="prayer_method_highLatNote">Yazın gece kısaldığında imsak çok erken, yatsı çok geç çıkabilir. Seçilen kural imsakı gün doğumundan, yatsıyı akşamdan bu paydan daha uzağa koymaz. Hangi kuralın uygulandığını yerel caminize ya da kurumunuza sorun.</string>
     <string name="prayer_method_names_diyanet">Diyanet İşleri Başkanlığı (Türkiye)</string>
     <string name="prayer_method_names_mwl">Müslüman Dünya Birliği</string>
     <string name="prayer_method_names_isna">Kuzey Amerika İslam Birliği (ISNA)</string>
@@ -4431,5 +4433,11 @@
     <string name="dua_qurancomRef">Meali: %1$s (Quran.com)</string>
     <string name="quran_creditQurancom">Urduca, Bengalce, Fransızca ve Rusça meal için Quran.com sitesine bağlantı verilir; çeviriler o sitededir.</string>
     <string name="group_p_iftar">Önümüzdeki iftar vakitlerini ekle</string>
+    <string name="prayer_highLat_title">Yüksek enlem kuralı</string>
+    <string name="prayer_highLat_auto">Otomatik (yalnız gerekince gecenin yedide biri)</string>
+    <string name="prayer_highLat_seventh">Gecenin yedide biri</string>
+    <string name="prayer_highLat_midnight">Gecenin yarısı</string>
+    <string name="prayer_highLat_angle">Açıya göre pay</string>
+    <string name="prayer_highLat_note">Yazın gece kısaldığında imsak çok erken, yatsı çok geç çıkabilir. Seçilen kural imsakı gün doğumundan, yatsıyı akşamdan bu paydan daha uzağa koymaz. Hangi kuralın uygulandığını yerel caminize ya da kurumunuza sorun.</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

@@ -75,12 +75,13 @@ enum SharedPrayerMethod {
         let parts = (g?.string(forKey: "prayer.adjust") ?? "").split(separator: ",").compactMap { Double($0) }
         let user = parts.count == 6 ? PrayerTimes.Adjustments(fajr: parts[0], sunrise: parts[1], dhuhr: parts[2],
                                                                asr: parts[3], maghrib: parts[4], isha: parts[5]) : nil
+        let hl = g?.string(forKey: "prayer.highLat")
         if let id = g?.string(forKey: "prayer.method") {
-            return PrayerTimes.Parameters.method(id, hanafi: g?.bool(forKey: "prayer.hanafi") ?? false).forDay(ramadan: false, user: user)
+            return PrayerTimes.Parameters.method(id, hanafi: g?.bool(forKey: "prayer.hanafi") ?? false).forDay(ramadan: false, user: user, highLat: hl)
         }
         let lang = g?.string(forKey: "app.lang") ?? String((Bundle.main.preferredLocalizations.first ?? "en").prefix(2))
         let d = PrayerTimes.defaultMethod(timeZone: timeZone.identifier, latitude: latitude, longitude: longitude, lang: lang)
-        return PrayerTimes.Parameters.method(d.id, hanafi: d.hanafi).forDay(ramadan: false, user: user)
+        return PrayerTimes.Parameters.method(d.id, hanafi: d.hanafi).forDay(ramadan: false, user: user, highLat: hl)
     }
 
     static func schedule(latitude: Double, longitude: Double, timeZone: TimeZone) -> PrayerSchedule {

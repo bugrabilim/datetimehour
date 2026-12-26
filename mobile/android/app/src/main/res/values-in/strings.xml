@@ -785,6 +785,8 @@
     <string name="prayer_method_kemenagNote">Metode Kemenag berlaku untuk dataran rendah: di dataran tinggi (di atas sekitar 600 m) Kemenag menerbitkan waktu terbit dan magrib berbeda 4–5 menit. Imsak 10 menit sebelum subuh sebagai kehati-hatian.</string>
     <string name="prayer_method_rowImsak">Imsak</string>
     <string name="prayer_method_rowDuha">Dhuha</string>
+    <string name="prayer_method_highLatLabel">Aturan lintang tinggi</string>
+    <string name="prayer_method_highLatNote">Di musim panas, saat malam pendek, Subuh bisa sangat awal dan Isya sangat larut. Aturan yang dipilih menjaga Subuh dan Isya dalam porsi malam ini dari terbit dan terbenam. Tanyakan masjid atau lembaga setempat aturan mana yang dipakai.</string>
     <string name="prayer_method_names_diyanet">Diyanet (Turki)</string>
     <string name="prayer_method_names_mwl">Liga Muslim Dunia</string>
     <string name="prayer_method_names_isna">Islamic Society of North America (ISNA)</string>
@@ -4431,5 +4433,11 @@
     <string name="dua_qurancomRef">Terjemahan: %1$s (Quran.com)</string>
     <string name="quran_creditQurancom">Untuk terjemahan Urdu, Bengali, Prancis, dan Rusia, aplikasi menautkan ke Quran.com; terjemahannya ada di situs itu.</string>
     <string name="group_p_iftar">Tambahkan waktu berbuka berikutnya</string>
+    <string name="prayer_highLat_title">Aturan lintang tinggi</string>
+    <string name="prayer_highLat_auto">Otomatis (sepertujuh malam hanya bila perlu)</string>
+    <string name="prayer_highLat_seventh">Sepertujuh malam</string>
+    <string name="prayer_highLat_midnight">Pertengahan malam</string>
+    <string name="prayer_highLat_angle">Porsi menurut sudut</string>
+    <string name="prayer_highLat_note">Di musim panas, saat malam pendek, Subuh bisa sangat awal dan Isya sangat larut. Aturan yang dipilih menjaga Subuh dan Isya dalam porsi malam ini dari terbit dan terbenam. Tanyakan masjid atau lembaga setempat aturan mana yang dipakai.</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>
