@@ -234,6 +234,8 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
                 Text("›", color = Theme.c.muted, fontSize = 18.sp)
             }
         }
+        // Bildirim alanında ve kilit ekranında hava (iOS'ta aynı yerde Dynamic Island anahtarı); varsayılan açık
+        LiveWeatherSetting()
         AppCard {
             SectionTitle(L("look.font"))
             val f = ClockFont.current
@@ -451,5 +453,25 @@ private fun LookSwitch(title: String, on: Boolean, onChange: (Boolean) -> Unit) 
     Row(Modifier.fillMaxWidth().clickable { onChange(!on) }.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
         SoftSwitch(on, onChange, colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+    }
+}
+
+/** Bildirim alanında ve kilit ekranında hava (4 Kasım 2026; iOS'taki Dynamic Island karşılığı). 27 Aralık 2026'dan beri
+ *  varsayılan açık (hava sayfasına ilk girişte açılır) ve anahtarı yalnız burada (hava sayfasından kalktı) */
+@Composable
+fun LiveWeatherSetting() {
+    val ctx = LocalContext.current
+    var liveWeather by remember { mutableStateOf(Prefs.store.getBoolean(LiveNotifications.WEATHER_KEY, false)) }
+    AppCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(L("live.weather.toggleAndroid"), color = Theme.c.text, fontSize = 15.sp)
+                Text(L("live.weather.noteAndroid"), color = Theme.c.muted, fontSize = 12.sp)
+            }
+            SoftSwitch(liveWeather, {
+                liveWeather = it
+                LiveNotifications.setWeather(ctx, it)
+            })
+        }
     }
 }

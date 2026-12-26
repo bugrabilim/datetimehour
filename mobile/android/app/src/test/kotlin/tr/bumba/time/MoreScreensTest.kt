@@ -83,15 +83,21 @@ class MoreScreensTest {
         Prefs.saveProvince("istanbul")
         seedWeather()
         shot("tr-hava") { WeatherScreen() }
+        // Bütün sayfa (27 Aralık 2026): Şimdi ve paylaş yok; Ayrıntılar, Güneş ve Ay, Ay en altta
+        org.junit.Assert.assertEquals(listOf("hourly", "daily", "air", "details", "sun", "moon"),
+            WeatherCards.order("").filter { it in WeatherCards.on() })
+        shot("tr-hava-tam", qualifiers = "tr-h3400dp") { WeatherScreen() }
     }
 
     /** Eski kayıtta saatlik kart kapalı ve aşağıdaysa bir kez açılıp 10 günlüğün üstüne gelir (27 Aralık 2026) */
     @Test fun weatherHourlyMigration() {
         Prefs.saveProvince("istanbul")
-        Prefs.store.edit().putString(WeatherCards.KEY, "daily,now,hourly").putString(WeatherCards.ON_KEY, "daily,now").remove("weather.order.v2").commit()
+        Prefs.store.edit().putString(WeatherCards.KEY, "moon,daily,now,hourly").putString(WeatherCards.ON_KEY, "daily,now").remove("weather.order.v2").commit()
         WeatherCards.migrate()
-        org.junit.Assert.assertEquals(listOf("hourly", "daily", "now"), WeatherCards.order(Prefs.store.getString(WeatherCards.KEY, "")!!).take(3))
-        org.junit.Assert.assertTrue("hourly" in WeatherCards.on())
+        val o = WeatherCards.order(Prefs.store.getString(WeatherCards.KEY, "")!!)
+        org.junit.Assert.assertEquals(listOf("hourly", "daily"), o.take(2))
+        org.junit.Assert.assertEquals(listOf("sun", "moon"), o.takeLast(2))
+        org.junit.Assert.assertEquals(setOf("hourly", "daily", "details", "sun", "moon"), WeatherCards.on())
         seedWeather(precip = 1.2, cloud = 95)
         shot("tr-hava-yagmur") { WeatherScreen() }
     }

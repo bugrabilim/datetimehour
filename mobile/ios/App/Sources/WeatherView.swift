@@ -14,7 +14,6 @@ struct WeatherView: View {
     /// Üst kartta hava canlandırması (2. analiz #193; Ayarlar › Saat görünümü)
     @AppStorage(WeatherScene.tabKey) private var animate = true
     /// Paylaşım kartı (2. analiz #105)
-    @State private var sharing = false
     /// Gün ayrıntısı (2. analiz #107)
     @State private var openDay: Int?
     /// Kartların sırası (WeatherCards) ve sürüklerken üstünde durulan kart
@@ -60,7 +59,6 @@ struct WeatherView: View {
                     // "⋯" yerine sayfanın sonunda "Daha fazla" (25 Aralık 2026, patronun kararı): paylaş ve kartlar
                     SectionTitle(text: L("common.more")).frame(maxWidth: .infinity, alignment: .leading)
                     VStack(spacing: 4) {
-                        MoreLinkRow(icon: "square.and.arrow.up", title: L("share.card")) { sharing = true }
                         MoreLinkRow(icon: "slider.horizontal.3", title: L("weather.cards")) { editingCards = true }
                     }
                     .card(padding: 12)
@@ -94,14 +92,16 @@ struct WeatherView: View {
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $editingCards) { WeatherCardsEditor(orderRaw: $orderRaw, onRaw: $onRaw) }
         .task(id: place.key) { await load(place) }
-        .onAppear { WeatherCards.migrate(&orderRaw, &onRaw) }
+        .onAppear {
+            WeatherCards.migrate(&orderRaw, &onRaw)
+            // Kilit ekranında ve Dynamic Island'da hava varsayılan açık (27 Aralık 2026, patronun isteği): kişi hiç
+            // seçmediyse sayfaya ilk girişte açılır (Live Activity izin istemez); kapatmak Saat görünümü'nden
+            if !LiveWeather.isSet { Task { await LiveWeather.apply(true) } }
+        }
         .sheet(isPresented: Binding(get: { openDay != nil }, set: { if !$0 { openDay = nil } })) {
             if let d = data, let i = openDay, i < d.dailyForecast.count {
                 DayDetailSheet(weather: d, day: d.dailyForecast[i], zone: zone)
             }
-        }
-        .sheet(isPresented: $sharing) {
-            if let d = data { ShareCardSheet(title: L("share.card")) { WeatherShareCard(place: place, weather: d) } }
         }
         .refreshable { await load(place) }
     }
@@ -143,38 +143,11 @@ struct WeatherView: View {
         .modifier(WeatherHero(scene: animate ? WeatherScene(c) : nil))
     }
 
-    /// Şu anki ölçümler (hissedilen, nem, rüzgâr, UV, yağış ihtimali, basınç); 16 Kasım 2026'ya kadar üst kartın içindeydi
-    private func nowCard(_ d: Weather) -> some View {
-        let c = d.currentWeather
-        let rain = d.hourlyForecast.first(where: { $0.date >= Date().addingTimeInterval(-3600) })?.precipitationChance ?? 0
-        return VStack(alignment: .leading, spacing: 10) {
-            SectionTitle(text: L("weather.now"))
-            let tc = c.temperature.converted(to: .celsius).value, fc = c.apparentTemperature.converted(to: .celsius).value
-            let wk = c.wind.speed.converted(to: .kilometersPerHour).value
-            Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 8) {
-                GridRow {
-                    pill(L("weather.feelsLike"), temp(c.apparentTemperature), WeatherWords.feels(tc, fc).map { L($0) })
-                    pill(L("weather.humidity"), Fmt.percent(Int((c.humidity * 100).rounded())), L(WeatherWords.humidity(c.humidity * 100)))
-                }
-                GridRow {
-                    pill(L("weather.wind"), Units.wind(c.wind.speed), L(WeatherWords.wind(wk)))
-                    pill(L("weather.uv"), "\(c.uvIndex.value)", L(WeatherWords.uv(Double(c.uvIndex.value))))
-                }
-                GridRow {
-                    pill(L("weather.rainChanceShort"), Fmt.percent(Int((rain * 100).rounded())))
-                    pill(L("weather.pressure"), Units.pressure(c.pressure))
-                }
-            }
-        }
-        .card()
-    }
-
     @ViewBuilder
     private func card(_ id: String, _ d: Weather, _ place: AppPlace) -> some View {
         switch id {
         case "hourly": HourlyChartCard(weather: d, zone: zone)
         case "daily": daily(d)
-        case "now": nowCard(d)
         // Resmî uyarılar (2. analiz #112; WeatherKit, kaynak varsa)
         case "details": details(d)
         // Hava kalitesi ve polen (2. analiz #111; Open-Meteo)
@@ -184,7 +157,6 @@ struct WeatherView: View {
         case "moon": moonCard(place)
         case "report": WeatherReportCard(lat: place.lat, lon: place.lon)
         // Kilit ekranında ve Dynamic Island'da hava (4 Kasım 2026, sahibin isteği; kolay aç/kapa)
-        case "live": LiveWeatherToggle().frame(maxWidth: .infinity, alignment: .leading).card()
         default: EmptyView()
         }
     }
@@ -356,22 +328,33 @@ enum WeatherCards {
     /// 25 Aralık 2026 sadeleştirmesi (Android ile aynı): etkinlik uygunluğu, meteogram ve model karşılaştırması kalktı;
     /// saatlik eğri saatlik kartın yerine geçti; kartlar açılıp kapanır (`weather.on`), varsayılan beş kart. WeatherKit'in
     /// resmî uyarı kartı 27 Aralık 2026'da Android ile eşitlemede kalktı (Open-Meteo'da yok)
-    static let all = ["hourly", "daily", "now", "air", "sun", "details", "moon", "report", "live"]
+    /// 27 Aralık 2026 (patronun isteği; Android ile aynı): "Şimdi" kartı ve hava etkinliğinin anahtarı (Saat görünümü'nde
+    /// duruyor) kalktı; Ayrıntılar, Güneş ve Ay ile Ay varsayılan açık, Güneş ve Ay sondan bir önce, Ay en altta
+    static let all = ["hourly", "daily", "air", "details", "report", "sun", "moon"]
     static let onKey = "weather.on"
-    static let defaultOn = ["hourly", "daily", "now", "air", "sun"]
+    static let defaultOn = ["hourly", "daily", "air", "details", "sun", "moon"]
 
     /// Bir kezlik (27 Aralık 2026, patronun isteği: saatlik kart 10 günlüğün üstünde olsun): eski kayıtta saatlik kart
     /// kapalıysa ya da aşağıdaysa açılır ve günlük tahminin hemen üstüne alınır
     static let fixKey = "weather.order.v2"
     static func migrate(_ orderRaw: inout String, _ onRaw: inout String) {
         let d = UserDefaults.standard
-        guard !d.bool(forKey: fixKey) else { return }
-        d.set(true, forKey: fixKey)
-        var o = order(orderRaw).filter { $0 != "hourly" }
-        o.insert("hourly", at: o.firstIndex(of: "daily") ?? 0)
-        if !orderRaw.isEmpty { orderRaw = o.joined(separator: ",") }
+        if !d.bool(forKey: fixKey) {
+            d.set(true, forKey: fixKey)
+            var o = order(orderRaw).filter { $0 != "hourly" }
+            o.insert("hourly", at: o.firstIndex(of: "daily") ?? 0)
+            if !orderRaw.isEmpty { orderRaw = o.joined(separator: ",") }
+            if !onRaw.isEmpty {
+                var on = Set(onRaw.split(separator: ",").map(String.init)); on.insert("hourly")
+                onRaw = all.filter(on.contains).joined(separator: ",")
+            }
+        }
+        // İkinci kez (27 Aralık 2026): Ayrıntılar, Güneş ve Ay, Ay açılır; Güneş ve Ay ile Ay en alta alınır
+        guard !d.bool(forKey: "weather.order.v3") else { return }
+        d.set(true, forKey: "weather.order.v3")
+        if !orderRaw.isEmpty { orderRaw = (order(orderRaw).filter { $0 != "sun" && $0 != "moon" } + ["sun", "moon"]).joined(separator: ",") }
         if !onRaw.isEmpty {
-            var on = Set(onRaw.split(separator: ",").map(String.init)); on.insert("hourly")
+            let on = Set(onRaw.split(separator: ",").map(String.init)).union(["details", "sun", "moon"])
             onRaw = all.filter(on.contains).joined(separator: ",")
         }
     }
@@ -401,7 +384,6 @@ enum WeatherCards {
         switch id {
         case "hourly": return L("weather.hourlyHeading")
         case "daily": return L("weather.dailyHeading10")
-        case "now": return L("weather.now")
         case "alerts": return L("wx.alerts")
         case "chart": return L("weather.card.chart")
         case "activities": return L("act.title")

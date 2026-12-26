@@ -60,6 +60,11 @@ import java.time.Instant
  */
 @Composable
 fun WeatherScreen() {
+    // Bildirim alanında hava varsayılan açık (27 Aralık 2026, patronun isteği): sayfaya ilk girişte açılır, bildirim izni
+    // yoksa aynı anda sorulur; kapatmak Ayarlar › Saat görünümü'nden ya da Hızlı Ayarlar'dan
+    PageGate("weather", listOf("notify"))
+    val liveCtx = LocalContext.current
+    LaunchedEffect(Unit) { if (!PageGate.disabled) LiveNotifications.enableByDefault(liveCtx) }
     // Ay takvimi alt sayfası (Ay kartına dokununca; Mevsimler'deki gibi)
     var moonPage by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     if (moonPage) {
@@ -95,7 +100,6 @@ fun WeatherScreen() {
         when {
             d != null -> {
                 Current(d)
-                val ctx = LocalContext.current
                 var editing by remember { mutableStateOf(false) }
                 remember { WeatherCards.migrate() }
                 var onSet by remember { mutableStateOf(WeatherCards.on()) }
@@ -114,7 +118,6 @@ fun WeatherScreen() {
                 // "Daha fazla" en altta (25 Aralık 2026, patronun isteği): paylaşım kartı ve kartlar
                 Text(L("common.more"), Modifier.fillMaxWidth(), color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
                 AppCard(padding = 4) {
-                    MoreRow("share", L("share.card")) { Share.image(ctx, ShareCards.weather(place, d), "hava.png", L("share.card")) }
                     MoreRow("sliders", L("weather.cards")) { editing = true }
                 }
             }
@@ -137,8 +140,10 @@ object WeatherCards {
     const val KEY = "weather.order"
     /** 25 Aralık 2026 sadeleştirmesi: saatlik şerit ve grafik tek kart, meteogram, model karşılaştırması ve "Dışarıda ne
      *  yapılır?" kalktı; varsayılan olarak 5 kart açık ([DEFAULT_ON]), öbürleri "Kartlar"dan açılır (`weather.on`). */
-    val ALL = listOf("hourly", "daily", "now", "air", "sun", "details", "moon", "report", "live")
-    val DEFAULT_ON = listOf("hourly", "daily", "now", "air", "sun")
+    // 27 Aralık 2026 (patronun isteği): "Şimdi" kartı ve hava etkinliğinin anahtarı (artık Ayarlar › Saat görünümü'nde)
+    // kalktı; Ayrıntılar, Güneş ve Ay ile Ay varsayılan açık, Güneş ve Ay sondan bir önce, Ay en altta
+    val ALL = listOf("hourly", "daily", "air", "details", "report", "sun", "moon")
+    val DEFAULT_ON = listOf("hourly", "daily", "air", "details", "sun", "moon")
     const val ON_KEY = "weather.on"
     fun on(): Set<String> = Prefs.store.getString(ON_KEY, null)?.split(",")?.filter { it in ALL }?.toSet() ?: DEFAULT_ON.toSet()
     fun saveOn(v: Set<String>) { Prefs.store.edit().putString(ON_KEY, ALL.filter { it in v }.joinToString(",")).apply() }
@@ -156,6 +161,17 @@ object WeatherCards {
         }
         s.getString(ON_KEY, null)?.let { raw -> e.putString(ON_KEY, ALL.filter { it in raw.split(",") || it == "hourly" }.joinToString(",")) }
         e.apply()
+        // İkinci kez (27 Aralık 2026): Ayrıntılar, Güneş ve Ay, Ay açılır; Güneş ve Ay ile Ay en alta alınır
+        if (s.getBoolean("weather.order.v3", false)) return
+        val e3 = s.edit().putBoolean("weather.order.v3", true)
+        s.getString(KEY, null)?.takeIf { it.isNotEmpty() }?.let { raw ->
+            e3.putString(KEY, (order(raw).filter { it != "sun" && it != "moon" } + listOf("sun", "moon")).joinToString(","))
+        }
+        s.getString(ON_KEY, null)?.let { raw ->
+            val on = raw.split(",").toSet() + setOf("details", "sun", "moon")
+            e3.putString(ON_KEY, ALL.filter { it in on }.joinToString(","))
+        }
+        e3.apply()
     }
 
     fun order(raw: String): List<String> {
@@ -167,13 +183,11 @@ object WeatherCards {
     fun title(id: String): String = when (id) {
         "hourly" -> L("weather.hourlyHeading")
         "daily" -> L("weather.dailyHeading10")
-        "now" -> L("weather.now")
         "details" -> L("weather.details")
         "air" -> L("aqi.title")
         "sun" -> L("weather.card.sun")
         "moon" -> L("nature.moonHeading")
-        "report" -> L("wxr.title")
-        else -> L("live.weather.toggleAndroid")
+        else -> L("wxr.title")
     }
 }
 
@@ -183,7 +197,6 @@ private fun WeatherCardContent(id: String, d: WeatherData, place: AppPlace, open
         // Saatlik eğri, çipler ve ayrıntı tek kartta (şerit ve grafik aynı bilgiyi iki kez gösteriyordu)
         "hourly" -> HourlyChart(d)
         "daily" -> Daily(d)
-        "now" -> NowCard(d)
         "details" -> Details(d)
         // Hava kalitesi ve polen (2. analiz #111)
         "air" -> AirCard(place)
@@ -192,26 +205,6 @@ private fun WeatherCardContent(id: String, d: WeatherData, place: AppPlace, open
         "moon" -> WeatherMoonCard(place, openMoon)
         // Anonim hava bildirimi (üyelik aşama 2d; girişliyken, sunucuda açıksa)
         "report" -> WeatherReportCard(place.lat, place.lon)
-        "live" -> LiveWeatherCard()
-    }
-}
-
-/** Bildirim alanında ve kilit ekranında hava (4 Kasım 2026; iOS'taki Dynamic Island karşılığı, kolay aç/kapa) */
-@Composable
-private fun LiveWeatherCard() {
-    val ctx = LocalContext.current
-    var liveWeather by remember { mutableStateOf(Prefs.store.getBoolean(LiveNotifications.WEATHER_KEY, false)) }
-    AppCard {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(L("live.weather.toggleAndroid"), color = Theme.c.text, fontSize = 15.sp)
-                Text(L("live.weather.noteAndroid"), color = Theme.c.muted, fontSize = 12.sp)
-            }
-            SoftSwitch(liveWeather, {
-                liveWeather = it
-                LiveNotifications.setWeather(ctx, it)
-            })
-        }
     }
 }
 
@@ -341,28 +334,6 @@ private fun Current(d: WeatherData) {
             // Sözlü özet yalnız yeni bilgi verirse (yağmur saati, rüzgâr, yarın soğuk/sıcak)
             val sum = WeatherSpeech.summary(d, skipDefault = true)
             if (sum.isNotEmpty()) Text(sum, color = Theme.c.muted, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
-        }
-    }
-}
-
-/** Şu anki ölçümler; 16 Kasım 2026'ya kadar üst kartın içindeydi */
-@Composable
-private fun NowCard(d: WeatherData) {
-    val c = d.current
-    AppCard {
-        SectionTitle(L("weather.now"))
-        val W = tr.bumba.time.core.WeatherWords
-        Row(Modifier.fillMaxWidth()) {
-            Pill(L("weather.feelsLike"), Units.temp(c.feels), Modifier.weight(1f), W.feels(c.temp, c.feels)?.let { L(it) })
-            Pill(L("weather.humidity"), Fmt.percent(Math.round(c.humidity).toInt()), Modifier.weight(1f), L(W.humidity(c.humidity)))
-        }
-        Row(Modifier.fillMaxWidth()) {
-            Pill(L("weather.wind"), Units.wind(c.wind), Modifier.weight(1f), L(W.wind(c.wind)))
-            Pill(L("weather.uv"), "${Math.round(c.uv)}", Modifier.weight(1f), L(W.uv(c.uv)))
-        }
-        Row(Modifier.fillMaxWidth()) {
-            Pill(L("weather.rainChanceShort"), Fmt.percent(d.rainNow), Modifier.weight(1f))
-            Pill(L("weather.pressure"), Units.pressure(c.pressure), Modifier.weight(1f))
         }
     }
 }

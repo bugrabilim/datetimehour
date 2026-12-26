@@ -117,6 +117,11 @@ object LiveNotifications {
     }
 
     /** Aç/kapa (Hava ekranı, bildirimdeki Kapat, Hızlı Ayarlar kutucuğu): açınca güncel hava alınıp bildirim çizilir */
+    /** Varsayılan açık (27 Aralık 2026, patronun isteği): kişi hiç seçmediyse hava sayfasına ilk girişte açılır */
+    fun enableByDefault(c: Context) {
+        if (!Prefs.store.contains(WEATHER_KEY)) setWeather(c, true)
+    }
+
     fun setWeather(c: Context, on: Boolean) {
         val app = c.applicationContext
         Prefs.store.edit().putBoolean(WEATHER_KEY, on).putLong(WEATHER_SINCE, System.currentTimeMillis()).apply()

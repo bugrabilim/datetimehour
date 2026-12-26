@@ -12,8 +12,11 @@ enum LiveWeather {
     private static let snapKey = "live.weather.snap"
     private static var group: UserDefaults? { UserDefaults(suiteName: "group.tr.bumba.time") }
 
-    /// Varsayılan kapalı
+    /// Kayıt yoksa kapalı; hava sayfasına ilk girişte açılır (WeatherView)
     static var isOn: Bool { group?.bool(forKey: key) ?? UserDefaults.standard.bool(forKey: key) }
+
+    /// Kişi bir kez seçti mi (seçmediyse hava sayfasına ilk girişte açılır)
+    static var isSet: Bool { group?.object(forKey: key) != nil || UserDefaults.standard.object(forKey: key) != nil }
 
     static func setOn(_ on: Bool) {
         group?.set(on, forKey: key)
