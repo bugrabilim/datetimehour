@@ -454,5 +454,29 @@
       "taian": "তাইআন (শুভ দিন)",
       "shakko": "শাক্কো (শুধু দুপুরে শুভ)"
     }
+  },
+  "ms": {
+    "name": "Kalendar Jepun",
+    "desc": "Hari-hari tradisional Jepun, rokuyō (kitaran tuah enam hari) dan tahun era Reiwa.",
+    "note": "Rokuyō berasal daripada kalendar lunisolar lama (kyūreki), dikira mengikut waktu Jepun (UTC+9). Obon disambut pada bulan Julai di sebahagian Tokyo dan mengikut kalendar lama di Okinawa.",
+    "ev": {
+      "setsubun": "Setsubun (ambang musim bunga)",
+      "hinamatsuri": "Hinamatsuri (Hari Kanak-kanak Perempuan)",
+      "higanSpring": "Higan musim bunga (minggu ekuinoks)",
+      "tanabata": "Tanabata (Pesta Bintang)",
+      "doyoUshi": "Doyō no Ushi no Hi (hari belut)",
+      "obon": "Obon (memperingati nenek moyang)",
+      "higanAutumn": "Higan musim luruh (minggu ekuinoks)",
+      "shichiGoSan": "Shichi-Go-San (perayaan kanak-kanak 7-5-3)"
+    },
+    "yearFmt": "Reiwa {y}",
+    "daily": {
+      "sensho": "Senshō (bertuah sebelum tengah hari)",
+      "tomobiki": "Tomobiki (elak upacara pengebumian)",
+      "senbu": "Senbu (bertuah selepas tengah hari)",
+      "butsumetsu": "Butsumetsu (hari malang)",
+      "taian": "Taian (hari bertuah)",
+      "shakko": "Shakkō (bertuah hanya pada tengah hari)"
+    }
   }
 }

@@ -302,5 +302,21 @@
     },
     "month": ["ফারভারদিন", "ওর্দিবেহেশত", "খোরদাদ", "তির", "মোরদাদ", "শাহরিভার", "মেহর", "আবান", "আজার", "দেই", "বাহমান", "এসফান্দ"],
     "fmt": "{d} {m} {y}"
+  },
+  "ms": {
+    "name": "Kalendar Parsi",
+    "desc": "Kalendar Hijrah Syamsiah: bulan dan tahun mengikut tahun suria, dengan Nowruz, Sizdah Bedar, Malam Yalda dan hari budaya Iran lain.",
+    "note": "Tahun bermula pada hari ekuinoks Mac jika ia berlaku sebelum tengah hari waktu Tehran (UTC+3:30), jika tidak pada hari berikutnya; tarikh di sini dikira dengan peraturan ini. Bulan dipaparkan dengan nama Iran; di Afghanistan bulan menggunakan nama zodiak (Hamal, Sawr…). Chaharshanbe Suri diadakan pada petang Selasa sebelum Rabu terakhir tahun itu dan Malam Yalda pada petang terakhir bulan Azar; Mehregan jatuh pada 16 Mehr mengikut kiraan Zoroaster lama. Peringatan keagamaan dan politik tidak dipaparkan.",
+    "ev": {
+      "nowruz": "Nowruz",
+      "sizdahBedar": "Sizdah Bedar",
+      "chaharshanbeSuri": "Chaharshanbe Suri",
+      "tirgan": "Tirgan",
+      "mehregan": "Mehregan",
+      "yalda": "Malam Yalda",
+      "sadeh": "Sadeh"
+    },
+    "month": ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"],
+    "fmt": "{d} {m} {y}"
   }
 }

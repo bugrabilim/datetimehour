@@ -1240,7 +1240,7 @@
     },
     "presets": {
       "timerTitle": "{Name}: kiraan detik dalam talian | Saat Tarih",
-      "timerDescription": "Kiraan detik {label} yang sedia digunakan: tekan Mula dan penggera berbunyi apabila masa tamat. Jeda, skrin penuh dan pautan untuk dikongsi; tanpa perlu memasang apa-apa.",
+      "timerDescription": "Kiraan detik {label} sedia digunakan: tekan Mula dan penggera berbunyi apabila masa tamat. Jeda, skrin penuh dan pautan untuk dikongsi.",
       "timerLead": "Kiraan detik {label} sudah sedia. Tekan Mula; penggera berbunyi apabila masa tamat.",
       "timerFacts": "{label} = {s} saat = {ms} milisaat.",
       "endsAt": "Jika dimulakan sekarang, tamat pada {time}",
@@ -1349,7 +1349,7 @@
       ]
     },
     "tz": {
-      "title": "Adakah Turki Menggunakan Waktu Jimat Siang? Penjelasan UTC+3 | Saat Tarih",
+      "title": "Waktu Jimat Siang di Turki? Penjelasan UTC+3 | Saat Tarih",
       "description": "Adakah Turki menggunakan waktu jimat siang? Sejak 2016 Turki menggunakan UTC+3 sepanjang tahun. Perbezaan waktu dan status waktu jimat siang bandar-bandar dunia.",
       "h1": "Adakah Turki menggunakan waktu jimat siang?",
       "lead": "Tidak. Sejak 2016 Turki menggunakan zon waktu UTC+3 sepanjang tahun; jam tidak dicepatkan atau dilambatkan pada musim panas mahupun sejuk. Zon ini dipanggil Waktu Turki (TRT) dan pengecam IANA-nya Europe/Istanbul.",
@@ -2512,7 +2512,7 @@
     "colOffset": "Perbezaan UTC",
     "colNow": "Sekarang",
     "caption": "Singkatan zon waktu dan perbezaan UTC",
-    "pageTitle": "Waktu {abbr}: {name} ({offset}) | Saat Tarih",
+    "pageTitle": "Zon waktu {abbr}: {name} ({offset}) | Saat Tarih",
     "pageDescription": "{abbr} ({name}) ialah {offset}. Pukul berapa sekarang mengikut {abbr}, di mana digunakan, dan apakah perbezaannya dengan Turki dan zon waktu lain?",
     "pageH1": "{abbr}: {name}",
     "pageLead": "{abbr} ialah singkatan bagi {name}; perbezaannya dengan UTC ialah {offset}.",
@@ -2688,8 +2688,8 @@
     "officialNote": "Cuti Indonesia dan India diambil daripada senarai rasmi kerajaan (SKB 3 Menteri dan DoPT)."
   },
   "zakat": {
-    "title": "Kalkulator zakat: nisab dan jumlah zakat | Saat Tarih",
-    "description": "Kira zakat daripada wang tunai, emas, perak, mata wang asing, barang dagangan dan hutang belum terima ditolak hutang: nisab 80.18 g emas, kadar satu perempat puluh (ketetapan Diyanet).",
+    "title": "Kalkulator zakat: kira nisab dan zakat anda | Saat Tarih",
+    "description": "Kira zakat daripada wang tunai, emas, perak, mata wang asing, barang dagangan dan hutang belum terima ditolak hutang: nisab 80.18 g emas, kadar 1/40.",
     "h1": "Kalkulator zakat",
     "lead": "Masukkan harta dan hutang anda untuk melihat sama ada ia mencapai nisab dan berapa zakat yang wajib dikeluarkan.",
     "search": "zakat calculator nisab gold silver 2.5 percent how much zakat zekat hesaplama kalkulator zakat nisab emas perak zakat harta zakat simpanan",
@@ -3026,7 +3026,7 @@
   },
   "talking": {
     "title": "Jam Bercakap: Jam Dalam Talian yang Menyebut Waktu | Saat Tarih",
-    "description": "Jam dalam talian yang menyebut waktu melalui butang atau secara automatik setiap 1, 5, 15, 30 minit dan setiap jam tepat. Sesuai untuk penglihatan terhad atau semasa bekerja.",
+    "description": "Jam dalam talian yang menyebut waktu dengan butang atau secara automatik setiap 1, 5, 15, 30 minit dan setiap jam. Sesuai untuk penglihatan terhad.",
     "h1": "Jam bercakap",
     "lead": "Tekan butang untuk mendengar waktu; jam juga boleh menyebutnya sendiri pada selang tertentu. Berfungsi selagi halaman terbuka.",
     "search": "talking clock speaking clock say the time audio clock what time is it spoken konuşan saat jam bercakap jam bersuara pukul berapa sekarang",
@@ -3055,7 +3055,7 @@
     ]
   },
   "zodiac": {
-    "title": "Kalkulator Zodiak Matahari dan Bulan | Saat Tarih",
+    "title": "Kalkulator Zodiak: Bintang Matahari dan Bulan | Saat Tarih",
     "description": "Cari zodiak Matahari dan zodiak Bulan anda daripada tarikh dan waktu lahir dengan pengiraan astronomi. Dilengkapi jadual julat tarikh zodiak.",
     "h1": "Kalkulator zodiak",
     "lead": "Masukkan tarikh dan waktu lahir; zodiak tempat Matahari dan Bulan berada pada saat itu dikira. Astrologi hanya untuk hiburan.",
@@ -3205,7 +3205,7 @@
     "conSource": "Garis dan nama buruj: d3-celestial (© 2015 Olaf Frohn, lesen BSD-3)."
   },
   "otd": {
-    "title": "Hari Ini dalam Sejarah: Peristiwa dan Tokoh | Saat Tarih",
+    "title": "Hari Ini dalam Sejarah: Peristiwa dan Tokoh Terkenal | Saat Tarih",
     "description": "Peristiwa besar, penubuhan negara dan organisasi serta kelahiran dan kematian tokoh pada hari ini dalam sejarah; pilih mana-mana hari. Sumber: Wikidata.",
     "h1": "Hari ini dalam sejarah",
     "lead": "Peristiwa penting, penubuhan, kelahiran dan kematian dalam sejarah untuk hari ini atau hari pilihan anda.",
@@ -3284,8 +3284,8 @@
     ]
   },
   "examTimer": {
-    "title": "Pemasa Peperiksaan: Kiraan Detik Skrin Penuh untuk Bilik Peperiksaan | Saat Tarih",
-    "description": "Pemasa peperiksaan skrin penuh dengan nama peperiksaan, bilik, masa membaca dan tempoh: baki masa, waktu tamat dan amaran minit terakhir. Untuk peperiksaan sekolah dan percubaan.",
+    "title": "Pemasa Peperiksaan: Kiraan Detik Skrin Penuh | Saat Tarih",
+    "description": "Pemasa peperiksaan skrin penuh dengan nama peperiksaan, bilik, masa membaca dan tempoh: baki masa, waktu tamat dan amaran minit terakhir.",
     "h1": "Pemasa peperiksaan",
     "lead": "Masukkan nama peperiksaan, bilik, masa membaca dan tempoh peperiksaan; pemasa skrin penuh untuk projektor memaparkan baki masa dan waktu tamat.",
     "search": "pemasa peperiksaan kiraan detik bilik peperiksaan skrin penuh exam timer",
@@ -3318,8 +3318,8 @@
     ]
   },
   "classroom": {
-    "title": "Alat Kelas: Pemilih Nama Rawak, Pembentuk Pasukan, Pembilang | Saat Tarih",
-    "description": "Alat kelas percuma: pilih murid secara rawak, bahagikan kelas kepada pasukan seimbang dan catat markah dengan pembilang. Tanpa pendaftaran; nama hanya disimpan dalam pelayar anda.",
+    "title": "Alat Kelas: Pemilih Nama, Pasukan, Pembilang | Saat Tarih",
+    "description": "Alat kelas percuma: pilih murid secara rawak, bahagikan kelas kepada pasukan seimbang dan catat markah. Nama hanya disimpan dalam pelayar anda.",
     "h1": "Alat kelas",
     "lead": "Taip nama murid sekali, kemudian pilih nama secara rawak, bahagikan kelas kepada pasukan atau catat markah dengan pembilang. Butang skrin penuh memudahkan paparan di papan.",
     "search": "alat kelas pemilih nama rawak cabutan nama pembentuk pasukan bahagi kumpulan pembilang markah guru",
@@ -3441,7 +3441,7 @@
     ]
   },
   "panchang": {
-    "title": "Panchang dan waktu Rahu Kaal",
+    "title": "Panchang dan waktu Rahu Kaal hari ini",
     "description": "Waktu Rahu Kaal, Yamaganda, Gulika, Abhijit dan Brahma muhurta hari ini di tempat pilihan anda, dengan tithi dan nakshatra daripada kalendar Hindu.",
     "h1": "Panchang dan Rahu Kaal",
     "lead": "Tempoh harian dalam tradisi Hindu, dikira dalam peranti anda daripada matahari terbit dan terbenam di tempat yang anda pilih.",

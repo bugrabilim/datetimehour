@@ -124,6 +124,7 @@ class ScreenshotTest {
     @Test fun hindi() = shot("hi-takvim", Tab.CALENDAR, "hi")
     // Dördüncü dalga (10 Kasım 2026): Bengalce
     @Test fun bengali() = shot("bn-vakitler", Tab.PRAYER, "bn")
+    @Test fun malay() = shot("ms-vakitler", Tab.PRAYER, "ms")
     // Araçlar alt sayfaları
     private fun tool(name: String, route: String) {
         RuntimeEnvironment.setQualifiers("+tr")

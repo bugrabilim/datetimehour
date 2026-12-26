@@ -302,5 +302,21 @@
     },
     "month": ["থুত", "পাওপি", "হাথর", "কোইয়াক", "তোবি", "মেশির", "পারেমহাত", "পারমুতি", "পাশন্স", "পাওনি", "এপিপ", "মেসোরি", "নাসিয়ে"],
     "fmt": "{d} {m} {y}"
+  },
+  "ms": {
+    "name": "Kalendar Koptik",
+    "desc": "Tarikh Koptik dan perayaan Gereja Ortodoks Koptik: Nayrouz, Krismas, Epifani dan Easter.",
+    "note": "Tahun Koptik dikira sejak Era Para Syahid (284 M); bulan-bulannya bermula pada hari yang sama dengan kalendar Ethiopia, dan tahun bermula pada 11 September (12 September pada tahun sebelum tahun lompat Gregory). Krismas disambut pada 29 Koiak, atau 28 Koiak pada tahun selepas tahun lompat, jadi sentiasa jatuh pada 7 Januari; Easter mengikut kiraan Ortodoks.",
+    "ev": {
+      "christmas": "Krismas Koptik",
+      "epiphany": "Epifani Koptik",
+      "greatLent": "Awal Puasa Besar",
+      "palmSunday": "Ahad Palma",
+      "goodFriday": "Jumaat Agung",
+      "easter": "Easter Koptik",
+      "nayrouz": "Nayrouz (Tahun Baharu Koptik)"
+    },
+    "month": ["Thout", "Paopi", "Hathor", "Koiak", "Tobi", "Meshir", "Paremhat", "Parmouti", "Pashons", "Paoni", "Epip", "Mesori", "Nasie"],
+    "fmt": "{d} {m} {y}"
   }
 }

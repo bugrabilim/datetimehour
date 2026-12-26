@@ -55,7 +55,7 @@ class OnboardingTest {
 
     /** Vakitler ekranı dil grubuna göre (9 Kasım 2026, sahibin kararı): diğer dillerde tanıtım hava ekranında biter */
     @Test fun pagesByLanguage() {
-        for (l in listOf("tr", "ar", "in", "ur", "fa", "bn")) {
+        for (l in listOf("tr", "ar", "in", "ur", "fa", "bn", "ms")) {
             RuntimeEnvironment.setQualifiers("+$l")
             assertEquals(l, listOf("promise", "info", "weather", "prayer"), Onboarding.PAGES)
         }
@@ -82,7 +82,7 @@ class OnboardingTest {
 
     /** Desteklenmeyen telefon dilinde (Malayca) uygulama İngilizce açılır (9 Kasım 2026, sahibin kararı) */
     @Test fun unsupportedLanguageFallsBackToEnglish() {
-        RuntimeEnvironment.setQualifiers("+ms")
+        RuntimeEnvironment.setQualifiers("+it")
         assertEquals("en", Strings.lang)
         assertEquals("Next", L("onboard.next"))
         assertFalse(Onboarding.prayerFirst)

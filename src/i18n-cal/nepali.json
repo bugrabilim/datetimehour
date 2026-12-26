@@ -511,5 +511,32 @@
    "চৈত্র"
   ],
   "fmt": "{d} {m} {y} বি.সং."
+ },
+ "ms": {
+  "name": "Kalendar Nepal",
+  "desc": "Tarikh mengikut Bikram Sambat (BS), kalendar rasmi Nepal, dengan Tahun Baharu Nepal dan hari-hari rasmi yang berkaitan.",
+  "note": "Bikram Sambat ialah kalendar suria; panjang bulannya (29–32 hari) datang daripada kalendar yang diterbitkan setiap tahun oleh jawatankuasa Panchang Nepal. Kalendar rasmi diterbitkan hingga 2083 BS (April 2027); tahun-tahun selepasnya menggunakan jadual unjuran yang lazim dan boleh beralih sehari apabila kalendar rasmi diterbitkan. Perayaan berasaskan bulan (Dashain, Tihar…) ada dalam kalendar Hindu.",
+  "ev": {
+   "newYear": "Tahun Baharu Nepal (1 Baisakh)",
+   "republicDay": "Hari Republik (Nepal)",
+   "constitutionDay": "Hari Perlembagaan (Nepal)",
+   "maghe": "Maghe Sankranti",
+   "democracyDay": "Hari Demokrasi (Nepal)"
+  },
+  "month": [
+   "Baisakh",
+   "Jestha",
+   "Asar",
+   "Shrawan",
+   "Bhadra",
+   "Asoj",
+   "Kartik",
+   "Mangsir",
+   "Poush",
+   "Magh",
+   "Falgun",
+   "Chaitra"
+  ],
+  "fmt": "{d} {m} {y} BS"
  }
 }

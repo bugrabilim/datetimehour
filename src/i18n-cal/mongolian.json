@@ -169,5 +169,14 @@
    "tsagaanSar": "ৎসাগান সার (মঙ্গোল নববর্ষ)",
    "chinggis": "চেঙ্গিস খানের জন্মদিন (জাতীয় গৌরব দিবস)"
   }
+ },
+ "ms": {
+  "name": "Kalendar Mongolia",
+  "desc": "Tsagaan Sar (Tahun Baharu Mongolia) dan hari lahir Genghis Khan mengikut kalendar lunisolar Mongolia.",
+  "note": "Kalendar tradisional Mongolia ialah versi Genden Baharu (Tögs Buyant) bagi kalendar Tibet. Tsagaan Sar biasanya jatuh pada hari yang sama dengan Losar Tibet, tetapi pada sesetengah tahun berbeza sehari atau sebulan; di Mongolia ia cuti umum tiga hari. Hari lahir Genghis Khan ialah hari pertama bulan pertama musim sejuk (cuti umum sejak 2012).",
+  "ev": {
+   "tsagaanSar": "Tsagaan Sar (Tahun Baharu Mongolia)",
+   "chinggis": "Hari Lahir Genghis Khan (Hari Kebanggaan Negara)"
+  }
  }
 }

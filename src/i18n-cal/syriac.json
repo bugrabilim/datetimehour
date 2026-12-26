@@ -720,5 +720,43 @@
    "ইলুল"
   ],
   "fmt": "{d} {m} {y}"
+ },
+ "ms": {
+  "name": "Kalendar Suryani",
+  "desc": "Tarikh dengan nama bulan Suryani, tahun Seleucid (Yunani) dan perayaan Gereja Ortodoks Suryani.",
+  "note": "Gereja Ortodoks Suryani menyambut perayaan tetap mengikut kalendar Gregory dan Easter mengikut kiraan Julius (Easter Ortodoks). Jemaah di Baitulmaqdis menyambut Krismas pada 6 Januari; kalendar Gereja Katolik Suryani, Kaldea dan Gereja Assyria Timur berbeza. Tahun dikira dari era Seleucid dan bertukar pada 1 Teshrin Qdem (1 Oktober). Akitu bukan perayaan gereja tetapi pesta musim bunga masyarakat Suryani dan Assyria.",
+  "ev": {
+   "circumcision": "Khatan Tuhan (Tahun Baharu)",
+   "epiphany": "Denho (Epifani, Pembaptisan Tuhan)",
+   "presentation": "Mayalto (Persembahan di Bait Suci)",
+   "nineveh": "Puasa Niniwe (Ba'utho, 3 hari)",
+   "greatLent": "Awal Puasa Besar",
+   "annunciation": "Suboro (Pemberitahuan)",
+   "akitu": "Akitu (Kha b-Nisan, Tahun Baharu Suryani dan Assyria)",
+   "palmSunday": "Hosana (Ahad Palma)",
+   "goodFriday": "Jumaat Agung",
+   "easter": "Easter (Qyomto)",
+   "ascension": "Kenaikan (Suloqo)",
+   "pentecost": "Pentakosta",
+   "assumption": "Shunoyo (Pengangkatan Perawan Maria)",
+   "cross": "Sliboh (Pesta Salib Suci)",
+   "churchYear": "Tahun Baharu Gereja (Qudosh Idto)",
+   "christmas": "Krismas (Yaldo)"
+  },
+  "month": [
+   "Teshrin Qdem",
+   "Teshrin Hray",
+   "Kanun Qdem",
+   "Kanun Hray",
+   "Shvat",
+   "Odar",
+   "Nisan",
+   "Iyar",
+   "Hziran",
+   "Tammuz",
+   "Ab",
+   "Ilul"
+  ],
+  "fmt": "{d} {m} {y}"
  }
 }

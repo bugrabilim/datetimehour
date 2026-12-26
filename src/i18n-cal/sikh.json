@@ -245,5 +245,18 @@
       "gurpurabNanak": "গুরু নানক গুরপুরব (গুরু নানকের জন্মদিন)",
       "martyrdomTeghBahadur": "গুরু তেগ বাহাদুরের শাহাদাত দিবস"
     }
+  },
+  "ms": {
+    "name": "Kalendar Sikh",
+    "desc": "Gurpurab dan hari suci Sikh: kelahiran Guru Nanak dan Guru Gobind Singh, Vaisakhi, Hola Mohalla dan Bandi Chhor Divas.",
+    "note": "Tarikh mengikut kalendar SGPC yang banyak diamalkan di India (kebanyakannya lunar, dikira untuk matahari terbit di New Delhi). Gurdwara yang mengikut kalendar Nanakshahi asal tahun 2003 (contohnya di Pakistan) menyambut sesetengah hari pada tarikh lain; semak kalendar gurdwara anda.",
+    "ev": {
+      "gurpurabGobind": "Gurpurab Guru Gobind Singh (kelahiran)",
+      "holaMohalla": "Hola Mohalla",
+      "vaisakhi": "Vaisakhi (penubuhan Khalsa)",
+      "bandiChhor": "Bandi Chhor Divas",
+      "gurpurabNanak": "Gurpurab Guru Nanak (kelahiran Guru Nanak)",
+      "martyrdomTeghBahadur": "Kesyahidan Guru Tegh Bahadur"
+    }
   }
 }

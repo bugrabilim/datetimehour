@@ -51,7 +51,7 @@
     var CX = S.cfg.cal && S.cfg.cal.cals, pick = doc.querySelector("[data-cals]"), CK = "sth-cals";
     var calById = {}, calOn = [], calData = null, calWait = null;
     /* Dilin ana ülkesi: tarayıcı dilinde bölge yoksa (ör. "de") */
-    var LANG_REGION = { tr: "TR", en: "US", de: "DE", az: "AZ", ar: "SA", id: "ID", ur: "PK", fa: "IR", fr: "FR", ru: "RU", ja: "JP", ko: "KR", zh: "CN", fil: "PH", th: "TH", es: "ES", pt: "BR", hi: "IN", bn: "BD" };
+    var LANG_REGION = { tr: "TR", en: "US", de: "DE", az: "AZ", ar: "SA", id: "ID", ur: "PK", fa: "IR", fr: "FR", ru: "RU", ja: "JP", ko: "KR", zh: "CN", fil: "PH", th: "TH", es: "ES", pt: "BR", hi: "IN", bn: "BD", ms: "MY", uz: "UZ", kk: "KZ" };
     var userRegion = function () {
       var tag = String(navigator.language || "").split(/[-_]/);
       for (var i = 1; i < tag.length; i++) if (/^[A-Za-z]{2}$/.test(tag[i])) return tag[i].toUpperCase();

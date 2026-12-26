@@ -89,7 +89,7 @@ object Wear {
             val ls = app.resources.configuration.locales
             for (i in 0 until ls.size()) {
                 val l = ls[i].language.let { when (it) { "in" -> "id"; "tl" -> "fil"; else -> it } }
-                if (l in listOf("tr", "en", "de", "az", "ar", "id", "ur", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn")) return l
+                if (l in listOf("tr", "en", "de", "az", "ar", "id", "ur", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn", "ms")) return l
             }
             return "en"
         }

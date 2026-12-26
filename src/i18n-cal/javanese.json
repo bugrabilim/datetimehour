@@ -587,5 +587,36 @@
    "p4": "পাসারান: ওয়াগে",
    "p5": "পাসারান: ক্লিওন"
   }
+ },
+ "ms": {
+  "name": "Kalendar Jawa",
+  "desc": "Tarikh mengikut kalendar Jawa (Anno Javanico, AJ), minggu pasaran lima hari dan Tahun Baharu Jawa, 1 Suro.",
+  "note": "Kalendar bulan aritmetik yang diasaskan oleh Sultan Agung pada 1633, berjalan dengan kitaran windu 8 tahun dan kurup 120 tahun. 1 Suro boleh berbeza sehari daripada 1 Muharam kerajaan Indonesia; istana Yogyakarta dan Surakarta kadangkala mengumumkan tarikh sendiri.",
+  "ev": {
+   "suro": "1 Suro (Tahun Baharu Jawa)",
+   "grebegMulud": "Grebeg Mulud (istana Yogyakarta dan Surakarta)"
+  },
+  "month": [
+   "Sura",
+   "Sapar",
+   "Mulud",
+   "Bakda Mulud",
+   "Jumadilawal",
+   "Jumadilakir",
+   "Rejeb",
+   "Ruwah",
+   "Pasa",
+   "Sawal",
+   "Sela",
+   "Besar"
+  ],
+  "fmt": "{d} {m} {y} AJ",
+  "daily": {
+   "p1": "Pasaran: Legi",
+   "p2": "Pasaran: Pahing",
+   "p3": "Pasaran: Pon",
+   "p4": "Pasaran: Wage",
+   "p5": "Pasaran: Kliwon"
+  }
  }
 }

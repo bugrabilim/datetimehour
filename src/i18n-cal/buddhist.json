@@ -378,5 +378,25 @@
       "r14": "উপোসথ (অমাবস্যা)",
       "r15": "উপোসথ (অমাবস্যা)"
     }
+  },
+  "ms": {
+    "name": "Kalendar Buddha",
+    "desc": "Hari kebesaran Buddha dan hari uposatha mengikut kalendar lunar Thailand: Magha Puja, Wesak, Asalha Puja dan Vassa.",
+    "note": "Tarikh mengikut kiraan tradisional kalendar lunar Thailand (Thailand mengumumkan tarikh rasmi setiap tahun, jadi tahun selepas 2027 ialah hasil kiraan); hari uposatha boleh berbeza sehari daripada fasa bulan astronomi. Di Sri Lanka, Myanmar dan tempat lain sesuatu perayaan boleh berbeza sebulan dan tahun Buddha boleh berbeza setahun; PBB menyambut Wesak pada purnama bulan Mei. Antara Julai 2030 dan Julai 2032 tarikh boleh sehari lebih awal, bergantung pada tahun hari tambahan dimasukkan.",
+    "ev": {
+      "maghaPuja": "Magha Puja",
+      "vesak": "Hari Wesak (Visakha Puja)",
+      "asalhaPuja": "Asalha Puja",
+      "vassaStart": "Awal Vassa (Khao Phansa)",
+      "vassaEnd": "Akhir Vassa (Ok Phansa)"
+    },
+    "yearFmt": "Era Buddha {y}",
+    "daily": {
+      "k8": "Uposatha (suku pertama)",
+      "k15": "Uposatha (purnama)",
+      "r8": "Uposatha (suku akhir)",
+      "r14": "Uposatha (anak bulan)",
+      "r15": "Uposatha (anak bulan)"
+    }
   }
 }

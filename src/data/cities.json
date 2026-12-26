@@ -102,6 +102,21 @@
       "slug": "istanbul",
       "name": "ইস্তাম্বুল",
       "country": "তুরস্ক"
+    },
+    "ms": {
+      "slug": "istanbul",
+      "name": "Istanbul",
+      "country": "Turki"
+    },
+    "uz": {
+      "slug": "istanbul",
+      "name": "Istanbul",
+      "country": "Turkiya"
+    },
+    "kk": {
+      "slug": "istanbul",
+      "name": "Стамбул",
+      "country": "Түркия"
     }
   },
   {
@@ -207,6 +222,21 @@
       "slug": "ankara",
       "name": "আঙ্কারা",
       "country": "তুরস্ক"
+    },
+    "ms": {
+      "slug": "ankara",
+      "name": "Ankara",
+      "country": "Turki"
+    },
+    "uz": {
+      "slug": "ankara",
+      "name": "Anqara",
+      "country": "Turkiya"
+    },
+    "kk": {
+      "slug": "ankara",
+      "name": "Анкара",
+      "country": "Түркия"
     }
   },
   {
@@ -312,6 +342,21 @@
       "slug": "izmir",
       "name": "ইজমির",
       "country": "তুরস্ক"
+    },
+    "ms": {
+      "slug": "izmir",
+      "name": "Izmir",
+      "country": "Turki"
+    },
+    "uz": {
+      "slug": "izmir",
+      "name": "Izmir",
+      "country": "Turkiya"
+    },
+    "kk": {
+      "slug": "izmir",
+      "name": "Измир",
+      "country": "Түркия"
     }
   },
   {
@@ -417,6 +462,21 @@
       "slug": "london",
       "name": "লন্ডন",
       "country": "যুক্তরাজ্য"
+    },
+    "ms": {
+      "slug": "london",
+      "name": "London",
+      "country": "United Kingdom"
+    },
+    "uz": {
+      "slug": "london",
+      "name": "London",
+      "country": "Buyuk Britaniya"
+    },
+    "kk": {
+      "slug": "london",
+      "name": "Лондон",
+      "country": "Ұлыбритания"
     }
   },
   {
@@ -522,6 +582,21 @@
       "slug": "paris",
       "name": "প্যারিস",
       "country": "ফ্রান্স"
+    },
+    "ms": {
+      "slug": "paris",
+      "name": "Paris",
+      "country": "Perancis"
+    },
+    "uz": {
+      "slug": "paris",
+      "name": "Parij",
+      "country": "Fransiya"
+    },
+    "kk": {
+      "slug": "paris",
+      "name": "Париж",
+      "country": "Франция"
     }
   },
   {
@@ -627,6 +702,21 @@
       "slug": "berlin",
       "name": "বার্লিন",
       "country": "জার্মানি"
+    },
+    "ms": {
+      "slug": "berlin",
+      "name": "Berlin",
+      "country": "Jerman"
+    },
+    "uz": {
+      "slug": "berlin",
+      "name": "Berlin",
+      "country": "Germaniya"
+    },
+    "kk": {
+      "slug": "berlin",
+      "name": "Берлин",
+      "country": "Германия"
     }
   },
   {
@@ -732,6 +822,21 @@
       "slug": "moscow",
       "name": "মস্কো",
       "country": "রাশিয়া"
+    },
+    "ms": {
+      "slug": "moscow",
+      "name": "Moscow",
+      "country": "Rusia"
+    },
+    "uz": {
+      "slug": "moscow",
+      "name": "Moskva",
+      "country": "Rossiya"
+    },
+    "kk": {
+      "slug": "moscow",
+      "name": "Мәскеу",
+      "country": "Ресей"
     }
   },
   {
@@ -837,6 +942,21 @@
       "slug": "dubai",
       "name": "দুবাই",
       "country": "সংযুক্ত আরব আমিরাত"
+    },
+    "ms": {
+      "slug": "dubai",
+      "name": "Dubai",
+      "country": "Emiriah Arab Bersatu"
+    },
+    "uz": {
+      "slug": "dubai",
+      "name": "Dubay",
+      "country": "Birlashgan Arab Amirliklari"
+    },
+    "kk": {
+      "slug": "dubai",
+      "name": "Дубай",
+      "country": "Біріккен Араб Әмірліктері"
     }
   },
   {
@@ -942,6 +1062,21 @@
       "slug": "baku",
       "name": "বাকু",
       "country": "আজারবাইজান"
+    },
+    "ms": {
+      "slug": "baku",
+      "name": "Baku",
+      "country": "Azerbaijan"
+    },
+    "uz": {
+      "slug": "baku",
+      "name": "Boku",
+      "country": "Ozarbayjon"
+    },
+    "kk": {
+      "slug": "baku",
+      "name": "Баку",
+      "country": "Әзербайжан"
     }
   },
   {
@@ -1047,6 +1182,21 @@
       "slug": "cairo",
       "name": "কায়রো",
       "country": "মিশর"
+    },
+    "ms": {
+      "slug": "cairo",
+      "name": "Kaherah",
+      "country": "Mesir"
+    },
+    "uz": {
+      "slug": "cairo",
+      "name": "Qohira",
+      "country": "Misr"
+    },
+    "kk": {
+      "slug": "cairo",
+      "name": "Каир",
+      "country": "Мысыр"
     }
   },
   {
@@ -1152,6 +1302,21 @@
       "slug": "new-york",
       "name": "নিউ ইয়র্ক",
       "country": "যুক্তরাষ্ট্র"
+    },
+    "ms": {
+      "slug": "new-york",
+      "name": "New York",
+      "country": "Amerika Syarikat"
+    },
+    "uz": {
+      "slug": "new-york",
+      "name": "Nyu-York",
+      "country": "Amerika Qoʻshma Shtatlari"
+    },
+    "kk": {
+      "slug": "new-york",
+      "name": "Нью-Йорк",
+      "country": "Америка Құрама Штаттары"
     }
   },
   {
@@ -1257,6 +1422,21 @@
       "slug": "los-angeles",
       "name": "লস অ্যাঞ্জেলেস",
       "country": "যুক্তরাষ্ট্র"
+    },
+    "ms": {
+      "slug": "los-angeles",
+      "name": "Los Angeles",
+      "country": "Amerika Syarikat"
+    },
+    "uz": {
+      "slug": "los-angeles",
+      "name": "Los-Anjeles",
+      "country": "Amerika Qoʻshma Shtatlari"
+    },
+    "kk": {
+      "slug": "los-angeles",
+      "name": "Лос-Анджелес",
+      "country": "Америка Құрама Штаттары"
     }
   },
   {
@@ -1362,6 +1542,21 @@
       "slug": "tokyo",
       "name": "টোকিও",
       "country": "জাপান"
+    },
+    "ms": {
+      "slug": "tokyo",
+      "name": "Tokyo",
+      "country": "Jepun"
+    },
+    "uz": {
+      "slug": "tokyo",
+      "name": "Tokio",
+      "country": "Yaponiya"
+    },
+    "kk": {
+      "slug": "tokyo",
+      "name": "Токио",
+      "country": "Жапония"
     }
   },
   {
@@ -1467,6 +1662,21 @@
       "slug": "beijing",
       "name": "বেইজিং",
       "country": "চীন"
+    },
+    "ms": {
+      "slug": "beijing",
+      "name": "Beijing",
+      "country": "China"
+    },
+    "uz": {
+      "slug": "beijing",
+      "name": "Pekin",
+      "country": "Xitoy"
+    },
+    "kk": {
+      "slug": "beijing",
+      "name": "Бейжің",
+      "country": "Қытай"
     }
   },
   {
@@ -1572,6 +1782,21 @@
       "slug": "singapore",
       "name": "সিঙ্গাপুর",
       "country": "সিঙ্গাপুর"
+    },
+    "ms": {
+      "slug": "singapore",
+      "name": "Singapura",
+      "country": "Singapura"
+    },
+    "uz": {
+      "slug": "singapore",
+      "name": "Singapur",
+      "country": "Singapur"
+    },
+    "kk": {
+      "slug": "singapore",
+      "name": "Сингапур",
+      "country": "Сингапур"
     }
   },
   {
@@ -1677,6 +1902,21 @@
       "slug": "mumbai",
       "name": "মুম্বাই",
       "country": "ভারত"
+    },
+    "ms": {
+      "slug": "mumbai",
+      "name": "Mumbai",
+      "country": "India"
+    },
+    "uz": {
+      "slug": "mumbai",
+      "name": "Mumbay",
+      "country": "Hindiston"
+    },
+    "kk": {
+      "slug": "mumbai",
+      "name": "Мумбаи",
+      "country": "Үндістан"
     }
   },
   {
@@ -1782,6 +2022,21 @@
       "slug": "sydney",
       "name": "সিডনি",
       "country": "অস্ট্রেলিয়া"
+    },
+    "ms": {
+      "slug": "sydney",
+      "name": "Sydney",
+      "country": "Australia"
+    },
+    "uz": {
+      "slug": "sydney",
+      "name": "Sidney",
+      "country": "Avstraliya"
+    },
+    "kk": {
+      "slug": "sydney",
+      "name": "Сидней",
+      "country": "Аустралия"
     }
   },
   {
@@ -1887,6 +2142,21 @@
       "slug": "riyadh",
       "name": "রিয়াদ",
       "country": "সৌদি আরব"
+    },
+    "ms": {
+      "slug": "riyadh",
+      "name": "Riyadh",
+      "country": "Arab Saudi"
+    },
+    "uz": {
+      "slug": "riyadh",
+      "name": "Ar-Riyod",
+      "country": "Saudiya Arabistoni"
+    },
+    "kk": {
+      "slug": "riyadh",
+      "name": "Эр-Рияд",
+      "country": "Сауд Арабиясы"
     }
   },
   {
@@ -1992,6 +2262,21 @@
       "slug": "doha",
       "name": "দোহা",
       "country": "কাতার"
+    },
+    "ms": {
+      "slug": "doha",
+      "name": "Doha",
+      "country": "Qatar"
+    },
+    "uz": {
+      "slug": "doha",
+      "name": "Doha",
+      "country": "Qatar"
+    },
+    "kk": {
+      "slug": "doha",
+      "name": "Доха",
+      "country": "Катар"
     }
   },
   {
@@ -2097,6 +2382,21 @@
       "slug": "amsterdam",
       "name": "আমস্টারডাম",
       "country": "নেদারল্যান্ডস"
+    },
+    "ms": {
+      "slug": "amsterdam",
+      "name": "Amsterdam",
+      "country": "Belanda"
+    },
+    "uz": {
+      "slug": "amsterdam",
+      "name": "Amsterdam",
+      "country": "Niderlandiya"
+    },
+    "kk": {
+      "slug": "amsterdam",
+      "name": "Амстердам",
+      "country": "Нидерланд"
     }
   },
   {
@@ -2202,6 +2502,21 @@
       "slug": "rome",
       "name": "রোম",
       "country": "ইতালি"
+    },
+    "ms": {
+      "slug": "rome",
+      "name": "Rom",
+      "country": "Itali"
+    },
+    "uz": {
+      "slug": "rome",
+      "name": "Rim",
+      "country": "Italiya"
+    },
+    "kk": {
+      "slug": "rome",
+      "name": "Рим",
+      "country": "Италия"
     }
   },
   {
@@ -2307,6 +2622,21 @@
       "slug": "madrid",
       "name": "মাদ্রিদ",
       "country": "স্পেন"
+    },
+    "ms": {
+      "slug": "madrid",
+      "name": "Madrid",
+      "country": "Sepanyol"
+    },
+    "uz": {
+      "slug": "madrid",
+      "name": "Madrid",
+      "country": "Ispaniya"
+    },
+    "kk": {
+      "slug": "madrid",
+      "name": "Мадрид",
+      "country": "Испания"
     }
   },
   {
@@ -2412,6 +2742,21 @@
       "slug": "athens",
       "name": "এথেন্স",
       "country": "গ্রিস"
+    },
+    "ms": {
+      "slug": "athens",
+      "name": "Athens",
+      "country": "Greece"
+    },
+    "uz": {
+      "slug": "athens",
+      "name": "Afina",
+      "country": "Gretsiya"
+    },
+    "kk": {
+      "slug": "athens",
+      "name": "Афина",
+      "country": "Грекия"
     }
   },
   {
@@ -2517,6 +2862,21 @@
       "slug": "vienna",
       "name": "ভিয়েনা",
       "country": "অস্ট্রিয়া"
+    },
+    "ms": {
+      "slug": "vienna",
+      "name": "Vienna",
+      "country": "Austria"
+    },
+    "uz": {
+      "slug": "vienna",
+      "name": "Vena",
+      "country": "Avstriya"
+    },
+    "kk": {
+      "slug": "vienna",
+      "name": "Вена",
+      "country": "Австрия"
     }
   },
   {
@@ -2622,6 +2982,21 @@
       "slug": "kyiv",
       "name": "কিয়েভ",
       "country": "ইউক্রেন"
+    },
+    "ms": {
+      "slug": "kyiv",
+      "name": "Kyiv",
+      "country": "Ukraine"
+    },
+    "uz": {
+      "slug": "kyiv",
+      "name": "Kiyev",
+      "country": "Ukraina"
+    },
+    "kk": {
+      "slug": "kyiv",
+      "name": "Киев",
+      "country": "Украина"
     }
   },
   {
@@ -2727,6 +3102,21 @@
       "slug": "tehran",
       "name": "তেহরান",
       "country": "ইরান"
+    },
+    "ms": {
+      "slug": "tehran",
+      "name": "Tehran",
+      "country": "Iran"
+    },
+    "uz": {
+      "slug": "tehran",
+      "name": "Tehron",
+      "country": "Eron"
+    },
+    "kk": {
+      "slug": "tehran",
+      "name": "Тегеран",
+      "country": "Иран"
     }
   },
   {
@@ -2832,6 +3222,21 @@
       "slug": "hong-kong",
       "name": "হংকং",
       "country": "চীন (হংকং)"
+    },
+    "ms": {
+      "slug": "hong-kong",
+      "name": "Hong Kong",
+      "country": "China (Hong Kong)"
+    },
+    "uz": {
+      "slug": "hong-kong",
+      "name": "Gonkong",
+      "country": "Xitoy (Gonkong)"
+    },
+    "kk": {
+      "slug": "hong-kong",
+      "name": "Гонконг",
+      "country": "Қытай (Гонконг)"
     }
   },
   {
@@ -2937,6 +3342,21 @@
       "slug": "bangkok",
       "name": "ব্যাংকক",
       "country": "থাইল্যান্ড"
+    },
+    "ms": {
+      "slug": "bangkok",
+      "name": "Bangkok",
+      "country": "Thailand"
+    },
+    "uz": {
+      "slug": "bangkok",
+      "name": "Bangkok",
+      "country": "Tailand"
+    },
+    "kk": {
+      "slug": "bangkok",
+      "name": "Бангкок",
+      "country": "Тайланд"
     }
   },
   {
@@ -3042,6 +3462,21 @@
       "slug": "toronto",
       "name": "টরন্টো",
       "country": "কানাডা"
+    },
+    "ms": {
+      "slug": "toronto",
+      "name": "Toronto",
+      "country": "Kanada"
+    },
+    "uz": {
+      "slug": "toronto",
+      "name": "Toronto",
+      "country": "Kanada"
+    },
+    "kk": {
+      "slug": "toronto",
+      "name": "Торонто",
+      "country": "Канада"
     }
   },
   {
@@ -3147,6 +3582,21 @@
       "slug": "sao-paulo",
       "name": "সাও পাওলো",
       "country": "ব্রাজিল"
+    },
+    "ms": {
+      "slug": "sao-paulo",
+      "name": "São Paulo",
+      "country": "Brazil"
+    },
+    "uz": {
+      "slug": "sao-paulo",
+      "name": "San-Paulu",
+      "country": "Braziliya"
+    },
+    "kk": {
+      "slug": "sao-paulo",
+      "name": "Сан-Паулу",
+      "country": "Бразилия"
     }
   },
   {
@@ -3252,6 +3702,21 @@
       "slug": "johannesburg",
       "name": "জোহানেসবার্গ",
       "country": "দক্ষিণ আফ্রিকা"
+    },
+    "ms": {
+      "slug": "johannesburg",
+      "name": "Johannesburg",
+      "country": "Afrika Selatan"
+    },
+    "uz": {
+      "slug": "johannesburg",
+      "name": "Yoxannesburg",
+      "country": "Janubiy Afrika"
+    },
+    "kk": {
+      "slug": "johannesburg",
+      "name": "Йоханнесбург",
+      "country": "Оңтүстік Африка"
     }
   }
 ]

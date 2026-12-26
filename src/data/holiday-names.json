@@ -1,5 +1,5 @@
 {
- "_": "Dünya resmî tatil adlarının çevirileri (İngilizce ad → tr, de, az, ar, fr, ru, id, fa, ur, ja, ko, zh, fil, th, es, pt, hi, bn); listede olmayan adlar İngilizce ve yerel adıyla gösterilir.",
+ "_": "Dünya resmî tatil adlarının çevirileri (İngilizce ad → tr, de, az, ar, fr, ru, id, fa, ur, ja, ko, zh, fil, th, es, pt, hi, bn, ms, uz, kk); listede olmayan adlar İngilizce ve yerel adıyla gösterilir.",
  "names": {
   "New Year's Day": {
    "tr": "Yılbaşı",
@@ -19,7 +19,10 @@
    "es": "Año Nuevo",
    "pt": "Dia de Ano-Novo",
    "hi": "नव वर्ष दिवस",
-   "bn": "নববর্ষ দিবস"
+   "bn": "নববর্ষ দিবস",
+   "ms": "Tahun Baharu",
+   "uz": "Yangi yil",
+   "kk": "Жаңа жыл"
   },
   "New Year holiday": {
    "tr": "Yılbaşı tatili",
@@ -39,7 +42,10 @@
    "es": "Festivo de Año Nuevo",
    "pt": "Feriado de Ano-Novo",
    "hi": "नव वर्ष की छुट्टी",
-   "bn": "নববর্ষের ছুটি"
+   "bn": "নববর্ষের ছুটি",
+   "ms": "Cuti Tahun Baharu",
+   "uz": "Yangi yil bayrami",
+   "kk": "Жаңа жыл мерекесі"
   },
   "Christmas Day": {
    "tr": "Noel",
@@ -59,7 +65,10 @@
    "es": "Navidad",
    "pt": "Natal",
    "hi": "क्रिसमस",
-   "bn": "বড়দিন"
+   "bn": "বড়দিন",
+   "ms": "Hari Krismas",
+   "uz": "Rojdestvo",
+   "kk": "Рождество"
   },
   "Christmas Eve": {
    "tr": "Noel arifesi",
@@ -79,7 +88,10 @@
    "es": "Nochebuena",
    "pt": "Véspera de Natal",
    "hi": "क्रिसमस की पूर्व संध्या",
-   "bn": "বড়দিনের আগের সন্ধ্যা"
+   "bn": "বড়দিনের আগের সন্ধ্যা",
+   "ms": "Malam Krismas",
+   "uz": "Rojdestvo arafasi",
+   "kk": "Рождество қарсаңы"
   },
   "Christmas Day (Orthodox)": {
    "tr": "Ortodoks Noeli",
@@ -99,7 +111,10 @@
    "es": "Navidad (ortodoxa)",
    "pt": "Natal (ortodoxo)",
    "hi": "क्रिसमस (ऑर्थोडॉक्स)",
-   "bn": "বড়দিন (অর্থোডক্স)"
+   "bn": "বড়দিন (অর্থোডক্স)",
+   "ms": "Krismas Ortodoks",
+   "uz": "Pravoslav Rojdestvosi",
+   "kk": "Православиелік Рождество"
   },
   "St. Stephen's Day": {
    "tr": "Noel'in ikinci günü (Aziz Stefanos Günü)",
@@ -119,7 +134,10 @@
    "es": "San Esteban",
    "pt": "Dia de Santo Estêvão",
    "hi": "संत स्टीफ़न दिवस",
-   "bn": "সেন্ট স্টিফেন দিবস"
+   "bn": "সেন্ট স্টিফেন দিবস",
+   "ms": "Hari St. Stefanus",
+   "uz": "Avliyo Stefan kuni",
+   "kk": "Әулие Стефан күні"
   },
   "Easter Monday": {
    "tr": "Paskalya Pazartesisi",
@@ -139,7 +157,10 @@
    "es": "Lunes de Pascua",
    "pt": "Segunda-feira de Páscoa",
    "hi": "ईस्टर सोमवार",
-   "bn": "ইস্টার সোমবার"
+   "bn": "ইস্টার সোমবার",
+   "ms": "Isnin Easter",
+   "uz": "Pasxa dushanbasi",
+   "kk": "Пасха дүйсенбісі"
   },
   "Easter Sunday": {
    "tr": "Paskalya",
@@ -159,7 +180,10 @@
    "es": "Domingo de Pascua",
    "pt": "Domingo de Páscoa",
    "hi": "ईस्टर रविवार",
-   "bn": "ইস্টার সানডে"
+   "bn": "ইস্টার সানডে",
+   "ms": "Ahad Easter",
+   "uz": "Pasxa yakshanbasi",
+   "kk": "Пасха жексенбісі"
   },
   "Good Friday": {
    "tr": "Kutsal Cuma",
@@ -179,7 +203,10 @@
    "es": "Viernes Santo",
    "pt": "Sexta-feira Santa",
    "hi": "गुड फ़्राइडे",
-   "bn": "গুড ফ্রাইডে"
+   "bn": "গুড ফ্রাইডে",
+   "ms": "Jumaat Agung",
+   "uz": "Muqaddas juma",
+   "kk": "Қасиетті жұма"
   },
   "Holy Saturday": {
    "tr": "Kutsal Cumartesi",
@@ -199,7 +226,10 @@
    "es": "Sábado Santo",
    "pt": "Sábado de Aleluia",
    "hi": "पवित्र शनिवार",
-   "bn": "পবিত্র শনিবার"
+   "bn": "পবিত্র শনিবার",
+   "ms": "Sabtu Suci",
+   "uz": "Muqaddas shanba",
+   "kk": "Қасиетті сенбі"
   },
   "Maundy Thursday": {
    "tr": "Kutsal Perşembe",
@@ -219,7 +249,10 @@
    "es": "Jueves Santo",
    "pt": "Quinta-feira Santa",
    "hi": "पवित्र गुरुवार",
-   "bn": "পবিত্র বৃহস্পতিবার"
+   "bn": "পবিত্র বৃহস্পতিবার",
+   "ms": "Khamis Suci",
+   "uz": "Muqaddas payshanba",
+   "kk": "Қасиетті бейсенбі"
   },
   "Labour Day": {
    "tr": "Emek ve Dayanışma Günü",
@@ -239,7 +272,10 @@
    "es": "Día del Trabajo",
    "pt": "Dia do Trabalho",
    "hi": "श्रमिक दिवस",
-   "bn": "শ্রমিক দিবস"
+   "bn": "শ্রমিক দিবস",
+   "ms": "Hari Pekerja",
+   "uz": "Mehnat kuni",
+   "kk": "Еңбек күні"
   },
   "International Workers' Day": {
    "tr": "Emek ve Dayanışma Günü",
@@ -259,7 +295,10 @@
    "es": "Día Internacional de los Trabajadores",
    "pt": "Dia Internacional dos Trabalhadores",
    "hi": "अंतरराष्ट्रीय श्रमिक दिवस",
-   "bn": "আন্তর্জাতিক শ্রমিক দিবস"
+   "bn": "আন্তর্জাতিক শ্রমিক দিবস",
+   "ms": "Hari Pekerja Antarabangsa",
+   "uz": "Xalqaro mehnatkashlar kuni",
+   "kk": "Халықаралық еңбекшілер күні"
   },
   "International Workers Day": {
    "tr": "Emek ve Dayanışma Günü",
@@ -279,7 +318,10 @@
    "es": "Día Internacional de los Trabajadores",
    "pt": "Dia Internacional dos Trabalhadores",
    "hi": "अंतरराष्ट्रीय श्रमिक दिवस",
-   "bn": "আন্তর্জাতিক শ্রমিক দিবস"
+   "bn": "আন্তর্জাতিক শ্রমিক দিবস",
+   "ms": "Hari Pekerja Antarabangsa",
+   "uz": "Xalqaro mehnatkashlar kuni",
+   "kk": "Халықаралық еңбекшілер күні"
   },
   "May Day": {
    "tr": "1 Mayıs",
@@ -299,7 +341,10 @@
    "es": "Primero de Mayo",
    "pt": "Primeiro de Maio",
    "hi": "मई दिवस",
-   "bn": "মে দিবস"
+   "bn": "মে দিবস",
+   "ms": "Hari Pekerja (1 Mei)",
+   "uz": "1-may",
+   "kk": "1 мамыр"
   },
   "Whit Monday": {
    "tr": "Pentekost Pazartesisi",
@@ -319,7 +364,10 @@
    "es": "Lunes de Pentecostés",
    "pt": "Segunda-feira de Pentecostes",
    "hi": "पेंटेकोस्ट सोमवार",
-   "bn": "পেন্টেকস্ট সোমবার"
+   "bn": "পেন্টেকস্ট সোমবার",
+   "ms": "Isnin Pentakosta",
+   "uz": "Hosil bayrami dushanbasi",
+   "kk": "Петрова дүйсенбісі"
   },
   "Pentecost": {
    "tr": "Pentekost",
@@ -339,7 +387,10 @@
    "es": "Pentecostés",
    "pt": "Pentecostes",
    "hi": "पेंटेकोस्ट",
-   "bn": "পেন্টেকস্ট"
+   "bn": "পেন্টেকস্ট",
+   "ms": "Pentakosta",
+   "uz": "Hosil bayrami (Pyatidesyatnitsa)",
+   "kk": "Елуінші күн мейрамы"
   },
   "Ascension Day": {
    "tr": "Göğe Yükseliş Günü",
@@ -359,7 +410,10 @@
    "es": "Día de la Ascensión",
    "pt": "Dia da Ascensão",
    "hi": "स्वर्गारोहण दिवस",
-   "bn": "স্বর্গারোহণ দিবস"
+   "bn": "স্বর্গারোহণ দিবস",
+   "ms": "Hari Kenaikan Isa",
+   "uz": "Isoning osmonga koʻtarilishi",
+   "kk": "Иса Мәсіхтің көкке көтерілуі"
   },
   "Epiphany": {
    "tr": "Epifani",
@@ -379,7 +433,10 @@
    "es": "Epifanía",
    "pt": "Epifania",
    "hi": "एपिफ़नी",
-   "bn": "এপিফানি"
+   "bn": "এপিফানি",
+   "ms": "Epifani",
+   "uz": "Kreshcheniye (Epifaniya)",
+   "kk": "Шоқыну мейрамы (Эпифания)"
   },
   "Independence Day": {
    "tr": "Bağımsızlık Günü",
@@ -399,7 +456,10 @@
    "es": "Día de la Independencia",
    "pt": "Dia da Independência",
    "hi": "स्वतंत्रता दिवस",
-   "bn": "স্বাধীনতা দিবস"
+   "bn": "স্বাধীনতা দিবস",
+   "ms": "Hari Kemerdekaan",
+   "uz": "Mustaqillik kuni",
+   "kk": "Тәуелсіздік күні"
   },
   "Assumption Day": {
    "tr": "Meryem'in Göğe Kabulü",
@@ -419,7 +479,10 @@
    "es": "Día de la Asunción",
    "pt": "Dia da Assunção",
    "hi": "स्वर्गारोपण दिवस",
-   "bn": "মেরির স্বর্গারোপণ দিবস"
+   "bn": "মেরির স্বর্গারোপণ দিবস",
+   "ms": "Pengangkatan Maria",
+   "uz": "Bibi Maryamning osmonga olinishi",
+   "kk": "Мәриям Ананың көкке алынуы"
   },
   "Assumption": {
    "tr": "Meryem'in Göğe Kabulü",
@@ -439,7 +502,10 @@
    "es": "Asunción",
    "pt": "Assunção",
    "hi": "स्वर्गारोपण",
-   "bn": "মেরির স্বর্গারোপণ"
+   "bn": "মেরির স্বর্গারোপণ",
+   "ms": "Pengangkatan Maria",
+   "uz": "Bibi Maryamning osmonga olinishi",
+   "kk": "Мәриям Ананың көкке алынуы"
   },
   "Assumption of the Virgin Mary": {
    "tr": "Meryem'in Göğe Kabulü",
@@ -459,7 +525,10 @@
    "es": "Asunción de la Virgen María",
    "pt": "Assunção de Nossa Senhora",
    "hi": "कुँवारी मरियम का स्वर्गारोपण",
-   "bn": "কুমারী মেরির স্বর্গারোপণ"
+   "bn": "কুমারী মেরির স্বর্গারোপণ",
+   "ms": "Pengangkatan Perawan Maria",
+   "uz": "Bibi Maryamning osmonga olinishi",
+   "kk": "Мәриям Ананың көкке алынуы"
   },
   "All Saints' Day": {
    "tr": "Azizler Günü",
@@ -479,7 +548,10 @@
    "es": "Día de Todos los Santos",
    "pt": "Dia de Todos os Santos",
    "hi": "सर्व संत दिवस",
-   "bn": "সকল সাধু দিবস"
+   "bn": "সকল সাধু দিবস",
+   "ms": "Hari Semua Orang Kudus",
+   "uz": "Barcha avliyolar kuni",
+   "kk": "Барлық әулиелер күні"
   },
   "All Saints Day": {
    "tr": "Azizler Günü",
@@ -499,7 +571,10 @@
    "es": "Día de Todos los Santos",
    "pt": "Dia de Todos os Santos",
    "hi": "सर्व संत दिवस",
-   "bn": "সকল সাধু দিবস"
+   "bn": "সকল সাধু দিবস",
+   "ms": "Hari Semua Orang Kudus",
+   "uz": "Barcha avliyolar kuni",
+   "kk": "Барлық әулиелер күні"
   },
   "Constitution Day": {
    "tr": "Anayasa Günü",
@@ -519,7 +594,10 @@
    "es": "Día de la Constitución",
    "pt": "Dia da Constituição",
    "hi": "संविधान दिवस",
-   "bn": "সংবিধান দিবস"
+   "bn": "সংবিধান দিবস",
+   "ms": "Hari Perlembagaan",
+   "uz": "Konstitutsiya kuni",
+   "kk": "Конституция күні"
   },
   "Corpus Christi": {
    "tr": "Corpus Christi",
@@ -539,7 +617,10 @@
    "es": "Corpus Christi",
    "pt": "Corpus Christi",
    "hi": "कॉर्पस क्रिस्टी",
-   "bn": "কর্পাস ক্রিস্টি"
+   "bn": "কর্পাস ক্রিস্টি",
+   "ms": "Corpus Christi",
+   "uz": "Masih tanasi bayrami",
+   "kk": "Мәсіх денесі мейрамы"
   },
   "Immaculate Conception": {
    "tr": "Lekesiz Gebelik Bayramı",
@@ -559,7 +640,10 @@
    "es": "Inmaculada Concepción",
    "pt": "Imaculada Conceição",
    "hi": "निष्कलंक गर्भाधान",
-   "bn": "নিষ্কলঙ্ক গর্ভধারণ"
+   "bn": "নিষ্কলঙ্ক গর্ভধারণ",
+   "ms": "Pengandungan Tanpa Noda",
+   "uz": "Bokira homiladorlik bayrami",
+   "kk": "Мінсіз құрсақ көтеру мейрамы"
   },
   "National Day": {
    "tr": "Ulusal Gün",
@@ -579,7 +663,10 @@
    "es": "Fiesta Nacional",
    "pt": "Dia Nacional",
    "hi": "राष्ट्रीय दिवस",
-   "bn": "জাতীয় দিবস"
+   "bn": "জাতীয় দিবস",
+   "ms": "Hari Kebangsaan",
+   "uz": "Milliy kun",
+   "kk": "Ұлттық күн"
   },
   "National Holiday": {
    "tr": "Ulusal Bayram",
@@ -599,7 +686,10 @@
    "es": "Fiesta Nacional",
    "pt": "Feriado Nacional",
    "hi": "राष्ट्रीय अवकाश",
-   "bn": "জাতীয় ছুটি"
+   "bn": "জাতীয় ছুটি",
+   "ms": "Cuti Kebangsaan",
+   "uz": "Milliy bayram",
+   "kk": "Ұлттық мереке"
   },
   "International Women's Day": {
    "tr": "Dünya Kadınlar Günü",
@@ -619,7 +709,10 @@
    "es": "Día Internacional de la Mujer",
    "pt": "Dia Internacional da Mulher",
    "hi": "अंतरराष्ट्रीय महिला दिवस",
-   "bn": "আন্তর্জাতিক নারী দিবস"
+   "bn": "আন্তর্জাতিক নারী দিবস",
+   "ms": "Hari Wanita Antarabangsa",
+   "uz": "Xalqaro xotin-qizlar kuni",
+   "kk": "Халықаралық әйелдер күні"
   },
   "Republic Day": {
    "tr": "Cumhuriyet Günü",
@@ -639,7 +732,10 @@
    "es": "Día de la República",
    "pt": "Dia da República",
    "hi": "गणतंत्र दिवस",
-   "bn": "প্রজাতন্ত্র দিবস"
+   "bn": "প্রজাতন্ত্র দিবস",
+   "ms": "Hari Republik",
+   "uz": "Respublika kuni",
+   "kk": "Республика күні"
   },
   "Armistice Day": {
    "tr": "Ateşkes Günü",
@@ -659,7 +755,10 @@
    "es": "Día del Armisticio",
    "pt": "Dia do Armistício",
    "hi": "युद्धविराम दिवस",
-   "bn": "যুদ্ধবিরতি দিবস"
+   "bn": "যুদ্ধবিরতি দিবস",
+   "ms": "Hari Gencatan Senjata",
+   "uz": "Sulh kuni",
+   "kk": "Бітім күні"
   },
   "Liberation Day": {
    "tr": "Kurtuluş Günü",
@@ -679,7 +778,10 @@
    "es": "Día de la Liberación",
    "pt": "Dia da Libertação",
    "hi": "मुक्ति दिवस",
-   "bn": "মুক্তি দিবস"
+   "bn": "মুক্তি দিবস",
+   "ms": "Hari Pembebasan",
+   "uz": "Ozodlik kuni",
+   "kk": "Азаттық күні"
   },
   "Freedom Day": {
    "tr": "Özgürlük Günü",
@@ -699,7 +801,10 @@
    "es": "Día de la Libertad",
    "pt": "Dia da Liberdade",
    "hi": "आज़ादी दिवस",
-   "bn": "স্বাধীনতা দিবস"
+   "bn": "স্বাধীনতা দিবস",
+   "ms": "Hari Kebebasan",
+   "uz": "Erkinlik kuni",
+   "kk": "Бостандық күні"
   },
   "Victory Day": {
    "tr": "Zafer Günü",
@@ -719,7 +824,10 @@
    "es": "Día de la Victoria",
    "pt": "Dia da Vitória",
    "hi": "विजय दिवस",
-   "bn": "বিজয় দিবস"
+   "bn": "বিজয় দিবস",
+   "ms": "Hari Kemenangan",
+   "uz": "Gʻalaba kuni",
+   "kk": "Жеңіс күні"
   },
   "Victory in Europe Day": {
    "tr": "Avrupa'da Zafer Günü",
@@ -739,7 +847,10 @@
    "es": "Día de la Victoria en Europa",
    "pt": "Dia da Vitória na Europa",
    "hi": "यूरोप में विजय दिवस",
-   "bn": "ইউরোপে বিজয় দিবস"
+   "bn": "ইউরোপে বিজয় দিবস",
+   "ms": "Hari Kemenangan di Eropah",
+   "uz": "Yevropada Gʻalaba kuni",
+   "kk": "Еуропадағы Жеңіс күні"
   },
   "Children's Day": {
    "tr": "Çocuk Bayramı",
@@ -759,7 +870,10 @@
    "es": "Día del Niño",
    "pt": "Dia das Crianças",
    "hi": "बाल दिवस",
-   "bn": "শিশু দিবস"
+   "bn": "শিশু দিবস",
+   "ms": "Hari Kanak-kanak",
+   "uz": "Bolalar kuni",
+   "kk": "Балалар күні"
   },
   "Saint George's Day": {
    "tr": "Aziz Yorgi Günü",
@@ -779,7 +893,10 @@
    "es": "Día de San Jorge",
    "pt": "Dia de São Jorge",
    "hi": "संत जॉर्ज दिवस",
-   "bn": "সেন্ট জর্জ দিবস"
+   "bn": "সেন্ট জর্জ দিবস",
+   "ms": "Hari St. George",
+   "uz": "Avliyo Georgiy kuni",
+   "kk": "Әулие Георгий күні"
   },
   "Defender of the Fatherland Day": {
    "tr": "Vatan Savunucuları Günü",
@@ -799,7 +916,10 @@
    "es": "Día del Defensor de la Patria",
    "pt": "Dia do Defensor da Pátria",
    "hi": "पितृभूमि रक्षक दिवस",
-   "bn": "পিতৃভূমি রক্ষক দিবস"
+   "bn": "পিতৃভূমি রক্ষক দিবস",
+   "ms": "Hari Pembela Tanah Air",
+   "uz": "Vatan himoyachilari kuni",
+   "kk": "Отан қорғаушылар күні"
   },
   "Chinese New Year": {
    "tr": "Çin Yeni Yılı",
@@ -819,7 +939,10 @@
    "es": "Año Nuevo chino",
    "pt": "Ano-Novo chinês",
    "hi": "चीनी नव वर्ष",
-   "bn": "চীনা নববর্ষ"
+   "bn": "চীনা নববর্ষ",
+   "ms": "Tahun Baru Cina",
+   "uz": "Xitoy Yangi yili",
+   "kk": "Қытай Жаңа жылы"
   },
   "Dragon Boat Festival": {
    "tr": "Ejderha Teknesi Festivali",
@@ -839,7 +962,10 @@
    "es": "Festival del Bote del Dragón",
    "pt": "Festival do Barco do Dragão",
    "hi": "ड्रैगन बोट उत्सव",
-   "bn": "ড্রাগন বোট উৎসব"
+   "bn": "ড্রাগন বোট উৎসব",
+   "ms": "Pesta Perahu Naga",
+   "uz": "Ajdar qayiqlari bayrami",
+   "kk": "Айдаһар қайықтары мерекесі"
   },
   "Eid Al-Adha": {
    "tr": "Kurban Bayramı",
@@ -859,7 +985,10 @@
    "es": "Eid al-Adha",
    "pt": "Eid al-Adha",
    "hi": "ईद उल-अज़हा",
-   "bn": "ঈদুল আজহা"
+   "bn": "ঈদুল আজহা",
+   "ms": "Hari Raya Aidiladha",
+   "uz": "Qurbon hayit",
+   "kk": "Құрбан айт"
   },
   "Eid al-Adha": {
    "tr": "Kurban Bayramı",
@@ -879,7 +1008,10 @@
    "es": "Eid al-Adha",
    "pt": "Eid al-Adha",
    "hi": "ईद उल-अज़हा",
-   "bn": "ঈদুল আজহা"
+   "bn": "ঈদুল আজহা",
+   "ms": "Hari Raya Aidiladha",
+   "uz": "Qurbon hayit",
+   "kk": "Құрбан айт"
   },
   "Eid al-Fitr": {
    "tr": "Ramazan Bayramı",
@@ -899,7 +1031,10 @@
    "es": "Eid al-Fitr",
    "pt": "Eid al-Fitr",
    "hi": "ईद उल-फ़ित्र",
-   "bn": "ঈদুল ফিতর"
+   "bn": "ঈদুল ফিতর",
+   "ms": "Hari Raya Aidilfitri",
+   "uz": "Ramazon hayiti",
+   "kk": "Ораза айт"
   },
   "Eid Al-Fitr": {
    "tr": "Ramazan Bayramı",
@@ -919,7 +1054,10 @@
    "es": "Eid al-Fitr",
    "pt": "Eid al-Fitr",
    "hi": "ईद उल-फ़ित्र",
-   "bn": "ঈদুল ফিতর"
+   "bn": "ঈদুল ফিতর",
+   "ms": "Hari Raya Aidilfitri",
+   "uz": "Ramazon hayiti",
+   "kk": "Ораза айт"
   },
   "Islamic New Year": {
    "tr": "Hicri Yılbaşı",
@@ -939,7 +1077,10 @@
    "es": "Año Nuevo islámico",
    "pt": "Ano-Novo islâmico",
    "hi": "इस्लामी नव वर्ष",
-   "bn": "ইসলামি নববর্ষ"
+   "bn": "ইসলামি নববর্ষ",
+   "ms": "Awal Muharam (Maal Hijrah)",
+   "uz": "Hijriy yangi yil",
+   "kk": "Һижри жаңа жылы"
   },
   "Prophet Muhammad's Birthday (Tentative Date)": {
    "tr": "Mevlid Kandili (yaklaşık tarih)",
@@ -959,7 +1100,10 @@
    "es": "Nacimiento del Profeta Mahoma (fecha provisional)",
    "pt": "Nascimento do Profeta Maomé (data provisória)",
    "hi": "पैग़ंबर मुहम्मद का जन्मदिन (अनुमानित तारीख)",
-   "bn": "ঈদে মিলাদুন্নবী (আনুমানিক তারিখ)"
+   "bn": "ঈদে মিলাদুন্নবী (আনুমানিক তারিখ)",
+   "ms": "Maulidur Rasul (tarikh anggaran)",
+   "uz": "Mavlud (taxminiy sana)",
+   "kk": "Мәулід (болжамды күн)"
   },
   "Thanksgiving Day": {
    "tr": "Şükran Günü",
@@ -979,7 +1123,10 @@
    "es": "Día de Acción de Gracias",
    "pt": "Dia de Ação de Graças",
    "hi": "थैंक्सगिविंग डे",
-   "bn": "থ্যাংকসগিভিং ডে"
+   "bn": "থ্যাংকসগিভিং ডে",
+   "ms": "Hari Kesyukuran",
+   "uz": "Shukrona kuni",
+   "kk": "Алғыс айту күні"
   },
   "Thanksgiving": {
    "tr": "Şükran Günü",
@@ -999,7 +1146,10 @@
    "es": "Acción de Gracias",
    "pt": "Ação de Graças",
    "hi": "थैंक्सगिविंग",
-   "bn": "থ্যাংকসগিভিং"
+   "bn": "থ্যাংকসগিভিং",
+   "ms": "Hari Kesyukuran",
+   "uz": "Shukrona kuni",
+   "kk": "Алғыс айту күні"
   },
   "Memorial Day": {
    "tr": "Anma Günü",
@@ -1019,7 +1169,10 @@
    "es": "Día de los Caídos",
    "pt": "Dia da Memória",
    "hi": "मेमोरियल डे",
-   "bn": "মেমোরিয়াল ডে"
+   "bn": "মেমোরিয়াল ডে",
+   "ms": "Hari Peringatan",
+   "uz": "Xotira kuni",
+   "kk": "Еске алу күні"
   },
   "Labor Day": {
    "tr": "İşçi Bayramı (ABD)",
@@ -1039,7 +1192,10 @@
    "es": "Día del Trabajo",
    "pt": "Dia do Trabalho (EUA)",
    "hi": "श्रमिक दिवस",
-   "bn": "শ্রমিক দিবস"
+   "bn": "শ্রমিক দিবস",
+   "ms": "Hari Pekerja (AS)",
+   "uz": "Mehnat kuni (AQSh)",
+   "kk": "Еңбек күні (АҚШ)"
   },
   "Early May Bank Holiday": {
    "tr": "Mayıs başı resmî tatili",
@@ -1059,7 +1215,10 @@
    "es": "Festivo bancario de principios de mayo",
    "pt": "Feriado bancário do início de maio",
    "hi": "मई की शुरुआत का बैंक अवकाश",
-   "bn": "মে মাসের প্রথম ব্যাংক ছুটি"
+   "bn": "মে মাসের প্রথম ব্যাংক ছুটি",
+   "ms": "Cuti Bank Awal Mei",
+   "uz": "May boshidagi bank dam olish kuni",
+   "kk": "Мамыр басындағы банк демалысы"
   },
   "Spring Bank Holiday": {
    "tr": "Bahar resmî tatili",
@@ -1079,7 +1238,10 @@
    "es": "Festivo bancario de primavera",
    "pt": "Feriado bancário da primavera",
    "hi": "वसंत बैंक अवकाश",
-   "bn": "বসন্তের ব্যাংক ছুটি"
+   "bn": "বসন্তের ব্যাংক ছুটি",
+   "ms": "Cuti Bank Musim Bunga",
+   "uz": "Bahorgi bank dam olish kuni",
+   "kk": "Көктемгі банк демалысы"
   },
   "German Unity Day": {
    "tr": "Alman Birliği Günü",
@@ -1099,7 +1261,10 @@
    "es": "Día de la Unidad Alemana",
    "pt": "Dia da Unidade Alemã",
    "hi": "जर्मन एकता दिवस",
-   "bn": "জার্মান ঐক্য দিবস"
+   "bn": "জার্মান ঐক্য দিবস",
+   "ms": "Hari Penyatuan Jerman",
+   "uz": "Germaniya birligi kuni",
+   "kk": "Германия бірлігі күні"
   },
   "Bastille Day": {
    "tr": "Bastille Günü (Fransa Ulusal Bayramı)",
@@ -1119,7 +1284,10 @@
    "es": "Día de la Bastilla",
    "pt": "Dia da Bastilha",
    "hi": "बैस्टिल दिवस",
-   "bn": "বাস্তিল দিবস"
+   "bn": "বাস্তিল দিবস",
+   "ms": "Hari Bastille",
+   "uz": "Bastiliya kuni",
+   "kk": "Бастилия күні"
   },
   "King's Day": {
    "tr": "Kral Günü",
@@ -1139,7 +1307,10 @@
    "es": "Día del Rey",
    "pt": "Dia do Rei",
    "hi": "राजा दिवस",
-   "bn": "রাজা দিবস"
+   "bn": "রাজা দিবস",
+   "ms": "Hari Raja",
+   "uz": "Qirol kuni",
+   "kk": "Король күні"
   },
   "Nauryz Meyramy": {
    "tr": "Nevruz",
@@ -1159,7 +1330,10 @@
    "es": "Nauryz",
    "pt": "Nauryz",
    "hi": "नौरोज़",
-   "bn": "নওরোজ"
+   "bn": "নওরোজ",
+   "ms": "Nowruz",
+   "uz": "Navroʻz",
+   "kk": "Наурыз мейрамы"
   },
   "Clean Monday": {
    "tr": "Temiz Pazartesi",
@@ -1179,7 +1353,10 @@
    "es": "Lunes Limpio",
    "pt": "Segunda-feira Limpa",
    "hi": "स्वच्छ सोमवार",
-   "bn": "শুদ্ধ সোমবার"
+   "bn": "শুদ্ধ সোমবার",
+   "ms": "Isnin Bersih",
+   "uz": "Toza dushanba",
+   "kk": "Таза дүйсенбі"
   },
   "Annunciation": {
    "tr": "Meryem'e Müjde",
@@ -1199,7 +1376,10 @@
    "es": "Anunciación",
    "pt": "Anunciação",
    "hi": "उद्घोषणा पर्व",
-   "bn": "শুভবার্তা পর্ব"
+   "bn": "শুভবার্তা পর্ব",
+   "ms": "Hari Pemberitahuan",
+   "uz": "Xushxabar bayrami",
+   "kk": "Хабарландыру мейрамы"
   },
   "Greek Independence Day": {
    "tr": "Yunanistan Bağımsızlık Günü",
@@ -1219,7 +1399,10 @@
    "es": "Día de la Independencia de Grecia",
    "pt": "Dia da Independência da Grécia",
    "hi": "यूनान स्वतंत्रता दिवस",
-   "bn": "গ্রিসের স্বাধীনতা দিবস"
+   "bn": "গ্রিসের স্বাধীনতা দিবস",
+   "ms": "Hari Kemerdekaan Greece",
+   "uz": "Gretsiya mustaqillik kuni",
+   "kk": "Грекия тәуелсіздік күні"
   },
   "Ochi Day": {
    "tr": "Ohi Günü",
@@ -1239,7 +1422,10 @@
    "es": "Día del No (Ochi)",
    "pt": "Dia do Não (Ochi)",
    "hi": "ओखी दिवस",
-   "bn": "ওখি দিবস"
+   "bn": "ওখি দিবস",
+   "ms": "Hari Ochi",
+   "uz": "Oxi kuni",
+   "kk": "Охи күні"
   },
   "Labour Day (Orthodox)": {
    "tr": "Emek ve Dayanışma Günü",
@@ -1259,7 +1445,10 @@
    "es": "Día del Trabajo (ortodoxo)",
    "pt": "Dia do Trabalho (ortodoxo)",
    "hi": "श्रमिक दिवस (ऑर्थोडॉक्स)",
-   "bn": "শ্রমিক দিবস (অর্থোডক্স)"
+   "bn": "শ্রমিক দিবস (অর্থোডক্স)",
+   "ms": "Hari Pekerja",
+   "uz": "Mehnat kuni",
+   "kk": "Еңбек күні"
   },
   "Veterans Day": {
    "tr": "Gaziler Günü",
@@ -1279,7 +1468,10 @@
    "es": "Día de los Veteranos",
    "pt": "Dia dos Veteranos",
    "hi": "वेटरन्स डे",
-   "bn": "ভেটেরান্স ডে"
+   "bn": "ভেটেরান্স ডে",
+   "ms": "Hari Veteran",
+   "uz": "Faxriylar kuni",
+   "kk": "Ардагерлер күні"
   },
   "Martin Luther King, Jr. Day": {
    "tr": "Martin Luther King Günü",
@@ -1299,7 +1491,10 @@
    "es": "Día de Martin Luther King Jr.",
    "pt": "Dia de Martin Luther King Jr.",
    "hi": "मार्टिन लूथर किंग जूनियर दिवस",
-   "bn": "মার্টিন লুথার কিং জুনিয়র দিবস"
+   "bn": "মার্টিন লুথার কিং জুনিয়র দিবস",
+   "ms": "Hari Martin Luther King",
+   "uz": "Martin Lyuter King kuni",
+   "kk": "Мартин Лютер Кинг күні"
   },
   "Presidents Day": {
    "tr": "Başkanlar Günü",
@@ -1319,7 +1514,10 @@
    "es": "Día de los Presidentes",
    "pt": "Dia dos Presidentes",
    "hi": "राष्ट्रपति दिवस",
-   "bn": "প্রেসিডেন্টস ডে"
+   "bn": "প্রেসিডেন্টস ডে",
+   "ms": "Hari Presiden",
+   "uz": "Prezidentlar kuni",
+   "kk": "Президенттер күні"
   },
   "Juneteenth National Independence Day": {
    "tr": "Juneteenth (Köleliğin Sonu Günü)",
@@ -1339,7 +1537,10 @@
    "es": "Juneteenth (Día de la Emancipación)",
    "pt": "Juneteenth (Dia da Emancipação)",
    "hi": "जूनटींथ (दासता उन्मूलन दिवस)",
-   "bn": "জুনটিন্থ (দাসপ্রথা অবসান দিবস)"
+   "bn": "জুনটিন্থ (দাসপ্রথা অবসান দিবস)",
+   "ms": "Juneteenth (Hari Pembebasan Hamba)",
+   "uz": "Juneteenth (qullikdan ozod boʻlish kuni)",
+   "kk": "Джунтинс (құлдықтан азат ету күні)"
   },
   "Canada Day": {
    "tr": "Kanada Günü",
@@ -1359,7 +1560,10 @@
    "es": "Día de Canadá",
    "pt": "Dia do Canadá",
    "hi": "कनाडा दिवस",
-   "bn": "কানাডা দিবস"
+   "bn": "কানাডা দিবস",
+   "ms": "Hari Kanada",
+   "uz": "Kanada kuni",
+   "kk": "Канада күні"
   },
   "Victoria Day": {
    "tr": "Victoria Günü",
@@ -1379,7 +1583,10 @@
    "es": "Día de la Reina Victoria",
    "pt": "Dia da Rainha Vitória",
    "hi": "विक्टोरिया दिवस",
-   "bn": "ভিক্টোরিয়া দিবস"
+   "bn": "ভিক্টোরিয়া দিবস",
+   "ms": "Hari Victoria",
+   "uz": "Viktoriya kuni",
+   "kk": "Виктория күні"
   },
   "Australia Day": {
    "tr": "Avustralya Günü",
@@ -1399,7 +1606,10 @@
    "es": "Día de Australia",
    "pt": "Dia da Austrália",
    "hi": "ऑस्ट्रेलिया दिवस",
-   "bn": "অস্ট্রেলিয়া দিবস"
+   "bn": "অস্ট্রেলিয়া দিবস",
+   "ms": "Hari Australia",
+   "uz": "Avstraliya kuni",
+   "kk": "Аустралия күні"
   },
   "Anzac Day": {
    "tr": "Anzak Günü",
@@ -1419,7 +1629,10 @@
    "es": "Día de Anzac",
    "pt": "Dia Anzac",
    "hi": "एंज़ैक दिवस",
-   "bn": "আনজাক দিবস"
+   "bn": "আনজাক দিবস",
+   "ms": "Hari Anzac",
+   "uz": "Anzak kuni",
+   "kk": "Анзак күні"
   },
   "Saint Patrick's Day": {
    "tr": "Aziz Patrick Günü",
@@ -1439,7 +1652,10 @@
    "es": "Día de San Patricio",
    "pt": "Dia de São Patrício",
    "hi": "संत पैट्रिक दिवस",
-   "bn": "সেন্ট প্যাট্রিক দিবস"
+   "bn": "সেন্ট প্যাট্রিক দিবস",
+   "ms": "Hari St. Patrick",
+   "uz": "Avliyo Patrik kuni",
+   "kk": "Әулие Патрик күні"
   },
   "Mother's Day": {
    "tr": "Anneler Günü",
@@ -1459,7 +1675,10 @@
    "es": "Día de la Madre",
    "pt": "Dia das Mães",
    "hi": "मातृ दिवस",
-   "bn": "মা দিবস"
+   "bn": "মা দিবস",
+   "ms": "Hari Ibu",
+   "uz": "Onalar kuni",
+   "kk": "Аналар күні"
   },
   "Mid-Autumn Festival": {
    "tr": "Sonbahar Ortası Festivali",
@@ -1479,7 +1698,10 @@
    "es": "Festival de Medio Otoño",
    "pt": "Festival do Meio do Outono",
    "hi": "मध्य-शरद उत्सव",
-   "bn": "মধ্য-শরৎ উৎসব"
+   "bn": "মধ্য-শরৎ উৎসব",
+   "ms": "Pesta Kuih Bulan",
+   "uz": "Kuz oʻrtasi bayrami",
+   "kk": "Күз ортасы мерекесі"
   },
   "Lunar New Year": {
    "tr": "Ay Yeni Yılı",
@@ -1499,7 +1721,10 @@
    "es": "Año Nuevo lunar",
    "pt": "Ano-Novo lunar",
    "hi": "चंद्र नव वर्ष",
-   "bn": "চান্দ্র নববর্ষ"
+   "bn": "চান্দ্র নববর্ষ",
+   "ms": "Tahun Baru Cina",
+   "uz": "Oy taqvimi boʻyicha Yangi yil",
+   "kk": "Ай күнтізбесі бойынша Жаңа жыл"
   },
   "Chinese New Year (Spring Festival)": {
    "tr": "Çin Yeni Yılı (Bahar Bayramı)",
@@ -1519,7 +1744,10 @@
    "es": "Año Nuevo chino (Fiesta de la Primavera)",
    "pt": "Ano-Novo chinês (Festa da Primavera)",
    "hi": "चीनी नव वर्ष (वसंत उत्सव)",
-   "bn": "চীনা নববর্ষ (বসন্ত উৎসব)"
+   "bn": "চীনা নববর্ষ (বসন্ত উৎসব)",
+   "ms": "Tahun Baru Cina (Pesta Musim Bunga)",
+   "uz": "Xitoy Yangi yili (Bahor bayrami)",
+   "kk": "Қытай Жаңа жылы (Көктем мерекесі)"
   },
   "Good Friday (Orthodox)": {
    "tr": "Ortodoks Kutsal Cuma",
@@ -1539,7 +1767,10 @@
    "es": "Viernes Santo (ortodoxo)",
    "pt": "Sexta-feira Santa (ortodoxa)",
    "hi": "गुड फ़्राइडे (ऑर्थोडॉक्स)",
-   "bn": "গুড ফ্রাইডে (অর্থোডক্স)"
+   "bn": "গুড ফ্রাইডে (অর্থোডক্স)",
+   "ms": "Jumaat Agung Ortodoks",
+   "uz": "Pravoslav muqaddas jumasi",
+   "kk": "Православиелік қасиетті жұма"
   },
   "Easter Monday (Orthodox)": {
    "tr": "Ortodoks Paskalya Pazartesisi",
@@ -1559,7 +1790,10 @@
    "es": "Lunes de Pascua (ortodoxo)",
    "pt": "Segunda-feira de Páscoa (ortodoxa)",
    "hi": "ईस्टर सोमवार (ऑर्थोडॉक्स)",
-   "bn": "ইস্টার সোমবার (অর্থোডক্স)"
+   "bn": "ইস্টার সোমবার (অর্থোডক্স)",
+   "ms": "Isnin Easter Ortodoks",
+   "uz": "Pravoslav Pasxa dushanbasi",
+   "kk": "Православиелік Пасха дүйсенбісі"
   },
   "Unity Day": {
    "tr": "Birlik Günü",
@@ -1579,7 +1813,10 @@
    "es": "Día de la Unidad",
    "pt": "Dia da Unidade",
    "hi": "एकता दिवस",
-   "bn": "ঐক্য দিবস"
+   "bn": "ঐক্য দিবস",
+   "ms": "Hari Perpaduan",
+   "uz": "Birlik kuni",
+   "kk": "Бірлік күні"
   },
   "Russia Day": {
    "tr": "Rusya Günü",
@@ -1599,7 +1836,10 @@
    "es": "Día de Rusia",
    "pt": "Dia da Rússia",
    "hi": "रूस दिवस",
-   "bn": "রাশিয়া দিবস"
+   "bn": "রাশিয়া দিবস",
+   "ms": "Hari Rusia",
+   "uz": "Rossiya kuni",
+   "kk": "Ресей күні"
   },
   "Workers' Day": {
    "tr": "İşçi Bayramı",
@@ -1619,7 +1859,10 @@
    "es": "Día de los Trabajadores",
    "pt": "Dia dos Trabalhadores",
    "hi": "श्रमिक दिवस",
-   "bn": "শ্রমিক দিবস"
+   "bn": "শ্রমিক দিবস",
+   "ms": "Hari Pekerja",
+   "uz": "Ishchilar kuni",
+   "kk": "Жұмысшылар күні"
   },
   "Youth Day": {
    "tr": "Gençlik Günü",
@@ -1639,7 +1882,10 @@
    "es": "Día de la Juventud",
    "pt": "Dia da Juventude",
    "hi": "युवा दिवस",
-   "bn": "যুব দিবস"
+   "bn": "যুব দিবস",
+   "ms": "Hari Belia",
+   "uz": "Yoshlar kuni",
+   "kk": "Жастар күні"
   },
   "Heritage Day": {
    "tr": "Miras Günü",
@@ -1659,7 +1905,10 @@
    "es": "Día del Patrimonio",
    "pt": "Dia do Patrimônio",
    "hi": "विरासत दिवस",
-   "bn": "ঐতিহ্য দিবস"
+   "bn": "ঐতিহ্য দিবস",
+   "ms": "Hari Warisan",
+   "uz": "Meros kuni",
+   "kk": "Мұра күні"
   },
   "Human Rights Day": {
    "tr": "İnsan Hakları Günü",
@@ -1679,7 +1928,10 @@
    "es": "Día de los Derechos Humanos",
    "pt": "Dia dos Direitos Humanos",
    "hi": "मानवाधिकार दिवस",
-   "bn": "মানবাধিকার দিবস"
+   "bn": "মানবাধিকার দিবস",
+   "ms": "Hari Hak Asasi Manusia",
+   "uz": "Inson huquqlari kuni",
+   "kk": "Адам құқықтары күні"
   },
   "Isra and Mi'raj": {
    "tr": "İsra ve Miraç",
@@ -1699,7 +1951,10 @@
    "es": "Isra y Miraj",
    "pt": "Isra e Miraj",
    "hi": "इसरा और मेराज",
-   "bn": "শবে মেরাজ"
+   "bn": "শবে মেরাজ",
+   "ms": "Israk dan Mikraj",
+   "uz": "Meroj kechasi",
+   "kk": "Миғраж түні"
   },
   "Day of Silence (Nyepi)": {
    "tr": "Sessizlik Günü (Nyepi)",
@@ -1719,7 +1974,10 @@
    "es": "Día del Silencio (Nyepi)",
    "pt": "Dia do Silêncio (Nyepi)",
    "hi": "मौन दिवस (न्येपी)",
-   "bn": "নীরবতার দিন (নিয়েপি)"
+   "bn": "নীরবতার দিন (নিয়েপি)",
+   "ms": "Hari Nyepi",
+   "uz": "Sukunat kuni (Nyepi)",
+   "kk": "Тыныштық күні (Ньепи)"
   },
   "Vesak": {
    "tr": "Vesak (Buda Günü)",
@@ -1739,7 +1997,10 @@
    "es": "Vesak",
    "pt": "Vesak",
    "hi": "वेसाक",
-   "bn": "ভেসাক"
+   "bn": "ভেসাক",
+   "ms": "Hari Wesak",
+   "uz": "Vesak",
+   "kk": "Весак"
   },
   "Pancasila Day": {
    "tr": "Pancasila Günü",
@@ -1759,7 +2020,10 @@
    "es": "Día de la Pancasila",
    "pt": "Dia da Pancasila",
    "hi": "पंचशील दिवस",
-   "bn": "পঞ্চশীলা দিবস"
+   "bn": "পঞ্চশীলা দিবস",
+   "ms": "Hari Pancasila",
+   "uz": "Pancasila kuni",
+   "kk": "Панчасила күні"
   },
   "Prophet Muhammad's Birthday": {
    "tr": "Mevlid-i Nebi",
@@ -1779,7 +2043,10 @@
    "es": "Nacimiento del Profeta",
    "pt": "Nascimento do Profeta",
    "hi": "मिलाद-उन-नबी",
-   "bn": "ঈদে মিলাদুন্নবী"
+   "bn": "ঈদে মিলাদুন্নবী",
+   "ms": "Maulidur Rasul",
+   "uz": "Mavlud (Paygʻambar tavalludi)",
+   "kk": "Мәулід (Пайғамбар туған күн)"
   },
   "Holi": {
    "tr": "Holi",
@@ -1799,7 +2066,10 @@
    "es": "Holi",
    "pt": "Holi",
    "hi": "होली",
-   "bn": "দোলযাত্রা (হোলি)"
+   "bn": "দোলযাত্রা (হোলি)",
+   "ms": "Holi",
+   "uz": "Xoli",
+   "kk": "Холи"
   },
   "Ram Navami": {
    "tr": "Ram Navami",
@@ -1819,7 +2089,10 @@
    "es": "Rama Navami",
    "pt": "Rama Navami",
    "hi": "राम नवमी",
-   "bn": "রামনবমী"
+   "bn": "রামনবমী",
+   "ms": "Rama Navami",
+   "uz": "Rama Navami",
+   "kk": "Рама Навами"
   },
   "Mahavir Jayanti": {
    "tr": "Mahavir Jayanti",
@@ -1839,7 +2112,10 @@
    "es": "Mahavir Jayanti",
    "pt": "Mahavir Jayanti",
    "hi": "महावीर जयंती",
-   "bn": "মহাবীর জয়ন্তী"
+   "bn": "মহাবীর জয়ন্তী",
+   "ms": "Mahavir Jayanti",
+   "uz": "Mahavir Jayanti",
+   "kk": "Махавир Джаянти"
   },
   "Buddha Purnima": {
    "tr": "Buddha Purnima",
@@ -1859,7 +2135,10 @@
    "es": "Buda Purnima",
    "pt": "Buda Purnima",
    "hi": "बुद्ध पूर्णिमा",
-   "bn": "বুদ্ধ পূর্ণিমা"
+   "bn": "বুদ্ধ পূর্ণিমা",
+   "ms": "Buddha Purnima",
+   "uz": "Budda Purnima",
+   "kk": "Будда Пурнима"
   },
   "Muharram (Ashura)": {
    "tr": "Muharrem (Aşure)",
@@ -1879,7 +2158,10 @@
    "es": "Muharram (Ashura)",
    "pt": "Muharram (Ashura)",
    "hi": "मुहर्रम",
-   "bn": "মহররম (আশুরা)"
+   "bn": "মহররম (আশুরা)",
+   "ms": "Muharam (Asyura)",
+   "uz": "Muharram (Ashuro)",
+   "kk": "Мұхаррам (Ашура)"
   },
   "Janmashtami": {
    "tr": "Janmashtami",
@@ -1899,7 +2181,10 @@
    "es": "Janmashtami",
    "pt": "Janmashtami",
    "hi": "जन्माष्टमी",
-   "bn": "জন্মাষ্টমী"
+   "bn": "জন্মাষ্টমী",
+   "ms": "Janmashtami",
+   "uz": "Janmashtami",
+   "kk": "Джанмаштами"
   },
   "Gandhi Jayanti": {
    "tr": "Gandhi'nin Doğum Günü",
@@ -1919,7 +2204,10 @@
    "es": "Natalicio de Gandhi",
    "pt": "Aniversário de Gandhi",
    "hi": "गांधी जयंती",
-   "bn": "গান্ধী জয়ন্তী"
+   "bn": "গান্ধী জয়ন্তী",
+   "ms": "Hari Lahir Gandhi",
+   "uz": "Gandi tavallud kuni",
+   "kk": "Ганди туған күні"
   },
   "Dussehra": {
    "tr": "Dussehra",
@@ -1939,7 +2227,10 @@
    "es": "Dussehra",
    "pt": "Dussehra",
    "hi": "दशहरा",
-   "bn": "দশেরা (বিজয়া দশমী)"
+   "bn": "দশেরা (বিজয়া দশমী)",
+   "ms": "Dussehra",
+   "uz": "Dasara",
+   "kk": "Дуссехра"
   },
   "Diwali": {
    "tr": "Diwali",
@@ -1959,7 +2250,10 @@
    "es": "Diwali",
    "pt": "Diwali",
    "hi": "दीपावली",
-   "bn": "দীপাবলি"
+   "bn": "দীপাবলি",
+   "ms": "Deepavali",
+   "uz": "Divali",
+   "kk": "Дивали"
   },
   "Guru Nanak Jayanti": {
    "tr": "Guru Nanak'ın Doğum Günü",
@@ -1979,7 +2273,10 @@
    "es": "Natalicio de Gurú Nanak",
    "pt": "Aniversário de Guru Nanak",
    "hi": "गुरु नानक जयंती",
-   "bn": "গুরু নানক জয়ন্তী"
+   "bn": "গুরু নানক জয়ন্তী",
+   "ms": "Hari Lahir Guru Nanak",
+   "uz": "Guru Nanak tavallud kuni",
+   "kk": "Гуру Нанак туған күні"
   }
  }
 }

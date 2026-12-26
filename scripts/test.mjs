@@ -8,7 +8,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
 const ORIGIN = (process.env.SITE_ORIGIN || cfg.origin).replace(/\/+$/, "");
-const ALL = ["tr", "en", "de", "az", "ar", "id", "ur", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn"];
+const ALL = ["tr", "en", "de", "az", "ar", "id", "ur", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn", "ms"];
 const RTL = ["ar", "ur", "fa"];
 const LANGS = ALL.filter((l) => fs.existsSync(path.join(ROOT, "src/i18n", `${l}.json`)));
 const LG = LANGS.join("|");
@@ -134,7 +134,7 @@ for (const f of htmlFiles) {
   if (/^\/((en|de|az|ar)\/qibla|kible)\/index\.html$/.test(name)) check(/data-qibla\b/.test(h) && /data-qb-rose/.test(h) && /data-qb-needle/.test(h) && /qibla\.js/.test(h) && /prayer-calc\.js/.test(h) && /data-qb-mq-show/.test(h) && /data-needs-place/.test(h), `${name}: kıble sayfası yapısı eksik`);
   if (/\/(mevsimler|seasons)\/index\.html$/.test(name)) {
     // Tutulma namazı notu yalnız Vakitler'i başta soran dillerde (10 Kasım 2026)
-    check(/class="meta">[^<]*(küsûf|kusuf|الكسوف|کسوف|কুসুফ)/.test(h) === /^\/((ar|id|ur|fa|bn)\/seasons|mevsimler)\//.test(name), `${name}: tutulma namazı notu yalnız Vakitler'i başta soran dillerde`);
+    check(/class="meta">[^<]*(küsûf|kusuf|الكسوف|کسوف|কুসুফ)/.test(h) === /^\/((ar|id|ur|fa|bn|ms)\/seasons|mevsimler)\//.test(name), `${name}: tutulma namazı notu yalnız Vakitler'i başta soran dillerde`);
     check(/data-wheel/.test(h) && /data-n-chart/.test(h) && /data-moon/.test(h) && (h.match(/class="season-card /g) || []).length === 4 && /nature\.js/.test(h) && /nature-calc\.js/.test(h) && /data-n-turns/.test(h) && /data-n-moon="rise"/.test(h) && /data-n-mooncal/.test(h) && /data-n-eclipses/.test(h) && !/data-place-city="/.test(h.replace(/<dialog[\s\S]*?<\/dialog>/g, "")) && !/faq-more/.test(h) && !/"FAQPage"/.test(h), `${name}: doğa sayfası yapısı eksik`);
     check(h.indexOf("<h1") < h.indexOf("data-nature"), `${name}: başlık çarkın üstünde olmalı`);
   }

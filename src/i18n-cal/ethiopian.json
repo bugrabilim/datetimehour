@@ -283,5 +283,20 @@
     },
     "month": ["মেসকেরেম", "তিকিমত", "হিদার", "তাহসাস", "তির", "ইয়েকাতিত", "মেগাবিত", "মিয়াজিয়া", "গিনবত", "সেনে", "হামলে", "নেহাসে", "পাগুমে"],
     "fmt": "{d} {m} {y}"
+  },
+  "ms": {
+    "name": "Kalendar Ethiopia",
+    "desc": "Tarikh Ethiopia dan cuti Ethiopia seperti Enkutatash, Meskel, Genna, Timkat dan Fasika.",
+    "note": "Tahun Ethiopia mempunyai 12 bulan 30 hari dan Pagume 5 atau 6 hari; ia bermula pada 11 September (12 September pada tahun sebelum tahun lompat Gregory) dan ketinggalan 7–8 tahun di belakang tahun Gregory. Perayaan mengikut Gereja Ortodoks Tewahedo Ethiopia: Genna jatuh pada 7 Januari setiap tahun dan Fasika pada Easter Ortodoks.",
+    "ev": {
+      "genna": "Genna (Krismas Ethiopia)",
+      "timkat": "Timkat (Epifani)",
+      "siklet": "Siklet (Jumaat Agung)",
+      "fasika": "Fasika (Easter Ethiopia)",
+      "enkutatash": "Enkutatash (Tahun Baharu Ethiopia)",
+      "meskel": "Meskel (Penemuan Salib Suci)"
+    },
+    "month": ["Meskerem", "Tikimt", "Hidar", "Tahsas", "Tir", "Yekatit", "Megabit", "Miyazya", "Ginbot", "Sene", "Hamle", "Nehase", "Pagume"],
+    "fmt": "{d} {m} {y}"
   }
 }

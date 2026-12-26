@@ -11,10 +11,10 @@ import { hijriTable } from "../lib/hijri.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const EXT = path.join(ROOT, "extension");
-const LANGS = ["tr", "en", "de", "az", "ar", "id", "ur", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn"];
+const LANGS = ["tr", "en", "de", "az", "ar", "id", "ur", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn", "ms"];
 // Chrome'un desteklediği _locales klasörleri (Azerice ve Urduca listede yok; o arayüzler İngilizce ad ve açıklamayı görür).
 // Çince klasörü zh_CN (Basitleştirilmiş).
-const CHROME_LOCALES = ["tr", "en", "de", "ar", "id", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn"];
+const CHROME_LOCALES = ["tr", "en", "de", "ar", "id", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn", "ms"];
 const CHROME_DIR = (l) => (l === "zh" ? "zh_CN" : l === "pt" ? "pt_BR" : l);
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 const check = process.argv.includes("--check");

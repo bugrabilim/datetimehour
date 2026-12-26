@@ -454,5 +454,29 @@
     "fmt": "{d} {m} {y}",
     "candles": "শাব্বাতের মোমবাতি: {t}",
     "havdalah": "হাভদালা: {t}"
+  },
+  "ms": {
+    "name": "Kalendar Yahudi",
+    "desc": "Perayaan Yahudi dan tarikh Ibrani: Rosh Hashana, Yom Kippur, Hanukkah, Pesach dan lain-lain.",
+    "note": "Hari Yahudi bermula ketika matahari terbenam pada malam sebelumnya; perayaan dipaparkan pada hari penuh pertamanya, dan tarikh Ibrani mengikut siang hari. Tempoh mengikut diaspora: di Israel Pesach berlangsung 7 hari, Shavuot 1 hari, dan Simchat Torah jatuh pada Shemini Atzeret. Tarikh dikira dengan peraturan kalendar Ibrani.",
+    "ev": {
+      "roshHashana": "Rosh Hashana",
+      "yomKippur": "Yom Kippur",
+      "sukkot": "Sukkot",
+      "sheminiAtzeret": "Shemini Atzeret",
+      "simchatTorah": "Simchat Torah",
+      "hanukkah": "Hanukkah",
+      "tuBishvat": "Tu BiShvat",
+      "purim": "Purim",
+      "pesach": "Pesach (Paskah Yahudi)",
+      "yomHashoah": "Yom HaShoah (Hari Peringatan Holokaus)",
+      "lagBaomer": "Lag BaOmer",
+      "shavuot": "Shavuot",
+      "tishaBav": "Tisha B'Av"
+    },
+    "month": ["Tishrei", "Cheshvan", "Kislev", "Tevet", "Shevat", "Adar", "Adar I", "Adar II", "Nisan", "Iyar", "Sivan", "Tammuz", "Av", "Elul"],
+    "fmt": "{d} {m} {y}",
+    "candles": "Lilin Sabat: {t}",
+    "havdalah": "Havdalah: {t}"
   }
 }

@@ -682,5 +682,41 @@
    "গাথা"
   ],
   "fmt": "{d} {m} {y} YZ"
+ },
+ "ms": {
+  "name": "Kalendar Zoroaster",
+  "desc": "Tarikh mengikut kalendar Shahenshahi yang digunakan kebanyakan kaum Parsi, dengan Navroz, Khordad Sal, Muktad dan enam Gahambar.",
+  "note": "Kalendar Shahenshahi mempunyai 12 bulan 30 hari dan lima hari Gatha; tanpa hari lompat, Tahun Baharu berundur sehari setiap empat tahun. Tahun Baharu Kadmi datang 30 hari sebelum Tahun Baharu Shahenshahi. Kebanyakan penganut Zoroaster di Iran menggunakan kalendar Fasli (Bastani) dan menyambut Tahun Baharu pada 21 Mac. Tahun dikira dari era Yazdegerd (YZ).",
+  "ev": {
+   "navroz": "Navroz (Tahun Baharu Parsi)",
+   "khordadSal": "Khordad Sal (hari lahir Zarathustra)",
+   "farvardegan": "Farvardegan (hari Fravashi, nenek moyang)",
+   "maidyozarem": "Gahambar Maidyozarem (pertengahan musim bunga)",
+   "maidyoshahem": "Gahambar Maidyoshahem (pertengahan musim panas)",
+   "paitishahem": "Gahambar Paitishahem (menuai)",
+   "ayathrem": "Gahambar Ayathrem (ternakan pulang)",
+   "zarthostNoDiso": "Zarthost no Diso (ulang tahun kematian Zarathustra)",
+   "maidyarem": "Gahambar Maidyarem (pertengahan musim sejuk)",
+   "muktad": "Muktad (mengenang roh yang telah pergi, 10 hari)",
+   "hamaspathmaedem": "Gahambar Hamaspathmaedem (hari-hari Gatha)",
+   "kadmiNavroz": "Tahun Baharu Kadmi (Navroz)",
+   "jamshediNavroz": "Jamshedi Navroz (Tahun Baharu Fasli)"
+  },
+  "month": [
+   "Fravardin",
+   "Ardibehesht",
+   "Khordad",
+   "Tir",
+   "Amardad",
+   "Shehrevar",
+   "Meher",
+   "Avan",
+   "Adar",
+   "Dae",
+   "Bahman",
+   "Aspandarmad",
+   "Gatha"
+  ],
+  "fmt": "{d} {m} {y} YZ"
  }
 }

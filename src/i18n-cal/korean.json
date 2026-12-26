@@ -1100,5 +1100,63 @@
       "s23": "অল্প শীত",
       "s24": "প্রচণ্ড শীত"
     }
+  },
+  "ms": {
+    "name": "Kalendar lunar Korea",
+    "desc": "Kalendar lunisolar tradisional Korea: Seollal, Chuseok dan perayaan lain, serta 24 penggal suria.",
+    "note": "Awal bulan dan penggal suria dikira secara astronomi mengikut waktu Korea (UTC+9) dan sepadan dengan jadual Institut Astronomi dan Sains Angkasa Korea (KASI). Seollal dan Chuseok ialah cuti umum tiga hari bersama hari sebelum dan selepasnya.",
+    "ev": {
+      "seollal": "Seollal (Tahun Baharu Korea)",
+      "seollalHol": "Cuti Seollal",
+      "daeboreum": "Jeongwol Daeboreum (purnama pertama)",
+      "hansik": "Hansik (Hari Makanan Sejuk)",
+      "dano": "Dano",
+      "chilseok": "Chilseok",
+      "chuseok": "Chuseok (pesta menuai Korea)",
+      "chuseokHol": "Cuti Chuseok",
+      "dongji": "Dongji (solstis musim sejuk)"
+    },
+    "month": [
+      "bulan ke-1",
+      "bulan ke-2",
+      "bulan ke-3",
+      "bulan ke-4",
+      "bulan ke-5",
+      "bulan ke-6",
+      "bulan ke-7",
+      "bulan ke-8",
+      "bulan ke-9",
+      "bulan ke-10",
+      "bulan ke-11",
+      "bulan ke-12"
+    ],
+    "leapFmt": "{m} lompat",
+    "fmt": "{m}, hari ke-{d}, {y}",
+    "daily": {
+      "s1": "Awal Musim Bunga",
+      "s2": "Air Hujan",
+      "s3": "Serangga Bangun",
+      "s4": "Ekuinoks Musim Bunga",
+      "s5": "Terang Benderang",
+      "s6": "Hujan Bijirin",
+      "s7": "Awal Musim Panas",
+      "s8": "Bijirin Berisi",
+      "s9": "Bijirin Berbulir",
+      "s10": "Solstis Musim Panas",
+      "s11": "Panas Kecil",
+      "s12": "Panas Besar",
+      "s13": "Awal Musim Luruh",
+      "s14": "Akhir Panas",
+      "s15": "Embun Putih",
+      "s16": "Ekuinoks Musim Luruh",
+      "s17": "Embun Sejuk",
+      "s18": "Turunnya Fros",
+      "s19": "Awal Musim Sejuk",
+      "s20": "Salji Kecil",
+      "s21": "Salji Besar",
+      "s22": "Solstis Musim Sejuk",
+      "s23": "Sejuk Kecil",
+      "s24": "Sejuk Besar"
+    }
   }
 }

@@ -90,6 +90,10 @@
     "bn": [
      "এই শীতে কিউবা ঘড়ি পিছিয়ে দিচ্ছে না",
      "কিউবা 1 নভেম্বর 2026-এ ঘড়ি এক ঘণ্টা পিছিয়ে দেবে না; 7 নভেম্বর 2027 পর্যন্ত UTC−4-এ (দিবালোক সংরক্ষণ সময়) থাকার পরিকল্পনা করছে।"
+    ],
+    "ms": [
+     "Cuba tidak melambatkan jam musim sejuk ini",
+     "Cuba tidak akan melambatkan jam sejam pada 1 November 2026; ia merancang kekal pada UTC−4 (waktu jimat siang) hingga 7 November 2027."
     ]
    }
   },
@@ -180,6 +184,10 @@
     "bn": [
      "মানিটোবা স্থায়ীভাবে UTC−5-এ যাচ্ছে",
      "কানাডার মানিটোবা প্রদেশ 31 অক্টোবর 2026 থেকে সারা বছর UTC−5 ব্যবহার করে; 8 মার্চ 2026-এ ঘড়ি এগিয়ে দেওয়াই ছিল শেষ ঘড়ি বদল। উইনিপেগের সময় মেনে চলা উত্তর-পশ্চিম অন্টারিওর কিছু অংশও একই কাজ করবে বলে আশা করা হচ্ছে।"
+    ],
+    "ms": [
+     "Manitoba beralih ke UTC−5 tetap",
+     "Wilayah Manitoba di Kanada menggunakan UTC−5 sepanjang tahun mulai 31 Oktober 2026; percepatan jam pada 8 Mac 2026 ialah perubahan jam terakhirnya. Bahagian barat laut Ontario yang mengikut waktu Winnipeg dijangka berbuat sama."
     ]
    }
   },
@@ -272,6 +280,10 @@
     "bn": [
      "মরক্কো স্থায়ীভাবে UTC+0-এ ফিরছে",
      "20 সেপ্টেম্বর 2026-এর 02:00 থেকে মরক্কো (ও পশ্চিম সাহারা) দিবালোক সংরক্ষণ সময় ছাড়া সারা বছর UTC+0 ব্যবহার করে; রমজানকে ঘিরে অস্থায়ী ঘড়ি বদলও শেষ হচ্ছে।"
+    ],
+    "ms": [
+     "Maghribi kembali ke UTC+0 tetap",
+     "Mulai 20 September 2026 pukul 02:00, Maghribi (dan Sahara Barat) menggunakan UTC+0 sepanjang tahun tanpa waktu jimat siang; perubahan jam sementara sekitar Ramadan juga berakhir."
     ]
    }
   },
@@ -363,6 +375,10 @@
     "bn": [
      "কানাডার নর্থওয়েস্ট টেরিটরিজ স্থায়ীভাবে UTC−6-এ",
      "নর্থওয়েস্ট টেরিটরিজ 21 আগস্ট 2026 থেকে সারা বছর UTC−6 ব্যবহার করছে এবং প্রতিবেশী আলবার্টার মতো 1 নভেম্বর 2026-এ ঘড়ি পিছিয়ে দেয় না।"
+    ],
+    "ms": [
+     "Wilayah Barat Laut Kanada pada UTC−6 tetap",
+     "Wilayah Barat Laut telah menggunakan UTC−6 sepanjang tahun sejak 21 Ogos 2026 dan tidak melambatkan jam pada 1 November 2026, sama seperti Alberta di sebelahnya."
     ]
    }
   },
@@ -453,6 +469,10 @@
     "bn": [
      "আলবার্টা স্থায়ীভাবে UTC−6-এ যাচ্ছে",
      "কানাডার আলবার্টা প্রদেশ 18 জুন 2026 থেকে সারা বছর UTC−6 ব্যবহার করছে; 8 মার্চ 2026-এ ঘড়ি এগিয়ে দেওয়াই ছিল শেষ ঘড়ি বদল, এবং 1 নভেম্বর 2026-এ ঘড়ি পিছিয়ে দেওয়া হয় না।"
+    ],
+    "ms": [
+     "Alberta beralih ke UTC−6 tetap",
+     "Wilayah Alberta di Kanada telah menggunakan UTC−6 sepanjang tahun sejak 18 Jun 2026; percepatan jam pada 8 Mac 2026 ialah perubahan jam terakhirnya, dan jam tidak dilambatkan pada 1 November 2026."
     ]
    }
   },
@@ -543,6 +563,10 @@
     "bn": [
      "ব্রিটিশ কলাম্বিয়া স্থায়ীভাবে UTC−7-এ যাচ্ছে",
      "কানাডার ব্রিটিশ কলাম্বিয়া প্রদেশ 9 মার্চ 2026 থেকে সারা বছর UTC−7 ব্যবহার করছে; 8 মার্চ 2026-এ ঘড়ি এগিয়ে দেওয়াই ছিল শেষ ঘড়ি বদল।"
+    ],
+    "ms": [
+     "British Columbia beralih ke UTC−7 tetap",
+     "Wilayah British Columbia di Kanada telah menggunakan UTC−7 sepanjang tahun sejak 9 Mac 2026; percepatan jam pada 8 Mac 2026 ialah perubahan jam terakhirnya."
     ]
    }
   },
@@ -633,6 +657,10 @@
     "bn": [
      "মলদোভা ইইউর সময় মেনে ঘড়ি বদলায়",
      "2022 থেকে মলদোভা ইউরোপীয় ইউনিয়নের সঙ্গে একই মুহূর্তে ঘড়ি বদলায়: স্থানীয় সময় 03:00-এ এগিয়ে আর 04:00-এ পিছিয়ে। tz ডেটাবেস 2026-এ এটি সংশোধন করেছে।"
+    ],
+    "ms": [
+     "Moldova menukar jam pada waktu EU",
+     "Sejak 2022 Moldova menukar jamnya pada saat yang sama dengan Kesatuan Eropah: dicepatkan pada 03:00 dan dilambatkan pada 04:00 waktu tempatan. Pangkalan data tz membetulkannya pada 2026."
     ]
    }
   },
@@ -723,6 +751,10 @@
     "bn": [
      "চিলির আইসেন অঞ্চল সারা বছর UTC−3-এ",
      "চিলির আইসেন অঞ্চল 2025 থেকে সারা বছর UTC−3 ব্যবহার করছে এবং (মাগাইয়ানেসের মতো) 5 এপ্রিল 2025-এ ঘড়ি পিছিয়ে দেয়নি। এর জন্য একটি নতুন সময় অঞ্চল তৈরি হয়েছে: America/Coyhaique।"
+    ],
+    "ms": [
+     "Wilayah Aysén di Chile pada UTC−3 sepanjang tahun",
+     "Wilayah Aysén di Chile telah menggunakan UTC−3 sepanjang tahun sejak 2025 dan tidak melambatkan jam pada 5 April 2025 (seperti Magallanes). Zon waktu baharu diwujudkan untuknya: America/Coyhaique."
     ]
    }
   },
@@ -813,6 +845,10 @@
     "bn": [
      "প্যারাগুয়ে স্থায়ীভাবে UTC−3-এ",
      "6 অক্টোবর 2024-এ ঘড়ি এগিয়ে দেওয়ার পর প্যারাগুয়ে ঘড়ি বদল বন্ধ করেছে এবং এখন সারা বছর UTC−3 ব্যবহার করে।"
+    ],
+    "ms": [
+     "Paraguay pada UTC−3 tetap",
+     "Paraguay berhenti menukar jamnya selepas percepatan jam pada 6 Oktober 2024 dan kini menggunakan UTC−3 sepanjang tahun."
     ]
    }
   },
@@ -903,6 +939,10 @@
     "bn": [
      "গ্রিনল্যান্ডের ইত্তোককোরতোরমিত সময় অঞ্চল বদলেছে",
      "31 মার্চ 2024-এ ইত্তোককোরতোরমিত UTC−1/+0 থেকে গ্রিনল্যান্ডের বেশিরভাগ অংশের ব্যবহৃত UTC−2/−1-এ গেছে; সেদিন সেখানে ঘড়ি এগিয়ে দেওয়া হয়নি।"
+    ],
+    "ms": [
+     "Ittoqqortoormiit di Greenland menukar zon waktu",
+     "Pada 31 Mac 2024 Ittoqqortoormiit beralih daripada UTC−1/+0 ke UTC−2/−1 yang digunakan kebanyakan Greenland; jamnya tidak dicepatkan pada hari itu."
     ]
    }
   },
@@ -994,6 +1034,10 @@
     "bn": [
      "কাজাখস্তান একটি সময় অঞ্চলে একীভূত",
      "পূর্ব কাজাখস্তান 1 মার্চ 2024-এ UTC+6 থেকে UTC+5-এ গেছে; এখন পুরো দেশ UTC+5 ব্যবহার করে।"
+    ],
+    "ms": [
+     "Kazakhstan disatukan dalam satu zon waktu",
+     "Kazakhstan timur beralih daripada UTC+6 ke UTC+5 pada 1 Mac 2024; seluruh negara kini menggunakan UTC+5."
     ]
    }
   },
@@ -1084,6 +1128,10 @@
     "bn": [
      "গ্রিনল্যান্ডের বেশিরভাগ অংশ UTC−2-এ গেছে",
      "নুক ও গ্রিনল্যান্ডের বেশিরভাগ অংশ অক্টোবর 2023-এ ঘড়ি পিছিয়ে দেয়নি; প্রমিত সময় UTC−2 হয়েছে, আর 2024 থেকে ইইউর নিয়মে দিবালোক সংরক্ষণ সময় (UTC−1)।"
+    ],
+    "ms": [
+     "Kebanyakan Greenland beralih ke UTC−2",
+     "Nuuk dan kebanyakan Greenland tidak melambatkan jam pada Oktober 2023; waktu piawai menjadi UTC−2, dengan waktu jimat siang (UTC−1) mengikut peraturan EU sejak 2024."
     ]
    }
   },
@@ -1174,6 +1222,10 @@
     "bn": [
      "মিশর দিবালোক সংরক্ষণ সময় ফিরিয়ে এনেছে",
      "মিশর 2023 থেকে দিবালোক সংরক্ষণ সময় মানছে: এপ্রিলের শেষ শুক্রবার ঘড়ি এগিয়ে দেওয়া হয় এবং অক্টোবরের শেষ বৃহস্পতিবারের শেষে পিছিয়ে দেওয়া হয়।"
+    ],
+    "ms": [
+     "Mesir mengembalikan waktu jimat siang",
+     "Mesir mengamalkan waktu jimat siang sejak 2023: jam dicepatkan pada Jumaat terakhir April dan dilambatkan pada penghujung Khamis terakhir Oktober."
     ]
    }
   },
@@ -1265,6 +1317,10 @@
     "bn": [
      "মেক্সিকো দিবালোক সংরক্ষণ সময় বাতিল করেছে",
      "মেক্সিকো 30 অক্টোবর 2022 থেকে দিবালোক সংরক্ষণ সময় মানে না; যুক্তরাষ্ট্র সীমান্তের কিছু জায়গা (যেমন সিউদাদ হুয়ারেস) এখনো যুক্তরাষ্ট্রের সঙ্গে ঘড়ি বদলায়।"
+    ],
+    "ms": [
+     "Mexico memansuhkan waktu jimat siang",
+     "Mexico tidak mengamalkan waktu jimat siang sejak 30 Oktober 2022; sesetengah tempat di sempadan AS (seperti Ciudad Juárez) masih menukar jam bersama AS."
     ]
    }
   }

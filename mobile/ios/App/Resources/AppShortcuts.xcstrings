@@ -117,6 +117,12 @@
             "state": "translated",
             "value": "টাইমার"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemasa"
+          }
         }
       }
     },
@@ -235,6 +241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "অ্যালার্ম"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penggera"
           }
         }
       }
@@ -355,6 +367,12 @@
             "state": "translated",
             "value": "পূর্ণ পর্দার ঘড়ি"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jam skrin penuh"
+          }
         }
       }
     },
@@ -473,6 +491,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "পরের নামাজ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solat seterusnya"
           }
         }
       }
@@ -593,6 +617,12 @@
             "state": "translated",
             "value": "আজকের তারিখ"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarikh hari ini"
+          }
         }
       }
     },
@@ -711,6 +741,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "${applicationName}-এ টাইমার চালু করো"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulakan pemasa dalam ${applicationName}"
           }
         }
       }
@@ -831,6 +867,12 @@
             "state": "translated",
             "value": "${applicationName} টাইমার দাও"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tetapkan pemasa ${applicationName}"
+          }
         }
       }
     },
@@ -949,6 +991,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "${applicationName}-এ অ্যালার্ম দাও"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tetapkan penggera dalam ${applicationName}"
           }
         }
       }
@@ -1069,6 +1117,12 @@
             "state": "translated",
             "value": "${applicationName}-এ ঘড়ি দেখাও"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunjukkan jam dalam ${applicationName}"
+          }
         }
       }
     },
@@ -1187,6 +1241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "${applicationName}-এ পূর্ণ পর্দার ঘড়ি খোলো"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka jam skrin penuh dalam ${applicationName}"
           }
         }
       }
@@ -1307,6 +1367,12 @@
             "state": "translated",
             "value": "${applicationName}-এ পরের নামাজ কখন"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bila solat seterusnya dalam ${applicationName}"
+          }
         }
       }
     },
@@ -1425,6 +1491,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "${applicationName}-এ পরের নামাজের সময়"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waktu solat seterusnya dalam ${applicationName}"
           }
         }
       }
@@ -1545,6 +1617,12 @@
             "state": "translated",
             "value": "${applicationName}-এ আজ কত তারিখ"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarikh hari ini dalam ${applicationName}"
+          }
         }
       }
     },
@@ -1663,6 +1741,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "${applicationName}-এ হিজরি তারিখ কত"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarikh Hijrah dalam ${applicationName}"
           }
         }
       }

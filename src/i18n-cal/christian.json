@@ -568,5 +568,35 @@
       "christmas": "বড়দিন",
       "boxingDay": "বক্সিং ডে (সাধু স্তেফানের দিন)"
     }
+  },
+  "ms": {
+    "name": "Kalendar Kristian",
+    "desc": "Easter, Krismas dan perayaan Kristian lain, dengan tarikh gereja Barat dan Ortodoks.",
+    "note": "Gereja Barat mengira Easter dengan kalendar Gregory, gereja Ortodoks dengan kalendar Julius; semua tarikh dipaparkan dalam kalendar Gregory. Sesetengah gereja Ortodoks menyambut perayaan tetap, termasuk Krismas, 13 hari kemudian mengikut kalendar Julius.",
+    "ev": {
+      "ashWednesday": "Rabu Abu",
+      "palmSunday": "Ahad Palma",
+      "maundyThursday": "Khamis Suci",
+      "goodFriday": "Jumaat Agung",
+      "easter": "Hari Easter",
+      "easterMonday": "Isnin Easter",
+      "ascension": "Hari Kenaikan Isa",
+      "pentecost": "Pentakosta",
+      "whitMonday": "Isnin Pentakosta",
+      "corpusChristi": "Corpus Christi",
+      "orthodoxGoodFriday": "Jumaat Agung Ortodoks",
+      "orthodoxEaster": "Easter Ortodoks",
+      "orthodoxEasterMonday": "Isnin Easter Ortodoks",
+      "orthodoxPentecost": "Pentakosta Ortodoks",
+      "epiphany": "Epifani",
+      "orthodoxChristmas": "Krismas Ortodoks",
+      "annunciation": "Hari Pemberitahuan",
+      "assumption": "Pengangkatan Maria",
+      "allSaints": "Hari Semua Orang Kudus",
+      "advent1": "Ahad Advent Pertama",
+      "christmasEve": "Malam Krismas",
+      "christmas": "Hari Krismas",
+      "boxingDay": "Boxing Day (Hari St. Stefanus)"
+    }
   }
 }

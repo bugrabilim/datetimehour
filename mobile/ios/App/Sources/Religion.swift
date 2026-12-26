@@ -98,7 +98,7 @@ enum Quran {
         case "tr", "az": return "diyanet"
         case "id": return "kemenag"
         // 26 Aralık 2026 (Ramazan rakip analizi #18): Urduca, Bengalce, Fransızca, Rusçada Quran.com'un o dildeki sayfası
-        case "ur", "bn", "fr", "ru": return "qurancom"
+        case "ur", "bn", "fr", "ru", "ms": return "qurancom"
         default: return nil
         }
     }

@@ -117,6 +117,12 @@
             "state": "translated",
             "value": "আপনি যেখানে আছেন সেখানকার নামাজের সময়, কিবলার দিক, কাছের মসজিদ ও আবহাওয়া দেখাতে। নামাজের সময় ও কিবলা আপনার ফোনেই হিসাব করা হয়; আবহাওয়া ও মসজিদ খোঁজার জন্য শুধু আনুমানিক অবস্থান Apple-এর সেবায় পাঠানো হয়। অবস্থানের রিমাইন্ডারের জন্য iPhone নিজেই বোঝে আপনি কখন কোনো জায়গায় পৌঁছান বা চলে যান।"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk memaparkan waktu solat, arah kiblat, masjid berhampiran dan cuaca di tempat anda. Waktu solat dan kiblat dikira dalam telefon anda; untuk cuaca dan carian masjid hanya lokasi anggaran dihantar ke perkhidmatan Apple. Untuk peringatan lokasi, iPhone sendiri mengesan apabila anda tiba di atau meninggalkan sesuatu tempat."
+          }
         }
       }
     },
@@ -235,6 +241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "সময় ও তারিখ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masa & Tarikh"
           }
         }
       }
@@ -355,6 +367,12 @@
             "state": "translated",
             "value": "যাতে আপনার দেওয়া অ্যালার্ম ও টাইমার ফোন নীরব থাকলেও বাজে।"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supaya penggera dan pemasa yang anda tetapkan terus berbunyi walaupun telefon dalam mod senyap."
+          }
         }
       }
     },
@@ -473,6 +491,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "আপনার ক্যালেন্ডারের ইভেন্ট অ্যাপের ক্যালেন্ডারে দেখাতে এবং সেগুলো মুছতে দিতে। ইভেন্ট শুধু আপনার ফোনেই ব্যবহৃত হয়।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk memaparkan acara dalam kalendar anda pada kalendar aplikasi dan membolehkan anda memadamnya. Acara hanya digunakan dalam telefon anda."
           }
         }
       }
@@ -593,6 +617,12 @@
             "state": "translated",
             "value": "আপনি চালু করলে শেষ হওয়া ইন্টারভাল ব্যায়াম ও রুটিন Health অ্যাপে ওয়ার্কআউট হিসেবে লেখার জন্য। অ্যাপটি আপনার স্বাস্থ্য তথ্য পড়ে না।"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk menulis senaman selang dan rutin yang selesai ke app Kesihatan sebagai senaman, jika anda menghidupkannya. Aplikasi tidak membaca data kesihatan anda."
+          }
         }
       }
     },
@@ -711,6 +741,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "আপনি চালু করলে শেষ হওয়া ইন্টারভাল ব্যায়াম ও রুটিন Health অ্যাপে ওয়ার্কআউট হিসেবে লেখার জন্য। অ্যাপটি আপনার স্বাস্থ্য তথ্য পড়ে না।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk menulis senaman selang dan rutin yang selesai ke app Kesihatan sebagai senaman, jika anda menghidupkannya. Aplikasi tidak membaca data kesihatan anda."
           }
         }
       }
@@ -831,6 +867,12 @@
             "state": "translated",
             "value": "যাতে আপনার সংগীত লাইব্রেরি থেকে একটি গান অ্যালার্মের শব্দ হিসেবে বাছতে পারেন। গান থেকে নেওয়া ছোট অংশটি আপনার ফোনেই থাকে এবং কোথাও পাঠানো হয় না।"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supaya anda boleh memilih lagu daripada pustaka muzik sebagai bunyi penggera. Potongan ringkas daripada lagu kekal dalam telefon anda dan tidak dihantar ke mana-mana."
+          }
         }
       }
     },
@@ -950,6 +992,12 @@
             "state": "translated",
             "value": "অ্যালার্ম বন্ধ করার কাজে আপনি বাণীটি জোরে পড়ছেন তা শুনতে। কথা শুধু আপনার ফোনেই চেনা হয়, রেকর্ড বা কোথাও পাঠানো হয় না।"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk mendengar anda membaca ayat dalam tugas mematikan penggera. Suara hanya dikenal pasti dalam telefon, tidak dirakam dan tidak dihantar."
+          }
         }
       }
     },
@@ -1068,6 +1116,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "অ্যালার্ম বন্ধ করার কাজে আপনি বাণীটি জোরে পড়ছেন তা শুনতে। কথা শুধু আপনার ফোনেই চেনা হয়, রেকর্ড বা কোথাও পাঠানো হয় না।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk mendengar anda membaca ayat dalam tugas mematikan penggera. Suara hanya dikenal pasti dalam telefon, tidak dirakam dan tidak dihantar."
           }
         }
       }

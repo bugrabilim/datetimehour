@@ -465,6 +465,7 @@ class MoreScreensTest {
         shot("hi-esma", "hi") { EsmaScreen {} }
         shot("bn-esma", "bn") { EsmaScreen {} }
         shot("bn-dualar", "bn") { DuasScreen {} }
+        shot("ms-esma", "ms") { EsmaScreen {} }
         shot("es-hadis", "es") { HadithScreen {} }
         shot("pt-namaz-rehberi", "pt") { PrayerGuideScreen({}) {} }
         shot("tr-hadis") { HadithScreen {} }

@@ -473,5 +473,30 @@
       "ফাল্গুন"
     ],
     "fmt": "{d} {m} {y}"
+  },
+  "ms": {
+    "name": "Kalendar kebangsaan India",
+    "desc": "Tarikh mengikut kalendar Saka rasmi India, Tahun Baharu Saka serta Tahun Baharu Bengali dan Tamil.",
+    "note": "Kalendar Saka ialah kalendar awam rasmi India: 1 Chaitra jatuh pada 22 Mac (21 Mac pada tahun lompat) dan tahunnya 78 tahun di belakang tahun Gregory. Tahun Baharu Bengali (Pohela Boishakh) mengikut peraturan yang digunakan di India; Bangladesh menyambutnya pada 14 April setiap tahun. Tahun Baharu Tamil (Puthandu) mengikut kemasukan Matahari ke buruj Aries sideris.",
+    "ev": {
+      "sakaNewYear": "Tahun Baharu Saka (1 Chaitra)",
+      "bengaliNewYear": "Pohela Boishakh (Tahun Baharu Bengali)",
+      "tamilNewYear": "Puthandu (Tahun Baharu Tamil)"
+    },
+    "month": [
+      "Chaitra",
+      "Vaishakha",
+      "Jyeshtha",
+      "Ashadha",
+      "Shravana",
+      "Bhadra",
+      "Ashwin",
+      "Kartika",
+      "Agrahayana",
+      "Pausha",
+      "Magha",
+      "Phalguna"
+    ],
+    "fmt": "{d} {m} {y}"
   }
 }

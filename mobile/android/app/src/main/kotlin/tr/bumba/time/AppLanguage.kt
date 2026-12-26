@@ -51,6 +51,7 @@ object AppLanguage {
         Option("zh", "🇨🇳", "简体中文"), Option("fil", "🇵🇭", "Filipino"), Option("th", "🇹🇭", "ไทย"),
         Option("es", "🇪🇸", "Español"), Option("pt", "🇧🇷", "Português"), Option("hi", "🇮🇳", "हिन्दी"),
         Option("bn", "🇧🇩", "বাংলা"),
+        Option("ms", "🇲🇾", "Bahasa Melayu"),
     )
 
     private fun tag(code: String) = if (code == "zh") "zh-Hans" else code

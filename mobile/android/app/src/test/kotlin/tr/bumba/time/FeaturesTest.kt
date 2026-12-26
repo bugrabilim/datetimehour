@@ -78,10 +78,10 @@ class FeaturesTest {
         assertEquals("alarm,quran,timer", Prefs.store.getString(AllPrefs.FAVS, null))
         AllPrefs.used("zikir"); AllPrefs.used("alarm"); AllPrefs.used("zikir")
         assertEquals(listOf("zikir", "alarm"), AllPrefs.recent)
-        // Arama: araç ve ayar sayfası bulunur; kapalı özelliğin girişi çıkmaz
+        // Arama: araç ve ayar sayfası bulunur; Vakitler kapalıyken de ibadet araçları çıkar (26 Aralık 2026, açılınca Vakitler açılır)
         assertTrue(AllPrefs.search(L("tools.hub.cards.stopwatch.name").uppercase()).any { it.first.id == "stopwatch" })
         assertTrue(AllPrefs.search(L("settings.notifications")).any { it.first.id == "s:notifications" })
         Features.set(Tab.PRAYER, false)
-        assertTrue(AllPrefs.search(L("qibla.title")).none { it.first.id == "qibla" })
+        assertTrue(AllPrefs.search(L("qibla.title")).any { it.first.id == "qibla" })
     }
 }

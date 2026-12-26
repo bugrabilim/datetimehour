@@ -1879,5 +1879,104 @@
    "subject": "আপনার ব্যাজ মুছে ফেলা হয়েছে",
    "body": "আপনার Saat Tarih অ্যাকাউন্টের ব্যাজ মুছে ফেলা হয়েছে। অ্যাকাউন্ট ও অন্য তথ্য রয়ে গেছে।"
   }
+ },
+ "ms": {
+  "verify": {
+   "subject": "Sahkan alamat e-mel anda",
+   "body": "Ketik butang di bawah untuk melengkapkan penciptaan akaun Saat Tarih anda. Pautan sah selama 24 jam.",
+   "button": "Sahkan alamat saya"
+  },
+  "reset": {
+   "subject": "Tetapkan semula kata laluan",
+   "body": "Ada permintaan untuk menetapkan semula kata laluan akaun Saat Tarih anda. Ketik butang di bawah untuk mencipta kata laluan baharu. Pautan sah selama 1 jam.",
+   "button": "Cipta kata laluan baharu"
+  },
+  "exists": {
+   "subject": "Anda sudah mempunyai akaun dengan alamat ini",
+   "body": "Seseorang cuba mencipta akaun Saat Tarih baharu dengan alamat e-mel ini, tetapi anda sudah mempunyai akaun dengan alamat ini. Jika anda lupa kata laluan, gunakan \"Lupa kata laluan\" di skrin log masuk."
+  },
+  "changeOld": {
+   "subject": "Alamat e-mel anda akan berubah",
+   "body": "Kami menerima permintaan untuk menukar alamat e-mel akaun Saat Tarih anda kepada {email}. Jika permintaan ini daripada anda, sahkan dengan butang di bawah.",
+   "button": "Sahkan perubahan"
+  },
+  "deleted": {
+   "subject": "Akaun anda telah dipadam",
+   "body": "Akaun Saat Tarih anda dan maklumat yang berkaitan dengannya telah dipadam. E-mel ucapan yang sudah dijadualkan masih boleh tiba paling lewat dalam 7 hari. Anda masih boleh menggunakan aplikasi dan laman web tanpa akaun."
+  },
+  "ignore": "Jika anda tidak membuat permintaan ini, abaikan e-mel ini; tiada apa-apa berubah dalam akaun anda.",
+  "footer": "Anda menerima e-mel ini kerana ada tindakan pada akaun Saat Tarih anda. Saat Tarih ialah produk Bumba Life.",
+  "passwordChanged": {
+   "subject": "Kata laluan anda telah ditukar",
+   "body": "Kata laluan akaun Saat Tarih anda telah ditukar dan sesi yang terbuka telah ditutup. Jika bukan anda yang menukarnya, segera cipta kata laluan baharu melalui \"Lupa kata laluan\" dan tulis kepada {iletisim}."
+  },
+  "suspended": {
+   "subject": "Akaun anda digantung",
+   "body": "Akaun Saat Tarih anda digantung. Sebab: {sebep}. Semasa digantung anda tidak boleh log masuk; maklumat anda tidak dipadam. Untuk pertanyaan, permintaan pemadaman atau salinan data anda, tulis kepada {iletisim}."
+  },
+  "reopened": {
+   "subject": "Akaun anda dibuka semula",
+   "body": "Penggantungan akaun Saat Tarih anda telah ditarik balik. Anda boleh log masuk semula dengan alamat e-mel dan kata laluan anda."
+  },
+  "banned": {
+   "subject": "Akaun anda ditutup secara kekal",
+   "body": "Akaun Saat Tarih anda dan keahlian anda dalam semua produk Bumba ditutup secara kekal. Sebab: {sebep}. Profil dan data penggunaan anda telah dipadam, dan alamat e-mel ini tidak boleh digunakan untuk menyertai produk Bumba lagi. Untuk pertanyaan, tulis kepada {iletisim}."
+  },
+  "linkedOpened": {
+   "subject": "Keahlian Saat Tarih anda telah dibuka",
+   "body": "Dengan keahlian Bumba anda, akaun dalam Saat Tarih juga telah dibuka. Anda boleh log masuk dengan alamat e-mel dan kata laluan yang sama. Jika anda tidak memintanya, tulis kepada {iletisim}."
+  },
+  "linkedClosed": {
+   "subject": "Akaun Saat Tarih anda telah ditutup",
+   "body": "Akaun Saat Tarih anda dan maklumat anda dalam produk ini telah dipadam. Keahlian anda dalam produk Bumba lain kekal sah."
+  },
+  "suspendedUntil": "Penggantungan berakhir secara automatik pada {tarih}.",
+  "hello": "Helo {ad},",
+  "helloNoName": "Helo,",
+  "celebrate": {
+   "birthday": {
+    "subject": "Selamat hari jadi!",
+    "body": "{selam} Kami di Saat Tarih mengucapkan selamat hari jadi. Semoga sentiasa sihat dan bahagia."
+   },
+   "anniversary": {
+    "subject": "Keahlian anda berusia {n} tahun",
+    "body": "{selam} Keahlian Saat Tarih anda hari ini berusia {n} tahun. Terima kasih kerana bersama kami."
+   },
+   "newyear": {
+    "subject": "Selamat Tahun Baharu!",
+    "body": "{selam} Selamat Tahun Baharu! Semoga tahun baharu membawa kesihatan dan kedamaian kepada anda dan orang tersayang."
+   },
+   "holiday": {
+    "subject": "Selamat {gun}",
+    "body": "{selam} Selamat {gun}! Semoga hari anda indah bersama orang tersayang."
+   }
+  },
+  "footerCelebrate": "Anda menerima e-mel ucapan ini kerana keahlian Saat Tarih anda; ia tanpa promosi. Saat Tarih ialah produk Bumba Life.",
+  "unsubscribe": "Matikan e-mel ucapan",
+  "merged": {
+   "subject": "Akaun anda telah digabungkan",
+   "body": "Akaun {urunler} anda yang dicipta dengan alamat e-mel ini telah digabungkan menjadi satu akaun; nombor ahli Bumba anda {no}. Kata laluan anda tidak berubah. Pilih kata laluan produk mana yang mahu anda gunakan melalui pautan di bawah; pautan sah selama 7 hari dan tidak melog masuk anda. Anda juga boleh memilih di halaman akaun selepas log masuk. Jika anda tidak menjangkakan ini, tulis kepada {iletisim}.",
+   "button": "Pilih kata laluan"
+  },
+  "opened": {
+   "subject": "Akaun Saat Tarih anda telah dibuka",
+   "body": "Alamat e-mel anda telah disahkan dan akaun Saat Tarih anda telah dibuka. Anda boleh log masuk di laman web dan aplikasi dengan alamat e-mel dan kata laluan anda. Jika bukan anda yang melakukannya, tulis kepada {iletisim}.",
+   "button": "Buka akaun saya"
+  },
+  "openedNo": "Nombor ahli Bumba anda: {no}.",
+  "deleteAsk": {
+   "subject": "Permintaan memadam akaun anda",
+   "body": "Kami menerima permintaan untuk memadam akaun Saat Tarih anda. Untuk memadamnya, ketik butang di bawah dan sahkan di halaman yang dibuka. Pautan sah hingga {tarih}; jika tidak disahkan sebelum itu, permintaan dibatalkan dan akaun anda tidak berubah.",
+   "button": "Buka halaman pemadaman"
+  },
+  "dataDeleteAsk": {
+   "subject": "Permintaan memadam lencana anda",
+   "body": "Kami menerima permintaan untuk memadam lencana dalam akaun Saat Tarih anda. Untuk memadamnya, ketik butang di bawah dan sahkan di halaman yang dibuka. Pautan sah hingga {tarih}; jika tidak disahkan sebelum itu, permintaan dibatalkan.",
+   "button": "Buka halaman pemadaman"
+  },
+  "dataDeleted": {
+   "subject": "Lencana anda telah dipadam",
+   "body": "Lencana dalam akaun Saat Tarih anda telah dipadam. Akaun dan maklumat anda yang lain kekal."
+  }
  }
 }
