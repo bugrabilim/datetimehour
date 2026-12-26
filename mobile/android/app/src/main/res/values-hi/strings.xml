@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">आप हर 10 मिनट में एक बार रिपोर्ट कर सकते हैं।</string>
     <string name="group_a_once">एक बार</string>
     <string name="weather_cards">कार्ड का क्रम बदलें</string>
-    <string name="weather_cardsHint">मौसम स्क्रीन पर किसी कार्ड को दबाकर रखें और नई जगह खींच भी सकते हैं।</string>
+    <string name="weather_cardsHint">क्रम बदलने के लिए पंक्ति के दाईं ओर का हैंडल दबाकर खींचें। जिस कार्ड से निशान हटाएँ वह मौसम स्क्रीन पर नहीं दिखता।</string>
     <string name="weather_card_chart">घंटेवार चार्ट</string>
     <string name="weather_card_sun">सूर्य और चंद्रमा का पथ</string>
     <string name="notify_cat_hourly_every">आवृत्ति</string>

@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">報告は10分に1回できます。</string>
     <string name="group_a_once">1回のみ</string>
     <string name="weather_cards">カードを並べ替え</string>
-    <string name="weather_cardsHint">天気画面でカードを長押ししてドラッグしても並べ替えられます。</string>
+    <string name="weather_cardsHint">並べ替えるには、行の右側のハンドルを押したままドラッグします。チェックを外したカードは天気画面に表示されません。</string>
     <string name="weather_card_chart">1時間ごとのグラフ</string>
     <string name="weather_card_sun">太陽と月の軌道</string>
     <string name="notify_cat_hourly_every">頻度</string>

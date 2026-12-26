@@ -333,7 +333,7 @@ enum WeatherCards {
     /// Tek konulu kartlar (WeatherTiles: UV, rüzgâr, nem, hissedilen, 24 saatlik yağış, basınç, görüş) varsayılan kapalı
     static let all = ["hourly", "daily", "air", "details"] + WeatherTiles.ids + ["report", "sun", "moon"]
     static let onKey = "weather.on"
-    static let defaultOn = ["hourly", "daily", "air", "moon"]
+    static let defaultOn = ["hourly", "daily", "air", "humid", "moon"]
 
     /// Bir kezlik (27 Aralık 2026, patronun isteği: saatlik kart 10 günlüğün üstünde olsun): eski kayıtta saatlik kart
     /// kapalıysa ya da aşağıdaysa açılır ve günlük tahminin hemen üstüne alınır
@@ -351,11 +351,23 @@ enum WeatherCards {
             }
         }
         // İkinci kez (27 Aralık 2026): Ay açılır; Güneş ve Ay ile Ay en alta alınır
-        guard !d.bool(forKey: "weather.order.v3") else { return }
+        guard !d.bool(forKey: "weather.order.v3") else { migrateHumid(&onRaw); return }
         d.set(true, forKey: "weather.order.v3")
         if !orderRaw.isEmpty { orderRaw = (order(orderRaw).filter { $0 != "sun" && $0 != "moon" } + ["sun", "moon"]).joined(separator: ",") }
         if !onRaw.isEmpty {
             let on = Set(onRaw.split(separator: ",").map(String.init)).union(["moon"])
+            onRaw = all.filter(on.contains).joined(separator: ",")
+        }
+        migrateHumid(&onRaw)
+    }
+
+    /// Üçüncü kez (27 Aralık 2026, patronun isteği; Android ile aynı): nem kartı varsayılan açık, kayıtlı seçime bir kez eklenir
+    private static func migrateHumid(_ onRaw: inout String) {
+        let d = UserDefaults.standard
+        guard !d.bool(forKey: "weather.order.v4") else { return }
+        d.set(true, forKey: "weather.order.v4")
+        if !onRaw.isEmpty {
+            let on = Set(onRaw.split(separator: ",").map(String.init)).union(["humid"])
             onRaw = all.filter(on.contains).joined(separator: ",")
         }
     }

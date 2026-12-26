@@ -36,6 +36,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -141,7 +144,7 @@ object WeatherCards {
     // kalktı; Ay varsayılan açık ve en altta, Güneş ve Ay sondan bir önce; Ayrıntılar ile Güneş ve Ay varsayılan kapalı
     // Tek konulu kartlar (WeatherTiles: UV, rüzgâr, nem, hissedilen, 24 saatlik yağış, basınç, görüş) varsayılan kapalı
     val ALL = listOf("hourly", "daily", "air", "details") + WeatherTiles.IDS + listOf("report", "sun", "moon")
-    val DEFAULT_ON = listOf("hourly", "daily", "air", "moon")
+    val DEFAULT_ON = listOf("hourly", "daily", "air", "humid", "moon")
     const val ON_KEY = "weather.on"
     fun on(): Set<String> = Prefs.store.getString(ON_KEY, null)?.split(",")?.filter { it in ALL }?.toSet() ?: DEFAULT_ON.toSet()
     fun saveOn(v: Set<String>) { Prefs.store.edit().putString(ON_KEY, ALL.filter { it in v }.joinToString(",")).apply() }
@@ -170,6 +173,11 @@ object WeatherCards {
             e3.putString(ON_KEY, ALL.filter { it in on }.joinToString(","))
         }
         e3.apply()
+        // Üçüncü kez (27 Aralık 2026, patronun isteği): nem kartı varsayılan açık; kayıtlı seçime bir kez eklenir
+        if (s.getBoolean("weather.order.v4", false)) return
+        val e4 = s.edit().putBoolean("weather.order.v4", true)
+        s.getString(ON_KEY, null)?.let { raw -> e4.putString(ON_KEY, ALL.filter { it in raw.split(",").toSet() + "humid" }.joinToString(",")) }
+        e4.apply()
     }
 
     fun order(raw: String): List<String> {
@@ -264,30 +272,74 @@ fun ReorderColumn(items: List<String>, onOrder: (List<String>) -> Unit, content:
     }
 }
 
-/** "Kartları sırala": yukarı/aşağı düğmeleriyle sıralama (ekran okuyucu ve sürüklemeyi sevmeyenler için) */
+/** "Daha fazla" penceresi (27 Aralık 2026, patronun isteği): kart satırın sağındaki tutamaçtan tutulup sürüklenerek
+ *  sıralanır (yukarı/aşağı okları kalktı); "Varsayılana dön" ve "Tamam" kaydırılan listenin dışında, hep görünür. */
 @Composable
 private fun WeatherCardsDialog(order: List<String>, on: Set<String>, onOrder: (List<String>, Set<String>) -> Unit, onDismiss: () -> Unit) {
     var list by remember { mutableStateOf(order) }
     var sel by remember { mutableStateOf(on) }
-    androidx.compose.material3.AlertDialog(
-        onDismissRequest = { onOrder(list, sel); onDismiss() },
-        title = { Text(L("common.more")) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(L("weather.cardsHint"), color = Theme.c.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp))
-                list.forEachIndexed { i, id ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        androidx.compose.material3.Checkbox(id in sel, { c -> sel = if (c) sel + id else sel - id })
-                        Text(WeatherCards.title(id), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-                        TextButton(onClick = { list = list.toMutableList().apply { add(i - 1, removeAt(i)) } }, enabled = i > 0) { Text("↑") }
-                        TextButton(onClick = { list = list.toMutableList().apply { add(i + 1, removeAt(i)) } }, enabled = i < list.size - 1) { Text("↓") }
+    var dragging by remember { mutableStateOf<String?>(null) }
+    var moved by remember { mutableStateOf(0f) }
+    val rowH = 52.dp
+    val rowPx = with(androidx.compose.ui.platform.LocalDensity.current) { rowH.toPx() }
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val close = { onOrder(list, sel); onDismiss() }
+    androidx.compose.ui.window.Dialog(onDismissRequest = close) {
+        androidx.compose.material3.Surface(shape = RoundedCornerShape(28.dp), color = Theme.c.surface) {
+            Column(Modifier.padding(top = 24.dp, bottom = 12.dp)) {
+                Text(L("common.more"), Modifier.padding(horizontal = 24.dp), color = Theme.c.text, fontSize = 22.sp)
+                Text(L("weather.cardsHint"), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), color = Theme.c.muted, fontSize = 13.sp)
+                Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState(), enabled = dragging == null)) {
+                    list.forEach { id ->
+                        androidx.compose.runtime.key(id) {
+                            val isDragged = dragging == id
+                            Row(
+                                Modifier.fillMaxWidth().height(rowH)
+                                    .zIndex(if (isDragged) 1f else 0f)
+                                    .graphicsLayer { if (isDragged) { translationY = moved; shadowElevation = 8f } }
+                                    .background(if (isDragged) Theme.c.surface2 else Theme.c.surface)
+                                    .padding(start = 12.dp, end = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                androidx.compose.material3.Checkbox(id in sel, { c -> sel = if (c) sel + id else sel - id })
+                                Text(WeatherCards.title(id), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
+                                androidx.compose.material3.Icon(
+                                    androidx.compose.material.icons.Icons.Filled.DragHandle, null,
+                                    Modifier.size(48.dp).padding(12.dp).pointerInput(id) {
+                                        detectDragGestures(
+                                            onDragStart = {
+                                                dragging = id; moved = 0f
+                                                haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                            },
+                                            onDrag = { change, amount ->
+                                                change.consume()
+                                                moved += amount.y
+                                                val i = list.indexOf(id)
+                                                val step = (moved / rowPx).toInt()
+                                                val j = (i + step).coerceIn(0, list.size - 1)
+                                                if (j != i) {
+                                                    list = list.toMutableList().apply { add(j, removeAt(i)) }
+                                                    moved -= (j - i) * rowPx
+                                                }
+                                            },
+                                            onDragEnd = { dragging = null; moved = 0f },
+                                            onDragCancel = { dragging = null; moved = 0f },
+                                        )
+                                    },
+                                    tint = Theme.c.muted,
+                                )
+                            }
+                        }
                     }
                 }
-                TextButton(onClick = { list = WeatherCards.ALL; sel = WeatherCards.DEFAULT_ON.toSet() }) { Text(L("world.reset"), color = Theme.c.accent) }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    TextButton(onClick = { list = WeatherCards.order(""); sel = WeatherCards.DEFAULT_ON.toSet() }) { Text(L("world.reset"), color = Theme.c.accent) }
+                    Spacer(Modifier.weight(1f))
+                    TextButton(close) { Text(L("common.done"), color = Theme.c.accent) }
+                }
             }
-        },
-        confirmButton = { TextButton({ onOrder(list, sel); onDismiss() }) { Text(L("common.done"), color = Theme.c.accent) } },
-    )
+        }
+    }
 }
 
 /** "Daha fazla" bölümündeki satır: iki tonlu simge, ad, ok */

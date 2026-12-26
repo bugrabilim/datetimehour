@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">Sie können alle 10 Minuten eine Meldung senden.</string>
     <string name="group_a_once">Einmalig</string>
     <string name="weather_cards">Karten anordnen</string>
-    <string name="weather_cardsHint">Sie können eine Karte auf dem Wetterbildschirm auch gedrückt halten und an eine neue Stelle ziehen.</string>
+    <string name="weather_cardsHint">Zum Sortieren den Griff rechts in der Zeile halten und ziehen. Abgewählte Karten werden auf dem Wetterbildschirm ausgeblendet.</string>
     <string name="weather_card_chart">Stündliches Diagramm</string>
     <string name="weather_card_sun">Sonnen- und Mondbogen</string>
     <string name="notify_cat_hourly_every">Häufigkeit</string>

@@ -593354,133 +593354,133 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hava ekranında bir kartı basılı tutup sürükleyerek de yerini değiştirebilirsiniz."
+            "value": "Sıralamak için satırın sağındaki tutamacı tutup sürükleyin. İşareti kaldırdığınız kart hava ekranında görünmez."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can also press and hold a card on the weather screen and drag it to a new place."
+            "value": "To reorder, hold the handle on the right of a row and drag it. Cards you untick are hidden from the weather screen."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sie können eine Karte auf dem Wetterbildschirm auch gedrückt halten und an eine neue Stelle ziehen."
+            "value": "Zum Sortieren den Griff rechts in der Zeile halten und ziehen. Abgewählte Karten werden auf dem Wetterbildschirm ausgeblendet."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hava ekranında bir kartı basılı saxıb sürüşdürərək də yerini dəyişə bilərsiniz."
+            "value": "Sıralamaq üçün sətrin sağındakı tutacağı saxlayıb sürüşdürün. İşarəsini götürdüyünüz kart hava ekranında görünməz."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يمكنك أيضًا الضغط مطولًا على بطاقة في شاشة الطقس وسحبها إلى مكان جديد."
+            "value": "لإعادة الترتيب، اضغط على المقبض يمين السطر واسحبه. البطاقات التي تزيل تحديدها لا تظهر في شاشة الطقس."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anda juga bisa menekan lama sebuah kartu di layar cuaca dan menyeretnya ke tempat baru."
+            "value": "Untuk mengurutkan, tahan pegangan di kanan baris lalu seret. Kartu yang tidak dicentang disembunyikan dari layar cuaca."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "موسم کی اسکرین پر کسی کارڈ کو دبائے رکھ کر نئی جگہ گھسیٹ بھی سکتے ہیں۔"
+            "value": "ترتیب بدلنے کے لیے سطر کے دائیں طرف کا ہینڈل دبا کر گھسیٹیں۔ جس کارڈ سے نشان ہٹائیں وہ موسم کی اسکرین پر نظر نہیں آتا۔"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "می‌توانید در صفحهٔ آب‌وهوا کارتی را نگه دارید و به جای تازه بکشید."
+            "value": "برای مرتب کردن، دستگیرهٔ سمت راست ردیف را نگه دارید و بکشید. کارتی که تیکش را بردارید در صفحهٔ آب‌وهوا دیده نمی‌شود."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vous pouvez aussi maintenir une carte de l'écran météo et la faire glisser à un autre endroit."
+            "value": "Pour réorganiser, maintenez la poignée à droite de la ligne et faites-la glisser. Les cartes décochées sont masquées sur l'écran météo."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Карточку на экране погоды можно также удержать и перетащить на новое место."
+            "value": "Чтобы изменить порядок, удерживайте маркер справа в строке и перетащите. Карточки без отметки скрыты на экране погоды."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "天気画面でカードを長押ししてドラッグしても並べ替えられます。"
+            "value": "並べ替えるには、行の右側のハンドルを押したままドラッグします。チェックを外したカードは天気画面に表示されません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "날씨 화면에서 카드를 길게 눌러 끌어 옮길 수도 있습니다."
+            "value": "순서를 바꾸려면 줄 오른쪽의 핸들을 누른 채 끄세요. 선택을 해제한 카드는 날씨 화면에 표시되지 않습니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "也可以在天气页面长按卡片并拖动到新位置。"
+            "value": "要调整顺序，请按住行右侧的手柄并拖动。取消勾选的卡片不会显示在天气页面。"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puwede ring pindutin nang matagal ang card sa screen ng panahon at i-drag ito sa bagong puwesto."
+            "value": "Para ayusin ang pagkakasunod, pindutin ang hawakan sa kanan ng hilera at i-drag. Hindi lalabas sa screen ng panahon ang card na walang tsek."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "กดการ์ดค้างไว้บนหน้าจอสภาพอากาศแล้วลากไปยังตำแหน่งใหม่ได้เช่นกัน"
+            "value": "หากต้องการจัดลำดับ ให้กดที่จับทางขวาของแถวค้างไว้แล้วลาก การ์ดที่ไม่ได้เลือกจะไม่แสดงบนหน้าจอสภาพอากาศ"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "También puede mantener pulsada una tarjeta en la pantalla del tiempo y arrastrarla a otro lugar."
+            "value": "Para reordenar, mantenga pulsado el asa a la derecha de la fila y arrástrela. Las tarjetas sin marcar no aparecen en la pantalla del tiempo."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Você também pode tocar e segurar um cartão na tela do tempo e arrastá-lo para outro lugar."
+            "value": "Para reordenar, segure a alça à direita da linha e arraste. Os cartões desmarcados ficam ocultos na tela do tempo."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मौसम स्क्रीन पर किसी कार्ड को दबाकर रखें और नई जगह खींच भी सकते हैं।"
+            "value": "क्रम बदलने के लिए पंक्ति के दाईं ओर का हैंडल दबाकर खींचें। जिस कार्ड से निशान हटाएँ वह मौसम स्क्रीन पर नहीं दिखता।"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "আবহাওয়ার স্ক্রিনে কোনো কার্ড চেপে ধরে টেনে নতুন জায়গায় নিতেও পারেন।"
+            "value": "ক্রম বদলাতে সারির ডান দিকের হাতলটি চেপে ধরে টানুন। যে কার্ডের টিক তুলে দেবেন তা আবহাওয়ার স্ক্রিনে দেখা যাবে না।"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anda juga boleh menekan lama kad pada skrin cuaca dan menyeretnya ke tempat baharu."
+            "value": "Untuk menyusun, tahan pemegang di kanan baris dan seret. Kad yang tidak ditanda disembunyikan daripada skrin cuaca."
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ob-havo ekranida kartani bosib turib, yangi joyga sudrashingiz ham mumkin."
+            "value": "Tartibni o‘zgartirish uchun qator o‘ngidagi tutqichni bosib turib suring. Belgisi olingan karta ob-havo ekranida ko‘rinmaydi."
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ауа райы экранында картаны басып тұрып, жаңа орынға сүйреуге де болады."
+            "value": "Ретін өзгерту үшін жолдың оң жағындағы тұтқаны басып тұрып сүйреңіз. Белгісі алынған карта ауа райы экранында көрінбейді."
           }
         }
       }

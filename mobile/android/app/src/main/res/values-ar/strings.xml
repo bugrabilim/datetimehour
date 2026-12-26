@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">يمكنك الإبلاغ مرة كل 10 دقائق.</string>
     <string name="group_a_once">مرة واحدة</string>
     <string name="weather_cards">ترتيب البطاقات</string>
-    <string name="weather_cardsHint">يمكنك أيضًا الضغط مطولًا على بطاقة في شاشة الطقس وسحبها إلى مكان جديد.</string>
+    <string name="weather_cardsHint">لإعادة الترتيب، اضغط على المقبض يمين السطر واسحبه. البطاقات التي تزيل تحديدها لا تظهر في شاشة الطقس.</string>
     <string name="weather_card_chart">الرسم البياني بالساعة</string>
     <string name="weather_card_sun">قوس الشمس والقمر</string>
     <string name="notify_cat_hourly_every">التكرار</string>

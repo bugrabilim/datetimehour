@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">10 минутта бір рет хабарлай аласыз.</string>
     <string name="group_a_once">Бір рет</string>
     <string name="weather_cards">Карталарды реттеу</string>
-    <string name="weather_cardsHint">Ауа райы экранында картаны басып тұрып, жаңа орынға сүйреуге де болады.</string>
+    <string name="weather_cardsHint">Ретін өзгерту үшін жолдың оң жағындағы тұтқаны басып тұрып сүйреңіз. Белгісі алынған карта ауа райы экранында көрінбейді.</string>
     <string name="weather_card_chart">Сағаттық график</string>
     <string name="weather_card_sun">Күн мен Ай доғасы</string>
     <string name="notify_cat_hourly_every">Жиілік</string>

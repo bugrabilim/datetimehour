@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">Você pode avisar uma vez a cada 10 minutos.</string>
     <string name="group_a_once">Uma vez</string>
     <string name="weather_cards">Organizar cartões</string>
-    <string name="weather_cardsHint">Você também pode tocar e segurar um cartão na tela do tempo e arrastá-lo para outro lugar.</string>
+    <string name="weather_cardsHint">Para reordenar, segure a alça à direita da linha e arraste. Os cartões desmarcados ficam ocultos na tela do tempo.</string>
     <string name="weather_card_chart">Gráfico por hora</string>
     <string name="weather_card_sun">Arco do Sol e da Lua</string>
     <string name="notify_cat_hourly_every">Frequência</string>

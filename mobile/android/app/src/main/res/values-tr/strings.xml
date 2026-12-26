@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">10 dakikada bir bildirebilirsiniz.</string>
     <string name="group_a_once">Bir kez</string>
     <string name="weather_cards">Kartları sırala</string>
-    <string name="weather_cardsHint">Hava ekranında bir kartı basılı tutup sürükleyerek de yerini değiştirebilirsiniz.</string>
+    <string name="weather_cardsHint">Sıralamak için satırın sağındaki tutamacı tutup sürükleyin. İşareti kaldırdığınız kart hava ekranında görünmez.</string>
     <string name="weather_card_chart">Saatlik grafik</string>
     <string name="weather_card_sun">Güneş ve Ay yayı</string>
     <string name="notify_cat_hourly_every">Sıklık</string>

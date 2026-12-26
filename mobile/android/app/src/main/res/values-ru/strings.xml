@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">Сообщать можно раз в 10 минут.</string>
     <string name="group_a_once">Один раз</string>
     <string name="weather_cards">Порядок карточек</string>
-    <string name="weather_cardsHint">Карточку на экране погоды можно также удержать и перетащить на новое место.</string>
+    <string name="weather_cardsHint">Чтобы изменить порядок, удерживайте маркер справа в строке и перетащите. Карточки без отметки скрыты на экране погоды.</string>
     <string name="weather_card_chart">Почасовой график</string>
     <string name="weather_card_sun">Дуга Солнца и Луны</string>
     <string name="notify_cat_hourly_every">Частота</string>

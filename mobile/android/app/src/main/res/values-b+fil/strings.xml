@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">Puwede kang mag-report isang beses kada 10 minuto.</string>
     <string name="group_a_once">Isang beses</string>
     <string name="weather_cards">Ayusin ang mga card</string>
-    <string name="weather_cardsHint">Puwede ring pindutin nang matagal ang card sa screen ng panahon at i-drag ito sa bagong puwesto.</string>
+    <string name="weather_cardsHint">Para ayusin ang pagkakasunod, pindutin ang hawakan sa kanan ng hilera at i-drag. Hindi lalabas sa screen ng panahon ang card na walang tsek.</string>
     <string name="weather_card_chart">Oras-oras na tsart</string>
     <string name="weather_card_sun">Arko ng Araw at Buwan</string>
     <string name="notify_cat_hourly_every">Dalas</string>

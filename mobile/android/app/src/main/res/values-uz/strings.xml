@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">10 daqiqada bir marta xabar bera olasiz.</string>
     <string name="group_a_once">Bir marta</string>
     <string name="weather_cards">Kartalarni tartiblash</string>
-    <string name="weather_cardsHint">Ob-havo ekranida kartani bosib turib, yangi joyga sudrashingiz ham mumkin.</string>
+    <string name="weather_cardsHint">Tartibni o‘zgartirish uchun qator o‘ngidagi tutqichni bosib turib suring. Belgisi olingan karta ob-havo ekranida ko‘rinmaydi.</string>
     <string name="weather_card_chart">Soatlik grafik</string>
     <string name="weather_card_sun">Quyosh va Oy yoyi</string>
     <string name="notify_cat_hourly_every">Chastota</string>

@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">Vous pouvez signaler une fois toutes les 10 minutes.</string>
     <string name="group_a_once">Une fois</string>
     <string name="weather_cards">Réorganiser les cartes</string>
-    <string name="weather_cardsHint">Vous pouvez aussi maintenir une carte de l\'écran météo et la faire glisser à un autre endroit.</string>
+    <string name="weather_cardsHint">Pour réorganiser, maintenez la poignée à droite de la ligne et faites-la glisser. Les cartes décochées sont masquées sur l\'écran météo.</string>
     <string name="weather_card_chart">Graphique horaire</string>
     <string name="weather_card_sun">Course du Soleil et de la Lune</string>
     <string name="notify_cat_hourly_every">Fréquence</string>

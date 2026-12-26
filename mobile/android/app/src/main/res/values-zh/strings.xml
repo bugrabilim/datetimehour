@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">每 10 分钟可报告一次。</string>
     <string name="group_a_once">仅一次</string>
     <string name="weather_cards">调整卡片顺序</string>
-    <string name="weather_cardsHint">也可以在天气页面长按卡片并拖动到新位置。</string>
+    <string name="weather_cardsHint">要调整顺序，请按住行右侧的手柄并拖动。取消勾选的卡片不会显示在天气页面。</string>
     <string name="weather_card_chart">逐小时图表</string>
     <string name="weather_card_sun">日月弧线</string>
     <string name="notify_cat_hourly_every">频率</string>

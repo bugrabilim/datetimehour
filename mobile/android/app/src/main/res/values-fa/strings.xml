@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">هر 10 دقیقه یک بار می‌توانید گزارش دهید.</string>
     <string name="group_a_once">یک بار</string>
     <string name="weather_cards">مرتب‌کردن کارت‌ها</string>
-    <string name="weather_cardsHint">می‌توانید در صفحهٔ آب‌وهوا کارتی را نگه دارید و به جای تازه بکشید.</string>
+    <string name="weather_cardsHint">برای مرتب کردن، دستگیرهٔ سمت راست ردیف را نگه دارید و بکشید. کارتی که تیکش را بردارید در صفحهٔ آب‌وهوا دیده نمی‌شود.</string>
     <string name="weather_card_chart">نمودار ساعتی</string>
     <string name="weather_card_sun">کمان خورشید و ماه</string>
     <string name="notify_cat_hourly_every">بسامد</string>

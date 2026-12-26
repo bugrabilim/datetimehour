@@ -84,7 +84,7 @@ class MoreScreensTest {
         seedWeather()
         shot("tr-hava") { WeatherScreen() }
         // Bütün sayfa (27 Aralık 2026): Şimdi ve "Daha fazla" yok; Ay en altta, Ayrıntılar ile Güneş ve Ay kapalı
-        org.junit.Assert.assertEquals(listOf("hourly", "daily", "air", "moon"),
+        org.junit.Assert.assertEquals(listOf("hourly", "daily", "air", "humid", "moon"),
             WeatherCards.order("").filter { it in WeatherCards.on() })
         shot("tr-hava-tam", qualifiers = "tr-h3400dp") { WeatherScreen() }
         // Yeni tek konulu kartlar (varsayılan kapalı): hepsi açıkken
@@ -101,7 +101,7 @@ class MoreScreensTest {
         val o = WeatherCards.order(Prefs.store.getString(WeatherCards.KEY, "")!!)
         org.junit.Assert.assertEquals(listOf("hourly", "daily"), o.take(2))
         org.junit.Assert.assertEquals(listOf("sun", "moon"), o.takeLast(2))
-        org.junit.Assert.assertEquals(setOf("hourly", "daily", "moon"), WeatherCards.on())
+        org.junit.Assert.assertEquals(setOf("hourly", "daily", "humid", "moon"), WeatherCards.on())
         seedWeather(precip = 1.2, cloud = 95)
         shot("tr-hava-yagmur") { WeatherScreen() }
     }

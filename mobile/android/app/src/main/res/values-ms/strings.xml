@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">Anda boleh melapor sekali setiap 10 minit.</string>
     <string name="group_a_once">Sekali</string>
     <string name="weather_cards">Susun kad</string>
-    <string name="weather_cardsHint">Anda juga boleh menekan lama kad pada skrin cuaca dan menyeretnya ke tempat baharu.</string>
+    <string name="weather_cardsHint">Untuk menyusun, tahan pemegang di kanan baris dan seret. Kad yang tidak ditanda disembunyikan daripada skrin cuaca.</string>
     <string name="weather_card_chart">Graf setiap jam</string>
     <string name="weather_card_sun">Lengkung Matahari dan Bulan</string>
     <string name="notify_cat_hourly_every">Kekerapan</string>

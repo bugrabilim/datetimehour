@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">آپ ہر 10 منٹ میں ایک بار اطلاع دے سکتے ہیں۔</string>
     <string name="group_a_once">ایک بار</string>
     <string name="weather_cards">کارڈز ترتیب دیں</string>
-    <string name="weather_cardsHint">موسم کی اسکرین پر کسی کارڈ کو دبائے رکھ کر نئی جگہ گھسیٹ بھی سکتے ہیں۔</string>
+    <string name="weather_cardsHint">ترتیب بدلنے کے لیے سطر کے دائیں طرف کا ہینڈل دبا کر گھسیٹیں۔ جس کارڈ سے نشان ہٹائیں وہ موسم کی اسکرین پر نظر نہیں آتا۔</string>
     <string name="weather_card_chart">گھنٹہ وار گراف</string>
     <string name="weather_card_sun">سورج اور چاند کی قوس</string>
     <string name="notify_cat_hourly_every">وقفہ</string>

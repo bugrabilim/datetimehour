@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">You can report once every 10 minutes.</string>
     <string name="group_a_once">Once</string>
     <string name="weather_cards">Reorder cards</string>
-    <string name="weather_cardsHint">You can also press and hold a card on the weather screen and drag it to a new place.</string>
+    <string name="weather_cardsHint">To reorder, hold the handle on the right of a row and drag it. Cards you untick are hidden from the weather screen.</string>
     <string name="weather_card_chart">Hourly chart</string>
     <string name="weather_card_sun">Sun and Moon arc</string>
     <string name="notify_cat_hourly_every">Frequency</string>

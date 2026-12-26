@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">আপনি প্রতি 10 মিনিটে একবার রিপোর্ট করতে পারেন।</string>
     <string name="group_a_once">একবার</string>
     <string name="weather_cards">কার্ড সাজান</string>
-    <string name="weather_cardsHint">আবহাওয়ার স্ক্রিনে কোনো কার্ড চেপে ধরে টেনে নতুন জায়গায় নিতেও পারেন।</string>
+    <string name="weather_cardsHint">ক্রম বদলাতে সারির ডান দিকের হাতলটি চেপে ধরে টানুন। যে কার্ডের টিক তুলে দেবেন তা আবহাওয়ার স্ক্রিনে দেখা যাবে না।</string>
     <string name="weather_card_chart">ঘণ্টাভিত্তিক চার্ট</string>
     <string name="weather_card_sun">সূর্য ও চাঁদের পথ</string>
     <string name="notify_cat_hourly_every">কতক্ষণ পরপর</string>

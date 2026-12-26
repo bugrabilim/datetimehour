@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">Anda bisa melapor sekali setiap 10 menit.</string>
     <string name="group_a_once">Sekali</string>
     <string name="weather_cards">Urutkan kartu</string>
-    <string name="weather_cardsHint">Anda juga bisa menekan lama sebuah kartu di layar cuaca dan menyeretnya ke tempat baru.</string>
+    <string name="weather_cardsHint">Untuk mengurutkan, tahan pegangan di kanan baris lalu seret. Kartu yang tidak dicentang disembunyikan dari layar cuaca.</string>
     <string name="weather_card_chart">Grafik per jam</string>
     <string name="weather_card_sun">Busur Matahari dan Bulan</string>
     <string name="notify_cat_hourly_every">Frekuensi</string>

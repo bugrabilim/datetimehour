@@ -4332,7 +4332,7 @@
     <string name="wxr_wait">รายงานได้ทุก 10 นาที</string>
     <string name="group_a_once">ครั้งเดียว</string>
     <string name="weather_cards">จัดเรียงการ์ด</string>
-    <string name="weather_cardsHint">กดการ์ดค้างไว้บนหน้าจอสภาพอากาศแล้วลากไปยังตำแหน่งใหม่ได้เช่นกัน</string>
+    <string name="weather_cardsHint">หากต้องการจัดลำดับ ให้กดที่จับทางขวาของแถวค้างไว้แล้วลาก การ์ดที่ไม่ได้เลือกจะไม่แสดงบนหน้าจอสภาพอากาศ</string>
     <string name="weather_card_chart">กราฟรายชั่วโมง</string>
     <string name="weather_card_sun">เส้นทางดวงอาทิตย์และดวงจันทร์</string>
     <string name="notify_cat_hourly_every">ความถี่</string>
