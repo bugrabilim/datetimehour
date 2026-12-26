@@ -24,6 +24,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - name: En yeni Xcode
+        run: mobile/ios/scripts/select-xcode.sh
       - run: xcodebuild -version && swift --version
       - run: swift test --package-path mobile/ios/SaatCore
 
@@ -65,6 +67,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - name: En yeni Xcode
+        run: mobile/ios/scripts/select-xcode.sh
       - name: XcodeGen
         run: brew install xcodegen
       - name: Xcode projesi
@@ -90,6 +94,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - name: En yeni Xcode
+        run: mobile/ios/scripts/select-xcode.sh
       - name: XcodeGen
         run: brew install xcodegen
       - name: Xcode projesi
