@@ -13,7 +13,7 @@ function buildDate() {
   }
 }
 
-export const LANGS = ["tr", "en", "de", "az", "ar", "id", "ur", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn", "ms"];
+export const LANGS = ["tr", "en", "de", "az", "ar", "id", "ur", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn", "ms", "uz", "kk"];
 export const RTL = new Set(["ar", "ur", "fa"]);
 
 /* Ortak üyelik metinlerinin sürümü (standart, Sabit bilgiler: "Üyelik metinleri sürümü"); kayıttaki onay kaydına yazılır */

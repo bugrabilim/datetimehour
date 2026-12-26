@@ -14,7 +14,7 @@ const ASSETS = {
   "/varlik/simge.svg": ["image/svg+xml", new URL("../web/simge.svg", import.meta.url)],
 };
 const UMAMI_ID = "c2b00135-77be-43a8-8879-06a93dbaa8a5";
-const LANG_NAMES = { tr: "Türkçe", en: "English", de: "Deutsch", az: "Azərbaycanca", ar: "العربية", id: "Bahasa Indonesia", ur: "اردو", fa: "فارسی", fr: "Français", ru: "Русский", ja: "日本語", ko: "한국어", zh: "简体中文", fil: "Filipino", th: "ไทย", es: "Español", pt: "Português", hi: "हिन्दी", bn: "বাংলা", ms: "Bahasa Melayu" };
+const LANG_NAMES = { tr: "Türkçe", en: "English", de: "Deutsch", az: "Azərbaycanca", ar: "العربية", id: "Bahasa Indonesia", ur: "اردو", fa: "فارسی", fr: "Français", ru: "Русский", ja: "日本語", ko: "한국어", zh: "简体中文", fil: "Filipino", th: "ไทย", es: "Español", pt: "Português", hi: "हिन्दी", bn: "বাংলা", ms: "Bahasa Melayu", uz: "Oʻzbekcha", kk: "Қазақша" };
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 /* [metin](adres) bağlantılarını yeni sekmede açılan bağlantıya çevirir (metnin geri kalanı kaçışlanır) */
