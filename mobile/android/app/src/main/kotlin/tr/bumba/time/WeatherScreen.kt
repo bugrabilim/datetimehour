@@ -116,7 +116,7 @@ fun WeatherScreen() {
                     onSet = on; WeatherCards.saveOn(on)
                 }, onDismiss = { editing = false })
                 // En altta yalnız "Kartları sırala" düğmesi (27 Aralık 2026, patronun isteği; "Daha fazla" bölümü kalktı)
-                RoundButton(L("weather.cards"), false, "sliders", Modifier.fillMaxWidth()) { editing = true }
+                RoundButton(L("common.more"), false, "sliders", Modifier.fillMaxWidth()) { editing = true }
             }
             failed -> {
                 Text(L("weather.error"), color = Theme.c.muted, textAlign = TextAlign.Center)

@@ -58,7 +58,7 @@ struct WeatherView: View {
                     }
                     // En altta yalnız "Kartları sırala" düğmesi (27 Aralık 2026, patronun isteği; "Daha fazla" bölümü kalktı)
                     Button { editingCards = true } label: {
-                        Label(L("weather.cards"), systemImage: "slider.horizontal.3").frame(maxWidth: .infinity).padding(.vertical, 6)
+                        Label(L("common.more"), systemImage: "slider.horizontal.3").frame(maxWidth: .infinity).padding(.vertical, 6)
                     }
                     .buttonStyle(.bordered).buttonBorderShape(.capsule).tint(Theme.accent)
                     // Apple Hava Durumu işareti aynı sayfanın en altında (27 Aralık 2026, patronun isteği; App Review 5.2.5:
