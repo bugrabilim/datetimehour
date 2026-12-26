@@ -46,7 +46,7 @@ iPhone and iPad; language: device or Settings.
 - Apple WeatherKit: weather; each view shows the Apple Weather mark and Legal link.
 - Open-Meteo (no key): air quality, model comparison, photo light; coordinates rounded; credited.
 - Apple MapKit: the globe and nearby mosques search (search word, approximate area).
-- YouTube: Kaaba live embeds the official Saudi broadcaster's channel; loads on tap.
+- YouTube: Kaaba/Madinah live embeds the official Saudi broadcaster's channels; loads on tap.
 - On-device: Core Location, EventKit, PhotosPicker, MediaPlayer, on-device speech recognition (no camera), WatchConnectivity.
 - iCloud key-value storage: syncs settings among the user's devices.
 - HealthKit (optional): writes finished workouts; reads nothing.

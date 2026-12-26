@@ -168,7 +168,7 @@ Sitedeki gizlilik sayfasının "Android uygulaması" bölümüyle aynı olmalı:
   beyanına girer (aynı amaç).
 - Takvim etkinlikleri, fotoğraflar, rozetler, pomodoro geçmişi, uyku planı ve tercihler telefondan çıkmaz: "toplanmaz".
 - Kâbe canlı (28 Kasım 2026): İbadet › Kâbe canlı ekranında "Canlı yayını göster"e dokununca Suudi Yayın Kurumu'nun
-  resmî YouTube yayını WebView'de sitedeki oynatıcı sayfasıyla (time.bumba.tr/kabe-canli/oynatici/, YouTube'un gelişmiş gizlilik
+  resmî YouTube yayını (Mekke; 26 Aralık 2026'dan beri seçimle Medine, aynı kurumun Sunnah TV kanalı) WebView'de sitedeki oynatıcı sayfasıyla (time.bumba.tr/kabe-canli/oynatici/ ve /oynatici-medine/, YouTube'un gelişmiş gizlilik
   oynatıcısı youtube-nocookie.com) açılır; uygulama
   YouTube SDK'sı içermez, veri bize gelmez ("toplanmaz"). Yayın içeriği YouTube'dan gelir; Play'in "Kullanıcı tarafından
   oluşturulan içerik" ya da "Medya" beyanı gerekmez (resmî yayıncının kendi kanalı, uygulama içinde arama ya da yükleme yok).
@@ -370,7 +370,7 @@ ekranlarında **"Demoyu gez"** de var (23 Aralık 2026, patronun isteği; hesaps
   şiddet → Hayır · engelleme özelliği → Evet · bildirme özelliği → Evet · sohbet denetleniyor mu → Evet (sohbet yok;
   adlar süzgeçten geçer, bildirimler incelenir) · etkileşimler yalnız davet edilenlerle sınırlanabiliyor mu → Evet.
 - Online içerik: indirmenin parçası olmayan, uygulamadan erişilen içeriği öne çıkarıyor mu (Netflix filmleri, Spotify
-  şarkıları, haber makaleleri örneği) → Saat Tarih'te Hayır seçildi (Kâbe canlı yayını resmî yayıncının tek kanalı,
+  şarkıları, haber makaleleri örneği) → Saat Tarih'te Hayır seçildi (Kâbe ve Medine canlı yayınları resmî yayıncının iki kanalı,
   katalog değil; hava ve harita veridir).
 - Yaş kısıtlamasına tabi ürünler (sigara, alkol, silah, kumar) → Hayır.
 - Çeşitli: gerçek ve tam konumu diğer kullanıcılarla paylaşıyor mu → Hayır · dijital ürün satın alma → Hayır · nakit
