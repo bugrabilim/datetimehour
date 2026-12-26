@@ -32,12 +32,9 @@ struct WeatherView: View {
         let place = PlaceModel.shared.place
         ScrollView {
             VStack(spacing: 18) {
-                // Dokununca konum değişir (il ya da konumum; 18 Ekim 2026, sahibin isteği)
-                PlacePicker(font: .headline)
+                // Başlık yok, konum sağ üstte küçük (27 Aralık 2026, patronun isteği)
                 if let d = data {
                     current(d)
-                    // İşaret verinin hemen altında, kaydırmadan görünür (App Review 5.2.5)
-                    AppleWeatherMark()
                     // Kartlar kişinin sırasıyla (16 Kasım 2026, sahibin isteği): saatlik ve 10 günlük tahmin varsayılan olarak
                     // en üstte; bir kartı basılı tutup sürükleyerek ya da "Kartları sırala"dan yeri değişir
                     ForEach(WeatherCards.shown(orderRaw, onRaw), id: \.self) { id in
@@ -64,6 +61,9 @@ struct WeatherView: View {
                         MoreLinkRow(icon: "slider.horizontal.3", title: L("weather.cards")) { editingCards = true }
                     }
                     .card(padding: 12)
+                    // Apple Hava Durumu işareti aynı sayfanın en altında (27 Aralık 2026, patronun isteği; App Review 5.2.5:
+                    // WeatherKit verisinin gösterildiği ekranda görünür olmalı)
+                    AppleWeatherMark().padding(.top, 8)
                 } else if failed {
                     Text(L("weather.error")).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
                     Button(L("weather.retry")) { Task { await load(place) } }.tint(Theme.accent)
@@ -88,8 +88,8 @@ struct WeatherView: View {
             }
         }
         .environment(\.colorScheme, pageScene != nil ? .dark : colorScheme)
-        .navigationTitle(L("weather.h1"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { PlacePicker(font: .subheadline) } }
         .sheet(isPresented: $editingCards) { WeatherCardsEditor(orderRaw: $orderRaw, onRaw: $onRaw) }
         .task(id: place.key) { await load(place) }
         .sheet(isPresented: Binding(get: { openDay != nil }, set: { if !$0 { openDay = nil } })) {
@@ -118,18 +118,14 @@ struct WeatherView: View {
             // Simge ve sıcaklık yan yana (16 Kasım 2026): tahminler ilk ekrana sığsın
             HStack(spacing: 14) {
                 icon(c.symbolName, size: 52)
+                    .accessibilityLabel(c.condition.description)
                 Text(temp(c.temperature))
                     .font(AppFonts.numerals(56))
             }
             .environment(\.layoutDirection, .leftToRight)
-            Text(c.condition.description).font(.title3)
-            if let today = d.dailyForecast.first {
-                Text("↑ \(temp(today.highTemperature))   ↓ \(temp(today.lowTemperature))")
-                    .foregroundStyle(Theme.muted)
-                    .environment(\.layoutDirection, .leftToRight)
-            }
-            // Sözlü günlük özet (2. analiz #108)
-            let sum = WeatherSpeech.summary(d, zone: zone)
+            // Durum adı ve en yüksek/en düşük burada yazmaz (27 Aralık 2026, patronun isteği: simgeden, zeminden ve
+            // günlük tahminden belli); sözlü özet yalnız yeni bilgi verirse (yağmur saati, rüzgâr, yarın soğuk/sıcak)
+            let sum = WeatherSpeech.summary(d, zone: zone, skipDefault: true)
             if !sum.isEmpty { Text(sum).font(.subheadline).multilineTextAlignment(.center).padding(.top, 2) }
         }
         .frame(maxWidth: .infinity)
@@ -538,7 +534,7 @@ enum WeatherSpeech {
         }
     }
 
-    static func summary(_ d: Weather, zone: TimeZone, now: Date = Date()) -> String {
+    static func summary(_ d: Weather, zone: TimeZone, now: Date = Date(), skipDefault: Bool = false) -> String {
         guard let today = d.dailyForecast.first else { return "" }
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = zone
@@ -550,6 +546,7 @@ enum WeatherSpeech {
         let s = WeatherWords.summary(Array(next), todayMax: today.highTemperature.converted(to: .celsius).value, tomorrowMax: tomorrow)
         switch s.key {
         case "weather.sum.default":
+            if skipDefault { return "" }
             return T(s.key, d.currentWeather.condition.description, Units.temp(today.highTemperature), Units.temp(today.lowTemperature))
         case "weather.sum.colder", "weather.sum.warmer":
             return T(s.key, Units.delta(s.n))

@@ -85,7 +85,8 @@ fun WeatherScreen() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        PlacePicker()
+        // Başlık yok, konum sağ üstte küçük (27 Aralık 2026, patronun isteği)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { PlacePicker(size = 14.sp) }
         val d = data
         when {
             d != null -> {
@@ -317,10 +318,9 @@ private fun Current(d: WeatherData) {
                     Text(Units.temp(c.temp), color = Theme.c.text, fontSize = 56.sp, fontFamily = AppFonts.numerals, fontWeight = FontWeight.Medium)
                 }
             }
-            Text(d.condition.label, color = Theme.c.text, fontSize = 20.sp)
-            d.today?.let { Ltr { Text("↑ ${Units.temp(it.max)}   ↓ ${Units.temp(it.min)}", color = Theme.c.muted) } }
-            // Sözlü günlük özet (2. analiz #108)
-            val sum = WeatherSpeech.summary(d)
+            // Durum adı ve en yüksek/en düşük burada yazmaz (27 Aralık 2026, patronun isteği: simgeden, zeminden ve günlük
+            // tahminden belli); sözlü özet yalnız yeni bilgi verirse (yağmur saati, rüzgâr, yarın soğuk/sıcak)
+            val sum = WeatherSpeech.summary(d, skipDefault = true)
             if (sum.isNotEmpty()) Text(sum, color = Theme.c.text, fontSize = 15.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
         }
     }

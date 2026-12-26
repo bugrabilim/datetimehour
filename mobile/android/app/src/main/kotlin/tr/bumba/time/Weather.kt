@@ -299,11 +299,11 @@ object WeatherSpeech {
         d.hourly.filter { it.at.isAfter(now.minusSeconds(3600)) }.take(12)
             .map { tr.bumba.time.core.WeatherWords.Hour(it.at.atZone(d.zone).hour, it.code, it.rain, it.wind) }
 
-    fun summary(d: WeatherData, now: Instant = Instant.now()): String {
+    fun summary(d: WeatherData, now: Instant = Instant.now(), skipDefault: Boolean = false): String {
         val today = d.daily.firstOrNull() ?: return ""
         val s = tr.bumba.time.core.WeatherWords.summary(next(d, now), today.max, d.daily.getOrNull(1)?.max)
         return when (s.key) {
-            "weather.sum.default" -> T(s.key, d.condition.label, Units.temp(today.max), Units.temp(today.min))
+            "weather.sum.default" -> if (skipDefault) "" else T(s.key, d.condition.label, Units.temp(today.max), Units.temp(today.min))
             "weather.sum.colder", "weather.sum.warmer" -> T(s.key, Units.delta(s.n))
             else -> T(s.key, Fmt.hm(today.date.atTime(s.hour, 0).atZone(d.zone).toInstant(), d.zone))
         }
