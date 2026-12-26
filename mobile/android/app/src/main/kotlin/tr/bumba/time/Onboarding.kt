@@ -96,7 +96,7 @@ object Onboarding {
     /** Vakitler dil grubuna göre (9 Kasım 2026, sahibin kararları; Müslüman olmayanlar raporu A3): bu dillerde tanıtımın son
      *  ekranı Vakitler; diğer dillerde tanıtımda vakit/namaz hiç geçmez. Kişinin inancı tahmin edilmez: Vakitler Ayarlar ›
      *  Özellikler'den her dilde açılır. iOS ile aynı. */
-    val PRAYER_FIRST_LANGS = setOf("tr", "ar", "id", "ur", "fa", "bn", "ms")
+    val PRAYER_FIRST_LANGS = setOf("tr", "ar", "id", "ur", "fa", "bn", "ms", "uz", "kk")
     val prayerFirst: Boolean get() = Strings.lang in PRAYER_FIRST_LANGS
     /** Namaz geçen metinler gösterilsin mi: bu dillerde ya da kişi Vakitler'i açmışsa */
     val prayerShown: Boolean get() = prayerFirst || Features.isOn(Tab.PRAYER)

@@ -20,7 +20,9 @@
     "pt": "Saat Tarih: relógio, data e horários de oração",
     "hi": "Saat Tarih: घड़ी, तारीख और नमाज़ के समय",
     "bn": "Saat Tarih: ঘড়ি, তারিখ ও নামাজের সময়",
-    "ms": "Saat Tarih: jam, tarikh dan waktu solat"
+    "ms": "Saat Tarih: jam, tarikh dan waktu solat",
+    "uz": "Saat Tarih: soat, sana va namoz vaqtlari",
+    "kk": "Saat Tarih: сағат, күн және намаз уақыттары"
   },
   "description": {
     "tr": "Tarayıcınızda saat, bugünün tarihi, hicri tarih ve 81 il için namaz vakitleri. İnternete bağlanmaz.",
@@ -42,7 +44,9 @@
     "pt": "Relógio, data de hoje, data da Hégira e horários de oração das 81 províncias da Turquia no seu navegador. Não se conecta à internet.",
     "hi": "आपके ब्राउज़र में घड़ी, आज की तारीख, हिजरी तारीख और तुर्किये के 81 प्रांतों के नमाज़ के समय। इंटरनेट से नहीं जुड़ता।",
     "bn": "ব্রাউজারে ঘড়ি, আজকের তারিখ, হিজরি তারিখ ও তুরস্কের 81টি প্রদেশের নামাজের সময়। অফলাইনে কাজ করে।",
-    "ms": "Jam, tarikh hari ini, tarikh Hijrah dan waktu solat untuk 81 wilayah Turki dalam pelayar anda. Berfungsi tanpa internet."
+    "ms": "Jam, tarikh hari ini, tarikh Hijrah dan waktu solat untuk 81 wilayah Turki dalam pelayar anda. Berfungsi tanpa internet.",
+    "uz": "Brauzeringizda soat, bugungi sana, hijriy sana va Turkiyaning 81 viloyati uchun namoz vaqtlari. Internetsiz ishlaydi.",
+    "kk": "Браузеріңізде сағат, бүгінгі күн, хижри күн және Түркияның 81 облысына арналған намаз уақыттары. Интернетсіз жұмыс істейді."
   },
   "format": {
     "tr": "24/12 saat",
@@ -64,7 +68,9 @@
     "pt": "24/12 horas",
     "hi": "24/12 घंटे",
     "bn": "24/12 ঘণ্টা",
-    "ms": "Format 24/12 jam"
+    "ms": "Format 24/12 jam",
+    "uz": "24/12 soatlik",
+    "kk": "24/12 сағаттық"
   },
   "open": {
     "tr": "time.bumba.tr'de aç",
@@ -86,7 +92,9 @@
     "pt": "Abrir time.bumba.tr",
     "hi": "time.bumba.tr खोलें",
     "bn": "time.bumba.tr খুলুন",
-    "ms": "Buka time.bumba.tr"
+    "ms": "Buka time.bumba.tr",
+    "uz": "time.bumba.tr ni ochish",
+    "kk": "time.bumba.tr сайтын ашу"
   },
   "note": {
     "tr": "Vakitler Diyanet yöntemiyle cihazda hesaplanır ve Türkiye saatiyle gösterilir; resmî vakit için Diyanet esastır. Eklenti internete bağlanmaz; yalnız seçtiğiniz il tarayıcıda saklanır.",
@@ -108,6 +116,8 @@
     "pt": "Os horários são calculados no seu aparelho pelo método da Diyanet e mostrados na hora da Turquia; valem os horários oficiais da Diyanet. A extensão nunca se conecta à internet; só a província escolhida fica salva no navegador.",
     "hi": "समय आपके डिवाइस पर दियानत विधि से निकाले जाते हैं और तुर्किये समय में दिखाए जाते हैं; दियानत के आधिकारिक समय ही मान्य हैं। एक्सटेंशन कभी इंटरनेट से नहीं जुड़ता; केवल आपका चुना प्रांत ब्राउज़र में सहेजा जाता है।",
     "bn": "সময় আপনার ডিভাইসে দিয়ানেত পদ্ধতিতে হিসাব করা হয় এবং তুরস্কের সময়ে দেখানো হয়; দিয়ানেতের সরকারি সময়ই চূড়ান্ত। এক্সটেনশনটি কখনো অনলাইনে যায় না; শুধু আপনার বাছা প্রদেশ ব্রাউজারে সংরক্ষিত থাকে।",
-    "ms": "Waktu dikira pada peranti anda dengan kaedah Diyanet dan dipaparkan dalam waktu Turki; waktu rasmi Diyanet yang terpakai. Sambungan ini tidak pernah bersambung ke internet; hanya wilayah pilihan anda disimpan dalam pelayar."
+    "ms": "Waktu dikira pada peranti anda dengan kaedah Diyanet dan dipaparkan dalam waktu Turki; waktu rasmi Diyanet yang terpakai. Sambungan ini tidak pernah bersambung ke internet; hanya wilayah pilihan anda disimpan dalam pelayar.",
+    "uz": "Vaqtlar qurilmangizda Diyanet usuli bilan hisoblanadi va Turkiya vaqtida koʻrsatiladi; Diyanetning rasmiy vaqtlari asosiy hisoblanadi. Kengaytma hech qachon internetga ulanmaydi; brauzerda faqat tanlagan viloyatingiz saqlanadi.",
+    "kk": "Уақыттар құрылғыңызда Диянет әдісімен есептеліп, Түркия уақытымен көрсетіледі; Диянеттің ресми уақыттары негізгі болып табылады. Кеңейтім ешқашан интернетке қосылмайды; браузерде тек таңдаған облысыңыз сақталады."
   }
 }

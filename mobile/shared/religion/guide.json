@@ -23,7 +23,9 @@
     "pt": "Ablução (wudu)",
     "hi": "वुज़ू",
     "bn": "অজু",
-    "ms": "Wuduk"
+    "ms": "Wuduk",
+    "uz": "Tahorat (vuzu)",
+    "kk": "Дәрет (уду)"
    },
    "intro": {
     "tr": "Namazdan önce abdest alınır. Farzları: yüzü yıkamak, kolları dirseklerle birlikte yıkamak, başın dörtte birini mesh etmek, ayakları topuklarla birlikte yıkamak.",
@@ -45,7 +47,9 @@
     "pt": "A ablução é feita antes da oração. Suas partes obrigatórias: lavar o rosto, lavar os braços incluindo os cotovelos, passar as mãos molhadas em um quarto da cabeça e lavar os pés incluindo os tornozelos.",
     "hi": "नमाज़ से पहले वुज़ू किया जाता है। इसके फ़र्ज़: चेहरा धोना, कोहनियों समेत हाथ धोना, सिर के चौथाई हिस्से का मसह करना और टख़नों समेत पैर धोना।",
     "bn": "নামাজের আগে অজু করা হয়। এর ফরজগুলো: মুখ ধোয়া, কনুইসহ দুই হাত ধোয়া, মাথার এক-চতুর্থাংশ মাসেহ করা, টাখনুসহ দুই পা ধোয়া।",
-    "ms": "Wuduk diambil sebelum solat. Fardunya menurut mazhab Hanafi: membasuh muka, membasuh tangan hingga siku, menyapu seperempat kepala dan membasuh kaki hingga buku lali."
+    "ms": "Wuduk diambil sebelum solat. Fardunya menurut mazhab Hanafi: membasuh muka, membasuh tangan hingga siku, menyapu seperempat kepala dan membasuh kaki hingga buku lali.",
+    "uz": "Tahorat namozdan oldin olinadi. Uning farzlari: yuzni yuvish, qoʻllarni tirsaklar bilan yuvish, boshning chorak qismiga mash tortish, oyoqlarni toʻpiqlar bilan yuvish.",
+    "kk": "Дәрет намаздан бұрын алынады. Оның парыздары: бетті жуу, қолды шынтақпен қоса жуу, бастың төрттен бір бөлігіне мәсіх тарту, аяқты тобықпен қоса жуу."
    },
    "steps": [
     {
@@ -68,7 +72,9 @@
      "pt": "Faça a intenção e diga \"Bismillahir-rahmanir-rahim\".",
      "hi": "नीयत करें और \"बिस्मिल्लाहिर्रहमानिर्रहीम\" कहें।",
      "bn": "নিয়ত করুন এবং \"বিসমিল্লাহির রাহমানির রাহিম\" বলুন।",
-     "ms": "Berniat dan membaca \"Bismillahirrahmanirrahim\"."
+     "ms": "Berniat dan membaca \"Bismillahirrahmanirrahim\".",
+     "uz": "Niyat qiling va \"Bismillahir-rohmanir-rohim\" deng.",
+     "kk": "Ниет етіп, «Бисмиллаһир-рахманир-рахим» деңіз."
     },
     {
      "tr": "Eller bileklerle birlikte üç kez yıkanır.",
@@ -90,7 +96,9 @@
      "pt": "Lave as mãos até os pulsos três vezes.",
      "hi": "हाथों को कलाइयों तक तीन बार धोएँ।",
      "bn": "দুই হাত কবজি পর্যন্ত তিনবার ধুয়ে নিন।",
-     "ms": "Membasuh kedua-dua tangan hingga pergelangan tiga kali."
+     "ms": "Membasuh kedua-dua tangan hingga pergelangan tiga kali.",
+     "uz": "Qoʻllarni bilaklargacha uch marta yuving.",
+     "kk": "Қолды білекке дейін үш рет жуыңыз."
     },
     {
      "tr": "Sağ elle ağza üç kez su alınıp çalkalanır.",
@@ -112,7 +120,9 @@
      "pt": "Enxágue a boca três vezes com a mão direita.",
      "hi": "दाएँ हाथ से तीन बार कुल्ली करें।",
      "bn": "ডান হাতে তিনবার কুলি করুন।",
-     "ms": "Berkumur tiga kali dengan tangan kanan."
+     "ms": "Berkumur tiga kali dengan tangan kanan.",
+     "uz": "Oʻng qoʻl bilan ogʻizni uch marta chayqang.",
+     "kk": "Оң қолмен ауызды үш рет шайыңыз."
     },
     {
      "tr": "Sağ elle burna üç kez su çekilir, sol elle temizlenir.",
@@ -134,7 +144,9 @@
      "pt": "Aspire água pelo nariz três vezes com a mão direita e limpe-o com a esquerda.",
      "hi": "दाएँ हाथ से तीन बार नाक में पानी डालें और बाएँ हाथ से साफ़ करें।",
      "bn": "ডান হাতে তিনবার নাকে পানি দিন এবং বাঁ হাতে পরিষ্কার করুন।",
-     "ms": "Memasukkan air ke hidung tiga kali dengan tangan kanan dan membersihkannya dengan tangan kiri."
+     "ms": "Memasukkan air ke hidung tiga kali dengan tangan kanan dan membersihkannya dengan tangan kiri.",
+     "uz": "Oʻng qoʻl bilan burunga uch marta suv tortib, chap qoʻl bilan tozalang.",
+     "kk": "Оң қолмен мұрынға үш рет су тартып, сол қолмен тазалаңыз."
     },
     {
      "tr": "Yüz, alından çene altına, bir kulaktan öbürüne kadar üç kez yıkanır.",
@@ -156,7 +168,9 @@
      "pt": "Lave o rosto três vezes, da testa até abaixo do queixo e de orelha a orelha.",
      "hi": "चेहरा तीन बार धोएँ, माथे से ठुड्डी के नीचे तक और एक कान से दूसरे कान तक।",
      "bn": "কপাল থেকে থুতনির নিচ পর্যন্ত এবং এক কান থেকে অন্য কান পর্যন্ত মুখ তিনবার ধুয়ে নিন।",
-     "ms": "Membasuh muka tiga kali, dari dahi hingga bawah dagu dan dari telinga ke telinga."
+     "ms": "Membasuh muka tiga kali, dari dahi hingga bawah dagu dan dari telinga ke telinga.",
+     "uz": "Yuzni peshonadan iyak ostigacha va quloqdan quloqqacha uch marta yuving.",
+     "kk": "Бетті маңдайдан иектің астына дейін және құлақтан құлаққа дейін үш рет жуыңыз."
     },
     {
      "tr": "Önce sağ, sonra sol kol dirseklerle birlikte üç kez yıkanır.",
@@ -178,7 +192,9 @@
      "pt": "Lave o braço direito e depois o esquerdo, incluindo os cotovelos, três vezes.",
      "hi": "पहले दायाँ, फिर बायाँ हाथ कोहनियों समेत तीन बार धोएँ।",
      "bn": "প্রথমে ডান হাত, পরে বাঁ হাত কনুইসহ তিনবার ধুয়ে নিন।",
-     "ms": "Membasuh tangan kanan, kemudian kiri, hingga siku tiga kali."
+     "ms": "Membasuh tangan kanan, kemudian kiri, hingga siku tiga kali.",
+     "uz": "Avval oʻng, keyin chap qoʻlni tirsaklar bilan birga uch marta yuving.",
+     "kk": "Алдымен оң, содан кейін сол қолды шынтақпен қоса үш рет жуыңыз."
     },
     {
      "tr": "Islak elle başın en az dörtte biri mesh edilir.",
@@ -200,7 +216,9 @@
      "pt": "Passe as mãos molhadas em pelo menos um quarto da cabeça.",
      "hi": "गीले हाथों से कम से कम सिर के चौथाई हिस्से का मसह करें।",
      "bn": "ভেজা হাতে মাথার অন্তত এক-চতুর্থাংশ মাসেহ করুন।",
-     "ms": "Menyapu sekurang-kurangnya seperempat kepala dengan tangan yang basah."
+     "ms": "Menyapu sekurang-kurangnya seperempat kepala dengan tangan yang basah.",
+     "uz": "Hoʻl qoʻllar bilan boshning kamida chorak qismiga mash torting.",
+     "kk": "Дымқыл қолмен бастың кемінде төрттен бір бөлігіне мәсіх тартыңыз."
     },
     {
      "tr": "Kulaklar ve boyun ıslak parmaklarla mesh edilir.",
@@ -222,7 +240,9 @@
      "pt": "Passe os dedos molhados nas orelhas e na nuca.",
      "hi": "गीली उँगलियों से कानों और गर्दन के पिछले हिस्से का मसह करें।",
      "bn": "ভেজা আঙুলে দুই কান ও ঘাড়ের পেছন মাসেহ করুন।",
-     "ms": "Menyapu telinga dan tengkuk dengan jari yang basah."
+     "ms": "Menyapu telinga dan tengkuk dengan jari yang basah.",
+     "uz": "Hoʻl barmoqlar bilan quloqlarga va boʻyinning orqasiga mash torting.",
+     "kk": "Дымқыл саусақтармен құлаққа және желкеге мәсіх тартыңыз."
     },
     {
      "tr": "Önce sağ, sonra sol ayak topuklarla birlikte, parmak araları da yıkanarak üç kez yıkanır.",
@@ -244,7 +264,9 @@
      "pt": "Lave o pé direito e depois o esquerdo, incluindo os tornozelos e entre os dedos, três vezes.",
      "hi": "पहले दायाँ, फिर बायाँ पैर टख़नों समेत तीन बार धोएँ और उँगलियों के बीच भी धोएँ।",
      "bn": "প্রথমে ডান পা, পরে বাঁ পা টাখনুসহ ও আঙুলের ফাঁকসহ তিনবার ধুয়ে নিন।",
-     "ms": "Membasuh kaki kanan, kemudian kiri, hingga buku lali dan celah-celah jari, tiga kali."
+     "ms": "Membasuh kaki kanan, kemudian kiri, hingga buku lali dan celah-celah jari, tiga kali.",
+     "uz": "Avval oʻng, keyin chap oyoqni toʻpiqlar va barmoqlar orasi bilan birga uch marta yuving.",
+     "kk": "Алдымен оң, содан кейін сол аяқты тобықпен және саусақ араларымен қоса үш рет жуыңыз."
     }
    ]
   },
@@ -270,7 +292,9 @@
     "pt": "Partes obrigatórias da oração",
     "hi": "नमाज़ के फ़र्ज़",
     "bn": "নামাজের ফরজসমূহ",
-    "ms": "Syarat dan rukun solat"
+    "ms": "Syarat dan rukun solat",
+    "uz": "Namozning farzlari",
+    "kk": "Намаздың парыздары"
    },
    "intro": {
     "tr": "Namazın dışındaki farzlar (şartlar): hadesten taharet (abdest ya da gusül), necasetten taharet (beden, giysi ve yerin temizliği), setr-i avret (örtünme), istikbâl-i kıble (kıbleye dönmek), vakit ve niyet. İçindeki farzlar (rükünler): iftitah tekbiri, kıyam (ayakta durmak), kıraat (Kur'an okumak), rükû, secde ve ka'de-i ahîre (son oturuş).",
@@ -292,7 +316,9 @@
     "pt": "Condições fora da oração: pureza ritual (wudu ou ghusl), limpeza do corpo, da roupa e do lugar, cobrir o corpo adequadamente, voltar-se para a qibla, o horário da oração e a intenção. Pilares dentro da oração: o takbir de abertura, ficar de pé, a recitação do Alcorão, a inclinação (ruku), a prostração (sajda) e a última posição sentada.",
     "hi": "नमाज़ से बाहर की शर्तें: पाकी (वुज़ू या ग़ुस्ल), बदन, कपड़े और जगह का पाक होना, सतर ढकना, क़िबले की ओर मुँह करना, नमाज़ का वक़्त और नीयत। नमाज़ के अंदर के अरकान: तकबीर-ए-तहरीमा, क़ियाम (खड़ा होना), क़िरात (क़ुरआन पढ़ना), रुकू, सजदा और क़ादा-ए-आख़िरा (आख़िरी बैठक)।",
     "bn": "নামাজের বাইরের শর্ত: পবিত্রতা (অজু বা গোসল), শরীর, কাপড় ও জায়গা পাক হওয়া, সতর ঢাকা, কিবলামুখী হওয়া, নামাজের সময় ও নিয়ত। নামাজের ভেতরের রুকনসমূহ: তাকবিরে তাহরিমা, কিয়াম (দাঁড়ানো), কিরাত (কুরআন পড়া), রুকু, সিজদা ও শেষ বৈঠক।",
-    "ms": "Syarat di luar solat: suci daripada hadas (wuduk atau mandi wajib), bersihnya badan, pakaian dan tempat, menutup aurat, menghadap kiblat, masuk waktu dan niat. Rukun di dalam solat: takbiratul ihram, berdiri, membaca al-Quran, rukuk, sujud dan duduk terakhir."
+    "ms": "Syarat di luar solat: suci daripada hadas (wuduk atau mandi wajib), bersihnya badan, pakaian dan tempat, menutup aurat, menghadap kiblat, masuk waktu dan niat. Rukun di dalam solat: takbiratul ihram, berdiri, membaca al-Quran, rukuk, sujud dan duduk terakhir.",
+    "uz": "Namozdan tashqaridagi shartlar: tahorat (vuzu yoki gʻusl), badan, kiyim va joyning pokligi, avratni toʻsish, qiblaga yuzlanish, namoz vaqti va niyat. Namoz ichidagi ruknlar: iftitoh takbiri, qiyom, qiroat, rukuʼ, sajda va oxirgi qaʼda.",
+    "kk": "Намаздан тыс шарттар: тазалық (дәрет не ғұсыл), дененің, киімнің және орынның тазалығы, әуретті жабу, құбылаға бет бұру, намаз уақыты және ниет. Намаз ішіндегі рүкіндер: ифтитах тәкбірі, қиям, қырағат, рукуғ, сәжде және соңғы отырыс."
    },
    "steps": []
   },
@@ -318,7 +344,9 @@
     "pt": "Unidades (rakat) de cada oração",
     "hi": "हर नमाज़ की रकअतें",
     "bn": "প্রতি ওয়াক্তের রাকাত",
-    "ms": "Bilangan rakaat setiap solat"
+    "ms": "Bilangan rakaat setiap solat",
+    "uz": "Har bir namozning rakatlari",
+    "kk": "Әр намаздың ракағаттары"
    },
    "intro": {
     "tr": "Sünnet ve farzlar sırasıyla; Hanefî mezhebine göre.",
@@ -340,7 +368,9 @@
     "pt": "Unidades sunna e obrigatórias (fard) em ordem, segundo a escola hanafita.",
     "hi": "हनफ़ी मसलक के अनुसार क्रम से सुन्नत और फ़र्ज़ रकअतें।",
     "bn": "হানাফি মাজহাব অনুযায়ী ক্রমানুসারে সুন্নত ও ফরজ রাকাত।",
-    "ms": "Rakaat sunat dan fardu mengikut urutan, menurut mazhab Hanafi."
+    "ms": "Rakaat sunat dan fardu mengikut urutan, menurut mazhab Hanafi.",
+    "uz": "Hanafiy mazhabiga koʻra sunnat va farz rakatlar tartib bilan.",
+    "kk": "Ханафи мазхабы бойынша сүннет және парыз ракағаттар ретімен."
    },
    "rows": [
     [
@@ -365,7 +395,9 @@
       "pt": "2 sunna, 2 fard",
       "hi": "2 सुन्नत, 2 फ़र्ज़",
       "bn": "2 রাকাত সুন্নত, 2 রাকাত ফরজ",
-      "ms": "2 sunat, 2 fardu"
+      "ms": "2 sunat, 2 fardu",
+      "uz": "2 sunnat, 2 farz",
+      "kk": "2 сүннет, 2 парыз"
      }
     ],
     [
@@ -390,7 +422,9 @@
       "pt": "4 sunna, 4 fard, 2 sunna",
       "hi": "4 सुन्नत, 4 फ़र्ज़, 2 सुन्नत",
       "bn": "4 রাকাত সুন্নত, 4 রাকাত ফরজ, 2 রাকাত সুন্নত",
-      "ms": "4 sunat, 4 fardu, 2 sunat"
+      "ms": "4 sunat, 4 fardu, 2 sunat",
+      "uz": "4 sunnat, 4 farz, 2 sunnat",
+      "kk": "4 сүннет, 4 парыз, 2 сүннет"
      }
     ],
     [
@@ -415,7 +449,9 @@
       "pt": "4 sunna, 4 fard",
       "hi": "4 सुन्नत, 4 फ़र्ज़",
       "bn": "4 রাকাত সুন্নত, 4 রাকাত ফরজ",
-      "ms": "4 sunat, 4 fardu"
+      "ms": "4 sunat, 4 fardu",
+      "uz": "4 sunnat, 4 farz",
+      "kk": "4 сүннет, 4 парыз"
      }
     ],
     [
@@ -440,7 +476,9 @@
       "pt": "3 fard, 2 sunna",
       "hi": "3 फ़र्ज़, 2 सुन्नत",
       "bn": "3 রাকাত ফরজ, 2 রাকাত সুন্নত",
-      "ms": "3 fardu, 2 sunat"
+      "ms": "3 fardu, 2 sunat",
+      "uz": "3 farz, 2 sunnat",
+      "kk": "3 парыз, 2 сүннет"
      }
     ],
     [
@@ -465,7 +503,9 @@
       "pt": "4 sunna, 4 fard, 2 sunna, 3 witr (wajib)",
       "hi": "4 सुन्नत, 4 फ़र्ज़, 2 सुन्नत, 3 वित्र (वाजिब)",
       "bn": "4 রাকাত সুন্নত, 4 রাকাত ফরজ, 2 রাকাত সুন্নত, 3 রাকাত বিতর (ওয়াজিব)",
-      "ms": "4 sunat, 4 fardu, 2 sunat, 3 witir (wajib)"
+      "ms": "4 sunat, 4 fardu, 2 sunat, 3 witir (wajib)",
+      "uz": "4 sunnat, 4 farz, 2 sunnat, 3 vitr (vojib)",
+      "kk": "4 сүннет, 4 парыз, 2 сүннет, 3 үтір (уәжіп)"
      }
     ]
    ]
@@ -492,7 +532,9 @@
     "pt": "Como fazer uma oração de duas unidades",
     "hi": "दो रकअत नमाज़ कैसे पढ़ें",
     "bn": "দুই রাকাত নামাজ কীভাবে পড়বেন",
-    "ms": "Cara solat dua rakaat"
+    "ms": "Cara solat dua rakaat",
+    "uz": "Ikki rakatli namoz qanday oʻqiladi",
+    "kk": "Екі ракағатты намаз қалай оқылады"
    },
    "intro": {
     "tr": "Örnek olarak sabah namazının farzı. Okunan duaların metni ve okunuşu Dualar bölümündedir.",
@@ -514,7 +556,9 @@
     "pt": "Exemplo: a oração obrigatória da alvorada. Os textos das súplicas estão na seção Súplicas.",
     "hi": "उदाहरण: फ़ज्र की फ़र्ज़ नमाज़। दुआओं के शब्द दुआएँ हिस्से में हैं।",
     "bn": "উদাহরণ: ফজরের ফরজ নামাজ। দোয়াগুলোর পাঠ দোয়া অংশে আছে।",
-    "ms": "Contoh: solat fardu Subuh. Teks doa-doa ada dalam bahagian Doa."
+    "ms": "Contoh: solat fardu Subuh. Teks doa-doa ada dalam bahagian Doa.",
+    "uz": "Misol: bomdodning farzi. Duolarning matnlari Duolar boʻlimida.",
+    "kk": "Мысал: таң намазының парызы. Дұғалардың мәтіндері Дұғалар бөлімінде."
    },
    "steps": [
     {
@@ -537,7 +581,9 @@
      "pt": "Volte-se para a qibla e faça a intenção da oração.",
      "hi": "क़िबले की ओर मुँह करें और नमाज़ की नीयत करें।",
      "bn": "কিবলামুখী হয়ে নামাজের নিয়ত করুন।",
-     "ms": "Menghadap kiblat dan berniat solat."
+     "ms": "Menghadap kiblat dan berniat solat.",
+     "uz": "Qiblaga yuzlaning va namozga niyat qiling.",
+     "kk": "Құбылаға бет бұрып, намазға ниет етіңіз."
     },
     {
      "tr": "Eller kaldırılarak \"Allâhu ekber\" denir (iftitah tekbiri); eller bağlanır.",
@@ -559,7 +605,9 @@
      "pt": "Levante as mãos e diga \"Allahu akbar\" (takbir de abertura); depois cruze as mãos.",
      "hi": "हाथ उठाकर \"अल्लाहु अकबर\" (तकबीर-ए-तहरीमा) कहें, फिर हाथ बाँध लें।",
      "bn": "দুই হাত তুলে \"আল্লাহু আকবার\" বলুন (তাকবিরে তাহরিমা), তারপর হাত বাঁধুন।",
-     "ms": "Mengangkat tangan sambil membaca \"Allahu akbar\" (takbiratul ihram), kemudian bersedekap."
+     "ms": "Mengangkat tangan sambil membaca \"Allahu akbar\" (takbiratul ihram), kemudian bersedekap.",
+     "uz": "Qoʻllarni koʻtarib \"Allohu akbar\" deng (iftitoh takbiri), soʻng qoʻllarni bogʻlang.",
+     "kk": "Қолды көтеріп, «Аллаһу әкбар» деңіз (ифтитах тәкбірі), содан кейін қолды байлаңыз."
     },
     {
      "tr": "Ayakta Sübhâneke, Eûzü ve Besmele okunur; sonra Fâtiha ve bir sure ya da en az üç kısa ayet okunur.",
@@ -581,7 +629,9 @@
      "pt": "De pé, recite Subhanaka, o taawwudh e a basmala; depois al-Fatiha e uma surata ou pelo menos três versículos curtos.",
      "hi": "खड़े होकर सना (सुब्हानका), तअव्वुज़ और बिस्मिल्लाह पढ़ें; फिर सूरह फ़ातिहा और कोई सूरह या कम से कम तीन छोटी आयतें।",
      "bn": "দাঁড়িয়ে সানা (সুবহানাকা), আউজুবিল্লাহ ও বিসমিল্লাহ পড়ুন; তারপর সূরা ফাতিহা এবং একটি সূরা বা অন্তত ছোট তিনটি আয়াত পড়ুন।",
-     "ms": "Sambil berdiri, membaca Subhanaka, ta'awuz dan basmalah; kemudian al-Fatihah dan satu surah atau sekurang-kurangnya tiga ayat pendek."
+     "ms": "Sambil berdiri, membaca Subhanaka, ta'awuz dan basmalah; kemudian al-Fatihah dan satu surah atau sekurang-kurangnya tiga ayat pendek.",
+     "uz": "Qiyomda Subhanaka, aʼuzu va basmalani oʻqing; soʻng Fotiha va bir sura yoki kamida uchta qisqa oyat oʻqing.",
+     "kk": "Қиямда Сұбханака, ағузу және басмаланы оқыңыз; содан кейін Фатиха мен бір сүре не кемінде үш қысқа аят оқыңыз."
     },
     {
      "tr": "\"Allâhu ekber\" diyerek rükûya varılır, üç kez \"Sübhâne rabbiye'l-azîm\" denir.",
@@ -603,7 +653,9 @@
      "pt": "Diga \"Allahu akbar\" e incline-se; diga \"Subhana rabbiyal-azim\" três vezes.",
      "hi": "\"अल्लाहु अकबर\" कहकर रुकू में जाएँ; तीन बार \"सुब्हाना रब्बियल अज़ीम\" कहें।",
      "bn": "\"আল্লাহু আকবার\" বলে রুকুতে যান; তিনবার \"সুবহানা রাব্বিয়াল আজিম\" বলুন।",
-     "ms": "Membaca \"Allahu akbar\" lalu rukuk; membaca \"Subhana rabbiyal 'azim\" tiga kali."
+     "ms": "Membaca \"Allahu akbar\" lalu rukuk; membaca \"Subhana rabbiyal 'azim\" tiga kali.",
+     "uz": "\"Allohu akbar\" deb rukuʼga boring; uch marta \"Subhana robbiyal aʼzim\" deng.",
+     "kk": "«Аллаһу әкбар» деп рукуғқа барыңыз; үш рет «Сұбхана раббиял-ғазим» деңіз."
     },
     {
      "tr": "\"Semiallâhu limen hamideh\" diyerek doğrulunur, \"Rabbenâ leke'l-hamd\" denir.",
@@ -625,7 +677,9 @@
      "pt": "Levante-se dizendo \"Sami'allahu liman hamidah\" e depois diga \"Rabbana lakal-hamd\".",
      "hi": "\"समिअल्लाहु लिमन हमिदह\" कहते हुए उठें, फिर \"रब्बना लकल हम्द\" कहें।",
      "bn": "\"সামিআল্লাহু লিমান হামিদাহ\" বলে উঠুন, তারপর \"রাব্বানা লাকাল হামদ\" বলুন।",
-     "ms": "Bangkit sambil membaca \"Sami'allahu liman hamidah\", kemudian \"Rabbana lakal hamd\"."
+     "ms": "Bangkit sambil membaca \"Sami'allahu liman hamidah\", kemudian \"Rabbana lakal hamd\".",
+     "uz": "\"Samiʼallohu liman hamidah\" deb turing, soʻng \"Robbana lakal hamd\" deng.",
+     "kk": "«Самиғаллаһу лимән хамидаһ» деп тұрыңыз, содан кейін «Раббана ләкәл-хамд» деңіз."
     },
     {
      "tr": "\"Allâhu ekber\" diyerek secdeye varılır, üç kez \"Sübhâne rabbiye'l-a'lâ\" denir; tekbirle oturulur, sonra tekbirle ikinci secdeye varılır ve yine üç kez \"Sübhâne rabbiye'l-a'lâ\" denir.",
@@ -647,7 +701,9 @@
      "pt": "Diga \"Allahu akbar\" e prostre-se; diga \"Subhana rabbiyal-a'la\" três vezes; sente-se dizendo \"Allahu akbar\" e depois prostre-se uma segunda vez com takbir e diga de novo \"Subhana rabbiyal-a'la\" três vezes.",
      "hi": "\"अल्लाहु अकबर\" कहकर सजदे में जाएँ; तीन बार \"सुब्हाना रब्बियल आला\" कहें; \"अल्लाहु अकबर\" कहते हुए बैठें, फिर तकबीर के साथ दूसरा सजदा करें और फिर तीन बार \"सुब्हाना रब्बियल आला\" कहें।",
      "bn": "\"আল্লাহু আকবার\" বলে সিজদায় যান; তিনবার \"সুবহানা রাব্বিয়াল আলা\" বলুন; \"আল্লাহু আকবার\" বলে উঠে বসুন, তারপর তাকবির বলে দ্বিতীয় সিজদা করুন এবং আবার তিনবার \"সুবহানা রাব্বিয়াল আলা\" বলুন।",
-     "ms": "Membaca \"Allahu akbar\" lalu sujud; membaca \"Subhana rabbiyal a'la\" tiga kali; bangkit duduk sambil membaca \"Allahu akbar\", kemudian sujud kali kedua dengan takbir dan sekali lagi membaca \"Subhana rabbiyal a'la\" tiga kali."
+     "ms": "Membaca \"Allahu akbar\" lalu sujud; membaca \"Subhana rabbiyal a'la\" tiga kali; bangkit duduk sambil membaca \"Allahu akbar\", kemudian sujud kali kedua dengan takbir dan sekali lagi membaca \"Subhana rabbiyal a'la\" tiga kali.",
+     "uz": "\"Allohu akbar\" deb sajda qiling; uch marta \"Subhana robbiyal aʼla\" deng; \"Allohu akbar\" deb oʻtiring, soʻng takbir bilan ikkinchi marta sajda qilib, yana uch marta \"Subhana robbiyal aʼla\" deng.",
+     "kk": "«Аллаһу әкбар» деп сәжде етіңіз; үш рет «Сұбхана раббиял-ағла» деңіз; «Аллаһу әкбар» деп отырыңыз, содан кейін тәкбірмен екінші рет сәжде етіп, тағы үш рет «Сұбхана раббиял-ағла» деңіз."
     },
     {
      "tr": "İkinci rekâta kalkılır; Besmele, Fâtiha ve bir sure okunur; rükû ve iki secde aynı şekilde yapılır.",
@@ -669,7 +725,9 @@
      "pt": "Fique de pé para a segunda unidade; recite a basmala, al-Fatiha e uma surata; incline-se e prostre-se duas vezes da mesma forma.",
      "hi": "दूसरी रकअत के लिए खड़े हों; बिस्मिल्लाह, सूरह फ़ातिहा और कोई सूरह पढ़ें; इसी तरह रुकू और दो सजदे करें।",
      "bn": "দ্বিতীয় রাকাতের জন্য দাঁড়ান; বিসমিল্লাহ, সূরা ফাতিহা ও একটি সূরা পড়ুন; একইভাবে রুকু ও দুটি সিজদা করুন।",
-     "ms": "Berdiri untuk rakaat kedua; membaca basmalah, al-Fatihah dan satu surah; rukuk dan sujud dua kali dengan cara yang sama."
+     "ms": "Berdiri untuk rakaat kedua; membaca basmalah, al-Fatihah dan satu surah; rukuk dan sujud dua kali dengan cara yang sama.",
+     "uz": "Ikkinchi rakatga turing; basmala, Fotiha va bir sura oʻqing; xuddi shunday rukuʼ va ikki sajda qiling.",
+     "kk": "Екінші ракағатқа тұрыңыз; басмала, Фатиха және бір сүре оқыңыз; дәл солай рукуғ және екі сәжде жасаңыз."
     },
     {
      "tr": "Oturulur; Ettehiyyâtü, Allâhümme salli, Allâhümme bârik ve Rabbenâ duaları okunur.",
@@ -691,7 +749,9 @@
      "pt": "Sente-se e recite At-Tahiyyat, as salawat (Allahumma salli e barik) e as súplicas Rabbana.",
      "hi": "बैठकर अत्तहिय्यात, दुरूद (अल्लाहुम्मा सल्लि और बारिक) और रब्बना की दुआएँ पढ़ें।",
      "bn": "বসে আত্তাহিয়্যাতু, দরুদ (আল্লাহুম্মা সাল্লি ও বারিক) এবং রাব্বানা দোয়াগুলো পড়ুন।",
-     "ms": "Duduk dan membaca at-Tahiyyat, selawat (Allahumma salli dan barik) serta doa Rabbana."
+     "ms": "Duduk dan membaca at-Tahiyyat, selawat (Allahumma salli dan barik) serta doa Rabbana.",
+     "uz": "Oʻtirib Attahiyyat, salovat (Allohumma solli va borik) va Rabbana duolarini oʻqing.",
+     "kk": "Отырып, Әттәхият, салауат (Аллаһумма салли және барик) және Раббана дұғаларын оқыңыз."
     },
     {
      "tr": "Önce sağa, sonra sola \"Esselâmü aleyküm ve rahmetullâh\" diyerek selam verilir.",
@@ -713,7 +773,9 @@
      "pt": "Vire a cabeça para a direita e depois para a esquerda dizendo \"As-salamu alaykum wa rahmatullah\".",
      "hi": "\"अस्सलामु अलैकुम व रहमतुल्लाह\" कहते हुए पहले दाईं, फिर बाईं ओर सलाम फेरें।",
      "bn": "\"আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ\" বলে প্রথমে ডানে, পরে বাঁয়ে মাথা ঘোরান।",
-     "ms": "Berpaling ke kanan, kemudian ke kiri, sambil membaca \"Assalamu 'alaikum wa rahmatullah\"."
+     "ms": "Berpaling ke kanan, kemudian ke kiri, sambil membaca \"Assalamu 'alaikum wa rahmatullah\".",
+     "uz": "\"Assalomu alaykum va rohmatulloh\" deb boshni avval oʻngga, keyin chapga buring.",
+     "kk": "«Әс-сәләму ғаләйкум уа рахматуллаһ» деп басты алдымен оңға, содан кейін солға бұрыңыз."
     }
    ],
    "duas": [
@@ -745,6 +807,8 @@
   "pt": "Este guia é um breve resumo segundo a escola hanafita seguida pela Diyanet da Turquia. Os detalhes variam entre as escolas; para mais informações, consulte um estudioso qualificado ou a mesquita da sua região.",
   "hi": "यह गाइड तुर्किये की दियानत द्वारा अपनाए गए हनफ़ी मसलक के अनुसार एक छोटा सार है। मसलकों में ब्योरे अलग हैं; ज़्यादा जानकारी के लिए किसी योग्य आलिम या अपनी नज़दीकी मस्जिद से पूछें।",
   "bn": "এই নির্দেশিকাটি তুরস্কের দিয়ানেত অনুসৃত হানাফি মাজহাব অনুযায়ী একটি সংক্ষিপ্ত সারাংশ। মাজহাবভেদে বিস্তারিত বিষয় আলাদা হয়; আরও জানতে একজন যোগ্য আলেম বা আপনার স্থানীয় মসজিদের সঙ্গে পরামর্শ করুন।",
-  "ms": "Panduan ini ialah ringkasan pendek menurut mazhab Hanafi yang diikuti Diyanet Turki. Butirannya berbeza antara mazhab (di Malaysia lazimnya mazhab Syafie); untuk maklumat lanjut, rujuk ulama atau masjid tempatan."
+  "ms": "Panduan ini ialah ringkasan pendek menurut mazhab Hanafi yang diikuti Diyanet Turki. Butirannya berbeza antara mazhab (di Malaysia lazimnya mazhab Syafie); untuk maklumat lanjut, rujuk ulama atau masjid tempatan.",
+  "uz": "Bu qoʻllanma Turkiya Diyaneti amal qiladigan Hanafiy mazhabiga koʻra qisqacha xulosa. Tafsilotlar mazhablar orasida farq qiladi; batafsil maʼlumot uchun malakali olimga yoki mahalla masjidingizga murojaat qiling.",
+  "kk": "Бұл нұсқаулық Түркия Диянеті ұстанатын Ханафи мазхабы бойынша қысқаша түйіндеме. Мазхабтар арасында егжей-тегжейлер өзгеше; толығырақ білу үшін білікті ғалымға не жергілікті мешітіңізге жүгініңіз."
  }
 }

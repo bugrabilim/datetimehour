@@ -123,6 +123,18 @@
             "state": "translated",
             "value": "Pemasa"
           }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taymer"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Таймер"
+          }
         }
       }
     },
@@ -247,6 +259,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Penggera"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budilnik"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оятқыш"
           }
         }
       }
@@ -373,6 +397,18 @@
             "state": "translated",
             "value": "Jam skrin penuh"
           }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toʻliq ekranli soat"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Толық экран сағат"
+          }
         }
       }
     },
@@ -497,6 +533,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Solat seterusnya"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keyingi namoz"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Келесі намаз"
           }
         }
       }
@@ -623,6 +671,18 @@
             "state": "translated",
             "value": "Tarikh hari ini"
           }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugungi sana"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бүгінгі күн"
+          }
         }
       }
     },
@@ -747,6 +807,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mulakan pemasa dalam ${applicationName}"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} da taymerni boshla"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ішінде таймерді баста"
           }
         }
       }
@@ -873,6 +945,18 @@
             "state": "translated",
             "value": "Tetapkan pemasa ${applicationName}"
           }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} taymerini oʻrnat"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} таймерін орнат"
+          }
         }
       }
     },
@@ -997,6 +1081,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tetapkan penggera dalam ${applicationName}"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} da budilnik oʻrnat"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ішінде оятқыш орнат"
           }
         }
       }
@@ -1123,6 +1219,18 @@
             "state": "translated",
             "value": "Tunjukkan jam dalam ${applicationName}"
           }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} da soatni koʻrsat"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ішінде сағатты көрсет"
+          }
         }
       }
     },
@@ -1247,6 +1355,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buka jam skrin penuh dalam ${applicationName}"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} da toʻliq ekranli soatni och"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ішінде толық экран сағатты аш"
           }
         }
       }
@@ -1373,6 +1493,18 @@
             "state": "translated",
             "value": "Bila solat seterusnya dalam ${applicationName}"
           }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} da keyingi namoz qachon"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ішінде келесі намаз қашан"
+          }
         }
       }
     },
@@ -1497,6 +1629,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waktu solat seterusnya dalam ${applicationName}"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} da keyingi namoz vaqti"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ішінде келесі намаз уақыты"
           }
         }
       }
@@ -1623,6 +1767,18 @@
             "state": "translated",
             "value": "Tarikh hari ini dalam ${applicationName}"
           }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} da bugun qaysi sana"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ішінде бүгін қай күн"
+          }
         }
       }
     },
@@ -1747,6 +1903,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tarikh Hijrah dalam ${applicationName}"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} da hijriy sana qanday"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ішінде хижри күні қандай"
           }
         }
       }

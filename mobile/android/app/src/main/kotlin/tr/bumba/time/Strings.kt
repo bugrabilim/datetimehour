@@ -23,7 +23,7 @@ object Strings {
     }
 
     /** Uygulamanın dilleri (gen-strings.mjs ile aynı); sağdan sola yazılanlar */
-    val LANGS = listOf("tr", "en", "de", "az", "ar", "id", "ur", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn", "ms")
+    val LANGS = listOf("tr", "en", "de", "az", "ar", "id", "ur", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn", "ms", "uz", "kk")
     val RTL = listOf("ar", "ur", "fa")
 
     /** Uygulamanın dili: telefonun dil listesinde desteklenen ilk dil (Android'in metin seçimiyle aynı), hiçbiri yoksa
@@ -40,7 +40,7 @@ object Strings {
         }
 
     /** Bengalcede Latin rakamı (Bengalce yerel ayarının varsayılanı Bengal rakamları) */
-    val locale: Locale get() = Locale.forLanguageTag(when (lang) { "zh" -> "zh-CN"; "pt" -> "pt-BR"; "bn" -> "bn-BD-u-nu-latn"; "ms" -> "ms-MY"; else -> lang })
+    val locale: Locale get() = Locale.forLanguageTag(when (lang) { "zh" -> "zh-CN"; "pt" -> "pt-BR"; "bn" -> "bn-BD-u-nu-latn"; "ms" -> "ms-MY"; "uz" -> "uz-Latn-UZ"; "kk" -> "kk-KZ"; else -> lang })
     val isRtl: Boolean get() = lang in RTL
 
     /** Sayılar her dilde Latin rakamıyla: sağdan sola dillerde (Arapça/Farsça rakam vermesin diye) ABD biçimi */

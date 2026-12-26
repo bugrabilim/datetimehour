@@ -4436,7 +4436,7 @@
     <string name="ramadan_brandHint">On %1$s phones also: Settings › Apps › Time &amp; Date › Battery › Unrestricted; turn on auto-start if offered.</string>
     <string name="quran_qurancom">Translation of this surah (Quran.com)</string>
     <string name="dua_qurancomRef">Translation: %1$s (Quran.com)</string>
-    <string name="quran_creditQurancom">For Urdu, Bengali, French and Russian translations the app links to Quran.com; the translations are on that site.</string>
+    <string name="quran_creditQurancom">For Urdu, Bengali, French, Russian, Malay, Uzbek and Kazakh translations the app links to Quran.com; the translations are on that site.</string>
     <string name="group_p_iftar">Add the coming iftar times</string>
     <string name="prayer_highLat_title">High-latitude rule</string>
     <string name="prayer_highLat_auto">Automatic (one-seventh of the night only when needed)</string>

@@ -21,7 +21,7 @@ enum Onboarding {
     /// Vakitler dil grubuna göre (9 Kasım 2026, sahibin kararları; Müslüman olmayanlar raporu A3): bu dillerde tanıtımın son
     /// ekranı Vakitler; diğer dillerde tanıtımda vakit/namaz hiç geçmez. İnanç tahmin edilmez: Vakitler Ayarlar › Özellikler'den
     /// her dilde açılır. Android ile aynı.
-    static let prayerFirstLangs: Set<String> = ["tr", "ar", "id", "ur", "fa", "bn", "ms"]
+    static let prayerFirstLangs: Set<String> = ["tr", "ar", "id", "ur", "fa", "bn", "ms", "uz", "kk"]
     static var prayerFirst: Bool { prayerFirstLangs.contains(AppLocale.code) }
     /// Namaz geçen metinler gösterilsin mi: bu dillerde ya da kişi Vakitler'i açmışsa
     static var prayerShown: Bool { prayerFirst || Features.isOn(.prayer) }

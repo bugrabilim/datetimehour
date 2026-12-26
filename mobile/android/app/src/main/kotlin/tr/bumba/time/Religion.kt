@@ -124,7 +124,7 @@ object Quran {
 
     /** Arayüz dilinde resmî meal sitesi (10 Kasım 2026): Türkçe ve Azerice Diyanet, Endonezce Kemenag; diğer dillerde yok */
     /** 26 Aralık 2026 (Ramazan rakip analizi #18): Urduca, Bengalce, Fransızca ve Rusçada Quran.com'un o dildeki sayfası */
-    val mealSite: String? get() = when (Strings.lang) { "tr", "az" -> "diyanet"; "id" -> "kemenag"; "ur", "bn", "fr", "ru", "ms" -> "qurancom"; else -> null }
+    val mealSite: String? get() = when (Strings.lang) { "tr", "az" -> "diyanet"; "id" -> "kemenag"; "ur", "bn", "fr", "ru", "ms", "uz", "kk" -> "qurancom"; else -> null }
 
     /** Meal sitesinde ayet aralığı (Kemenag: quran.kemenag.go.id/quran/per-ayat/surah/S?from=A&to=B; Quran.com: /dil/S/A-B) */
     fun mealUrl(sura: Int, aya: Int, to: Int = aya) = when (mealSite) {

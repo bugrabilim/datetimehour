@@ -123,6 +123,18 @@
             "state": "translated",
             "value": "Untuk memaparkan waktu solat, arah kiblat, masjid berhampiran dan cuaca di tempat anda. Waktu solat dan kiblat dikira dalam telefon anda; untuk cuaca dan carian masjid hanya lokasi anggaran dihantar ke perkhidmatan Apple. Untuk peringatan lokasi, iPhone sendiri mengesan apabila anda tiba di atau meninggalkan sesuatu tempat."
           }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turgan joyingiz uchun namoz vaqtlari, qibla yoʻnalishi, yaqin masjidlar va ob-havoni koʻrsatish uchun. Namoz vaqtlari va qibla telefoningizda hisoblanadi; ob-havo va masjid qidiruvi uchun Apple xizmatlariga faqat taxminiy joylashuv yuboriladi. Joylashuv eslatmalari uchun joyga kelganingiz yoki undan ketganingizni iPhone oʻzi aniqlaydi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тұрған жеріңіз үшін намаз уақыттарын, құбыла бағытын, жақын мешіттерді және ауа райын көрсету үшін. Намаз уақыттары мен құбыла телефоныңызда есептеледі; ауа райы мен мешіт іздеу үшін Apple қызметтеріне тек шамамен алынған орын жіберіледі. Орынға байланысты еске салғыштар үшін бір жерге келгеніңізді не кеткеніңізді iPhone өзі анықтайды."
+          }
         }
       }
     },
@@ -247,6 +259,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Masa & Tarikh"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaqt va sana"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уақыт және дата"
           }
         }
       }
@@ -373,6 +397,18 @@
             "state": "translated",
             "value": "Supaya penggera dan pemasa yang anda tetapkan terus berbunyi walaupun telefon dalam mod senyap."
           }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oʻrnatgan budilnik va taymerlaringiz telefon ovozsiz rejimda boʻlganda ham jiringlashi uchun."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Орнатқан оятқыштар мен таймерлеріңіз телефон дыбыссыз режимде болса да шырылдауы үшін."
+          }
         }
       }
     },
@@ -497,6 +533,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Untuk memaparkan acara dalam kalendar anda pada kalendar aplikasi dan membolehkan anda memadamnya. Acara hanya digunakan dalam telefon anda."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taqvimlaringizdagi tadbirlarni ilova taqvimida koʻrsatish va ularni oʻchirish imkonini berish uchun. Tadbirlar faqat telefoningizda ishlatiladi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Күнтізбелеріңіздегі оқиғаларды қолданба күнтізбесінде көрсету және оларды жоюға мүмкіндік беру үшін. Оқиғалар тек телефоныңызда қолданылады."
           }
         }
       }
@@ -623,6 +671,18 @@
             "state": "translated",
             "value": "Untuk menulis senaman selang dan rutin yang selesai ke app Kesihatan sebagai senaman, jika anda menghidupkannya. Aplikasi tidak membaca data kesihatan anda."
           }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yoqsangiz, tugagan intervalli mashqlar va tartiblarni Salomatlik ilovasiga mashq sifatida yozish uchun. Ilova sogʻliq maʼlumotlaringizni oʻqimaydi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Қоссаңыз, аяқталған интервалды жаттығулар мен кешендерді Денсаулық қолданбасына жаттығу ретінде жазу үшін. Қолданба денсаулық деректеріңізді оқымайды."
+          }
         }
       }
     },
@@ -747,6 +807,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Untuk menulis senaman selang dan rutin yang selesai ke app Kesihatan sebagai senaman, jika anda menghidupkannya. Aplikasi tidak membaca data kesihatan anda."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yoqsangiz, tugagan intervalli mashqlar va tartiblarni Salomatlik ilovasiga mashq sifatida yozish uchun. Ilova sogʻliq maʼlumotlaringizni oʻqimaydi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Қоссаңыз, аяқталған интервалды жаттығулар мен кешендерді Денсаулық қолданбасына жаттығу ретінде жазу үшін. Қолданба денсаулық деректеріңізді оқымайды."
           }
         }
       }
@@ -873,6 +945,18 @@
             "state": "translated",
             "value": "Supaya anda boleh memilih lagu daripada pustaka muzik sebagai bunyi penggera. Potongan ringkas daripada lagu kekal dalam telefon anda dan tidak dihantar ke mana-mana."
           }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musiqa kutubxonangizdan budilnik ovozi uchun qoʻshiq tanlay olishingiz uchun. Qoʻshiqdan olingan qisqa qism telefoningizda qoladi va hech qayerga yuborilmaydi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Музыка кітапханаңыздан оятқыш дыбысына ән таңдай алуыңыз үшін. Әннен алынған қысқа бөлік телефоныңызда қалады және ешқайда жіберілмейді."
+          }
         }
       }
     },
@@ -998,6 +1082,18 @@
             "state": "translated",
             "value": "Untuk mendengar anda membaca ayat dalam tugas mematikan penggera. Suara hanya dikenal pasti dalam telefon, tidak dirakam dan tidak dihantar."
           }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budilnikni oʻchirish vazifasida hikmatli soʻzni ovoz chiqarib oʻqiganingizni eshitish uchun. Nutq faqat telefoningizda taniladi, yozib olinmaydi va hech qayerga yuborilmaydi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оятқышты өшіру тапсырмасында нақыл сөзді дауыстап оқығаныңызды есту үшін. Сөйлеу тек телефоныңызда танылады, жазылмайды және ешқайда жіберілмейді."
+          }
         }
       }
     },
@@ -1122,6 +1218,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Untuk mendengar anda membaca ayat dalam tugas mematikan penggera. Suara hanya dikenal pasti dalam telefon, tidak dirakam dan tidak dihantar."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budilnikni oʻchirish vazifasida hikmatli soʻzni ovoz chiqarib oʻqiganingizni eshitish uchun. Nutq faqat telefoningizda taniladi, yozib olinmaydi va hech qayerga yuborilmaydi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оятқышты өшіру тапсырмасында нақыл сөзді дауыстап оқығаныңызды есту үшін. Сөйлеу тек телефоныңызда танылады, жазылмайды және ешқайда жіберілмейді."
           }
         }
       }

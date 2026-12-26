@@ -4436,7 +4436,7 @@
     <string name="ramadan_brandHint">%1$s telefonlarda ayrıca: Ayarlar › Uygulamalar › Saat Tarih › Pil › Kısıtlamasız; otomatik başlatma varsa açın.</string>
     <string name="quran_qurancom">Bu surenin meali (Quran.com)</string>
     <string name="dua_qurancomRef">Meali: %1$s (Quran.com)</string>
-    <string name="quran_creditQurancom">Urduca, Bengalce, Fransızca ve Rusça meal için Quran.com sitesine bağlantı verilir; çeviriler o sitededir.</string>
+    <string name="quran_creditQurancom">Urduca, Bengalce, Fransızca, Rusça, Malayca, Özbekçe ve Kazakça meal için Quran.com sitesine bağlantı verilir; çeviriler o sitededir.</string>
     <string name="group_p_iftar">Önümüzdeki iftar vakitlerini ekle</string>
     <string name="prayer_highLat_title">Yüksek enlem kuralı</string>
     <string name="prayer_highLat_auto">Otomatik (yalnız gerekince gecenin yedide biri)</string>

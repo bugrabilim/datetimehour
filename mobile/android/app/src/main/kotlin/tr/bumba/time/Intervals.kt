@@ -337,6 +337,8 @@ object Speaker {
         "hi" -> Locale.forLanguageTag("hi-IN")
         "bn" -> Locale.forLanguageTag("bn-BD")
         "ms" -> Locale.forLanguageTag("ms-MY")
+        "uz" -> Locale.forLanguageTag("uz-UZ")
+        "kk" -> Locale.forLanguageTag("kk-KZ")
         else -> Locale.forLanguageTag("tr-TR")
     }
 

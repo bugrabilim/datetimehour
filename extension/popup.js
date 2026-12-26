@@ -28,7 +28,7 @@
 
   // İller: arayüz dilinde sıralı (Latin dışı yazılı dillerde kendi yazısıyla: p[4] ar, p[5] ru, p[6] fa, p[7] ja, p[8] ko, p[9] zh, p[10] th, p[11] hi, p[12] bn)
   var sel = $("province");
-  var nameIdx = { ar: 4, ru: 5, fa: 6, ja: 7, ko: 8, zh: 9, th: 10, hi: 11, bn: 12 }[lang];
+  var nameIdx = { ar: 4, ru: 5, fa: 6, ja: 7, ko: 8, zh: 9, th: 10, hi: 11, bn: 12, kk: 13 }[lang];
   D.provinces.map(function (p) { return { slug: p[0], name: nameIdx && p[nameIdx] ? p[nameIdx] : p[1] }; })
     .sort(function (a, b) { return a.name.localeCompare(b.name, lang); })
     .forEach(function (p) { var o = document.createElement("option"); o.value = p.slug; o.textContent = p.name; sel.appendChild(o); });

@@ -22,6 +22,7 @@ enum AppLanguage {
         .init(code: "th", flag: "🇹🇭", native: "ไทย"),
         .init(code: "es", flag: "🇪🇸", native: "Español"), .init(code: "pt", flag: "🇧🇷", native: "Português"),
         .init(code: "hi", flag: "🇮🇳", native: "हिन्दी"), .init(code: "bn", flag: "🇧🇩", native: "বাংলা"), .init(code: "ms", flag: "🇲🇾", native: "Bahasa Melayu"),
+        .init(code: "uz", flag: "🇺🇿", native: "Oʻzbekcha"), .init(code: "kk", flag: "🇰🇿", native: "Қазақша"),
     ]
 
     static func set(_ code: String) {
