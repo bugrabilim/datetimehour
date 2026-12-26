@@ -293,7 +293,7 @@
   },
   "privacy": {
     "title": "Maxfiylik va cookie siyosati | Saat Tarih",
-    "description": "Saat Tarih qanday maʼlumotlarni qayta ishlaydi, cookie va mahalliy xotira qanday ishlatiladi, Umami statistikasi, elektron pochta roʻyxati va Turkiya maʼlumotlarni himoya qilish qonuni (KVKK) boʻyicha huquqlaringiz.",
+    "description": "Saat Tarih qanday maʼlumotlarni qayta ishlaydi, cookie va mahalliy xotira, Umami statistikasi, elektron pochta roʻyxati va KVKK boʻyicha huquqlaringiz.",
     "h1": "Maxfiylik va cookie siyosati",
     "lead": "Bu sahifa Saat Tarih dan foydalanganingizda qaysi maʼlumotlar qayta ishlanishi, nima uchun va huquqlaringiz qanday ekanini tushuntiradi. Sayt faqat kerakli narsani yigʻadi; reklama yoʻq, hisob ixtiyoriy va cookie tanlovingizni eslab qolish uchun faqat bitta zarur cookie oʻrnatiladi; statistika va «Xarita va tashqi maʼlumotlar» faqat ruxsatingiz bilan ishlaydi.",
     "sections": [
@@ -824,7 +824,7 @@
   },
   "tools": {
     "hub": {
-      "title": "Soat vositalari: sekundomer, teskari sanoq, budilnik, pomodoro | Saat Tarih",
+      "title": "Soat vositalari: sekundomer, taymer, budilnik | Saat Tarih",
       "description": "Bepul onlayn sekundomer, teskari sanoq taymeri, budilnik va pomodoro taymeri. Roʻyxatdan oʻtish va reklamasiz; toʻliq ekran va ovozli ogohlantirishlar.",
       "h1": "Soat vositalari",
       "lead": "Saat Tarih vositalari brauzeringizda roʻyxatdan oʻtmasdan va oʻrnatmasdan ishlaydi. Sekundomer, teskari sanoq, budilnik va pomodoro taymeri — hammasi toʻliq ekranda va qorongʻi rejimda.",
@@ -1085,7 +1085,7 @@
     },
     "alarm": {
       "title": "Onlayn budilnik: takrorlanuvchi va kechiktiriladigan | Saat Tarih",
-      "description": "Brauzeringizda ishlaydigan bepul budilnik: vaqt, yorliq, tanlangan hafta kunlarida takrorlash, 5 daqiqalik kechiktirish va bildirishnomalar. Budilnik sahifa ochiqligida chalinadi.",
+      "description": "Brauzerda ishlaydigan bepul budilnik: vaqt, yorliq, tanlangan kunlarda takrorlash, 5 daqiqalik kechiktirish va bildirishnomalar. Sahifa ochiqligida chalinadi.",
       "h1": "Onlayn budilnik",
       "lead": "Budilnik vaqtini va kerakli kunlarni tanlang; vaqt kelganda ovoz chalinadi va bildirishnoma chiqadi. Budilniklar shu qurilmada saqlanadi. Brauzer cheklovlari sababli budilnik faqat shu sahifa (varaq) ochiq turganda chalinadi.",
       "timeLabel": "Budilnik vaqti",
@@ -1582,7 +1582,7 @@
     ]
   },
   "cdp": {
-    "title": "{dat} necha kun qoldi? Teskari sanoq | Saat Tarih",
+    "title": "{dat} necha kun qoldi? | Saat Tarih",
     "description": "{dat} necha kun va soat qoldi? Jonli teskari sanoq, maqsad sana va kelgusi yillar sanalari.",
     "h1": "{dat} necha kun qoldi?",
     "lead": "{name} gacha jonli teskari sanoq. Hisoblagich server bilan moslangan soatda ishlaydi; qolgan kun, soat, daqiqa va soniyalar har soniyada yangilanadi.",
@@ -1931,7 +1931,7 @@
     "ezaniNote": "Ezaniy (alaturka) vaqtda shom (quyosh botishi) soat 12:00 boʻladi va soatlar shundan sanaladi."
   },
   "nature": {
-    "title": "Fasllar: fasllar gʻildiragi, tengkunliklar va quyosh turishlari | Saat Tarih",
+    "title": "Fasllar: tengkunliklar va quyosh turishlari | Saat Tarih",
     "description": "Fasllar gʻildiragi (yoz tepada), tengkunlik va quyosh turishi sanalari, eng uzun kun va tun, quyosh chiqishi va botishi, Oy fazasi va yil davomida kun uzunligi.",
     "h1": "Fasllar",
     "lead": "Yil gʻildirakdek aylanadi: qaysi fasldamiz, keyingisigacha necha kun bor, quyosh qachon chiqadi va botadi, Oy qaysi fazada? Hammasi joylashuvingiz yoki siz tanlagan viloyat uchun bir sahifada.",
@@ -2463,8 +2463,8 @@
     "sourceMedina": "Efir: Saudiya Radio va televideniye boshqarmasining Saudi Sunnah TV kanali, YouTube da. Video serverimiz orqali emas, toʻgʻridan-toʻgʻri YouTube dan brauzeringizga keladi."
   },
   "bridge": {
-    "title": "Turkiya uchun uzun dam olish rejalashtiruvchisi: taʼtil va dam kunlari | Saat Tarih",
-    "description": "Turkiya rasmiy bayramlari, yarim kunlik arafalar va dam olish kunlari birga: har bir bayram uchun 1–4 kun taʼtil bilan eng uzun dam olishlar, sanalar va olinadigan kunlar.",
+    "title": "Turkiya uchun uzun dam olish rejalashtiruvchisi | Saat Tarih",
+    "description": "Turkiya rasmiy bayramlari, yarim kunlik arafalar va dam olish kunlari: har bir bayram uchun 1–4 kun taʼtil bilan eng uzun dam olishlar va olinadigan kunlar.",
     "h1": "Uzun dam olish rejalashtiruvchisi (Turkiya)",
     "lead": "Turkiya rasmiy bayramlarini dam olish kunlariga ulash uchun qaysi kunlarni taʼtil olish kerak? Har bir bayram uchun taʼtil kunlari soniga koʻra eng uzun dam olish.",
     "search": "uzun dam olish koʻprik bayram taʼtil rejalashtiruvchi turkiya rasmiy bayramlari dam kunlari hayit long weekend köprü tatil",
@@ -2502,7 +2502,7 @@
     }
   },
   "zones": {
-    "hubTitle": "Vaqt mintaqasi qisqartmalari: UTC, GMT, CET, EST va boshqalar | Saat Tarih",
+    "hubTitle": "Vaqt mintaqasi qisqartmalari: UTC, GMT, CET, EST | Saat Tarih",
     "hubDescription": "UTC, GMT, CET, CEST, EET, TRT, MSK, EST, PST va boshqa vaqt mintaqasi qisqartmalari nimani anglatadi, ularning UTC farqi, joriy vaqti va Turkiya bilan farqi.",
     "hubH1": "Vaqt mintaqasi qisqartmalari",
     "hubLead": "Keng tarqalgan vaqt mintaqasi qisqartmalari, ularning maʼnosi, UTC farqlari va joriy vaqtlari.",
@@ -2551,7 +2551,7 @@
   },
   "dst": {
     "title": "Yozgi vaqt oʻzgarishlari: soatlar qachon oʻzgaradi? | Saat Tarih",
-    "description": "Kelgusi 12 oyda Yevropa, AQSh, Kanada, Avstraliya, Yangi Zelandiya va boshqa mamlakatlarda soatlar qachon oldinga yoki orqaga suriladi, mahalliy vaqtlar bilan. Turkiyada yozgi vaqt yoʻq.",
+    "description": "Kelgusi 12 oyda Yevropa, AQSh, Kanada, Avstraliya va boshqa mamlakatlarda soatlar qachon oldinga yoki orqaga suriladi, mahalliy vaqtlar bilan. Turkiyada yozgi vaqt yoʻq.",
     "h1": "Dunyo boʻylab yozgi vaqt oʻzgarishlari",
     "lead": "Kelgusi 12 oyda soatlar qachon oldinga yoki orqaga suriladi, mahalliy vaqtlar va mamlakatlar bilan.",
     "search": "yozgi vaqt qishki vaqt soatlar oldinga orqaga yevropa aqsh daylight saving time dst yaz saati",
@@ -2689,7 +2689,7 @@
   },
   "zakat": {
     "title": "Zakot kalkulyatori: nisob va qancha zakot berish kerak | Saat Tarih",
-    "description": "Naqd pul, oltin, kumush, valyuta, savdo mollari va olinadigan qarzlardan qarzlarni ayirib zakotingizni hisoblang: nisob 80,18 g oltin, miqdori qirqdan bir (Diyanet qoidalari).",
+    "description": "Naqd pul, oltin, kumush, valyuta, savdo mollari va olinadigan qarzlardan qarzlarni ayirib zakotingizni hisoblang: nisob 80,18 g oltin, miqdori qirqdan bir.",
     "h1": "Zakot kalkulyatori",
     "lead": "Mol-mulkingiz va qarzlaringizni kiriting, nisobga yetish-yetmasligingiz va qancha zakot berishingiz kerakligini koʻring.",
     "search": "zakot kalkulyatori nisob oltin kumush 2,5 foiz qancha zakot zakat calculator zekat hesaplama",
@@ -2745,8 +2745,8 @@
     "fidyahText": "Roʻza tuta olmaydiganlar uchun fidya (BAZNAS {year}): kishi boshiga kuniga {amount}."
   },
   "api": {
-    "title": "Ochiq maʼlumotlar (API): bayramlar, namoz vaqtlari, hijriy taqvim | Saat Tarih",
-    "description": "Turkiyaning rasmiy bayramlari va diniy kunlari, 81 viloyat uchun namoz vaqtlari, Diyanet ga mos hijriy taqvim va astronomiya maʼlumotlari: bepul JSON fayllar, kalitsiz, CORS ochiq.",
+    "title": "Ochiq maʼlumotlar (API): bayramlar, namoz, hijriy taqvim | Saat Tarih",
+    "description": "Turkiyaning rasmiy bayramlari va diniy kunlari, 81 viloyat uchun namoz vaqtlari, hijriy taqvim va astronomiya maʼlumotlari: bepul JSON fayllar, kalitsiz, CORS ochiq.",
     "h1": "Ochiq maʼlumotlar (API)",
     "lead": "Saat Tarih hisoblaydigan maʼlumotlar ochiq JSON fayllar sifatida; roʻyxatdan oʻtish yoki API kaliti kerak emas.",
     "search": "api ochiq maʼlumotlar json rasmiy bayramlar api turkiya namoz vaqtlari api hijriy taqvim api dasturchi open data açık veri",
@@ -2843,7 +2843,7 @@
     "calNote": "Hijriy oy boshlanishi mamlakatdan mamlakatga bir kun farq qilishi mumkin. Indoneziya taqvimi Kemenag eʼlon qilgan sanalarga, hali eʼlon qilinmagan oylar uchun esa MABIMS mezoni bilan hisobga amal qiladi. Hilol odatda bir kun keyin koʻrinadigan joylarda, masalan Hindiston yoki Pokistonda, «1 kun keyin»ni tanlashingiz mumkin."
   },
   "timeCalc": {
-    "title": "Vaqt kalkulyatori: qoʻshish, ayirish va vaqtlar orasidagi soatlar | Saat Tarih",
+    "title": "Vaqt kalkulyatori: qoʻshish, ayirish, oraliq | Saat Tarih",
     "description": "Ikki vaqt orasidagi davomiylikni toping, soat va daqiqalarni qoʻshing yoki ayiring, davomiyliklarni jamlang. Tungi smenalar va oʻnli soatlar ham hisoblanadi.",
     "h1": "Vaqt kalkulyatori",
     "lead": "Ikki vaqt orasidagi davomiylik, vaqt qoʻshish yoki ayirish va davomiyliklarni jamlash. Yarim tundan oʻtgan oraliqlar va oʻnli soatlar ham koʻrsatiladi.",
@@ -2889,7 +2889,7 @@
   },
   "daysUntil": {
     "title": "Necha kun qoldi: sanagacha yoki sanadan beri necha kun | Saat Tarih",
-    "description": "Sanagacha necha kun qolganini yoki undan beri necha kun oʻtganini haftalar, oylar va ish kunlarida toping. Bayramlar va muhim sanalargacha qolgan kunlar ham roʻyxatlangan.",
+    "description": "Sanagacha necha kun qolganini yoki undan beri necha kun oʻtganini haftalar, oylar va ish kunlarida toping. Bayramlar va muhim sanalargacha qolgan kunlar ham bor.",
     "h1": "…gacha necha kun qoldi?",
     "lead": "Necha kun qolgan yoki oʻtganini koʻrish uchun sanani tanlang, haftalar va ish kunlarida ham. Bayramlar va muhim sanalargacha qolgan kunlar quyida.",
     "search": "necha kun qoldi sanagacha necha kun sanadan beri kunlar teskari sanoq kun hisoblagich days until kaç gün kaldı",
@@ -2922,7 +2922,7 @@
   },
   "interval": {
     "title": "Intervalli taymer: onlayn HIIT va Tabata taymeri | Saat Tarih",
-    "description": "Qizdirish, ish va dam olish davrlari bilan raundlarni sanang: har bir oʻzgarishda signal va ovozli ishora hamda oxirgi uch soniya sanogʻi. Tabata va HIIT tayyor sozlamalari, toʻliq ekran.",
+    "description": "Qizdirish, ish va dam olish davrlari bilan raundlarni sanang: har oʻzgarishda signal va ovozli ishora, oxirgi uch soniya sanogʻi. Tabata va HIIT, toʻliq ekran.",
     "h1": "Intervalli taymer",
     "lead": "Qizdirish, ish va dam olish davrlarini hamda raundlar sonini tanlang. Har bir oʻzgarishda signal chalinadi va bosqich ovoz chiqarib aytilishi mumkin.",
     "search": "intervalli taymer hiit taymer tabata taymer mashq taymeri emom raund taymeri interval timer aralık zamanlayıcı",
@@ -2962,8 +2962,8 @@
     ]
   },
   "chess": {
-    "title": "Shaxmat soati: onlayn, qoʻshimcha vaqtli va toʻliq ekranli | Saat Tarih",
-    "description": "Vaqt nazoratlari (1+0, 3+2, 5+0, 10+0, 15+10), Fischer qoʻshimchasi, yurishlar soni va vaqt tugaganda signalli ikki oʻyinchi uchun onlayn shaxmat soati. Telefonlarda toʻliq ekran.",
+    "title": "Shaxmat soati: onlayn, qoʻshimcha vaqt bilan | Saat Tarih",
+    "description": "Vaqt nazoratlari (1+0, 3+2, 5+0, 10+0, 15+10), Fischer qoʻshimchasi, yurishlar soni va vaqt tugaganda signalli ikki oʻyinchilik onlayn shaxmat soati.",
     "h1": "Shaxmat soati",
     "lead": "Vaqt nazoratini tanlang va har bir yurishdan keyin oʻz soatingizga bosing. Fischer qoʻshimchasi va yurishlar soni qoʻllab-quvvatlanadi.",
     "search": "shaxmat soati onlayn shaxmat taymeri blits bullet fischer qoʻshimcha oʻyin soati chess clock satranç saati",
@@ -3055,7 +3055,7 @@
     ]
   },
   "zodiac": {
-    "title": "Burj kalkulyatori: tugʻilgan sanaga koʻra Quyosh va Oy burji | Saat Tarih",
+    "title": "Burj kalkulyatori: Quyosh va Oy burji | Saat Tarih",
     "description": "Tugʻilgan sana va vaqtingizdan astronomik hisob bilan Quyosh burjingiz va Oy burjingizni toping. Burjlarning sana oraliqlari jadvali ham bor.",
     "h1": "Burj kalkulyatori",
     "lead": "Tugʻilgan sana va vaqtingizni kiriting; shu paytda Quyosh va Oy qaysi burjda boʻlgani hisoblanadi. Astrologiya koʻngilochar uchun.",
@@ -3097,7 +3097,7 @@
     ]
   },
   "sky": {
-    "title": "Bu kecha tungi osmon: koʻrinadigan sayyoralar va Oygacha masofa | Saat Tarih",
+    "title": "Bu kecha tungi osmon: sayyoralar va Oy | Saat Tarih",
     "description": "Turgan joyingizdan bu kecha qaysi sayyoralarni, qachon va qaysi tomonda koʻrish mumkin; yorqin yulduzli osmon xaritasi, Oygacha masofa va keyingi perigey hamda apogey.",
     "h1": "Tungi osmon",
     "lead": "Tanlangan joydan bu kecha Merkuriy, Venera, Mars, Yupiter va Saturnni qachon koʻrish mumkin, qayerga qarash kerak va ular qanchalik yorqin; Oyning Yerdan masofasi.",
@@ -3234,8 +3234,8 @@
     ]
   },
   "tzn": {
-    "title": "Vaqt mintaqasi yangiliklari: yozgi vaqt va mintaqa oʻzgarishlari | Saat Tarih",
-    "description": "Dunyo boʻylab vaqt mintaqasi va yozgi vaqt oʻzgarishlari: doimiy vaqtga oʻtayotgan mamlakatlar, soatni orqaga qaytarmaydigan joylar, yangi vaqt mintaqalari. Manba: IANA tz bazasi.",
+    "title": "Vaqt mintaqasi yangiliklari va yozgi vaqt | Saat Tarih",
+    "description": "Dunyo boʻylab vaqt mintaqasi va yozgi vaqt oʻzgarishlari: doimiy vaqtga oʻtayotgan mamlakatlar, yangi vaqt mintaqalari. Manba: IANA tz bazasi.",
     "h1": "Vaqt mintaqasi yangiliklari",
     "lead": "Mamlakatlarning vaqt mintaqalari va yozgi vaqt boʻyicha qarorlari, eng yangisi birinchi. Har bir yangilik qachon kuchga kirishini va u yerdagi joriy vaqtni koʻrsatadi.",
     "search": "vaqt mintaqasi yangiliklari yozgi vaqt oʻzgarishi doimiy yozgi vaqt mintaqa oʻzgardi tzdata time zone news",
@@ -3260,7 +3260,7 @@
   },
   "sleepCalc": {
     "title": "Uyqu kalkulyatori: qachon yotish va qachon turish kerak | Saat Tarih",
-    "description": "90 daqiqalik uyqu sikllari asosida yotish yoki turish vaqtlarini hisoblang: belgilangan turish vaqti uchun qachon yotish kerakligini yoki hozir yotsangiz qachon turishni koʻring.",
+    "description": "90 daqiqalik uyqu sikllari asosida yotish yoki turish vaqtini hisoblang: turish vaqti uchun qachon yotish kerakligini yoki hozir yotsangiz qachon turishni koʻring.",
     "h1": "Uyqu kalkulyatori",
     "lead": "90 daqiqalik uyqu sikllari yordamida turish vaqti uchun yotish vaqtlarini yoki yotish vaqti uchun turish vaqtlarini toping. Uxlab qolish uchun 15 daqiqa qoʻshiladi.",
     "search": "uyqu kalkulyatori yotish vaqti turish vaqti uyqu sikli 90 daqiqa qachon yotishim kerak sleep calculator",
@@ -3284,8 +3284,8 @@
     ]
   },
   "examTimer": {
-    "title": "Imtihon taymeri: imtihon xonasi uchun toʻliq ekranli teskari sanoq | Saat Tarih",
-    "description": "Imtihon nomi, xona, oʻqish vaqti va imtihon davomiyligi bilan toʻliq ekranli imtihon taymeri: qolgan vaqt, tugash vaqti va soʻnggi daqiqa ogohlantirishlari. Maktab imtihonlari va sinov testlari uchun.",
+    "title": "Imtihon taymeri: toʻliq ekranli teskari sanoq | Saat Tarih",
+    "description": "Imtihon nomi, xona, oʻqish vaqti va davomiyligi bilan toʻliq ekranli imtihon taymeri: qolgan vaqt, tugash vaqti va soʻnggi daqiqa ogohlantirishlari.",
     "h1": "Imtihon taymeri",
     "lead": "Imtihon nomi, xona, oʻqish vaqti va imtihon davomiyligini kiriting; proyektor uchun toʻliq ekranli taymer qolgan vaqt va tugash vaqtini koʻrsatadi.",
     "search": "imtihon taymeri sinf teskari sanoq toʻliq ekran test taymeri proyektor sinov imtihoni exam timer",
@@ -3318,8 +3318,8 @@
     ]
   },
   "classroom": {
-    "title": "Sinf vositalari: tasodifiy ism tanlash, jamoa tuzish, hisoblagich | Saat Tarih",
-    "description": "Bepul sinf vositalari: roʻyxatdan tasodifiy oʻquvchini tanlang, ismlarni teng jamoalarga boʻling va hisoblagichlar bilan jamoa ochkolarini yuriting. Roʻyxatdan oʻtish shart emas; ismlar brauzeringizda qoladi.",
+    "title": "Sinf vositalari: ism tanlash, jamoa, hisoblagich | Saat Tarih",
+    "description": "Bepul sinf vositalari: tasodifiy oʻquvchini tanlang, ismlarni teng jamoalarga boʻling va ochkolarni hisoblang. Roʻyxatdan oʻtish shart emas; ismlar brauzerda qoladi.",
     "h1": "Sinf vositalari",
     "lead": "Oʻquvchilaringiz ismlarini bir marta yozing, soʻng tasodifiy ism tanlang, sinfni jamoalarga boʻling yoki hisoblagichlar bilan ochko yuriting. Toʻliq ekran tugmasi uni doskaga proyeksiya qilish imkonini beradi.",
     "search": "sinf vositalari tasodifiy ism tanlash ism generatori jamoa tuzish guruh generatori ochko hisoblagich oʻqituvchi classroom tools",
@@ -3355,8 +3355,8 @@
     ]
   },
   "photo": {
-    "title": "Bugun oltin soat va moviy soat: fotosurat yorugʻligi vaqtlari | Saat Tarih",
-    "description": "Joylashuvingiz uchun oltin soat va moviy soat vaqtlari, quyosh chiqishi va botishi yoʻnalishi, oy chiqishi va Oy fazasi hamda bulutlarga koʻra 7 kunlik quyosh chiqishi va botishi foto prognozi.",
+    "title": "Oltin soat va moviy soat: foto yorugʻligi | Saat Tarih",
+    "description": "Joylashuvingiz uchun oltin va moviy soat vaqtlari, quyosh chiqishi va botishi yoʻnalishi, Oy chiqishi va fazasi hamda bulutlarga koʻra 7 kunlik foto prognozi.",
     "h1": "Fotosurat yorugʻligi: oltin soat va moviy soat",
     "lead": "Fotograflar uchun bugungi yorugʻlik bir sahifada: ertalabki va kechki moviy soat hamda oltin soat, quyosh chiqishi va botishi vaqtlari va yoʻnalishlari, Oy hamda quyosh chiqishi va botishi uchun bulutga asoslangan foto prognoz.",
     "search": "oltin soat moviy soat fotosurat yorugʻligi fotografiya quyosh chiqishi botishi yoʻnalishi azimut oy chiqishi bulut prognozi sehrli soat fotograf golden hour",

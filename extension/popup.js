@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var D = window.STH_DATA, P = window.sthPrayer;
-  var LANGS = ["tr", "en", "de", "az", "ar", "id", "ur", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn", "ms"];
+  var LANGS = ["tr", "en", "de", "az", "ar", "id", "ur", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn", "ms", "uz", "kk"];
   var RTL = ["ar", "ur", "fa"];
   var uiTag = ((window.chrome && chrome.i18n && chrome.i18n.getUILanguage && chrome.i18n.getUILanguage()) || navigator.language || "en").toLowerCase();
   // Filipince üç harfli kod (fil; eski Tagalog kodu tl), diğerleri iki harf
