@@ -13,7 +13,6 @@ struct NotificationSettingsView: View {
     @AppStorage(AdhanVoice.key) private var adhanVoice = AdhanVoice.medina.rawValue
     @State private var denied = false
     /// Kilit ekranında / Dynamic Island'da sıradaki vakit (Live Activity; 2. analiz #199 ile Vakitler'den buraya)
-    @AppStorage(LiveActivities.prayerKey) private var liveOn = false
 
     @State private var openPrayer: Prayer?
     /// Tam zamanında bildirim yetkisi iOS'ta yok; yalnız bildirim izni satırı var
@@ -88,11 +87,6 @@ struct NotificationSettingsView: View {
                             Text(L("notify.sound.better"))
                         }
                     }
-                }
-                // "Gelişmiş" yok, hepsi açık; "Vakitte alarm" kalktı (27 Aralık 2026, patronun isteği)
-                Section {
-                    Toggle(isOn: $liveOn) { Text(L("live.prayer.toggle")) }
-                        .onChange(of: liveOn) { LiveActivities.sync() }
                 }
             }
             .themedBackground()

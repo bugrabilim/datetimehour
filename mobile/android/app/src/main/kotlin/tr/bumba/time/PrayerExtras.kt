@@ -374,12 +374,10 @@ object PrayerSilent {
     /** Sıradaki seçili vaktin başlangıcını kurar (bitiş başlangıçta kurulur) */
     fun sync(c: Context, now: Instant = Instant.now()) {
         pi(c, ACTION_START, PendingIntent.FLAG_NO_CREATE)?.let { c.getSystemService(AlarmManager::class.java).cancel(it) }
-        if (minutes <= 0 && !friday) return
-        val sel = if (minutes > 0) prayers else emptySet()
-        val place = AppPlace.current()
-        val next = (0..7L).flatMap { place.entries(place.today(now).plusDays(it)) }
-            .firstOrNull { (it.prayer in sel || (friday && isFridayDhuhr(it, place.zone))) && it.at.isAfter(now) } ?: return
-        setAt(c, next.at.toEpochMilli(), pi(c, ACTION_START, PendingIntent.FLAG_UPDATE_CURRENT)!!)
+        // 27 Aralık 2026'da kalktı (patronun isteği): eski seçim silinir, yeni sessize alma kurulmaz;
+        // o anda süren sessizlik END alarmıyla yine önceki hâline döner
+        if (Prefs.store.contains(MINUTES) || Prefs.store.contains(FRIDAY))
+            Prefs.store.edit().remove(MINUTES).remove(FRIDAY).remove(PRAYERS).remove(MODE).apply()
     }
 
     fun start(c: Context) {
@@ -439,46 +437,6 @@ object PrayerSilent {
 
 class PrayerSilentReceiver : BroadcastReceiver() {
     override fun onReceive(c: Context, intent: Intent) = PrayerSilent.handle(c, intent.action)
-}
-
-@Composable
-fun PrayerSilentCard() {
-    val context = LocalContext.current
-    var minutes by remember { mutableStateOf(PrayerSilent.minutes) }
-    var dnd by remember { mutableStateOf(PrayerSilent.dnd) }
-    var sel by remember { mutableStateOf(PrayerSilent.prayers) }
-    fun changed() = PrayerSilent.sync(context)
-    AppCard {
-        SectionTitle(L("prayer.silent.heading"))
-        Text(L("prayer.silent.minutes"), color = Theme.c.muted, fontSize = 13.sp)
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-            for (m in PrayerSilent.CHOICES) Chip(if (m == 0) L("prayer.silent.off") else T("prayer.silent.min", m), minutes == m) {
-                minutes = m; Prefs.store.edit().putInt(PrayerSilent.MINUTES, m).apply(); changed()
-            }
-        }
-        if (minutes > 0) {
-            Text(L("prayer.silent.mode"), color = Theme.c.muted, fontSize = 13.sp)
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Chip(L("prayer.silent.vibrate"), !dnd) { dnd = false; Prefs.store.edit().putString(PrayerSilent.MODE, "vibrate").apply() }
-                Chip(L("prayer.silent.silent"), dnd) { dnd = true; Prefs.store.edit().putString(PrayerSilent.MODE, "dnd").apply() }
-            }
-            if (dnd && !PrayerSilent.hasPolicy(context)) TextButton(onClick = { runCatching { context.startActivity(PrayerSilent.policyIntent().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }) {
-                Text(L("prayer.silent.grant"), color = Theme.c.accent)
-            }
-            var fri by remember { mutableStateOf(PrayerSilent.friday) }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(L("prayer.silent.friday"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-                SoftSwitch(fri, { on -> fri = on; Prefs.store.edit().putBoolean(PrayerSilent.FRIDAY, on).apply(); changed() },
-                    colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-            }
-            for (p in Prayer.entries.filter { it != Prayer.SUNRISE }) Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(p.title, Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-                SoftSwitch(p in sel, { on -> sel = if (on) sel + p else sel - p; PrayerSilent.prayers = sel; changed() },
-                    colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-            }
-        }
-        Text(L("prayer.silent.note"), color = Theme.c.muted, fontSize = 12.sp)
-    }
 }
 
 @Composable

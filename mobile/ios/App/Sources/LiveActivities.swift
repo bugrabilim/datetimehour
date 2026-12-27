@@ -118,7 +118,7 @@ enum LiveActivities {
 
     /// Sıradaki vakit (Ayarlar: Vakitler › "Kilit ekranında sıradaki vakit"); Ramazan'da akşam iftar, imsak sahur
     private static func prayer(_ now: Date) -> Want? {
-        guard UserDefaults.standard.bool(forKey: prayerKey) else { return nil }
+        guard UserDefaults.standard.object(forKey: prayerKey) as? Bool ?? true else { return nil }
         let place = AppPlace.stored()
         guard let next = place.schedule.next(after: now) else { return nil }
         let yesterday = now.addingTimeInterval(-86_400)

@@ -73,7 +73,7 @@ object LiveNotifications {
             items += Item("stopwatch", L("tools.hub.cards.stopwatch.name"), "", swStart - sp.getLong("sw.acc", 0L), false,
                 Tab.TOOLS, "stopwatch", R.drawable.ic_stat_alarm)
         }
-        val prayer = if (sp.getBoolean(PRAYER_KEY, false)) prayerItem(now) else null
+        val prayer = if (sp.getBoolean(PRAYER_KEY, true)) prayerItem(now) else null
         prayer?.let { items += it.first }
         val sun = if (sp.getBoolean(SUN_KEY, false)) sunItem(now) else null
         sun?.let { items += it.first }

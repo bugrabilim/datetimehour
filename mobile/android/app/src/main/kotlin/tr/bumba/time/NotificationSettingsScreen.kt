@@ -121,15 +121,15 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
         // Başlık yok, geri tuşu sistemden (27 Aralık 2026, patronun isteği). Düzen: izin satırı (yalnız izin yoksa),
         // vakitler (sık satırlar, vaktin adına dokununca o vaktin süre, ses, günleri), genel bildirim zamanı ve ses,
         // en altta kilit ekranında sıradaki vakit ve (Android) sessize alma. iOS'taki NotificationSettingsView ile aynı.
-        if (denied) PermLine(L("notify.permOff"), L("notify.permAllow")) {
-            if (Build.VERSION.SDK_INT >= 33 && !PrayerNotifier.notificationsAllowed(context) && pending == null) {
-                permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-            } else openNotifySettings()
-        }
-        if (enabled && NotifyPrefs.prayers.isNotEmpty() && !exact && Build.VERSION.SDK_INT >= 31) {
-            PermLine(L("notify.exactShort"), L("notify.exactAllow")) {
-                context.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + context.packageName)))
-            }
+        // Tek izin satırı (27 Aralık 2026, patronun isteği): önce bildirim izni, o varsa Android 12+'da
+        // "Alarmlar ve hatırlatıcılar" (bildirim tam dakikasında gelsin diye); ikisi de varsa satır yok
+        val exactMissing = enabled && NotifyPrefs.prayers.isNotEmpty() && !exact && Build.VERSION.SDK_INT >= 31
+        if (denied || exactMissing) PermLine(L("notify.permOff"), L("notify.permAllow")) {
+            if (denied) {
+                if (Build.VERSION.SDK_INT >= 33 && !PrayerNotifier.notificationsAllowed(context) && pending == null) {
+                    permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                } else openNotifySettings()
+            } else context.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + context.packageName)))
         }
         PrayersCard(changed = { changed() }, toggle = ::toggle)
         if (enabled && NotifyPrefs.prayers.isNotEmpty()) {
@@ -163,20 +163,7 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
                 }
             }
         }
-        // "Gelişmiş" yok, hepsi açık (27 Aralık 2026, patronun isteği); "Vakitte alarm" kalktı
-        AppCard {
-            // Bildirim alanında ve kilit ekranında sıradaki vakit (iOS'taki Live Activity karşılığı)
-            var liveOn by remember { mutableStateOf(Prefs.store.getBoolean(LiveNotifications.PRAYER_KEY, false)) }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(L("live.prayer.toggle"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
-                SoftSwitch(liveOn, { on ->
-                    liveOn = on
-                    Prefs.store.edit().putBoolean(LiveNotifications.PRAYER_KEY, on).apply()
-                    LiveNotifications.sync(context)
-                }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-            }
-        }
-        PrayerSilentCard()
+        // Kilit ekranında sıradaki vakit varsayılan açık, ayarı yok; sessize alma ve vakitte alarm kalktı (27 Aralık 2026, patronun isteği)
     }
     }
 }

@@ -21,7 +21,8 @@ class LiveNotificationsTest {
     @Test fun timersStopwatchPrayer() {
         val now = System.currentTimeMillis()
         TimerItem.save(listOf(TimerItem(id = "a", name = "Çay", total = 300_000, end = now + 200_000), TimerItem(id = "b", total = 60_000, left = 30_000)))
-        Prefs.store.edit().putLong("sw.start", now - 5_000).putLong("sw.acc", 1_000).apply()
+        // Sıradaki vakit varsayılan açık (27 Aralık 2026); önce kapalıyken sayılır
+        Prefs.store.edit().putLong("sw.start", now - 5_000).putLong("sw.acc", 1_000).putBoolean(LiveNotifications.PRAYER_KEY, false).apply()
         LiveNotifications.sync(c, now)
         val n = active()
         assertEquals(2, n.size) // duraklatılan zamanlayıcı yok
@@ -42,7 +43,7 @@ class LiveNotificationsTest {
     @Test fun weather() {
         val now = System.currentTimeMillis()
         Prefs.saveUnits("metric")
-        Prefs.store.edit().putBoolean(LiveNotifications.WEATHER_KEY, true).putLong(LiveNotifications.WEATHER_SINCE, now)
+        Prefs.store.edit().putBoolean(LiveNotifications.PRAYER_KEY, false).putBoolean(LiveNotifications.WEATHER_KEY, true).putLong(LiveNotifications.WEATHER_SINCE, now)
             .putString("live.weather.snap", """{"t":18.4,"c":2,"d":true,"p":"İstanbul","at":${now - 60_000},"hi":21,"lo":12}""").apply()
         LiveNotifications.sync(c, now)
         val n = active().single()
