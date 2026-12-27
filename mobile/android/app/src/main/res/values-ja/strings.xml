@@ -4522,5 +4522,12 @@
     <string name="quran_tafsir">タフシール</string>
     <string name="notify_adhan_full">Aaqib Azeez、アザーン全体（85秒）</string>
     <string name="notify_adhan_fullNote">iPhoneでは通知音は30秒で止まります。アプリが開いていればアザーン全体が流れます。</string>
+    <string name="quran_tajweed">タジュウィードの色分け</string>
+    <string name="quran_tj_madd">マッド（長音）</string>
+    <string name="quran_tj_ghunna">グンナ、イフファー、イクラーブ</string>
+    <string name="quran_tj_idgham">グンナなしのイドガーム</string>
+    <string name="quran_tj_qalqala">カルカラ</string>
+    <string name="quran_tj_silent">発音しない文字</string>
+    <string name="quran_tjCredit">タジュウィードの印：quran-tajweed（C. Fair）、CC BY 4.0。色分け表示ではTanzilのウスマーン体を表示します。</string>
     <string name="app_name">時刻と日付</string>
 </resources>

@@ -4522,5 +4522,12 @@
     <string name="quran_tafsir">Təfsir</string>
     <string name="notify_adhan_full">Aaqib Azeez, tam azan (85 san)</string>
     <string name="notify_adhan_fullNote">iPhone-da bildiriş səsi 30 saniyədə kəsilir; tətbiq açıqdırsa azanın hamısı səslənir.</string>
+    <string name="quran_tajweed">Təcvid rəngləri</string>
+    <string name="quran_tj_madd">Məd</string>
+    <string name="quran_tj_ghunna">Ğunnə, ixfa, iqlab</string>
+    <string name="quran_tj_idgham">Ğunnəsiz idğam</string>
+    <string name="quran_tj_qalqala">Qalqalə</string>
+    <string name="quran_tj_silent">Oxunmayan hərf</string>
+    <string name="quran_tjCredit">Təcvid işarələri: quran-tajweed (C. Fair), CC BY 4.0; rəngli görünüşdə Tanzil-in Osmanlı xətti göstərilir.</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

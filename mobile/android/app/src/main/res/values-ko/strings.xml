@@ -4522,5 +4522,12 @@
     <string name="quran_tafsir">타프시르</string>
     <string name="notify_adhan_full">Aaqib Azeez, 아잔 전체(85초)</string>
     <string name="notify_adhan_fullNote">iPhone에서는 알림음이 30초에서 끊깁니다. 앱이 열려 있으면 아잔 전체가 재생됩니다.</string>
+    <string name="quran_tajweed">타즈위드 색상</string>
+    <string name="quran_tj_madd">맛드(장음)</string>
+    <string name="quran_tj_ghunna">군나, 이크파, 이끌랍</string>
+    <string name="quran_tj_idgham">군나 없는 이드감</string>
+    <string name="quran_tj_qalqala">깔깔라</string>
+    <string name="quran_tj_silent">읽지 않는 글자</string>
+    <string name="quran_tjCredit">타즈위드 표시: quran-tajweed(C. Fair), CC BY 4.0. 색상 보기에서는 Tanzil의 우스마니 서체를 보여 줍니다.</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

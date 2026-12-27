@@ -4522,5 +4522,12 @@
     <string name="quran_tafsir">تفسير</string>
     <string name="notify_adhan_full">Aaqib Azeez، الأذان كاملًا (85 ث)</string>
     <string name="notify_adhan_fullNote">على iPhone يتوقف صوت الإشعار بعد 30 ثانية، وإذا كان التطبيق مفتوحًا يُشغَّل الأذان كاملًا.</string>
+    <string name="quran_tajweed">ألوان التجويد</string>
+    <string name="quran_tj_madd">المد</string>
+    <string name="quran_tj_ghunna">الغنة والإخفاء والإقلاب</string>
+    <string name="quran_tj_idgham">الإدغام بلا غنة</string>
+    <string name="quran_tj_qalqala">القلقلة</string>
+    <string name="quran_tj_silent">حرف لا يُلفظ</string>
+    <string name="quran_tjCredit">علامات التجويد: quran-tajweed (C. Fair)، CC BY 4.0؛ ويُعرض في العرض الملوَّن الرسم العثماني من Tanzil.</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

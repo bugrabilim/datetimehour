@@ -67,6 +67,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
@@ -124,6 +125,21 @@ object Quran {
     /** Latin okunuş (Tanzil, 27 Aralık 2026) */
     fun tl(sura: Int, aya: Int) = latin[suras[sura - 1].start + aya - 1]
 
+    /** Tecvit görünümü (27 Aralık 2026, namaz rakip analizi B4): Tanzil Osmanlı hattı ve cpfair/quran-tajweed işaretleri
+     *  (CC BY 4.0; konumlar gen-religion.mjs'de güncel metne taşınır). Ayet başına [kural, başlangıç, bitiş, …] */
+    private var uthmani: List<String> = emptyList()
+    private var tajweed: List<IntArray> = emptyList()
+    fun loadTajweed(c: Context) {
+        if (uthmani.isNotEmpty()) return
+        runCatching {
+            uthmani = c.assets.open("quran-uth.txt").bufferedReader().use { it.readText() }.lineSequence().take(6236).toList()
+            val a = JSONArray(c.assets.open("tajweed.json").bufferedReader().use { it.readText() })
+            tajweed = (0 until a.length()).map { i -> a.getJSONArray(i).let { r -> IntArray(r.length()) { r.getInt(it) } } }
+        }
+    }
+    fun uth(sura: Int, aya: Int) = uthmani.getOrNull(suras[sura - 1].start + aya - 1) ?: ar(sura, aya)
+    fun tajweedMarks(sura: Int, aya: Int): IntArray = tajweed.getOrNull(suras[sura - 1].start + aya - 1) ?: IntArray(0)
+
     /** Diyanet'in meal sitesinde ayet */
     fun diyanetUrl(sura: Int, aya: Int) = "https://kuran.diyanet.gov.tr/kuran?sure=$sura&ayet=$aya&mode=kuran-meal"
 
@@ -161,6 +177,46 @@ object Quran {
 
 private fun openUrl(c: Context, url: String) {
     runCatching { c.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+}
+
+@Composable
+private fun RtlText(text: androidx.compose.ui.text.AnnotatedString, size: Int, modifier: Modifier = Modifier, color: Color = Theme.c.ink) {
+    Text(text, modifier.fillMaxWidth(), color = color, fontSize = size.sp, lineHeight = (size * 1.9).sp, fontFamily = AppFonts.arabic,
+        textAlign = TextAlign.Right, style = androidx.compose.ui.text.TextStyle(textDirection = TextDirection.Rtl))
+}
+
+/** Tecvit renk grupları: kural sırası gen-religion.mjs TJ_RULES ile aynı */
+object Tajweed {
+    val GROUPS = listOf("madd", "ghunna", "idgham", "qalqala", "silent")
+    fun group(rule: Int) = when (rule) { in 0..2 -> 4; in 3..7 -> 0; in 8..13 -> 1; in 14..16 -> 2; else -> 3 }
+    fun color(g: Int, dark: Boolean): Color = when (g) {
+        0 -> if (dark) Color(0xFFF08A80) else Color(0xFFC62828)
+        1 -> if (dark) Color(0xFF7FCB83) else Color(0xFF2E7D32)
+        2 -> if (dark) Color(0xFF7DB9F2) else Color(0xFF1565C0)
+        3 -> if (dark) Color(0xFFCB8BDB) else Color(0xFF7B1FA2)
+        else -> if (dark) Color(0xFF8C8C8C) else Color(0xFF9A9A9A)
+    }
+    fun styled(text: String, marks: IntArray, dark: Boolean) = androidx.compose.ui.text.buildAnnotatedString {
+        append(text)
+        var i = 0
+        while (i + 2 < marks.size) {
+            val st = marks[i + 1].coerceIn(0, text.length); val en = marks[i + 2].coerceIn(st, text.length)
+            addStyle(androidx.compose.ui.text.SpanStyle(color = color(group(marks[i]), dark)), st, en)
+            i += 3
+        }
+    }
+}
+
+@Composable
+private fun TajweedLegend(dark: Boolean, ink: Color) {
+    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Tajweed.GROUPS.forEachIndexed { g, k ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(10.dp).background(Tajweed.color(g, dark), androidx.compose.foundation.shape.CircleShape))
+                Text(" " + L("quran.tj.$k"), color = ink, fontSize = 12.sp)
+            }
+        }
+    }
 }
 
 @Composable
@@ -237,6 +293,8 @@ private fun QuranCredits() {
         Text(L("quran.credit"), color = Theme.c.muted, fontSize = 12.sp)
         Text("tanzil.net", Modifier.clickable { openUrl(context, "https://tanzil.net") }, color = Theme.c.accent, fontSize = 12.sp)
         Text("kuran.diyanet.gov.tr", Modifier.clickable { openUrl(context, "https://kuran.diyanet.gov.tr") }, color = Theme.c.accent, fontSize = 12.sp)
+        Text(L("quran.tjCredit"), color = Theme.c.muted, fontSize = 12.sp)
+        Text("github.com/cpfair/quran-tajweed", Modifier.clickable { openUrl(context, "https://github.com/cpfair/quran-tajweed") }, color = Theme.c.accent, fontSize = 12.sp)
         if (Quran.mealSite == "kemenag") {
             Text(L("quran.creditKemenag"), color = Theme.c.muted, fontSize = 12.sp)
             Text("quran.kemenag.go.id", Modifier.clickable { openUrl(context, "https://quran.kemenag.go.id") }, color = Theme.c.accent, fontSize = 12.sp)
@@ -256,6 +314,8 @@ fun SuraScreen(sura: Int, startAya: Int, onBack: () -> Unit) {
     var size by remember { mutableIntStateOf(Prefs.store.getInt("quran.size", 24)) }
     var showEn by remember { mutableStateOf(Prefs.store.getBoolean("quran.en", Strings.lang == "en" || Strings.lang == "de")) }
     var showTl by remember { mutableStateOf(Prefs.store.getBoolean("quran.tl", false)) }
+    var showTj by remember { mutableStateOf(Prefs.store.getBoolean("quran.tajweed", false)) }
+    if (showTj) remember { Quran.loadTajweed(context) }
     var mark by remember { mutableStateOf(Quran.bookmark) }
     var themeId by remember { mutableStateOf(QuranPlan.theme) }
     val pal = QuranPlan.palette(themeId)
@@ -288,6 +348,12 @@ fun SuraScreen(sura: Int, startAya: Int, onBack: () -> Unit) {
                     Text(" " + L("quran.listen"), color = Theme.c.accent)
                     Icon(Icons.AutoMirrored.Filled.OpenInNew, null, tint = Theme.c.accent, modifier = Modifier.padding(start = 4.dp).size(16.dp))
                 }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(L("quran.tajweed"), Modifier.weight(1f), color = pal.ink, fontSize = 14.sp)
+                    SoftSwitch(showTj, { showTj = it; Prefs.store.edit().putBoolean("quran.tajweed", it).apply() },
+                        colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+                }
+                if (showTj) TajweedLegend(pal.bg.luminance() < 0.4f, pal.ink)
                 if (Quran.mealSite != null) {
                     TextButton(onClick = { openUrl(context, Quran.mealUrl(sura, 1, s.ayas)) }) {
                         Text(L("quran.${Quran.mealKey}"), color = Theme.c.accent)
@@ -314,7 +380,8 @@ fun SuraScreen(sura: Int, startAya: Int, onBack: () -> Unit) {
                             Text(L("quran.meal"), Modifier.clickable { openUrl(context, Quran.mealUrl(sura, a)) }.padding(start = 6.dp), color = Theme.c.accent, fontSize = 12.sp)
                         }
                     }
-                    RtlText(Quran.ar(sura, a), size, color = pal.ink)
+                    if (showTj) RtlText(Tajweed.styled(Quran.uth(sura, a), Quran.tajweedMarks(sura, a), pal.bg.luminance() < 0.4f), size, color = pal.ink)
+                    else RtlText(Quran.ar(sura, a), size, color = pal.ink)
                     if (showTl) Ltr { Text(Quran.tl(sura, a), color = pal.ink, fontSize = 15.sp, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic) }
                     if (showEn) Text(Quran.en(sura, a), color = pal.muted, fontSize = 14.sp)
                 }

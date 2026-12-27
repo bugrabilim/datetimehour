@@ -4522,5 +4522,12 @@
     <string name="quran_tafsir">Tafsir</string>
     <string name="notify_adhan_full">Aaqib Azeez, adhan completo (85 s)</string>
     <string name="notify_adhan_fullNote">No iPhone o som da notificação para aos 30 segundos; se o app estiver aberto, toca o adhan completo.</string>
+    <string name="quran_tajweed">Cores do tajwid</string>
+    <string name="quran_tj_madd">Madd (prolongamento)</string>
+    <string name="quran_tj_ghunna">Ghunna, ikhfa, iqlab</string>
+    <string name="quran_tj_idgham">Idgham sem ghunna</string>
+    <string name="quran_tj_qalqala">Qalqala</string>
+    <string name="quran_tj_silent">Letra muda</string>
+    <string name="quran_tjCredit">Marcas de tajwid: quran-tajweed (C. Fair), CC BY 4.0; a visualização colorida mostra a escrita uthmani do Tanzil.</string>
     <string name="app_name">Hora e Data</string>
 </resources>

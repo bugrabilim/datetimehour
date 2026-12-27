@@ -4522,5 +4522,12 @@
     <string name="quran_tafsir">Tefsir</string>
     <string name="notify_adhan_full">Aaqib Azeez, tam ezan (85 sn)</string>
     <string name="notify_adhan_fullNote">iPhone\'da bildirim sesi 30 saniyede kesilir; uygulama açıksa ezanın tamamı çalar.</string>
+    <string name="quran_tajweed">Tecvit renkleri</string>
+    <string name="quran_tj_madd">Med</string>
+    <string name="quran_tj_ghunna">Gunne, ihfa, iklab</string>
+    <string name="quran_tj_idgham">Gunnesiz idgam</string>
+    <string name="quran_tj_qalqala">Kalkale</string>
+    <string name="quran_tj_silent">Okunmayan harf</string>
+    <string name="quran_tjCredit">Tecvit işaretleri: quran-tajweed (C. Fair), CC BY 4.0; renkli görünümde Tanzil\'in Osmanlı hattı gösterilir.</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

@@ -4,6 +4,9 @@
 //                            bağlantısıyla; telif bloğu türetilen dosyada aynen korunur)
 //   source/en.pickthall.txt  M. M. Pickthall'ın İngilizce meali (1930; çevirmen 1936'da vefat etti, kamu malı)
 //   source/quran-data.js     Tanzil sure ve cüz bilgisi (CC BY 3.0)
+//   source/quran-uthmani.txt Tanzil Osmanlı (Uthmani 1.1) metni, tecvit görünümü için (aynı şartlarla, değiştirilmeden)
+//   source/tajweed-hafs.json cpfair/quran-tajweed tecvit işaretleri (CC BY 4.0); 2017 Tanzil metnine göre karakter
+//                            konumları alignTajweed ile güncel metne taşınır (oturmayan ayet renksiz kalır)
 //   surahs-tr.json           Türkçe sure adları
 //   duas.json                dualar (Kur'an'dan olanların Arapçası Tanzil metninden birebir alınır)
 //   esma.json                Esmaü'l-Hüsna (99 isim, anlamlar dört dilde)
@@ -135,9 +138,85 @@ const guide = { sections: guideSrc.sections, note: guideSrc.note };
 const sayings = JSON.parse(fs.readFileSync(path.join(SRC, "sayings.json"), "utf8")).items;
 for (const l of LANGS) if (!(sayings[l] || []).length) throw new Error(`sayings.json: ${l} yok`);
 
+/* Tecvit (27 Aralık 2026, namaz rakip analizi B4). Veri 2017 Tanzil Osmanlı metnine göre: o metinde vakf işaretleri
+   (önündeki boşlukla), rub el-hizb işareti (۞ ve boşluğu) ve tatvillerin bir kısmı yoktu. Konumlar bu farklar çıkarılmış
+   metne göre aranır, bulunamayan tatviller sırayla denenir (bilinen karakterli kurallar çapa: hemze-i vasl ٱ, şemsî lam ل,
+   kalkale قطبجد, gunne نم); sonuç asıl metnin konumlarına çevrilir. Çapası tutmayan ayet boş kalır. */
+const TJ_RULES = ["hamzat_wasl", "lam_shamsiyyah", "silent", "madd_2", "madd_246", "madd_munfasil", "madd_muttasil", "madd_6",
+  "ghunnah", "ikhfa", "ikhfa_shafawi", "iqlab", "idghaam_ghunnah", "idghaam_shafawi", "idghaam_no_ghunnah",
+  "idghaam_mutajanisayn", "idghaam_mutaqaribayn", "qalqalah"];
+const uth = readTanzil("quran-uthmani.txt");
+if (uth.verses.length !== 6236) throw new Error("Osmanlı metni 6236 ayet değil");
+function tjOk(rule, ch) {
+  switch (rule) {
+    case "hamzat_wasl": return ch === "\u0671";
+    case "lam_shamsiyyah": return ch === "\u0644";
+    case "qalqalah": return "\u0642\u0637\u0628\u062C\u062F".includes(ch);
+    case "ghunnah": return ch === "\u0646" || ch === "\u0645";
+    default: return null;
+  }
+}
+function combos(arr, m, from = 0, acc = [], out = []) {
+  if (acc.length === m) { out.push(acc.slice()); return out; }
+  for (let i = from; i < arr.length; i++) { acc.push(arr[i]); combos(arr, m, i + 1, acc, out); acc.pop(); }
+  return out;
+}
+function alignTajweed() {
+  const raw = JSON.parse(fs.readFileSync(path.join(SRC, "source/tajweed-hafs.json"), "utf8"));
+  const by = new Map(raw.map((e) => [`${e.surah}:${e.ayah}`, e.annotations]));
+  let dropped = 0;
+  const rows = uth.verses.map((v) => {
+    const orig = [...v.t];
+    const keep = []; const t = [];
+    for (let i = 0; i < orig.length; i++) {
+      const c = orig[i];
+      if (c === " " && orig[i + 1] >= "\u06D6" && orig[i + 1] <= "\u06DC") { i++; continue; }
+      if (c === "\u06DE") { if (orig[i + 1] === " ") i++; continue; }
+      t.push(c); keep.push(i);
+    }
+    const tat = t.flatMap((c, i) => (c === "\u0640" ? [i] : []));
+    const anns = (by.get(`${v.s}:${v.a}`) || []).slice().sort((x, y) => x.start - y.start);
+    const deleted = new Set(); const decided = new Set();
+    const o2n = (o) => { let cnt = 0; for (let i = 0; ; i++) { if (deleted.has(i)) continue; if (cnt === o) return i; cnt++; } };
+    for (const a of anns) {
+      if (tjOk(a.rule, "x") === null) continue;
+      const n = o2n(a.start);
+      if (n < t.length && tjOk(a.rule, t[n])) { tat.filter((x) => x < n).forEach((x) => decided.add(x)); continue; }
+      const cand = tat.filter((x) => !deleted.has(x) && !decided.has(x) && x < n + 4);
+      let fixed = false;
+      for (let m = 1; m <= Math.min(cand.length, 4) && !fixed; m++) {
+        for (const comb of combos(cand, m)) {
+          comb.forEach((x) => deleted.add(x));
+          const n2 = o2n(a.start);
+          if (n2 < t.length && tjOk(a.rule, t[n2])) { fixed = true; tat.filter((x) => x < n2).forEach((x) => decided.add(x)); break; }
+          comb.forEach((x) => deleted.delete(x));
+        }
+      }
+    }
+    const out = [];
+    let bad = false;
+    for (const a of anns) {
+      const st = o2n(a.start); const en = o2n(a.end - 1) + 1;
+      if (en > t.length) { bad = true; break; }
+      const os = keep[st]; const oe = keep[en - 1] + 1;
+      if (tjOk(a.rule, orig[os]) === false) { bad = true; break; }
+      const r = TJ_RULES.indexOf(a.rule);
+      if (r < 0) throw new Error("bilinmeyen tecvit kuralı " + a.rule);
+      out.push(r, os, oe);
+    }
+    if (bad) { dropped++; return []; }
+    return out;
+  });
+  if (dropped > 40) throw new Error(`tecvit: ${dropped} ayet oturmadı`);
+  return { rules: TJ_RULES, ayat: rows, dropped };
+}
+const tajweed = alignTajweed();
+
 const files = {
   "quran-ar.txt": ar.verses.map((v) => v.t).join("\n") + "\n\n" + ar.notice.join("\n") + "\n",
   "quran-en.txt": en.verses.map((v) => v.t).join("\n") + "\n\n" + en.notice.join("\n") + "\n",
+  "quran-uth.txt": uth.verses.map((v) => v.t).join("\n") + "\n\n" + uth.notice.join("\n") + "\n",
+  "tajweed.json": JSON.stringify(tajweed.ayat) + "\n",
   "quran-tl.txt": tl.verses.map((v) => translit(v.t)).join("\n") + "\n\n" + tl.notice.join("\n") + "\n",
   "quran-meta.json": JSON.stringify({ suras, juz }) + "\n",
   "duas.json": JSON.stringify(duas) + "\n",

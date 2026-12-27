@@ -84,6 +84,19 @@ enum Quran {
     static func ar(_ sura: Int, _ aya: Int) -> String { line(data.arabic, sura, aya) }
     static func en(_ sura: Int, _ aya: Int) -> String { line(data.english, sura, aya) }
     static func tl(_ sura: Int, _ aya: Int) -> String { line(data.latin, sura, aya) }
+
+    /// Tecvit görünümü (27 Aralık 2026, B4): Tanzil Osmanlı hattı ve cpfair/quran-tajweed işaretleri (CC BY 4.0).
+    /// Ayet başına [kural, başlangıç, bitiş, …]; konumlar Unicode skaler sırasıdır.
+    static let uthmani: [String] = Array(resourceText("quran-uth", "txt").split(separator: "\n", omittingEmptySubsequences: false)
+        .prefix(6236).map(String.init))
+    static let tajweed: [[Int]] = Bundle.main.url(forResource: "tajweed", withExtension: "json")
+        .flatMap { try? Data(contentsOf: $0) }.flatMap { try? JSONDecoder().decode([[Int]].self, from: $0) } ?? []
+    static func uth(_ sura: Int, _ aya: Int) -> String { let t = line(uthmani, sura, aya); return t.isEmpty ? ar(sura, aya) : t }
+    static func tajweedMarks(_ sura: Int, _ aya: Int) -> [Int] {
+        guard sura >= 1, sura <= data.suras.count else { return [] }
+        let i = data.suras[sura - 1].start + aya - 1
+        return tajweed.indices.contains(i) ? tajweed[i] : []
+    }
     private static func line(_ l: [String], _ sura: Int, _ aya: Int) -> String {
         guard sura >= 1, sura <= data.suras.count else { return "" }
         let i = data.suras[sura - 1].start + aya - 1
@@ -144,11 +157,12 @@ enum Quran {
 
 /// Arapça metin: sağa yaslı, sağdan sola
 private struct ArabicText: View {
-    let text: String
+    var text: String = ""
+    var attributed: AttributedString? = nil
     let size: CGFloat
     var color: Color = Theme.ink
     var body: some View {
-        Text(text)
+        (attributed.map { Text($0) } ?? Text(text))
             .font(AppFonts.arabic(size))
             .lineSpacing(size * 0.5)
             .foregroundStyle(color)
@@ -158,12 +172,81 @@ private struct ArabicText: View {
     }
 }
 
+/// Tecvit renk grupları: kural sırası gen-religion.mjs TJ_RULES ile aynı
+enum Tajweed {
+    static let groups = ["madd", "ghunna", "idgham", "qalqala", "silent"]
+    static func group(_ rule: Int) -> Int {
+        switch rule { case 0...2: return 4; case 3...7: return 0; case 8...13: return 1; case 14...16: return 2; default: return 3 }
+    }
+    static func color(_ g: Int, dark: Bool) -> Color {
+        let hex: UInt32
+        switch g {
+        case 0: hex = dark ? 0xF08A80 : 0xC62828
+        case 1: hex = dark ? 0x7FCB83 : 0x2E7D32
+        case 2: hex = dark ? 0x7DB9F2 : 0x1565C0
+        case 3: hex = dark ? 0xCB8BDB : 0x7B1FA2
+        default: hex = dark ? 0x8C8C8C : 0x9A9A9A
+        }
+        return Color(red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
+    }
+    /// Renkli metin: konumlar Unicode skaler sırasıyla (Android'deki UTF-16 sırasıyla aynı, Arapça harfler BMP'de)
+    static func styled(_ text: String, _ marks: [Int], dark: Bool, ink: Color) -> AttributedString {
+        let sc = Array(text.unicodeScalars)
+        var colorAt = [Color?](repeating: nil, count: sc.count)
+        var i = 0
+        while i + 2 < marks.count {
+            let st = max(0, min(marks[i + 1], sc.count)), en = max(st, min(marks[i + 2], sc.count))
+            for k in st..<en { colorAt[k] = color(group(marks[i]), dark: dark) }
+            i += 3
+        }
+        var out = AttributedString()
+        var start = 0
+        while start < sc.count {
+            var end = start + 1
+            while end < sc.count && colorAt[end] == colorAt[start] { end += 1 }
+            var view = String.UnicodeScalarView(); view.append(contentsOf: sc[start..<end])
+            var part = AttributedString(String(view))
+            part.foregroundColor = colorAt[start] ?? ink
+            out += part
+            start = end
+        }
+        return out
+    }
+}
+
+private struct TajweedLegend: View {
+    let dark: Bool
+    let ink: Color
+    var body: some View {
+        FlowLayoutLegend(items: Tajweed.groups.enumerated().map { ($0.offset, $0.element) }, dark: dark, ink: ink)
+    }
+}
+
+private struct FlowLayoutLegend: View {
+    let items: [(Int, String)]
+    let dark: Bool
+    let ink: Color
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            ForEach(items, id: \.0) { g, k in
+                HStack(spacing: 6) {
+                    Circle().fill(Tajweed.color(g, dark: dark)).frame(width: 10, height: 10)
+                    Text(L("quran.tj.\(k)")).font(.caption).foregroundStyle(ink)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 private struct QuranCredits: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(L("quran.credit")).font(.caption).foregroundStyle(Theme.muted)
             Link("tanzil.net", destination: URL(string: "https://tanzil.net")!).font(.caption)
             Link("kuran.diyanet.gov.tr", destination: URL(string: "https://kuran.diyanet.gov.tr")!).font(.caption)
+            Text(L("quran.tjCredit")).font(.caption).foregroundStyle(Theme.muted)
+            Link("github.com/cpfair/quran-tajweed", destination: URL(string: "https://github.com/cpfair/quran-tajweed")!).font(.caption)
             if Quran.mealSite == "kemenag" {
                 Text(L("quran.creditKemenag")).font(.caption).foregroundStyle(Theme.muted)
                 Link("quran.kemenag.go.id", destination: URL(string: "https://quran.kemenag.go.id")!).font(.caption)
@@ -261,6 +344,8 @@ struct SuraView: View {
     @AppStorage("quran.size") private var size = 24
     @AppStorage("quran.en") private var showEn = AppLocale.code == "en" || AppLocale.code == "de"
     @AppStorage("quran.tl") private var showTl = false
+    @AppStorage("quran.tajweed") private var showTj = false
+    @Environment(\.colorScheme) private var scheme
     @AppStorage(QuranPlan.themeKey) private var theme = "app"
 
     var body: some View {
@@ -272,6 +357,8 @@ struct SuraView: View {
                     QuranReadingOptions()
                     Toggle(L("quran.showEn"), isOn: $showEn).tint(Theme.accent).font(.subheadline).foregroundStyle(pal.ink)
                     Toggle(L("quran.showTl"), isOn: $showTl).tint(Theme.accent).font(.subheadline).foregroundStyle(pal.ink)
+                    Toggle(L("quran.tajweed"), isOn: $showTj).tint(Theme.accent).font(.subheadline).foregroundStyle(pal.ink)
+                    if showTj { TajweedLegend(dark: theme == "night" || theme == "dark" || (theme == "app" && scheme == .dark), ink: pal.ink) }
                     Link(destination: Quran.listenURL(sura)) {
                         Label(L("quran.listen"), systemImage: "play.fill")
                     }
@@ -300,7 +387,13 @@ struct SuraView: View {
                                     Link(L("quran.meal"), destination: Quran.mealURL(sura, a)).font(.caption).tint(Theme.accent)
                                 }
                             }
-                            ArabicText(text: Quran.ar(sura, a), size: CGFloat(size), color: pal.ink)
+                            if showTj {
+                                ArabicText(attributed: Tajweed.styled(Quran.uth(sura, a), Quran.tajweedMarks(sura, a),
+                                                                      dark: theme == "night" || theme == "dark" || (theme == "app" && scheme == .dark), ink: pal.ink),
+                                           size: CGFloat(size), color: pal.ink)
+                            } else {
+                                ArabicText(text: Quran.ar(sura, a), size: CGFloat(size), color: pal.ink)
+                            }
                             if showTl {
                                 Text(Quran.tl(sura, a)).font(.subheadline.italic()).foregroundStyle(pal.ink)
                                     .frame(maxWidth: .infinity, alignment: .leading).environment(\.layoutDirection, .leftToRight)

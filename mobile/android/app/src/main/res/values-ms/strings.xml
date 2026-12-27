@@ -4522,5 +4522,12 @@
     <string name="quran_tafsir">Tafsir</string>
     <string name="notify_adhan_full">Aaqib Azeez, azan penuh (85 saat)</string>
     <string name="notify_adhan_fullNote">Di iPhone bunyi pemberitahuan berhenti pada 30 saat; jika aplikasi terbuka, azan dimainkan penuh.</string>
+    <string name="quran_tajweed">Warna tajwid</string>
+    <string name="quran_tj_madd">Mad</string>
+    <string name="quran_tj_ghunna">Dengung, ikhfa, iqlab</string>
+    <string name="quran_tj_idgham">Idgham tanpa dengung</string>
+    <string name="quran_tj_qalqala">Qalqalah</string>
+    <string name="quran_tj_silent">Huruf tidak dibaca</string>
+    <string name="quran_tjCredit">Tanda tajwid: quran-tajweed (C. Fair), CC BY 4.0; paparan berwarna memaparkan rasm Uthmani daripada Tanzil.</string>
     <string name="app_name">Masa &amp; Tarikh</string>
 </resources>

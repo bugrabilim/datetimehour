@@ -28,7 +28,7 @@ enum CloudSync {
         SleepPlan.onKey, SleepPlan.wakeKey, SleepPlan.durationKey, SleepPlan.daysKey, SleepPlan.remindKey,
         SleepSounds.kindKey, SleepSounds.volumeKey, SleepSounds.timerKey,
         // İbadet
-        Quran.bookmarkKey, "quran.size", "quran.en", "quran.tl", "zikir.kind", "zikir.target", "zikir.tesbihat", "zikir.total",
+        Quran.bookmarkKey, "quran.size", "quran.en", "quran.tl", "quran.tajweed", "zikir.kind", "zikir.target", "zikir.tesbihat", "zikir.total",
         "track.prayer", "track.kaza", "track.fast", "zakat.values", "zakat.std",
         // 2. analiz 1. dalga D (3 Kasım 2026): takip ekleri, hatim, Kur'an zemini/hedefi, dua favorileri, kendi zikirleri, vakit görünümü
         "track.when", "track.pauses", "track.pausedFrom", "track.kazaLog", "track.life", TrackX.inlineKey,

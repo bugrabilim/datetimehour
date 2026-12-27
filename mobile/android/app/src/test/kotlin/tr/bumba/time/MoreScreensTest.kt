@@ -389,6 +389,10 @@ class MoreScreensTest {
         shot("tr-kuran-fatiha") { SuraScreen(1, 1) {} }
         shot("en-kuran-yasin", "en") { SuraScreen(36, 1) {} }
         shot("ar-kuran-koyu", "ar", dark = true) { SuraScreen(112, 1) {} }
+        Prefs.store.edit().putBoolean("quran.tajweed", true).apply()
+        shot("tr-kuran-tecvit", "tr-h1400dp") { SuraScreen(2, 1) {} }
+        shot("tr-kuran-tecvit-koyu", dark = true) { SuraScreen(112, 1) {} }
+        Prefs.store.edit().putBoolean("quran.tajweed", false).apply()
         Quran.bookmark = null
         shot("tr-dualar") { DuasScreen {} }
         Prefs.store.edit().putString("zikir.kind", "subhanallah").putInt("zikir.target", 33).putBoolean("zikir.tesbihat", true)

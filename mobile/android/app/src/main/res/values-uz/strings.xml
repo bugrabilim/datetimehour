@@ -4522,5 +4522,12 @@
     <string name="quran_tafsir">Tafsir</string>
     <string name="notify_adhan_full">Aaqib Azeez, to\'liq azon (85 soniya)</string>
     <string name="notify_adhan_fullNote">iPhone\'da bildirishnoma ovozi 30 soniyada to\'xtaydi; ilova ochiq bo\'lsa, azon to\'liq yangraydi.</string>
+    <string name="quran_tajweed">Tajvid ranglari</string>
+    <string name="quran_tj_madd">Mad</string>
+    <string name="quran_tj_ghunna">G\'unna, ixfo, iqlob</string>
+    <string name="quran_tj_idgham">G\'unnasiz idg\'om</string>
+    <string name="quran_tj_qalqala">Qalqala</string>
+    <string name="quran_tj_silent">O\'qilmaydigan harf</string>
+    <string name="quran_tjCredit">Tajvid belgilari: quran-tajweed (C. Fair), CC BY 4.0; rangli ko\'rinishda Tanzil\'ning Usmoniy xati ko\'rsatiladi.</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

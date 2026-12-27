@@ -4522,5 +4522,12 @@
     <string name="quran_tafsir">ตัฟซีร</string>
     <string name="notify_adhan_full">Aaqib Azeez, อะซานเต็ม (85 วินาที)</string>
     <string name="notify_adhan_fullNote">บน iPhone เสียงแจ้งเตือนหยุดที่ 30 วินาที หากเปิดแอปอยู่ อะซานจะเล่นจนจบ</string>
+    <string name="quran_tajweed">สีตัจญ์วีด</string>
+    <string name="quran_tj_madd">มัด (เสียงยาว)</string>
+    <string name="quran_tj_ghunna">ฆุนนะฮ์ อิคฟาอ์ อิกลาบ</string>
+    <string name="quran_tj_idgham">อิดฆอมไม่มีฆุนนะฮ์</string>
+    <string name="quran_tj_qalqala">กอลเกาะละฮ์</string>
+    <string name="quran_tj_silent">อักษรที่ไม่ออกเสียง</string>
+    <string name="quran_tjCredit">เครื่องหมายตัจญ์วีด: quran-tajweed (C. Fair), CC BY 4.0 มุมมองแบบสีแสดงอักษรอุษมานีของ Tanzil</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

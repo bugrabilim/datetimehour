@@ -4522,5 +4522,12 @@
     <string name="quran_tafsir">তাফসির</string>
     <string name="notify_adhan_full">Aaqib Azeez, পূর্ণ আজান (85 সেকেন্ড)</string>
     <string name="notify_adhan_fullNote">iPhone-এ বিজ্ঞপ্তির শব্দ 30 সেকেন্ডে থেমে যায়; অ্যাপ খোলা থাকলে পুরো আজান বাজে।</string>
+    <string name="quran_tajweed">তাজবিদের রং</string>
+    <string name="quran_tj_madd">মাদ</string>
+    <string name="quran_tj_ghunna">গুন্নাহ, ইখফা, ইকলাব</string>
+    <string name="quran_tj_idgham">গুন্নাহবিহীন ইদগাম</string>
+    <string name="quran_tj_qalqala">কলকলা</string>
+    <string name="quran_tj_silent">অনুচ্চারিত হরফ</string>
+    <string name="quran_tjCredit">তাজবিদ চিহ্ন: quran-tajweed (C. Fair), CC BY 4.0; রঙিন দৃশ্যে Tanzil-এর উসমানি লিপি দেখানো হয়।</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

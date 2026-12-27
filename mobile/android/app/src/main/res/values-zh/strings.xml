@@ -4522,5 +4522,12 @@
     <string name="quran_tafsir">经注</string>
     <string name="notify_adhan_full">Aaqib Azeez，完整宣礼（85秒）</string>
     <string name="notify_adhan_fullNote">在iPhone上通知音30秒后停止；应用打开时会播放完整宣礼。</string>
+    <string name="quran_tajweed">泰吉威德颜色</string>
+    <string name="quran_tj_madd">延长（麦德）</string>
+    <string name="quran_tj_ghunna">鼻音、隐音、转音</string>
+    <string name="quran_tj_idgham">无鼻音的合音</string>
+    <string name="quran_tj_qalqala">震音</string>
+    <string name="quran_tj_silent">不发音字母</string>
+    <string name="quran_tjCredit">泰吉威德标记：quran-tajweed（C. Fair），CC BY 4.0；彩色视图显示Tanzil的奥斯曼体经文。</string>
     <string name="app_name">时间与日期</string>
 </resources>

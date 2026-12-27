@@ -4522,5 +4522,12 @@
     <string name="quran_tafsir">Tafsir</string>
     <string name="notify_adhan_full">Aaqib Azeez, buong adhan (85 s)</string>
     <string name="notify_adhan_fullNote">Sa iPhone, humihinto ang tunog ng abiso sa 30 segundo; kung bukas ang app, buong adhan ang tumutugtog.</string>
+    <string name="quran_tajweed">Kulay ng tajweed</string>
+    <string name="quran_tj_madd">Madd (pagpapahaba)</string>
+    <string name="quran_tj_ghunna">Ghunnah, ikhfa, iqlab</string>
+    <string name="quran_tj_idgham">Idgham na walang ghunnah</string>
+    <string name="quran_tj_qalqala">Qalqalah</string>
+    <string name="quran_tj_silent">Letrang hindi binibigkas</string>
+    <string name="quran_tjCredit">Mga marka ng tajweed: quran-tajweed (C. Fair), CC BY 4.0; ipinapakita ng may-kulay na view ang Uthmani na sulat ng Tanzil.</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

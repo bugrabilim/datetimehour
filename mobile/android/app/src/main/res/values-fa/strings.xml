@@ -4522,5 +4522,12 @@
     <string name="quran_tafsir">تفسیر</string>
     <string name="notify_adhan_full">Aaqib Azeez، اذان کامل (85 ثانیه)</string>
     <string name="notify_adhan_fullNote">در iPhone صدای اعلان پس از 30 ثانیه قطع می‌شود؛ اگر برنامه باز باشد، اذان کامل پخش می‌شود.</string>
+    <string name="quran_tajweed">رنگ‌های تجوید</string>
+    <string name="quran_tj_madd">مد</string>
+    <string name="quran_tj_ghunna">غنه، اخفا، اقلاب</string>
+    <string name="quran_tj_idgham">ادغام بدون غنه</string>
+    <string name="quran_tj_qalqala">قلقله</string>
+    <string name="quran_tj_silent">حرف ناخوانا</string>
+    <string name="quran_tjCredit">نشانه‌های تجوید: quran-tajweed (C. Fair)، CC BY 4.0؛ در نمای رنگی رسم‌الخط عثمانی Tanzil نمایش داده می‌شود.</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>
