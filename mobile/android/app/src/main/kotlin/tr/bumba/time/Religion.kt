@@ -692,10 +692,10 @@ fun ZikirScreen(onBack: () -> Unit) {
                 RoundButton(L("zikir.undo"), false, Modifier.width(130.dp)) { undo() }
                 RoundButton(L("zikir.reset"), false, Modifier.width(140.dp)) { confirm = true }
             }
-            Text(L("zikir.undoHint"), color = Theme.c.muted, fontSize = 12.sp, textAlign = TextAlign.Center)
             Row2(L("zikir.today"), "$todayCount")
             Row2(L("zikir.total"), "$total")
-            Text(L("zikir.note"), color = Theme.c.muted, fontSize = 12.sp)
+            // Açıklamalar "Nasıl çalışır?"ta (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4)
+            HowItWorks(listOf(null to L("zikir.undoHint"), null to L("zikir.note")))
         }
     }
     if (confirm) AlertDialog(
@@ -807,7 +807,6 @@ fun TrackerScreen(onBack: () -> Unit) {
                         Text(L("track.inline"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
                         SoftSwitch(TrackX.inline, { TrackX.inline = it; version++ }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
                     }
-                    Text(L("track.inlineNote"), color = Theme.c.muted, fontSize = 12.sp)
                 }
                 TrackerStatsCard(today, version)
                 AppCard {
@@ -819,7 +818,6 @@ fun TrackerScreen(onBack: () -> Unit) {
                         IconButton(onClick = { Tracker.setKaza(k, Tracker.kaza(k) + 1); version++ }) { Icon(Icons.Filled.Add, L("track.kazaAdd"), tint = Theme.c.accent) }
                     }
                     KazaPace()
-                    Text(L("track.kazaNote"), color = Theme.c.muted, fontSize = 12.sp)
                 }
                 LifetimeKazaCard { version++ }
                 AppCard {
@@ -847,7 +845,8 @@ fun TrackerScreen(onBack: () -> Unit) {
                     FastKazaRows { version++ }
                 }
             }
-            Text(L("track.privacy"), color = Theme.c.muted, fontSize = 12.sp)
+            // Açıklamalar "Nasıl çalışır?"ta (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4)
+            HowItWorks(listOf(L("track.inline") to L("track.inlineNote"), L("track.kaza") to L("track.kazaNote"), L("settings.privacy") to L("track.privacy")))
             TextButton(onClick = { confirm = true }) { Text(L("track.clear"), color = DangerRed) }
         }
     }

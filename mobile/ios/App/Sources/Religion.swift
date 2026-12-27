@@ -814,13 +814,13 @@ struct ZikirView: View {
                     Button(L("zikir.reset")) { confirm = true }.buttonStyle(.bordered)
                 }
                 .tint(Theme.accent)
-                Text(L("zikir.undoHint")).font(.caption).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
                 VStack(spacing: 8) {
                     row(L("zikir.today"), todayCount)
                     row(L("zikir.total"), total)
                 }
                 .card()
-                Text(L("zikir.note")).font(.caption).foregroundStyle(Theme.muted)
+                // Açıklamalar "Nasıl çalışır?"ta (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4)
+                HowItWorks(sections: [(nil, L("zikir.undoHint")), (nil, L("zikir.note"))])
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(16)
@@ -1003,7 +1003,6 @@ struct TrackerView: View {
                     Text(T("track.week", Tracker.weekCount(today))).font(.footnote).foregroundStyle(Theme.muted)
                     PauseRow(version: $version).padding(.top, 6)
                     Toggle(L("track.inline"), isOn: $inline).tint(Theme.accent)
-                    Text(L("track.inlineNote")).font(.caption).foregroundStyle(Theme.muted)
                 }
                 .card()
                 TrackerStatsCard(today: today, version: version)
@@ -1013,7 +1012,6 @@ struct TrackerView: View {
                         counter(L("track.prayer.\(k)"), id: k)
                     }
                     KazaPace()
-                    Text(L("track.kazaNote")).font(.caption).foregroundStyle(Theme.muted)
                 }
                 .card()
                 LifetimeKazaCard { version += 1 }
@@ -1047,7 +1045,8 @@ struct TrackerView: View {
                     FastKazaRows(version: $version)
                 }
                 .card()
-                Text(L("track.privacy")).font(.caption).foregroundStyle(Theme.muted)
+                HowItWorks(sections: [(L("track.inline"), L("track.inlineNote")), (L("track.kaza"), L("track.kazaNote")),
+                                      (L("settings.privacy"), L("track.privacy"))])
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Button(L("track.clear"), role: .destructive) { confirm = true }
             }
