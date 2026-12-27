@@ -13,6 +13,8 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
     case calendar, seasons, moon, sun, weather, hourly, dst, bedtime, habits, friday, sky, photo
     /// Rashdul Qiblat ve sünnet oruçlar (10 Kasım 2026): yalnız Vakitler açıkken; oruçlar varsayılan kapalı
     case qibla, fasting
+    /// Kamet ve "Kıldınız mı?" (27 Aralık 2026, namaz rakip analizi A): yalnız Vakitler açıkken, varsayılan kapalı
+    case kamet, prayed
 
     var id: String { rawValue }
     var key: String { "notify.\(rawValue)" }
@@ -42,6 +44,8 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
         case .photo: "camera.aperture"
         case .qibla: "location.north.circle"
         case .fasting: "moon.stars"
+        case .kamet: "bell"
+        case .prayed: "checklist"
         }
     }
 
@@ -62,6 +66,8 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
         case .photo: "aperture"
         case .qibla: "kaaba"
         case .fasting: "star_crescent"
+        case .kamet: "bell"
+        case .prayed: "checklist"
         }
     }
 
@@ -71,12 +77,12 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
         case .calendar: Theme.sage
         case .seasons, .moon, .sun, .weather, .sky, .photo: Theme.sky
         case .hourly, .dst, .bedtime, .habits: Theme.terra
-        case .friday, .qibla, .fasting: Theme.gold
+        case .friday, .qibla, .fasting, .kamet, .prayed: Theme.gold
         }
     }
 
     /// Varsayılan: saat başı kapalı, diğerleri açık (30 Ekim 2026, sahibin kararı)
-    var defaultOn: Bool { self != .hourly && self != .fasting }
+    var defaultOn: Bool { self != .hourly && self != .fasting && self != .kamet && self != .prayed }
     var isOn: Bool { UserDefaults.standard.object(forKey: key) as? Bool ?? defaultOn }
 
     /// Hava özetinin saati (gece yarısından dakika; varsayılan 07.30)
@@ -84,6 +90,10 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
     /// Saat başı bildiriminin ilk ve son saati (varsayılan 09–21)
     static let hourlyFromKey = "notify.hourlyFrom"
     static let hourlyToKey = "notify.hourlyTo"
+    /// Kamet hatırlatmasının vakitten sonraki dakikası (varsayılan 10)
+    static let kametKey = "notify.kamet.min"
+    static let kametChoices = [5, 10, 15, 20, 30]
+    static var kametMinutes: Int { UserDefaults.standard.object(forKey: kametKey) as? Int ?? 10 }
     static var weatherMinutes: Int { UserDefaults.standard.object(forKey: weatherTimeKey) as? Int ?? 450 }
     static var hourlyFrom: Int { UserDefaults.standard.object(forKey: hourlyFromKey) as? Int ?? 9 }
     static var hourlyTo: Int { UserDefaults.standard.object(forKey: hourlyToKey) as? Int ?? 21 }
@@ -195,6 +205,8 @@ enum FeatureNotifier {
         if Features.isOn(.prayer) {
             if NotifyFeature.qibla.isOn { out += rashdul(place: place, now: now) }
             if NotifyFeature.fasting.isOn { out += fasting(place: place, now: now, days: days) }
+            if NotifyFeature.kamet.isOn { out += kamet(place: place, now: now, days: min(days, 2)) }
+            if NotifyFeature.prayed.isOn { out += prayed(place: place, now: now, days: min(days, 2)) }
             if NotifyFeature.calendar.isOn { out += isbat(place: place, now: now, days: days) }
             if NotifyFeature.calendar.isOn { out += ramadanEve(place: place, now: now, days: days) }
         }
@@ -311,6 +323,54 @@ enum FeatureNotifier {
             let body: String = e.detail ?? Fmt.shortDateTime(e.date, tz: place.zone)
             return PlannedNotification(id: "\(featurePrefix)sky-\(e.t)-\(e.k)", fireAt: evening, title: e.title, body: body, sound: nil, passive: true)
         }
+    }
+
+    static let fard: [Prayer] = [.fajr, .dhuhr, .asr, .maghrib, .isha]
+
+    /// Kamet: beş vaktin her birinden seçilen dakika sonra (Android'deki FeatureNotifier.kamet ile aynı)
+    static func kamet(place: AppPlace, now: Date, days: Int) -> [PlannedNotification] {
+        let lead = Double(NotifyFeature.kametMinutes) * 60
+        return (0..<days).flatMap { i -> [PlannedNotification] in
+            let d = now.addingTimeInterval(Double(i) * 86_400)
+            return place.schedule.entries(on: d).filter { fard.contains($0.prayer) }.map { e in
+                PlannedNotification(id: "\(featurePrefix)kamet-\(Int(e.at.timeIntervalSince1970 / 60))", fireAt: e.at.addingTimeInterval(lead),
+                                    title: T("notify.n.kamet", e.prayer.ramadanName(at: e.at, zone: place.zone)), body: place.name)
+            }
+        }
+    }
+
+    /// "Kıldınız mı?": sabah güneşten 20 dk, öğle ve ikindi sonraki vakitten 30 dk, akşam yatsıdan 15 dk önce, yatsı
+    /// vaktinden 2 saat sonra (en geç 23.30). iOS bildirim gelirken kod çalıştıramadığı için vakit Takip'te
+    /// işaretlenince bekleyen bildirim silinir (`cancelPrayed`). Android'deki FeatureNotifier.prayed ile aynı.
+    static func prayed(place: AppPlace, now: Date, days: Int) -> [PlannedNotification] {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = place.zone
+        return (0..<days).flatMap { i -> [PlannedNotification] in
+            let d = now.addingTimeInterval(Double(i) * 86_400)
+            let es = place.schedule.entries(on: d)
+            func at(_ p: Prayer) -> Date? { es.first(where: { $0.prayer == p })?.at }
+            guard let sr = at(.sunrise), let asr = at(.asr), let mg = at(.maghrib), let isha = at(.isha),
+                  let late = cal.date(bySettingHour: 23, minute: 30, second: 0, of: d) else { return [] }
+            let night = min(isha.addingTimeInterval(7200), late)
+            guard night > isha.addingTimeInterval(900) else { return [] }
+            let day = CalendarDay(d, timeZone: place.zone)
+            let fires = [sr.addingTimeInterval(-1200), asr.addingTimeInterval(-1800), mg.addingTimeInterval(-1800),
+                         isha.addingTimeInterval(-900), night]
+            return fires.enumerated().map { k, fire in
+                PlannedNotification(id: prayedID(day, k), fireAt: fire, title: T("notify.n.prayed", fard[k].localizedName),
+                                    body: L("notify.n.prayedBody"))
+            }
+        }
+    }
+
+    static func prayedID(_ day: CalendarDay, _ k: Int) -> String { "\(featurePrefix)prayed-\(day.iso)-\(k)" }
+
+    /// Takip'te işaretlenen vaktin "Kıldınız mı?" bildirimi silinir (bekleyen ve gelmiş olan)
+    static func cancelPrayed(_ day: CalendarDay, mask: Int) {
+        let ids = (0..<5).filter { mask & (1 << $0) != 0 }.map { prayedID(day, $0) }
+        guard !ids.isEmpty else { return }
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ids)
+        UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: ids)
     }
 
     /// Cuma hatırlatması (2. analiz #58): Cuma günü öğle vaktinden 45 dakika önce

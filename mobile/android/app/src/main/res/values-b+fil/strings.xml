@@ -4471,5 +4471,13 @@
     <string name="notify_perPrayer_tap">I-tap ang pangalan ng dasal para pumili ng sariling oras, tunog at araw.</string>
     <string name="notify_otherTitle">Iba pang paalala</string>
     <string name="prayer_tawafAlt">Mga taong nagtatawaf sa paligid ng Kaaba</string>
+    <string name="notify_cat_kamet">Paalala sa iqamah</string>
+    <string name="notify_cat_kamet_note">Sa limang dasal, ilang minutong pinili mo pagkasimula ng oras.</string>
+    <string name="notify_kamet_after">%1$s min pagkatapos</string>
+    <string name="notify_n_kamet">Iqamah: %1$s</string>
+    <string name="notify_cat_prayed">Paalalang \"Nakapagdasal ka na ba?\"</string>
+    <string name="notify_cat_prayed_note">Bago matapos ang oras, kung hindi mo pa namarkahan sa Talaan.</string>
+    <string name="notify_n_prayed">Nakapagdasal ka na ba ng %1$s?</string>
+    <string name="notify_n_prayedBody">Malapit nang matapos ang oras. Kung nakapagdasal ka na, markahan sa Talaan.</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

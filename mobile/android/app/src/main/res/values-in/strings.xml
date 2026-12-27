@@ -4471,5 +4471,13 @@
     <string name="notify_perPrayer_tap">Ketuk nama waktu salat untuk memilih jeda, suara, dan hari tersendiri.</string>
     <string name="notify_otherTitle">Pengingat lain</string>
     <string name="prayer_tawafAlt">Orang-orang bertawaf mengelilingi Ka\'bah</string>
+    <string name="notify_cat_kamet">Pengingat iqamah</string>
+    <string name="notify_cat_kamet_note">Untuk lima waktu, beberapa menit pilihan Anda setelah waktu masuk.</string>
+    <string name="notify_kamet_after">%1$s mnt setelah</string>
+    <string name="notify_n_kamet">Iqamah: %1$s</string>
+    <string name="notify_cat_prayed">Pengingat \"Sudah salat?\"</string>
+    <string name="notify_cat_prayed_note">Sebelum waktu habis, jika belum Anda tandai di Pencatat.</string>
+    <string name="notify_n_prayed">Sudah salat %1$s?</string>
+    <string name="notify_n_prayedBody">Waktu hampir habis. Jika sudah salat, tandai di Pencatat.</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

@@ -4471,5 +4471,13 @@
     <string name="notify_perPrayer_tap">Vaxtın adına toxunaraq ona ayrıca müddət, səs və gün seçə bilərsiniz.</string>
     <string name="notify_otherTitle">Digər xatırlatmalar</string>
     <string name="prayer_tawafAlt">Kəbənin ətrafında təvaf edən insanlar</string>
+    <string name="notify_cat_kamet">Qamət xatırlatması</string>
+    <string name="notify_cat_kamet_note">Beş vaxtda, vaxt girdikdən seçdiyiniz dəqiqə sonra.</string>
+    <string name="notify_kamet_after">%1$s dəq sonra</string>
+    <string name="notify_n_kamet">Qamət: %1$s</string>
+    <string name="notify_cat_prayed">\"Qıldınızmı?\" xatırlatması</string>
+    <string name="notify_cat_prayed_note">Vaxt çıxmadan əvvəl, İzləmədə işarələmədinizsə.</string>
+    <string name="notify_n_prayed">%1$s namazını qıldınızmı?</string>
+    <string name="notify_n_prayedBody">Vaxt çıxmaq üzrədir. Qıldınızsa, İzləmədə işarələyin.</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

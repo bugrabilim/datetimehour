@@ -15,6 +15,9 @@ struct NotificationSettingsView: View {
     @AppStorage(NotifyFeature.friday.key) private var friday = true
     @AppStorage(NotifyFeature.qibla.key) private var qibla = true
     @AppStorage(NotifyFeature.fasting.key) private var fasting = false
+    @AppStorage(NotifyFeature.kamet.key) private var kamet = false
+    @AppStorage(NotifyFeature.kametKey) private var kametMin = 10
+    @AppStorage(NotifyFeature.prayed.key) private var prayed = false
     /// Kilit ekranında / Dynamic Island'da sıradaki vakit (Live Activity; 2. analiz #199 ile Vakitler'den buraya)
 
     @State private var openPrayer: Prayer?
@@ -100,6 +103,14 @@ struct NotificationSettingsView: View {
                     featureRow(.qibla, $qibla)
                     featureRow(.fasting, $fasting)
                     if fasting { FastingOptionsView { Task { await PrayerNotifier.reschedule() } } }
+                    featureRow(.kamet, $kamet)
+                    if kamet {
+                        Picker(L("notify.cat.kamet"), selection: $kametMin) {
+                            ForEach(NotifyFeature.kametChoices, id: \.self) { Text(T("notify.kamet.after", $0)).tag($0) }
+                        }
+                        .padding(.leading, 12)
+                    }
+                    featureRow(.prayed, $prayed)
                 }
             }
             .themedBackground()
@@ -120,7 +131,8 @@ struct NotificationSettingsView: View {
         .onChange(of: lead) { Task { await PrayerNotifier.reschedule() } }
         .onChange(of: sound) { Task { await PrayerNotifier.reschedule() } }
         .onChange(of: adhanVoice) { Task { await PrayerNotifier.reschedule() } }
-        .onChange(of: [friday, qibla, fasting]) { Task { await PrayerNotifier.reschedule() } }
+        .onChange(of: [friday, qibla, fasting, kamet, prayed]) { Task { await PrayerNotifier.reschedule() } }
+        .onChange(of: kametMin) { Task { await PrayerNotifier.reschedule() } }
     }
 
     private func featureRow(_ f: NotifyFeature, _ on: Binding<Bool>) -> some View {

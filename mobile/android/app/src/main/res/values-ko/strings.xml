@@ -4471,5 +4471,13 @@
     <string name="notify_perPrayer_tap">기도 이름을 누르면 시간, 소리, 요일을 따로 고를 수 있습니다.</string>
     <string name="notify_otherTitle">기타 알림</string>
     <string name="prayer_tawafAlt">카바 주위를 타와프하는 사람들</string>
+    <string name="notify_cat_kamet">이까마 알림</string>
+    <string name="notify_cat_kamet_note">다섯 예배 모두, 예배 시간이 시작된 뒤 선택한 분에.</string>
+    <string name="notify_kamet_after">%1$s분 후</string>
+    <string name="notify_n_kamet">이까마: %1$s</string>
+    <string name="notify_cat_prayed">\"예배하셨나요?\" 알림</string>
+    <string name="notify_cat_prayed_note">예배 시간이 끝나기 전, 기록에 표시하지 않았다면.</string>
+    <string name="notify_n_prayed">%1$s 예배를 하셨나요?</string>
+    <string name="notify_n_prayedBody">곧 시간이 끝납니다. 예배했다면 기록에 표시하세요.</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

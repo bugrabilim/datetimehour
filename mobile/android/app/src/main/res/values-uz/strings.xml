@@ -4471,5 +4471,13 @@
     <string name="notify_perPrayer_tap">Vaqt nomiga bosib, unga alohida muddat, ovoz va kunlarni tanlang.</string>
     <string name="notify_otherTitle">Boshqa eslatmalar</string>
     <string name="prayer_tawafAlt">Ka\'ba atrofida tavof qilayotgan odamlar</string>
+    <string name="notify_cat_kamet">Takbir (iqomat) eslatmasi</string>
+    <string name="notify_cat_kamet_note">Besh vaqt namozida, vaqt kirgandan keyin siz tanlagan daqiqada.</string>
+    <string name="notify_kamet_after">%1$s daq keyin</string>
+    <string name="notify_n_kamet">Iqomat: %1$s</string>
+    <string name="notify_cat_prayed">\"Namoz o\'qidingizmi?\" eslatmasi</string>
+    <string name="notify_cat_prayed_note">Vaqt chiqishidan oldin, Kuzatuvda belgilamagan bo\'lsangiz.</string>
+    <string name="notify_n_prayed">%1$s namozini o\'qidingizmi?</string>
+    <string name="notify_n_prayedBody">Vaqt chiqib qolyapti. O\'qigan bo\'lsangiz, Kuzatuvda belgilang.</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

@@ -247,7 +247,8 @@ enum NotificationRoute {
         if id == "reopen" { return "prayer" }
         let head = id.split(separator: "-").first.map(String.init) ?? id
         switch head {
-        case "prayer", "fast", "fri": return "prayer"
+        case "prayer", "fast", "fri", "kamet": return "prayer"
+        case "prayed": return "track"
         case "rashdul": return "qibla"
         case "weather": return "weather"
         // Tebrik kartı olan özel gün (kandil, bayram…): bildirim tebrik kartını açar (10 Aralık 2026, patronun isteği)

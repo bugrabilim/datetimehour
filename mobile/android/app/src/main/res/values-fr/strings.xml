@@ -4471,5 +4471,13 @@
     <string name="notify_perPrayer_tap">Touchez le nom d’une prière pour choisir son délai, son son et ses jours.</string>
     <string name="notify_otherTitle">Autres rappels</string>
     <string name="prayer_tawafAlt">Des fidèles tournant autour de la Kaaba (tawaf)</string>
+    <string name="notify_cat_kamet">Rappel de l\'iqama</string>
+    <string name="notify_cat_kamet_note">Pour les cinq prières, quelques minutes choisies après le début de l\'heure.</string>
+    <string name="notify_kamet_after">%1$s min après</string>
+    <string name="notify_n_kamet">Iqama : %1$s</string>
+    <string name="notify_cat_prayed">Rappel « Avez-vous prié ? »</string>
+    <string name="notify_cat_prayed_note">Avant la fin de l\'heure, si vous ne l\'avez pas cochée dans le Suivi.</string>
+    <string name="notify_n_prayed">Avez-vous prié %1$s ?</string>
+    <string name="notify_n_prayedBody">L\'heure va bientôt se terminer. Si vous avez prié, cochez-la dans le Suivi.</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

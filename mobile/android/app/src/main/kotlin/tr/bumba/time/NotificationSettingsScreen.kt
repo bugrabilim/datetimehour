@@ -8,6 +8,8 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -180,8 +182,31 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
             HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
             val fastOn = FeatureToggle(NotifyFeature.FASTING, "star_crescent", Theme.c.gold, ::changed)
             if (fastOn) FastingOptions(::changed)
+            HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
+            val kametOn = FeatureToggle(NotifyFeature.KAMET, "bell", Theme.c.gold, ::changed)
+            if (kametOn) KametOptions(::changed)
+            HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
+            FeatureToggle(NotifyFeature.PRAYED, "checklist", Theme.c.gold, ::changed)
         }
     }
+    }
+}
+
+/** Kamet hatırlatmasının vakitten sonraki dakikası */
+@Composable
+private fun KametOptions(changed: () -> Unit) {
+    var min by remember { mutableStateOf(FeaturePrefs.kametMinutes) }
+    androidx.compose.foundation.layout.FlowRow(
+        Modifier.fillMaxWidth().padding(start = 50.dp, end = 12.dp, bottom = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        for (m in FeaturePrefs.KAMET_MINUTES) {
+            val on = m == min
+            Text(T("notify.kamet.after", m), Modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(50))
+                .background(if (on) Theme.c.accent else Theme.c.surface2)
+                .clickable { min = m; FeaturePrefs.kametMinutes = m; changed() }
+                .padding(horizontal = 12.dp, vertical = 6.dp), color = if (on) Theme.c.onAccent else Theme.c.text, fontSize = 13.sp)
+        }
     }
 }
 

@@ -4471,5 +4471,13 @@
     <string name="notify_perPrayer_tap">Ketik nama waktu solat untuk memilih masa, bunyi dan hari tersendiri.</string>
     <string name="notify_otherTitle">Peringatan lain</string>
     <string name="prayer_tawafAlt">Orang ramai bertawaf mengelilingi Kaabah</string>
+    <string name="notify_cat_kamet">Peringatan iqamah</string>
+    <string name="notify_cat_kamet_note">Untuk lima waktu, beberapa minit pilihan anda selepas waktu masuk.</string>
+    <string name="notify_kamet_after">%1$s min selepas</string>
+    <string name="notify_n_kamet">Iqamah: %1$s</string>
+    <string name="notify_cat_prayed">Peringatan \"Sudah solat?\"</string>
+    <string name="notify_cat_prayed_note">Sebelum waktu tamat, jika belum ditanda dalam Penjejakan.</string>
+    <string name="notify_n_prayed">Sudah solat %1$s?</string>
+    <string name="notify_n_prayedBody">Waktu hampir tamat. Jika sudah solat, tandakan dalam Penjejakan.</string>
     <string name="app_name">Masa &amp; Tarikh</string>
 </resources>

@@ -4471,5 +4471,13 @@
     <string name="notify_perPrayer_tap">کسی نماز کے نام پر ٹیپ کر کے اس کا الگ وقت، آواز اور دن چنیں۔</string>
     <string name="notify_otherTitle">دیگر یاد دہانیاں</string>
     <string name="prayer_tawafAlt">کعبہ کے گرد طواف کرتے لوگ</string>
+    <string name="notify_cat_kamet">اقامت کی یاد دہانی</string>
+    <string name="notify_cat_kamet_note">پانچوں نمازوں میں، وقت شروع ہونے کے بعد آپ کے چنے ہوئے منٹ پر۔</string>
+    <string name="notify_kamet_after">%1$s منٹ بعد</string>
+    <string name="notify_n_kamet">اقامت: %1$s</string>
+    <string name="notify_cat_prayed">\"نماز پڑھ لی؟\" یاد دہانی</string>
+    <string name="notify_cat_prayed_note">وقت ختم ہونے سے پہلے، اگر آپ نے ریکارڈ میں نشان نہیں لگایا۔</string>
+    <string name="notify_n_prayed">کیا آپ نے %1$s پڑھ لی؟</string>
+    <string name="notify_n_prayedBody">وقت ختم ہونے والا ہے۔ اگر پڑھ لی ہو تو ریکارڈ میں نشان لگائیں۔</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

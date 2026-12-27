@@ -4471,5 +4471,13 @@
     <string name="notify_perPrayer_tap">点按礼拜名称，可单独选择提前时间、声音和日期。</string>
     <string name="notify_otherTitle">其他提醒</string>
     <string name="prayer_tawafAlt">环绕天房巡游的人们</string>
+    <string name="notify_cat_kamet">成拜词提醒</string>
+    <string name="notify_cat_kamet_note">五次礼拜，在时间开始后您所选的分钟数。</string>
+    <string name="notify_kamet_after">%1$s分钟后</string>
+    <string name="notify_n_kamet">成拜词：%1$s</string>
+    <string name="notify_cat_prayed">“礼拜了吗？”提醒</string>
+    <string name="notify_cat_prayed_note">在时间结束前，若尚未在记录中勾选。</string>
+    <string name="notify_n_prayed">您做过%1$s了吗？</string>
+    <string name="notify_n_prayedBody">时间即将结束。如已礼拜，请在记录中勾选。</string>
     <string name="app_name">时间与日期</string>
 </resources>

@@ -4471,5 +4471,13 @@
     <string name="notify_perPrayer_tap">Нажмите на название намаза, чтобы выбрать для него время, звук и дни.</string>
     <string name="notify_otherTitle">Другие напоминания</string>
     <string name="prayer_tawafAlt">Люди совершают таваф вокруг Каабы</string>
+    <string name="notify_cat_kamet">Напоминание об икамате</string>
+    <string name="notify_cat_kamet_note">Для пяти молитв: через выбранное число минут после наступления времени.</string>
+    <string name="notify_kamet_after">через %1$s мин</string>
+    <string name="notify_n_kamet">Икамат: %1$s</string>
+    <string name="notify_cat_prayed">Напоминание «Вы помолились?»</string>
+    <string name="notify_cat_prayed_note">До окончания времени, если вы не отметили молитву в разделе «Учёт».</string>
+    <string name="notify_n_prayed">Вы совершили %1$s?</string>
+    <string name="notify_n_prayedBody">Время скоро закончится. Если вы помолились, отметьте это в «Учёте».</string>
     <string name="app_name">Время и дата</string>
 </resources>

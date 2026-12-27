@@ -4471,5 +4471,13 @@
     <string name="notify_perPrayer_tap">किसी नमाज़ के नाम पर टैप करके उसका अलग समय, आवाज़ और दिन चुनें।</string>
     <string name="notify_otherTitle">अन्य रिमाइंडर</string>
     <string name="prayer_tawafAlt">काबा के चारों ओर तवाफ़ करते लोग</string>
+    <string name="notify_cat_kamet">इक़ामत का रिमाइंडर</string>
+    <string name="notify_cat_kamet_note">पाँचों नमाज़ों में, वक़्त शुरू होने के बाद आपके चुने हुए मिनट पर।</string>
+    <string name="notify_kamet_after">%1$s मिनट बाद</string>
+    <string name="notify_n_kamet">इक़ामत: %1$s</string>
+    <string name="notify_cat_prayed">\"नमाज़ पढ़ ली?\" रिमाइंडर</string>
+    <string name="notify_cat_prayed_note">वक़्त ख़त्म होने से पहले, अगर आपने ट्रैकर में निशान नहीं लगाया।</string>
+    <string name="notify_n_prayed">क्या आपने %1$s पढ़ ली?</string>
+    <string name="notify_n_prayedBody">वक़्त ख़त्म होने वाला है। अगर पढ़ ली है तो ट्रैकर में निशान लगाएँ।</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

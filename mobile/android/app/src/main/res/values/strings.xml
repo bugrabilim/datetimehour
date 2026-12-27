@@ -4471,5 +4471,13 @@
     <string name="notify_perPrayer_tap">Tap a prayer\'s name to choose its own lead time, sound and days.</string>
     <string name="notify_otherTitle">Other reminders</string>
     <string name="prayer_tawafAlt">People circling the Kaaba in tawaf</string>
+    <string name="notify_cat_kamet">Iqamah reminder</string>
+    <string name="notify_cat_kamet_note">For the five prayers, the chosen minutes after the prayer time begins.</string>
+    <string name="notify_kamet_after">%1$s min after</string>
+    <string name="notify_n_kamet">Iqamah: %1$s</string>
+    <string name="notify_cat_prayed">\"Have you prayed?\" reminder</string>
+    <string name="notify_cat_prayed_note">Before the prayer time ends, if you have not marked it in Tracking.</string>
+    <string name="notify_n_prayed">Have you prayed %1$s?</string>
+    <string name="notify_n_prayedBody">The time is about to end. If you prayed, mark it in Tracking.</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

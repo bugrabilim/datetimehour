@@ -4471,5 +4471,13 @@
     <string name="notify_perPrayer_tap">礼拝名をタップすると、個別の時間・音・曜日を選べます。</string>
     <string name="notify_otherTitle">その他のリマインダー</string>
     <string name="prayer_tawafAlt">カアバの周りをタワーフする人々</string>
+    <string name="notify_cat_kamet">イカーマのリマインダー</string>
+    <string name="notify_cat_kamet_note">五回の礼拝で、礼拝時刻の開始から選んだ分数後。</string>
+    <string name="notify_kamet_after">%1$s分後</string>
+    <string name="notify_n_kamet">イカーマ：%1$s</string>
+    <string name="notify_cat_prayed">「礼拝しましたか？」のリマインダー</string>
+    <string name="notify_cat_prayed_note">礼拝時刻が終わる前に、記録で未チェックの場合。</string>
+    <string name="notify_n_prayed">%1$sの礼拝はしましたか？</string>
+    <string name="notify_n_prayedBody">まもなく時刻が終わります。礼拝したら記録でチェックしてください。</string>
     <string name="app_name">時刻と日付</string>
 </resources>

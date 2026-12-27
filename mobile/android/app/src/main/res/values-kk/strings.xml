@@ -4471,5 +4471,13 @@
     <string name="notify_perPrayer_tap">Уақыт атауын басып, оған жеке мерзім, дыбыс және күндерді таңдаңыз.</string>
     <string name="notify_otherTitle">Басқа еске салғыштар</string>
     <string name="prayer_tawafAlt">Қағбаны айнала тауап жасап жүрген адамдар</string>
+    <string name="notify_cat_kamet">Қамат еске салғышы</string>
+    <string name="notify_cat_kamet_note">Бес уақытта, уақыт кіргеннен кейін сіз таңдаған минутта.</string>
+    <string name="notify_kamet_after">%1$s мин кейін</string>
+    <string name="notify_n_kamet">Қамат: %1$s</string>
+    <string name="notify_cat_prayed">«Намаз оқыдыңыз ба?» еске салғышы</string>
+    <string name="notify_cat_prayed_note">Уақыт шықпай тұрып, Есепте белгілемеген болсаңыз.</string>
+    <string name="notify_n_prayed">%1$s намазын оқыдыңыз ба?</string>
+    <string name="notify_n_prayedBody">Уақыт шығуға таяу. Оқыған болсаңыз, Есепте белгілеңіз.</string>
     <string name="app_name">Уақыт және дата</string>
 </resources>

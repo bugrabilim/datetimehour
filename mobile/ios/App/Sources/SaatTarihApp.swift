@@ -204,6 +204,7 @@ final class Router {
         case "kaaba": tab = .tools; toolsPath = [.kaaba]
         case "alarm": tab = .tools; toolsPath = [.alarm]
         case "prayer": tab = .prayer
+        case "track": tab = .tools; toolsPath = [.track] // "Kıldınız mı?" bildirimi
         // Kilit ekranındaki ve Dynamic Island'daki hava etkinliği
         case "weather": tab = .weather
         // Widget'a dokununca açılacak ekran (2. analiz #168)

@@ -796,6 +796,7 @@ enum Tracker {
         var o = obj("track.prayer")
         if mask == 0 { o.removeValue(forKey: d.iso) } else { o[d.iso] = mask }
         put("track.prayer", o)
+        FeatureNotifier.cancelPrayed(d, mask: mask)
     }
 
     static func kaza(_ id: String) -> Int { (obj("track.kaza")[id] as? NSNumber)?.intValue ?? 0 }

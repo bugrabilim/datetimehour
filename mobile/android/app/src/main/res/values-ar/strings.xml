@@ -4471,5 +4471,13 @@
     <string name="notify_perPrayer_tap">المس اسم الصلاة لاختيار وقت تنبيه وصوت وأيام خاصة بها.</string>
     <string name="notify_otherTitle">تذكيرات أخرى</string>
     <string name="prayer_tawafAlt">الطائفون حول الكعبة</string>
+    <string name="notify_cat_kamet">تذكير الإقامة</string>
+    <string name="notify_cat_kamet_note">في الصلوات الخمس، بعد دخول الوقت بالدقائق التي تختارها.</string>
+    <string name="notify_kamet_after">بعد %1$s د</string>
+    <string name="notify_n_kamet">الإقامة: %1$s</string>
+    <string name="notify_cat_prayed">تذكير «هل صليت؟»</string>
+    <string name="notify_cat_prayed_note">قبل خروج الوقت، إن لم تضع علامة في المتابعة.</string>
+    <string name="notify_n_prayed">هل صليت %1$s؟</string>
+    <string name="notify_n_prayedBody">الوقت على وشك الخروج. إن صليت فضع علامة في المتابعة.</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>
