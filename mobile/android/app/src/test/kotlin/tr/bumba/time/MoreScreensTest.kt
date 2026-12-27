@@ -451,6 +451,7 @@ class MoreScreensTest {
     @Test fun worshipTiles() {
         shot("tr-vakitler-ibadet", "tr-h2400dp") { PrayerScreen() }
         shot("tr-vakitler-ibadet-koyu", "tr-h2400dp", dark = true) { PrayerScreen() }
+        shot("tr-vakitler-daha-fazla") { PrayerMore(AppPlace.current(), null, {}) {} }
     }
     @Test fun prayerExtras() {
         Prefs.store.edit().putString(PrayerMethod.METHOD, "mwl").putBoolean(PrayerMethod.HANAFI, true)

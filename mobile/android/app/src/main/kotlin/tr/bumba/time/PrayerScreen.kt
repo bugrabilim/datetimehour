@@ -183,7 +183,7 @@ private fun PrayerButton(icon: androidx.compose.ui.graphics.vector.ImageVector, 
 
 /** Vakitler › Daha fazla: ibadet bölümleri ve vakit araçları (27 Aralık 2026, patronun isteği: ayrı sayfa) */
 @Composable
-private fun PrayerMore(place: AppPlace, ramadan: ClosedRange<java.time.LocalDate>?, onBack: () -> Unit, open: (String) -> Unit) {
+internal fun PrayerMore(place: AppPlace, ramadan: ClosedRange<java.time.LocalDate>?, onBack: () -> Unit, open: (String) -> Unit) {
     val shareCtx = androidx.compose.ui.platform.LocalContext.current
     Column(Modifier.fillMaxSize()) {
         SubBar(L("common.more"), onBack)
