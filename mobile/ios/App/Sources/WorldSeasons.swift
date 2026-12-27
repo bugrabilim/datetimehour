@@ -67,6 +67,25 @@ struct WorldClockView: View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
             let at = shift ? when : context.date
             List {
+                // Ekran düzeni (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md): başlık yok; konum sağ üstte, dönen dünya
+                // en üstte; şehir ekle, düzenle ve başka zamana bak en alttaki iki düğmede; bayrak yok
+                Section {
+                    HStack { Spacer(); PlacePicker(font: .body).frame(minHeight: 44) }
+                        .padding(.leading, 40).padding(.trailing, 6)
+                        .listRowBackground(Color.clear).listRowSeparator(.hidden)
+                    GlobeView()
+                        .frame(height: 280)
+                        .clipShape(RoundedRectangle(cornerRadius: 22))
+                        .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 8, trailing: 16))
+                        .listRowBackground(Color.clear).listRowSeparator(.hidden)
+                    if shift {
+                        HStack {
+                            DatePicker(L("converter.whenLabel"), selection: $when)
+                                .onChange(of: when) { BadgeStore.shared.hit(.cevirici) }
+                            Button(L("world.done")) { shift = false }.buttonStyle(.borderless)
+                        }
+                    }
+                }
                 Section {
                     if hsc == .regular && !editMode.isEditing {
                         ForEach(Array(stride(from: 0, to: cities.count, by: 2)), id: \.self) { i in
@@ -100,53 +119,33 @@ struct WorldClockView: View {
                         keysRaw = list.joined(separator: ",")
                     }
                     }
-                } header: {
-                    // Düzenle ve + şehir listesinin başında (18 Ekim 2026, sahibin isteği)
-                    HStack(spacing: 18) {
-                        Text(L("world.h1")).foregroundStyle(Theme.muted)
-                        Spacer()
-                        Button(editMode.isEditing ? L("world.done") : L("home.edit")) {
-                            withAnimation { editMode = editMode.isEditing ? .inactive : .active }
-                        }
-                        Button { adding = true } label: { Image(systemName: "plus").font(.body.weight(.semibold)) }
-                            .accessibilityLabel(L("world.addCity"))
-                    }
-                    .font(.subheadline.weight(.semibold))
-                    .textCase(nil)
-                    .foregroundStyle(Theme.accent)
-                    .buttonStyle(.borderless)
-                } footer: {
-                    VStack(alignment: .leading, spacing: 8) {
-                        if weather.hasAny {
-                            Text(L("world.wxNote")).font(.footnote).foregroundStyle(Theme.muted)
-                            // WeatherKit gösterimi: Apple Hava Durumu işareti ve yasal bağlantı (App Review 5.2.5)
-                            AppleWeatherMark(compact: true)
-                        }
-                        Button(L("world.reset")) { keysRaw = City.defaultKeys }
-                            .font(.footnote)
-                    }
                 }
                 Section {
-                    LabeledContent(L("settings.location")) { PlacePicker(font: .body) }
-                    Toggle(L("world.changeTime"), isOn: $shift)
-                    if shift {
-                        DatePicker(L("converter.whenLabel"), selection: $when)
-                            .onChange(of: when) { BadgeStore.shared.hit(.cevirici) }
+                    HStack(spacing: 10) {
+                        if editMode.isEditing {
+                            PageButton(title: L("world.done"), icon: "checkmark") { withAnimation { editMode = .inactive } }
+                        } else {
+                            PageButton(title: L("world.addCity"), icon: "plus") { adding = true }
+                        }
+                        MoreButton(items: [
+                            (L("home.edit"), { withAnimation { editMode = .active } }),
+                            (L("world.changeTime"), { when = Date(); shift = true }),
+                            (L("world.reset"), { keysRaw = City.defaultKeys }),
+                        ])
                     }
-                }
-                // Küre listenin ve konum kartının altında; harita ve 24 saat kadranı seçimi kalktı (25 Aralık 2026)
-                Section {
-                    GlobeView()
-                        .frame(height: 260)
-                        .clipShape(RoundedRectangle(cornerRadius: 18))
-                        .listRowInsets(EdgeInsets())
+                    .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+                    .listRowBackground(Color.clear).listRowSeparator(.hidden)
+                    // WeatherKit gösterimi: Apple Hava Durumu işareti ve yasal bağlantı (App Review 5.2.5)
+                    if weather.hasAny {
+                        AppleWeatherMark(compact: true)
+                            .listRowBackground(Color.clear).listRowSeparator(.hidden)
+                    }
                 }
             }
             .themedBackground()
             .environment(\.editMode, $editMode)
         }
-        .navigationTitle(L("world.h1"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $detail) { WorldDetailView(entry: $0) }
         .task(id: keysRaw) { weather.refresh(cities) }
         .sheet(isPresented: $adding) {
@@ -161,7 +160,7 @@ struct WorldClockView: View {
                     } label: {
                         HStack {
                             VStack(alignment: .leading) {
-                                Text((c.flag.isEmpty ? "" : c.flag + " ") + c.name).foregroundStyle(Theme.text)
+                                Text(c.name).foregroundStyle(Theme.text)
                                 if !c.country.isEmpty { Text(c.country).font(.caption).foregroundStyle(Theme.muted) }
                             }
                             Spacer()
@@ -189,7 +188,7 @@ struct WorldClockView: View {
         return HStack {
             VStack(alignment: .leading, spacing: 2) {
                 if let label = city.label { Text(label).font(.caption.weight(.semibold)).foregroundStyle(Theme.accent).lineLimit(1) }
-                Text((city.flag.isEmpty ? "" : city.flag + " ") + city.name).font(.headline).lineLimit(1)
+                Text(city.name).font(.headline).lineLimit(1)
                 Text((diff == 0 ? L("client.diffSame") : T(diff > 0 ? "client.diffAhead" : "client.diffBehind", Fmt.hm(seconds: diff))) + " · " + city.abbr(date))
                     .font(.caption)
                     .foregroundStyle(Theme.muted)

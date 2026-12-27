@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.RemoveCircle
@@ -98,7 +99,7 @@ fun WorldScreen() {
                 }
                 Column(Modifier.weight(1f)) {
                     city.label?.let { Text(it, color = Theme.c.accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1) }
-                    Text((if (city.flag.isNotEmpty()) city.flag + " " else "") + city.name, color = Theme.c.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    Text(city.name, color = Theme.c.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                     Text(
                         when {
                             diff == 0 -> L("client.diffSame")
@@ -149,17 +150,29 @@ fun WorldScreen() {
     // Tablet ve katlanırda iki sütun (düzenlerken tek sütun)
     val wide = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600 && !editing
     LazyColumn(Modifier.fillMaxSize()) {
+        // Ekran düzeni (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md): başlık yok; konum sağ üstte, dönen dünya
+        // en üstte kahraman öğe; şehir ekle, düzenle ve başka zamana bak en alttaki iki düğmede; bayrak yok
         item {
-            // Düzenle ve + şehir listesinin başında (iOS gibi)
-            Row(
-                Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(L("world.h1"), Modifier.weight(1f), color = Theme.c.muted, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                TextButton(onClick = { editing = !editing }) {
-                    Text(if (editing) L("world.done") else L("home.edit"), color = Theme.c.accent, fontWeight = FontWeight.SemiBold)
+            Row(Modifier.fillMaxWidth().padding(start = 40.dp, end = 22.dp, top = 8.dp), horizontalArrangement = Arrangement.End) {
+                PlacePicker(Modifier.heightIn(min = 48.dp))
+            }
+        }
+        item {
+            Box(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp).clip(RoundedCornerShape(24.dp))) {
+                GlobeView(Modifier.fillMaxWidth().height(280.dp))
+            }
+        }
+        if (shift) item {
+            AppCard(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+                val t = Instant.ofEpochMilli(whenMs).atZone(here)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Text(L("converter.whenLabel"), Modifier.weight(1f), color = Theme.c.text)
+                    Text(Fmt.shortDate(t.toLocalDate()), Modifier.clickable { picking = "date" }, color = Theme.c.accent, fontWeight = FontWeight.SemiBold)
+                    Ltr {
+                        Text(Fmt.time(t), Modifier.clickable { picking = "time" }, color = Theme.c.accent, fontWeight = FontWeight.SemiBold)
+                    }
+                    TextButton(onClick = { shift = false }) { Text(L("world.done"), color = Theme.c.accent) }
                 }
-                IconButton(onClick = { adding = true }) { Icon(Icons.Filled.Add, L("world.addCity"), tint = Theme.c.accent) }
             }
         }
         if (wide) items(cities.chunked(2), key = { it.first().key }) { pair ->
@@ -169,43 +182,20 @@ fun WorldScreen() {
             }
         } else items(cities, key = { it.key }) { city -> cityRow(city) }
         item {
-            AppCard(Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(L("settings.location"), Modifier.weight(1f), color = Theme.c.text)
-                    PlacePicker(size = 16.sp)
+            Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+                PageButtons {
+                    if (editing) PageButton(L("world.done"), Modifier.weight(1f), Icons.Filled.Check) { editing = false }
+                    else PageButton(L("world.addCity"), Modifier.weight(1f), Icons.Filled.Add) { adding = true }
+                    MoreButton(listOf(
+                        L("home.edit") to { editing = true },
+                        L("world.changeTime") to { shift = true; whenMs = System.currentTimeMillis() },
+                        L("world.reset") to { Prefs.saveWorld(City.DEFAULT_KEYS) },
+                    ), Modifier.weight(1f))
                 }
-                HorizontalDivider(color = Theme.c.border.copy(alpha = 0.5f))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(L("world.changeTime"), Modifier.weight(1f), color = Theme.c.text)
-                    SoftSwitch(shift, {
-                        shift = it
-                        if (it) whenMs = System.currentTimeMillis()
-                    }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+                // Open-Meteo lisansı atıf ister (CC BY 4.0); yalnız hava gösterilirken
+                if (cities.any { WorldWeather.cached(it.key) != null }) {
+                    Text(L("weather.attribution"), Modifier.padding(top = 10.dp), color = Theme.c.muted, fontSize = 11.sp)
                 }
-                if (shift) {
-                    val t = Instant.ofEpochMilli(whenMs).atZone(here)
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Text(L("converter.whenLabel"), Modifier.weight(1f), color = Theme.c.text)
-                        Text(Fmt.shortDate(t.toLocalDate()), Modifier.clickable { picking = "date" }, color = Theme.c.accent, fontWeight = FontWeight.SemiBold)
-                        Ltr {
-                            Text(Fmt.time(t), Modifier.clickable { picking = "time" }, color = Theme.c.accent, fontWeight = FontWeight.SemiBold)
-                        }
-                    }
-                }
-            }
-        }
-        // Küre sayfanın altında küçük kart (25 Aralık 2026 sadeleştirmesi: liste önce; harita ve 24 saat kadranı kalktı)
-        item {
-            Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp).clip(RoundedCornerShape(20.dp))) {
-                GlobeView(Modifier.fillMaxWidth().height(260.dp))
-            }
-        }
-        item {
-            if (cities.any { WorldWeather.cached(it.key) != null }) {
-                Text(L("world.wxNote") + " · " + L("weather.attribution"), Modifier.padding(horizontal = 20.dp, vertical = 6.dp), color = Theme.c.muted, fontSize = 12.sp)
-            }
-            TextButton(onClick = { Prefs.saveWorld(City.DEFAULT_KEYS) }, modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) {
-                Text(L("world.reset"), color = Theme.c.accent, fontSize = 13.sp)
             }
         }
     }
@@ -230,7 +220,7 @@ fun WorldScreen() {
                                 adding = false
                             }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
-                                    Text((if (c.flag.isNotEmpty()) c.flag + " " else "") + c.name, color = Theme.c.text)
+                                    Text(c.name, color = Theme.c.text)
                                     if (c.country.isNotEmpty()) Text(c.country, color = Theme.c.muted, fontSize = 12.sp)
                                 }
                                 Ltr { Text(Fmt.time(Instant.now().atZone(c.zone)), color = Theme.c.muted, fontSize = 13.sp, style = Tnum) }
