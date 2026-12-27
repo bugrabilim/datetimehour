@@ -2036,7 +2036,7 @@
     <string name="notify_sound">सूचना की आवाज़</string>
     <string name="notify_sound_voice">बोली गई घोषणा</string>
     <string name="notify_sound_chime">छोटी घंटी</string>
-    <string name="notify_sound_adhan">अज़ान (समय पर, पहला वाक्य)</string>
+    <string name="notify_sound_adhan">अज़ान (समय पर)</string>
     <string name="notify_sound_adhanNote">नमाज़ के समय अज़ान का पहला वाक्य (\"अल्लाहु अकबर, अल्लाहु अकबर\") बजता है; समय से पहले की और सूर्योदय की सूचनाओं में बोली गई घोषणा होती है।</string>
     <string name="notify_sound_adhanCredit">अज़ान की रिकॉर्डिंग: Aaqib Azeez (अपलोड: Atcovi), Wikimedia Commons, CC BY-SA 4.0; छोटी की गई, आवाज़ बराबर की गई।</string>
     <string name="notify_sound_system">फ़ोन की डिफ़ॉल्ट आवाज़</string>

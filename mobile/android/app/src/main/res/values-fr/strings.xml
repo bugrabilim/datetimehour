@@ -2036,7 +2036,7 @@
     <string name="notify_sound">Son de notification</string>
     <string name="notify_sound_voice">Annonce vocale</string>
     <string name="notify_sound_chime">Carillon court</string>
-    <string name="notify_sound_adhan">Adhan (à l’heure, première phrase)</string>
+    <string name="notify_sound_adhan">Adhan (à l’heure)</string>
     <string name="notify_sound_adhanNote">À l’heure de la prière, la première phrase de l’adhan (« Allāhu akbar, Allāhu akbar ») est jouée ; les notifications avant l’heure et pour le lever du soleil utilisent l’annonce vocale.</string>
     <string name="notify_sound_adhanCredit">Enregistrement de l’adhan : Aaqib Azeez (mis en ligne par Atcovi), Wikimedia Commons, CC BY-SA 4.0 ; raccourci, volume égalisé.</string>
     <string name="notify_sound_system">Son par défaut du téléphone</string>

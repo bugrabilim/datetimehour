@@ -2036,7 +2036,7 @@
     <string name="notify_sound">নোটিফিকেশনের শব্দ</string>
     <string name="notify_sound_voice">কণ্ঠ ঘোষণা</string>
     <string name="notify_sound_chime">ছোট ঘণ্টাধ্বনি</string>
-    <string name="notify_sound_adhan">আজান (নামাজের সময়ে, প্রথম বাক্য)</string>
+    <string name="notify_sound_adhan">আজান (নামাজের সময়ে)</string>
     <string name="notify_sound_adhanNote">নামাজের সময়ে আজানের প্রথম বাক্য (\"আল্লাহু আকবার, আল্লাহু আকবার\") বাজে; সময়ের আগের ও সূর্যোদয়ের নোটিফিকেশনে কণ্ঠ ঘোষণা ব্যবহৃত হয়।</string>
     <string name="notify_sound_adhanCredit">আজানের রেকর্ডিং: Aaqib Azeez (আপলোড করেছেন Atcovi), Wikimedia Commons, CC BY-SA 4.0; ছোট করা ও আওয়াজ সমান করা হয়েছে।</string>
     <string name="notify_sound_system">ফোনের ডিফল্ট শব্দ</string>

@@ -2036,7 +2036,7 @@
     <string name="notify_sound">اطلاع کی آواز</string>
     <string name="notify_sound_voice">زبانی اعلان</string>
     <string name="notify_sound_chime">مختصر گھنٹی</string>
-    <string name="notify_sound_adhan">اذان (وقت پر، پہلا جملہ)</string>
+    <string name="notify_sound_adhan">اذان (وقت پر)</string>
     <string name="notify_sound_adhanNote">نماز کے وقت اذان کا پہلا جملہ («اللہ اکبر، اللہ اکبر») سنائی دیتا ہے؛ وقت سے پہلے کی اور طلوعِ آفتاب کی اطلاعات میں زبانی اعلان استعمال ہوتا ہے۔</string>
     <string name="notify_sound_adhanCredit">اذان کی ریکارڈنگ: Aaqib Azeez (اپ لوڈ: Atcovi)، ویکی میڈیا کامنز، CC BY-SA 4.0؛ مختصر کی گئی، آواز برابر کی گئی۔</string>
     <string name="notify_sound_system">فون کی طے شدہ آواز</string>

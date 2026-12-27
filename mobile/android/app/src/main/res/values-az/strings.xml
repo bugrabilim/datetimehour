@@ -2036,7 +2036,7 @@
     <string name="notify_sound">Bildiriş səsi</string>
     <string name="notify_sound_voice">Səsli elan</string>
     <string name="notify_sound_chime">Qısa zəng</string>
-    <string name="notify_sound_adhan">Azan (vaxtında, ilk cümlə)</string>
+    <string name="notify_sound_adhan">Azan (vaxtında)</string>
     <string name="notify_sound_adhanNote">Vaxtında azanın ilk cümləsi (\"Allahu Əkbər, Allahu Əkbər\") səslənir; vaxtdan əvvəlki bildirişlərdə və Günəş vaxtında səsli elan səslənir.</string>
     <string name="notify_sound_adhanCredit">Azan qeydi: Aaqib Azeez (yükləyən Atcovi), Wikimedia Commons, CC BY-SA 4.0; qısaldılıb, səs səviyyəsi bərabərləşdirilib.</string>
     <string name="notify_sound_system">Telefonun səsi</string>

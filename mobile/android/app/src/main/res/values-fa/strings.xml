@@ -2036,7 +2036,7 @@
     <string name="notify_sound">صدای اعلان</string>
     <string name="notify_sound_voice">اعلام گفتاری</string>
     <string name="notify_sound_chime">زنگ کوتاه</string>
-    <string name="notify_sound_adhan">اذان (سر وقت، جملهٔ نخست)</string>
+    <string name="notify_sound_adhan">اذان (سر وقت)</string>
     <string name="notify_sound_adhanNote">سر وقت نماز جملهٔ نخست اذان («اللّه اکبر، اللّه اکبر») پخش می‌شود؛ اعلان‌های پیش از وقت و طلوع آفتاب با اعلام گفتاری‌اند.</string>
     <string name="notify_sound_adhanCredit">ضبط اذان: Aaqib Azeez (بارگذاری Atcovi)، ویکی‌انبار، CC BY-SA 4.0؛ کوتاه‌شده و هم‌سطح‌شده.</string>
     <string name="notify_sound_system">صدای پیش‌فرض گوشی</string>

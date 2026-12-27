@@ -2036,7 +2036,7 @@
     <string name="notify_sound">Som da notificação</string>
     <string name="notify_sound_voice">Aviso falado</string>
     <string name="notify_sound_chime">Sino curto</string>
-    <string name="notify_sound_adhan">Adhan (no horário, primeira frase)</string>
+    <string name="notify_sound_adhan">Adhan (no horário)</string>
     <string name="notify_sound_adhanNote">No horário da oração toca a primeira frase do adhan (\"Allāhu akbar, Allāhu akbar\"); as notificações antecipadas e a do nascer do sol usam o aviso falado.</string>
     <string name="notify_sound_adhanCredit">Gravação do adhan: Aaqib Azeez (enviada por Atcovi), Wikimedia Commons, CC BY-SA 4.0; recortada, volume equalizado.</string>
     <string name="notify_sound_system">Som padrão do celular</string>

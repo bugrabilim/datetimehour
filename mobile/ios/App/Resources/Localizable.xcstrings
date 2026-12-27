@@ -278802,133 +278802,133 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ezan (vaktinde, ilk cümle)"
+            "value": "Ezan (vaktinde)"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adhan (at prayer time, first phrase)"
+            "value": "Adhan (at prayer time)"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adhan (zur Gebetszeit, erster Satz)"
+            "value": "Adhan (zur Gebetszeit)"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Azan (vaxtında, ilk cümlə)"
+            "value": "Azan (vaxtında)"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الأذان (عند دخول الوقت، الجملة الأولى)"
+            "value": "الأذان (عند دخول الوقت)"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Azan (saat waktu salat, kalimat pertama)"
+            "value": "Azan (saat waktu salat)"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "اذان (وقت پر، پہلا جملہ)"
+            "value": "اذان (وقت پر)"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "اذان (سر وقت، جملهٔ نخست)"
+            "value": "اذان (سر وقت)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adhan (à l’heure, première phrase)"
+            "value": "Adhan (à l’heure)"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Азан (в момент намаза, первая фраза)"
+            "value": "Азан (в момент намаза)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アザーン（礼拝時刻に、最初の一節）"
+            "value": "アザーン（礼拝時刻に）"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "아잔(기도 시간에, 첫 구절)"
+            "value": "아잔(기도 시간에)"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "宣礼（礼拜时间，第一句）"
+            "value": "宣礼（礼拜时间）"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adhan (sa oras ng dasal, unang parirala)"
+            "value": "Adhan (sa oras ng dasal)"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "อะซาน (เมื่อถึงเวลา ท่อนแรก)"
+            "value": "อะซาน (เมื่อถึงเวลา)"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adhan (a la hora, primera frase)"
+            "value": "Adhan (a la hora)"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adhan (no horário, primeira frase)"
+            "value": "Adhan (no horário)"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अज़ान (समय पर, पहला वाक्य)"
+            "value": "अज़ान (समय पर)"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "আজান (নামাজের সময়ে, প্রথম বাক্য)"
+            "value": "আজান (নামাজের সময়ে)"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Azan (pada waktu solat, kalimah pertama)"
+            "value": "Azan (pada waktu solat)"
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Azon (namoz vaqtida, birinchi jumla)"
+            "value": "Azon (namoz vaqtida)"
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Азан (намаз уақытында, бірінші сөйлем)"
+            "value": "Азан (намаз уақытында)"
           }
         }
       }

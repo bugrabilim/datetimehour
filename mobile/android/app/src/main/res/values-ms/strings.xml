@@ -2036,7 +2036,7 @@
     <string name="notify_sound">Bunyi pemberitahuan</string>
     <string name="notify_sound_voice">Pengumuman suara</string>
     <string name="notify_sound_chime">Loceng ringkas</string>
-    <string name="notify_sound_adhan">Azan (pada waktu solat, kalimah pertama)</string>
+    <string name="notify_sound_adhan">Azan (pada waktu solat)</string>
     <string name="notify_sound_adhanNote">Tepat pada waktu solat, kalimah pertama azan (\"Allāhu akbar, Allāhu akbar\") dimainkan; pemberitahuan sebelum waktu dan untuk syuruk menggunakan pengumuman suara.</string>
     <string name="notify_sound_adhanCredit">Rakaman azan: Aaqib Azeez (dimuat naik oleh Atcovi), Wikimedia Commons, CC BY-SA 4.0; dipendekkan, kelantangan diseimbangkan.</string>
     <string name="notify_sound_system">Bunyi terbina dalam telefon</string>

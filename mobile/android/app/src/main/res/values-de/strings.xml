@@ -2036,7 +2036,7 @@
     <string name="notify_sound">Benachrichtigungston</string>
     <string name="notify_sound_voice">Gesprochene Ansage</string>
     <string name="notify_sound_chime">Kurzer Gong</string>
-    <string name="notify_sound_adhan">Adhan (zur Gebetszeit, erster Satz)</string>
+    <string name="notify_sound_adhan">Adhan (zur Gebetszeit)</string>
     <string name="notify_sound_adhanNote">Zur Gebetszeit erklingt der erste Satz des Adhan („Allāhu akbar, Allāhu akbar“); Benachrichtigungen vor der Zeit und zum Sonnenaufgang nutzen die gesprochene Ansage.</string>
     <string name="notify_sound_adhanCredit">Adhan-Aufnahme: Aaqib Azeez (hochgeladen von Atcovi), Wikimedia Commons, CC BY-SA 4.0; gekürzt, Lautstärke angeglichen.</string>
     <string name="notify_sound_system">Standardton des Telefons</string>

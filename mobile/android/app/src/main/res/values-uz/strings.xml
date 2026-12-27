@@ -2036,7 +2036,7 @@
     <string name="notify_sound">Bildirishnoma ovozi</string>
     <string name="notify_sound_voice">Ovozli eʼlon</string>
     <string name="notify_sound_chime">Qisqa jiringlash</string>
-    <string name="notify_sound_adhan">Azon (namoz vaqtida, birinchi jumla)</string>
+    <string name="notify_sound_adhan">Azon (namoz vaqtida)</string>
     <string name="notify_sound_adhanNote">Namoz vaqtida azonning birinchi jumlasi («Allohu akbar, Allohu akbar») yangraydi; vaqtdan oldingi bildirishnomalar va quyosh chiqishi uchun ovozli eʼlondan foydalaniladi.</string>
     <string name="notify_sound_adhanCredit">Azon yozuvi: Aaqib Azeez (yuklagan Atcovi), Wikimedia Commons, CC BY-SA 4.0; qisqartirilgan, ovoz balandligi tenglashtirilgan.</string>
     <string name="notify_sound_system">Telefonning standart ovozi</string>

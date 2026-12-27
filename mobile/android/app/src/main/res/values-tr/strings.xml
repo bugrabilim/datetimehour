@@ -2036,7 +2036,7 @@
     <string name="notify_sound">Bildirim sesi</string>
     <string name="notify_sound_voice">Sesli duyuru</string>
     <string name="notify_sound_chime">Kısa zil</string>
-    <string name="notify_sound_adhan">Ezan (vaktinde, ilk cümle)</string>
+    <string name="notify_sound_adhan">Ezan (vaktinde)</string>
     <string name="notify_sound_adhanNote">Vaktinde ezanın ilk cümlesi (\"Allahu Ekber, Allahu Ekber\") çalar; vakitten önceki bildirimlerde ve Güneş\'te sesli duyuru çalar.</string>
     <string name="notify_sound_adhanCredit">Ezan kaydı: Aaqib Azeez (yükleyen Atcovi), Wikimedia Commons, CC BY-SA 4.0; kısaltıldı, ses düzeyi eşitlendi.</string>
     <string name="notify_sound_system">Telefonun sesi</string>

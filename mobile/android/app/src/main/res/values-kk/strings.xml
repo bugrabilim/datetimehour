@@ -2036,7 +2036,7 @@
     <string name="notify_sound">Хабарландыру дыбысы</string>
     <string name="notify_sound_voice">Дауыстық хабарлама</string>
     <string name="notify_sound_chime">Қысқа сыңғыр</string>
-    <string name="notify_sound_adhan">Азан (намаз уақытында, бірінші сөйлем)</string>
+    <string name="notify_sound_adhan">Азан (намаз уақытында)</string>
     <string name="notify_sound_adhanNote">Намаз уақытында азанның бірінші сөйлемі («Аллаһу әкбар, Аллаһу әкбар») ойналады; уақыттан бұрынғы хабарландыруларда және күн шығуында дауыстық хабарлама қолданылады.</string>
     <string name="notify_sound_adhanCredit">Азан жазбасы: Aaqib Azeez (жүктеген Atcovi), Wikimedia Commons, CC BY-SA 4.0; қысқартылған, дыбыс деңгейі теңестірілген.</string>
     <string name="notify_sound_system">Телефонның әдепкі дыбысы</string>

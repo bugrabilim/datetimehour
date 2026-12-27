@@ -2036,7 +2036,7 @@
     <string name="notify_sound">알림 소리</string>
     <string name="notify_sound_voice">음성 안내</string>
     <string name="notify_sound_chime">짧은 알림음</string>
-    <string name="notify_sound_adhan">아잔(기도 시간에, 첫 구절)</string>
+    <string name="notify_sound_adhan">아잔(기도 시간에)</string>
     <string name="notify_sound_adhanNote">기도 시간에는 아잔의 첫 구절(\"알라후 아크바르, 알라후 아크바르\")이 나옵니다. 기도 시간 전 알림과 일출에는 음성 안내를 씁니다.</string>
     <string name="notify_sound_adhanCredit">아잔 녹음: Aaqib Azeez(업로드: Atcovi), Wikimedia Commons, CC BY-SA 4.0(잘라 냄, 음량 조정).</string>
     <string name="notify_sound_system">휴대폰 기본 소리</string>

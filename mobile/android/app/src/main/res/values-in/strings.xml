@@ -2036,7 +2036,7 @@
     <string name="notify_sound">Suara notifikasi</string>
     <string name="notify_sound_voice">Pengumuman suara</string>
     <string name="notify_sound_chime">Lonceng singkat</string>
-    <string name="notify_sound_adhan">Azan (saat waktu salat, kalimat pertama)</string>
+    <string name="notify_sound_adhan">Azan (saat waktu salat)</string>
     <string name="notify_sound_adhanNote">Tepat waktu salat, kalimat pertama azan (\"Allāhu akbar, Allāhu akbar\") diputar; notifikasi sebelum waktu dan untuk matahari terbit memakai pengumuman suara.</string>
     <string name="notify_sound_adhanCredit">Rekaman azan: Aaqib Azeez (diunggah oleh Atcovi), Wikimedia Commons, CC BY-SA 4.0; dipotong, volume diseimbangkan.</string>
     <string name="notify_sound_system">Suara bawaan ponsel</string>

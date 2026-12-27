@@ -2036,7 +2036,7 @@
     <string name="notify_sound">通知声音</string>
     <string name="notify_sound_voice">语音播报</string>
     <string name="notify_sound_chime">短提示音</string>
-    <string name="notify_sound_adhan">宣礼（礼拜时间，第一句）</string>
+    <string name="notify_sound_adhan">宣礼（礼拜时间）</string>
     <string name="notify_sound_adhanNote">礼拜时间到时播放宣礼的第一句（“安拉乎艾克拜尔，安拉乎艾克拜尔”）；提前通知和日出使用语音播报。</string>
     <string name="notify_sound_adhanCredit">宣礼录音：Aaqib Azeez（上传者Atcovi），Wikimedia Commons，CC BY-SA 4.0（已剪辑并统一音量）。</string>
     <string name="notify_sound_system">手机默认声音</string>

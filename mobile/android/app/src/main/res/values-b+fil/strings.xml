@@ -2036,7 +2036,7 @@
     <string name="notify_sound">Tunog ng abiso</string>
     <string name="notify_sound_voice">Pasalitang anunsiyo</string>
     <string name="notify_sound_chime">Maikling tunog</string>
-    <string name="notify_sound_adhan">Adhan (sa oras ng dasal, unang parirala)</string>
+    <string name="notify_sound_adhan">Adhan (sa oras ng dasal)</string>
     <string name="notify_sound_adhanNote">Sa oras ng dasal, tumutugtog ang unang parirala ng adhan (\"Allāhu akbar, Allāhu akbar\"); pasalitang anunsiyo ang gamit sa mga abiso bago ang oras at sa pagsikat ng araw.</string>
     <string name="notify_sound_adhanCredit">Rekording ng adhan: Aaqib Azeez (in-upload ni Atcovi), Wikimedia Commons, CC BY-SA 4.0; pinaikli, pinantay ang lakas.</string>
     <string name="notify_sound_system">Default na tunog ng telepono</string>

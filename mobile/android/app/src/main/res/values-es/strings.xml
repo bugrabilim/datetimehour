@@ -2036,7 +2036,7 @@
     <string name="notify_sound">Sonido de notificación</string>
     <string name="notify_sound_voice">Aviso hablado</string>
     <string name="notify_sound_chime">Campanilla corta</string>
-    <string name="notify_sound_adhan">Adhan (a la hora, primera frase)</string>
+    <string name="notify_sound_adhan">Adhan (a la hora)</string>
     <string name="notify_sound_adhanNote">A la hora de la oración suena la primera frase del adhan (\"Allāhu akbar, Allāhu akbar\"); las notificaciones previas y la de la salida del sol usan el aviso hablado.</string>
     <string name="notify_sound_adhanCredit">Grabación del adhan: Aaqib Azeez (subida por Atcovi), Wikimedia Commons, CC BY-SA 4.0; recortada, volumen igualado.</string>
     <string name="notify_sound_system">Sonido predeterminado del teléfono</string>
