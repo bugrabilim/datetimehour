@@ -4463,5 +4463,11 @@
     <string name="wxc_pSteady">稳定</string>
     <string name="wxc_hourly">逐小时预报</string>
     <string name="worship_others">其他宗教功课</string>
+    <string name="notify_toggleTitle">开启或关闭通知</string>
+    <string name="notify_timing">通知时间</string>
+    <string name="notify_permOff">通知权限已关闭</string>
+    <string name="notify_permAllow">允许</string>
+    <string name="notify_exactShort">需要权限才能准时送达</string>
+    <string name="notify_perPrayer_tap">点按礼拜名称，可单独选择提前时间、声音和日期。</string>
     <string name="app_name">时间与日期</string>
 </resources>

@@ -4463,5 +4463,11 @@
     <string name="wxc_pSteady">Тұрақты</string>
     <string name="wxc_hourly">Сағаттық болжам</string>
     <string name="worship_others">Ғибадаттың басқа бөлімдері</string>
+    <string name="notify_toggleTitle">Хабарламаларды қосу немесе өшіру</string>
+    <string name="notify_timing">Хабарлама уақыты</string>
+    <string name="notify_permOff">Хабарлама рұқсаты өшірулі</string>
+    <string name="notify_permAllow">Рұқсат беру</string>
+    <string name="notify_exactShort">Дер кезінде келуі үшін рұқсат керек</string>
+    <string name="notify_perPrayer_tap">Уақыт атауын басып, оған жеке мерзім, дыбыс және күндерді таңдаңыз.</string>
     <string name="app_name">Уақыт және дата</string>
 </resources>

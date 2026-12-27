@@ -4463,5 +4463,11 @@
     <string name="wxc_pSteady">স্থির</string>
     <string name="wxc_hourly">ঘণ্টাভিত্তিক পূর্বাভাস</string>
     <string name="worship_others">ইবাদতের অন্যান্য অংশ</string>
+    <string name="notify_toggleTitle">নোটিফিকেশন চালু বা বন্ধ করুন</string>
+    <string name="notify_timing">নোটিফিকেশনের সময়</string>
+    <string name="notify_permOff">নোটিফিকেশনের অনুমতি বন্ধ</string>
+    <string name="notify_permAllow">অনুমতি দিন</string>
+    <string name="notify_exactShort">ঠিক সময়ে আসতে অনুমতি দরকার</string>
+    <string name="notify_perPrayer_tap">কোনো ওয়াক্তের নামে ট্যাপ করে তার আলাদা সময়, শব্দ ও দিন বেছে নিন।</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

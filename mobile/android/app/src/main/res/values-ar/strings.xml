@@ -4463,5 +4463,11 @@
     <string name="wxc_pSteady">مستقر</string>
     <string name="wxc_hourly">توقعات كل ساعة</string>
     <string name="worship_others">أقسام العبادة الأخرى</string>
+    <string name="notify_toggleTitle">تشغيل الإشعارات وإيقافها</string>
+    <string name="notify_timing">وقت الإشعار</string>
+    <string name="notify_permOff">الإشعارات متوقفة</string>
+    <string name="notify_permAllow">سماح</string>
+    <string name="notify_exactShort">يلزم إذن لوصولها في الوقت المحدد</string>
+    <string name="notify_perPrayer_tap">المس اسم الصلاة لاختيار وقت تنبيه وصوت وأيام خاصة بها.</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

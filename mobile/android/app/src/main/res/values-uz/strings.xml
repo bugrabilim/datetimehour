@@ -4463,5 +4463,11 @@
     <string name="wxc_pSteady">Barqaror</string>
     <string name="wxc_hourly">Soatlik prognoz</string>
     <string name="worship_others">Boshqa ibodat boʻlimlari</string>
+    <string name="notify_toggleTitle">Bildirishnomalarni yoqish yoki oʻchirish</string>
+    <string name="notify_timing">Bildirishnoma vaqti</string>
+    <string name="notify_permOff">Bildirishnoma ruxsati oʻchiq</string>
+    <string name="notify_permAllow">Ruxsat berish</string>
+    <string name="notify_exactShort">Oʻz vaqtida kelishi uchun ruxsat kerak</string>
+    <string name="notify_perPrayer_tap">Vaqt nomiga bosib, unga alohida muddat, ovoz va kunlarni tanlang.</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

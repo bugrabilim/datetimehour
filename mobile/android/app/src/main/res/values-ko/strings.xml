@@ -4463,5 +4463,11 @@
     <string name="wxc_pSteady">안정</string>
     <string name="wxc_hourly">시간별 예보</string>
     <string name="worship_others">다른 예배 항목</string>
+    <string name="notify_toggleTitle">알림 켜기/끄기</string>
+    <string name="notify_timing">알림 시간</string>
+    <string name="notify_permOff">알림 권한이 꺼져 있습니다</string>
+    <string name="notify_permAllow">허용</string>
+    <string name="notify_exactShort">정시에 도착하려면 권한이 필요합니다</string>
+    <string name="notify_perPrayer_tap">기도 이름을 누르면 시간, 소리, 요일을 따로 고를 수 있습니다.</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

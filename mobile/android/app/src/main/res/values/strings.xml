@@ -4463,5 +4463,11 @@
     <string name="wxc_pSteady">Steady</string>
     <string name="wxc_hourly">Hourly forecast</string>
     <string name="worship_others">More worship sections</string>
+    <string name="notify_toggleTitle">Turn notifications on or off</string>
+    <string name="notify_timing">Notification time</string>
+    <string name="notify_permOff">Notifications are off</string>
+    <string name="notify_permAllow">Allow</string>
+    <string name="notify_exactShort">Needs permission to arrive right on time</string>
+    <string name="notify_perPrayer_tap">Tap a prayer\'s name to choose its own lead time, sound and days.</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

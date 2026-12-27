@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import SaatCore
 
-/// Vakit bildirimleri ayarı: aç/kapat, hangi vakitler, kaç dakika önce.
+/// Vakit bildirimleri ayarı: vakitler tek tek, bildirim zamanı, ses.
 struct NotificationSettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -16,39 +16,51 @@ struct NotificationSettingsView: View {
     @AppStorage(LiveActivities.prayerKey) private var liveOn = false
     @State private var advanced = false
 
+    @State private var openPrayer: Prayer?
+    /// Tam zamanında bildirim yetkisi iOS'ta yok; yalnız bildirim izni satırı var
+
     var body: some View {
         NavigationStack {
-            // Düzen (sahibin isteği, 15 Kasım 2026: "geniş yer tutuyor, kafa karıştırıyor"): aç/kapat; her vakit tek satır
-            // (dokununca o vaktin ayarı: bildirim al, önceden haber ver, ses, günler); genel süre ve ses; "Gelişmiş"te
-            // vakitte alarm ve kilit ekranı. Eski iki liste ("Hangi vakitler" + "Vakte göre ayarlar") tek listede.
+            // Düzen (27 Aralık 2026, patronun isteği): başlık ve ana anahtar yok; vakitler tek tek açılır (sık liste,
+            // vaktin adına dokununca o vaktin süre, ses, günleri), genel bildirim zamanı ve ses, Dinle küçük düğme,
+            // en altta kapalı "Gelişmiş". Ezan kaydının atfı Hakkında'da. Android'deki NotificationSettingsScreen ile aynı.
             Form {
-                Section {
-                    Toggle(L("notify.enable"), isOn: Binding(get: { enabled }, set: setEnabled))
-                }
                 if denied {
                     Section {
-                        Text(L("notify.denied"))
-                        Button(L("notify.openSettings")) {
-                            if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                        HStack {
+                            Text(L("notify.permOff")).font(.subheadline)
+                            Spacer()
+                            Button(L("notify.permAllow")) { allow() }.fontWeight(.semibold)
                         }
                     }
+                    .listRowBackground(Theme.accent.opacity(0.15))
                 }
-                if enabled {
-                    Section {
-                        ForEach(Prayer.allCases, id: \.self) { prayer in
-                            NavigationLink {
-                                PerPrayerSettings(prayer: prayer, on: selected(prayer))
-                            } label: {
-                                LabeledContent(prayer.localizedName, value: summary(prayer))
+                Section {
+                    ForEach(Prayer.allCases, id: \.self) { prayer in
+                        HStack {
+                            Button { if isOn(prayer) { openPrayer = prayer } } label: {
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text(prayer.localizedName).foregroundStyle(Theme.ink)
+                                    if let s = custom(prayer) { Text(s).font(.caption).foregroundStyle(Theme.muted) }
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .contentShape(Rectangle())
                             }
+                            .buttonStyle(.borderless)
+                            Toggle("", isOn: Binding(get: { isOn(prayer) }, set: { toggle(prayer, $0) }))
+                                .labelsHidden()
+                                .scaleEffect(0.85)
                         }
-                    } header: {
-                        Text(L("notify.prayers"))
-                    } footer: {
-                        Text(L("notify.perPrayer.note"))
+                        .listRowInsets(EdgeInsets(top: 2, leading: 20, bottom: 2, trailing: 16))
                     }
+                } header: {
+                    Text(L("notify.toggleTitle"))
+                } footer: {
+                    if active { Text(L("notify.perPrayer.tap")) }
+                }
+                if active {
                     Section {
-                        Picker(L("notify.lead"), selection: $lead) {
+                        Picker(L("notify.timing"), selection: $lead) {
                             ForEach(PrayerAlerts.Settings.leadChoices, id: \.self) { m in
                                 Text(Self.leadLabel(m)).tag(m)
                             }
@@ -61,20 +73,20 @@ struct NotificationSettingsView: View {
                                 ForEach(AdhanVoice.allCases, id: \.rawValue) { Text($0.label).tag($0.rawValue) }
                             }
                         }
-                        Button {
-                            Task { await NotificationSounds.preview(mode: SoundMode(rawValue: sound) ?? .adhan, lead: lead,
-                                                                     voice: AdhanVoice(rawValue: adhanVoice) ?? .medina) }
-                        } label: {
-                            Label(L("notify.sound.preview"), systemImage: "play.circle")
+                        HStack {
+                            Spacer()
+                            Button {
+                                Task { await NotificationSounds.preview(mode: SoundMode(rawValue: sound) ?? .adhan, lead: lead,
+                                                                         voice: AdhanVoice(rawValue: adhanVoice) ?? .medina) }
+                            } label: {
+                                Label(L("notify.sound.preview"), systemImage: "play.circle.fill").font(.subheadline.weight(.semibold))
+                            }
+                            .buttonStyle(.bordered)
+                            .buttonBorderShape(.capsule)
                         }
                     } footer: {
-                        VStack(alignment: .leading, spacing: 6) {
-                            if sound == SoundMode.adhan.rawValue {
-                                Text((AdhanVoice(rawValue: adhanVoice) ?? .medina).credit).font(.caption2)
-                            }
-                            if sound == SoundMode.voice.rawValue && NotificationSounds.hasOnlyBasicVoice {
-                                Text(L("notify.sound.better"))
-                            }
+                        if sound == SoundMode.voice.rawValue && NotificationSounds.hasOnlyBasicVoice {
+                            Text(L("notify.sound.better"))
                         }
                     }
                 }
@@ -90,8 +102,8 @@ struct NotificationSettingsView: View {
             }
             .themedBackground()
             .tint(Theme.accent)
-            .navigationTitle(L("notify.heading"))
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(item: $openPrayer) { PerPrayerSettings(prayer: $0) }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L("common.done")) { dismiss() }
@@ -112,59 +124,67 @@ struct NotificationSettingsView: View {
         m == 0 ? L("notify.lead.zero") : String(format: L("notify.lead.minutes"), String(m))
     }
 
-    /// Satırdaki özet: kapalıysa "Kapalı", açıksa o vaktin süresi (vakte özel ya da genel)
-    private func summary(_ prayer: Prayer) -> String {
-        guard NotificationPrefs.decode(prayersRaw).contains(prayer) else { return L("perms.status.off") }
-        let own = UserDefaults.standard.object(forKey: NotificationPrefs.perLeadKey(prayer)) as? Int ?? -1
-        return Self.leadLabel(own >= 0 ? own : lead)
+    /// Ana anahtar yok: kapalıysa (kurulumda "Hayır") bütün vakitler kapalı görünür
+    private var active: Bool { enabled && !NotificationPrefs.decode(prayersRaw).isEmpty }
+    private func isOn(_ prayer: Prayer) -> Bool { enabled && NotificationPrefs.decode(prayersRaw).contains(prayer) }
+
+    /// Vakte özel ayar varsa satırın altındaki not ("15 dk önce · Özel"), yoksa nil
+    private func custom(_ prayer: Prayer) -> String? {
+        guard isOn(prayer) else { return nil }
+        let ud = UserDefaults.standard
+        let own = ud.object(forKey: NotificationPrefs.perLeadKey(prayer)) as? Int ?? -1
+        let snd = ud.string(forKey: NotificationPrefs.perSoundKey(prayer)) ?? ""
+        guard own >= 0 || !snd.isEmpty || !NotificationPrefs.daysOf(prayer).isEmpty else { return nil }
+        return Self.leadLabel(own >= 0 ? own : lead) + " · " + L("notify.perPrayer.custom")
     }
 
-    private func selected(_ prayer: Prayer) -> Binding<Bool> {
-        Binding {
-            NotificationPrefs.decode(prayersRaw).contains(prayer)
-        } set: { on in
-            var set = NotificationPrefs.decode(prayersRaw)
-            if on { set.insert(prayer) } else { set.remove(prayer) }
-            prayersRaw = NotificationPrefs.encode(set)
-        }
-    }
-
-    /// Açarken izin istenir (ilk seferde iOS sorar); izin yoksa ayar kapalı kalır ve Ayarlar'a yönlendirilir.
-    private func setEnabled(_ on: Bool) {
+    /// Vakit açılırken izin istenir (ilk seferde iOS sorar). Bildirimler kapalıysa yalnız o vakit seçilir.
+    private func toggle(_ prayer: Prayer, _ on: Bool) {
+        var set = enabled ? NotificationPrefs.decode(prayersRaw) : []
         guard on else {
-            enabled = false
-            Task { await PrayerNotifier.reschedule() }
+            set.remove(prayer)
+            prayersRaw = NotificationPrefs.encode(set)
             return
         }
+        set.insert(prayer)
+        prayersRaw = NotificationPrefs.encode(set)
+        enabled = true
         Task {
             let status = await PrayerNotifier.authorizationStatus()
             var ok = PrayerNotifier.isAllowed(status)
             if status == .notDetermined { ok = await PrayerNotifier.requestAuthorization() }
-            enabled = ok
             denied = !ok
             await PrayerNotifier.reschedule()
         }
     }
 
+    private func allow() {
+        Task {
+            if await PrayerNotifier.authorizationStatus() == .notDetermined {
+                denied = !(await PrayerNotifier.requestAuthorization())
+                await PrayerNotifier.reschedule()
+            } else if let url = URL(string: UIApplication.openSettingsURLString) {
+                openURL(url)
+            }
+        }
+    }
+
     private func refreshDenied() async {
         let status = await PrayerNotifier.authorizationStatus()
-        denied = status == .denied && enabled
+        denied = !PrayerNotifier.isAllowed(status) && active
     }
 }
 
 /// Vakte göre ayar (2. analiz #54): bu vakit için önceden bildirim süresi, ses ve günler; boşsa genel ayar
 private struct PerPrayerSettings: View {
     let prayer: Prayer
-    @Binding var on: Bool
     @State private var lead = -1
     @State private var sound = ""
     @State private var days: Set<Int> = []
 
     var body: some View {
         Form {
-            Toggle(L("notify.enable"), isOn: $on)
-            if on {
-            Picker(L("notify.lead"), selection: $lead) {
+            Picker(L("notify.timing"), selection: $lead) {
                 Text(L("notify.perPrayer.general")).tag(-1)
                 ForEach(PrayerAlerts.Settings.leadChoices, id: \.self) { m in
                     Text(m == 0 ? L("notify.lead.zero") : String(format: L("notify.lead.minutes"), String(m))).tag(m)
@@ -179,8 +199,8 @@ private struct PerPrayerSettings: View {
                     Toggle(L("tools.alarm.dayNames.\(d - 1)"), isOn: dayBinding(d))
                 }
             }
-            }
         }
+        .themedBackground()
         .navigationTitle(prayer.localizedName)
         .onAppear(perform: load)
         .onChange(of: lead) { save() }
