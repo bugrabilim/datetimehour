@@ -21,7 +21,7 @@ yapamıyorsa öbürü de aynı sınırda kalır. Bu listede yalnız kaçınılma
 
 ## Kalan farklar
 Patronun kararıyla kalanlar:
-- Vakitte telefonu sessize alma ve Cuma sessizi yalnız Android'de (iOS izin vermez).
+- Vakitte telefonu sessize alma ve Cuma sessizi 27 Aralık 2026'da Android'den de kalktı (iOS izin vermediği için iki platform eşit).
 - Tam ezan: Android'de bildirim kapansa da sürer; iPhone'da uygulama kapalıyken en çok 30 sn.
 - Hava verisi: iPhone Apple WeatherKit, Android Open-Meteo (simgeler ve düzen aynı; değerler biraz farklı olabilir).
 
