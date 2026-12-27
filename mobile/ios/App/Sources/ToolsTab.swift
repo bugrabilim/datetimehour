@@ -110,6 +110,7 @@ struct StopwatchView: View {
         // Kilit ekranı / Dynamic Island: çalışan kronometre
         .onChange(of: start) { LiveActivities.sync() }
         .navigationTitle(L("tools.hub.cards.stopwatch.name"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -316,6 +317,7 @@ struct TimerView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("tools.timer"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
     }
 }
@@ -419,6 +421,7 @@ struct AlarmsView: View {
         }
         .themedBackground()
         .navigationTitle(L("tools.hub.cards.alarm.name"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {

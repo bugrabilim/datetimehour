@@ -290,8 +290,9 @@ fun AllScreen(onRoute: (String?) -> Unit) {
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
             // Ayarlar sağ üstteki dişliden (25 Aralık 2026 sadeleştirmesi)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f)) { PageTitle(L("tab.all")) }
+            // Başlık yok (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 1); dişli sağ üstte, köşeden içeride
+            Row(Modifier.padding(top = 4.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Spacer(Modifier.weight(1f))
                 IconButton(onClick = { onRoute("settings") }) { Icon(Icons.Filled.Settings, L("settings.title"), tint = Theme.c.text) }
             }
             OutlinedTextField(

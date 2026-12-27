@@ -69,12 +69,12 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
     // Alt çubuktan açılan araçta geri düğmesi yok (çubuktaki bir sekme gibi; 24 Aralık 2026, patronun isteği)
     val fromBar = route != null && route in Features.barTools
     when (route) {
-        "alarm" -> Page(L("tools.hub.cards.alarm.name"), onRoute) { AlarmScreen { onRoute("geo") } }
+        "alarm" -> Page(L("tools.hub.cards.alarm.name"), onRoute, showTitle = false) { AlarmScreen { onRoute("geo") } }
         "geo" -> Page(L("geo.title"), { onRoute("alarm") }) { GeoAlarmsScreen() }
-        "timer" -> Page(L("tools.timer"), onRoute) { TimerScreen() }
-        "stopwatch" -> Page(L("tools.hub.cards.stopwatch.name"), onRoute) { Stopwatch() }
-        "sleep" -> Page(L("sleep.title"), onRoute, back = !fromBar) { SleepScreen() }
-        "planner" -> Page(L("planner.h1"), onRoute) { MeetingPlannerScreen() }
+        "timer" -> Page(L("tools.timer"), onRoute, showTitle = false) { TimerScreen() }
+        "stopwatch" -> Page(L("tools.hub.cards.stopwatch.name"), onRoute, showTitle = false) { Stopwatch() }
+        "sleep" -> Page(L("sleep.title"), onRoute, back = !fromBar, showTitle = false) { SleepScreen() }
+        "planner" -> Page(L("planner.h1"), onRoute, showTitle = false) { MeetingPlannerScreen() }
         "settings" -> Page(L("settings.title"), onRoute) { SettingsScreen(onRoute) }
         "color" -> Page(L("settings.color"), { onRoute("settings") }) { ColorScreen() }
         "appearance" -> Page(L("look.title"), { onRoute("settings") }) { AppearanceScreen { onRoute(it) } }
@@ -115,22 +115,22 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         "kaaba" -> KaabaScreen { onRoute(null) }
         "guide" -> PrayerGuideScreen({ onRoute(null) }) { onRoute("duas") }
         "leaf" -> CalendarLeafScreen { onRoute(null) }
-        "moon" -> Page(L("moon.calendarLink"), onRoute) { MoonScreen() }
-        "sky" -> Page(L("sky.h1"), onRoute) { SkyScreen() }
-        "sunpath" -> Page(L("sunpath.title"), onRoute) { SunPathScreen() }
+        "moon" -> Page(L("moon.calendarLink"), onRoute, showTitle = false) { MoonScreen() }
+        "sky" -> Page(L("sky.h1"), onRoute, showTitle = false) { SkyScreen() }
+        "sunpath" -> Page(L("sunpath.title"), onRoute, showTitle = false) { SunPathScreen() }
         // Fotoğraf ışığı (9 Kasım 2026): altın/mavi saat, gün doğumu ve batımı tahmini
-        "photo" -> Page(L("photoApp.title"), onRoute) { PhotoLightScreen() }
+        "photo" -> Page(L("photoApp.title"), onRoute, showTitle = false) { PhotoLightScreen() }
         // Satranç saati (sitedeki araçlardan uygulamada kalan tek araç; 25 Aralık 2026)
-        "chess" -> Page(L("chess.h1"), onRoute) { ChessClockScreen() }
+        "chess" -> Page(L("chess.h1"), onRoute, showTitle = false) { ChessClockScreen() }
         else -> if (route?.startsWith("quran:") == true) QuranScreen(route.removePrefix("quran:").toIntOrNull()) { onRoute(null) }
             else AllScreen(onRoute)
     }
 }
 
 @Composable
-private fun Page(title: String, onRoute: (String?) -> Unit, back: Boolean = true, content: @Composable () -> Unit) {
+private fun Page(title: String, onRoute: (String?) -> Unit, back: Boolean = true, showTitle: Boolean = true, content: @Composable () -> Unit) {
     Column(Modifier.fillMaxSize()) {
-        SubBar(title, onBack = if (back) ({ onRoute(null) }) else null)
+        SubBar(title, onBack = if (back) ({ onRoute(null) }) else null, showTitle = showTitle)
         Box(Modifier.weight(1f)) { content() }
     }
 }

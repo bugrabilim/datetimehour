@@ -127,6 +127,7 @@ struct MoonView: View {
         .themedBackground()
         .tint(Theme.accent)
         .navigationTitle(L("moon.calendarLink"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
     }
 }

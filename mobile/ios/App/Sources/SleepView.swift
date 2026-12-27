@@ -197,6 +197,7 @@ struct SleepView: View {
         }
         .themedBackground()
         .navigationTitle(L("sleep.title"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
         .onChange(of: [on, bedtimeNotify]) { reschedule() }
         .onChange(of: [wake, duration, remind]) { reschedule() }

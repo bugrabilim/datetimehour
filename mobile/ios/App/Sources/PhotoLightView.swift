@@ -193,6 +193,7 @@ struct PhotoLightView: View {
         }
         .themedBackground()
         .navigationTitle(L("photoApp.title"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
         .task(id: "\(place.key)-\(attempt)") { await load(place) }
         .onAppear {

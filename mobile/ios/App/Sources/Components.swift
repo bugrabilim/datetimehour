@@ -314,3 +314,12 @@ struct MoreButton: View {
         .buttonStyle(.plain)
     }
 }
+
+extension View {
+    /// Araç sayfasında başlık yok, yalnız geri düğmesi (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 1);
+    /// ad geri düğmesi ve ekran okuyucu için durur
+    func hiddenPageTitle() -> some View {
+        self.navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1).accessibilityHidden(true) } }
+    }
+}

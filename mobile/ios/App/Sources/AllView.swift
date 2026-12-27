@@ -179,8 +179,10 @@ struct AllView: View {
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: L("all.search"))
         .themedBackground()
         .navigationTitle(L("tab.all"))
-        .navigationBarTitleDisplayMode(.large)
+        // Başlık yok (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 1); geri düğmesi için ad durur
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1).accessibilityHidden(true) }
             // Ayarlar başlığın yanındaki dişlide (25 Aralık 2026)
             ToolbarItem(placement: .topBarTrailing) {
                 Button { router.toolsPath.append(.settings) } label: { Image(systemName: "gearshape") }
