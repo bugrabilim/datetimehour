@@ -2,6 +2,9 @@ package tr.bumba.time
 
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.ui.draw.clip
@@ -155,7 +158,7 @@ fun Row2(title: String, value: String, modifier: Modifier = Modifier, bold: Bool
  * 2. analiz #98). Zemin saydam: atmosfer temasında renk geçişi bozulmaz.
  */
 @Composable
-fun SubBar(title: String, onBack: (() -> Unit)? = null, actions: @Composable () -> Unit = {}) {
+fun SubBar(title: String, onBack: (() -> Unit)? = null, showTitle: Boolean = true, actions: @Composable () -> Unit = {}) {
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
             if (onBack != null) IconButton(onClick = onBack) {
@@ -164,7 +167,9 @@ fun SubBar(title: String, onBack: (() -> Unit)? = null, actions: @Composable () 
             Spacer(Modifier.weight(1f))
             actions()
         }
-        PageTitle(title, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 6.dp))
+        // Başlıksız sayfa (docs/tasarim-ilkeleri-2026-12.md madde 1): ad yalnız ekran okuyucuya
+        if (showTitle) PageTitle(title, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 6.dp))
+        else Box(Modifier.semantics { heading(); contentDescription = title })
     }
 }
 

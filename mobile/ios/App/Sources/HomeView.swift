@@ -18,7 +18,7 @@ struct ClockTab: View {
     /// Dönen dünyanın yüksekliği: varsayılan düzende sayfa ekrana tam otursun diye kalan boşluğu doldurur
     @State private var globeHeight: CGFloat = 260
     /// Alttaki düğme satırının yüksekliği (2. analiz #202)
-    static let actionBar: CGFloat = 52
+    static let actionBar: CGFloat = 64
     /// Hava zemini açıkken Apple Hava Durumu işaretinin satırı (saatin üstüne binmesin diye akışta; 4 Kasım 2026)
     static let markRow: CGFloat = 34
 
@@ -66,16 +66,20 @@ struct ClockTab: View {
                     AppleWeatherMark(compact: true, onDark: true)
                         .frame(height: Self.markRow)
                 }
-                HStack(spacing: 28) {
-                    Button {
+                // En altta iki düğme: Tam ekran ve Daha fazla (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 5)
+                HStack(spacing: 10) {
+                    PageButton(title: L("clock.fullscreen"), icon: "arrow.up.left.and.arrow.down.right") {
                         fullscreen = true
                         BadgeStore.shared.hit(.tamEkran)
-                    } label: {
-                        Label(L("clock.fullscreen"), systemImage: "arrow.up.left.and.arrow.down.right")
                     }
+                    MoreButton(items: [
+                        (L("look.title"), { Router.shared.sheet = .appearance }),
+                        (L("dial.title"), { Router.shared.sheet = .dials }),
+                        (L("home.editScreen"), { Router.shared.sheet = .homeItems }),
+                        (L("widgets.gallery"), { Router.shared.sheet = .widgets }),
+                    ])
                 }
-                .font(.headline)
-                .foregroundStyle(weatherBg ? Color.white : Theme.accent)
+                .padding(.horizontal, 16)
                 .shadow(color: .black.opacity(weatherBg ? 0.35 : 0), radius: 3, y: 1)
                 .frame(height: Self.actionBar)
                 .frame(maxWidth: .infinity)

@@ -150,12 +150,17 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
             }
         }
         if (onScene) WeatherAttribution(Modifier.fillMaxWidth().height(markRow).wrapContentHeight())
-        Row(Modifier.fillMaxWidth().height(actionBar), horizontalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onFullscreen) {
-                Icon(Icons.Filled.Fullscreen, null, tint = ctrl)
-                Text(" " + L("clock.fullscreen"), color = ctrl, fontWeight = FontWeight.SemiBold)
-            }
+        // En altta iki düğme: Tam ekran ve Daha fazla (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 5;
+        // Vakitler'deki gibi). Daha fazla: saat görünümü, kadranlar, saat ekranını düzenle, widget'lar
+        Row(Modifier.fillMaxWidth().height(actionBar + 8.dp).padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            PageButton(L("clock.fullscreen"), Modifier.weight(1f), Icons.Filled.Fullscreen, onClick = onFullscreen)
+            MoreButton(listOf(
+                L("look.title") to { onSettings("appearance") },
+                L("dial.title") to { onSettings("dials") },
+                L("home.editScreen") to { onSettings("homeItems") },
+                L("widgets.gallery") to { onSettings("widgets") },
+            ), Modifier.weight(1f))
         }
         }
     }

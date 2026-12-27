@@ -265,3 +265,52 @@ struct MoreLinkRow: View {
         .buttonStyle(.plain)
     }
 }
+
+
+// MARK: - Sayfanın altındaki düğmeler (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 5)
+
+/// Çerçeveli, yarım genişlikte düğme (Vakitler'deki gibi; 52 pt)
+struct PageButton: View {
+    let title: String
+    var icon: String? = nil
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) { PageButtonLabel(title: title, icon: icon) }
+            .buttonStyle(.plain)
+    }
+}
+
+struct PageButtonLabel: View {
+    let title: String
+    var icon: String? = nil
+    @Environment(\.onScene) private var onScene
+
+    var body: some View {
+        let tint = onScene ? Color.white : Theme.accent
+        HStack(spacing: 8) {
+            if let icon { Image(systemName: icon) }
+            Text(title).font(.system(size: 16, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+        }
+        .foregroundStyle(tint)
+        .frame(maxWidth: .infinity, minHeight: 52)
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(tint, lineWidth: 1))
+        .contentShape(Rectangle())
+    }
+}
+
+/// "Daha fazla" düğmesi: dokununca seçenek listesi
+struct MoreButton: View {
+    let items: [(String, () -> Void)]
+
+    var body: some View {
+        Menu {
+            ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                Button(item.0, action: item.1)
+            }
+        } label: {
+            PageButtonLabel(title: L("common.more"), icon: "square.grid.2x2.fill")
+        }
+        .buttonStyle(.plain)
+    }
+}

@@ -263,12 +263,18 @@ struct BarPreview: View {
 /// Saat ekranındaki dişliden açılan sayfa (alt bar ve Araçlar'dan bağımsız)
 enum SettingsSheet: String, Identifiable {
     case settings, features
+    // Saat ekranının "Daha fazla" düğmesi (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md)
+    case appearance, dials, homeItems, widgets
     var id: String { rawValue }
 
     @MainActor @ViewBuilder var view: some View {
         switch self {
         case .settings: SettingsView()
         case .features: FeaturesView()
+        case .appearance: AppearanceView()
+        case .dials: DialGalleryView()
+        case .homeItems: HomeItemsView()
+        case .widgets: WidgetGalleryView()
         }
     }
 }
