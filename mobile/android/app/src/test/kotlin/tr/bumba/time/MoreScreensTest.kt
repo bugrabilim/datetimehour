@@ -492,6 +492,7 @@ class MoreScreensTest {
         shot("tr-hadis") { HadithScreen {} }
         shot("en-hadis-koyu", "en", dark = true) { HadithScreen {} }
         shot("tr-namaz-rehberi") { PrayerGuideScreen({}) {} }
+        shot("tr-namaz-rehberi-tam", "tr-h4200dp") { PrayerGuideScreen({}) {} }
         // Resimli rehber (2. analiz #68): bütün duruşlar, erkek ve kadın
         shot("tr-namaz-rehberi-cizimler") {
             androidx.compose.foundation.layout.Column(Modifier.padding(8.dp)) {
