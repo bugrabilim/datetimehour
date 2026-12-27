@@ -363,10 +363,10 @@ enum FeatureNotifier {
         }
     }
 
-    static func prayedID(_ day: CalendarDay, _ k: Int) -> String { "\(featurePrefix)prayed-\(day.iso)-\(k)" }
+    nonisolated static func prayedID(_ day: CalendarDay, _ k: Int) -> String { "feat-prayed-\(day.iso)-\(k)" }
 
     /// Takip'te işaretlenen vaktin "Kıldınız mı?" bildirimi silinir (bekleyen ve gelmiş olan)
-    static func cancelPrayed(_ day: CalendarDay, mask: Int) {
+    nonisolated static func cancelPrayed(_ day: CalendarDay, mask: Int) {
         let ids = (0..<5).filter { mask & (1 << $0) != 0 }.map { prayedID(day, $0) }
         guard !ids.isEmpty else { return }
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ids)
