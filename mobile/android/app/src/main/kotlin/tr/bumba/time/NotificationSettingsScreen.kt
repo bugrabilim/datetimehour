@@ -20,8 +20,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.PlayCircle
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material3.Icon
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
@@ -122,7 +120,7 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
     ) {
         // Başlık yok, geri tuşu sistemden (27 Aralık 2026, patronun isteği). Düzen: izin satırı (yalnız izin yoksa),
         // vakitler (sık satırlar, vaktin adına dokununca o vaktin süre, ses, günleri), genel bildirim zamanı ve ses,
-        // en altta kapalı "Gelişmiş". iOS'taki NotificationSettingsView ile aynı.
+        // en altta kilit ekranında sıradaki vakit ve (Android) sessize alma. iOS'taki NotificationSettingsView ile aynı.
         if (denied) PermLine(L("notify.permOff"), L("notify.permAllow")) {
             if (Build.VERSION.SDK_INT >= 33 && !PrayerNotifier.notificationsAllowed(context) && pending == null) {
                 permission.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -165,29 +163,20 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
                 }
             }
         }
-        var advanced by remember { mutableStateOf(false) }
+        // "Gelişmiş" yok, hepsi açık (27 Aralık 2026, patronun isteği); "Vakitte alarm" kalktı
         AppCard {
-            Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).clickable { advanced = !advanced }, verticalAlignment = Alignment.CenterVertically) {
-                Text(L("alarm.advanced"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-                Icon(if (advanced) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, tint = Theme.c.muted)
-            }
-            if (advanced) {
-                // Bildirim alanında ve kilit ekranında sıradaki vakit (iOS'taki Live Activity karşılığı)
-                var liveOn by remember { mutableStateOf(Prefs.store.getBoolean(LiveNotifications.PRAYER_KEY, false)) }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(L("live.prayer.toggle"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
-                    SoftSwitch(liveOn, { on ->
-                        liveOn = on
-                        Prefs.store.edit().putBoolean(LiveNotifications.PRAYER_KEY, on).apply()
-                        LiveNotifications.sync(context)
-                    }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-                }
+            // Bildirim alanında ve kilit ekranında sıradaki vakit (iOS'taki Live Activity karşılığı)
+            var liveOn by remember { mutableStateOf(Prefs.store.getBoolean(LiveNotifications.PRAYER_KEY, false)) }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(L("live.prayer.toggle"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
+                SoftSwitch(liveOn, { on ->
+                    liveOn = on
+                    Prefs.store.edit().putBoolean(LiveNotifications.PRAYER_KEY, on).apply()
+                    LiveNotifications.sync(context)
+                }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
             }
         }
-        if (advanced) {
-            PrayerAlarmCard()
-            PrayerSilentCard()
-        }
+        PrayerSilentCard()
     }
     }
 }

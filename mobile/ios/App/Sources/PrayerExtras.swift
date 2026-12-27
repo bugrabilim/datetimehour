@@ -328,61 +328,22 @@ struct SunMoonArc: View {
     }
 }
 
-// MARK: - Vakitte alarm (iOS 26+ AlarmKit)
+// MARK: - Vakitte alarm (27 Aralık 2026'da kalktı; önceki sürümden kalan alarmlar silinir)
 
 enum PrayerAlarms {
     static let key = "prayer.alarm"
     private static let idsKey = "prayer.alarm.ids"
-    static let days = 3
 
-    static var selected: Set<Prayer> {
-        Set((UserDefaults.standard.string(forKey: key) ?? "").split(separator: ",").compactMap { Prayer(rawValue: String($0)) })
-    }
-    static func setSelected(_ s: Set<Prayer>) {
-        UserDefaults.standard.set(Prayer.allCases.filter(s.contains).map(\.rawValue).joined(separator: ","), forKey: key)
-    }
-    static var supported: Bool { if #available(iOS 26.0, *) { return true } else { return false } }
-
-    /// Önümüzdeki 3 günün seçili vakitleri (geçmiş olanlar hariç)
-    static func plan(now: Date = Date()) -> [(Prayer, Date)] {
-        let sel = selected
-        guard !sel.isEmpty else { return [] }
-        let schedule = AppPlace.stored().schedule
-        return (0..<days).flatMap { d in
-            schedule.entries(on: now.addingTimeInterval(Double(d) * 86400)).filter { sel.contains($0.prayer) && $0.at > now }.map { ($0.prayer, $0.at) }
-        }
-    }
-
-    /// Kurulu vakit alarmlarını siler, seçime göre yeniden kurar (açılış, arka plan yenilemesi, ayar değişimi)
     @MainActor static func sync() async {
+        let ud = UserDefaults.standard
+        guard ud.object(forKey: idsKey) != nil || ud.object(forKey: key) != nil else { return }
         #if canImport(AlarmKit)
         if #available(iOS 26.0, *) {
-            for id in (UserDefaults.standard.stringArray(forKey: idsKey) ?? []).compactMap(UUID.init(uuidString:)) { KitAlarms.cancel(id: id) }
-            var ids: [String] = []
-            for (prayer, at) in plan() {
-                let id = UUID()
-                if await KitAlarms.schedule(id: id, at: at, title: T("prayer.alarm.title", prayer.localizedName)) { ids.append(id.uuidString) }
-            }
-            UserDefaults.standard.set(ids, forKey: idsKey)
+            for id in (ud.stringArray(forKey: idsKey) ?? []).compactMap(UUID.init(uuidString:)) { KitAlarms.cancel(id: id) }
         }
         #endif
-    }
-}
-
-/// Vakitte alarm satırları (bildirim ayarının "Gelişmiş" bölümünde; başlık ve not orada)
-struct PrayerAlarmRows: View {
-    @State private var sel = PrayerAlarms.selected
-    var body: some View {
-        if PrayerAlarms.supported {
-            Text(L("prayer.alarm.heading")).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.muted)
-            ForEach(Prayer.allCases, id: \.self) { p in
-                Toggle(p.localizedName, isOn: Binding(get: { sel.contains(p) }, set: { on in
-                    if on { sel.insert(p) } else { sel.remove(p) }
-                    PrayerAlarms.setSelected(sel)
-                    Task { await PrayerAlarms.sync() }
-                }))
-            }
-        }
+        ud.removeObject(forKey: idsKey)
+        ud.removeObject(forKey: key)
     }
 }
 

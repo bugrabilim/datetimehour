@@ -14,7 +14,6 @@ struct NotificationSettingsView: View {
     @State private var denied = false
     /// Kilit ekranında / Dynamic Island'da sıradaki vakit (Live Activity; 2. analiz #199 ile Vakitler'den buraya)
     @AppStorage(LiveActivities.prayerKey) private var liveOn = false
-    @State private var advanced = false
 
     @State private var openPrayer: Prayer?
     /// Tam zamanında bildirim yetkisi iOS'ta yok; yalnız bildirim izni satırı var
@@ -23,7 +22,7 @@ struct NotificationSettingsView: View {
         NavigationStack {
             // Düzen (27 Aralık 2026, patronun isteği): başlık ve ana anahtar yok; vakitler tek tek açılır (sık liste,
             // vaktin adına dokununca o vaktin süre, ses, günleri), genel bildirim zamanı ve ses, Dinle küçük düğme,
-            // en altta kapalı "Gelişmiş". Ezan kaydının atfı Hakkında'da. Android'deki NotificationSettingsScreen ile aynı.
+            // en altta kilit ekranında sıradaki vakit. Ezan kaydının atfı Hakkında'da. Android'deki NotificationSettingsScreen ile aynı.
             Form {
                 if denied {
                     Section {
@@ -90,14 +89,10 @@ struct NotificationSettingsView: View {
                         }
                     }
                 }
+                // "Gelişmiş" yok, hepsi açık; "Vakitte alarm" kalktı (27 Aralık 2026, patronun isteği)
                 Section {
-                    DisclosureGroup(L("alarm.advanced"), isExpanded: $advanced) {
-                        Toggle(isOn: $liveOn) { Text(L("live.prayer.toggle")) }
-                            .onChange(of: liveOn) { LiveActivities.sync() }
-                        PrayerAlarmRows()
-                    }
-                } footer: {
-                    if advanced { Text(L(PrayerAlarms.supported ? "prayer.alarm.note" : "prayer.alarm.unsupported")) }
+                    Toggle(isOn: $liveOn) { Text(L("live.prayer.toggle")) }
+                        .onChange(of: liveOn) { LiveActivities.sync() }
                 }
             }
             .themedBackground()

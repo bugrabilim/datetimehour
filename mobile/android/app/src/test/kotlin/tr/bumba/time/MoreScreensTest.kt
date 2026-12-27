@@ -454,10 +454,10 @@ class MoreScreensTest {
     }
     @Test fun prayerExtras() {
         Prefs.store.edit().putString(PrayerMethod.METHOD, "mwl").putBoolean(PrayerMethod.HANAFI, true)
-            .putInt(PrayerSilent.MINUTES, 30).putString(PrayerAlarms.KEY, "fajr,maghrib").commit()
+            .putInt(PrayerSilent.MINUTES, 30).commit()
         shot("tr-hesap-yontemi") { PrayerMethodScreen {} }
-        shot("tr-vakit-alarmi") { NotificationSettingsScreen {} }
-        Prefs.store.edit().remove(PrayerMethod.METHOD).remove(PrayerMethod.HANAFI).remove(PrayerSilent.MINUTES).remove(PrayerAlarms.KEY).commit()
+        shot("tr-vakit-bildirimleri") { NotificationSettingsScreen {} }
+        Prefs.store.edit().remove(PrayerMethod.METHOD).remove(PrayerMethod.HANAFI).remove(PrayerSilent.MINUTES).commit()
         shot("tr-vakitler-yay") { PrayerScreen() }
     }
     @Test fun content() {

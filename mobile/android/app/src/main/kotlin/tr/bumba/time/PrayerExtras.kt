@@ -320,27 +320,18 @@ fun SunMoonArc(now: Instant, place: AppPlace) {
     }
 }
 
-// Vakitte alarm: seçili her vaktin sıradaki anı için AlarmManager.setAlarmClock (alarm sesiyle, sessizde de çalar)
+// Vakitte alarm 27 Aralık 2026'da kalktı (patronun isteği): önceki sürümden kalan vakit alarmları silinir
 
 object PrayerAlarms {
     const val KEY = "prayer.alarm"
     const val KIND = "prayer"
     private const val PREFIX = "prayer-alarm-"
 
-    var selected: Set<Prayer>
-        get() = (Prefs.store.getString(KEY, "") ?: "").split(",").mapNotNull { k -> Prayer.entries.firstOrNull { it.key == k } }.toSet()
-        set(v) = Prefs.store.edit().putString(KEY, Prayer.entries.filter { it in v }.joinToString(",") { it.key }).apply()
-
+    @Suppress("UNUSED_PARAMETER")
     fun sync(c: Context, now: Instant = Instant.now()) {
+        if (!Prefs.store.contains(KEY)) return
         for (p in Prayer.entries) AlarmScheduler.cancel(c, PREFIX + p.key)
-        val sel = selected
-        if (sel.isEmpty()) return
-        val place = AppPlace.current()
-        val today = place.today(now)
-        for (p in sel) {
-            val at = (0..2L).flatMap { place.entries(today.plusDays(it)) }.firstOrNull { it.prayer == p && it.at.isAfter(now) }?.at ?: continue
-            AlarmScheduler.schedule(c, PREFIX + p.key, at.toEpochMilli(), T("prayer.alarm.title", p.title), KIND)
-        }
+        Prefs.store.edit().remove(KEY).apply()
     }
 }
 
@@ -448,24 +439,6 @@ object PrayerSilent {
 
 class PrayerSilentReceiver : BroadcastReceiver() {
     override fun onReceive(c: Context, intent: Intent) = PrayerSilent.handle(c, intent.action)
-}
-
-@Composable
-fun PrayerAlarmCard() {
-    val context = LocalContext.current
-    var sel by remember { mutableStateOf(PrayerAlarms.selected) }
-    AppCard {
-        SectionTitle(L("prayer.alarm.heading"))
-        for (p in Prayer.entries) Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(p.title, Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-            SoftSwitch(p in sel, { on ->
-                sel = if (on) sel + p else sel - p
-                PrayerAlarms.selected = sel
-                PrayerAlarms.sync(context)
-            }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-        }
-        Text(L("prayer.alarm.note"), color = Theme.c.muted, fontSize = 12.sp)
-    }
 }
 
 @Composable
