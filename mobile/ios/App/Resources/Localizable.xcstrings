@@ -615541,6 +615541,3294 @@
           }
         }
       }
+    },
+    "inherit.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miras hesaplama"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inheritance calculator"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erbrechner"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miras hesablama"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حاسبة المواريث"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalkulator waris"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وراثت کا حساب"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محاسبه ارث"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calcul de l'héritage"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Расчёт наследства"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相続計算"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상속 계산"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遗产计算"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalkulador ng mana"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำนวณมรดก"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculadora de herencia"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculadora de herança"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विरासत का हिसाब"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "উত্তরাধিকার হিসাব"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalkulator faraid"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meros hisoblash"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мұра есептеу"
+          }
+        }
+      }
+    },
+    "inherit.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasik farz paylarla yaklaşık hesaptır. Borçlar, vasiyet ve cenaze giderleri önce düşülür. Resmî hesap için müftülüğe danışın."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An estimate using the classical fixed shares. Debts, bequests and funeral costs come out first. Ask a qualified scholar for an official ruling."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Schätzung nach den klassischen festen Anteilen. Schulden, Vermächtnisse und Bestattungskosten werden zuerst abgezogen. Für eine verbindliche Auskunft fragen Sie einen Gelehrten."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klassik fərz paylarla təxmini hesabdır. Borclar, vəsiyyət və dəfn xərcləri əvvəlcə çıxılır. Rəsmi hesab üçün müftiliyə müraciət edin."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حساب تقريبي وفق الفروض المقدرة. تُخرج الديون والوصية وتكاليف التجهيز أولًا. للفتوى الرسمية راجع أهل العلم."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perkiraan dengan bagian tetap klasik. Utang, wasiat dan biaya pemakaman dikeluarkan lebih dulu. Untuk ketetapan resmi, tanyakan kepada ulama."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کلاسیکی مقررہ حصوں کے مطابق اندازہ ہے۔ قرض، وصیت اور تجہیز و تکفین کے اخراجات پہلے نکالے جاتے ہیں۔ باضابطہ فیصلے کے لیے کسی عالم سے رجوع کریں۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برآوردی بر پایه سهم‌های ثابت کلاسیک است. بدهی، وصیت و هزینه کفن و دفن ابتدا کسر می‌شود. برای حکم رسمی از عالم دینی بپرسید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimation selon les parts fixes classiques. Les dettes, legs et frais funéraires sont déduits d'abord. Pour un avis officiel, consultez un savant."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приблизительный расчёт по классическим установленным долям. Сначала вычитаются долги, завещание и расходы на похороны. За официальным решением обратитесь к знающему человеку."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "古典的な定率相続分による概算です。借金、遺言、葬儀費用は先に差し引きます。正式な判断は学者に相談してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고전적 정해진 몫에 따른 대략적 계산입니다. 빚, 유증, 장례비는 먼저 공제합니다. 공식 판단은 학자에게 문의하세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按传统固定份额的估算。债务、遗嘱和丧葬费用先扣除。如需正式裁决，请咨询学者。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tantiya batay sa klasikong takdang bahagi. Inuuna ang utang, habilin at gastos sa libing. Para sa opisyal na pasya, magtanong sa isang iskolar."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เป็นการคำนวณโดยประมาณตามส่วนแบ่งกำหนดแบบดั้งเดิม หักหนี้ พินัยกรรม และค่าจัดการศพก่อน หากต้องการคำวินิจฉัยอย่างเป็นทางการ โปรดปรึกษาผู้รู้"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una estimación con las cuotas fijas clásicas. Primero se restan deudas, legados y gastos del funeral. Para un dictamen oficial, consulte a un sabio."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma estimativa com as quotas fixas clássicas. Primeiro descontam-se dívidas, legados e despesas do funeral. Para um parecer oficial, consulte um sábio."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पारंपरिक तय हिस्सों के अनुसार अनुमान है। क़र्ज़, वसीयत और कफ़न-दफ़न का ख़र्च पहले निकाला जाता है। आधिकारिक फ़ैसले के लिए किसी आलिम से पूछें।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "প্রচলিত নির্ধারিত অংশ অনুযায়ী আনুমানিক হিসাব। ঋণ, ওসিয়ত ও দাফনের খরচ আগে বাদ যায়। আনুষ্ঠানিক সিদ্ধান্তের জন্য আলেমের সঙ্গে পরামর্শ করুন।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anggaran mengikut bahagian tetap klasik. Hutang, wasiat dan kos pengebumian ditolak dahulu. Untuk keputusan rasmi, rujuk mahkamah syariah atau ulama."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klassik belgilangan ulushlar bo'yicha taxminiy hisob. Qarzlar, vasiyat va dafn xarajatlari avval chiqariladi. Rasmiy hukm uchun ulamoga murojaat qiling."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Классикалық белгіленген үлестер бойынша шамамен есеп. Қарыздар, өсиет және жерлеу шығындары алдымен шегеріледі. Ресми үкім үшін ғалымға жүгініңіз."
+          }
+        }
+      }
+    },
+    "inherit.estate": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaşılacak miras (isteğe bağlı)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estate to divide (optional)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu verteilender Nachlass (optional)"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölünəcək miras (istəyə bağlı)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التركة المقسومة (اختياري)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harta yang dibagi (opsional)"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقسیم ہونے والا ترکہ (اختیاری)"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ماترک قابل تقسیم (اختیاری)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Succession à partager (facultatif)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Делимое наследство (необязательно)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分ける遺産（任意）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나눌 유산 (선택)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待分遗产（可选）"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manang hahatiin (opsiyonal)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มรดกที่จะแบ่ง (ไม่บังคับ)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herencia a repartir (opcional)"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herança a dividir (opcional)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बाँटी जाने वाली विरासत (वैकल्पिक)"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বণ্টনযোগ্য সম্পত্তি (ঐচ্ছিক)"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harta pusaka dibahagi (pilihan)"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bo'linadigan meros (ixtiyoriy)"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бөлінетін мұра (міндетті емес)"
+          }
+        }
+      }
+    },
+    "inherit.deceased": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vefat eden ve mirasçılar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The deceased and the heirs"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verstorbene Person und Erben"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vəfat edən və varislər"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتوفى والورثة"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almarhum dan ahli waris"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "میت اور ورثاء"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوفی و وارثان"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le défunt et les héritiers"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Умерший и наследники"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "故人と相続人"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고인과 상속인"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "亡者与继承人"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ang yumao at mga tagapagmana"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ผู้เสียชีวิตและทายาท"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La persona fallecida y los herederos"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A pessoa falecida e os herdeiros"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मरहूम और वारिस"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মৃত ব্যক্তি ও উত্তরাধিকারী"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si mati dan waris"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vafot etgan va merosxo'rlar"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Қайтыс болған адам және мұрагерлер"
+          }
+        }
+      }
+    },
+    "inherit.male": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erkek"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Man"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mann"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kişi"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رجل"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laki-laki"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرد"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرد"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homme"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мужчина"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "男性"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "남성"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "男性"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lalaki"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ชาย"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hombre"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homem"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पुरुष"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "পুরুষ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lelaki"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erkak"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ер"
+          }
+        }
+      }
+    },
+    "inherit.female": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadın"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Woman"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frau"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qadın"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "امرأة"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perempuan"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عورت"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زن"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Femme"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Женщина"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "女性"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여성"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "女性"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Babae"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หญิง"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mujer"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulher"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "महिला"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "নারী"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perempuan"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayol"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Әйел"
+          }
+        }
+      }
+    },
+    "inherit.h.husband": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kocası"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Husband"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ehemann"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Əri"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الزوج"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suami"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شوہر"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شوهر"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mari"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Муж"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夫"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "남편"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "丈夫"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asawang lalaki"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สามี"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esposo"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marido"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शौहर"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "স্বামী"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suami"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eri"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Күйеуі"
+          }
+        }
+      }
+    },
+    "inherit.h.wives": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşleri"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wives"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ehefrauen"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arvadları"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الزوجات"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Istri"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بیویاں"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "همسران"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Épouses"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жёны"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "妻"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아내"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "妻子"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mga asawang babae"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภรรยา"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esposas"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esposas"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बीवियाँ"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "স্ত্রী"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isteri"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xotinlari"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Әйелдері"
+          }
+        }
+      }
+    },
+    "inherit.h.sons": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oğulları"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sons"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Söhne"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oğulları"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأبناء"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anak laki-laki"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بیٹے"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پسران"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fils"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сыновья"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "息子"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아들"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儿子"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mga anak na lalaki"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บุตรชาย"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hijos"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filhos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बेटे"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "পুত্র"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anak lelaki"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O'g'illari"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ұлдары"
+          }
+        }
+      }
+    },
+    "inherit.h.daughters": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kızları"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daughters"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Töchter"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qızları"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البنات"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anak perempuan"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بیٹیاں"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دختران"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filles"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дочери"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "娘"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "딸"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "女儿"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mga anak na babae"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บุตรสาว"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hijas"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filhas"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बेटियाँ"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কন্যা"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anak perempuan"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qizlari"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Қыздары"
+          }
+        }
+      }
+    },
+    "inherit.h.father": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Babası"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Father"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vater"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atası"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأب"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayah"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "والد"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پدر"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Père"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отец"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "父"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아버지"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "父亲"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ama"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บิดา"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Padre"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pai"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वालिद"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "পিতা"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bapa"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otasi"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Әкесі"
+          }
+        }
+      }
+    },
+    "inherit.h.mother": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annesi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mother"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mutter"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anası"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأم"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ibu"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "والدہ"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مادر"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mère"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мать"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "母"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "어머니"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "母亲"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ina"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มารดา"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Madre"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mãe"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वालिदा"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মাতা"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ibu"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onasi"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Анасы"
+          }
+        }
+      }
+    },
+    "inherit.h.brothers": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öz erkek kardeşleri"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full brothers"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leibliche Brüder"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğma qardaşları"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإخوة الأشقاء"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saudara laki-laki kandung"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سگے بھائی"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برادران تنی"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frères germains"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Родные братья"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同父母の兄弟"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "친형제"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同父母兄弟"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buong kapatid na lalaki"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พี่น้องชายร่วมบิดามารดา"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hermanos de padre y madre"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Irmãos germanos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सगे भाई"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপন ভাই"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saudara lelaki seibu sebapa"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tug'ishgan aka-ukalari"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Туған ағалары мен інілері"
+          }
+        }
+      }
+    },
+    "inherit.h.sisters": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öz kız kardeşleri"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full sisters"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leibliche Schwestern"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğma bacıları"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأخوات الشقيقات"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saudara perempuan kandung"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سگی بہنیں"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خواهران تنی"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sœurs germaines"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Родные сёстры"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同父母の姉妹"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "친자매"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同父母姐妹"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buong kapatid na babae"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พี่น้องหญิงร่วมบิดามารดา"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hermanas de padre y madre"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Irmãs germanas"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सगी बहनें"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপন বোন"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saudara perempuan seibu sebapa"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tug'ishgan opa-singillari"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Туған апалары мен сіңлілері"
+          }
+        }
+      }
+    },
+    "inherit.h.rest": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listede olmayan yakınlara kalan"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left for relatives not listed"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbleibt für nicht aufgeführte Verwandte"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siyahıda olmayan yaxınlara qalan"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الباقي لأقارب غير مذكورين"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sisa untuk kerabat yang tidak tercantum"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "باقی، فہرست سے باہر رشتہ داروں کے لیے"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "باقی‌مانده برای خویشاوندان دیگر"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reste pour des proches non listés"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Остаток для родственников вне списка"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一覧にない親族への残り"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목록에 없는 친족 몫"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "留给未列出亲属的部分"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Natitira para sa kamag-anak na wala sa listahan"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ส่วนที่เหลือสำหรับญาติที่ไม่ได้ระบุ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resto para parientes no incluidos"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resto para parentes não incluídos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बाक़ी, सूची से बाहर रिश्तेदारों के लिए"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "তালিকার বাইরের আত্মীয়দের জন্য অবশিষ্ট"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baki untuk kerabat yang tidak disenaraikan"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ro'yxatda yo'q qarindoshlarga qolgan"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тізімде жоқ туыстарға қалатын"
+          }
+        }
+      }
+    },
+    "inherit.result": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shares"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anteile"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylar"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأنصبة"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagian"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حصے"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سهم‌ها"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parts"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доли"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相続分"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "몫"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "份额"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mga bahagi"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ส่วนแบ่ง"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuotas"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quotas"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हिस्से"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অংশ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bahagian"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulushlar"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Үлестер"
+          }
+        }
+      }
+    },
+    "inherit.perPerson": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kişi başı %1$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ each"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je %1$@"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hər birinə %1$@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لكلٍّ %1$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masing-masing %1$@"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ہر ایک کو %1$@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هر نفر %1$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ chacun"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По %1$@ каждому"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1人あたり%1$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1인당 %1$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每人%1$@"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ bawat isa"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คนละ %1$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ cada uno"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ cada"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर एक को %1$@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "প্রত্যেকে %1$@"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ seorang"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har biriga %1$@"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Әрқайсысына %1$@"
+          }
+        }
+      }
+    },
+    "inherit.empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mirasçıları seçin."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the heirs."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wählen Sie die Erben."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varisləri seçin."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر الورثة."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih ahli waris."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ورثاء منتخب کریں۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وارثان را انتخاب کنید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez les héritiers."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите наследников."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相続人を選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상속인을 선택하세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选择继承人。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piliin ang mga tagapagmana."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกทายาท"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elija los herederos."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha os herdeiros."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वारिस चुनें।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "উত্তরাধিকারী বেছে নিন।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih waris."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merosxo'rlarni tanlang."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мұрагерлерді таңдаңыз."
+          }
+        }
+      }
+    },
+    "inherit.awl": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylar toplamı mirası aştığı için hepsi oranla küçültüldü (avl)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The shares added up to more than the estate, so all were reduced proportionally (ʿawl)."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Anteile überstiegen den Nachlass, daher wurden alle anteilig gekürzt (ʿAul)."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylar cəmi mirası aşdığı üçün hamısı nisbətən azaldıldı (avl)."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زادت الفروض على التركة فنقصت الأنصبة بالنسبة (العَوْل)."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumlah bagian melebihi harta, sehingga semuanya dikurangi secara proporsional (aul)."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حصوں کا مجموعہ ترکے سے بڑھ گیا، اس لیے سب کو تناسب سے کم کیا گیا (عول)۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جمع سهم‌ها از ماترک بیشتر شد، پس همه به نسبت کم شدند (عَول)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les parts dépassaient la succession : toutes ont été réduites proportionnellement (ʿawl)."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сумма долей превысила наследство, поэтому все доли уменьшены пропорционально (ауль)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相続分の合計が遺産を超えたため、全員を比例して減らしました（アウル）。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "몫의 합이 유산을 넘어 모두 비율대로 줄였습니다(아울)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "份额总和超过遗产，因此按比例缩减（增分法）。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lumampas sa mana ang kabuuan ng mga bahagi kaya pinaliit lahat nang proporsyonal (ʿawl)."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ผลรวมส่วนแบ่งเกินมรดก จึงลดทุกส่วนตามสัดส่วน (เอาวล์)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las cuotas superaban la herencia, así que todas se redujeron en proporción (ʿawl)."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As quotas excediam a herança, por isso todas foram reduzidas proporcionalmente (ʿawl)."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हिस्सों का जोड़ विरासत से ज़्यादा था, इसलिए सबको अनुपात में घटाया गया (औल)।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অংশগুলোর যোগফল সম্পত্তির চেয়ে বেশি হওয়ায় সবগুলো অনুপাতে কমানো হয়েছে (আউল)।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumlah bahagian melebihi harta, maka semua dikurangkan secara berkadar (aul)."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulushlar yig'indisi merosdan oshgani uchun hammasi mutanosib kamaytirildi (avl)."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Үлестер жиыны мұрадан асқандықтан, бәрі пропорционал азайтылды (ауль)."
+          }
+        }
+      }
+    },
+    "inherit.radd": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artan kısım, eş dışındaki pay sahiplerine paylarıyla orantılı geri verildi (red)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The surplus was returned to the sharers other than the spouse, in proportion to their shares (radd)."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Überschuss ging anteilig an die Erben außer dem Ehepartner zurück (Radd)."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artıq hissə həyat yoldaşından başqa pay sahiblərinə payları nisbətində qaytarıldı (rədd)."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رُدّ الباقي على أصحاب الفروض غير الزوجين بنسبة فروضهم (الرَّدّ)."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sisa dikembalikan kepada ahli waris selain pasangan, sebanding dengan bagiannya (radd)."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بچا ہوا حصہ شریکِ حیات کے سوا حصہ داروں کو ان کے حصوں کے تناسب سے لوٹایا گیا (رد)۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مازاد به نسبت سهم‌ها به وارثان صاحب‌سهم، جز همسر، برگشت (رَدّ)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le surplus a été rendu aux héritiers à part fixe autres que le conjoint, au prorata (radd)."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Остаток возвращён наследникам с долями, кроме супруга, пропорционально (радд)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "余りは配偶者以外の相続人に相続分に応じて戻しました（ラッド）。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "남은 몫은 배우자를 뺀 상속인에게 몫의 비율대로 돌려주었습니다(랏드)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩余部分按份额比例返还给配偶以外的继承人（返还法）。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ibinalik ang sobra sa mga tagapagmana maliban sa asawa, ayon sa kanilang bahagi (radd)."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ส่วนที่เหลือคืนแก่ผู้มีส่วนนอกจากคู่สมรสตามสัดส่วน (รัดด์)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El sobrante se devolvió a los herederos con cuota, salvo el cónyuge, en proporción (radd)."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O excedente voltou aos herdeiros com quota, exceto o cônjuge, em proporção (radd)."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बचा हिस्सा शौहर/बीवी को छोड़कर बाक़ी हिस्सेदारों को अनुपात में लौटाया गया (रद्द)।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অবশিষ্ট অংশ স্বামী/স্ত্রী ছাড়া অংশীদারদের অনুপাতে ফেরত দেওয়া হয়েছে (রদ্দ)।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baki dikembalikan kepada waris selain pasangan mengikut kadar bahagian (radd)."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortiqcha qism turmush o'rtog'idan boshqa ulush egalariga ulushlariga mutanosib qaytarildi (radd)."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Артық бөлік жұбайдан басқа үлес иелеріне үлестеріне сай қайтарылды (радд)."
+          }
+        }
+      }
+    },
+    "inherit.blocked": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oğul ya da baba olduğu için kardeşler pay almaz."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siblings receive nothing because there is a son or the father."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschwister erben nicht, da ein Sohn oder der Vater vorhanden ist."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oğul ya da ata olduğu üçün qardaş-bacılar pay almır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يرث الإخوة لوجود ابن أو أب."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saudara tidak mendapat bagian karena ada anak laki-laki atau ayah."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بیٹا یا والد ہونے کی وجہ سے بہن بھائیوں کو حصہ نہیں ملتا۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "به سبب وجود پسر یا پدر، خواهر و برادر سهمی نمی‌برند."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les frères et sœurs n'héritent pas, car il y a un fils ou le père."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Братья и сёстры не наследуют, так как есть сын или отец."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "息子または父がいるため、兄弟姉妹は相続しません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아들이나 아버지가 있어 형제자매는 몫이 없습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "因有儿子或父亲，兄弟姐妹不继承。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walang mana ang magkakapatid dahil may anak na lalaki o ama."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พี่น้องไม่ได้รับส่วน เพราะมีบุตรชายหรือบิดา"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los hermanos no heredan porque hay un hijo o el padre."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os irmãos não herdam porque há um filho ou o pai."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बेटा या वालिद होने से भाई-बहनों को हिस्सा नहीं मिलता।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "পুত্র বা পিতা থাকায় ভাইবোন অংশ পায় না।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adik-beradik tidak mendapat bahagian kerana ada anak lelaki atau bapa."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O'g'il yoki ota borligi uchun aka-uka va opa-singillar ulush olmaydi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ұл не әке болғандықтан, бауырлар үлес алмайды."
+          }
+        }
+      }
+    },
+    "inherit.how1": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnız eş, oğul, kız, anne, baba ve öz kardeşler hesaba katılır. Torunlar, dedeler, nineler, baba bir ya da anne bir kardeşler ve diğer akrabalar yoktur; onlar varsa sonuç değişebilir."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the spouse, sons, daughters, mother, father and full siblings are counted. Grandchildren, grandparents, half siblings and other relatives are not included; if they exist, the result may change."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berücksichtigt werden nur Ehepartner, Söhne, Töchter, Mutter, Vater und leibliche Geschwister. Enkel, Großeltern, Halbgeschwister und andere Verwandte fehlen; gibt es sie, kann sich das Ergebnis ändern."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnız həyat yoldaşı, oğul, qız, ana, ata və doğma qardaş-bacılar hesaba alınır. Nəvələr, baba-nənələr, ögey qardaş-bacılar və digər qohumlar yoxdur; onlar varsa nəticə dəyişə bilər."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُحسب الزوج أو الزوجات والأبناء والبنات والأم والأب والإخوة الأشقاء فقط. لا يدخل الأحفاد والأجداد والإخوة لأب أو لأم وسائر الأقارب، وقد تتغير النتيجة بوجودهم."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya pasangan, anak laki-laki, anak perempuan, ibu, ayah dan saudara kandung yang dihitung. Cucu, kakek-nenek, saudara seayah/seibu dan kerabat lain tidak termasuk; bila ada, hasilnya bisa berubah."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صرف شریکِ حیات، بیٹے، بیٹیاں، والدہ، والد اور سگے بہن بھائی شامل ہیں۔ پوتے پوتیاں، دادا دادی، سوتیلے بہن بھائی اور دوسرے رشتہ دار شامل نہیں؛ ان کے ہونے سے نتیجہ بدل سکتا ہے۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فقط همسر، پسران، دختران، مادر، پدر و خواهر و برادر تنی حساب می‌شوند. نوه‌ها، پدربزرگ و مادربزرگ، خواهر و برادر ناتنی و دیگر خویشان نیستند؛ اگر باشند نتیجه ممکن است تغییر کند."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuls le conjoint, les fils, les filles, la mère, le père et les frères et sœurs germains sont comptés. Petits-enfants, grands-parents, demi-frères et sœurs et autres proches ne sont pas inclus ; s'ils existent, le résultat peut changer."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Учитываются только супруг(а), сыновья, дочери, мать, отец и родные братья и сёстры. Внуки, дедушки и бабушки, единокровные или единоутробные братья и сёстры и другие родственники не входят; при их наличии результат может измениться."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配偶者、息子、娘、母、父、同父母の兄弟姉妹のみを数えます。孫、祖父母、異父・異母の兄弟姉妹、その他の親族は含みません。いる場合は結果が変わることがあります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "배우자, 아들, 딸, 어머니, 아버지, 친형제자매만 계산합니다. 손주, 조부모, 이복·이부 형제자매와 다른 친족은 포함하지 않으며, 있으면 결과가 달라질 수 있습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只计算配偶、儿子、女儿、母亲、父亲和同父母兄弟姐妹。不含孙辈、祖父母、同父异母或同母异父兄弟姐妹及其他亲属；如有这些人，结果可能不同。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ang asawa, mga anak na lalaki at babae, ina, ama at buong kapatid lamang ang binibilang. Hindi kasama ang mga apo, lolo't lola, kapatid sa ama o ina lamang at iba pang kamag-anak; kung mayroon, maaaring magbago ang resulta."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "นับเฉพาะคู่สมรส บุตรชาย บุตรสาว มารดา บิดา และพี่น้องร่วมบิดามารดา ไม่รวมหลาน ปู่ย่าตายาย พี่น้องต่างบิดาหรือต่างมารดา และญาติอื่น หากมีบุคคลเหล่านี้ ผลอาจเปลี่ยน"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se cuentan el cónyuge, hijos, hijas, madre, padre y hermanos de padre y madre. No se incluyen nietos, abuelos, medios hermanos ni otros parientes; si los hay, el resultado puede cambiar."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só se contam o cônjuge, filhos, filhas, mãe, pai e irmãos germanos. Netos, avós, meios-irmãos e outros parentes não entram; se existirem, o resultado pode mudar."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिर्फ़ शौहर/बीवी, बेटे, बेटियाँ, वालिदा, वालिद और सगे भाई-बहन गिने जाते हैं। पोते-पोतियाँ, दादा-दादी, सौतेले भाई-बहन और दूसरे रिश्तेदार शामिल नहीं; उनके होने से नतीजा बदल सकता है।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শুধু স্বামী/স্ত্রী, পুত্র, কন্যা, মাতা, পিতা ও আপন ভাইবোন হিসাবে ধরা হয়। নাতি-নাতনি, দাদা-দাদি, বৈমাত্রেয় বা বৈপিত্রেয় ভাইবোন ও অন্য আত্মীয় নেই; তারা থাকলে ফল বদলাতে পারে।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya pasangan, anak lelaki, anak perempuan, ibu, bapa dan adik-beradik seibu sebapa dikira. Cucu, datuk nenek, adik-beradik sebapa atau seibu dan kerabat lain tidak termasuk; jika ada, keputusan mungkin berubah."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faqat turmush o'rtog'i, o'g'il, qiz, ona, ota va tug'ishgan aka-uka, opa-singillar hisobga olinadi. Nevaralar, bobo-buvilar, o'gay aka-uka, opa-singillar va boshqa qarindoshlar kirmaydi; ular bo'lsa natija o'zgarishi mumkin."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тек жұбайы, ұлдары, қыздары, анасы, әкесі және туған бауырлары есептеледі. Немерелер, ата-әжелер, бөлек анадан не әкеден туған бауырлар және басқа туыстар кірмейді; олар болса нәтиже өзгеруі мүмкін."
+          }
+        }
+      }
+    },
+    "inherit.how2": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylar Sünni mezheplerin ortak farz paylarıdır: eş 1/2 ya da 1/4 (karı 1/4 ya da 1/8), tek kız 1/2, iki ve daha çok kız 2/3, anne 1/3 ya da 1/6, baba 1/6 ve kalan. Oğul kızın iki katı alır. Şii fıkhında paylar farklıdır."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The shares are those common to the Sunni schools: husband 1/2 or 1/4 (wives 1/4 or 1/8), one daughter 1/2, two or more 2/3, mother 1/3 or 1/6, father 1/6 plus the residue. A son receives twice a daughter's share. Shia jurisprudence differs."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Anteile sind die gemeinsamen festen Anteile der sunnitischen Rechtsschulen: Ehemann 1/2 oder 1/4 (Ehefrauen 1/4 oder 1/8), eine Tochter 1/2, mehrere 2/3, Mutter 1/3 oder 1/6, Vater 1/6 und der Rest. Ein Sohn erhält das Doppelte einer Tochter. Im schiitischen Recht gelten andere Anteile."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylar sünni məzhəblərin ortaq fərz paylarıdır: ər 1/2 ya da 1/4 (arvad 1/4 ya da 1/8), tək qız 1/2, iki və daha çox qız 2/3, ana 1/3 ya da 1/6, ata 1/6 və qalan. Oğul qızın iki mislini alır. Şiə fiqhində paylar fərqlidir."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأنصبة هي فروض المذاهب السنية المشتركة: الزوج النصف أو الربع (الزوجات الربع أو الثمن)، البنت الواحدة النصف والبنتان فأكثر الثلثان، الأم الثلث أو السدس، الأب السدس والباقي. للذكر مثل حظ الأنثيين. وتختلف الأنصبة في الفقه الشيعي."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagian ini adalah bagian tetap yang sama di mazhab Sunni: suami 1/2 atau 1/4 (istri 1/4 atau 1/8), satu anak perempuan 1/2, dua atau lebih 2/3, ibu 1/3 atau 1/6, ayah 1/6 dan sisa. Anak laki-laki dua kali bagian anak perempuan. Fikih Syiah berbeda."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یہ سنی مذاہب کے مشترک مقررہ حصے ہیں: شوہر 1/2 یا 1/4 (بیویاں 1/4 یا 1/8)، ایک بیٹی 1/2، دو یا زیادہ 2/3، والدہ 1/3 یا 1/6، والد 1/6 اور باقی۔ بیٹے کو بیٹی سے دگنا ملتا ہے۔ فقہ جعفریہ میں حصے مختلف ہیں۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سهم‌ها سهم‌های مشترک مذاهب اهل سنت است: شوهر 1/2 یا 1/4 (همسران 1/4 یا 1/8)، یک دختر 1/2، دو دختر یا بیشتر 2/3، مادر 1/3 یا 1/6، پدر 1/6 و باقی. پسر دو برابر دختر می‌برد. در فقه شیعه سهم‌ها متفاوت است."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce sont les parts fixes communes aux écoles sunnites : mari 1/2 ou 1/4 (épouses 1/4 ou 1/8), une fille 1/2, deux ou plus 2/3, mère 1/3 ou 1/6, père 1/6 plus le reste. Un fils reçoit le double d'une fille. Le droit chiite diffère."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это общие для суннитских мазхабов установленные доли: муж 1/2 или 1/4 (жёны 1/4 или 1/8), одна дочь 1/2, две и более 2/3, мать 1/3 или 1/6, отец 1/6 и остаток. Сын получает вдвое больше дочери. В шиитском фикхе доли иные."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スンナ派諸学派に共通の定率相続分です。夫1/2または1/4（妻1/4または1/8）、娘1人1/2、2人以上2/3、母1/3または1/6、父1/6と残り。息子は娘の2倍を受け取ります。シーア派の法学では異なります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수니 학파 공통의 정해진 몫입니다: 남편 1/2 또는 1/4(아내 1/4 또는 1/8), 딸 한 명 1/2, 두 명 이상 2/3, 어머니 1/3 또는 1/6, 아버지 1/6과 나머지. 아들은 딸의 두 배를 받습니다. 시아 법학은 다릅니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这是逊尼派各学派共同的固定份额：丈夫1/2或1/4（妻子1/4或1/8），独女1/2，两个及以上女儿2/3，母亲1/3或1/6，父亲1/6加剩余。儿子得女儿的两倍。什叶派教法不同。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ito ang karaniwang takdang bahagi ng mga paaralang Sunni: asawang lalaki 1/2 o 1/4 (asawang babae 1/4 o 1/8), isang anak na babae 1/2, dalawa o higit pa 2/3, ina 1/3 o 1/6, ama 1/6 at ang natitira. Doble ang sa anak na lalaki kaysa sa babae. Iba ang hurisprudensiyang Shia."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เป็นส่วนแบ่งกำหนดที่มัซฮับซุนนีใช้ร่วมกัน: สามี 1/2 หรือ 1/4 (ภรรยา 1/4 หรือ 1/8) บุตรสาวคนเดียว 1/2 สองคนขึ้นไป 2/3 มารดา 1/3 หรือ 1/6 บิดา 1/6 และส่วนที่เหลือ บุตรชายได้สองเท่าของบุตรสาว นิติศาสตร์ชีอะฮ์ต่างออกไป"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son las cuotas fijas comunes a las escuelas suníes: esposo 1/2 o 1/4 (esposas 1/4 o 1/8), una hija 1/2, dos o más 2/3, madre 1/3 o 1/6, padre 1/6 más el resto. Un hijo recibe el doble que una hija. El derecho chií es distinto."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "São as quotas fixas comuns às escolas sunitas: marido 1/2 ou 1/4 (esposas 1/4 ou 1/8), uma filha 1/2, duas ou mais 2/3, mãe 1/3 ou 1/6, pai 1/6 mais o restante. Um filho recebe o dobro de uma filha. O direito xiita é diferente."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ये सुन्नी मसलकों के साझा तय हिस्से हैं: शौहर 1/2 या 1/4 (बीवियाँ 1/4 या 1/8), एक बेटी 1/2, दो या ज़्यादा 2/3, वालिदा 1/3 या 1/6, वालिद 1/6 और बाक़ी। बेटे को बेटी का दोगुना मिलता है। शिया फ़िक़्ह में हिस्से अलग हैं।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এগুলো সুন্নি মাযহাবগুলোর অভিন্ন নির্ধারিত অংশ: স্বামী 1/2 বা 1/4 (স্ত্রী 1/4 বা 1/8), এক কন্যা 1/2, দুই বা ততোধিক 2/3, মাতা 1/3 বা 1/6, পিতা 1/6 ও অবশিষ্ট। পুত্র কন্যার দ্বিগুণ পায়। শিয়া ফিকহে অংশ ভিন্ন।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini bahagian tetap yang sama dalam mazhab Sunni: suami 1/2 atau 1/4 (isteri 1/4 atau 1/8), seorang anak perempuan 1/2, dua atau lebih 2/3, ibu 1/3 atau 1/6, bapa 1/6 dan baki. Anak lelaki mendapat dua kali bahagian anak perempuan. Fiqh Syiah berbeza."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sunniy mazhablarning umumiy belgilangan ulushlari: er 1/2 yoki 1/4 (xotinlar 1/4 yoki 1/8), bitta qiz 1/2, ikki va undan ko'p 2/3, ona 1/3 yoki 1/6, ota 1/6 va qolgani. O'g'il qizning ikki barobarini oladi. Shia fiqhida ulushlar boshqacha."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бұл сүнни мазхабтарының ортақ белгіленген үлестері: күйеуі 1/2 не 1/4 (әйелдері 1/4 не 1/8), бір қыз 1/2, екі не одан көп 2/3, анасы 1/3 не 1/6, әкесі 1/6 және қалғаны. Ұл қыздың екі есесін алады. Шиа фиқһында үлестер басқа."
+          }
+        }
+      }
+    },
+    "inherit.how3": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birçok ülkenin miras kanunu farklıdır; örneğin Türkiye'de Türk Medeni Kanunu uygulanır. Girdiğiniz bilgiler kaydedilmez ve hiçbir yere gönderilmez."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Many countries have different inheritance laws; in Türkiye, for example, the Turkish Civil Code applies. What you enter is not saved and is not sent anywhere."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viele Länder haben eigene Erbgesetze; in der Türkei gilt zum Beispiel das türkische Zivilgesetzbuch. Ihre Eingaben werden nicht gespeichert und nirgendwohin gesendet."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir çox ölkənin miras qanunu fərqlidir; məsələn, Türkiyədə Türk Mülki Məcəlləsi tətbiq olunur. Daxil etdiyiniz məlumatlar saxlanmır və heç yerə göndərilmir."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تختلف قوانين المواريث في كثير من الدول؛ ففي تركيا مثلًا يُطبَّق القانون المدني التركي. لا تُحفظ البيانات التي تدخلها ولا تُرسل إلى أي مكان."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banyak negara memiliki hukum waris sendiri; di Indonesia, misalnya, berlaku Kompilasi Hukum Islam bagi Muslim. Data yang Anda masukkan tidak disimpan dan tidak dikirim ke mana pun."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کئی ملکوں کے وراثتی قوانین مختلف ہیں؛ مثلاً ترکیہ میں ترک سول کوڈ نافذ ہے۔ آپ کی درج کردہ معلومات محفوظ نہیں ہوتیں اور کہیں نہیں بھیجی جاتیں۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قانون ارث بسیاری از کشورها متفاوت است؛ مثلاً در ترکیه قانون مدنی ترکیه اجرا می‌شود. اطلاعاتی که وارد می‌کنید ذخیره و به جایی ارسال نمی‌شود."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beaucoup de pays ont leur propre droit successoral ; en Turquie, par exemple, s'applique le Code civil turc. Vos saisies ne sont ni enregistrées ni envoyées."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Во многих странах действуют иные законы о наследстве; например, в Турции применяется Гражданский кодекс Турции. Введённые данные не сохраняются и никуда не отправляются."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多くの国では相続法が異なります。たとえばトルコではトルコ民法が適用されます。入力した情報は保存されず、どこにも送られません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "많은 나라의 상속법은 다릅니다. 예를 들어 튀르키예에서는 튀르키예 민법이 적용됩니다. 입력한 정보는 저장되지 않으며 어디에도 전송되지 않습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "许多国家的继承法不同；例如土耳其适用土耳其民法典。您输入的信息不会保存，也不会发送到任何地方。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iba ang batas sa mana ng maraming bansa; sa Türkiye, halimbawa, ang Turkish Civil Code ang umiiral. Hindi sine-save at hindi ipinapadala kahit saan ang inilagay mo."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หลายประเทศมีกฎหมายมรดกต่างกัน เช่น ในตุรกีใช้ประมวลกฎหมายแพ่งตุรกี ข้อมูลที่คุณกรอกจะไม่ถูกบันทึกหรือส่งไปที่ใด"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muchos países tienen leyes de herencia distintas; en Turquía, por ejemplo, rige el Código Civil turco. Lo que escriba no se guarda ni se envía a ningún sitio."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muitos países têm leis de herança diferentes; na Turquia, por exemplo, aplica-se o Código Civil turco. O que digitar não é guardado nem enviado para lugar nenhum."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कई देशों के विरासत क़ानून अलग हैं; जैसे भारत में मुसलमानों पर मुस्लिम पर्सनल लॉ लागू होता है। आपकी दर्ज जानकारी सहेजी नहीं जाती और कहीं भेजी नहीं जाती।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অনেক দেশের উত্তরাধিকার আইন ভিন্ন; যেমন বাংলাদেশে মুসলিম পারিবারিক আইন প্রযোজ্য। আপনার দেওয়া তথ্য সংরক্ষিত হয় না এবং কোথাও পাঠানো হয় না।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banyak negara mempunyai undang-undang pusaka sendiri; di Malaysia, misalnya, faraid diuruskan oleh mahkamah syariah. Maklumat yang anda masukkan tidak disimpan dan tidak dihantar ke mana-mana."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ko'p mamlakatlarning meros qonunlari boshqacha; masalan, O'zbekistonda Fuqarolik kodeksi amal qiladi. Kiritgan ma'lumotlaringiz saqlanmaydi va hech qayerga yuborilmaydi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Көп елдердің мұра заңдары басқа; мысалы, Қазақстанда Азаматтық кодекс қолданылады. Енгізген деректеріңіз сақталмайды және ешқайда жіберілмейді."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -464,6 +464,7 @@ class MoreScreensTest {
     @Test fun content() {
         shot("tr-esma") { EsmaScreen {} }
         shot("tr-elifba") { ElifbaScreen {} }
+        shot("tr-miras", "tr-h1600dp") { InheritScreen {} }
         shot("ar-elifba-koyu", "ar", dark = true) { ElifbaScreen {} }
         shot("en-elifba", "en") { ElifbaScreen {} }
         shot("ar-esma", "ar") { EsmaScreen {} }

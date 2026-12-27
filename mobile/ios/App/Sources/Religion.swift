@@ -1188,6 +1188,7 @@ struct WorshipLinks: View {
             link(L("relday.title"), "star_crescent") { ReligiousDaysView() }
             link(L("greet.title"), "love_letter") { GreetingView() }
             link(L("zakat.title"), "coin") { ZakatView() }
+            link(L("inherit.title"), "calc") { InheritView() }
         }
         .padding(.vertical, 12)
         .padding(.horizontal, 20)

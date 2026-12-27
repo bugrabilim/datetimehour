@@ -105,6 +105,7 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         "circles", "groups" -> GroupsHub(route) { onRoute(null) }
         "track" -> TrackerScreen { onRoute(null) }
         "elifba" -> ElifbaScreen { onRoute(null) }
+        "inherit" -> InheritScreen { onRoute(null) }
         "zakat" -> ZakatScreen { onRoute(null) }
         "reldays" -> ReligiousDaysScreen { onRoute(null) }
         "greet" -> GreetingScreen(onBack = if (fromBar) null else ({ onRoute(null) }))
