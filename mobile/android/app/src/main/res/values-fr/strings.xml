@@ -2038,7 +2038,7 @@
     <string name="notify_sound_chime">Carillon court</string>
     <string name="notify_sound_adhan">Adhan (à l’heure, première phrase)</string>
     <string name="notify_sound_adhanNote">À l’heure de la prière, la première phrase de l’adhan (« Allāhu akbar, Allāhu akbar ») est jouée ; les notifications avant l’heure et pour le lever du soleil utilisent l’annonce vocale.</string>
-    <string name="notify_sound_adhanCredit">Enregistrement de l’adhan : Aaqib Azeez (mis en ligne par Atcovi), Wikimedia Commons, CC BY-SA 4.0 ; 5 premières secondes.</string>
+    <string name="notify_sound_adhanCredit">Enregistrement de l’adhan : Aaqib Azeez (mis en ligne par Atcovi), Wikimedia Commons, CC BY-SA 4.0 ; raccourci, volume égalisé.</string>
     <string name="notify_sound_system">Son par défaut du téléphone</string>
     <string name="notify_sound_preview">Écouter</string>
     <string name="notify_sound_note">L’annonce vocale donne le nom de la prière après un court carillon, par exemple « Dhuhr, c’est l’heure. » Quand le téléphone est en mode silencieux, les notifications ne font que vibrer.</string>
@@ -4520,5 +4520,7 @@
     <string name="inherit_how3">Beaucoup de pays ont leur propre droit successoral ; en Turquie, par exemple, s\'applique le Code civil turc. Vos saisies ne sont ni enregistrées ni envoyées.</string>
     <string name="quran_listen">Écouter la sourate</string>
     <string name="quran_tafsir">Tafsir</string>
+    <string name="notify_adhan_full">Aaqib Azeez, adhan complet (85 s)</string>
+    <string name="notify_adhan_fullNote">Sur iPhone, le son de notification s\'arrête à 30 secondes ; si l\'app est ouverte, l\'adhan complet est joué.</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

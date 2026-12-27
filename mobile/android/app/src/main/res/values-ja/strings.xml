@@ -2038,7 +2038,7 @@
     <string name="notify_sound_chime">短いチャイム</string>
     <string name="notify_sound_adhan">アザーン（礼拝時刻に、最初の一節）</string>
     <string name="notify_sound_adhanNote">礼拝時刻にはアザーンの最初の一節（「アッラーフ・アクバル、アッラーフ・アクバル」）が流れます。時刻前の通知と日の出には音声のお知らせを使います。</string>
-    <string name="notify_sound_adhanCredit">アザーンの録音：Aaqib Azeez（アップロード：Atcovi）、Wikimedia Commons、CC BY-SA 4.0、最初の5秒。</string>
+    <string name="notify_sound_adhanCredit">アザーンの録音：Aaqib Azeez（アップロード：Atcovi）、Wikimedia Commons、CC BY-SA 4.0（短縮、音量を調整）。</string>
     <string name="notify_sound_system">スマホの標準の音</string>
     <string name="notify_sound_preview">聞く</string>
     <string name="notify_sound_note">音声のお知らせは短いチャイムの後に礼拝名を読み上げます（例：「ズフルの時刻です。」）。マナーモードでは通知は振動だけになります。</string>
@@ -4520,5 +4520,7 @@
     <string name="inherit_how3">多くの国では相続法が異なります。たとえばトルコではトルコ民法が適用されます。入力した情報は保存されず、どこにも送られません。</string>
     <string name="quran_listen">スーラを聴く</string>
     <string name="quran_tafsir">タフシール</string>
+    <string name="notify_adhan_full">Aaqib Azeez、アザーン全体（85秒）</string>
+    <string name="notify_adhan_fullNote">iPhoneでは通知音は30秒で止まります。アプリが開いていればアザーン全体が流れます。</string>
     <string name="app_name">時刻と日付</string>
 </resources>

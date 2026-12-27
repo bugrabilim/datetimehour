@@ -2038,7 +2038,7 @@
     <string name="notify_sound_chime">زنگ کوتاه</string>
     <string name="notify_sound_adhan">اذان (سر وقت، جملهٔ نخست)</string>
     <string name="notify_sound_adhanNote">سر وقت نماز جملهٔ نخست اذان («اللّه اکبر، اللّه اکبر») پخش می‌شود؛ اعلان‌های پیش از وقت و طلوع آفتاب با اعلام گفتاری‌اند.</string>
-    <string name="notify_sound_adhanCredit">ضبط اذان: Aaqib Azeez (بارگذاری Atcovi)، ویکی‌انبار، CC BY-SA 4.0؛ 5 ثانیهٔ نخست.</string>
+    <string name="notify_sound_adhanCredit">ضبط اذان: Aaqib Azeez (بارگذاری Atcovi)، ویکی‌انبار، CC BY-SA 4.0؛ کوتاه‌شده و هم‌سطح‌شده.</string>
     <string name="notify_sound_system">صدای پیش‌فرض گوشی</string>
     <string name="notify_sound_preview">گوش دادن</string>
     <string name="notify_sound_note">اعلام گفتاری پس از زنگی کوتاه نام نماز را می‌گوید، مثلاً «وقت نماز ظهر است.» وقتی گوشی بی‌صداست، اعلان‌ها فقط می‌لرزند.</string>
@@ -4520,5 +4520,7 @@
     <string name="inherit_how3">قانون ارث بسیاری از کشورها متفاوت است؛ مثلاً در ترکیه قانون مدنی ترکیه اجرا می‌شود. اطلاعاتی که وارد می‌کنید ذخیره و به جایی ارسال نمی‌شود.</string>
     <string name="quran_listen">شنیدن سوره</string>
     <string name="quran_tafsir">تفسیر</string>
+    <string name="notify_adhan_full">Aaqib Azeez، اذان کامل (85 ثانیه)</string>
+    <string name="notify_adhan_fullNote">در iPhone صدای اعلان پس از 30 ثانیه قطع می‌شود؛ اگر برنامه باز باشد، اذان کامل پخش می‌شود.</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

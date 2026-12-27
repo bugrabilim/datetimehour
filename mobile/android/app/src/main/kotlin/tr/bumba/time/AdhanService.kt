@@ -52,7 +52,7 @@ class AdhanService : Service() {
             return START_NOT_STICKY
         }
         val voice = intent.getStringExtra("voice") ?: "azeez"
-        val res = if (voice == "medina") R.raw.ezan_medina else R.raw.ezan
+        val res = NotificationSounds.adhanRes(voice)
         val attrs = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()

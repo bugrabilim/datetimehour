@@ -2038,7 +2038,7 @@
     <string name="notify_sound_chime">Lonceng singkat</string>
     <string name="notify_sound_adhan">Azan (saat waktu salat, kalimat pertama)</string>
     <string name="notify_sound_adhanNote">Tepat waktu salat, kalimat pertama azan (\"Allāhu akbar, Allāhu akbar\") diputar; notifikasi sebelum waktu dan untuk matahari terbit memakai pengumuman suara.</string>
-    <string name="notify_sound_adhanCredit">Rekaman azan: Aaqib Azeez (diunggah oleh Atcovi), Wikimedia Commons, CC BY-SA 4.0; 5 detik pertama.</string>
+    <string name="notify_sound_adhanCredit">Rekaman azan: Aaqib Azeez (diunggah oleh Atcovi), Wikimedia Commons, CC BY-SA 4.0; dipotong, volume diseimbangkan.</string>
     <string name="notify_sound_system">Suara bawaan ponsel</string>
     <string name="notify_sound_preview">Dengarkan</string>
     <string name="notify_sound_note">Pengumuman suara menyebut salatnya setelah lonceng singkat, misalnya \"Waktunya Zuhur.\" Saat ponsel dalam mode senyap, notifikasi hanya bergetar.</string>
@@ -4520,5 +4520,7 @@
     <string name="inherit_how3">Banyak negara memiliki hukum waris sendiri; di Indonesia, misalnya, berlaku Kompilasi Hukum Islam bagi Muslim. Data yang Anda masukkan tidak disimpan dan tidak dikirim ke mana pun.</string>
     <string name="quran_listen">Dengarkan surah</string>
     <string name="quran_tafsir">Tafsir</string>
+    <string name="notify_adhan_full">Aaqib Azeez, azan lengkap (85 dtk)</string>
+    <string name="notify_adhan_fullNote">Di iPhone suara notifikasi berhenti pada 30 detik; jika aplikasi terbuka, azan diputar lengkap.</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

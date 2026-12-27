@@ -2038,7 +2038,7 @@
     <string name="notify_sound_chime">Qısa zəng</string>
     <string name="notify_sound_adhan">Azan (vaxtında, ilk cümlə)</string>
     <string name="notify_sound_adhanNote">Vaxtında azanın ilk cümləsi (\"Allahu Əkbər, Allahu Əkbər\") səslənir; vaxtdan əvvəlki bildirişlərdə və Günəş vaxtında səsli elan səslənir.</string>
-    <string name="notify_sound_adhanCredit">Azan qeydi: Aaqib Azeez (yükləyən Atcovi), Wikimedia Commons, CC BY-SA 4.0; ilk 5 saniyə.</string>
+    <string name="notify_sound_adhanCredit">Azan qeydi: Aaqib Azeez (yükləyən Atcovi), Wikimedia Commons, CC BY-SA 4.0; qısaldılıb, səs səviyyəsi bərabərləşdirilib.</string>
     <string name="notify_sound_system">Telefonun səsi</string>
     <string name="notify_sound_preview">Dinlə</string>
     <string name="notify_sound_note">Səsli elan qısa zəngdən sonra vaxtı deyir, məsələn \"Zöhr vaxtı gəldi.\" Telefon səssiz rejimdə olanda bildiriş yalnız titrəyir.</string>
@@ -4520,5 +4520,7 @@
     <string name="inherit_how3">Bir çox ölkənin miras qanunu fərqlidir; məsələn, Türkiyədə Türk Mülki Məcəlləsi tətbiq olunur. Daxil etdiyiniz məlumatlar saxlanmır və heç yerə göndərilmir.</string>
     <string name="quran_listen">Surəni dinlə</string>
     <string name="quran_tafsir">Təfsir</string>
+    <string name="notify_adhan_full">Aaqib Azeez, tam azan (85 san)</string>
+    <string name="notify_adhan_fullNote">iPhone-da bildiriş səsi 30 saniyədə kəsilir; tətbiq açıqdırsa azanın hamısı səslənir.</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

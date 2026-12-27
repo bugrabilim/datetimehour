@@ -2038,7 +2038,7 @@
     <string name="notify_sound_chime">छोटी घंटी</string>
     <string name="notify_sound_adhan">अज़ान (समय पर, पहला वाक्य)</string>
     <string name="notify_sound_adhanNote">नमाज़ के समय अज़ान का पहला वाक्य (\"अल्लाहु अकबर, अल्लाहु अकबर\") बजता है; समय से पहले की और सूर्योदय की सूचनाओं में बोली गई घोषणा होती है।</string>
-    <string name="notify_sound_adhanCredit">अज़ान की रिकॉर्डिंग: Aaqib Azeez (अपलोड: Atcovi), Wikimedia Commons, CC BY-SA 4.0; पहले 5 सेकंड।</string>
+    <string name="notify_sound_adhanCredit">अज़ान की रिकॉर्डिंग: Aaqib Azeez (अपलोड: Atcovi), Wikimedia Commons, CC BY-SA 4.0; छोटी की गई, आवाज़ बराबर की गई।</string>
     <string name="notify_sound_system">फ़ोन की डिफ़ॉल्ट आवाज़</string>
     <string name="notify_sound_preview">सुनें</string>
     <string name="notify_sound_note">बोली गई घोषणा छोटी घंटी के बाद नमाज़ बताती है, जैसे \"ज़ुहर का समय हो गया।\" फ़ोन साइलेंट होने पर सूचनाएँ केवल वाइब्रेट करती हैं।</string>
@@ -4520,5 +4520,7 @@
     <string name="inherit_how3">कई देशों के विरासत क़ानून अलग हैं; जैसे भारत में मुसलमानों पर मुस्लिम पर्सनल लॉ लागू होता है। आपकी दर्ज जानकारी सहेजी नहीं जाती और कहीं भेजी नहीं जाती।</string>
     <string name="quran_listen">सूरह सुनें</string>
     <string name="quran_tafsir">तफ़सीर</string>
+    <string name="notify_adhan_full">Aaqib Azeez, पूरी अज़ान (85 सेकंड)</string>
+    <string name="notify_adhan_fullNote">iPhone पर सूचना की आवाज़ 30 सेकंड पर रुक जाती है; ऐप खुला हो तो पूरी अज़ान बजती है।</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

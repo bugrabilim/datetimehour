@@ -2038,7 +2038,7 @@
     <string name="notify_sound_chime">ছোট ঘণ্টাধ্বনি</string>
     <string name="notify_sound_adhan">আজান (নামাজের সময়ে, প্রথম বাক্য)</string>
     <string name="notify_sound_adhanNote">নামাজের সময়ে আজানের প্রথম বাক্য (\"আল্লাহু আকবার, আল্লাহু আকবার\") বাজে; সময়ের আগের ও সূর্যোদয়ের নোটিফিকেশনে কণ্ঠ ঘোষণা ব্যবহৃত হয়।</string>
-    <string name="notify_sound_adhanCredit">আজানের রেকর্ডিং: Aaqib Azeez (আপলোড করেছেন Atcovi), Wikimedia Commons, CC BY-SA 4.0; প্রথম 5 সেকেন্ড।</string>
+    <string name="notify_sound_adhanCredit">আজানের রেকর্ডিং: Aaqib Azeez (আপলোড করেছেন Atcovi), Wikimedia Commons, CC BY-SA 4.0; ছোট করা ও আওয়াজ সমান করা হয়েছে।</string>
     <string name="notify_sound_system">ফোনের ডিফল্ট শব্দ</string>
     <string name="notify_sound_preview">শুনুন</string>
     <string name="notify_sound_note">কণ্ঠ ঘোষণা একটি ছোট ঘণ্টাধ্বনির পর নামাজের নাম বলে, যেমন \"যোহরের সময় হয়েছে।\" ফোন নীরব থাকলে নোটিফিকেশন শুধু কাঁপে।</string>
@@ -4520,5 +4520,7 @@
     <string name="inherit_how3">অনেক দেশের উত্তরাধিকার আইন ভিন্ন; যেমন বাংলাদেশে মুসলিম পারিবারিক আইন প্রযোজ্য। আপনার দেওয়া তথ্য সংরক্ষিত হয় না এবং কোথাও পাঠানো হয় না।</string>
     <string name="quran_listen">সূরা শুনুন</string>
     <string name="quran_tafsir">তাফসির</string>
+    <string name="notify_adhan_full">Aaqib Azeez, পূর্ণ আজান (85 সেকেন্ড)</string>
+    <string name="notify_adhan_fullNote">iPhone-এ বিজ্ঞপ্তির শব্দ 30 সেকেন্ডে থেমে যায়; অ্যাপ খোলা থাকলে পুরো আজান বাজে।</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

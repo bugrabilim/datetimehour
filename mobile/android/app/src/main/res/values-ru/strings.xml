@@ -2038,7 +2038,7 @@
     <string name="notify_sound_chime">Короткий сигнал</string>
     <string name="notify_sound_adhan">Азан (в момент намаза, первая фраза)</string>
     <string name="notify_sound_adhanNote">В момент намаза звучит первая фраза азана («Аллаху акбар, Аллаху акбар»); для уведомлений заранее и о восходе используется голосовое объявление.</string>
-    <string name="notify_sound_adhanCredit">Запись азана: Aaqib Azeez (загрузил Atcovi), Wikimedia Commons, CC BY-SA 4.0; первые 5 секунд.</string>
+    <string name="notify_sound_adhanCredit">Запись азана: Aaqib Azeez (загрузил Atcovi), Wikimedia Commons, CC BY-SA 4.0; сокращено, громкость выровнена.</string>
     <string name="notify_sound_system">Стандартный звук телефона</string>
     <string name="notify_sound_preview">Прослушать</string>
     <string name="notify_sound_note">Голосовое объявление называет намаз после короткого сигнала, например «Наступило время: Зухр». В беззвучном режиме уведомления только вибрируют.</string>
@@ -4520,5 +4520,7 @@
     <string name="inherit_how3">Во многих странах действуют иные законы о наследстве; например, в Турции применяется Гражданский кодекс Турции. Введённые данные не сохраняются и никуда не отправляются.</string>
     <string name="quran_listen">Слушать суру</string>
     <string name="quran_tafsir">Тафсир</string>
+    <string name="notify_adhan_full">Aaqib Azeez, полный азан (85 с)</string>
+    <string name="notify_adhan_fullNote">На iPhone звук уведомления обрывается через 30 секунд; если приложение открыто, звучит полный азан.</string>
     <string name="app_name">Время и дата</string>
 </resources>

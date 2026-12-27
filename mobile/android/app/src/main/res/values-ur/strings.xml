@@ -2038,7 +2038,7 @@
     <string name="notify_sound_chime">مختصر گھنٹی</string>
     <string name="notify_sound_adhan">اذان (وقت پر، پہلا جملہ)</string>
     <string name="notify_sound_adhanNote">نماز کے وقت اذان کا پہلا جملہ («اللہ اکبر، اللہ اکبر») سنائی دیتا ہے؛ وقت سے پہلے کی اور طلوعِ آفتاب کی اطلاعات میں زبانی اعلان استعمال ہوتا ہے۔</string>
-    <string name="notify_sound_adhanCredit">اذان کی ریکارڈنگ: Aaqib Azeez (اپ لوڈ: Atcovi)، ویکی میڈیا کامنز، CC BY-SA 4.0؛ پہلے 5 سیکنڈ۔</string>
+    <string name="notify_sound_adhanCredit">اذان کی ریکارڈنگ: Aaqib Azeez (اپ لوڈ: Atcovi)، ویکی میڈیا کامنز، CC BY-SA 4.0؛ مختصر کی گئی، آواز برابر کی گئی۔</string>
     <string name="notify_sound_system">فون کی طے شدہ آواز</string>
     <string name="notify_sound_preview">سنیں</string>
     <string name="notify_sound_note">زبانی اعلان مختصر گھنٹی کے بعد نماز کا نام بتاتا ہے، مثلاً «ظہر کا وقت ہو گیا۔» فون خاموش ہو تو اطلاعات صرف وائبریٹ کرتی ہیں۔</string>
@@ -4520,5 +4520,7 @@
     <string name="inherit_how3">کئی ملکوں کے وراثتی قوانین مختلف ہیں؛ مثلاً ترکیہ میں ترک سول کوڈ نافذ ہے۔ آپ کی درج کردہ معلومات محفوظ نہیں ہوتیں اور کہیں نہیں بھیجی جاتیں۔</string>
     <string name="quran_listen">سورت سنیں</string>
     <string name="quran_tafsir">تفسیر</string>
+    <string name="notify_adhan_full">Aaqib Azeez، مکمل اذان (85 سیکنڈ)</string>
+    <string name="notify_adhan_fullNote">iPhone پر اطلاع کی آواز 30 سیکنڈ پر رک جاتی ہے؛ ایپ کھلی ہو تو پوری اذان چلتی ہے۔</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

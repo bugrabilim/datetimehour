@@ -2038,7 +2038,7 @@
     <string name="notify_sound_chime">Qisqa jiringlash</string>
     <string name="notify_sound_adhan">Azon (namoz vaqtida, birinchi jumla)</string>
     <string name="notify_sound_adhanNote">Namoz vaqtida azonning birinchi jumlasi («Allohu akbar, Allohu akbar») yangraydi; vaqtdan oldingi bildirishnomalar va quyosh chiqishi uchun ovozli eʼlondan foydalaniladi.</string>
-    <string name="notify_sound_adhanCredit">Azon yozuvi: Aaqib Azeez (yuklagan Atcovi), Wikimedia Commons, CC BY-SA 4.0; dastlabki 5 soniya.</string>
+    <string name="notify_sound_adhanCredit">Azon yozuvi: Aaqib Azeez (yuklagan Atcovi), Wikimedia Commons, CC BY-SA 4.0; qisqartirilgan, ovoz balandligi tenglashtirilgan.</string>
     <string name="notify_sound_system">Telefonning standart ovozi</string>
     <string name="notify_sound_preview">Tinglash</string>
     <string name="notify_sound_note">Ovozli eʼlon qisqa jiringlashdan keyin namozni aytadi, masalan «Peshin vaqti boʻldi.» Telefon ovozsiz rejimda boʻlganda bildirishnomalar faqat tebranadi.</string>
@@ -4520,5 +4520,7 @@
     <string name="inherit_how3">Ko\'p mamlakatlarning meros qonunlari boshqacha; masalan, O\'zbekistonda Fuqarolik kodeksi amal qiladi. Kiritgan ma\'lumotlaringiz saqlanmaydi va hech qayerga yuborilmaydi.</string>
     <string name="quran_listen">Surani tinglash</string>
     <string name="quran_tafsir">Tafsir</string>
+    <string name="notify_adhan_full">Aaqib Azeez, to\'liq azon (85 soniya)</string>
+    <string name="notify_adhan_fullNote">iPhone\'da bildirishnoma ovozi 30 soniyada to\'xtaydi; ilova ochiq bo\'lsa, azon to\'liq yangraydi.</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

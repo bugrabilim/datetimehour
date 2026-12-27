@@ -2038,7 +2038,7 @@
     <string name="notify_sound_chime">رنين قصير</string>
     <string name="notify_sound_adhan">الأذان (عند دخول الوقت، الجملة الأولى)</string>
     <string name="notify_sound_adhanNote">عند دخول الوقت تُسمع أول جملة من الأذان («الله أكبر، الله أكبر»)؛ وتستخدم الإشعارات قبل الوقت وعند الشروق الإعلانَ الصوتي.</string>
-    <string name="notify_sound_adhanCredit">تسجيل الأذان: Aaqib Azeez (رفعه Atcovi)، ويكيميديا كومنز، CC BY-SA 4.0؛ أول 5 ثوانٍ.</string>
+    <string name="notify_sound_adhanCredit">تسجيل الأذان: Aaqib Azeez (رفعه Atcovi)، ويكيميديا كومنز، CC BY-SA 4.0؛ مع القص ومعادلة مستوى الصوت.</string>
     <string name="notify_sound_system">صوت الهاتف الافتراضي</string>
     <string name="notify_sound_preview">استمع</string>
     <string name="notify_sound_note">يذكر الإعلان الصوتي الصلاة بعد رنين قصير، مثل «حان وقت الظهر». عندما يكون الهاتف صامتًا يكتفي الإشعار بالاهتزاز.</string>
@@ -4520,5 +4520,7 @@
     <string name="inherit_how3">تختلف قوانين المواريث في كثير من الدول؛ ففي تركيا مثلًا يُطبَّق القانون المدني التركي. لا تُحفظ البيانات التي تدخلها ولا تُرسل إلى أي مكان.</string>
     <string name="quran_listen">استمع إلى السورة</string>
     <string name="quran_tafsir">تفسير</string>
+    <string name="notify_adhan_full">Aaqib Azeez، الأذان كاملًا (85 ث)</string>
+    <string name="notify_adhan_fullNote">على iPhone يتوقف صوت الإشعار بعد 30 ثانية، وإذا كان التطبيق مفتوحًا يُشغَّل الأذان كاملًا.</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

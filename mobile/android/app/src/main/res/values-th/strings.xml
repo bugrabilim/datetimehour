@@ -2038,7 +2038,7 @@
     <string name="notify_sound_chime">เสียงสัญญาณสั้น</string>
     <string name="notify_sound_adhan">อะซาน (เมื่อถึงเวลา ท่อนแรก)</string>
     <string name="notify_sound_adhanNote">เมื่อถึงเวลาละหมาด จะเล่นท่อนแรกของอะซาน (\"อัลลอฮุอักบัร อัลลอฮุอักบัร\") ส่วนการแจ้งเตือนก่อนถึงเวลาและการแจ้งเตือนเวลาดวงอาทิตย์ขึ้นจะใช้การประกาศด้วยเสียงพูด</string>
-    <string name="notify_sound_adhanCredit">เสียงอะซาน: Aaqib Azeez (อัปโหลดโดย Atcovi), Wikimedia Commons, CC BY-SA 4.0; 5 วินาทีแรก</string>
+    <string name="notify_sound_adhanCredit">เสียงอะซาน: Aaqib Azeez (อัปโหลดโดย Atcovi), Wikimedia Commons, CC BY-SA 4.0; ตัดให้สั้นและปรับระดับเสียง</string>
     <string name="notify_sound_system">เสียงเริ่มต้นของโทรศัพท์</string>
     <string name="notify_sound_preview">ฟัง</string>
     <string name="notify_sound_note">การประกาศด้วยเสียงพูดจะบอกชื่อละหมาดหลังเสียงสัญญาณสั้น เช่น \"ถึงเวลาซุฮริแล้ว\" เมื่อโทรศัพท์ปิดเสียง การแจ้งเตือนจะสั่นเท่านั้น</string>
@@ -4520,5 +4520,7 @@
     <string name="inherit_how3">หลายประเทศมีกฎหมายมรดกต่างกัน เช่น ในตุรกีใช้ประมวลกฎหมายแพ่งตุรกี ข้อมูลที่คุณกรอกจะไม่ถูกบันทึกหรือส่งไปที่ใด</string>
     <string name="quran_listen">ฟังซูเราะฮ์</string>
     <string name="quran_tafsir">ตัฟซีร</string>
+    <string name="notify_adhan_full">Aaqib Azeez, อะซานเต็ม (85 วินาที)</string>
+    <string name="notify_adhan_fullNote">บน iPhone เสียงแจ้งเตือนหยุดที่ 30 วินาที หากเปิดแอปอยู่ อะซานจะเล่นจนจบ</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

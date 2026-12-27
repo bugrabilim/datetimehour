@@ -23,15 +23,20 @@ enum SoundMode: String, CaseIterable {
 /// mobile/shared/ezan/README.md. Seçim `notify.adhanVoice` (Android'le aynı kimlikler); atıf ayarda seçili kaydın altında.
 enum AdhanVoice: String, CaseIterable {
     case medina, azeez
+    /// Tam ezan (Aaqib Azeez, 85 sn; 27 Aralık 2026, B2): bildirim sesi iOS sınırı yüzünden ilk 29,5 sn (`ezan-full.caf`),
+    /// uygulama açıkken tamamı (`ezan-full-long.caf`)
+    case full
 
     static let key = "notify.adhanVoice"
     static var current: AdhanVoice { AdhanVoice(rawValue: UserDefaults.standard.string(forKey: key) ?? "") ?? .medina }
 
     /// Uygulama paketindeki dosya (iOS bildirim sesi en çok 30 sn)
     var resource: String { self == .azeez ? "ezan" : "ezan-\(rawValue)" }
+    /// Uygulamanın içinde çalınacak dosya (tam ezanda uzun kayıt)
+    static func inAppResource(_ res: String) -> String { res == "ezan-full" ? "ezan-full-long" : res }
     var file: String { resource + ".caf" }
     var label: String { L("notify.adhan." + rawValue) }
-    var credit: String { L(self == .azeez ? "notify.sound.adhanCredit" : "notify.adhan.credit." + rawValue) }
+    var credit: String { L(self == .medina ? "notify.adhan.credit.medina" : "notify.sound.adhanCredit") }
 }
 
 @MainActor
@@ -102,7 +107,7 @@ enum NotificationSounds {
 
     /// Uygulama açıkken gelen vakit bildiriminin ezanı: afişten bağımsız, sonuna kadar çalar
     static func playAdhan(resource: String) {
-        guard let url = Bundle.main.url(forResource: resource, withExtension: "caf") else { return }
+        guard let url = Bundle.main.url(forResource: AdhanVoice.inAppResource(resource), withExtension: "caf") else { return }
         // Sessiz anahtar açıksa çalmaz (bildirim sesi gibi)
         try? AVAudioSession.sharedInstance().setCategory(.soloAmbient)
         try? AVAudioSession.sharedInstance().setActive(true)
@@ -115,7 +120,7 @@ enum NotificationSounds {
         let name: String
         switch effective(mode, prayer: .dhuhr, lead: lead) {
         case .adhan:
-            guard let url = Bundle.main.url(forResource: voice.resource, withExtension: "caf") else { return }
+            guard let url = Bundle.main.url(forResource: AdhanVoice.inAppResource(voice.resource), withExtension: "caf") else { return }
             try? AVAudioSession.sharedInstance().setCategory(.playback, options: [.duckOthers])
             player = try? AVAudioPlayer(contentsOf: url)
             player?.play()

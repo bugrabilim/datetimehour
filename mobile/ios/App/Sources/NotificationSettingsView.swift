@@ -76,6 +76,9 @@ struct NotificationSettingsView: View {
                             Picker(L("notify.adhanVoice"), selection: $adhanVoice) {
                                 ForEach(AdhanVoice.allCases, id: \.rawValue) { Text($0.label).tag($0.rawValue) }
                             }
+                            if adhanVoice == AdhanVoice.full.rawValue {
+                                Text(L("notify.adhan.fullNote")).font(.footnote).foregroundStyle(Theme.muted)
+                            }
                         }
                         HStack {
                             Spacer()

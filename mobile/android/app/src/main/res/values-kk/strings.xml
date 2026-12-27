@@ -2038,7 +2038,7 @@
     <string name="notify_sound_chime">Қысқа сыңғыр</string>
     <string name="notify_sound_adhan">Азан (намаз уақытында, бірінші сөйлем)</string>
     <string name="notify_sound_adhanNote">Намаз уақытында азанның бірінші сөйлемі («Аллаһу әкбар, Аллаһу әкбар») ойналады; уақыттан бұрынғы хабарландыруларда және күн шығуында дауыстық хабарлама қолданылады.</string>
-    <string name="notify_sound_adhanCredit">Азан жазбасы: Aaqib Azeez (жүктеген Atcovi), Wikimedia Commons, CC BY-SA 4.0; алғашқы 5 секунд.</string>
+    <string name="notify_sound_adhanCredit">Азан жазбасы: Aaqib Azeez (жүктеген Atcovi), Wikimedia Commons, CC BY-SA 4.0; қысқартылған, дыбыс деңгейі теңестірілген.</string>
     <string name="notify_sound_system">Телефонның әдепкі дыбысы</string>
     <string name="notify_sound_preview">Тыңдау</string>
     <string name="notify_sound_note">Дауыстық хабарлама қысқа сыңғырдан кейін намазды айтады, мысалы: «Бесін уақыты кірді.» Телефон дыбыссыз режимде болса, хабарландырулар тек дірілдейді.</string>
@@ -4520,5 +4520,7 @@
     <string name="inherit_how3">Көп елдердің мұра заңдары басқа; мысалы, Қазақстанда Азаматтық кодекс қолданылады. Енгізген деректеріңіз сақталмайды және ешқайда жіберілмейді.</string>
     <string name="quran_listen">Сүрені тыңдау</string>
     <string name="quran_tafsir">Тәпсір</string>
+    <string name="notify_adhan_full">Aaqib Azeez, толық азан (85 с)</string>
+    <string name="notify_adhan_fullNote">iPhone-да хабарландыру дыбысы 30 секундта тоқтайды; қолданба ашық болса, азан толық ойналады.</string>
     <string name="app_name">Уақыт және дата</string>
 </resources>

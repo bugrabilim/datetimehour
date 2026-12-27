@@ -84,7 +84,7 @@ object PrayerNotifier {
         val id = "prayer-adhan-$voice"
         val nm = context.getSystemService(NotificationManager::class.java) ?: return id
         if (nm.getNotificationChannel(id) == null) {
-            val res = if (voice == "medina") R.raw.ezan_medina else R.raw.ezan
+            val res = NotificationSounds.adhanRes(voice)
             val uri = android.net.Uri.parse("android.resource://${context.packageName}/$res")
             val attrs = android.media.AudioAttributes.Builder()
                 .setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION)

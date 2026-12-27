@@ -2038,7 +2038,7 @@
     <string name="notify_sound_chime">Sino curto</string>
     <string name="notify_sound_adhan">Adhan (no horário, primeira frase)</string>
     <string name="notify_sound_adhanNote">No horário da oração toca a primeira frase do adhan (\"Allāhu akbar, Allāhu akbar\"); as notificações antecipadas e a do nascer do sol usam o aviso falado.</string>
-    <string name="notify_sound_adhanCredit">Gravação do adhan: Aaqib Azeez (enviada por Atcovi), Wikimedia Commons, CC BY-SA 4.0; primeiros 5 segundos.</string>
+    <string name="notify_sound_adhanCredit">Gravação do adhan: Aaqib Azeez (enviada por Atcovi), Wikimedia Commons, CC BY-SA 4.0; recortada, volume equalizado.</string>
     <string name="notify_sound_system">Som padrão do celular</string>
     <string name="notify_sound_preview">Ouvir</string>
     <string name="notify_sound_note">O aviso falado anuncia a oração depois de um sino curto, por exemplo: \"Hora de Dhuhr.\" Com o celular no silencioso, as notificações só vibram.</string>
@@ -4520,5 +4520,7 @@
     <string name="inherit_how3">Muitos países têm leis de herança diferentes; na Turquia, por exemplo, aplica-se o Código Civil turco. O que digitar não é guardado nem enviado para lugar nenhum.</string>
     <string name="quran_listen">Ouvir a surata</string>
     <string name="quran_tafsir">Tafsir</string>
+    <string name="notify_adhan_full">Aaqib Azeez, adhan completo (85 s)</string>
+    <string name="notify_adhan_fullNote">No iPhone o som da notificação para aos 30 segundos; se o app estiver aberto, toca o adhan completo.</string>
     <string name="app_name">Hora e Data</string>
 </resources>

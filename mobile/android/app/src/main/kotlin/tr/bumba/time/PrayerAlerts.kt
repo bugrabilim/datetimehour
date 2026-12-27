@@ -92,7 +92,7 @@ object NotifyPrefs {
     }
 
     val SOUNDS = listOf("voice", "chime", "adhan", "system")
-    val ADHAN_VOICES = listOf("medina", "azeez")
+    val ADHAN_VOICES = listOf("medina", "azeez", "full")
 
     val prayers: Set<Prayer> get() { load(); return decode(prayersRaw) }
 
