@@ -333,12 +333,13 @@ struct AlarmsView: View {
     @State private var quickMsg = ""
     @State private var pickingEvent = false
     @AppStorage(CalendarAlarm.leadKey) private var calLead = 15
+    @State private var moreOpen = false
 
     var body: some View {
         List {
-            // Sıradaki alarm (2. analiz #51)
+            // Sıradaki alarm büyük, kartsız (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 3)
             if items.contains(where: \.enabled) {
-                Section { AlarmListHeadCard(items: items) }
+                Section { AlarmListHeadCard(items: items).listRowBackground(Color.clear) }
             }
             if items.isEmpty {
                 // Boş durum (2. analiz #96)
@@ -392,6 +393,23 @@ struct AlarmsView: View {
                 }
                 if !quickMsg.isEmpty { Text(quickMsg).font(.footnote).foregroundStyle(Theme.text) }
             }
+            if denied { Section { Text(L("alarm.denied")).foregroundStyle(Theme.err) } }
+            // En altta iki düğme: Alarm ekle ve Daha fazla (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 5)
+            Section {
+                HStack(spacing: 10) {
+                    PageButton(title: L("tools.alarm.add"), icon: "plus") {
+                        let now = Calendar.current.dateComponents([.hour, .minute], from: Date())
+                        editing = AlarmItem(hour: now.hour ?? 7, minute: now.minute ?? 0)
+                    }
+                    PageButton(title: L("common.more"), icon: "square.grid.2x2.fill") { moreOpen = true }
+                }
+                .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+                .listRowBackground(Color.clear).listRowSeparator(.hidden)
+            }
+        }
+        .sheet(isPresented: $moreOpen) {
+            NavigationStack {
+                List {
             // Tatil modu (2. analiz #44)
             VacationSection {
                 Task { await AlarmCenter.sync(items); await PrayerNotifier.reschedule() }
@@ -404,7 +422,7 @@ struct AlarmsView: View {
                         Text(m == 0 ? L("alarm.calLead.zero") : T("alarm.preMin", m)).tag(m)
                     }
                 }
-                Button { pickingEvent = true } label: { Label { Text(L("alarm.fromCalendar")) } icon: { DuoIcon(name: "calendar", size: 20, color: Theme.accent) } }
+                Button { moreOpen = false; DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { pickingEvent = true } } label: { Label { Text(L("alarm.fromCalendar")) } icon: { DuoIcon(name: "calendar", size: 20, color: Theme.accent) } }
                 if GeoAlarms.enabled {
                     NavigationLink {
                         GeoAlarmsView()
@@ -414,24 +432,19 @@ struct AlarmsView: View {
                 }
                 HowItWorks(sections: [(L("alarm.fromCalendar"), L("alarm.fromCalendarNote"))])
             }
-            Section {
-                if denied { Text(L("alarm.denied")).foregroundStyle(Theme.err) }
-                AlarmNote()
+            Section { AlarmNote() }
+                }
+                .themedBackground()
+                .navigationTitle(L("common.more"))
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("common.done")) { moreOpen = false } } }
             }
+            .tint(Theme.accent)
         }
         .themedBackground()
         .navigationTitle(L("tools.hub.cards.alarm.name"))
         .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    let now = Calendar.current.dateComponents([.hour, .minute], from: Date())
-                    editing = AlarmItem(hour: now.hour ?? 7, minute: now.minute ?? 0)
-                } label: { Image(systemName: "plus") }
-                .accessibilityLabel(L("tools.alarm.add"))
-            }
-        }
         .modifier(AlarmSheets(items: $items, editing: $editing, pickingEvent: $pickingEvent, quickMsg: $quickMsg, calLead: calLead, denied: $denied))
     }
 

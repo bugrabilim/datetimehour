@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.UnfoldMore
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -106,13 +107,6 @@ fun AlarmScreen(onGeo: () -> Unit = {}) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         // Sıradaki alarm listenin üstünde tek satır (25 Aralık 2026 sadeleştirmesi)
         NextAlarmLine(items, nowMs)
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(L("tools.alarm.listHeading"), Modifier.weight(1f), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp, fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium)
-            IconButton(onClick = {
-                val now = LocalTime.now()
-                editing = AlarmItem(hour = now.hour, minute = now.minute)
-            }) { Icon(Icons.Filled.Add, L("tools.alarm.add"), tint = Theme.c.accent) }
-        }
         // Uyku planının kalkış alarmı ayrı başlıkta (2. analiz #52)
         val sleepItems = items.filter { it.sleepPlan }
         val list = items.filter { !it.sleepPlan }
@@ -202,8 +196,6 @@ fun AlarmScreen(onGeo: () -> Unit = {}) {
             }
         }
         if (quickMsg.isNotEmpty()) Text(quickMsg, color = Theme.c.text, fontSize = 13.sp)
-        // Tatil modu (2. analiz #44)
-        VacationCard()
         // İzin eksikse: dokununca ilgili ayar açılır
         if (items.any { it.enabled } && (!exact || !notify)) {
             Text(
@@ -220,27 +212,48 @@ fun AlarmScreen(onGeo: () -> Unit = {}) {
         // Takvimdeki etkinliğe alarm ve konuma bağlı hatırlatıcı (rakip analizi listesi #93)
         var calLead by remember { mutableStateOf(Prefs.store.getInt(CalendarAlarm.LEAD_KEY, 15)) }
         var pickingEvent by remember { mutableStateOf(false) }
-        // "Daha fazla" en altta (25 Aralık 2026, patronun isteği): takvim etkinliğine alarm ve süresi
-        Text(L("common.more"), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp, fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium)
-        AppCard(padding = 12) {
-            ChoiceRow(L("alarm.calLead"), if (calLead == 0) L("alarm.calLead.zero") else T("alarm.preMin", calLead),
-                CalendarAlarm.LEADS.map { it to if (it == 0) L("alarm.calLead.zero") else T("alarm.preMin", it) }) {
-                calLead = it
-                Prefs.store.edit().putInt(CalendarAlarm.LEAD_KEY, it).apply()
+        // En altta iki düğme: Alarm ekle ve Daha fazla (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 5).
+        // Daha fazla: tatil modu, takvimdeki etkinliğe alarm, nasıl çalışır
+        var moreOpen by remember { mutableStateOf(false) }
+        PageButtons {
+            PageButton(L("tools.alarm.add"), Modifier.weight(1f), Icons.Filled.Add) {
+                val now = LocalTime.now()
+                editing = AlarmItem(hour = now.hour, minute = now.minute)
             }
-            Row(Modifier.fillMaxWidth().clickable {
-                DeviceCalendar.reload(context)
-                pickingEvent = true
-            }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                DuoIcon("calendar", 20.dp, Theme.c.accent)
-                Text("  " + L("alarm.fromCalendar"), color = Theme.c.accent, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-            }
-            // Konuma bağlı hatırlatıcılar ilk Play sürümünde kapalı (GeoAlarms.ENABLED; arka planda konum izni istenmez)
-            if (GeoAlarms.ENABLED) Row(Modifier.fillMaxWidth().clickable { onGeo() }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                DuoIcon("pin", 20.dp, Theme.c.accent)
-                Text("  " + L("geo.title"), color = Theme.c.accent, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-            }
+            PageButton(L("common.more"), Modifier.weight(1f), Icons.Filled.GridView) { moreOpen = true }
         }
+        if (moreOpen) androidx.compose.material3.AlertDialog(
+            onDismissRequest = { moreOpen = false },
+            confirmButton = { androidx.compose.material3.TextButton({ moreOpen = false }) { Text(L("common.done")) } },
+            title = { Text(L("common.more")) },
+            containerColor = Theme.c.bg,
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    // Tatil modu (2. analiz #44)
+                    VacationCard()
+                    AppCard(padding = 12) {
+                        ChoiceRow(L("alarm.calLead"), if (calLead == 0) L("alarm.calLead.zero") else T("alarm.preMin", calLead),
+                            CalendarAlarm.LEADS.map { it to if (it == 0) L("alarm.calLead.zero") else T("alarm.preMin", it) }) {
+                            calLead = it
+                            Prefs.store.edit().putInt(CalendarAlarm.LEAD_KEY, it).apply()
+                        }
+                        Row(Modifier.fillMaxWidth().clickable {
+                            DeviceCalendar.reload(context)
+                            pickingEvent = true; moreOpen = false
+                        }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            DuoIcon("calendar", 20.dp, Theme.c.accent)
+                            Text("  " + L("alarm.fromCalendar"), color = Theme.c.accent, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                        }
+                        // Konuma bağlı hatırlatıcılar ilk Play sürümünde kapalı (GeoAlarms.ENABLED; arka planda konum izni istenmez)
+                        if (GeoAlarms.ENABLED) Row(Modifier.fillMaxWidth().clickable { moreOpen = false; onGeo() }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            DuoIcon("pin", 20.dp, Theme.c.accent)
+                            Text("  " + L("geo.title"), color = Theme.c.accent, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                        }
+                    }
+                    Text(L("alarm.realNote"), color = Theme.c.muted, fontSize = 13.sp)
+                }
+            },
+        )
         if (pickingEvent) {
             CalendarEventDialog(onDismiss = { pickingEvent = false }) { title, start ->
                 pickingEvent = false
@@ -253,7 +266,6 @@ fun AlarmScreen(onGeo: () -> Unit = {}) {
                 }
             }
         }
-        Text(L("alarm.realNote"), Modifier.padding(horizontal = 4.dp), color = Theme.c.muted, fontSize = 13.sp)
     }
 
     editing?.let { item ->

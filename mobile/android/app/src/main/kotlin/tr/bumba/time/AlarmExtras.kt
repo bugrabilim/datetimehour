@@ -161,8 +161,13 @@ fun NextAlarmLine(items: List<AlarmItem>, nowMs: Long) {
     val next = items.filter { it.enabled }.map { it.nextAt(nowMs) }.filter { it != AlarmItem.NEVER }.minOrNull() ?: return
     val mins = ((next - nowMs + 59_999) / 60_000).toInt()
     val at = Instant.ofEpochMilli(next).atZone(ZoneId.systemDefault())
-    Text(T("alarm.nextIn", Fmt.hm(mins * 60)) + " · " + Fmt.bare(at) + Fmt.ampm(at).let { if (it.isEmpty()) "" else " $it" },
-        color = Theme.c.muted, fontSize = 14.sp)
+    // Kahraman öğe (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 3): kalan süre büyük, saat altında
+    androidx.compose.foundation.layout.Column(Modifier.padding(top = 8.dp, bottom = 4.dp)) {
+        Text(T("alarm.nextIn", Fmt.hm(mins * 60)), color = Theme.c.text, fontSize = 22.sp,
+            fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, fontFamily = AppFonts.heading)
+        Text(Fmt.longDate(at.toLocalDate()) + " · " + Fmt.bare(at) + Fmt.ampm(at).let { if (it.isEmpty()) "" else " $it" },
+            color = Theme.c.muted, fontSize = 16.sp)
+    }
 }
 
 /** Tatil modu kartı: başlangıç ve bitiş tarihi, kaldır */
