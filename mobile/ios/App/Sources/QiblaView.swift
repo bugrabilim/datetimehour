@@ -233,7 +233,7 @@ struct QiblaView: View {
                 Divider()
                 if let t {
                     // Namaz vakitleri gibi dakikaya yuvarlanır (Diyanet'in kıble saatiyle aynı)
-                    row(L("qibla.time"), place.hm(place.startOfDay(today).addingTimeInterval((t * 60).rounded() * 60))))
+                    row(L("qibla.time"), place.hm(place.startOfDay(today).addingTimeInterval((t * 60).rounded() * 60)))
                 } else {
                     row(L("qibla.time"), "–", note: L("qibla.noTime"))
                 }
