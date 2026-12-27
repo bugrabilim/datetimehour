@@ -4469,10 +4469,6 @@
     <string name="notify_permAllow">İcazə ver</string>
     <string name="notify_exactShort">Vaxtında gəlməsi üçün icazə lazımdır</string>
     <string name="notify_perPrayer_tap">Vaxtın adına toxunaraq ona ayrıca müddət, səs və gün seçə bilərsiniz.</string>
-    <string name="notify_pause">Bildirişləri dayandır</string>
-    <string name="notify_pauseDays">%1$s gün</string>
-    <string name="notify_pausedUntil">Dayandırılıb. Yenidən açılış: %1$s</string>
-    <string name="notify_pauseNote">Səfərdə ya da fasilə vermək istədikdə ayarlarınızı pozmadan vaxt, Cümə və oruc bildirişlərini susdurur; müddət bitəndə özü açılır.</string>
     <string name="notify_otherTitle">Digər xatırlatmalar</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

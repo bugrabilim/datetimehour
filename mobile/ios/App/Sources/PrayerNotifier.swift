@@ -9,26 +9,6 @@ enum NotificationPrefs {
     static let prayersKey = "notify.prayers"
     static let leadKey = "notify.lead"
     static let defaultPrayers = encode(PrayerAlerts.Settings.defaultPrayers)
-    /// Duraklatma (27 Aralık 2026, patronun isteği): vakit, Cuma, Rashdul Qiblat ve sünnet oruç bildirimleri bu ana kadar
-    /// gelmez (Unix saniye; yerel gece yarısı). Ayarlar bozulmaz, süre bitince kendiliğinden açılır. Android'deki NotifyPrefs ile aynı.
-    static let pausedKey = "notify.pausedUntil"
-    static let pauseDays = [0, 1, 3, 7, 14]
-
-    static func pausedUntil(_ now: Date = Date()) -> Date? {
-        let t = UserDefaults.standard.double(forKey: pausedKey)
-        return t > now.timeIntervalSince1970 ? Date(timeIntervalSince1970: t) : nil
-    }
-
-    /// `days` gün sonraki yerel gece yarısına kadar duraklatır; 0 kaldırır
-    static func pause(days: Int) {
-        let cal = Calendar.current
-        if days > 0, let end = cal.date(byAdding: .day, value: days, to: cal.startOfDay(for: Date())) {
-            UserDefaults.standard.set(end.timeIntervalSince1970, forKey: pausedKey)
-        } else {
-            UserDefaults.standard.removeObject(forKey: pausedKey)
-        }
-    }
-
     static func decode(_ raw: String) -> Set<Prayer> {
         Set(raw.split(separator: ",").compactMap { Prayer(rawValue: String($0)) })
     }
@@ -133,8 +113,7 @@ enum PrayerNotifier {
         let now = Date()
         var planned: [PlannedNotification] = []
         if settings.enabled {
-            // Duraklatılmışsa plan duraklatmanın bittiği andan başlar
-            let alerts = PrayerAlerts.plan(schedule: place.schedule, settings: settings, now: NotificationPrefs.pausedUntil(now) ?? now)
+            let alerts = PrayerAlerts.plan(schedule: place.schedule, settings: settings, now: now)
             // Her vakit için ses bir kez üretilir (sesli duyuru vakit adını söyler)
             var sounds: [Prayer: UNNotificationSound] = [:]
             NotificationSounds.removeStale(keeping: Set(Prayer.allCases.map { NotificationSounds.fileName($0, lead: settings.lead($0)) }))

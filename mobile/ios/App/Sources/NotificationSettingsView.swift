@@ -15,7 +15,6 @@ struct NotificationSettingsView: View {
     @AppStorage(NotifyFeature.friday.key) private var friday = true
     @AppStorage(NotifyFeature.qibla.key) private var qibla = true
     @AppStorage(NotifyFeature.fasting.key) private var fasting = false
-    @State private var paused = NotificationPrefs.pausedUntil()
     /// Kilit ekranında / Dynamic Island'da sıradaki vakit (Live Activity; 2. analiz #199 ile Vakitler'den buraya)
 
     @State private var openPrayer: Prayer?
@@ -102,23 +101,6 @@ struct NotificationSettingsView: View {
                     featureRow(.fasting, $fasting)
                     if fasting { FastingOptionsView { Task { await PrayerNotifier.reschedule() } } }
                 }
-                // Duraklatma: ayarları bozmadan 1–14 gün; süre bitince kendiliğinden açılır
-                Section {
-                    Picker(L("notify.pause"), selection: Binding(get: { pauseChoice }, set: { d in
-                        NotificationPrefs.pause(days: d)
-                        paused = NotificationPrefs.pausedUntil()
-                        Task { await PrayerNotifier.reschedule() }
-                    })) {
-                        ForEach(NotificationPrefs.pauseDays, id: \.self) { d in
-                            Text(d == 0 ? L("alarm.snoozeOff") : T("notify.pauseDays", d)).tag(d)
-                        }
-                    }
-                    if let p = paused {
-                        Text(T("notify.pausedUntil", Fmt.dayMonth(p))).font(.subheadline.weight(.medium)).foregroundStyle(Theme.accent)
-                    }
-                } footer: {
-                    Text(L("notify.pauseNote"))
-                }
             }
             .themedBackground()
             .tint(Theme.accent)
@@ -139,13 +121,6 @@ struct NotificationSettingsView: View {
         .onChange(of: sound) { Task { await PrayerNotifier.reschedule() } }
         .onChange(of: adhanVoice) { Task { await PrayerNotifier.reschedule() } }
         .onChange(of: [friday, qibla, fasting]) { Task { await PrayerNotifier.reschedule() } }
-    }
-
-    /// Seçicide gösterilen süre: duraklatma sürüyorsa kalan gün (bugünden bitiş gününe), yoksa 0
-    private var pauseChoice: Int {
-        guard let p = paused else { return 0 }
-        let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: p).day ?? 0
-        return NotificationPrefs.pauseDays.contains(days) ? days : NotificationPrefs.pauseDays.first { $0 >= days } ?? 14
     }
 
     private func featureRow(_ f: NotifyFeature, _ on: Binding<Bool>) -> some View {

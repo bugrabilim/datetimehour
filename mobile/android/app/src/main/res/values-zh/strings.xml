@@ -4469,10 +4469,6 @@
     <string name="notify_permAllow">允许</string>
     <string name="notify_exactShort">需要权限才能准时送达</string>
     <string name="notify_perPrayer_tap">点按礼拜名称，可单独选择提前时间、声音和日期。</string>
-    <string name="notify_pause">暂停通知</string>
-    <string name="notify_pauseDays">%1$s天</string>
-    <string name="notify_pausedUntil">已暂停。恢复时间：%1$s</string>
-    <string name="notify_pauseNote">旅行或想暂停时，在不改变设置的情况下静音礼拜、主麻和斋戒通知；到期后自动恢复。</string>
     <string name="notify_otherTitle">其他提醒</string>
     <string name="app_name">时间与日期</string>
 </resources>

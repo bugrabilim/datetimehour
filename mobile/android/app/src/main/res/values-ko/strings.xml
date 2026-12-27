@@ -4469,10 +4469,6 @@
     <string name="notify_permAllow">허용</string>
     <string name="notify_exactShort">정시에 도착하려면 권한이 필요합니다</string>
     <string name="notify_perPrayer_tap">기도 이름을 누르면 시간, 소리, 요일을 따로 고를 수 있습니다.</string>
-    <string name="notify_pause">알림 일시 중지</string>
-    <string name="notify_pauseDays">%1$s일</string>
-    <string name="notify_pausedUntil">일시 중지됨. 다시 켜짐: %1$s</string>
-    <string name="notify_pauseNote">여행 중이거나 쉬고 싶을 때 설정은 그대로 두고 기도, 금요일, 금식 알림을 끕니다. 기간이 끝나면 자동으로 다시 켜집니다.</string>
     <string name="notify_otherTitle">기타 알림</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

@@ -4469,10 +4469,6 @@
     <string name="notify_permAllow">Allow</string>
     <string name="notify_exactShort">Needs permission to arrive right on time</string>
     <string name="notify_perPrayer_tap">Tap a prayer\'s name to choose its own lead time, sound and days.</string>
-    <string name="notify_pause">Pause notifications</string>
-    <string name="notify_pauseDays">%1$s days</string>
-    <string name="notify_pausedUntil">Paused. Back on: %1$s</string>
-    <string name="notify_pauseNote">Silences prayer, Friday and fasting notifications without changing your settings, for travel or a break; they come back on by themselves.</string>
     <string name="notify_otherTitle">Other reminders</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

@@ -181,20 +181,6 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
             val fastOn = FeatureToggle(NotifyFeature.FASTING, "star_crescent", Theme.c.gold, ::changed)
             if (fastOn) FastingOptions(::changed)
         }
-        // Duraklatma (27 Aralık 2026, patronun isteği): ayarları bozmadan 1–14 gün; süre bitince kendiliğinden açılır
-        var paused by remember { mutableStateOf(NotifyPrefs.pausedUntil()) }
-        AppCard {
-            val until = paused?.let { Fmt.dayMonth(it.atZone(java.time.ZoneId.systemDefault()).toLocalDate()) }
-            val value = until ?: L("alarm.snoozeOff")
-            ChoiceRow(L("notify.pause"), value,
-                NotifyPrefs.PAUSE_DAYS.map { it to (if (it == 0) L("alarm.snoozeOff") else T("notify.pauseDays", it)) }) {
-                NotifyPrefs.pause(it)
-                paused = NotifyPrefs.pausedUntil()
-                changed()
-            }
-            if (until != null) Text(T("notify.pausedUntil", until), color = Theme.c.accent, fontSize = 14.sp, fontWeight = FontWeight.Medium)
-            Text(L("notify.pauseNote"), color = Theme.c.muted, fontSize = 13.sp)
-        }
     }
     }
 }

@@ -4469,10 +4469,6 @@
     <string name="notify_permAllow">Рұқсат беру</string>
     <string name="notify_exactShort">Дер кезінде келуі үшін рұқсат керек</string>
     <string name="notify_perPrayer_tap">Уақыт атауын басып, оған жеке мерзім, дыбыс және күндерді таңдаңыз.</string>
-    <string name="notify_pause">Хабарламаларды тоқтату</string>
-    <string name="notify_pauseDays">%1$s күн</string>
-    <string name="notify_pausedUntil">Тоқтатылды. Қайта қосылады: %1$s</string>
-    <string name="notify_pauseNote">Сапарда не үзіліс кезінде баптауларды өзгертпей намаз, жұма және ораза хабарламаларын өшіреді; мерзім біткенде өзі қосылады.</string>
     <string name="notify_otherTitle">Басқа еске салғыштар</string>
     <string name="app_name">Уақыт және дата</string>
 </resources>

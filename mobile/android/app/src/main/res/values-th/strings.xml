@@ -4469,10 +4469,6 @@
     <string name="notify_permAllow">อนุญาต</string>
     <string name="notify_exactShort">ต้องอนุญาตเพื่อให้มาตรงเวลา</string>
     <string name="notify_perPrayer_tap">แตะชื่อเวลาละหมาดเพื่อเลือกเวลา เสียง และวันแยกกัน</string>
-    <string name="notify_pause">หยุดการแจ้งเตือนชั่วคราว</string>
-    <string name="notify_pauseDays">%1$s วัน</string>
-    <string name="notify_pausedUntil">หยุดชั่วคราว เปิดอีกครั้ง: %1$s</string>
-    <string name="notify_pauseNote">ปิดเสียงการแจ้งเตือนละหมาด วันศุกร์ และการถือศีลอดโดยไม่เปลี่ยนการตั้งค่า ระหว่างเดินทางหรือพัก แล้วจะเปิดเองเมื่อครบเวลา</string>
     <string name="notify_otherTitle">การเตือนอื่น ๆ</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

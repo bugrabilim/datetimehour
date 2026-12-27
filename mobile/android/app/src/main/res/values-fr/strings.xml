@@ -4469,10 +4469,6 @@
     <string name="notify_permAllow">Autoriser</string>
     <string name="notify_exactShort">Autorisation requise pour arriver à l’heure</string>
     <string name="notify_perPrayer_tap">Touchez le nom d’une prière pour choisir son délai, son son et ses jours.</string>
-    <string name="notify_pause">Suspendre les notifications</string>
-    <string name="notify_pauseDays">%1$s jours</string>
-    <string name="notify_pausedUntil">Suspendues. Reprise : %1$s</string>
-    <string name="notify_pauseNote">Coupe les notifications de prière, du vendredi et de jeûne sans modifier vos réglages, en voyage ou pour une pause ; elles reviennent d\'elles-mêmes.</string>
     <string name="notify_otherTitle">Autres rappels</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

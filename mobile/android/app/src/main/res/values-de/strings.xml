@@ -4469,10 +4469,6 @@
     <string name="notify_permAllow">Erlauben</string>
     <string name="notify_exactShort">Für pünktliche Zustellung ist eine Erlaubnis nötig</string>
     <string name="notify_perPrayer_tap">Tippen Sie auf einen Gebetsnamen, um eigene Vorlaufzeit, Ton und Tage zu wählen.</string>
-    <string name="notify_pause">Benachrichtigungen pausieren</string>
-    <string name="notify_pauseDays">%1$s Tage</string>
-    <string name="notify_pausedUntil">Pausiert. Wieder an: %1$s</string>
-    <string name="notify_pauseNote">Schaltet Gebets-, Freitags- und Fastenbenachrichtigungen stumm, ohne Ihre Einstellungen zu ändern, etwa auf Reisen; danach gehen sie von selbst wieder an.</string>
     <string name="notify_otherTitle">Weitere Erinnerungen</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>
