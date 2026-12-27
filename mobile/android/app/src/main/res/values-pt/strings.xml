@@ -4529,5 +4529,6 @@
     <string name="quran_tj_qalqala">Qalqala</string>
     <string name="quran_tj_silent">Letra muda</string>
     <string name="quran_tjCredit">Marcas de tajwid: quran-tajweed (C. Fair), CC BY 4.0; a visualização colorida mostra a escrita uthmani do Tanzil.</string>
+    <string name="quran_words">Palavras (EN)</string>
     <string name="app_name">Hora e Data</string>
 </resources>

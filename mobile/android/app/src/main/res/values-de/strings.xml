@@ -4529,5 +4529,6 @@
     <string name="quran_tj_qalqala">Qalqala</string>
     <string name="quran_tj_silent">Stummer Buchstabe</string>
     <string name="quran_tjCredit">Tadschwid-Markierungen: quran-tajweed (C. Fair), CC BY 4.0; die farbige Ansicht zeigt die uthmanische Schrift von Tanzil.</string>
+    <string name="quran_words">Wörter (EN)</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

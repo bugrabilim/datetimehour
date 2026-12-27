@@ -4529,5 +4529,6 @@
     <string name="quran_tj_qalqala">क़ल्क़ला</string>
     <string name="quran_tj_silent">न पढ़ा जाने वाला हर्फ़</string>
     <string name="quran_tjCredit">तजवीद के निशान: quran-tajweed (C. Fair), CC BY 4.0; रंगीन दृश्य में Tanzil की उस्मानी लिपि दिखती है।</string>
+    <string name="quran_words">शब्द (EN)</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

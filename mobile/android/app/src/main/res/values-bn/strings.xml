@@ -4529,5 +4529,6 @@
     <string name="quran_tj_qalqala">কলকলা</string>
     <string name="quran_tj_silent">অনুচ্চারিত হরফ</string>
     <string name="quran_tjCredit">তাজবিদ চিহ্ন: quran-tajweed (C. Fair), CC BY 4.0; রঙিন দৃশ্যে Tanzil-এর উসমানি লিপি দেখানো হয়।</string>
+    <string name="quran_words">শব্দ (EN)</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

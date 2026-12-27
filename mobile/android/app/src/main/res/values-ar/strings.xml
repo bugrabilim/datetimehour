@@ -4529,5 +4529,6 @@
     <string name="quran_tj_qalqala">القلقلة</string>
     <string name="quran_tj_silent">حرف لا يُلفظ</string>
     <string name="quran_tjCredit">علامات التجويد: quran-tajweed (C. Fair)، CC BY 4.0؛ ويُعرض في العرض الملوَّن الرسم العثماني من Tanzil.</string>
+    <string name="quran_words">الكلمات (EN)</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

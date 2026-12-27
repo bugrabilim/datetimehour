@@ -4529,5 +4529,6 @@
     <string name="quran_tj_qalqala">カルカラ</string>
     <string name="quran_tj_silent">発音しない文字</string>
     <string name="quran_tjCredit">タジュウィードの印：quran-tajweed（C. Fair）、CC BY 4.0。色分け表示ではTanzilのウスマーン体を表示します。</string>
+    <string name="quran_words">単語 (EN)</string>
     <string name="app_name">時刻と日付</string>
 </resources>

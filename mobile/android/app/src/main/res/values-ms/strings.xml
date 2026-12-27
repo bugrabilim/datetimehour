@@ -4529,5 +4529,6 @@
     <string name="quran_tj_qalqala">Qalqalah</string>
     <string name="quran_tj_silent">Huruf tidak dibaca</string>
     <string name="quran_tjCredit">Tanda tajwid: quran-tajweed (C. Fair), CC BY 4.0; paparan berwarna memaparkan rasm Uthmani daripada Tanzil.</string>
+    <string name="quran_words">Kata (EN)</string>
     <string name="app_name">Masa &amp; Tarikh</string>
 </resources>

@@ -60983,5 +60983,29 @@
     "ms": "Tanda tajwid: quran-tajweed (C. Fair), CC BY 4.0; paparan berwarna memaparkan rasm Uthmani daripada Tanzil.",
     "uz": "Tajvid belgilari: quran-tajweed (C. Fair), CC BY 4.0; rangli ko'rinishda Tanzil'ning Usmoniy xati ko'rsatiladi.",
     "kk": "Тәжуид белгілері: quran-tajweed (C. Fair), CC BY 4.0; түрлі түсті көріністе Tanzil-дің Османи жазуы көрсетіледі."
+  },
+  "quran.words": {
+    "tr": "Kelimeler (EN)",
+    "en": "Words",
+    "de": "Wörter (EN)",
+    "az": "Sözlər (EN)",
+    "ar": "الكلمات (EN)",
+    "id": "Kata (EN)",
+    "ur": "الفاظ (EN)",
+    "fa": "واژه‌ها (EN)",
+    "fr": "Mots (EN)",
+    "ru": "Слова (EN)",
+    "ja": "単語 (EN)",
+    "ko": "단어 (EN)",
+    "zh": "逐词 (EN)",
+    "fil": "Mga salita (EN)",
+    "th": "รายคำ (EN)",
+    "es": "Palabras (EN)",
+    "pt": "Palavras (EN)",
+    "hi": "शब्द (EN)",
+    "bn": "শব্দ (EN)",
+    "ms": "Kata (EN)",
+    "uz": "So'zlar (EN)",
+    "kk": "Сөздер (EN)"
   }
 }

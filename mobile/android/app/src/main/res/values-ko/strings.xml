@@ -4529,5 +4529,6 @@
     <string name="quran_tj_qalqala">깔깔라</string>
     <string name="quran_tj_silent">읽지 않는 글자</string>
     <string name="quran_tjCredit">타즈위드 표시: quran-tajweed(C. Fair), CC BY 4.0. 색상 보기에서는 Tanzil의 우스마니 서체를 보여 줍니다.</string>
+    <string name="quran_words">단어 (EN)</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

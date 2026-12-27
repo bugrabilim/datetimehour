@@ -4529,5 +4529,6 @@
     <string name="quran_tj_qalqala">Qalqalə</string>
     <string name="quran_tj_silent">Oxunmayan hərf</string>
     <string name="quran_tjCredit">Təcvid işarələri: quran-tajweed (C. Fair), CC BY 4.0; rəngli görünüşdə Tanzil-in Osmanlı xətti göstərilir.</string>
+    <string name="quran_words">Sözlər (EN)</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

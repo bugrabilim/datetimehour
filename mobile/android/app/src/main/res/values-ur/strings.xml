@@ -4529,5 +4529,6 @@
     <string name="quran_tj_qalqala">قلقلہ</string>
     <string name="quran_tj_silent">نہ پڑھا جانے والا حرف</string>
     <string name="quran_tjCredit">تجوید کے نشانات: quran-tajweed (C. Fair)، CC BY 4.0؛ رنگین منظر میں Tanzil کا عثمانی رسم الخط دکھایا جاتا ہے۔</string>
+    <string name="quran_words">الفاظ (EN)</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

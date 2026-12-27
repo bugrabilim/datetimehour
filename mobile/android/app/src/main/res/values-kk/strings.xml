@@ -4529,5 +4529,6 @@
     <string name="quran_tj_qalqala">Қалқала</string>
     <string name="quran_tj_silent">Оқылмайтын әріп</string>
     <string name="quran_tjCredit">Тәжуид белгілері: quran-tajweed (C. Fair), CC BY 4.0; түрлі түсті көріністе Tanzil-дің Османи жазуы көрсетіледі.</string>
+    <string name="quran_words">Сөздер (EN)</string>
     <string name="app_name">Уақыт және дата</string>
 </resources>

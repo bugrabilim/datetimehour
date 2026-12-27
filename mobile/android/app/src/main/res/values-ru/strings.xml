@@ -4529,5 +4529,6 @@
     <string name="quran_tj_qalqala">Калькаля</string>
     <string name="quran_tj_silent">Непроизносимая буква</string>
     <string name="quran_tjCredit">Разметка таджвида: quran-tajweed (C. Fair), CC BY 4.0; в цветном режиме показан османский шрифт Tanzil.</string>
+    <string name="quran_words">Слова (EN)</string>
     <string name="app_name">Время и дата</string>
 </resources>

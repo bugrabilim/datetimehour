@@ -4529,5 +4529,6 @@
     <string name="quran_tj_qalqala">Qalqalah</string>
     <string name="quran_tj_silent">Silent letter</string>
     <string name="quran_tjCredit">Tajweed marks: quran-tajweed (C. Fair), CC BY 4.0; the coloured view shows Tanzil\'s Uthmani script.</string>
+    <string name="quran_words">Words</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

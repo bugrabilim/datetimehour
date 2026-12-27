@@ -4529,5 +4529,6 @@
     <string name="quran_tj_qalqala">震音</string>
     <string name="quran_tj_silent">不发音字母</string>
     <string name="quran_tjCredit">泰吉威德标记：quran-tajweed（C. Fair），CC BY 4.0；彩色视图显示Tanzil的奥斯曼体经文。</string>
+    <string name="quran_words">逐词 (EN)</string>
     <string name="app_name">时间与日期</string>
 </resources>

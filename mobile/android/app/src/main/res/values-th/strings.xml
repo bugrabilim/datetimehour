@@ -4529,5 +4529,6 @@
     <string name="quran_tj_qalqala">กอลเกาะละฮ์</string>
     <string name="quran_tj_silent">อักษรที่ไม่ออกเสียง</string>
     <string name="quran_tjCredit">เครื่องหมายตัจญ์วีด: quran-tajweed (C. Fair), CC BY 4.0 มุมมองแบบสีแสดงอักษรอุษมานีของ Tanzil</string>
+    <string name="quran_words">รายคำ (EN)</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

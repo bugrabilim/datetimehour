@@ -4529,5 +4529,6 @@
     <string name="quran_tj_qalqala">قلقله</string>
     <string name="quran_tj_silent">حرف ناخوانا</string>
     <string name="quran_tjCredit">نشانه‌های تجوید: quran-tajweed (C. Fair)، CC BY 4.0؛ در نمای رنگی رسم‌الخط عثمانی Tanzil نمایش داده می‌شود.</string>
+    <string name="quran_words">واژه‌ها (EN)</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

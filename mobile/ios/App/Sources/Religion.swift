@@ -133,6 +133,10 @@ enum Quran {
         default: return URL(string: "https://quran.com/\(sura):\(aya)/tafsirs/en-tafisr-ibn-kathir")!
         }
     }
+    /// Kelime kelime anlam (B5): Quranic Arabic Corpus'un ayet sayfası (İngilizce; açık lisanslı kelime meali yok)
+    static func wordsURL(_ sura: Int, _ aya: Int) -> URL {
+        URL(string: "https://corpus.quran.com/wordbyword.jsp?chapter=\(sura)&verse=\(aya)")!
+    }
     /// Meal bağlantısının anahtar parçası: "quran.<k>" ve "dua.<k>Ref"
     static var mealKey: String { mealSite == "kemenag" ? "kemenag" : mealSite == "qurancom" ? "qurancom" : "diyanet" }
 
@@ -382,6 +386,7 @@ struct SuraView: View {
                                         .accessibilityLabel(L("quran.bookmark"))
                                 }
                                 Spacer()
+                                Link(L("quran.words"), destination: Quran.wordsURL(sura, a)).font(.caption).tint(Theme.accent)
                                 Link(L("quran.tafsir"), destination: Quran.tafsirURL(sura, a)).font(.caption).tint(Theme.accent)
                                 if Quran.mealSite != nil {
                                     Link(L("quran.meal"), destination: Quran.mealURL(sura, a)).font(.caption).tint(Theme.accent)

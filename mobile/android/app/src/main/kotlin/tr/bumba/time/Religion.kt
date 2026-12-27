@@ -165,6 +165,8 @@ object Quran {
         "ar" -> "https://quran.com/$sura:$aya/tafsirs/ar-tafsir-ibn-kathir"
         else -> "https://quran.com/$sura:$aya/tafsirs/en-tafisr-ibn-kathir"
     }
+    /** Kelime kelime anlam (B5): açık lisanslı kelime meali yok; Quranic Arabic Corpus'un ayet sayfası (İngilizce) */
+    fun wordsUrl(sura: Int, aya: Int) = "https://corpus.quran.com/wordbyword.jsp?chapter=$sura&verse=$aya"
     /** Meal bağlantısının adı ("quran.diyanet", "quran.kemenag", "quran.qurancom") ve dua kaynağı ("dua.…Ref") */
     val mealKey: String get() = when (mealSite) { "kemenag" -> "kemenag"; "qurancom" -> "qurancom"; else -> "diyanet" }
 
@@ -375,6 +377,7 @@ fun SuraScreen(sura: Int, startAya: Int, onBack: () -> Unit) {
                         Ltr { Text("$sura:$a", color = Theme.c.accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, style = Tnum) }
                         if (marked) Icon(Icons.Filled.Bookmark, L("quran.bookmark"), tint = Theme.c.accent, modifier = Modifier.padding(start = 6.dp).size(14.dp))
                         Spacer(Modifier.weight(1f))
+                        Text(L("quran.words"), Modifier.clickable { openUrl(context, Quran.wordsUrl(sura, a)) }.padding(horizontal = 6.dp), color = Theme.c.accent, fontSize = 12.sp)
                         Text(L("quran.tafsir"), Modifier.clickable { openUrl(context, Quran.tafsirUrl(sura, a)) }.padding(horizontal = 6.dp), color = Theme.c.accent, fontSize = 12.sp)
                         if (Quran.mealSite != null) {
                             Text(L("quran.meal"), Modifier.clickable { openUrl(context, Quran.mealUrl(sura, a)) }.padding(start = 6.dp), color = Theme.c.accent, fontSize = 12.sp)
