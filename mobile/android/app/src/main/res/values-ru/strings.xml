@@ -4461,5 +4461,6 @@
     <string name="wxc_pRising">Растёт</string>
     <string name="wxc_pFalling">Падает</string>
     <string name="wxc_pSteady">Без изменений</string>
+    <string name="wxc_hourly">Прогноз по часам</string>
     <string name="app_name">Время и дата</string>
 </resources>

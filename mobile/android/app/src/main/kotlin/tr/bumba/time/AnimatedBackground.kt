@@ -83,7 +83,6 @@ data class WeatherScene(val kind: SkyWeather, val precip: Double = 0.0, val wind
     companion object {
         const val WINDY_KMH = 30.0
         const val CLOCK_KEY = "clock.weatherBg"
-        const val TAB_KEY = "weather.anim"
 
         fun of(kind: SkyWeather, precip: Double = 0.0, wind: Double = 0.0, cloud: Double = -1.0): WeatherScene {
             val k = if ((kind == SkyWeather.CLEAR || kind == SkyWeather.CLOUDY) && wind >= WINDY_KMH) SkyWeather.WINDY else kind

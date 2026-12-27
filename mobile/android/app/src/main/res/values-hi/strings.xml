@@ -4461,5 +4461,6 @@
     <string name="wxc_pRising">बढ़ रहा है</string>
     <string name="wxc_pFalling">घट रहा है</string>
     <string name="wxc_pSteady">स्थिर</string>
+    <string name="wxc_hourly">घंटेवार पूर्वानुमान</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

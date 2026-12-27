@@ -61,11 +61,8 @@ struct HourlyChartCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(L("weather.hourlyHeading")).font(.headline)
-                    Text(labels[metric] + (metric == 0 ? (Units.imperial ? " (°F)" : " (°C)") : metric == 1 ? " (%)" : ""))
-                        .font(.footnote).foregroundStyle(Theme.muted)
-                }
+                // Yalnız "Saatlik tahmin" (27 Aralık 2026, patronun isteği: parantez ve birim satırı kalktı)
+                Text(L("wxc.hourly")).font(.headline)
                 Spacer()
                 HStack(spacing: 2) {
                     ForEach(0..<3, id: \.self) { i in

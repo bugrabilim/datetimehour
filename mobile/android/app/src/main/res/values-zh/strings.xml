@@ -4461,5 +4461,6 @@
     <string name="wxc_pRising">上升</string>
     <string name="wxc_pFalling">下降</string>
     <string name="wxc_pSteady">稳定</string>
+    <string name="wxc_hourly">逐小时预报</string>
     <string name="app_name">时间与日期</string>
 </resources>

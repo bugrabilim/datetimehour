@@ -269,7 +269,7 @@ fun Root(start: Int) {
     // Hava neyse ekran öyle (2. analiz #193): seçilirse saat ekranının zemini seçili yerin havası, yazılar koyu temanın renkleri
     // Hava sekmesinde de canlandırma açıksa yağmur, kar, bulut bütün sayfada (4 Kasım 2026; önceden yalnız üst kartta)
     val clockWx = (tab == Tab.CLOCK && Prefs.store.getBoolean(WeatherScene.CLOCK_KEY, false)) ||
-        (tab == Tab.WEATHER && Prefs.store.getBoolean(WeatherScene.TAB_KEY, true))
+        tab == Tab.WEATHER
     Box(Modifier.fillMaxSize()) {
     if (clockWx) {
         // Atıf sayfanın akışında (saat ekranında saatin altında, hava sekmesinde verinin altında); hafif karartma okunurluk için

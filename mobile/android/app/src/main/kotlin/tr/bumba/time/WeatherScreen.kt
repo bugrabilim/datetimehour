@@ -42,6 +42,7 @@ import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.draw.clip
@@ -89,8 +90,22 @@ fun WeatherScreen() {
         val w = WeatherCache.weather(place.lat, place.lon, force = attempt > 0)
         if (w != null) data = w else failed = data == null
     }
+    // Kartlar aşağıda (27 Aralık 2026, patronun isteği): kaydırmadan 10 günlük tahminin ilk üç günü ekranın altında
+    // görünecek kadar boşluk; yukarısı hava sahnesine kalır. Üçüncü günün alt kenarı ölçülür, boşluk ona göre ayarlanır.
+    val scroll = rememberScrollState()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    var viewBottom by remember { mutableStateOf(0f) }
+    var gap by remember { mutableStateOf(0f) }
+    val anchor = remember { DailyAnchor() }
+    anchor.report = { bottom ->
+        val margin = with(density) { 6.dp.toPx() }
+        // Yerleşmemiş satır 0 bildirir; boşluk ekran yüksekliğini geçmez
+        val want = (viewBottom - (bottom + scroll.value - gap) - margin).coerceIn(0f, viewBottom * 0.6f)
+        if (viewBottom > 0f && bottom > 0f && kotlin.math.abs(want - gap) > 1f) gap = want
+    }
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        Modifier.fillMaxSize().onGloballyPositioned { viewBottom = it.boundsInRoot().bottom }
+            .verticalScroll(scroll).padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -103,6 +118,7 @@ fun WeatherScreen() {
         when {
             d != null -> {
                 Current(d)
+                Spacer(Modifier.height(with(density) { gap.toDp() }))
                 var editing by remember { mutableStateOf(false) }
                 remember { WeatherCards.migrate() }
                 var onSet by remember { mutableStateOf(WeatherCards.on()) }
@@ -113,7 +129,7 @@ fun WeatherScreen() {
                 ReorderColumn(shown, onOrder = { v ->
                     val rest = WeatherCards.order(orderRaw).filter { it !in onSet }
                     orderRaw = (v + rest).joinToString(","); Prefs.store.edit().putString(WeatherCards.KEY, orderRaw).apply()
-                }) { id -> WeatherCardContent(id, d, place) { moonPage = true } }
+                }) { id -> CompositionLocalProvider(LocalDailyAnchor provides anchor) { WeatherCardContent(id, d, place) { moonPage = true } } }
                 if (editing) WeatherCardsDialog(WeatherCards.order(orderRaw), onSet, onOrder = { list, on ->
                     orderRaw = list.joinToString(","); Prefs.store.edit().putString(WeatherCards.KEY, orderRaw).apply()
                     onSet = on; WeatherCards.saveOn(on)
@@ -188,7 +204,7 @@ object WeatherCards {
     }
 
     fun title(id: String): String = when (id) {
-        "hourly" -> L("weather.hourlyHeading")
+        "hourly" -> L("wxc.hourly")
         "daily" -> L("weather.dailyHeading10")
         "details" -> L("weather.details")
         in WeatherTiles.IDS -> WeatherTiles.title(id)
@@ -377,16 +393,12 @@ private fun Current(d: WeatherData) {
     val c = d.current
     // Apple Hava'daki düzen (27 Aralık 2026, patronun isteği): konum adı, büyük ince sıcaklık, hissedilen, en düşük ve en
     // yüksek; durum adı yazılmaz (zeminden ve simgelerden belli). Konum adına dokununca konum değişir.
-    WeatherHero(if (Prefs.store.getBoolean(WeatherScene.TAB_KEY, true)) WeatherScene.of(c) else null) {
+    WeatherHero(WeatherScene.of(c)) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Ltr { Text(Units.temp(c.temp), color = Theme.c.text, fontSize = 96.sp, fontWeight = FontWeight.Thin, lineHeight = 100.sp) }
-            // Hissedilen ile en düşük/en yüksek tek satırda (27 Aralık 2026, patronun isteği)
-            val line = L("weather.feelsLike") + ": " + Units.temp(c.feels) +
-                (d.today?.let { "   " + T("weather.lowHigh", Units.temp(it.min), Units.temp(it.max)) } ?: "")
+            // Yalnız hissedilen (27 Aralık 2026, patronun isteği: en düşük/en yüksek ve alttaki özet kalktı)
+            val line = L("weather.feelsLike") + ": " + Units.temp(c.feels)
             Ltr { Text(line, color = Theme.c.text, fontSize = 19.sp, fontWeight = FontWeight.Medium, maxLines = 1, softWrap = false) }
-            // Sözlü özet yalnız yeni bilgi verirse (yağmur saati, rüzgâr, yarın soğuk/sıcak)
-            val sum = WeatherSpeech.summary(d, skipDefault = true)
-            if (sum.isNotEmpty()) Text(sum, color = Theme.c.muted, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
         }
     }
 }
@@ -485,8 +497,13 @@ private fun Hourly(d: WeatherData) {
     }
 }
 
+/** 10 günlük tahminin üçüncü gününün alt kenarı (sayfa boşluğu bunu ekranın altına getirir) */
+class DailyAnchor { var report: ((Float) -> Unit)? = null }
+val LocalDailyAnchor = androidx.compose.runtime.staticCompositionLocalOf<DailyAnchor?> { null }
+
 @Composable
 private fun Daily(d: WeatherData) {
+    val anchor = LocalDailyAnchor.current
     val days = d.daily.take(10)  // iOS ile aynı: WeatherKit en çok 10 gün verir
     // Güne dokununca ayrıntı (2. analiz #107)
     var open by remember { mutableStateOf<WeatherData.Day?>(null) }
@@ -497,7 +514,9 @@ private fun Daily(d: WeatherData) {
         SectionTitle(L("weather.dailyHeading10"))
         days.forEachIndexed { i, day ->
             Ltr {
-                Row(Modifier.fillMaxWidth().height(48.dp).clickable { open = day }, verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().height(48.dp).clickable { open = day }
+                    .then(if (i == 2) Modifier.onGloballyPositioned { anchor?.report?.invoke(it.boundsInRoot().bottom) } else Modifier),
+                    verticalAlignment = Alignment.CenterVertically) {
                     Text(if (i == 0) L("client.today") else Fmt.weekdayShort(day.date), Modifier.width(56.dp), color = Theme.c.text, fontSize = 17.sp)
                     // Simgenin altında yağış ihtimali (%20 ve üstü; Apple Hava gibi)
                     Column(Modifier.width(44.dp), horizontalAlignment = Alignment.CenterHorizontally) {

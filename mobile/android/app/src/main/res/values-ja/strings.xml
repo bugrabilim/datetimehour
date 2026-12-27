@@ -4461,5 +4461,6 @@
     <string name="wxc_pRising">上昇中</string>
     <string name="wxc_pFalling">下降中</string>
     <string name="wxc_pSteady">横ばい</string>
+    <string name="wxc_hourly">1時間ごとの予報</string>
     <string name="app_name">時刻と日付</string>
 </resources>

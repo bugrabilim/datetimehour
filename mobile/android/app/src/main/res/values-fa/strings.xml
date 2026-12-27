@@ -4461,5 +4461,6 @@
     <string name="wxc_pRising">در حال افزایش</string>
     <string name="wxc_pFalling">در حال کاهش</string>
     <string name="wxc_pSteady">ثابت</string>
+    <string name="wxc_hourly">پیش‌بینی ساعتی</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

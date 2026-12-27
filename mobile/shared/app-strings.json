@@ -59351,5 +59351,29 @@
     "ms": "Stabil",
     "uz": "Barqaror",
     "kk": "Тұрақты"
+  },
+  "wxc.hourly": {
+    "tr": "Saatlik tahmin",
+    "en": "Hourly forecast",
+    "de": "Stündliche Vorhersage",
+    "az": "Saatlıq proqnoz",
+    "ar": "توقعات كل ساعة",
+    "id": "Prakiraan per jam",
+    "ur": "فی گھنٹہ پیش گوئی",
+    "fa": "پیش‌بینی ساعتی",
+    "fr": "Prévisions heure par heure",
+    "ru": "Прогноз по часам",
+    "ja": "1時間ごとの予報",
+    "ko": "시간별 예보",
+    "zh": "逐小时预报",
+    "fil": "Forecast bawat oras",
+    "th": "พยากรณ์รายชั่วโมง",
+    "es": "Previsión por horas",
+    "pt": "Previsão por hora",
+    "hi": "घंटेवार पूर्वानुमान",
+    "bn": "ঘণ্টাভিত্তিক পূর্বাভাস",
+    "ms": "Ramalan setiap jam",
+    "uz": "Soatlik prognoz",
+    "kk": "Сағаттық болжам"
   }
 }

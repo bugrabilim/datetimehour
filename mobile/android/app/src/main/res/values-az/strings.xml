@@ -4461,5 +4461,6 @@
     <string name="wxc_pRising">Artır</string>
     <string name="wxc_pFalling">Azalır</string>
     <string name="wxc_pSteady">Sabit</string>
+    <string name="wxc_hourly">Saatlıq proqnoz</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

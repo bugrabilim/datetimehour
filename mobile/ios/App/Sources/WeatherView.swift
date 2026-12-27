@@ -11,8 +11,9 @@ struct WeatherView: View {
     @AppStorage("units") private var units = Units.systemDefault
     @State private var data: Weather?
     @State private var failed = false
-    /// Üst kartta hava canlandırması (2. analiz #193; Ayarlar › Saat görünümü)
-    @AppStorage(WeatherScene.tabKey) private var animate = true
+    /// Kartları aşağı itecek boşluk ve ekran yüksekliği (üçüncü günün alt kenarı ekranın altına gelsin)
+    @State private var gap: CGFloat = 0
+    @State private var viewH: CGFloat = 0
     /// Paylaşım kartı (2. analiz #105)
     /// Gün ayrıntısı (2. analiz #107)
     @State private var openDay: Int?
@@ -24,8 +25,8 @@ struct WeatherView: View {
     @Environment(\.colorScheme) private var colorScheme
 
     private var zone: TimeZone { PlaceModel.shared.place.zone }
-    /// Sayfanın zeminindeki hava sahnesi (canlandırma açık ve veri geldiyse)
-    private var pageScene: WeatherScene? { animate ? data.map { WeatherScene($0.currentWeather) } : nil }
+    /// Sayfanın zeminindeki hava sahnesi (veri geldiyse; 27 Aralık 2026, patronun isteği: hep açık, kapatma yok)
+    private var pageScene: WeatherScene? { data.map { WeatherScene($0.currentWeather) } }
 
     var body: some View {
         let place = PlaceModel.shared.place
@@ -37,6 +38,9 @@ struct WeatherView: View {
                     .padding(.trailing, 6).padding(.top, 4)
                 if let d = data {
                     current(d)
+                    // Kartlar aşağıda (27 Aralık 2026, patronun isteği): kaydırmadan 10 günlük tahminin ilk üç günü ekranın
+                    // altında görünür; yukarısı hava sahnesine kalır
+                    Color.clear.frame(height: gap)
                     // Kartlar kişinin sırasıyla (16 Kasım 2026, sahibin isteği): saatlik ve 10 günlük tahmin varsayılan olarak
                     // en üstte; bir kartı basılı tutup sürükleyerek ya da "Kartları sırala"dan yeri değişir
                     ForEach(WeatherCards.shown(orderRaw, onRaw), id: \.self) { id in
@@ -74,7 +78,14 @@ struct WeatherView: View {
             .padding(16)
             .frame(maxWidth: 560)
             .frame(maxWidth: .infinity)
+            .coordinateSpace(name: "wxPage")
+            .onPreferenceChange(DailyAnchorKey.self) { bottom in
+                guard bottom > 0, viewH > 0 else { return }
+                let want = min(max(0, viewH - (bottom - gap) - 6), viewH * 0.6)
+                if abs(want - gap) > 1 { gap = want }
+            }
         }
+        .background(GeometryReader { g in Color.clear.onAppear { viewH = g.size.height }.onChange(of: g.size.height) { _, h in viewH = h } })
         // Hava neyse ekran öyle (4 Kasım 2026, sahibin isteği): canlandırma açıkken yağmur, kar, bulut bütün sayfada;
         // okunurluk için sahnenin üstünde hafif karartma, yazılar koyu temanın açık renkleri
         .background {
@@ -115,11 +126,8 @@ struct WeatherView: View {
     }
 
     private func feelsLine(_ d: Weather) -> String {
-        var line = L("weather.feelsLike") + ": " + temp(d.currentWeather.apparentTemperature)
-        if let today = d.dailyForecast.first {
-            line += "   " + T("weather.lowHigh", temp(today.lowTemperature), temp(today.highTemperature))
-        }
-        return line
+        // Yalnız hissedilen (27 Aralık 2026, patronun isteği: en düşük/en yüksek kalktı)
+        L("weather.feelsLike") + ": " + temp(d.currentWeather.apparentTemperature)
     }
 
     private func current(_ d: Weather) -> some View {
@@ -131,15 +139,12 @@ struct WeatherView: View {
                 .font(.system(size: 96, weight: .thin))
                 .environment(\.layoutDirection, .leftToRight)
                 .accessibilityLabel(c.condition.description + ", " + temp(c.temperature))
-            // Hissedilen ile en düşük/en yüksek tek satırda (27 Aralık 2026, patronun isteği)
+            // Yalnız hissedilen; alttaki özet kalktı (27 Aralık 2026, patronun isteği)
             Text(feelsLine(d)).font(.title3.weight(.medium)).lineLimit(1).minimumScaleFactor(0.7)
                 .environment(\.layoutDirection, .leftToRight)
-            // Sözlü özet yalnız yeni bilgi verirse (yağmur saati, rüzgâr, yarın soğuk/sıcak)
-            let sum = WeatherSpeech.summary(d, zone: zone, skipDefault: true)
-            if !sum.isEmpty { Text(sum).font(.subheadline).foregroundStyle(Theme.muted).multilineTextAlignment(.center).padding(.top, 6) }
         }
         .frame(maxWidth: .infinity)
-        .modifier(WeatherHero(scene: animate ? WeatherScene(c) : nil))
+        .modifier(WeatherHero(scene: WeatherScene(c)))
     }
 
     @ViewBuilder
@@ -286,6 +291,9 @@ struct WeatherView: View {
                     }
                     .frame(width: 40)
                     Text(temp(day.lowTemperature)).foregroundStyle(Theme.muted).frame(width: 40)
+                        .background(i == 2 ? GeometryReader { g in
+                            Color.clear.preference(key: DailyAnchorKey.self, value: g.frame(in: .named("wxPage")).maxY)
+                        } : nil)
                     GeometryReader { g in
                         let w = g.size.width
                         let span = max(1, hi - lo)
@@ -398,7 +406,7 @@ enum WeatherCards {
 
     static func title(_ id: String) -> String {
         switch id {
-        case "hourly": return L("weather.hourlyHeading")
+        case "hourly": return L("wxc.hourly")
         case "daily": return L("weather.dailyHeading10")
         case "alerts": return L("wx.alerts")
         case "chart": return L("weather.card.chart")
@@ -589,4 +597,10 @@ enum WeatherSpeech {
             return T(s.key, Fmt.time(at, tz: zone))
         }
     }
+}
+
+/// 10 günlük tahminin üçüncü gününün alt kenarı (sayfadaki boşluk bunu ekranın altına getirir)
+private struct DailyAnchorKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
 }

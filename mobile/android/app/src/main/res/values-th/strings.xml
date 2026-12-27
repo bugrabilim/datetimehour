@@ -4461,5 +4461,6 @@
     <string name="wxc_pRising">กำลังเพิ่มขึ้น</string>
     <string name="wxc_pFalling">กำลังลดลง</string>
     <string name="wxc_pSteady">คงที่</string>
+    <string name="wxc_hourly">พยากรณ์รายชั่วโมง</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

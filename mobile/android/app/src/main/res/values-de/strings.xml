@@ -4461,5 +4461,6 @@
     <string name="wxc_pRising">Steigend</string>
     <string name="wxc_pFalling">Fallend</string>
     <string name="wxc_pSteady">Gleichbleibend</string>
+    <string name="wxc_hourly">Stündliche Vorhersage</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

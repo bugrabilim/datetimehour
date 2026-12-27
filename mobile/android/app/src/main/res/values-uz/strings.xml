@@ -4461,5 +4461,6 @@
     <string name="wxc_pRising">Oshmoqda</string>
     <string name="wxc_pFalling">Tushmoqda</string>
     <string name="wxc_pSteady">Barqaror</string>
+    <string name="wxc_hourly">Soatlik prognoz</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

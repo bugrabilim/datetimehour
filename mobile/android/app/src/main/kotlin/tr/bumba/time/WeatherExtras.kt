@@ -69,11 +69,8 @@ fun HourlyChart(d: WeatherData) {
     val icons = listOf("cloud", "rain", "wind")
     AppCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(L("weather.hourlyHeading"), color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-                Text(labels[metric] + when (metric) { 0 -> if (Units.imperial) " (°F)" else " (°C)"; 1 -> " (%)"; else -> "" },
-                    color = Theme.c.muted, fontSize = 13.sp)
-            }
+            // Yalnız "Saatlik tahmin" (27 Aralık 2026, patronun isteği: parantez ve birim satırı kalktı)
+            Text(L("wxc.hourly"), Modifier.weight(1f), color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
             Row(Modifier.background(Theme.c.surface2, RoundedCornerShape(50)).padding(3.dp)) {
                 icons.forEachIndexed { i, n ->
                     Box(Modifier.clip(RoundedCornerShape(50)).background(if (i == metric) Theme.c.surface else Color.Transparent)
