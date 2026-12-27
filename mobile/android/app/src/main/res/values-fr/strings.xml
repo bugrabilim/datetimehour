@@ -4493,5 +4493,6 @@
     <string name="elifba_h_sukun">Soukoun (sans voyelle)</string>
     <string name="elifba_h_shadda">Chadda (redoublement)</string>
     <string name="elifba_h_tanwin">Tanwin (an, in, oun)</string>
+    <string name="quran_showTl">Afficher la translittération</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

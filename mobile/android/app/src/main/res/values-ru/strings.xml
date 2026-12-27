@@ -4493,5 +4493,6 @@
     <string name="elifba_h_sukun">Сукун (без гласной)</string>
     <string name="elifba_h_shadda">Шадда (удвоение)</string>
     <string name="elifba_h_tanwin">Танвин (ан, ин, ун)</string>
+    <string name="quran_showTl">Показать транслитерацию</string>
     <string name="app_name">Время и дата</string>
 </resources>

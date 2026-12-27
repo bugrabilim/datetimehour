@@ -4493,5 +4493,6 @@
     <string name="elifba_h_sukun">スクーン（母音なし）</string>
     <string name="elifba_h_shadda">シャッダ（重子音）</string>
     <string name="elifba_h_tanwin">タンウィーン (an, in, un)</string>
+    <string name="quran_showTl">ローマ字の読みを表示</string>
     <string name="app_name">時刻と日付</string>
 </resources>

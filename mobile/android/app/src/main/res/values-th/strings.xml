@@ -4493,5 +4493,6 @@
     <string name="elifba_h_sukun">ซุกูน (ไม่มีสระ)</string>
     <string name="elifba_h_shadda">ชัดดะฮ์ (ซ้อนเสียง)</string>
     <string name="elifba_h_tanwin">ตันวีน (อัน อิน อุน)</string>
+    <string name="quran_showTl">แสดงคำอ่านอักษรละติน</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

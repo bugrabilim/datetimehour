@@ -4493,5 +4493,6 @@
     <string name="elifba_h_sukun">Cəzm (sükun)</string>
     <string name="elifba_h_shadda">Şəddə (qoşa səs)</string>
     <string name="elifba_h_tanwin">Tənvin (ən, in, un)</string>
+    <string name="quran_showTl">Latın hərfləri ilə oxunuşu göstər</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

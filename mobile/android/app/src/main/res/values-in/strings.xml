@@ -4493,5 +4493,6 @@
     <string name="elifba_h_sukun">Sukun (mati)</string>
     <string name="elifba_h_shadda">Syaddah (ganda)</string>
     <string name="elifba_h_tanwin">Tanwin (an, in, un)</string>
+    <string name="quran_showTl">Tampilkan transliterasi Latin</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

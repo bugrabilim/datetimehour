@@ -4493,5 +4493,6 @@
     <string name="elifba_h_sukun">Sukun (mati)</string>
     <string name="elifba_h_shadda">Sabdu (sebutan berganda)</string>
     <string name="elifba_h_tanwin">Tanwin (an, in, un)</string>
+    <string name="quran_showTl">Tunjukkan transliterasi Rumi</string>
     <string name="app_name">Masa &amp; Tarikh</string>
 </resources>

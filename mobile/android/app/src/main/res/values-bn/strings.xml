@@ -4493,5 +4493,6 @@
     <string name="elifba_h_sukun">জযম (সাকিন)</string>
     <string name="elifba_h_shadda">তাশদীদ (দ্বিত্ব)</string>
     <string name="elifba_h_tanwin">তানবীন (আন, ইন, উন)</string>
+    <string name="quran_showTl">ল্যাটিন হরফে উচ্চারণ দেখান</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

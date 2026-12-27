@@ -4493,5 +4493,6 @@
     <string name="elifba_h_sukun">Sukun (unlisiz)</string>
     <string name="elifba_h_shadda">Tashdid (qo\'sh)</string>
     <string name="elifba_h_tanwin">Tanvin (an, in, un)</string>
+    <string name="quran_showTl">Lotin harflarida o\'qilishini ko\'rsatish</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

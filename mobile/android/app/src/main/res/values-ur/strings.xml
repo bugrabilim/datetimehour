@@ -4493,5 +4493,6 @@
     <string name="elifba_h_sukun">جزم</string>
     <string name="elifba_h_shadda">تشدید</string>
     <string name="elifba_h_tanwin">تنوین</string>
+    <string name="quran_showTl">لاطینی حروف میں تلفظ دکھائیں</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

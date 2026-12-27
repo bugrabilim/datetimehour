@@ -100,6 +100,7 @@ object Quran {
         private set
     private var arabic: List<String> = emptyList()
     private var english: List<String> = emptyList()
+    private var latin: List<String> = emptyList()
 
     fun load(c: Context) {
         if (::suras.isInitialized) return
@@ -114,10 +115,13 @@ object Quran {
         juz = (0 until j.length()).map { j.getJSONArray(it).let { r -> r.getInt(0) to r.getInt(1) } }
         arabic = read("quran-ar.txt").lineSequence().take(6236).toList()
         english = read("quran-en.txt").lineSequence().take(6236).toList()
+        latin = read("quran-tl.txt").lineSequence().take(6236).toList()
     }
 
     fun ar(sura: Int, aya: Int) = arabic[suras[sura - 1].start + aya - 1]
     fun en(sura: Int, aya: Int) = english[suras[sura - 1].start + aya - 1]
+    /** Latin okunuş (Tanzil, 27 Aralık 2026) */
+    fun tl(sura: Int, aya: Int) = latin[suras[sura - 1].start + aya - 1]
 
     /** Diyanet'in meal sitesinde ayet */
     fun diyanetUrl(sura: Int, aya: Int) = "https://kuran.diyanet.gov.tr/kuran?sure=$sura&ayet=$aya&mode=kuran-meal"
@@ -238,6 +242,7 @@ fun SuraScreen(sura: Int, startAya: Int, onBack: () -> Unit) {
     val s = Quran.suras[sura - 1]
     var size by remember { mutableIntStateOf(Prefs.store.getInt("quran.size", 24)) }
     var showEn by remember { mutableStateOf(Prefs.store.getBoolean("quran.en", Strings.lang == "en" || Strings.lang == "de")) }
+    var showTl by remember { mutableStateOf(Prefs.store.getBoolean("quran.tl", false)) }
     var mark by remember { mutableStateOf(Quran.bookmark) }
     var themeId by remember { mutableStateOf(QuranPlan.theme) }
     val pal = QuranPlan.palette(themeId)
@@ -258,6 +263,11 @@ fun SuraScreen(sura: Int, startAya: Int, onBack: () -> Unit) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(L("quran.showEn"), Modifier.weight(1f), color = pal.ink, fontSize = 14.sp)
                     SoftSwitch(showEn, { showEn = it; Prefs.store.edit().putBoolean("quran.en", it).apply() },
+                        colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(L("quran.showTl"), Modifier.weight(1f), color = pal.ink, fontSize = 14.sp)
+                    SoftSwitch(showTl, { showTl = it; Prefs.store.edit().putBoolean("quran.tl", it).apply() },
                         colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
                 }
                 if (Quran.mealSite != null) {
@@ -286,6 +296,7 @@ fun SuraScreen(sura: Int, startAya: Int, onBack: () -> Unit) {
                         }
                     }
                     RtlText(Quran.ar(sura, a), size, color = pal.ink)
+                    if (showTl) Ltr { Text(Quran.tl(sura, a), color = pal.ink, fontSize = 15.sp, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic) }
                     if (showEn) Text(Quran.en(sura, a), color = pal.muted, fontSize = 14.sp)
                 }
             }

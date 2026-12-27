@@ -39,6 +39,8 @@ struct QuranData: Sendable {
     let juz: [[Int]]
     let arabic: [String]
     let english: [String]
+    /// Latin okunuş (Tanzil, 27 Aralık 2026)
+    let latin: [String]
 }
 
 enum Quran {
@@ -76,11 +78,12 @@ enum Quran {
         func lines(_ name: String) -> [String] {
             Array(resourceText(name, "txt").split(separator: "\n", omittingEmptySubsequences: false).prefix(6236).map(String.init))
         }
-        return QuranData(suras: suras, juz: meta?.juz ?? [], arabic: lines("quran-ar"), english: lines("quran-en"))
+        return QuranData(suras: suras, juz: meta?.juz ?? [], arabic: lines("quran-ar"), english: lines("quran-en"), latin: lines("quran-tl"))
     }()
 
     static func ar(_ sura: Int, _ aya: Int) -> String { line(data.arabic, sura, aya) }
     static func en(_ sura: Int, _ aya: Int) -> String { line(data.english, sura, aya) }
+    static func tl(_ sura: Int, _ aya: Int) -> String { line(data.latin, sura, aya) }
     private static func line(_ l: [String], _ sura: Int, _ aya: Int) -> String {
         guard sura >= 1, sura <= data.suras.count else { return "" }
         let i = data.suras[sura - 1].start + aya - 1
@@ -242,6 +245,7 @@ struct SuraView: View {
     @AppStorage(Quran.bookmarkKey) private var bookmark = ""
     @AppStorage("quran.size") private var size = 24
     @AppStorage("quran.en") private var showEn = AppLocale.code == "en" || AppLocale.code == "de"
+    @AppStorage("quran.tl") private var showTl = false
     @AppStorage(QuranPlan.themeKey) private var theme = "app"
 
     var body: some View {
@@ -252,6 +256,7 @@ struct SuraView: View {
                 LazyVStack(spacing: 10) {
                     QuranReadingOptions()
                     Toggle(L("quran.showEn"), isOn: $showEn).tint(Theme.accent).font(.subheadline).foregroundStyle(pal.ink)
+                    Toggle(L("quran.showTl"), isOn: $showTl).tint(Theme.accent).font(.subheadline).foregroundStyle(pal.ink)
                     if let site = Quran.mealSite {
                         Link(destination: Quran.mealURL(sura, 1, to: s.ayas)) {
                             Label(L("quran.\(Quran.mealKey)"), systemImage: "arrow.up.right.square")
@@ -275,6 +280,10 @@ struct SuraView: View {
                                 }
                             }
                             ArabicText(text: Quran.ar(sura, a), size: CGFloat(size), color: pal.ink)
+                            if showTl {
+                                Text(Quran.tl(sura, a)).font(.subheadline.italic()).foregroundStyle(pal.ink)
+                                    .frame(maxWidth: .infinity, alignment: .leading).environment(\.layoutDirection, .leftToRight)
+                            }
                             if showEn {
                                 Text(Quran.en(sura, a)).font(.subheadline).foregroundStyle(pal.muted)
                                     .frame(maxWidth: .infinity, alignment: .leading)

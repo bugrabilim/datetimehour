@@ -4493,5 +4493,6 @@
     <string name="elifba_h_sukun">Сукун (дауыссыз)</string>
     <string name="elifba_h_shadda">Шадда (қосарлы)</string>
     <string name="elifba_h_tanwin">Тануин (ан, ин, ун)</string>
+    <string name="quran_showTl">Латын әріптерімен оқылуын көрсету</string>
     <string name="app_name">Уақыт және дата</string>
 </resources>

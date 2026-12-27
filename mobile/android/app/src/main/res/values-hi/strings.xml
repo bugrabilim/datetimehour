@@ -4493,5 +4493,6 @@
     <string name="elifba_h_sukun">जज़्म (सुकून)</string>
     <string name="elifba_h_shadda">तश्दीद (दोहरा)</string>
     <string name="elifba_h_tanwin">तनवीन (अन, इन, उन)</string>
+    <string name="quran_showTl">लैटिन अक्षरों में उच्चारण दिखाएँ</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

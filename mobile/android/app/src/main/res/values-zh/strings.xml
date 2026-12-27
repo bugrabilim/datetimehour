@@ -4493,5 +4493,6 @@
     <string name="elifba_h_sukun">静符（无元音）</string>
     <string name="elifba_h_shadda">叠音符（双辅音）</string>
     <string name="elifba_h_tanwin">鼻音符 (an, in, un)</string>
+    <string name="quran_showTl">显示拉丁字母转写</string>
     <string name="app_name">时间与日期</string>
 </resources>

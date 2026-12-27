@@ -42,7 +42,25 @@ function readTanzil(file) {
 
 const ar = readTanzil("quran-simple.txt");
 const en = readTanzil("en.pickthall.txt");
-if (ar.verses.length !== 6236 || en.verses.length !== 6236) throw new Error("ayet sayısı 6236 olmalı");
+// Latin okunuş (27 Aralık 2026, namaz rakip analizi A): Tanzil "en.transliteration" (ticari olmayan kullanım, atıfla).
+// Dosya sözlük sırasıyla gelir; sure/ayet sırasına dizilir. İşaretler sade yazıya çevrilir: altı çizili harf uzun ünlü ya da
+// kalın ünsüz (ā ī ū ḥ ṣ ṭ ḍ ẓ), kalın yazı (son ek, okunmayan harf) düz, "AA" ayn (ʿ).
+const tl = readTanzil("en.transliteration.txt");
+tl.verses.sort((x, y) => x.s - y.s || x.a - y.a);
+// Kaynaktaki tek yazım hatası: Nâs 6'nın sonu "al-nnāsi"
+tl.verses[6235].t = tl.verses[6235].t.replace(/<b>m<\/b>$/, "<b>i</b>");
+const LONG = { a: "ā", i: "ī", u: "ū", h: "ḥ", s: "ṣ", t: "ṭ", d: "ḍ", z: "ẓ", A: "Ā", I: "Ī", U: "Ū", H: "Ḥ", S: "Ṣ", T: "Ṭ", D: "Ḍ", Z: "Ẓ" };
+function translit(t) {
+  return t
+    .replace(/<u>([\s\S]*?)<\/u>/gi, (_, x) => /^(th|dh|sh|kh|gh)$/i.test(x) ? x : x.length <= 2 ? [...x].map((c, i) => (i === 0 ? LONG[c] ?? c : c === x[0] ? "" : c)).join("") : x)
+    .replace(/<\/?b>/gi, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/AA/g, "ʿ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+if (ar.verses.length !== 6236 || en.verses.length !== 6236 || tl.verses.length !== 6236) throw new Error("ayet sayısı 6236 olmalı");
+tl.verses.forEach((v, i) => { if (v.s !== ar.verses[i].s || v.a !== ar.verses[i].a) throw new Error(`okunuş sıra farkı ${v.s}:${v.a}`); });
 ar.verses.forEach((v, i) => {
   if (v.s !== en.verses[i].s || v.a !== en.verses[i].a) throw new Error(`sıra farkı ${v.s}:${v.a}`);
 });
@@ -120,6 +138,7 @@ for (const l of LANGS) if (!(sayings[l] || []).length) throw new Error(`sayings.
 const files = {
   "quran-ar.txt": ar.verses.map((v) => v.t).join("\n") + "\n\n" + ar.notice.join("\n") + "\n",
   "quran-en.txt": en.verses.map((v) => v.t).join("\n") + "\n\n" + en.notice.join("\n") + "\n",
+  "quran-tl.txt": tl.verses.map((v) => translit(v.t)).join("\n") + "\n\n" + tl.notice.join("\n") + "\n",
   "quran-meta.json": JSON.stringify({ suras, juz }) + "\n",
   "duas.json": JSON.stringify(duas) + "\n",
   "esma.json": JSON.stringify(esma) + "\n",

@@ -60119,5 +60119,29 @@
     "ms": "Tanwin (an, in, un)",
     "uz": "Tanvin (an, in, un)",
     "kk": "Тануин (ан, ин, ун)"
+  },
+  "quran.showTl": {
+    "tr": "Latin harfleriyle okunuşu göster",
+    "en": "Show transliteration",
+    "de": "Umschrift anzeigen",
+    "az": "Latın hərfləri ilə oxunuşu göstər",
+    "ar": "إظهار النطق بالحروف اللاتينية",
+    "id": "Tampilkan transliterasi Latin",
+    "ur": "لاطینی حروف میں تلفظ دکھائیں",
+    "fa": "نمایش تلفظ با حروف لاتین",
+    "fr": "Afficher la translittération",
+    "ru": "Показать транслитерацию",
+    "ja": "ローマ字の読みを表示",
+    "ko": "로마자 발음 표시",
+    "zh": "显示拉丁字母转写",
+    "fil": "Ipakita ang transliterasyon",
+    "th": "แสดงคำอ่านอักษรละติน",
+    "es": "Mostrar transliteración",
+    "pt": "Mostrar transliteração",
+    "hi": "लैटिन अक्षरों में उच्चारण दिखाएँ",
+    "bn": "ল্যাটিন হরফে উচ্চারণ দেখান",
+    "ms": "Tunjukkan transliterasi Rumi",
+    "uz": "Lotin harflarida o'qilishini ko'rsatish",
+    "kk": "Латын әріптерімен оқылуын көрсету"
   }
 }

@@ -4493,5 +4493,6 @@
     <string name="elifba_h_sukun">수쿤 (모음 없음)</string>
     <string name="elifba_h_shadda">샷다 (겹자음)</string>
     <string name="elifba_h_tanwin">탄윈 (an, in, un)</string>
+    <string name="quran_showTl">로마자 발음 표시</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

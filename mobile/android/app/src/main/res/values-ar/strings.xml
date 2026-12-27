@@ -4493,5 +4493,6 @@
     <string name="elifba_h_sukun">سكون</string>
     <string name="elifba_h_shadda">شدة</string>
     <string name="elifba_h_tanwin">تنوين</string>
+    <string name="quran_showTl">إظهار النطق بالحروف اللاتينية</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

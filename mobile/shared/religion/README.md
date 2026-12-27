@@ -1,7 +1,7 @@
 # Kur'an ve dua verisi
 
-`node mobile/shared/gen-religion.mjs` bu klasördeki kaynaklardan uygulamalara dört dosya yazar
-(`mobile/ios/App/Resources` ve `mobile/android/app/src/main/assets`): `quran-ar.txt`, `quran-en.txt`,
+`node mobile/shared/gen-religion.mjs` bu klasördeki kaynaklardan uygulamalara dosyaları yazar
+(`mobile/ios/App/Resources` ve `mobile/android/app/src/main/assets`): `quran-ar.txt`, `quran-en.txt`, `quran-tl.txt`,
 `quran-meta.json`, `duas.json`. CI (`.github/workflows/mobile-checks.yml`) `--check` ile güncel mi diye denetler.
 
 ## Kaynaklar ve lisanslar (30 Ekim 2026)
@@ -11,6 +11,7 @@
 | `source/quran-simple.txt` | Tanzil Projesi, Quran Text Simple 1.1 (tanzil.net/download) | CC BY 3.0. Değiştirilmeden kopyalanabilir; kaynak (Tanzil Projesi) açıkça yazılmalı ve tanzil.net'e bağlantı verilmeli; telif bloğu türetilen dosyalarda korunmalı. `quran-ar.txt` sonunda blok aynen durur; uygulamalarda Kur'an listesinin ve her surenin altında atıf + tanzil.net bağlantısı var. |
 | `source/quran-data.js` | Tanzil Projesi, sure ve cüz bilgisi | CC BY 3.0 (aynı atıf). |
 | `source/en.pickthall.txt` | M. M. Pickthall, *The Meaning of the Glorious Koran* (1930), Tanzil'deki dijital metin | Çevirmen 1936'da vefat etti: eser kamu malı. Tanzil'in çeviriler için "ticari olmayan kullanım" şartı vardır; Saat Tarih ticari değildir (30 Ekim 2026, sahibin kararı). Dosyanın başlık bloğu korunur. |
+| `source/en.transliteration.txt` | Tanzil Projesi, "Transliteration" (en.transliteration, son güncelleme 6 Eylül 2010) | Tanzil çevirileri ticari olmayan kullanım için, kaynak belirtilerek; Saat Tarih ticari değildir. `quran-tl.txt` (27 Aralık 2026): işaretler sade yazıya çevrilir (altı çizili harf ā ī ū ḥ ṣ ṭ ḍ ẓ, "AA" ʿ), başlık bloğu korunur; Nâs 6'nın sonundaki yazım hatası düzeltilir. Uygulamada sure okurken "Latin harfleriyle okunuşu göster" (`quran.tl`, varsayılan kapalı). |
 | `surahs-tr.json` | Türkçe sure adları (Diyanet yazımı) | Ad listesi, telif konusu değil. |
 | `duas.json` | Dualar | Kur'an'dan olanlar (`quran`: ayet ve başlangıç sözcüğü) Tanzil metninden birebir alınır; diğerlerinin Arapçası yaygın metinlerden, okunuş ve anlamlar bu proje için yazıldı. |
 

@@ -120,6 +120,7 @@ targets:
       - path: App/Resources/quran-meta.json
       - path: App/Resources/quran-ar.txt
       - path: App/Resources/quran-en.txt
+      - path: App/Resources/quran-tl.txt
     dependencies:
       - package: SaatCore
       - sdk: WidgetKit.framework

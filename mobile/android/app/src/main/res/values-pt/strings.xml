@@ -4493,5 +4493,6 @@
     <string name="elifba_h_sukun">Sukun (sem vogal)</string>
     <string name="elifba_h_shadda">Shadda (dobrada)</string>
     <string name="elifba_h_tanwin">Tanwin (an, in, un)</string>
+    <string name="quran_showTl">Mostrar transliteração</string>
     <string name="app_name">Hora e Data</string>
 </resources>
