@@ -125,10 +125,30 @@ struct ToolPrimaryBar: View {
     let primary: String
     var secondary: String?
     var onSecondary: () -> Void = {}
+    /// "Daha fazla" altta, ana düğmenin yanında (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 5);
+    /// ikincil düğme varsa yalnız simge
+    var more: [MoreItem] = []
     let onPrimary: () -> Void
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 10) {
+            if !more.isEmpty {
+                Menu {
+                    ForEach(more) { item in
+                        Button(role: item.destructive ? .destructive : nil, action: item.action) { Label(item.title, systemImage: item.icon) }
+                    }
+                } label: {
+                    if secondary != nil {
+                        Image(systemName: "square.grid.2x2.fill").foregroundStyle(Theme.accent)
+                            .frame(width: 56, height: 52)
+                            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.accent, lineWidth: 1))
+                            .accessibilityLabel(L("common.more"))
+                    } else {
+                        PageButtonLabel(title: L("common.more"), icon: "square.grid.2x2.fill")
+                    }
+                }
+                .buttonStyle(.plain)
+            }
             if let secondary {
                 RoundButton(title: secondary, action: onSecondary)
             }

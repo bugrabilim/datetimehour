@@ -95,19 +95,6 @@ struct SleepView: View {
 
     var body: some View {
         Form {
-            // Uzun açıklamalar ekranda değil "Nasıl çalışır?" alt sayfasında (doğal tasarım madde 13)
-            Section {
-                HowItWorks(sections: [
-                    (L("sleep.plan"), L("sleep.plan.note")),
-                    (L("sleep.cycles"), L("sleep.cycles.note")),
-                    (L("alarm.smart"), L("smart.how") + " " + L("smart.howAll")),
-                    (L("sleep.sounds"), L("sleep.sounds.note") + " " + L("sleep.mixNote")),
-                    (L("alarm.sunrise"), L("sleep.sunriseInfo")),
-                    (L("settings.privacy"), L("sleep.privacy")),
-                ])
-            }
-            .listRowBackground(Color.clear)
-            .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
             Section {
                 Toggle(L("sleep.plan.use"), isOn: $on).tint(Theme.accent)
                 if on {
@@ -194,6 +181,19 @@ struct SleepView: View {
             }
             .listRowBackground(Color.clear)
 
+            // Uzun açıklamalar ekranda değil "Nasıl çalışır?" alt sayfasında (doğal tasarım madde 13); sayfanın sonunda (27 Aralık 2026)
+            Section {
+                HowItWorks(sections: [
+                    (L("sleep.plan"), L("sleep.plan.note")),
+                    (L("sleep.cycles"), L("sleep.cycles.note")),
+                    (L("alarm.smart"), L("smart.how") + " " + L("smart.howAll")),
+                    (L("sleep.sounds"), L("sleep.sounds.note") + " " + L("sleep.mixNote")),
+                    (L("alarm.sunrise"), L("sleep.sunriseInfo")),
+                    (L("settings.privacy"), L("sleep.privacy")),
+                ])
+            }
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
         }
         .themedBackground()
         .navigationTitle(L("sleep.title"))

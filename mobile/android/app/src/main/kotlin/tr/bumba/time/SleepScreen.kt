@@ -197,15 +197,6 @@ fun SleepScreen() {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        // Uzun açıklamalar ekranda değil "Nasıl çalışır?" alt sayfasında (doğal tasarım madde 13)
-        HowItWorks(listOf(
-            L("sleep.plan") to L("sleep.plan.note"),
-            L("sleep.cycles") to L("sleep.cycles.note"),
-            L("alarm.smart") to (L("smart.how") + " " + L("smart.howAll")),
-            L("sleep.sounds") to (L("sleep.sounds.note") + " " + L("sleep.mixNote")),
-            L("alarm.sunrise") to L("sleep.sunriseInfo"),
-            L("settings.privacy") to L("sleep.privacy"),
-        ))
         SectionTitle(L("sleep.plan"))
         AppCard {
             SwitchRow(L("sleep.plan.use"), on) { on = it; SleepPlan.on = it; if (it) ask(); changed() }
@@ -343,6 +334,15 @@ fun SleepScreen() {
         }
 
         Spacer(Modifier.height(8.dp))
+        // Uzun açıklamalar ekranda değil "Nasıl çalışır?" alt sayfasında (doğal tasarım madde 13); sayfanın sonunda (27 Aralık 2026)
+        HowItWorks(listOf(
+            L("sleep.plan") to L("sleep.plan.note"),
+            L("sleep.cycles") to L("sleep.cycles.note"),
+            L("alarm.smart") to (L("smart.how") + " " + L("smart.howAll")),
+            L("sleep.sounds") to (L("sleep.sounds.note") + " " + L("sleep.mixNote")),
+            L("alarm.sunrise") to L("sleep.sunriseInfo"),
+            L("settings.privacy") to L("sleep.privacy"),
+        ))
     }
 
     if (picking) {

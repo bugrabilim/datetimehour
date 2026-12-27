@@ -173,7 +173,8 @@ fun ToolFrame(
                 Modifier.fillMaxWidth().background(Theme.c.bg.copy(alpha = 0.92f)).padding(16.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                if (menu.isNotEmpty()) MoreButton(menu, Modifier.weight(1f))
+                // Üç düğme sığmaz: ikincil düğme varsa Daha fazla yalnız simge (kare)
+                if (menu.isNotEmpty()) MoreButton(menu, if (secondary != null) Modifier.width(56.dp) else Modifier.weight(1f), compact = secondary != null)
                 if (secondary != null) RoundButton(secondary, false, Modifier.weight(1f), onSecondary)
                 if (primary != null) RoundButton(primary, true, Modifier.weight(if (secondary != null || menu.isNotEmpty()) 1.3f else 1f), onPrimary)
             }
@@ -194,10 +195,15 @@ fun PageButton(title: String, modifier: Modifier = Modifier, icon: ImageVector? 
 
 /** Altta "Daha fazla" düğmesi: dokununca seçenek listesi */
 @Composable
-fun MoreButton(items: List<Pair<String, () -> Unit>>, modifier: Modifier = Modifier) {
+fun MoreButton(items: List<Pair<String, () -> Unit>>, modifier: Modifier = Modifier, compact: Boolean = false) {
     var open by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     Box(modifier) {
-        PageButton(L("common.more"), Modifier.fillMaxWidth(), androidx.compose.material.icons.Icons.Filled.GridView) { open = true }
+        if (compact) androidx.compose.material3.OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+            shape = RoundedCornerShape(16.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Theme.c.accent),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
+            Icon(androidx.compose.material.icons.Icons.Filled.GridView, L("common.more"), tint = Theme.c.accent)
+        }
+        else PageButton(L("common.more"), Modifier.fillMaxWidth(), androidx.compose.material.icons.Icons.Filled.GridView) { open = true }
         androidx.compose.material3.DropdownMenu(open, { open = false }) {
             for ((label, action) in items) {
                 androidx.compose.material3.DropdownMenuItem({ Text(label) }, { open = false; action() })

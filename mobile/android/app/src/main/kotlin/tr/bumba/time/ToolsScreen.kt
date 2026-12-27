@@ -300,7 +300,7 @@ private fun Stopwatch() {
                 now = System.currentTimeMillis()
                 saveExtra(extra + StopwatchItem(start = now))
             }) { Text("+ " + L("sw.multi.add"), color = Theme.c.accent) }
-            Text(L("sw.multi.note"), color = Theme.c.muted, fontSize = 13.sp)
+            // Açıklama ana ekranda yok (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4)
             Spacer(Modifier.height(16.dp))
         }
     }

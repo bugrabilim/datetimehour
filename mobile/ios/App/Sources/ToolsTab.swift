@@ -112,11 +112,6 @@ struct StopwatchView: View {
         .navigationTitle(L("tools.hub.cards.stopwatch.name"))
         .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                MoreMenu(items: menuItems)
-            }
-        }
         .fullScreenCover(isPresented: $full) { fullscreen }
     }
 
@@ -143,14 +138,14 @@ struct StopwatchView: View {
         Group {
             if start > 0 {
                 ToolPrimaryBar(primary: L("tools.stopwatch.stop"), secondary: L("tools.stopwatch.lap"),
-                               onSecondary: { lapsRaw = (laps + [t]).map { String($0) }.joined(separator: ",") }) {
+                               onSecondary: { lapsRaw = (laps + [t]).map { String($0) }.joined(separator: ",") }, more: menuItems) {
                     acc = t
                     start = 0
                 }
             } else {
                 ToolPrimaryBar(primary: L(t > 0 ? "tools.stopwatch.resume" : "tools.stopwatch.start"),
                                secondary: t > 0 ? L("tools.stopwatch.reset") : nil,
-                               onSecondary: { acc = 0; lapsRaw = "" }) {
+                               onSecondary: { acc = 0; lapsRaw = "" }, more: menuItems) {
                     start = Date().timeIntervalSinceReferenceDate
                     BadgeStore.shared.hit(.kronometre)
                 }
@@ -281,7 +276,7 @@ struct StopwatchView: View {
                 } label: { Label(L("sw.multi.add"), systemImage: "plus") }
                     .foregroundStyle(Theme.accent)
             }
-            Text(L("sw.multi.note")).font(.footnote).foregroundStyle(Theme.muted)
+            // Açıklama ana ekranda yok (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4)
         } header: {
             Text(L("sw.multi.heading"))
         }
