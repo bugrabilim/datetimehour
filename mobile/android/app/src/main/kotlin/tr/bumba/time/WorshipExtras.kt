@@ -127,12 +127,13 @@ object RelDays {
 
 /** Vakitler'de: "Yaklaşan: Arefe · 3 gün kaldı"; dokununca dini günler listesi */
 @Composable
-fun UpcomingReligiousLine(today: LocalDate, onOpen: () -> Unit) {
+fun UpcomingReligiousLine(today: LocalDate, big: Boolean = false, onOpen: () -> Unit) {
     val e = RelDays.next(today) ?: return
+    // Vakitler ana sayfasında büyük (27 Aralık 2026, patronun isteği)
     Text(
         T("relday.upcoming", e.name, RelDays.whenText(e.date, today)),
         Modifier.clickable(onClick = onOpen).padding(vertical = 2.dp),
-        color = Theme.c.accent, fontSize = 14.sp, fontWeight = FontWeight.Medium,
+        color = Theme.c.accent, fontSize = if (big) 18.sp else 14.sp, fontWeight = if (big) FontWeight.SemiBold else FontWeight.Medium,
     )
 }
 

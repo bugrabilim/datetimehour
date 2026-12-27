@@ -4462,5 +4462,6 @@
     <string name="wxc_pFalling">하강 중</string>
     <string name="wxc_pSteady">안정</string>
     <string name="wxc_hourly">시간별 예보</string>
+    <string name="worship_others">다른 예배 항목</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

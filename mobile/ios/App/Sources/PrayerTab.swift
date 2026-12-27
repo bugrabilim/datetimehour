@@ -10,7 +10,7 @@ struct PrayerTab: View {
     /// İbadet bölümünün altındaki satırlardan açılan sayfalar
     @State private var route: PrayerRoute?
 
-    enum PrayerRoute: Hashable { case monthly, method, imsakiye, worship, details }
+    enum PrayerRoute: Hashable { case monthly, method, imsakiye, worship, details, qibla, quran, zikir, track }
 
     var body: some View {
         NavigationStack {
@@ -23,10 +23,20 @@ struct PrayerTab: View {
                             // Yer değişince ya da vakit girince kilit ekranındaki sayaç ileri taşınır
                             .onChange(of: place.name) { LiveActivities.sync() }
                             .onChange(of: place.schedule.next(after: context.date)?.at) { LiveActivities.sync() }
-                        // İbadet satırı (2. analiz #199): dört kare, hepsi "İbadet" sayfasında
-                        WorshipRow { route = .worship }
-                        // Eski "…" menüsü (sahibin isteği, 15 Kasım 2026: üstteki üç nokta kalktı, içindekiler İbadet'in altında)
+                        // Tek "Daha fazla" (27 Aralık 2026, patronun isteği: İbadet kareleri ve Daha fazla birleşti)
                         PrayerToolRows(place: place, sharing: $sharing, route: $route)
+                        // Bildirimler sağ üstteki zil yerine en altta düğme (27 Aralık 2026, patronun isteği)
+                        Button { showNotify = true } label: {
+                            HStack(spacing: 8) {
+                                Image(systemName: notifyOn ? "bell.fill" : "bell")
+                                Text(L("notify.heading")).font(.system(size: 16, weight: .semibold))
+                            }
+                            .foregroundStyle(Theme.accent)
+                            .frame(maxWidth: .infinity, minHeight: 52)
+                            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.accent, lineWidth: 1))
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 6).padding(.bottom, 20)
@@ -35,8 +45,8 @@ struct PrayerTab: View {
                 }
                 .background(AppBackdrop().ignoresSafeArea())
             }
-            .navigationTitle(L("tab.prayer"))
-            .navigationBarTitleDisplayMode(.large)
+            // Başlık yok (27 Aralık 2026, patronun isteği); hava sayfası gibi
+            .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(item: $route) { r in
                 let place = PlaceModel.shared.place
                 switch r {
@@ -44,18 +54,14 @@ struct PrayerTab: View {
                 case .method: PrayerMethodView()
                 case .worship: WorshipLinks().navigationTitle(L("worship.title"))
                 case .details: PrayerDetailsView()
+                case .qibla: QiblaView()
+                case .quran: QuranView()
+                case .zikir: ZikirView()
+                case .track: TrackerView()
                 case .imsakiye:
                     if let ramadan = CalendarData.shared.nextRamadan(from: CalendarDay(Date())) {
                         ImsakiyeView(place: place, ramadan: ramadan)
                     }
-                }
-            }
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { showNotify = true } label: {
-                        Image(systemName: notifyOn ? "bell.fill" : "bell")
-                    }
-                    .accessibilityLabel(L("notify.heading"))
                 }
             }
             .sheet(isPresented: $showNotify) { NotificationSettingsView() }
@@ -79,16 +85,19 @@ struct PrayerPanel: View {
         let schedule = place.schedule
         let next = schedule.next(after: now)
         VStack(alignment: .leading, spacing: 12) {
-            PlacePicker()
+            // Konum hava sayfasındaki gibi sağ üstte, köşeden içeride (27 Aralık 2026, patronun isteği; Android'de de aynı)
+            HStack { Spacer(minLength: 40); PlacePicker(font: .headline).lineLimit(1).frame(minHeight: 44) }
+                .padding(.trailing, 6).padding(.top, 4)
             SavedPlaceChips()
             VStack(alignment: .leading, spacing: 4) {
-                // Bugünün miladi ve hicri tarihi (Diyanet takvimi)
+                // Bugünün miladi ve hicri tarihi büyük (Diyanet takvimi)
+                Text(Fmt.longDate(now, tz: place.zone))
+                    .font(AppFonts.serif ? .custom("Literata-SemiBold", size: 24, relativeTo: .title2) : .system(size: 24, weight: .semibold))
+                    .foregroundStyle(Theme.text)
                 if let h = Hijri.date(now, timeZone: place.zone) {
-                    Text(Fmt.longDate(now, tz: place.zone) + " · " + h.text)
-                        .font(.footnote)
-                        .foregroundStyle(Theme.muted)
+                    Text(h.text).font(.system(size: 19)).foregroundStyle(Theme.text)
                 }
-                UpcomingReligiousLine(today: CalendarDay(now, timeZone: place.zone))
+                UpcomingReligiousLine(today: CalendarDay(now, timeZone: place.zone), big: true)
             }
             if let next {
                 SkyCountdown(entries: schedule.entries(on: now), next: next, now: now)
@@ -538,6 +547,11 @@ private struct PrayerToolRows: View {
         // "⋯" yerine sayfanın sonunda "Daha fazla" (25 Aralık 2026, patronun kararı)
         SectionTitle(text: L("common.more")).frame(maxWidth: .infinity, alignment: .leading)
         VStack(spacing: 4) {
+            row("compass", L("qibla.title")) { route = .qibla }
+            row("book", L("quran.title")) { route = .quran }
+            row("beads", L("zikir.title")) { route = .zikir }
+            row("checklist", L("track.title")) { route = .track }
+            row("star_crescent", L("worship.others")) { route = .worship }
             row("sun", L("settings.details")) { route = .details }
             row("share", L("share.prayer")) { sharing = true }
             row("calendar", L("prayer.monthly")) { route = .monthly }

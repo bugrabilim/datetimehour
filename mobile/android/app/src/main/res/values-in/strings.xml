@@ -4462,5 +4462,6 @@
     <string name="wxc_pFalling">Turun</string>
     <string name="wxc_pSteady">Stabil</string>
     <string name="wxc_hourly">Prakiraan per jam</string>
+    <string name="worship_others">Bagian ibadah lainnya</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

@@ -3,6 +3,7 @@ package tr.bumba.time
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.border
 import androidx.compose.ui.draw.clip
@@ -97,24 +98,21 @@ fun PrayerScreen() {
     NotifyPrefs.load()
     Column(Modifier.fillMaxSize()) {
         val shareCtx = androidx.compose.ui.platform.LocalContext.current
-        SubBar(L("tab.prayer"), actions = {
-            IconButton(onClick = { page = "notify" }) {
-                Icon(
-                    if (NotifyPrefs.enabled) Icons.Filled.Notifications else Icons.Outlined.Notifications,
-                    L("notify.heading"), tint = Theme.c.accent,
-                )
-            }
-        })
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(top = 16.dp, bottom = 16.dp),
             horizontalAlignment = Alignment.Start,
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            PlacePicker()
+            // Başlık ve sağ üstteki zil yok; konum hava sayfasındaki gibi sağ üstte, köşeden içeride
+            // (27 Aralık 2026, patronun isteği). iOS'ta da aynı.
+            Row(Modifier.fillMaxWidth().padding(start = 40.dp, end = 6.dp, top = 4.dp), horizontalArrangement = Arrangement.End) {
+                PlacePicker(Modifier.heightIn(min = 48.dp))
+            }
             SavedPlaceChips()
-            // Bugünün miladi ve hicri tarihi (Diyanet takvimi)
-            Hijri.date(today)?.let { Text(Fmt.longDate(today) + " · " + it.text, color = Theme.c.muted, fontSize = 13.sp) }
-            UpcomingReligiousLine(today) { page = "reldays" }
+            // Bugünün miladi ve hicri tarihi büyük (Diyanet takvimi)
+            Text(Fmt.longDate(today), color = Theme.c.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold, fontFamily = AppFonts.heading)
+            Hijri.date(today)?.let { Text(it.text, color = Theme.c.text, fontSize = 19.sp) }
+            UpcomingReligiousLine(today, big = true) { page = "reldays" }
             if (next != null) SkyCountdown(entries, next, now)
             // Ramazan kartı (26 Aralık 2026): yalnız Şaban'ın son haftası, Ramazan ve bayramın ilk günü
             RamadanCard(place, now) { page = it }
@@ -157,20 +155,14 @@ fun PrayerScreen() {
             }
             // Bayram namazı (Diyanet: güneş + 38 dk) yalnız bayram ve arefe günü görünür
             if (PrayerMethod.isDiyanet(place)) BayramRow(today, now, place)
-            // İbadet satırı (2. analiz #199): dört kare, hepsi "İbadet" sayfasında; kilit ekranı anahtarı Bildirimler'de
-            Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(L("worship.title"), Modifier.weight(1f), color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-                TextButton(onClick = { page = "worship" }) { Text(L("countdowns.all") + " ›", color = Theme.c.accent) }
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                WorshipTile("compass", L("qibla.title"), Modifier.weight(1f)) { page = "qibla" }
-                WorshipTile("book", L("quran.title"), Modifier.weight(1f)) { page = "quran" }
-                WorshipTile("beads", L("zikir.title"), Modifier.weight(1f)) { page = "zikir" }
-                WorshipTile("checklist", L("track.title"), Modifier.weight(1f)) { page = "track" }
-            }
-            // "Daha fazla" (25 Aralık 2026, patronun isteği: üstte ⋯ yerine en altta)
+            // Tek "Daha fazla" (27 Aralık 2026, patronun isteği: İbadet kareleri ve Daha fazla birleşti; bildirimler en altta düğme)
             Text(L("common.more"), Modifier.padding(top = 6.dp), color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
             AppCard {
+                ToolRow("compass", L("qibla.title")) { page = "qibla" }
+                ToolRow("book", L("quran.title")) { page = "quran" }
+                ToolRow("beads", L("zikir.title")) { page = "zikir" }
+                ToolRow("checklist", L("track.title")) { page = "track" }
+                ToolRow("star_crescent", L("worship.others")) { page = "worship" }
                 ToolRow("sun", L("settings.details")) { page = "details" }
                 ToolRow("share", L("share.prayer")) {
                     Share.image(shareCtx, ShareCards.prayer(place, java.time.Instant.now()), "vakitler-${place.today(now)}.png", L("share.prayer"))
@@ -179,6 +171,12 @@ fun PrayerScreen() {
                 ToolRow("sliders", L("prayer.method.app"),
                     if (PrayerMethod.id(place) != "diyanet" || PrayerMethod.hanafi(place)) PrayerMethod.name(PrayerMethod.id(place)) else null) { page = "method" }
                 if (ramadan != null) ToolRow("night", T("imsakiye.title", ramadan.start.year)) { page = "imsakiye" }
+            }
+            OutlinedButton(onClick = { page = "notify" }, Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(top = 4.dp),
+                shape = RoundedCornerShape(16.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Theme.c.accent)) {
+                Icon(if (NotifyPrefs.enabled) Icons.Filled.Notifications else Icons.Outlined.Notifications, null, tint = Theme.c.accent)
+                Spacer(Modifier.width(8.dp))
+                Text(L("notify.heading"), color = Theme.c.accent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }
@@ -194,21 +192,6 @@ private fun ToolRow(icon: String, title: String, value: String? = null, onClick:
         Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
         if (value != null) Text(value, color = Theme.c.muted, fontSize = 13.sp, maxLines = 1)
         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Theme.c.muted)
-    }
-}
-
-/** İbadet satırındaki kare: simge kutusu ve kısa ad */
-@Composable
-private fun WorshipTile(icon: String, title: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Column(
-        modifier.aspectRatio(1f).paper(radius = 16).clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick).padding(6.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        DuoChip(icon, Theme.c.gold, box = 42.dp, glyph = 25.dp)
-        Spacer(Modifier.height(5.dp))
-        Text(title, color = Theme.c.text, fontSize = 12.sp, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            lineHeight = 14.sp, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
     }
 }
 

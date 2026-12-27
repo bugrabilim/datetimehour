@@ -4462,5 +4462,6 @@
     <string name="wxc_pFalling">Falling</string>
     <string name="wxc_pSteady">Steady</string>
     <string name="wxc_hourly">Hourly forecast</string>
+    <string name="worship_others">More worship sections</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

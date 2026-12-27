@@ -4462,5 +4462,6 @@
     <string name="wxc_pFalling">في انخفاض</string>
     <string name="wxc_pSteady">مستقر</string>
     <string name="wxc_hourly">توقعات كل ساعة</string>
+    <string name="worship_others">أقسام العبادة الأخرى</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

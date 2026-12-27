@@ -4462,5 +4462,6 @@
     <string name="wxc_pFalling">কমছে</string>
     <string name="wxc_pSteady">স্থির</string>
     <string name="wxc_hourly">ঘণ্টাভিত্তিক পূর্বাভাস</string>
+    <string name="worship_others">ইবাদতের অন্যান্য অংশ</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

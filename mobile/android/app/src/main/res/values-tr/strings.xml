@@ -4462,5 +4462,6 @@
     <string name="wxc_pFalling">Düşüyor</string>
     <string name="wxc_pSteady">Sabit</string>
     <string name="wxc_hourly">Saatlik tahmin</string>
+    <string name="worship_others">Diğer ibadet bölümleri</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

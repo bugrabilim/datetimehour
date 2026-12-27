@@ -60,11 +60,13 @@ enum RelDays {
 /// Vakitler'de: "Yaklaşan: Arefe · 3 gün kaldı"; dokununca dini günler listesi
 struct UpcomingReligiousLine: View {
     let today: CalendarDay
+    /// Vakitler ana sayfasında büyük (27 Aralık 2026, patronun isteği)
+    var big = false
     var body: some View {
         if let e = RelDays.next(today) {
             NavigationLink { ReligiousDaysView() } label: {
                 Text(T("relday.upcoming", e.name, RelDays.whenText(e.day, today)))
-                    .font(.subheadline.weight(.medium))
+                    .font(big ? .system(size: 18, weight: .semibold) : .subheadline.weight(.medium))
                     .foregroundStyle(Theme.accent)
                     .multilineTextAlignment(.leading)
             }

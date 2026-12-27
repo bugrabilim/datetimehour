@@ -4462,5 +4462,6 @@
     <string name="wxc_pFalling">En baisse</string>
     <string name="wxc_pSteady">Stable</string>
     <string name="wxc_hourly">Prévisions heure par heure</string>
+    <string name="worship_others">Autres rubriques de pratique</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

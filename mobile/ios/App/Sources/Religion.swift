@@ -1158,45 +1158,6 @@ struct ZakatView: View {
     }
 }
 
-/// Vakitler sekmesindeki "İbadet" bölümü
-/// Vakitler'deki ibadet satırı (2. analiz #199): dört kare (Kıble, Kur'an, Zikirmatik, Takip) ve "Tümü"
-struct WorshipRow: View {
-    let showAll: () -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text(L("worship.title")).font(.headline).foregroundStyle(Theme.text)
-                Spacer()
-                Button(L("countdowns.all") + " ›", action: showAll).foregroundStyle(Theme.accent)
-            }
-            HStack(spacing: 10) {
-                // İki tonlu simgeler (8 Kasım 2026, DUOTONE.md): kare 42/25, altın
-                tile(L("qibla.title"), "compass") { QiblaView() }
-                tile(L("quran.title"), "book") { QuranView() }
-                tile(L("zikir.title"), "beads") { ZikirView() }
-                tile(L("track.title"), "checklist") { TrackerView() }
-            }
-        }
-    }
-
-    private func tile<D: View>(_ title: String, _ icon: String, @ViewBuilder _ dest: @escaping () -> D) -> some View {
-        NavigationLink { dest() } label: {
-            VStack(spacing: 6) {
-                DuoChip(name: icon, color: Theme.gold, box: 42, glyph: 25)
-                Text(title).font(.caption).foregroundStyle(Theme.text).lineLimit(2).multilineTextAlignment(.center)
-                    .minimumScaleFactor(0.8)
-            }
-            .padding(6)
-            .frame(maxWidth: .infinity)
-            .aspectRatio(1, contentMode: .fit)
-            .background(RoundedRectangle(cornerRadius: 16).fill(Theme.surface))
-            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.border.opacity(0.5)))
-        }
-        .buttonStyle(.plain)
-    }
-}
-
 /// İbadet sayfası: bütün ibadet bölümleri (Vakitler › İbadet › Tümü)
 struct WorshipLinks: View {
     var body: some View {

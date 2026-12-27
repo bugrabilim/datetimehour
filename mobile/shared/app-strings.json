@@ -59375,5 +59375,29 @@
     "ms": "Ramalan setiap jam",
     "uz": "Soatlik prognoz",
     "kk": "Сағаттық болжам"
+  },
+  "worship.others": {
+    "tr": "Diğer ibadet bölümleri",
+    "en": "More worship sections",
+    "de": "Weitere Bereiche zur Glaubenspraxis",
+    "az": "Digər ibadət bölmələri",
+    "ar": "أقسام العبادة الأخرى",
+    "id": "Bagian ibadah lainnya",
+    "ur": "عبادت کے دیگر حصے",
+    "fa": "بخش‌های دیگر عبادت",
+    "fr": "Autres rubriques de pratique",
+    "ru": "Другие разделы ибадата",
+    "ja": "その他の礼拝と信仰",
+    "ko": "다른 예배 항목",
+    "zh": "其他宗教功课",
+    "fil": "Iba pang bahagi ng pagsamba",
+    "th": "หมวดอิบาดะฮ์อื่น ๆ",
+    "es": "Otras secciones de culto",
+    "pt": "Outras seções de culto",
+    "hi": "इबादत के अन्य भाग",
+    "bn": "ইবাদতের অন্যান্য অংশ",
+    "ms": "Bahagian ibadah lain",
+    "uz": "Boshqa ibodat boʻlimlari",
+    "kk": "Ғибадаттың басқа бөлімдері"
   }
 }
