@@ -4518,5 +4518,7 @@
     <string name="inherit_how1">Só se contam o cônjuge, filhos, filhas, mãe, pai e irmãos germanos. Netos, avós, meios-irmãos e outros parentes não entram; se existirem, o resultado pode mudar.</string>
     <string name="inherit_how2">São as quotas fixas comuns às escolas sunitas: marido 1/2 ou 1/4 (esposas 1/4 ou 1/8), uma filha 1/2, duas ou mais 2/3, mãe 1/3 ou 1/6, pai 1/6 mais o restante. Um filho recebe o dobro de uma filha. O direito xiita é diferente.</string>
     <string name="inherit_how3">Muitos países têm leis de herança diferentes; na Turquia, por exemplo, aplica-se o Código Civil turco. O que digitar não é guardado nem enviado para lugar nenhum.</string>
+    <string name="quran_listen">Ouvir a surata</string>
+    <string name="quran_tafsir">Tafsir</string>
     <string name="app_name">Hora e Data</string>
 </resources>

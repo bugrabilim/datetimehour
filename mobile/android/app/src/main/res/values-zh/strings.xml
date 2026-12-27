@@ -4518,5 +4518,7 @@
     <string name="inherit_how1">只计算配偶、儿子、女儿、母亲、父亲和同父母兄弟姐妹。不含孙辈、祖父母、同父异母或同母异父兄弟姐妹及其他亲属；如有这些人，结果可能不同。</string>
     <string name="inherit_how2">这是逊尼派各学派共同的固定份额：丈夫1/2或1/4（妻子1/4或1/8），独女1/2，两个及以上女儿2/3，母亲1/3或1/6，父亲1/6加剩余。儿子得女儿的两倍。什叶派教法不同。</string>
     <string name="inherit_how3">许多国家的继承法不同；例如土耳其适用土耳其民法典。您输入的信息不会保存，也不会发送到任何地方。</string>
+    <string name="quran_listen">收听本章</string>
+    <string name="quran_tafsir">经注</string>
     <string name="app_name">时间与日期</string>
 </resources>

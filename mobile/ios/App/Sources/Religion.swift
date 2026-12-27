@@ -105,6 +105,21 @@ enum Quran {
         default: return nil
         }
     }
+    /// Sureyi dinle (27 Aralık 2026, B1): kayıtların hakkı okuyanlarda; sitenin sure sayfası açılır (tr/az Diyanet, diğer Quran.com)
+    static func listenURL(_ sura: Int) -> URL {
+        switch AppLocale.code {
+        case "tr", "az": return URL(string: "https://kuran.diyanet.gov.tr/kuran?sure=\(sura)&ayet=1&mode=kuran-meal")!
+        default: return URL(string: mealSite == "qurancom" ? "https://quran.com/\(AppLocale.code)/\(sura)" : "https://quran.com/\(sura)")!
+        }
+    }
+    /// Ayetin tefsiri (B3): tr/az Diyanet Kur'an Yolu, ar Quran.com İbn Kesir (Arapça), diğer İngilizce İbn Kesir
+    static func tafsirURL(_ sura: Int, _ aya: Int) -> URL {
+        switch AppLocale.code {
+        case "tr", "az": return URL(string: "https://kuran.diyanet.gov.tr/tefsir/sure/\(sura)/ayet/\(aya)?kaynak=1")!
+        case "ar": return URL(string: "https://quran.com/\(sura):\(aya)/tafsirs/ar-tafsir-ibn-kathir")!
+        default: return URL(string: "https://quran.com/\(sura):\(aya)/tafsirs/en-tafisr-ibn-kathir")!
+        }
+    }
     /// Meal bağlantısının anahtar parçası: "quran.<k>" ve "dua.<k>Ref"
     static var mealKey: String { mealSite == "kemenag" ? "kemenag" : mealSite == "qurancom" ? "qurancom" : "diyanet" }
 
@@ -257,7 +272,12 @@ struct SuraView: View {
                     QuranReadingOptions()
                     Toggle(L("quran.showEn"), isOn: $showEn).tint(Theme.accent).font(.subheadline).foregroundStyle(pal.ink)
                     Toggle(L("quran.showTl"), isOn: $showTl).tint(Theme.accent).font(.subheadline).foregroundStyle(pal.ink)
-                    if let site = Quran.mealSite {
+                    Link(destination: Quran.listenURL(sura)) {
+                        Label(L("quran.listen"), systemImage: "play.fill")
+                    }
+                    .tint(Theme.accent)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    if Quran.mealSite != nil {
                         Link(destination: Quran.mealURL(sura, 1, to: s.ayas)) {
                             Label(L("quran.\(Quran.mealKey)"), systemImage: "arrow.up.right.square")
                         }
@@ -275,6 +295,7 @@ struct SuraView: View {
                                         .accessibilityLabel(L("quran.bookmark"))
                                 }
                                 Spacer()
+                                Link(L("quran.tafsir"), destination: Quran.tafsirURL(sura, a)).font(.caption).tint(Theme.accent)
                                 if Quran.mealSite != nil {
                                     Link(L("quran.meal"), destination: Quran.mealURL(sura, a)).font(.caption).tint(Theme.accent)
                                 }

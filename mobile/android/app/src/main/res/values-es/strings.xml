@@ -4518,5 +4518,7 @@
     <string name="inherit_how1">Solo se cuentan el cónyuge, hijos, hijas, madre, padre y hermanos de padre y madre. No se incluyen nietos, abuelos, medios hermanos ni otros parientes; si los hay, el resultado puede cambiar.</string>
     <string name="inherit_how2">Son las cuotas fijas comunes a las escuelas suníes: esposo 1/2 o 1/4 (esposas 1/4 o 1/8), una hija 1/2, dos o más 2/3, madre 1/3 o 1/6, padre 1/6 más el resto. Un hijo recibe el doble que una hija. El derecho chií es distinto.</string>
     <string name="inherit_how3">Muchos países tienen leyes de herencia distintas; en Turquía, por ejemplo, rige el Código Civil turco. Lo que escriba no se guarda ni se envía a ningún sitio.</string>
+    <string name="quran_listen">Escuchar la sura</string>
+    <string name="quran_tafsir">Tafsir</string>
     <string name="app_name">Hora y Fecha</string>
 </resources>

@@ -39,6 +39,7 @@ import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Star
@@ -135,6 +136,18 @@ object Quran {
         "kemenag" -> "https://quran.kemenag.go.id/quran/per-ayat/surah/$sura?from=$aya&to=$to"
         "qurancom" -> "https://quran.com/${Strings.lang}/$sura/" + (if (to > aya) "$aya-$to" else "$aya")
         else -> diyanetUrl(sura, aya)
+    }
+    /** Sureyi dinle (27 Aralık 2026, namaz rakip analizi B1): ses kayıtlarının hakkı okuyanlarda olduğu için uygulamada çalınmaz,
+     *  resmî/yaygın sitenin sure sayfası açılır (Türkçe ve Azerice Diyanet, diğer dillerde Quran.com) */
+    fun listenUrl(sura: Int) = when (Strings.lang) {
+        "tr", "az" -> "https://kuran.diyanet.gov.tr/kuran?sure=$sura&ayet=1&mode=kuran-meal"
+        else -> if (mealSite == "qurancom") "https://quran.com/${Strings.lang}/$sura" else "https://quran.com/$sura"
+    }
+    /** Ayetin tefsiri (B3): Türkçe ve Azerice Diyanet Kur'an Yolu tefsiri, Arapçada Quran.com İbn Kesir (Arapça), diğerlerinde İngilizce İbn Kesir */
+    fun tafsirUrl(sura: Int, aya: Int) = when (Strings.lang) {
+        "tr", "az" -> "https://kuran.diyanet.gov.tr/tefsir/sure/$sura/ayet/$aya?kaynak=1"
+        "ar" -> "https://quran.com/$sura:$aya/tafsirs/ar-tafsir-ibn-kathir"
+        else -> "https://quran.com/$sura:$aya/tafsirs/en-tafisr-ibn-kathir"
     }
     /** Meal bağlantısının adı ("quran.diyanet", "quran.kemenag", "quran.qurancom") ve dua kaynağı ("dua.…Ref") */
     val mealKey: String get() = when (mealSite) { "kemenag" -> "kemenag"; "qurancom" -> "qurancom"; else -> "diyanet" }
@@ -270,6 +283,11 @@ fun SuraScreen(sura: Int, startAya: Int, onBack: () -> Unit) {
                     SoftSwitch(showTl, { showTl = it; Prefs.store.edit().putBoolean("quran.tl", it).apply() },
                         colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
                 }
+                TextButton(onClick = { openUrl(context, Quran.listenUrl(sura)) }) {
+                    Icon(Icons.Filled.PlayArrow, null, tint = Theme.c.accent, modifier = Modifier.size(18.dp))
+                    Text(" " + L("quran.listen"), color = Theme.c.accent)
+                    Icon(Icons.AutoMirrored.Filled.OpenInNew, null, tint = Theme.c.accent, modifier = Modifier.padding(start = 4.dp).size(16.dp))
+                }
                 if (Quran.mealSite != null) {
                     TextButton(onClick = { openUrl(context, Quran.mealUrl(sura, 1, s.ayas)) }) {
                         Text(L("quran.${Quran.mealKey}"), color = Theme.c.accent)
@@ -291,8 +309,9 @@ fun SuraScreen(sura: Int, startAya: Int, onBack: () -> Unit) {
                         Ltr { Text("$sura:$a", color = Theme.c.accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, style = Tnum) }
                         if (marked) Icon(Icons.Filled.Bookmark, L("quran.bookmark"), tint = Theme.c.accent, modifier = Modifier.padding(start = 6.dp).size(14.dp))
                         Spacer(Modifier.weight(1f))
+                        Text(L("quran.tafsir"), Modifier.clickable { openUrl(context, Quran.tafsirUrl(sura, a)) }.padding(horizontal = 6.dp), color = Theme.c.accent, fontSize = 12.sp)
                         if (Quran.mealSite != null) {
-                            Text(L("quran.meal"), Modifier.clickable { openUrl(context, Quran.mealUrl(sura, a)) }, color = Theme.c.accent, fontSize = 12.sp)
+                            Text(L("quran.meal"), Modifier.clickable { openUrl(context, Quran.mealUrl(sura, a)) }.padding(start = 6.dp), color = Theme.c.accent, fontSize = 12.sp)
                         }
                     }
                     RtlText(Quran.ar(sura, a), size, color = pal.ink)

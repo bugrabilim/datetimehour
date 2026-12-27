@@ -4518,5 +4518,7 @@
     <string name="inherit_how1">Only the spouse, sons, daughters, mother, father and full siblings are counted. Grandchildren, grandparents, half siblings and other relatives are not included; if they exist, the result may change.</string>
     <string name="inherit_how2">The shares are those common to the Sunni schools: husband 1/2 or 1/4 (wives 1/4 or 1/8), one daughter 1/2, two or more 2/3, mother 1/3 or 1/6, father 1/6 plus the residue. A son receives twice a daughter\'s share. Shia jurisprudence differs.</string>
     <string name="inherit_how3">Many countries have different inheritance laws; in Türkiye, for example, the Turkish Civil Code applies. What you enter is not saved and is not sent anywhere.</string>
+    <string name="quran_listen">Listen to the surah</string>
+    <string name="quran_tafsir">Tafsir</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

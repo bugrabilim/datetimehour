@@ -4518,5 +4518,7 @@
     <string name="inherit_how1">배우자, 아들, 딸, 어머니, 아버지, 친형제자매만 계산합니다. 손주, 조부모, 이복·이부 형제자매와 다른 친족은 포함하지 않으며, 있으면 결과가 달라질 수 있습니다.</string>
     <string name="inherit_how2">수니 학파 공통의 정해진 몫입니다: 남편 1/2 또는 1/4(아내 1/4 또는 1/8), 딸 한 명 1/2, 두 명 이상 2/3, 어머니 1/3 또는 1/6, 아버지 1/6과 나머지. 아들은 딸의 두 배를 받습니다. 시아 법학은 다릅니다.</string>
     <string name="inherit_how3">많은 나라의 상속법은 다릅니다. 예를 들어 튀르키예에서는 튀르키예 민법이 적용됩니다. 입력한 정보는 저장되지 않으며 어디에도 전송되지 않습니다.</string>
+    <string name="quran_listen">수라 듣기</string>
+    <string name="quran_tafsir">타프시르</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

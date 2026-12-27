@@ -4518,5 +4518,7 @@
     <string name="inherit_how1">Hanya pasangan, anak lelaki, anak perempuan, ibu, bapa dan adik-beradik seibu sebapa dikira. Cucu, datuk nenek, adik-beradik sebapa atau seibu dan kerabat lain tidak termasuk; jika ada, keputusan mungkin berubah.</string>
     <string name="inherit_how2">Ini bahagian tetap yang sama dalam mazhab Sunni: suami 1/2 atau 1/4 (isteri 1/4 atau 1/8), seorang anak perempuan 1/2, dua atau lebih 2/3, ibu 1/3 atau 1/6, bapa 1/6 dan baki. Anak lelaki mendapat dua kali bahagian anak perempuan. Fiqh Syiah berbeza.</string>
     <string name="inherit_how3">Banyak negara mempunyai undang-undang pusaka sendiri; di Malaysia, misalnya, faraid diuruskan oleh mahkamah syariah. Maklumat yang anda masukkan tidak disimpan dan tidak dihantar ke mana-mana.</string>
+    <string name="quran_listen">Dengar surah</string>
+    <string name="quran_tafsir">Tafsir</string>
     <string name="app_name">Masa &amp; Tarikh</string>
 </resources>

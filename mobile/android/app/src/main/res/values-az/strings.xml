@@ -4518,5 +4518,7 @@
     <string name="inherit_how1">Yalnız həyat yoldaşı, oğul, qız, ana, ata və doğma qardaş-bacılar hesaba alınır. Nəvələr, baba-nənələr, ögey qardaş-bacılar və digər qohumlar yoxdur; onlar varsa nəticə dəyişə bilər.</string>
     <string name="inherit_how2">Paylar sünni məzhəblərin ortaq fərz paylarıdır: ər 1/2 ya da 1/4 (arvad 1/4 ya da 1/8), tək qız 1/2, iki və daha çox qız 2/3, ana 1/3 ya da 1/6, ata 1/6 və qalan. Oğul qızın iki mislini alır. Şiə fiqhində paylar fərqlidir.</string>
     <string name="inherit_how3">Bir çox ölkənin miras qanunu fərqlidir; məsələn, Türkiyədə Türk Mülki Məcəlləsi tətbiq olunur. Daxil etdiyiniz məlumatlar saxlanmır və heç yerə göndərilmir.</string>
+    <string name="quran_listen">Surəni dinlə</string>
+    <string name="quran_tafsir">Təfsir</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

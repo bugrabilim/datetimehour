@@ -4518,5 +4518,7 @@
     <string name="inherit_how1">配偶者、息子、娘、母、父、同父母の兄弟姉妹のみを数えます。孫、祖父母、異父・異母の兄弟姉妹、その他の親族は含みません。いる場合は結果が変わることがあります。</string>
     <string name="inherit_how2">スンナ派諸学派に共通の定率相続分です。夫1/2または1/4（妻1/4または1/8）、娘1人1/2、2人以上2/3、母1/3または1/6、父1/6と残り。息子は娘の2倍を受け取ります。シーア派の法学では異なります。</string>
     <string name="inherit_how3">多くの国では相続法が異なります。たとえばトルコではトルコ民法が適用されます。入力した情報は保存されず、どこにも送られません。</string>
+    <string name="quran_listen">スーラを聴く</string>
+    <string name="quran_tafsir">タフシール</string>
     <string name="app_name">時刻と日付</string>
 </resources>

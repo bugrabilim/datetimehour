@@ -4518,5 +4518,7 @@
     <string name="inherit_how1">Ang asawa, mga anak na lalaki at babae, ina, ama at buong kapatid lamang ang binibilang. Hindi kasama ang mga apo, lolo\'t lola, kapatid sa ama o ina lamang at iba pang kamag-anak; kung mayroon, maaaring magbago ang resulta.</string>
     <string name="inherit_how2">Ito ang karaniwang takdang bahagi ng mga paaralang Sunni: asawang lalaki 1/2 o 1/4 (asawang babae 1/4 o 1/8), isang anak na babae 1/2, dalawa o higit pa 2/3, ina 1/3 o 1/6, ama 1/6 at ang natitira. Doble ang sa anak na lalaki kaysa sa babae. Iba ang hurisprudensiyang Shia.</string>
     <string name="inherit_how3">Iba ang batas sa mana ng maraming bansa; sa Türkiye, halimbawa, ang Turkish Civil Code ang umiiral. Hindi sine-save at hindi ipinapadala kahit saan ang inilagay mo.</string>
+    <string name="quran_listen">Pakinggan ang surah</string>
+    <string name="quran_tafsir">Tafsir</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

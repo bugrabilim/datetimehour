@@ -4518,5 +4518,7 @@
     <string name="inherit_how1">Seuls le conjoint, les fils, les filles, la mère, le père et les frères et sœurs germains sont comptés. Petits-enfants, grands-parents, demi-frères et sœurs et autres proches ne sont pas inclus ; s\'ils existent, le résultat peut changer.</string>
     <string name="inherit_how2">Ce sont les parts fixes communes aux écoles sunnites : mari 1/2 ou 1/4 (épouses 1/4 ou 1/8), une fille 1/2, deux ou plus 2/3, mère 1/3 ou 1/6, père 1/6 plus le reste. Un fils reçoit le double d\'une fille. Le droit chiite diffère.</string>
     <string name="inherit_how3">Beaucoup de pays ont leur propre droit successoral ; en Turquie, par exemple, s\'applique le Code civil turc. Vos saisies ne sont ni enregistrées ni envoyées.</string>
+    <string name="quran_listen">Écouter la sourate</string>
+    <string name="quran_tafsir">Tafsir</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

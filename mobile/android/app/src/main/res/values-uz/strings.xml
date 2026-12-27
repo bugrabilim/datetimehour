@@ -4518,5 +4518,7 @@
     <string name="inherit_how1">Faqat turmush o\'rtog\'i, o\'g\'il, qiz, ona, ota va tug\'ishgan aka-uka, opa-singillar hisobga olinadi. Nevaralar, bobo-buvilar, o\'gay aka-uka, opa-singillar va boshqa qarindoshlar kirmaydi; ular bo\'lsa natija o\'zgarishi mumkin.</string>
     <string name="inherit_how2">Bu sunniy mazhablarning umumiy belgilangan ulushlari: er 1/2 yoki 1/4 (xotinlar 1/4 yoki 1/8), bitta qiz 1/2, ikki va undan ko\'p 2/3, ona 1/3 yoki 1/6, ota 1/6 va qolgani. O\'g\'il qizning ikki barobarini oladi. Shia fiqhida ulushlar boshqacha.</string>
     <string name="inherit_how3">Ko\'p mamlakatlarning meros qonunlari boshqacha; masalan, O\'zbekistonda Fuqarolik kodeksi amal qiladi. Kiritgan ma\'lumotlaringiz saqlanmaydi va hech qayerga yuborilmaydi.</string>
+    <string name="quran_listen">Surani tinglash</string>
+    <string name="quran_tafsir">Tafsir</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

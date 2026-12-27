@@ -4518,5 +4518,7 @@
     <string name="inherit_how1">Hanya pasangan, anak laki-laki, anak perempuan, ibu, ayah dan saudara kandung yang dihitung. Cucu, kakek-nenek, saudara seayah/seibu dan kerabat lain tidak termasuk; bila ada, hasilnya bisa berubah.</string>
     <string name="inherit_how2">Bagian ini adalah bagian tetap yang sama di mazhab Sunni: suami 1/2 atau 1/4 (istri 1/4 atau 1/8), satu anak perempuan 1/2, dua atau lebih 2/3, ibu 1/3 atau 1/6, ayah 1/6 dan sisa. Anak laki-laki dua kali bagian anak perempuan. Fikih Syiah berbeda.</string>
     <string name="inherit_how3">Banyak negara memiliki hukum waris sendiri; di Indonesia, misalnya, berlaku Kompilasi Hukum Islam bagi Muslim. Data yang Anda masukkan tidak disimpan dan tidak dikirim ke mana pun.</string>
+    <string name="quran_listen">Dengarkan surah</string>
+    <string name="quran_tafsir">Tafsir</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>
