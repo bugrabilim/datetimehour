@@ -64,7 +64,7 @@ fun SeasonsScreen() {
     sub?.let { page ->
         BackHandler { sub = null }
         Column(Modifier.fillMaxSize()) {
-            SubBar(L(SKY_PAGES.getValue(page).second), onBack = { sub = null })
+            SubBar(L(SKY_PAGES.getValue(page).second), onBack = { sub = null }, showTitle = false)
             Box(Modifier.weight(1f)) {
                 when (page) {
                     "moon" -> MoonScreen()

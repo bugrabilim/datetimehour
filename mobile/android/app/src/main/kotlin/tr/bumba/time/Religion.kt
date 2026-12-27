@@ -241,7 +241,7 @@ fun QuranScreen(initial: Int? = null, onBack: () -> Unit) {
     }
     var query by remember { mutableStateOf("") }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("quran.title"), onBack = onBack)
+        SubBar(L("quran.title"), onBack = onBack, showTitle = false)
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             item {
                 // Mihrap kemeri ve hatem şeridi (doğal tasarım madde 15)
@@ -463,7 +463,7 @@ fun DuasScreen(showBar: Boolean = true, onBack: () -> Unit) {
     val ramadanDay = AppData.ramadans.firstOrNull { today in it }?.let { java.time.temporal.ChronoUnit.DAYS.between(it.start, today).toInt() + 1 }
     val quranDuas = duas.filter { it.refs.isNotEmpty() }
     Column(Modifier.fillMaxSize()) {
-        if (showBar) SubBar(L("dua.title"), onBack = onBack)
+        if (showBar) SubBar(L("dua.title"), onBack = onBack, showTitle = false)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // Mihrap kemeri ve hatem şeridi (doğal tasarım madde 15)
             ArchBanner(Modifier.fillMaxWidth().height(50.dp), Theme.c.gold, 0.22f)
@@ -614,7 +614,7 @@ fun ZikirScreen(onBack: () -> Unit) {
     }
     Column(Modifier.fillMaxSize()) {
         // Tesbih görünümü ve sallayınca geri al "Daha fazla" menüsünde (25 Aralık 2026 sadeleştirmesi)
-        SubBar(L("zikir.title"), onBack = onBack) {
+        SubBar(L("zikir.title"), onBack = onBack, showTitle = false) {
             MoreMenu(listOf(
                 ((if (beads) "✓ " else "") + L("zikir.beads")) to { beads = !beads; save() },
                 ((if (shakeUndo) "✓ " else "") + L("zikir.shakeUndo")) to { shakeUndo = !shakeUndo; save() },
@@ -780,7 +780,7 @@ fun TrackerScreen(onBack: () -> Unit) {
     val ramadan = remember { AppData.ramadans.firstOrNull { today in it } ?: AppData.ramadans.lastOrNull { it.endInclusive < today } ?: AppData.ramadans.firstOrNull() }
     remember { TrackX.migrate(); 0 }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("track.title"), onBack = onBack)
+        SubBar(L("track.title"), onBack = onBack, showTitle = false)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             key(version) {
                 AppCard {
@@ -901,7 +901,7 @@ fun ZakatScreen(onBack: () -> Unit) {
     val grams = Zakat.grams(std)
     val r = Zakat.calc(values, grams)
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("zakat.title"), onBack = onBack)
+        SubBar(L("zakat.title"), onBack = onBack, showTitle = false)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             // Hesap esası: Diyanet ya da BAZNAS (Endonezya)
             if (Fitre.indonesia != null) AppCard {

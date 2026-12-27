@@ -227,7 +227,7 @@ private fun ToolRow(icon: String, title: String, value: String? = null, onClick:
 @Composable
 private fun WorshipHub(onBack: () -> Unit, open: (String) -> Unit) {
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("worship.title"), onBack)
+        SubBar(L("worship.title"), onBack, showTitle = false)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             LinkCard("compass", L("qibla.link")) { open("qibla") }
@@ -256,7 +256,7 @@ private fun PrayerDetails(onBack: () -> Unit) {
     val entries = place.entries(today)
     val diyanet = PrayerMethod.isDiyanet(place)
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("settings.details"), onBack)
+        SubBar(L("settings.details"), onBack, showTitle = false)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             PrayerVisual(now, place, entries)
@@ -401,7 +401,7 @@ fun MonthlyPrayers(onBack: () -> Unit) {
     var ym by rememberSaveable { mutableStateOf(YearMonth.from(today).toString()) }
     val month = YearMonth.parse(ym)
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("prayer.monthly"), onBack)
+        SubBar(L("prayer.monthly"), onBack, showTitle = false)
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { ym = month.minusMonths(1).toString() }) {
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, L("prayer.prevMonth"), tint = Theme.c.accent)

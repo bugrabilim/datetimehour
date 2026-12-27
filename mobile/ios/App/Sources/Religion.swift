@@ -336,6 +336,7 @@ struct QuranView: View {
         .searchable(text: $query, prompt: L("quran.search"))
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("quran.title"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
     }
 }
@@ -615,6 +616,7 @@ struct DuasView: View {
         .searchable(text: $query, prompt: L("dua.search"))
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("dua.title"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
     }
 
@@ -825,6 +827,7 @@ struct ZikirView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("zikir.title"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
         // Tesbih görünümü ve sallayınca geri alma "Daha fazla"da (25 Aralık 2026)
         .toolbar {
@@ -1054,6 +1057,7 @@ struct TrackerView: View {
         .background(AppBackdrop().ignoresSafeArea())
         .onAppear { TrackX.migrate(); version += 1 }
         .navigationTitle(L("track.title"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
         .confirmationDialog(L("track.clearConfirm"), isPresented: $confirm, titleVisibility: .visible) {
             Button(L("track.clear"), role: .destructive) { Tracker.clear(); version += 1 }
@@ -1273,6 +1277,7 @@ struct ZakatView: View {
         .themedBackground()
         .onChange(of: std) { UserDefaults.standard.set(std, forKey: Zakat.stdKey) }
         .navigationTitle(L("zakat.title"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
     }
 

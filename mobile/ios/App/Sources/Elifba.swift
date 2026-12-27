@@ -128,5 +128,6 @@ struct ElifbaView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("elifba.title"))
+        .hiddenPageTitle()
     }
 }

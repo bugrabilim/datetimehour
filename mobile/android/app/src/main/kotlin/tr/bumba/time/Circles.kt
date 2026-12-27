@@ -211,7 +211,7 @@ fun CirclesScreen(onBack: () -> Unit, showBar: Boolean = true, onAccount: () -> 
         "join" -> { BackHandler { sheet = null }; CircleJoin(consent, { sheet = null }) { c -> sheet = null; open = c.id }; return }
     }
     Column(Modifier.fillMaxSize()) {
-        if (showBar) SubBar(L("circle.title"), onBack)
+        if (showBar) SubBar(L("circle.title"), onBack, showTitle = false)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(L("circle.intro"), color = Theme.c.muted, fontSize = 15.sp, lineHeight = 21.sp)

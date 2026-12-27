@@ -160,6 +160,7 @@ struct GroupsView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("group.title"))
+        .hiddenPageTitle()
         .navigationDestination(isPresented: $joining) { GroupJoinView() }
         .task(id: Account.shared.active) { await reload() }
         .onAppear {

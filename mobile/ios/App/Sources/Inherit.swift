@@ -71,6 +71,7 @@ struct InheritView: View {
         }
         .themedBackground()
         .navigationTitle(L("inherit.title"))
+        .hiddenPageTitle()
     }
 
     private func count(_ title: String, _ n: Int) -> some View {

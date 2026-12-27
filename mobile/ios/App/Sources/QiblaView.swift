@@ -121,6 +121,7 @@ struct QiblaView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("qibla.title"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
         .onAppear { compass.start() }
         .onDisappear { compass.stop() }
@@ -393,6 +394,7 @@ struct NearbyMosquesView: View {
         }
         .themedBackground()
         .navigationTitle(L("qibla.mosques"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
         .task { await load() }
         .fullScreenCover(isPresented: $bigMap) {

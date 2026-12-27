@@ -89,7 +89,7 @@ fun ElifbaScreen(onBack: () -> Unit) {
     var sel by remember { mutableIntStateOf(0) }
     val l = Elifba.LETTERS[sel]
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("elifba.title"), onBack)
+        SubBar(L("elifba.title"), onBack, showTitle = false)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // Seçili harf: büyük harf, adı, dört biçimi, dinle

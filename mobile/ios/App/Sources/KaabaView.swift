@@ -112,6 +112,7 @@ struct KaabaView: View {
         }
         .themedBackground()
         .navigationTitle(L("kaaba.h1"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
     }
 }

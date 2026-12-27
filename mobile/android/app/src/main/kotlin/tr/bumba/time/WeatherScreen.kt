@@ -74,7 +74,7 @@ fun WeatherScreen() {
     if (moonPage) {
         androidx.activity.compose.BackHandler { moonPage = false }
         Column(Modifier.fillMaxSize()) {
-            SubBar(L("moon.calendarLink"), onBack = { moonPage = false })
+            SubBar(L("moon.calendarLink"), onBack = { moonPage = false }, showTitle = false)
             MoonScreen()
         }
         return

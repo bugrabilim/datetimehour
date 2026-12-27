@@ -351,7 +351,7 @@ fun GreetingScreen(neutral: Boolean = false, onBack: (() -> Unit)?) {
     val message = own.trim().ifEmpty { Greetings.message(occasion, seed) }
     val bmp = remember(occasion, style, pat, message) { Greetings.render(occasion, style, pat, message, today, 720) }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L(if (neutral) "greet.titleN" else "greet.title"), onBack = onBack)
+        SubBar(L(if (neutral) "greet.titleN" else "greet.title"), onBack = onBack, showTitle = false)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Image(bmp.asImageBitmap(), L("greet.$occasion"), Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(20.dp)))
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

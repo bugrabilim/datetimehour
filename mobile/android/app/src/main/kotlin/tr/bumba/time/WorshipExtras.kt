@@ -145,7 +145,7 @@ fun ReligiousDaysScreen(onBack: () -> Unit) {
     val years = remember { RelDays.years() }
     var year by remember { mutableIntStateOf(today.year.coerceIn(years.firstOrNull() ?: today.year, years.lastOrNull() ?: today.year)) }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("relday.title"), onBack = onBack)
+        SubBar(L("relday.title"), onBack = onBack, showTitle = false)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             RelDays.next(today)?.let { e ->
                 AppCard(background = Theme.c.accentSoft) {

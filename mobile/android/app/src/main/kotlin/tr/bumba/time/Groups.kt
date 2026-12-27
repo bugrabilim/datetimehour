@@ -186,7 +186,7 @@ fun GroupsScreen(onBack: () -> Unit, showBar: Boolean = true, onAccount: () -> U
         "join" -> { BackHandler { sheet = null }; GroupJoin({ sheet = null }) { id -> sheet = null; open = id }; return }
     }
     Column(Modifier.fillMaxSize()) {
-        if (showBar) SubBar(L("group.title"), onBack)
+        if (showBar) SubBar(L("group.title"), onBack, showTitle = false)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(L("group.intro"), color = Theme.c.muted, fontSize = 15.sp, lineHeight = 21.sp)

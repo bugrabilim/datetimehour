@@ -79,6 +79,7 @@ struct EsmaView: View {
         .searchable(text: $query, prompt: L("esma.search"))
         .themedBackground()
         .navigationTitle(L("esma.title"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
     }
 }
@@ -134,6 +135,7 @@ struct HadithView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("hadith.title"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
     }
 }
@@ -204,6 +206,7 @@ struct PrayerGuideView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("guide.title"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
     }
 }
@@ -326,6 +329,7 @@ struct CalendarLeafView: View {
         })
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("leaf.title"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
     }
 

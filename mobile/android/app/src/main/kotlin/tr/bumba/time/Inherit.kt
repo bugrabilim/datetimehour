@@ -61,7 +61,7 @@ fun InheritScreen(onBack: () -> Unit) {
         if (last < 0) t.toDoubleOrNull() else (t.substring(0, last).replace(",", "").replace(".", "") + "." + t.substring(last + 1)).toDoubleOrNull()
     }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("inherit.title"), onBack)
+        SubBar(L("inherit.title"), onBack, showTitle = false)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(L("inherit.note"), color = Theme.c.muted, fontSize = 13.sp)

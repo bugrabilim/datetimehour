@@ -105,7 +105,7 @@ fun KaabaScreen(onBack: () -> Unit) {
     val now = rememberNow()
     fun open(url: String) = runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("kaaba.h1"), onBack)
+        SubBar(L("kaaba.h1"), onBack, showTitle = false)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
             AppCard {

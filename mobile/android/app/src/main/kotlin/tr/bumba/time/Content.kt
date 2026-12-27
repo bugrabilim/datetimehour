@@ -94,7 +94,7 @@ fun EsmaScreen(showBar: Boolean = true, onBack: () -> Unit) {
     val list = q.trim().lowercase().let { s -> if (s.isEmpty()) all else all.filter { it.read.lowercase().contains(s) || it.meaning.lowercase().contains(s) || it.ar.contains(s) } }
     detail?.let { n -> EsmaCard(n) { detail = null } }
     Column(Modifier.fillMaxSize()) {
-        if (showBar) SubBar(L("esma.title"), onBack = onBack)
+        if (showBar) SubBar(L("esma.title"), onBack = onBack, showTitle = false)
         OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp), placeholder = { Text(L("esma.search")) }, singleLine = true)
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
             items(list, key = { it.no }) { n ->
@@ -151,7 +151,7 @@ fun HadithScreen(showBar: Boolean = true, onBack: () -> Unit) {
     val context = LocalContext.current
     val all = remember { Hadiths.load(context) }
     Column(Modifier.fillMaxSize()) {
-        if (showBar) SubBar(L("hadith.title"), onBack = onBack)
+        if (showBar) SubBar(L("hadith.title"), onBack = onBack, showTitle = false)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Hadiths.today(context)?.let { SectionTitle(L("hadith.today")); HadithCard(it) }
             SectionTitle(L("hadith.title"))
@@ -170,7 +170,7 @@ fun PrayerGuideScreen(onBack: () -> Unit, onDuas: () -> Unit) {
     val lang = Strings.lang
     fun JSONObject.tx() = optString(lang).ifEmpty { optString("en") }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("guide.title"), onBack = onBack)
+        SubBar(L("guide.title"), onBack = onBack, showTitle = false)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             GuidePictureCard(data)
             val secs = data?.optJSONArray("sections") ?: JSONArray()
@@ -242,7 +242,7 @@ fun CalendarLeafScreen(onBack: () -> Unit) {
     val events = AppData.events[day].orEmpty()
     val locale = Strings.locale
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("leaf.title"), onBack = onBack)
+        SubBar(L("leaf.title"), onBack = onBack, showTitle = false)
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp).pointerInput(iso) {
                 var total = 0f

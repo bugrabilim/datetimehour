@@ -426,6 +426,7 @@ struct GreetingView: View {
         .scrollDismissesKeyboard(.interactively)
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L(neutral ? "greet.titleN" : "greet.title"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
         .task(id: "\(occasion)|\(style)|\(currentPattern)|\(message)") {
             let r = ImageRenderer(content: GreetingArt(occasion: occasion, style: style, pattern: currentPattern, message: message, today: today)

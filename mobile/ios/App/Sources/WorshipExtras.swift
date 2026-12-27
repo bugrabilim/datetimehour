@@ -143,6 +143,7 @@ struct ReligiousDaysView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("relday.title"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
         .onAppear {
             let ys = RelDays.years

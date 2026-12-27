@@ -35,7 +35,7 @@ fun ReadingsScreen(start: String = "duas", onBack: () -> Unit) {
     var tab by rememberSaveable { mutableStateOf(start) }
     BackHandler(onBack = onBack)
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("readings.title"), onBack = onBack)
+        SubBar(L("readings.title"), onBack = onBack, showTitle = false)
         Tabs(listOf("duas" to L("dua.title"), "esma" to L("esma.title"), "hadith" to L("hadith.title")), tab) { tab = it }
         Box(Modifier.weight(1f)) {
             when (tab) {
@@ -53,7 +53,7 @@ fun GroupsHub(start: String = "groups", onBack: () -> Unit) {
     val circles = Onboarding.prayerShown || Features.isOn(Tab.PRAYER)
     var tab by rememberSaveable { mutableStateOf(if (circles) start else "groups") }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("group.title"), onBack = onBack)
+        SubBar(L("group.title"), onBack = onBack, showTitle = false)
         if (circles) Tabs(listOf("groups" to L("group.title"), "circles" to L("circle.title")), tab) { tab = it }
         Box(Modifier.weight(1f)) {
             if (tab == "circles") CirclesScreen({ onBack() }, showBar = false) { Nav.tool("account") }

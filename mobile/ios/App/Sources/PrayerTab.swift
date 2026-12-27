@@ -175,6 +175,7 @@ struct PrayerDetailsView: View {
             .background(AppBackdrop().ignoresSafeArea())
         }
         .navigationTitle(L("settings.details"))
+        .hiddenPageTitle()
     }
 }
 
@@ -436,6 +437,7 @@ struct MonthlyPrayerView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("prayer.monthly"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
     }
 }

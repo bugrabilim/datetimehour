@@ -194,7 +194,7 @@ fun QiblaScreen(onBack: () -> Unit) {
     LaunchedEffect(aligned) { if (aligned) haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
 
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("qibla.title"), onBack)
+        SubBar(L("qibla.title"), onBack, showTitle = false)
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -471,7 +471,7 @@ fun NearbyMosquesScreen(onBack: () -> Unit) {
     fun openMaps(uri: String) = runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri))) }
 
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("qibla.mosques"), onBack)
+        SubBar(L("qibla.mosques"), onBack, showTitle = false)
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
