@@ -84,35 +84,13 @@ fun SeasonsScreen() {
     val next = marks.first { it.second.isAfter(now) }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        // Ekran düzeni (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md): konum sağ üstte; gök sayfaları ve kilit ekranı
+        // sayacı en alttaki iki düğmede (Gece gökyüzü, Daha fazla)
+        Row(Modifier.fillMaxWidth().padding(start = 40.dp, end = 6.dp), horizontalArrangement = Arrangement.End) {
+            PlacePicker(Modifier.heightIn(min = 48.dp))
+        }
         Hero(current, next, now, place)
         SunMoon(place, now) { sub = "moon" }
-        // Gök bölümleri
-        AppCard(padding = 4) {
-            for ((id, p) in SKY_PAGES) {
-                Row(Modifier.fillMaxWidth().clickable { sub = id }.padding(horizontal = 12.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    DuoChip(p.first, Theme.c.sky, box = 32.dp, glyph = 19.dp)
-                    Spacer(Modifier.width(12.dp))
-                    Text(L(p.second), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Theme.c.muted)
-                }
-            }
-        }
-        // Kilit ekranında Güneş sayacı (2. analiz #150): sıradaki gün doğumu ya da batımına kalan süre
-        val ctx = androidx.compose.ui.platform.LocalContext.current
-        var liveSun by remember { mutableStateOf(Prefs.store.getBoolean(LiveNotifications.SUN_KEY, false)) }
-        AppCard {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(L("live.sun.toggle"), color = Theme.c.text, fontSize = 15.sp)
-                    Text(L("live.sun.note"), color = Theme.c.muted, fontSize = 12.sp)
-                }
-                SoftSwitch(liveSun, {
-                    liveSun = it
-                    Prefs.store.edit().putBoolean(LiveNotifications.SUN_KEY, it).apply()
-                    LiveNotifications.sync(ctx)
-                }, colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-            }
-        }
         AppCard {
             SectionTitle(L("nature.tableHeading"))
             for ((i, at) in instants(year)) {
@@ -143,6 +121,19 @@ fun SeasonsScreen() {
                 InfoTitle("idea", "kids.facts.title")
                 for (i in 1..5) Text("• " + L("kids.fact$i"), color = Theme.c.text, fontSize = 15.sp)
             }
+        }
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        var liveSun by remember { mutableStateOf(Prefs.store.getBoolean(LiveNotifications.SUN_KEY, false)) }
+        PageButtons {
+            PageButton(L("sky.h1"), Modifier.weight(1f)) { sub = "sky" }
+            MoreButton(SKY_PAGES.filterKeys { it != "sky" }.map { (id, p) -> L(p.second) to { sub = id } } + listOf(
+                // Kilit ekranında Güneş sayacı (2. analiz #150)
+                ((if (liveSun) "✓ " else "") + L("live.sun.toggle")) to {
+                    liveSun = !liveSun
+                    Prefs.store.edit().putBoolean(LiveNotifications.SUN_KEY, liveSun).apply()
+                    LiveNotifications.sync(ctx)
+                },
+            ), Modifier.weight(1f))
         }
     }
 }

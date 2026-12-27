@@ -224,6 +224,7 @@ struct WorldClockView: View {
 /// en altta bugünün Güneşi, Ay ve mevsim başlangıçları.
 struct SeasonsView: View {
     @AppStorage(LiveActivities.sunKey) private var liveSun = false
+    @State private var skyRoute: String?
 
     static let seasonKeys = ["spring", "summer", "autumn", "winter"]
     /// Mevsim simgeleri (iki tonlu; 27 Aralık 2026'dan beri emoji yok): ilkbahar, yaz, sonbahar, kış
@@ -242,28 +243,11 @@ struct SeasonsView: View {
         let next = marks.first { $0.1 > now } ?? (0, now)
         ScrollView {
             VStack(spacing: 16) {
+                // Ekran düzeni (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md): konum sağ üstte; gök sayfaları ve kilit
+                // ekranı sayacı en alttaki iki düğmede (Gece gökyüzü, Daha fazla)
+                HStack { Spacer(); PlacePicker(font: .body).frame(minHeight: 44) }.padding(.leading, 40)
                 hero(current: current, next: next, now: now, tz: tr)
                 sunAndMoon(place: place, now: now)
-                // Ay, gece gökyüzü, Güneş yolu ve fotoğraf ışığı Tümü'nden buraya geldi (25 Aralık 2026)
-                VStack(spacing: 4) {
-                    NavigationLink { MoonView() } label: { skyRow("moon.stars", L("moon.calendarLink")) }
-                    NavigationLink { SkyView() } label: { skyRow("sparkles", L("sky.h1")) }
-                    NavigationLink { SunPathView() } label: { skyRow("sun.horizon", L("sunpath.title")) }
-                    NavigationLink { PhotoLightView() } label: { skyRow("camera.aperture", L("photoApp.title")) }
-                }
-                .buttonStyle(.plain)
-                .card(padding: 12)
-                // Kilit ekranında Güneş sayacı (2. analiz #150): sıradaki gün doğumu ya da batımına kalan süre
-                Toggle(isOn: $liveSun) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(L("live.sun.toggle"))
-                        Text(L("live.sun.note")).font(.caption).foregroundStyle(Theme.muted)
-                    }
-                }
-                .tint(Theme.accent)
-                .padding(14)
-                .background(Theme.surface, in: RoundedRectangle(cornerRadius: 16))
-                .onChange(of: liveSun) { LiveActivities.sync() }
                 startsTable(year: year, tz: tr)
                 lightHours(place: place, now: now)
                 FolkCalendarCard(day: CalendarDay(now, timeZone: place.zone))
@@ -307,13 +291,31 @@ struct SeasonsView: View {
                 }
                 .tint(Theme.accent)
                 .card(padding: 14)
+                HStack(spacing: 10) {
+                    PageButton(title: L("sky.h1")) { skyRoute = "sky" }
+                    MoreButton(items: [
+                        (L("moon.calendarLink"), { skyRoute = "moon" }),
+                        (L("sunpath.title"), { skyRoute = "sunpath" }),
+                        (L("photoApp.title"), { skyRoute = "photo" }),
+                        ((liveSun ? "✓ " : "") + L("live.sun.toggle"), { liveSun.toggle(); LiveActivities.sync() }),
+                    ])
+                }
             }
             .padding(16)
             .frame(maxWidth: 640)
             .frame(maxWidth: .infinity)
         }
         .background(AppBackdrop().ignoresSafeArea())
+        .navigationDestination(item: $skyRoute) { r in
+            switch r {
+            case "moon": MoonView()
+            case "sunpath": SunPathView()
+            case "photo": PhotoLightView()
+            default: SkyView()
+            }
+        }
         .navigationTitle(L("nature.h1"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
     }
 
