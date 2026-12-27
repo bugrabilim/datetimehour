@@ -129,7 +129,8 @@ object RelDays {
 @Composable
 fun UpcomingReligiousLine(today: LocalDate, big: Boolean = false, onOpen: () -> Unit) {
     val e = RelDays.next(today) ?: return
-    // Vakitler ana sayfasında büyük (27 Aralık 2026, patronun isteği)
+    // Vakitler ana sayfasında büyük ve yalnız son 5 günde (27 Aralık 2026, patronun isteği)
+    if (big && java.time.temporal.ChronoUnit.DAYS.between(today, e.date) > 5) return
     Text(
         T("relday.upcoming", e.name, RelDays.whenText(e.date, today)),
         Modifier.clickable(onClick = onOpen).padding(vertical = 2.dp),

@@ -28,6 +28,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
@@ -85,6 +86,7 @@ fun PrayerScreen() {
         "guide" -> { BackHandler { page = null }; PrayerGuideScreen({ page = null }) { page = "duas" }; return }
         // İbadet sayfası (2. analiz #199): bütün ibadet bölümleri tek listede
         "worship" -> { BackHandler { page = null }; WorshipHub({ page = null }) { page = it }; return }
+        "more" -> { BackHandler { page = null }; PrayerMore(place, ramadan, { page = null }) { page = it }; return }
         "imsakiye" -> if (ramadan != null) {
             BackHandler { page = null }
             ImsakiyeScreen(place, ramadan) { page = null }
@@ -155,28 +157,50 @@ fun PrayerScreen() {
             }
             // Bayram namazı (Diyanet: güneş + 38 dk) yalnız bayram ve arefe günü görünür
             if (PrayerMethod.isDiyanet(place)) BayramRow(today, now, place)
-            // Tek "Daha fazla" (27 Aralık 2026, patronun isteği: İbadet kareleri ve Daha fazla birleşti; bildirimler en altta düğme)
-            Text(L("common.more"), Modifier.padding(top = 6.dp), color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-            AppCard {
-                ToolRow("compass", L("qibla.title")) { page = "qibla" }
-                ToolRow("book", L("quran.title")) { page = "quran" }
-                ToolRow("beads", L("zikir.title")) { page = "zikir" }
-                ToolRow("checklist", L("track.title")) { page = "track" }
-                ToolRow("star_crescent", L("worship.others")) { page = "worship" }
-                ToolRow("sun", L("settings.details")) { page = "details" }
-                ToolRow("share", L("share.prayer")) {
-                    Share.image(shareCtx, ShareCards.prayer(place, java.time.Instant.now()), "vakitler-${place.today(now)}.png", L("share.prayer"))
-                }
-                ToolRow("calendar", L("prayer.monthly")) { page = "monthly" }
-                ToolRow("sliders", L("prayer.method.app"),
-                    if (PrayerMethod.id(place) != "diyanet" || PrayerMethod.hanafi(place)) PrayerMethod.name(PrayerMethod.id(place)) else null) { page = "method" }
-                if (ramadan != null) ToolRow("night", T("imsakiye.title", ramadan.start.year)) { page = "imsakiye" }
+            // En altta iki düğme: Bildirimler ve Daha fazla (27 Aralık 2026, patronun isteği; "Daha fazla" kendi sayfasında)
+            Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                PrayerButton(if (NotifyPrefs.enabled) Icons.Filled.Notifications else Icons.Outlined.Notifications,
+                    L("settings.notifications"), Modifier.weight(1f)) { page = "notify" }
+                PrayerButton(Icons.Filled.GridView, L("common.more"), Modifier.weight(1f)) { page = "more" }
             }
-            OutlinedButton(onClick = { page = "notify" }, Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(top = 4.dp),
-                shape = RoundedCornerShape(16.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Theme.c.accent)) {
-                Icon(if (NotifyPrefs.enabled) Icons.Filled.Notifications else Icons.Outlined.Notifications, null, tint = Theme.c.accent)
-                Spacer(Modifier.width(8.dp))
-                Text(L("notify.heading"), color = Theme.c.accent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+        }
+    }
+}
+
+/** Vakitler'in altındaki iki düğmeden biri (çerçeveli, yarım genişlik) */
+@Composable
+private fun PrayerButton(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, modifier: Modifier, onClick: () -> Unit) {
+    OutlinedButton(onClick = onClick, modifier.heightIn(min = 52.dp),
+        shape = RoundedCornerShape(16.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Theme.c.accent)) {
+        Icon(icon, null, tint = Theme.c.accent)
+        Spacer(Modifier.width(8.dp))
+        Text(title, color = Theme.c.accent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+    }
+}
+
+/** Vakitler › Daha fazla: ibadet bölümleri ve vakit araçları (27 Aralık 2026, patronun isteği: ayrı sayfa) */
+@Composable
+private fun PrayerMore(place: AppPlace, ramadan: ClosedRange<java.time.LocalDate>?, onBack: () -> Unit, open: (String) -> Unit) {
+    val shareCtx = androidx.compose.ui.platform.LocalContext.current
+    Column(Modifier.fillMaxSize()) {
+        SubBar(L("common.more"), onBack)
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            AppCard {
+                ToolRow("compass", L("qibla.title")) { open("qibla") }
+                ToolRow("book", L("quran.title")) { open("quran") }
+                ToolRow("beads", L("zikir.title")) { open("zikir") }
+                ToolRow("checklist", L("track.title")) { open("track") }
+                ToolRow("star_crescent", L("worship.others")) { open("worship") }
+                ToolRow("sun", L("settings.details")) { open("details") }
+                ToolRow("share", L("share.prayer")) {
+                    Share.image(shareCtx, ShareCards.prayer(place, java.time.Instant.now()), "vakitler-${place.today()}.png", L("share.prayer"))
+                }
+                ToolRow("calendar", L("prayer.monthly")) { open("monthly") }
+                ToolRow("sliders", L("prayer.method.app"),
+                    if (PrayerMethod.id(place) != "diyanet" || PrayerMethod.hanafi(place)) PrayerMethod.name(PrayerMethod.id(place)) else null) { open("method") }
+                if (ramadan != null) ToolRow("night", T("imsakiye.title", ramadan.start.year)) { open("imsakiye") }
             }
         }
     }

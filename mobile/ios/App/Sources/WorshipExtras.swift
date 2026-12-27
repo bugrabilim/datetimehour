@@ -63,7 +63,8 @@ struct UpcomingReligiousLine: View {
     /// Vakitler ana sayfasında büyük (27 Aralık 2026, patronun isteği)
     var big = false
     var body: some View {
-        if let e = RelDays.next(today) {
+        // Vakitler ana sayfasında yalnız son 5 günde (27 Aralık 2026, patronun isteği)
+        if let e = RelDays.next(today), !big || RelDays.days(today, e.day) <= 5 {
             NavigationLink { ReligiousDaysView() } label: {
                 Text(T("relday.upcoming", e.name, RelDays.whenText(e.day, today)))
                     .font(big ? .system(size: 18, weight: .semibold) : .subheadline.weight(.medium))

@@ -10,7 +10,7 @@ struct PrayerTab: View {
     /// İbadet bölümünün altındaki satırlardan açılan sayfalar
     @State private var route: PrayerRoute?
 
-    enum PrayerRoute: Hashable { case monthly, method, imsakiye, worship, details, qibla, quran, zikir, track }
+    enum PrayerRoute: Hashable { case imsakiye, more }
 
     var body: some View {
         NavigationStack {
@@ -23,20 +23,11 @@ struct PrayerTab: View {
                             // Yer değişince ya da vakit girince kilit ekranındaki sayaç ileri taşınır
                             .onChange(of: place.name) { LiveActivities.sync() }
                             .onChange(of: place.schedule.next(after: context.date)?.at) { LiveActivities.sync() }
-                        // Tek "Daha fazla" (27 Aralık 2026, patronun isteği: İbadet kareleri ve Daha fazla birleşti)
-                        PrayerToolRows(place: place, sharing: $sharing, route: $route)
-                        // Bildirimler sağ üstteki zil yerine en altta düğme (27 Aralık 2026, patronun isteği)
-                        Button { showNotify = true } label: {
-                            HStack(spacing: 8) {
-                                Image(systemName: notifyOn ? "bell.fill" : "bell")
-                                Text(L("notify.heading")).font(.system(size: 16, weight: .semibold))
-                            }
-                            .foregroundStyle(Theme.accent)
-                            .frame(maxWidth: .infinity, minHeight: 52)
-                            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.accent, lineWidth: 1))
-                            .contentShape(Rectangle())
+                        // En altta iki düğme: Bildirimler ve Daha fazla (27 Aralık 2026, patronun isteği; "Daha fazla" kendi sayfasında)
+                        HStack(spacing: 10) {
+                            bottomButton(notifyOn ? "bell.fill" : "bell", L("settings.notifications")) { showNotify = true }
+                            bottomButton("square.grid.2x2.fill", L("common.more")) { route = .more }
                         }
-                        .buttonStyle(.plain)
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 6).padding(.bottom, 20)
@@ -50,14 +41,7 @@ struct PrayerTab: View {
             .navigationDestination(item: $route) { r in
                 let place = PlaceModel.shared.place
                 switch r {
-                case .monthly: MonthlyPrayerView(place: place)
-                case .method: PrayerMethodView()
-                case .worship: WorshipLinks().navigationTitle(L("worship.title"))
-                case .details: PrayerDetailsView()
-                case .qibla: QiblaView()
-                case .quran: QuranView()
-                case .zikir: ZikirView()
-                case .track: TrackerView()
+                case .more: PrayerMoreView(place: place, sharing: $sharing)
                 case .imsakiye:
                     if let ramadan = CalendarData.shared.nextRamadan(from: CalendarDay(Date())) {
                         ImsakiyeView(place: place, ramadan: ramadan)
@@ -70,6 +54,23 @@ struct PrayerTab: View {
                 ShareCardSheet(title: L("share.prayer")) { PrayerShareCard(place: place, now: now) }
             }
         }
+    }
+}
+
+extension PrayerTab {
+    /// Vakitler'in altındaki iki düğmeden biri (çerçeveli, yarım genişlik)
+    func bottomButton(_ icon: String, _ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Image(systemName: icon)
+                Text(title).font(.system(size: 16, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+            }
+            .foregroundStyle(Theme.accent)
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.accent, lineWidth: 1))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
 
@@ -537,47 +538,55 @@ struct ImsakiyeCard: View {
     }
 }
 
-/// Vakitler'de İbadet'in altındaki satırlar: paylaş, aylık çizelge, hesap yöntemi, imsakiye
-private struct PrayerToolRows: View {
+/// Vakitler › Daha fazla (27 Aralık 2026, patronun isteği: ayrı sayfa): ibadet bölümleri ve vakit araçları
+private struct PrayerMoreView: View {
     let place: AppPlace
     @Binding var sharing: Bool
-    @Binding var route: PrayerTab.PrayerRoute?
 
     var body: some View {
-        // "⋯" yerine sayfanın sonunda "Daha fazla" (25 Aralık 2026, patronun kararı)
-        SectionTitle(text: L("common.more")).frame(maxWidth: .infinity, alignment: .leading)
+        ScrollView {
+            rows.padding(.horizontal, 20).padding(.vertical, 12)
+                .frame(maxWidth: 560).frame(maxWidth: .infinity)
+        }
+        .background(AppBackdrop().ignoresSafeArea())
+        .navigationTitle(L("common.more"))
+    }
+
+    private var rows: some View {
         VStack(spacing: 4) {
-            row("compass", L("qibla.title")) { route = .qibla }
-            row("book", L("quran.title")) { route = .quran }
-            row("beads", L("zikir.title")) { route = .zikir }
-            row("checklist", L("track.title")) { route = .track }
-            row("star_crescent", L("worship.others")) { route = .worship }
-            row("sun", L("settings.details")) { route = .details }
-            row("share", L("share.prayer")) { sharing = true }
-            row("calendar", L("prayer.monthly")) { route = .monthly }
-            row("sliders", L("prayer.method.app"),
+            // Bu sayfadan açılanlar yığına eklenir; geri dönünce yine "Daha fazla"
+            link("compass", L("qibla.title")) { QiblaView() }
+            link("book", L("quran.title")) { QuranView() }
+            link("beads", L("zikir.title")) { ZikirView() }
+            link("checklist", L("track.title")) { TrackerView() }
+            link("star_crescent", L("worship.others")) { WorshipLinks().navigationTitle(L("worship.title")) }
+            link("sun", L("settings.details")) { PrayerDetailsView() }
+            Button { sharing = true } label: { label("share", L("share.prayer")) }.buttonStyle(.plain)
+            link("calendar", L("prayer.monthly")) { MonthlyPrayerView(place: place) }
+            link("sliders", L("prayer.method.app"),
                 PrayerMethod.id(for: place) != "diyanet" || PrayerMethod.hanafi(for: place) ? PrayerMethod.name(PrayerMethod.id(for: place)) : nil) {
-                route = .method
+                PrayerMethodView()
             }
             if let ramadan = CalendarData.shared.nextRamadan(from: CalendarDay(Date())) {
-                row("night", T("imsakiye.title", ramadan.from.year)) { route = .imsakiye }
+                link("night", T("imsakiye.title", ramadan.from.year)) { ImsakiyeView(place: place, ramadan: ramadan) }
             }
         }
         .card(padding: 12)
     }
 
-    private func row(_ icon: String, _ title: String, _ value: String? = nil, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack(spacing: 12) {
-                DuoChip(name: icon, color: Theme.gold, box: 32, glyph: 19)
-                Text(title).foregroundStyle(Theme.text)
-                Spacer(minLength: 8)
-                if let value { Text(value).font(.footnote).foregroundStyle(Theme.muted).lineLimit(1) }
-                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
-            }
-            .frame(minHeight: 44)
-            .contentShape(Rectangle())
+    private func link<D: View>(_ icon: String, _ title: String, _ value: String? = nil, @ViewBuilder _ dest: @escaping () -> D) -> some View {
+        NavigationLink { dest() } label: { label(icon, title, value) }.buttonStyle(.plain)
+    }
+
+    private func label(_ icon: String, _ title: String, _ value: String? = nil) -> some View {
+        HStack(spacing: 12) {
+            DuoChip(name: icon, color: Theme.gold, box: 32, glyph: 19)
+            Text(title).foregroundStyle(Theme.text)
+            Spacer(minLength: 8)
+            if let value { Text(value).font(.footnote).foregroundStyle(Theme.muted).lineLimit(1) }
+            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
         }
-        .buttonStyle(.plain)
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
     }
 }
