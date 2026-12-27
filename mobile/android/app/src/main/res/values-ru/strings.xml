@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">Нужно разрешение, чтобы приходили вовремя</string>
     <string name="notify_perPrayer_tap">Нажмите на название намаза, чтобы выбрать для него время, звук и дни.</string>
     <string name="notify_otherTitle">Другие напоминания</string>
+    <string name="prayer_tawafAlt">Люди совершают таваф вокруг Каабы</string>
     <string name="app_name">Время и дата</string>
 </resources>

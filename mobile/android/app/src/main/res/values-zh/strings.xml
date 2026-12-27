@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">需要权限才能准时送达</string>
     <string name="notify_perPrayer_tap">点按礼拜名称，可单独选择提前时间、声音和日期。</string>
     <string name="notify_otherTitle">其他提醒</string>
+    <string name="prayer_tawafAlt">环绕天房巡游的人们</string>
     <string name="app_name">时间与日期</string>
 </resources>

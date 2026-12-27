@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">Vaxtında gəlməsi üçün icazə lazımdır</string>
     <string name="notify_perPrayer_tap">Vaxtın adına toxunaraq ona ayrıca müddət, səs və gün seçə bilərsiniz.</string>
     <string name="notify_otherTitle">Digər xatırlatmalar</string>
+    <string name="prayer_tawafAlt">Kəbənin ətrafında təvaf edən insanlar</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

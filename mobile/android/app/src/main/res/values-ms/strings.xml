@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">Perlu kebenaran supaya tepat pada masanya</string>
     <string name="notify_perPrayer_tap">Ketik nama waktu solat untuk memilih masa, bunyi dan hari tersendiri.</string>
     <string name="notify_otherTitle">Peringatan lain</string>
+    <string name="prayer_tawafAlt">Orang ramai bertawaf mengelilingi Kaabah</string>
     <string name="app_name">Masa &amp; Tarikh</string>
 </resources>

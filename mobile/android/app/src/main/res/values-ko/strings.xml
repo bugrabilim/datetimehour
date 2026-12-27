@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">정시에 도착하려면 권한이 필요합니다</string>
     <string name="notify_perPrayer_tap">기도 이름을 누르면 시간, 소리, 요일을 따로 고를 수 있습니다.</string>
     <string name="notify_otherTitle">기타 알림</string>
+    <string name="prayer_tawafAlt">카바 주위를 타와프하는 사람들</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

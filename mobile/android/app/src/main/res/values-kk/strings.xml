@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">Дер кезінде келуі үшін рұқсат керек</string>
     <string name="notify_perPrayer_tap">Уақыт атауын басып, оған жеке мерзім, дыбыс және күндерді таңдаңыз.</string>
     <string name="notify_otherTitle">Басқа еске салғыштар</string>
+    <string name="prayer_tawafAlt">Қағбаны айнала тауап жасап жүрген адамдар</string>
     <string name="app_name">Уақыт және дата</string>
 </resources>

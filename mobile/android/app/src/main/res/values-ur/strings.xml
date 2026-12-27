@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">وقت پر آنے کے لیے اجازت درکار ہے</string>
     <string name="notify_perPrayer_tap">کسی نماز کے نام پر ٹیپ کر کے اس کا الگ وقت، آواز اور دن چنیں۔</string>
     <string name="notify_otherTitle">دیگر یاد دہانیاں</string>
+    <string name="prayer_tawafAlt">کعبہ کے گرد طواف کرتے لوگ</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

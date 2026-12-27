@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">समय पर आने के लिए अनुमति चाहिए</string>
     <string name="notify_perPrayer_tap">किसी नमाज़ के नाम पर टैप करके उसका अलग समय, आवाज़ और दिन चुनें।</string>
     <string name="notify_otherTitle">अन्य रिमाइंडर</string>
+    <string name="prayer_tawafAlt">काबा के चारों ओर तवाफ़ करते लोग</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

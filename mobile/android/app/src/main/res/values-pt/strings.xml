@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">Precisa de permissão para chegar na hora</string>
     <string name="notify_perPrayer_tap">Toque no nome de uma oração para escolher aviso, som e dias próprios.</string>
     <string name="notify_otherTitle">Outros lembretes</string>
+    <string name="prayer_tawafAlt">Pessoas fazendo o tawaf ao redor da Caaba</string>
     <string name="app_name">Hora e Data</string>
 </resources>

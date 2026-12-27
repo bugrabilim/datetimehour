@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">برای رسیدن سر وقت، اجازه لازم است</string>
     <string name="notify_perPrayer_tap">روی نام هر وقت بزنید تا زمان، صدا و روزهای جداگانه انتخاب کنید.</string>
     <string name="notify_otherTitle">یادآوری‌های دیگر</string>
+    <string name="prayer_tawafAlt">طواف‌کنندگان گرد کعبه</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

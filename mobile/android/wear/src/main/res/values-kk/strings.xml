@@ -195,5 +195,6 @@
     <string name="prayer_highLat_midnight">Түннің ортасы</string>
     <string name="prayer_highLat_angle">Бұрышқа негізделген үлес</string>
     <string name="prayer_highLat_note">Жазда түндер қысқа болғанда таң өте ерте, құптан өте кеш кіруі мүмкін. Таңдалған ереже таң мен құптанды күн шығуы мен батуынан түннің осы үлесі ішінде ұстайды. Жергілікті мешітіңізден не ұйымыңыздан қай ережені ұстанатынын сұраңыз.</string>
+    <string name="prayer_tawafAlt">Қағбаны айнала тауап жасап жүрген адамдар</string>
     <string name="app_name">Уақыт және дата</string>
 </resources>

@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">Kailangan ng pahintulot para dumating sa oras</string>
     <string name="notify_perPrayer_tap">I-tap ang pangalan ng dasal para pumili ng sariling oras, tunog at araw.</string>
     <string name="notify_otherTitle">Iba pang paalala</string>
+    <string name="prayer_tawafAlt">Mga taong nagtatawaf sa paligid ng Kaaba</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">時間通りに届けるには許可が必要です</string>
     <string name="notify_perPrayer_tap">礼拝名をタップすると、個別の時間・音・曜日を選べます。</string>
     <string name="notify_otherTitle">その他のリマインダー</string>
+    <string name="prayer_tawafAlt">カアバの周りをタワーフする人々</string>
     <string name="app_name">時刻と日付</string>
 </resources>

@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">Oʻz vaqtida kelishi uchun ruxsat kerak</string>
     <string name="notify_perPrayer_tap">Vaqt nomiga bosib, unga alohida muddat, ovoz va kunlarni tanlang.</string>
     <string name="notify_otherTitle">Boshqa eslatmalar</string>
+    <string name="prayer_tawafAlt">Ka\'ba atrofida tavof qilayotgan odamlar</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

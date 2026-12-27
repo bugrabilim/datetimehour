@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">Autorisation requise pour arriver à l’heure</string>
     <string name="notify_perPrayer_tap">Touchez le nom d’une prière pour choisir son délai, son son et ses jours.</string>
     <string name="notify_otherTitle">Autres rappels</string>
+    <string name="prayer_tawafAlt">Des fidèles tournant autour de la Kaaba (tawaf)</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

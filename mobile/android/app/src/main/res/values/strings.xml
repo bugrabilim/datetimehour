@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">Needs permission to arrive right on time</string>
     <string name="notify_perPrayer_tap">Tap a prayer\'s name to choose its own lead time, sound and days.</string>
     <string name="notify_otherTitle">Other reminders</string>
+    <string name="prayer_tawafAlt">People circling the Kaaba in tawaf</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

@@ -59567,5 +59567,29 @@
     "ms": "Peringatan lain",
     "uz": "Boshqa eslatmalar",
     "kk": "Басқа еске салғыштар"
+  },
+  "prayer.tawafAlt": {
+    "tr": "Kâbe'nin çevresinde tavaf eden insanlar",
+    "en": "People circling the Kaaba in tawaf",
+    "de": "Menschen umrunden die Kaaba beim Tawaf",
+    "az": "Kəbənin ətrafında təvaf edən insanlar",
+    "ar": "الطائفون حول الكعبة",
+    "id": "Orang-orang bertawaf mengelilingi Ka'bah",
+    "ur": "کعبہ کے گرد طواف کرتے لوگ",
+    "fa": "طواف‌کنندگان گرد کعبه",
+    "fr": "Des fidèles tournant autour de la Kaaba (tawaf)",
+    "ru": "Люди совершают таваф вокруг Каабы",
+    "ja": "カアバの周りをタワーフする人々",
+    "ko": "카바 주위를 타와프하는 사람들",
+    "zh": "环绕天房巡游的人们",
+    "fil": "Mga taong nagtatawaf sa paligid ng Kaaba",
+    "th": "ผู้คนเดินเวียนรอบกะอ์บะฮ์",
+    "es": "Personas dando el tawaf alrededor de la Kaaba",
+    "pt": "Pessoas fazendo o tawaf ao redor da Caaba",
+    "hi": "काबा के चारों ओर तवाफ़ करते लोग",
+    "bn": "কাবার চারপাশে তাওয়াফরত মানুষ",
+    "ms": "Orang ramai bertawaf mengelilingi Kaabah",
+    "uz": "Ka'ba atrofida tavof qilayotgan odamlar",
+    "kk": "Қағбаны айнала тауап жасап жүрген адамдар"
   }
 }

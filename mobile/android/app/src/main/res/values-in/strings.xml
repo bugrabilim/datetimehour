@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">Perlu izin agar tepat waktu</string>
     <string name="notify_perPrayer_tap">Ketuk nama waktu salat untuk memilih jeda, suara, dan hari tersendiri.</string>
     <string name="notify_otherTitle">Pengingat lain</string>
+    <string name="prayer_tawafAlt">Orang-orang bertawaf mengelilingi Ka\'bah</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

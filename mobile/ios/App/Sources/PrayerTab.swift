@@ -103,6 +103,8 @@ struct PrayerPanel: View {
             if let next {
                 SkyCountdown(entries: schedule.entries(on: now), next: next, now: now)
             }
+            // Kâbe ve tavaf (27 Aralık 2026, patronun isteği); Android'de de aynı
+            TawafView()
             // Ramazan kartı (26 Aralık 2026): yalnız Şaban'ın son haftası, Ramazan ve bayramın ilk günü
             RamadanCard(place: place, now: now, openImsakiye: openImsakiye)
 

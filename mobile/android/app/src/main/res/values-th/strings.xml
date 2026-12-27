@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">ต้องอนุญาตเพื่อให้มาตรงเวลา</string>
     <string name="notify_perPrayer_tap">แตะชื่อเวลาละหมาดเพื่อเลือกเวลา เสียง และวันแยกกัน</string>
     <string name="notify_otherTitle">การเตือนอื่น ๆ</string>
+    <string name="prayer_tawafAlt">ผู้คนเดินเวียนรอบกะอ์บะฮ์</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

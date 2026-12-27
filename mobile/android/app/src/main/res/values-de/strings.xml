@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">Für pünktliche Zustellung ist eine Erlaubnis nötig</string>
     <string name="notify_perPrayer_tap">Tippen Sie auf einen Gebetsnamen, um eigene Vorlaufzeit, Ton und Tage zu wählen.</string>
     <string name="notify_otherTitle">Weitere Erinnerungen</string>
+    <string name="prayer_tawafAlt">Menschen umrunden die Kaaba beim Tawaf</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

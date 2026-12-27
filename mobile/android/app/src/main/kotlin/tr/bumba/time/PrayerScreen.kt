@@ -116,6 +116,8 @@ fun PrayerScreen() {
             Hijri.date(today)?.let { Text(it.text, color = Theme.c.text, fontSize = 19.sp) }
             UpcomingReligiousLine(today, big = true) { page = "reldays" }
             if (next != null) SkyCountdown(entries, next, now)
+            // Kâbe ve tavaf (27 Aralık 2026, patronun isteği); iOS'ta da aynı
+            TawafView()
             // Ramazan kartı (26 Aralık 2026): yalnız Şaban'ın son haftası, Ramazan ve bayramın ilk günü
             RamadanCard(place, now) { page = it }
             var trackV by remember { androidx.compose.runtime.mutableIntStateOf(0) }

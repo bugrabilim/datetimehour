@@ -4470,5 +4470,6 @@
     <string name="notify_exactShort">يلزم إذن لوصولها في الوقت المحدد</string>
     <string name="notify_perPrayer_tap">المس اسم الصلاة لاختيار وقت تنبيه وصوت وأيام خاصة بها.</string>
     <string name="notify_otherTitle">تذكيرات أخرى</string>
+    <string name="prayer_tawafAlt">الطائفون حول الكعبة</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

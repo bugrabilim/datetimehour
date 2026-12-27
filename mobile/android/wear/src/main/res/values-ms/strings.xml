@@ -195,5 +195,6 @@
     <string name="prayer_highLat_midnight">Separuh malam</string>
     <string name="prayer_highLat_angle">Bahagian mengikut sudut</string>
     <string name="prayer_highLat_note">Pada musim panas, apabila malam pendek, Subuh boleh menjadi sangat awal dan Isyak sangat lewat. Peraturan yang dipilih mengekalkan Subuh dan Isyak dalam bahagian malam ini dari terbit dan terbenam. Tanya masjid atau institusi tempatan peraturan mana yang digunakan.</string>
+    <string name="prayer_tawafAlt">Orang ramai bertawaf mengelilingi Kaabah</string>
     <string name="app_name">Masa &amp; Tarikh</string>
 </resources>

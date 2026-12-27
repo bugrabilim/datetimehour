@@ -195,5 +195,6 @@
     <string name="prayer_highLat_midnight">Metade da noite</string>
     <string name="prayer_highLat_angle">Proporção pelo ângulo</string>
     <string name="prayer_highLat_note">No verão, quando as noites são curtas, o fajr pode cair muito cedo e o isha muito tarde. A regra escolhida mantém o fajr e o isha dentro desta parte da noite a partir do nascer e do pôr do sol. Pergunte à sua mesquita ou organização local qual regra ela segue.</string>
+    <string name="prayer_tawafAlt">Pessoas fazendo o tawaf ao redor da Caaba</string>
     <string name="app_name">Hora e Data</string>
 </resources>
