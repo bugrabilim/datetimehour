@@ -463,6 +463,9 @@ class MoreScreensTest {
     }
     @Test fun content() {
         shot("tr-esma") { EsmaScreen {} }
+        shot("tr-elifba") { ElifbaScreen {} }
+        shot("ar-elifba-koyu", "ar", dark = true) { ElifbaScreen {} }
+        shot("en-elifba", "en") { ElifbaScreen {} }
         shot("ar-esma", "ar") { EsmaScreen {} }
         shot("ur-esma", "ur") { EsmaScreen {} }
         // Urduca koyu temada okunurluk (26 Aralık 2026, Ramazan rakip analizi: rakiplerde koyu temada okunmayan Urduca şikâyeti)

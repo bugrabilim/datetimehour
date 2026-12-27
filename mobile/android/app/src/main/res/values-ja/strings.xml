@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">礼拝時刻が終わる前に、記録で未チェックの場合。</string>
     <string name="notify_n_prayed">%1$sの礼拝はしましたか？</string>
     <string name="notify_n_prayedBody">まもなく時刻が終わります。礼拝したら記録でチェックしてください。</string>
+    <string name="elifba_title">アラビア文字</string>
+    <string name="elifba_note">文字をタップすると4つの形が表示され、端末のアラビア語音声で聞けます。音声は端末の読み上げで、先生の録音ではありません。</string>
+    <string name="elifba_isolated">独立形</string>
+    <string name="elifba_initial">語頭</string>
+    <string name="elifba_medial">語中</string>
+    <string name="elifba_final">語末</string>
+    <string name="elifba_noJoin">この文字は次の文字とつながりません。</string>
+    <string name="elifba_harakat">母音記号</string>
+    <string name="elifba_h_fatha">ファトハ (a)</string>
+    <string name="elifba_h_kasra">カスラ (i)</string>
+    <string name="elifba_h_damma">ダンマ (u)</string>
+    <string name="elifba_h_sukun">スクーン（母音なし）</string>
+    <string name="elifba_h_shadda">シャッダ（重子音）</string>
+    <string name="elifba_h_tanwin">タンウィーン (an, in, un)</string>
     <string name="app_name">時刻と日付</string>
 </resources>

@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">Antes de terminar o horário, se não a marcou no Registro.</string>
     <string name="notify_n_prayed">Já rezou %1$s?</string>
     <string name="notify_n_prayedBody">O horário está para terminar. Se já rezou, marque no Registro.</string>
+    <string name="elifba_title">Alfabeto árabe</string>
+    <string name="elifba_note">Toque numa letra para ver as suas quatro formas e ouvi-la com a voz árabe do seu telefone. É a voz sintética do telefone, não a gravação de um professor.</string>
+    <string name="elifba_isolated">Isolada</string>
+    <string name="elifba_initial">Inicial</string>
+    <string name="elifba_medial">Medial</string>
+    <string name="elifba_final">Final</string>
+    <string name="elifba_noJoin">Esta letra não se liga à letra seguinte.</string>
+    <string name="elifba_harakat">Sinais vocálicos</string>
+    <string name="elifba_h_fatha">Fatha (a)</string>
+    <string name="elifba_h_kasra">Kasra (i)</string>
+    <string name="elifba_h_damma">Damma (u)</string>
+    <string name="elifba_h_sukun">Sukun (sem vogal)</string>
+    <string name="elifba_h_shadda">Shadda (dobrada)</string>
+    <string name="elifba_h_tanwin">Tanwin (an, in, un)</string>
     <string name="app_name">Hora e Data</string>
 </resources>

@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">Уақыт шықпай тұрып, Есепте белгілемеген болсаңыз.</string>
     <string name="notify_n_prayed">%1$s намазын оқыдыңыз ба?</string>
     <string name="notify_n_prayedBody">Уақыт шығуға таяу. Оқыған болсаңыз, Есепте белгілеңіз.</string>
+    <string name="elifba_title">Араб әліпбиі</string>
+    <string name="elifba_note">Әріпті түртіңіз: оның төрт түрін көріп, телефонның арабша дауысымен тыңдаңыз. Бұл телефонның дауысы, ұстаздың жазбасы емес.</string>
+    <string name="elifba_isolated">Жеке</string>
+    <string name="elifba_initial">Басында</string>
+    <string name="elifba_medial">Ортасында</string>
+    <string name="elifba_final">Соңында</string>
+    <string name="elifba_noJoin">Бұл әріп өзінен кейінгі әріпке жалғанбайды.</string>
+    <string name="elifba_harakat">Харакаттар</string>
+    <string name="elifba_h_fatha">Фатха (а)</string>
+    <string name="elifba_h_kasra">Кәсра (и)</string>
+    <string name="elifba_h_damma">Дамма (у)</string>
+    <string name="elifba_h_sukun">Сукун (дауыссыз)</string>
+    <string name="elifba_h_shadda">Шадда (қосарлы)</string>
+    <string name="elifba_h_tanwin">Тануин (ан, ин, ун)</string>
     <string name="app_name">Уақыт және дата</string>
 </resources>

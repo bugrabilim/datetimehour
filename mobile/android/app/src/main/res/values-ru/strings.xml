@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">До окончания времени, если вы не отметили молитву в разделе «Учёт».</string>
     <string name="notify_n_prayed">Вы совершили %1$s?</string>
     <string name="notify_n_prayedBody">Время скоро закончится. Если вы помолились, отметьте это в «Учёте».</string>
+    <string name="elifba_title">Арабский алфавит</string>
+    <string name="elifba_note">Нажмите на букву, чтобы увидеть четыре её формы и услышать её арабским голосом телефона. Это синтезированный голос телефона, а не запись учителя.</string>
+    <string name="elifba_isolated">Отдельно</string>
+    <string name="elifba_initial">Начало</string>
+    <string name="elifba_medial">Середина</string>
+    <string name="elifba_final">Конец</string>
+    <string name="elifba_noJoin">Эта буква не соединяется со следующей.</string>
+    <string name="elifba_harakat">Огласовки</string>
+    <string name="elifba_h_fatha">Фатха (а)</string>
+    <string name="elifba_h_kasra">Касра (и)</string>
+    <string name="elifba_h_damma">Дамма (у)</string>
+    <string name="elifba_h_sukun">Сукун (без гласной)</string>
+    <string name="elifba_h_shadda">Шадда (удвоение)</string>
+    <string name="elifba_h_tanwin">Танвин (ан, ин, ун)</string>
     <string name="app_name">Время и дата</string>
 </resources>

@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">Vor Ende der Gebetszeit, falls noch nicht im Protokoll markiert.</string>
     <string name="notify_n_prayed">Schon %1$s gebetet?</string>
     <string name="notify_n_prayedBody">Die Zeit endet bald. Wenn Sie gebetet haben, markieren Sie es im Protokoll.</string>
+    <string name="elifba_title">Arabisches Alphabet</string>
+    <string name="elifba_note">Tippen Sie auf einen Buchstaben, um seine vier Formen zu sehen und ihn mit der arabischen Stimme Ihres Telefons zu hören. Es ist die Sprachausgabe des Telefons, keine Lehreraufnahme.</string>
+    <string name="elifba_isolated">Einzeln</string>
+    <string name="elifba_initial">Anfang</string>
+    <string name="elifba_medial">Mitte</string>
+    <string name="elifba_final">Ende</string>
+    <string name="elifba_noJoin">Dieser Buchstabe verbindet sich nicht mit dem folgenden.</string>
+    <string name="elifba_harakat">Vokalzeichen</string>
+    <string name="elifba_h_fatha">Fatha (a)</string>
+    <string name="elifba_h_kasra">Kasra (i)</string>
+    <string name="elifba_h_damma">Damma (u)</string>
+    <string name="elifba_h_sukun">Sukun (kein Vokal)</string>
+    <string name="elifba_h_shadda">Schadda (verdoppelt)</string>
+    <string name="elifba_h_tanwin">Tanwin (an, in, un)</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

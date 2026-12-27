@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">ওয়াক্ত শেষ হওয়ার আগে, যদি হিসাবে চিহ্ন না দিয়ে থাকেন।</string>
     <string name="notify_n_prayed">%1$s পড়েছেন?</string>
     <string name="notify_n_prayedBody">ওয়াক্ত শেষ হতে চলেছে। পড়ে থাকলে হিসাবে চিহ্ন দিন।</string>
+    <string name="elifba_title">আরবি বর্ণমালা</string>
+    <string name="elifba_note">কোনো অক্ষরে ট্যাপ করুন: এর চারটি রূপ দেখুন এবং ফোনের আরবি কণ্ঠে শুনুন। এটি ফোনের কণ্ঠ, কোনো শিক্ষকের রেকর্ডিং নয়।</string>
+    <string name="elifba_isolated">একক</string>
+    <string name="elifba_initial">শুরু</string>
+    <string name="elifba_medial">মাঝে</string>
+    <string name="elifba_final">শেষে</string>
+    <string name="elifba_noJoin">এই অক্ষরটি পরের অক্ষরের সঙ্গে যুক্ত হয় না।</string>
+    <string name="elifba_harakat">হরকত</string>
+    <string name="elifba_h_fatha">যবর (আ)</string>
+    <string name="elifba_h_kasra">যের (ই)</string>
+    <string name="elifba_h_damma">পেশ (উ)</string>
+    <string name="elifba_h_sukun">জযম (সাকিন)</string>
+    <string name="elifba_h_shadda">তাশদীদ (দ্বিত্ব)</string>
+    <string name="elifba_h_tanwin">তানবীন (আন, ইন, উন)</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

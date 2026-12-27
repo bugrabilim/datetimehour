@@ -1172,6 +1172,7 @@ struct WorshipLinks: View {
             link(L("esma.title"), "sparkles") { EsmaView() }
             link(L("hadith.title"), "scroll") { HadithView() }
             link(L("guide.title"), "guide") { PrayerGuideView() }
+            link(L("elifba.title"), "language") { ElifbaView() }
             link(L("zikir.title"), "beads") { ZikirView() }
             link(L("circle.title"), "people") { CirclesView() }
             link(L("track.title"), "checklist") { TrackerView() }

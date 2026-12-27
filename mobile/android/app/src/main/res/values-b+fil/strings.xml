@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">Bago matapos ang oras, kung hindi mo pa namarkahan sa Talaan.</string>
     <string name="notify_n_prayed">Nakapagdasal ka na ba ng %1$s?</string>
     <string name="notify_n_prayedBody">Malapit nang matapos ang oras. Kung nakapagdasal ka na, markahan sa Talaan.</string>
+    <string name="elifba_title">Alpabetong Arabe</string>
+    <string name="elifba_note">I-tap ang isang titik para makita ang apat na anyo nito at marinig ito sa boses na Arabe ng iyong telepono. Boses ito ng telepono, hindi rekording ng guro.</string>
+    <string name="elifba_isolated">Mag-isa</string>
+    <string name="elifba_initial">Simula</string>
+    <string name="elifba_medial">Gitna</string>
+    <string name="elifba_final">Dulo</string>
+    <string name="elifba_noJoin">Hindi kumakabit ang titik na ito sa kasunod na titik.</string>
+    <string name="elifba_harakat">Mga tanda ng patinig</string>
+    <string name="elifba_h_fatha">Fatha (a)</string>
+    <string name="elifba_h_kasra">Kasra (i)</string>
+    <string name="elifba_h_damma">Damma (u)</string>
+    <string name="elifba_h_sukun">Sukun (walang patinig)</string>
+    <string name="elifba_h_shadda">Shadda (dinoble)</string>
+    <string name="elifba_h_tanwin">Tanwin (an, in, un)</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

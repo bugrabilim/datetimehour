@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">ก่อนหมดเวลา หากยังไม่ได้ทำเครื่องหมายในการติดตาม</string>
     <string name="notify_n_prayed">ละหมาด%1$sแล้วหรือยัง</string>
     <string name="notify_n_prayedBody">ใกล้หมดเวลาแล้ว หากละหมาดแล้ว ให้ทำเครื่องหมายในการติดตาม</string>
+    <string name="elifba_title">อักษรอาหรับ</string>
+    <string name="elifba_note">แตะตัวอักษรเพื่อดูรูปทั้งสี่แบบและฟังด้วยเสียงภาษาอาหรับของโทรศัพท์ เสียงนี้เป็นเสียงอ่านของโทรศัพท์ ไม่ใช่เสียงบันทึกของครู</string>
+    <string name="elifba_isolated">เดี่ยว</string>
+    <string name="elifba_initial">ต้น</string>
+    <string name="elifba_medial">กลาง</string>
+    <string name="elifba_final">ท้าย</string>
+    <string name="elifba_noJoin">ตัวอักษรนี้ไม่เชื่อมกับตัวถัดไป</string>
+    <string name="elifba_harakat">สระ (ฮะเราะกัต)</string>
+    <string name="elifba_h_fatha">ฟัตหะฮ์ (อะ)</string>
+    <string name="elifba_h_kasra">กัสเราะฮ์ (อิ)</string>
+    <string name="elifba_h_damma">ฎ็อมมะฮ์ (อุ)</string>
+    <string name="elifba_h_sukun">ซุกูน (ไม่มีสระ)</string>
+    <string name="elifba_h_shadda">ชัดดะฮ์ (ซ้อนเสียง)</string>
+    <string name="elifba_h_tanwin">ตันวีน (อัน อิน อุน)</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

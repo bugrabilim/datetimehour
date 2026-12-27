@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">Vaqt chiqishidan oldin, Kuzatuvda belgilamagan bo\'lsangiz.</string>
     <string name="notify_n_prayed">%1$s namozini o\'qidingizmi?</string>
     <string name="notify_n_prayedBody">Vaqt chiqib qolyapti. O\'qigan bo\'lsangiz, Kuzatuvda belgilang.</string>
+    <string name="elifba_title">Arab alifbosi</string>
+    <string name="elifba_note">Harfga bosing: uning to\'rt shaklini ko\'ring va telefonning arabcha ovozida tinglang. Bu telefon ovozi, ustoz yozuvi emas.</string>
+    <string name="elifba_isolated">Alohida</string>
+    <string name="elifba_initial">Boshida</string>
+    <string name="elifba_medial">O\'rtada</string>
+    <string name="elifba_final">Oxirida</string>
+    <string name="elifba_noJoin">Bu harf o\'zidan keyingi harfga qo\'shilmaydi.</string>
+    <string name="elifba_harakat">Harakatlar</string>
+    <string name="elifba_h_fatha">Fatha (a)</string>
+    <string name="elifba_h_kasra">Kasra (i)</string>
+    <string name="elifba_h_damma">Zamma (u)</string>
+    <string name="elifba_h_sukun">Sukun (unlisiz)</string>
+    <string name="elifba_h_shadda">Tashdid (qo\'sh)</string>
+    <string name="elifba_h_tanwin">Tanvin (an, in, un)</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

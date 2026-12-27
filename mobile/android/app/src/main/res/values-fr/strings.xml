@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">Avant la fin de l\'heure, si vous ne l\'avez pas cochée dans le Suivi.</string>
     <string name="notify_n_prayed">Avez-vous prié %1$s ?</string>
     <string name="notify_n_prayedBody">L\'heure va bientôt se terminer. Si vous avez prié, cochez-la dans le Suivi.</string>
+    <string name="elifba_title">Alphabet arabe</string>
+    <string name="elifba_note">Touchez une lettre pour voir ses quatre formes et l\'écouter avec la voix arabe de votre téléphone. C\'est la voix de synthèse du téléphone, pas l\'enregistrement d\'un enseignant.</string>
+    <string name="elifba_isolated">Isolée</string>
+    <string name="elifba_initial">Début</string>
+    <string name="elifba_medial">Milieu</string>
+    <string name="elifba_final">Fin</string>
+    <string name="elifba_noJoin">Cette lettre ne se lie pas à la lettre suivante.</string>
+    <string name="elifba_harakat">Signes vocaliques</string>
+    <string name="elifba_h_fatha">Fatha (a)</string>
+    <string name="elifba_h_kasra">Kasra (i)</string>
+    <string name="elifba_h_damma">Damma (ou)</string>
+    <string name="elifba_h_sukun">Soukoun (sans voyelle)</string>
+    <string name="elifba_h_shadda">Chadda (redoublement)</string>
+    <string name="elifba_h_tanwin">Tanwin (an, in, oun)</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">Vakit çıkmadan önce, Takip\'te işaretlemediyseniz.</string>
     <string name="notify_n_prayed">%1$s namazını kıldınız mı?</string>
     <string name="notify_n_prayedBody">Vakit çıkmak üzere. Kıldıysanız Takip\'te işaretleyin.</string>
+    <string name="elifba_title">Elifba</string>
+    <string name="elifba_note">Bir harfe dokunun: dört biçimini görün ve telefonun Arapça sesiyle dinleyin. Ses telefonun konuşma sesidir, hoca kaydı değildir.</string>
+    <string name="elifba_isolated">Tek</string>
+    <string name="elifba_initial">Başta</string>
+    <string name="elifba_medial">Ortada</string>
+    <string name="elifba_final">Sonda</string>
+    <string name="elifba_noJoin">Bu harf kendinden sonraki harfe bitişmez.</string>
+    <string name="elifba_harakat">Harekeler</string>
+    <string name="elifba_h_fatha">Üstün (e, a)</string>
+    <string name="elifba_h_kasra">Esre (i)</string>
+    <string name="elifba_h_damma">Ötre (u)</string>
+    <string name="elifba_h_sukun">Cezm (sükûn)</string>
+    <string name="elifba_h_shadda">Şedde (çift ses)</string>
+    <string name="elifba_h_tanwin">Tenvin (en, in, un)</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

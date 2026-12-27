@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">在时间结束前，若尚未在记录中勾选。</string>
     <string name="notify_n_prayed">您做过%1$s了吗？</string>
     <string name="notify_n_prayedBody">时间即将结束。如已礼拜，请在记录中勾选。</string>
+    <string name="elifba_title">阿拉伯字母</string>
+    <string name="elifba_note">点按字母可查看其四种形式，并用手机的阿拉伯语语音收听。这是手机的朗读语音，不是老师的录音。</string>
+    <string name="elifba_isolated">独立</string>
+    <string name="elifba_initial">词首</string>
+    <string name="elifba_medial">词中</string>
+    <string name="elifba_final">词尾</string>
+    <string name="elifba_noJoin">这个字母不与后面的字母相连。</string>
+    <string name="elifba_harakat">元音符号</string>
+    <string name="elifba_h_fatha">开口符 (a)</string>
+    <string name="elifba_h_kasra">齐齿符 (i)</string>
+    <string name="elifba_h_damma">合口符 (u)</string>
+    <string name="elifba_h_sukun">静符（无元音）</string>
+    <string name="elifba_h_shadda">叠音符（双辅音）</string>
+    <string name="elifba_h_tanwin">鼻音符 (an, in, un)</string>
     <string name="app_name">时间与日期</string>
 </resources>

@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">وقت ختم ہونے سے پہلے، اگر آپ نے ریکارڈ میں نشان نہیں لگایا۔</string>
     <string name="notify_n_prayed">کیا آپ نے %1$s پڑھ لی؟</string>
     <string name="notify_n_prayedBody">وقت ختم ہونے والا ہے۔ اگر پڑھ لی ہو تو ریکارڈ میں نشان لگائیں۔</string>
+    <string name="elifba_title">عربی حروفِ تہجی</string>
+    <string name="elifba_note">کسی حرف پر ٹیپ کریں: اس کی چار شکلیں دیکھیں اور فون کی عربی آواز میں سنیں۔ یہ فون کی آواز ہے، کسی استاد کی ریکارڈنگ نہیں۔</string>
+    <string name="elifba_isolated">الگ</string>
+    <string name="elifba_initial">شروع</string>
+    <string name="elifba_medial">درمیان</string>
+    <string name="elifba_final">آخر</string>
+    <string name="elifba_noJoin">یہ حرف اپنے بعد والے حرف سے نہیں جڑتا۔</string>
+    <string name="elifba_harakat">اعراب</string>
+    <string name="elifba_h_fatha">زبر</string>
+    <string name="elifba_h_kasra">زیر</string>
+    <string name="elifba_h_damma">پیش</string>
+    <string name="elifba_h_sukun">جزم</string>
+    <string name="elifba_h_shadda">تشدید</string>
+    <string name="elifba_h_tanwin">تنوین</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

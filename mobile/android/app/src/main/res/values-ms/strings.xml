@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">Sebelum waktu tamat, jika belum ditanda dalam Penjejakan.</string>
     <string name="notify_n_prayed">Sudah solat %1$s?</string>
     <string name="notify_n_prayedBody">Waktu hampir tamat. Jika sudah solat, tandakan dalam Penjejakan.</string>
+    <string name="elifba_title">Huruf hijaiyah</string>
+    <string name="elifba_note">Ketik huruf untuk melihat empat bentuknya dan mendengarnya dengan suara Arab telefon anda. Suara ini suara telefon, bukan rakaman guru.</string>
+    <string name="elifba_isolated">Tunggal</string>
+    <string name="elifba_initial">Awal</string>
+    <string name="elifba_medial">Tengah</string>
+    <string name="elifba_final">Akhir</string>
+    <string name="elifba_noJoin">Huruf ini tidak bersambung dengan huruf selepasnya.</string>
+    <string name="elifba_harakat">Baris (harakat)</string>
+    <string name="elifba_h_fatha">Baris atas (a)</string>
+    <string name="elifba_h_kasra">Baris bawah (i)</string>
+    <string name="elifba_h_damma">Baris hadapan (u)</string>
+    <string name="elifba_h_sukun">Sukun (mati)</string>
+    <string name="elifba_h_shadda">Sabdu (sebutan berganda)</string>
+    <string name="elifba_h_tanwin">Tanwin (an, in, un)</string>
     <string name="app_name">Masa &amp; Tarikh</string>
 </resources>

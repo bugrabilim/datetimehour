@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">پیش از پایان وقت، اگر در ثبت نماز علامت نزده‌اید.</string>
     <string name="notify_n_prayed">نماز %1$s را خواندید؟</string>
     <string name="notify_n_prayedBody">وقت رو به پایان است. اگر خواندید، در ثبت نماز علامت بزنید.</string>
+    <string name="elifba_title">الفبای عربی</string>
+    <string name="elifba_note">روی یک حرف بزنید تا چهار شکل آن را ببینید و با صدای عربی گوشی بشنوید. این صدای گفتار گوشی است، نه ضبط معلم.</string>
+    <string name="elifba_isolated">جدا</string>
+    <string name="elifba_initial">آغاز</string>
+    <string name="elifba_medial">میان</string>
+    <string name="elifba_final">پایان</string>
+    <string name="elifba_noJoin">این حرف به حرف بعدی نمی‌چسبد.</string>
+    <string name="elifba_harakat">حرکات</string>
+    <string name="elifba_h_fatha">فتحه</string>
+    <string name="elifba_h_kasra">کسره</string>
+    <string name="elifba_h_damma">ضمه</string>
+    <string name="elifba_h_sukun">سکون</string>
+    <string name="elifba_h_shadda">تشدید</string>
+    <string name="elifba_h_tanwin">تنوین</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

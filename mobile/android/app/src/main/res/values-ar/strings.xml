@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">قبل خروج الوقت، إن لم تضع علامة في المتابعة.</string>
     <string name="notify_n_prayed">هل صليت %1$s؟</string>
     <string name="notify_n_prayedBody">الوقت على وشك الخروج. إن صليت فضع علامة في المتابعة.</string>
+    <string name="elifba_title">الحروف العربية</string>
+    <string name="elifba_note">اضغط على حرف لترى أشكاله الأربعة وتسمعه بالصوت العربي في هاتفك. الصوت هو صوت النطق في الهاتف وليس تسجيلًا لمعلم.</string>
+    <string name="elifba_isolated">منفصل</string>
+    <string name="elifba_initial">أول</string>
+    <string name="elifba_medial">وسط</string>
+    <string name="elifba_final">آخر</string>
+    <string name="elifba_noJoin">هذا الحرف لا يتصل بالحرف الذي بعده.</string>
+    <string name="elifba_harakat">الحركات</string>
+    <string name="elifba_h_fatha">فتحة</string>
+    <string name="elifba_h_kasra">كسرة</string>
+    <string name="elifba_h_damma">ضمة</string>
+    <string name="elifba_h_sukun">سكون</string>
+    <string name="elifba_h_shadda">شدة</string>
+    <string name="elifba_h_tanwin">تنوين</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

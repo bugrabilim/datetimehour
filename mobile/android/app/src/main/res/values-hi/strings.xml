@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">वक़्त ख़त्म होने से पहले, अगर आपने ट्रैकर में निशान नहीं लगाया।</string>
     <string name="notify_n_prayed">क्या आपने %1$s पढ़ ली?</string>
     <string name="notify_n_prayedBody">वक़्त ख़त्म होने वाला है। अगर पढ़ ली है तो ट्रैकर में निशान लगाएँ।</string>
+    <string name="elifba_title">अरबी वर्णमाला</string>
+    <string name="elifba_note">किसी अक्षर पर टैप करें: उसके चार रूप देखें और फ़ोन की अरबी आवाज़ में सुनें। यह फ़ोन की आवाज़ है, किसी उस्ताद की रिकॉर्डिंग नहीं।</string>
+    <string name="elifba_isolated">अकेला</string>
+    <string name="elifba_initial">शुरू</string>
+    <string name="elifba_medial">बीच</string>
+    <string name="elifba_final">अंत</string>
+    <string name="elifba_noJoin">यह अक्षर अपने बाद वाले अक्षर से नहीं जुड़ता।</string>
+    <string name="elifba_harakat">हरकतें (मात्राएँ)</string>
+    <string name="elifba_h_fatha">ज़बर (अ)</string>
+    <string name="elifba_h_kasra">ज़ेर (इ)</string>
+    <string name="elifba_h_damma">पेश (उ)</string>
+    <string name="elifba_h_sukun">जज़्म (सुकून)</string>
+    <string name="elifba_h_shadda">तश्दीद (दोहरा)</string>
+    <string name="elifba_h_tanwin">तनवीन (अन, इन, उन)</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

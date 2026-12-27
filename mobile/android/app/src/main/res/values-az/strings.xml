@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">Vaxt çıxmadan əvvəl, İzləmədə işarələmədinizsə.</string>
     <string name="notify_n_prayed">%1$s namazını qıldınızmı?</string>
     <string name="notify_n_prayedBody">Vaxt çıxmaq üzrədir. Qıldınızsa, İzləmədə işarələyin.</string>
+    <string name="elifba_title">Əlifba</string>
+    <string name="elifba_note">Bir hərfə toxunun: dörd formasını görün və telefonun ərəbcə səsi ilə dinləyin. Səs telefonun danışıq səsidir, müəllim yazısı deyil.</string>
+    <string name="elifba_isolated">Tək</string>
+    <string name="elifba_initial">Əvvəldə</string>
+    <string name="elifba_medial">Ortada</string>
+    <string name="elifba_final">Sonda</string>
+    <string name="elifba_noJoin">Bu hərf özündən sonrakı hərfə bitişmir.</string>
+    <string name="elifba_harakat">Hərəkələr</string>
+    <string name="elifba_h_fatha">Üstün (ə, a)</string>
+    <string name="elifba_h_kasra">Əsrə (i)</string>
+    <string name="elifba_h_damma">Ötrə (u)</string>
+    <string name="elifba_h_sukun">Cəzm (sükun)</string>
+    <string name="elifba_h_shadda">Şəddə (qoşa səs)</string>
+    <string name="elifba_h_tanwin">Tənvin (ən, in, un)</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

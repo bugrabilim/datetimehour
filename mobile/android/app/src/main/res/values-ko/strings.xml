@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">예배 시간이 끝나기 전, 기록에 표시하지 않았다면.</string>
     <string name="notify_n_prayed">%1$s 예배를 하셨나요?</string>
     <string name="notify_n_prayedBody">곧 시간이 끝납니다. 예배했다면 기록에 표시하세요.</string>
+    <string name="elifba_title">아랍어 알파벳</string>
+    <string name="elifba_note">글자를 누르면 네 가지 형태를 보고 휴대전화의 아랍어 음성으로 들을 수 있습니다. 음성은 휴대전화 음성이며 선생님 녹음이 아닙니다.</string>
+    <string name="elifba_isolated">단독</string>
+    <string name="elifba_initial">처음</string>
+    <string name="elifba_medial">중간</string>
+    <string name="elifba_final">끝</string>
+    <string name="elifba_noJoin">이 글자는 뒤 글자와 이어지지 않습니다.</string>
+    <string name="elifba_harakat">모음 부호</string>
+    <string name="elifba_h_fatha">파트하 (a)</string>
+    <string name="elifba_h_kasra">카스라 (i)</string>
+    <string name="elifba_h_damma">담마 (u)</string>
+    <string name="elifba_h_sukun">수쿤 (모음 없음)</string>
+    <string name="elifba_h_shadda">샷다 (겹자음)</string>
+    <string name="elifba_h_tanwin">탄윈 (an, in, un)</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

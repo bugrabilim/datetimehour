@@ -4479,5 +4479,19 @@
     <string name="notify_cat_prayed_note">Before the prayer time ends, if you have not marked it in Tracking.</string>
     <string name="notify_n_prayed">Have you prayed %1$s?</string>
     <string name="notify_n_prayedBody">The time is about to end. If you prayed, mark it in Tracking.</string>
+    <string name="elifba_title">Arabic alphabet</string>
+    <string name="elifba_note">Tap a letter to see its four forms and hear it in your phone\'s Arabic voice. The voice is your phone\'s speech voice, not a teacher\'s recording.</string>
+    <string name="elifba_isolated">Alone</string>
+    <string name="elifba_initial">Start</string>
+    <string name="elifba_medial">Middle</string>
+    <string name="elifba_final">End</string>
+    <string name="elifba_noJoin">This letter does not join the letter after it.</string>
+    <string name="elifba_harakat">Vowel marks</string>
+    <string name="elifba_h_fatha">Fatha (a)</string>
+    <string name="elifba_h_kasra">Kasra (i)</string>
+    <string name="elifba_h_damma">Damma (u)</string>
+    <string name="elifba_h_sukun">Sukun (no vowel)</string>
+    <string name="elifba_h_shadda">Shadda (doubled)</string>
+    <string name="elifba_h_tanwin">Tanwin (an, in, un)</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>
