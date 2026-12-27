@@ -131,7 +131,8 @@ object PrayerNotifier {
         val settings = NotifyPrefs.current
         if (!settings.enabled) return
         val place = AppPlace.current()
-        val alerts = PrayerAlerts.plan(place, settings, Instant.now(), limit = SLOTS)
+        // Duraklatılmışsa plan duraklatmanın bittiği andan başlar (sonraki bildirimler şimdiden kurulur)
+        val alerts = PrayerAlerts.plan(place, settings, NotifyPrefs.pausedUntil() ?: Instant.now(), limit = SLOTS)
         val exact = exactAllowed(app)
         alerts.forEachIndexed { i, a ->
             val pi = PendingIntent.getBroadcast(

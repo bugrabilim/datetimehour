@@ -4469,5 +4469,10 @@
     <string name="notify_permAllow">سماح</string>
     <string name="notify_exactShort">يلزم إذن لوصولها في الوقت المحدد</string>
     <string name="notify_perPrayer_tap">المس اسم الصلاة لاختيار وقت تنبيه وصوت وأيام خاصة بها.</string>
+    <string name="notify_pause">إيقاف الإشعارات مؤقتًا</string>
+    <string name="notify_pauseDays">%1$s أيام</string>
+    <string name="notify_pausedUntil">متوقفة مؤقتًا. تعود في: %1$s</string>
+    <string name="notify_pauseNote">يُسكت إشعارات الصلاة والجمعة والصيام دون تغيير إعداداتك، في السفر أو عند الاستراحة؛ وتعود تلقائيًا.</string>
+    <string name="notify_otherTitle">تذكيرات أخرى</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

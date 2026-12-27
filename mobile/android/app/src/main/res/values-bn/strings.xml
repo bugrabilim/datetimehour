@@ -4469,5 +4469,10 @@
     <string name="notify_permAllow">অনুমতি দিন</string>
     <string name="notify_exactShort">ঠিক সময়ে আসতে অনুমতি দরকার</string>
     <string name="notify_perPrayer_tap">কোনো ওয়াক্তের নামে ট্যাপ করে তার আলাদা সময়, শব্দ ও দিন বেছে নিন।</string>
+    <string name="notify_pause">নোটিফিকেশন বিরতি</string>
+    <string name="notify_pauseDays">%1$s দিন</string>
+    <string name="notify_pausedUntil">বিরতিতে। আবার চালু: %1$s</string>
+    <string name="notify_pauseNote">ভ্রমণে বা বিরতিতে আপনার সেটিং না বদলে নামাজ, জুমা ও রোজার নোটিফিকেশন বন্ধ রাখে; সময় শেষে নিজে থেকেই চালু হয়।</string>
+    <string name="notify_otherTitle">অন্যান্য রিমাইন্ডার</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

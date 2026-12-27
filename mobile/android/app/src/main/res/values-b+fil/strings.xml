@@ -4469,5 +4469,10 @@
     <string name="notify_permAllow">Payagan</string>
     <string name="notify_exactShort">Kailangan ng pahintulot para dumating sa oras</string>
     <string name="notify_perPrayer_tap">I-tap ang pangalan ng dasal para pumili ng sariling oras, tunog at araw.</string>
+    <string name="notify_pause">I-pause ang mga notification</string>
+    <string name="notify_pauseDays">%1$s araw</string>
+    <string name="notify_pausedUntil">Naka-pause. Babalik sa: %1$s</string>
+    <string name="notify_pauseNote">Pinatatahimik ang mga notification ng dasal, Biyernes at pag-aayuno nang hindi binabago ang mga setting, habang naglalakbay o nagpapahinga; kusang babalik.</string>
+    <string name="notify_otherTitle">Iba pang paalala</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

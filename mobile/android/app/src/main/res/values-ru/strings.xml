@@ -4469,5 +4469,10 @@
     <string name="notify_permAllow">Разрешить</string>
     <string name="notify_exactShort">Нужно разрешение, чтобы приходили вовремя</string>
     <string name="notify_perPrayer_tap">Нажмите на название намаза, чтобы выбрать для него время, звук и дни.</string>
+    <string name="notify_pause">Приостановить уведомления</string>
+    <string name="notify_pauseDays">%1$s дн.</string>
+    <string name="notify_pausedUntil">Приостановлено. Возобновится: %1$s</string>
+    <string name="notify_pauseNote">Отключает уведомления о намазе, пятнице и посте, не меняя настроек, в поездке или на время перерыва; потом они включатся сами.</string>
+    <string name="notify_otherTitle">Другие напоминания</string>
     <string name="app_name">Время и дата</string>
 </resources>

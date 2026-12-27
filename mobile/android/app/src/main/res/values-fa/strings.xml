@@ -4469,5 +4469,10 @@
     <string name="notify_permAllow">اجازه دادن</string>
     <string name="notify_exactShort">برای رسیدن سر وقت، اجازه لازم است</string>
     <string name="notify_perPrayer_tap">روی نام هر وقت بزنید تا زمان، صدا و روزهای جداگانه انتخاب کنید.</string>
+    <string name="notify_pause">توقف موقت اعلان‌ها</string>
+    <string name="notify_pauseDays">%1$s روز</string>
+    <string name="notify_pausedUntil">متوقف شد. روشن شدن دوباره: %1$s</string>
+    <string name="notify_pauseNote">در سفر یا هنگام استراحت، بدون تغییر تنظیمات، اعلان‌های نماز، جمعه و روزه را خاموش می‌کند؛ پس از پایان مدت خودبه‌خود روشن می‌شوند.</string>
+    <string name="notify_otherTitle">یادآوری‌های دیگر</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

@@ -170,13 +170,15 @@ object FeatureNotifier {
         out += CountdownItem.reminders(now) // kişisel geri sayımların hatırlatmaları (her biri kendi ayarıyla)
         if (FeaturePrefs.isOn(NotifyFeature.BEDTIME)) out += SleepPlan.reminders(now, days) // uyku planı kuruluysa
         if (FeaturePrefs.isOn(NotifyFeature.HABITS)) out += SleepPlan.habits(now, days)
-        if (FeaturePrefs.isOn(NotifyFeature.FRIDAY)) out += friday(place, now, days)
+        val paused = NotifyPrefs.pausedUntil(now) // vakit bildirimleriyle birlikte duraklatılanlar
+        fun Planned.notPaused() = paused == null || !at.isBefore(paused)
+        if (FeaturePrefs.isOn(NotifyFeature.FRIDAY)) out += friday(place, now, days).filter { it.notPaused() }
         if (FeaturePrefs.isOn(NotifyFeature.SKY)) out += sky(context, place, now, days)
         if (FeaturePrefs.isOn(NotifyFeature.PHOTO) && PhotoPrefs.used) out += photo(place, now, minOf(days, 7))
         // Vakitler'e bağlı olanlar (10 Kasım 2026): Rashdul Qiblat, sünnet oruçlar, Kemenag takviminde isbat akşamı
         if (Features.isOn(Tab.PRAYER)) {
-            if (FeaturePrefs.isOn(NotifyFeature.QIBLA)) out += rashdul(place, now)
-            if (FeaturePrefs.isOn(NotifyFeature.FASTING)) out += fasting(place, now, days)
+            if (FeaturePrefs.isOn(NotifyFeature.QIBLA)) out += rashdul(place, now).filter { it.notPaused() }
+            if (FeaturePrefs.isOn(NotifyFeature.FASTING)) out += fasting(place, now, days).filter { it.notPaused() }
             if (FeaturePrefs.isOn(NotifyFeature.CALENDAR)) out += isbat(place, now, days)
             if (FeaturePrefs.isOn(NotifyFeature.CALENDAR)) out += ramadanEve(place, now, days)
         }

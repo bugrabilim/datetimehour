@@ -4469,5 +4469,10 @@
     <string name="notify_permAllow">許可する</string>
     <string name="notify_exactShort">時間通りに届けるには許可が必要です</string>
     <string name="notify_perPrayer_tap">礼拝名をタップすると、個別の時間・音・曜日を選べます。</string>
+    <string name="notify_pause">通知を一時停止</string>
+    <string name="notify_pauseDays">%1$s日間</string>
+    <string name="notify_pausedUntil">一時停止中。再開: %1$s</string>
+    <string name="notify_pauseNote">旅行中や休みたいときに、設定を変えずに礼拝・金曜・断食の通知を止めます。期間が終わると自動で戻ります。</string>
+    <string name="notify_otherTitle">その他のリマインダー</string>
     <string name="app_name">時刻と日付</string>
 </resources>

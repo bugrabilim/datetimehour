@@ -4469,5 +4469,10 @@
     <string name="notify_permAllow">اجازت دیں</string>
     <string name="notify_exactShort">وقت پر آنے کے لیے اجازت درکار ہے</string>
     <string name="notify_perPrayer_tap">کسی نماز کے نام پر ٹیپ کر کے اس کا الگ وقت، آواز اور دن چنیں۔</string>
+    <string name="notify_pause">اطلاعات روکیں</string>
+    <string name="notify_pauseDays">%1$s دن</string>
+    <string name="notify_pausedUntil">روکی گئیں۔ دوبارہ آغاز: %1$s</string>
+    <string name="notify_pauseNote">سفر یا وقفے میں آپ کی ترتیبات بدلے بغیر نماز، جمعہ اور روزے کی اطلاعات خاموش کرتا ہے؛ مدت ختم ہونے پر خود چالو ہو جاتی ہیں۔</string>
+    <string name="notify_otherTitle">دیگر یاد دہانیاں</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

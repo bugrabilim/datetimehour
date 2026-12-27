@@ -49,15 +49,7 @@ struct NotificationsView: View {
                     Button(L("notify.heading")) { showPrayer = true }
                 }
             }
-            // Vakitler'e bağlı bildirimler (10 Kasım 2026): yalnız Vakitler açıkken görünür ve gelir
-            if Features.isOn(.prayer) {
-                Section {
-                    row(.friday, $friday)
-                    row(.qibla, $qibla)
-                    row(.fasting, $fasting)
-                    if fasting { FastingOptionsView { reschedule() } }
-                }
-            }
+            // Cuma, Rashdul Qiblat ve sünnet oruç 27 Aralık 2026'dan beri Vakit bildirimleri sayfasında (patronun isteği)
             Section(L("tab.weather")) {
                 row(.weather, $weather)
                 if weather {

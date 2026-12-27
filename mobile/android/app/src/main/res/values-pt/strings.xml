@@ -4469,5 +4469,10 @@
     <string name="notify_permAllow">Permitir</string>
     <string name="notify_exactShort">Precisa de permissão para chegar na hora</string>
     <string name="notify_perPrayer_tap">Toque no nome de uma oração para escolher aviso, som e dias próprios.</string>
+    <string name="notify_pause">Pausar as notificações</string>
+    <string name="notify_pauseDays">%1$s dias</string>
+    <string name="notify_pausedUntil">Pausadas. Voltam em: %1$s</string>
+    <string name="notify_pauseNote">Silencia as notificações de oração, de sexta-feira e de jejum sem mudar seus ajustes, em viagem ou numa pausa; elas voltam sozinhas.</string>
+    <string name="notify_otherTitle">Outros lembretes</string>
     <string name="app_name">Hora e Data</string>
 </resources>

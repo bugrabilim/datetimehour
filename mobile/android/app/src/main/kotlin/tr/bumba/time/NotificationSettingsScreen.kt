@@ -32,6 +32,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -164,6 +165,36 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
             }
         }
         // Kilit ekranında sıradaki vakit varsayılan açık, ayarı yok; sessize alma ve vakitte alarm kalktı (27 Aralık 2026, patronun isteği)
+        // Diğer hatırlatmalar (27 Aralık 2026, patronun isteği; Ayarlar › Bildirimler'den taşındı): Ramazan'da ve
+        // Ramazan'dan önceki hafta sahur alarmı, Cuma, Rashdul Qiblat, sünnet oruçlar
+        Text(L("notify.otherTitle"), Modifier.padding(top = 6.dp), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp,
+            fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium)
+        val rState = remember { Ramadan.state(AppPlace.current().today(java.time.Instant.now())) }
+        if (rState.phase == Ramadan.Phase.SOON || rState.phase == Ramadan.Phase.DURING) {
+            AppCard { SahurAlarmRow { resumed++ } }
+        }
+        AppCard(padding = 4) {
+            FeatureToggle(NotifyFeature.FRIDAY, "mosque", Theme.c.gold, ::changed)
+            HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
+            FeatureToggle(NotifyFeature.QIBLA, "kaaba", Theme.c.gold, ::changed)
+            HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
+            val fastOn = FeatureToggle(NotifyFeature.FASTING, "star_crescent", Theme.c.gold, ::changed)
+            if (fastOn) FastingOptions(::changed)
+        }
+        // Duraklatma (27 Aralık 2026, patronun isteği): ayarları bozmadan 1–14 gün; süre bitince kendiliğinden açılır
+        var paused by remember { mutableStateOf(NotifyPrefs.pausedUntil()) }
+        AppCard {
+            val until = paused?.let { Fmt.dayMonth(it.atZone(java.time.ZoneId.systemDefault()).toLocalDate()) }
+            val value = until ?: L("alarm.snoozeOff")
+            ChoiceRow(L("notify.pause"), value,
+                NotifyPrefs.PAUSE_DAYS.map { it to (if (it == 0) L("alarm.snoozeOff") else T("notify.pauseDays", it)) }) {
+                NotifyPrefs.pause(it)
+                paused = NotifyPrefs.pausedUntil()
+                changed()
+            }
+            if (until != null) Text(T("notify.pausedUntil", until), color = Theme.c.accent, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+            Text(L("notify.pauseNote"), color = Theme.c.muted, fontSize = 13.sp)
+        }
     }
     }
 }

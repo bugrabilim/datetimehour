@@ -4469,5 +4469,10 @@
     <string name="notify_permAllow">Benarkan</string>
     <string name="notify_exactShort">Perlu kebenaran supaya tepat pada masanya</string>
     <string name="notify_perPrayer_tap">Ketik nama waktu solat untuk memilih masa, bunyi dan hari tersendiri.</string>
+    <string name="notify_pause">Jeda pemberitahuan</string>
+    <string name="notify_pauseDays">%1$s hari</string>
+    <string name="notify_pausedUntil">Dijeda. Aktif semula: %1$s</string>
+    <string name="notify_pauseNote">Mendiamkan pemberitahuan solat, Jumaat dan puasa tanpa mengubah tetapan, ketika bermusafir atau berehat; aktif semula dengan sendirinya.</string>
+    <string name="notify_otherTitle">Peringatan lain</string>
     <string name="app_name">Masa &amp; Tarikh</string>
 </resources>

@@ -386,7 +386,7 @@ private fun StartRow(today: LocalDate, st: Ramadan.State, onChange: () -> Unit) 
 
 /** Sahur alarmı: imsaktan 30/45/60/90 dk önce ya da kapalı */
 @Composable
-private fun SahurAlarmRow(onChange: () -> Unit) {
+internal fun SahurAlarmRow(onChange: () -> Unit) {
     val context = LocalContext.current
     val lead = RamadanAlarms.sahurLead
     ChoiceRow(L("ramadan.sahurAlarm"), if (lead == 0) L("alarm.snoozeOff") else T("ramadan.sahurLead", lead),

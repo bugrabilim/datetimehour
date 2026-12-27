@@ -63,6 +63,24 @@ object NotifyPrefs {
     const val LEAD = "notify.lead"
     const val SOUND = "notify.sound"
     const val ADHAN_VOICE = "notify.adhanVoice"
+    /** Duraklatma (27 Aralık 2026, patronun isteği): vakit, Cuma, Rashdul Qiblat ve sünnet oruç bildirimleri bu ana
+     *  kadar gelmez (Unix ms; yerel gece yarısı). Ayarlar bozulmaz, süre bitince kendiliğinden açılır. */
+    const val PAUSED = "notify.pausedUntil"
+    val PAUSE_DAYS = listOf(0, 1, 3, 7, 14)
+
+    /** Süren duraklatmanın bitişi; yoksa ya da geçtiyse null */
+    fun pausedUntil(now: Instant = Instant.now()): Instant? {
+        if (!Prefs.ready) return null
+        val ms = Prefs.store.getLong(PAUSED, 0L)
+        return if (ms > now.toEpochMilli()) Instant.ofEpochMilli(ms) else null
+    }
+
+    /** `days` gün sonraki yerel gece yarısına kadar duraklatır; 0 kaldırır */
+    fun pause(days: Int, zone: java.time.ZoneId = java.time.ZoneId.systemDefault(), today: java.time.LocalDate = java.time.LocalDate.now(zone)) {
+        val e = Prefs.store.edit()
+        if (days <= 0) e.remove(PAUSED) else e.putLong(PAUSED, today.plusDays(days.toLong()).atStartOfDay(zone).toInstant().toEpochMilli())
+        e.apply()
+    }
 
     private val sp get() = Prefs.store
     private var loaded = false

@@ -4469,5 +4469,10 @@
     <string name="notify_permAllow">Ruxsat berish</string>
     <string name="notify_exactShort">Oʻz vaqtida kelishi uchun ruxsat kerak</string>
     <string name="notify_perPrayer_tap">Vaqt nomiga bosib, unga alohida muddat, ovoz va kunlarni tanlang.</string>
+    <string name="notify_pause">Bildirishnomalarni toʻxtatish</string>
+    <string name="notify_pauseDays">%1$s kun</string>
+    <string name="notify_pausedUntil">Toʻxtatildi. Qayta yoqiladi: %1$s</string>
+    <string name="notify_pauseNote">Safarda yoki tanaffusda sozlamalaringizni oʻzgartirmay namoz, juma va roʻza bildirishnomalarini oʻchiradi; muddat tugagach oʻzi yoqiladi.</string>
+    <string name="notify_otherTitle">Boshqa eslatmalar</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

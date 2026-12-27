@@ -4469,5 +4469,10 @@
     <string name="notify_permAllow">Izinkan</string>
     <string name="notify_exactShort">Perlu izin agar tepat waktu</string>
     <string name="notify_perPrayer_tap">Ketuk nama waktu salat untuk memilih jeda, suara, dan hari tersendiri.</string>
+    <string name="notify_pause">Jeda notifikasi</string>
+    <string name="notify_pauseDays">%1$s hari</string>
+    <string name="notify_pausedUntil">Dijeda. Aktif lagi: %1$s</string>
+    <string name="notify_pauseNote">Membisukan notifikasi salat, Jumat, dan puasa tanpa mengubah pengaturan, saat bepergian atau istirahat; aktif lagi dengan sendirinya.</string>
+    <string name="notify_otherTitle">Pengingat lain</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

@@ -4469,5 +4469,10 @@
     <string name="notify_permAllow">İzin ver</string>
     <string name="notify_exactShort">Tam vaktinde gelmesi için izin gerekir</string>
     <string name="notify_perPrayer_tap">Vaktin adına dokunarak o vakte ayrı süre, ses ve gün seçebilirsiniz.</string>
+    <string name="notify_pause">Bildirimleri duraklat</string>
+    <string name="notify_pauseDays">%1$s gün</string>
+    <string name="notify_pausedUntil">Duraklatıldı. Yeniden açılış: %1$s</string>
+    <string name="notify_pauseNote">Yolculukta ya da ara vermek istediğinizde ayarlarınızı bozmadan vakit, Cuma ve oruç bildirimlerini susturur; süre bitince kendiliğinden açılır.</string>
+    <string name="notify_otherTitle">Diğer hatırlatmalar</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

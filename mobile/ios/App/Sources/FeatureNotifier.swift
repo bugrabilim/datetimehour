@@ -187,14 +187,16 @@ enum FeatureNotifier {
         out += AlarmItem.preNotifications(now: now) // yaklaşan alarm (her alarm kendi ayarıyla)
         out += AlarmItem.preAlarms(now: now) // sakin ön alarm (2. analiz #42)
         if NotifyFeature.habits.isOn { out += SleepPlan.habits(now: now, days: min(days, 7)) } // uyku alışkanlıkları (#49)
-        if NotifyFeature.friday.isOn { out += friday(place: place, now: now, days: days) } // Cuma hatırlatması (#58)
+        let paused = NotificationPrefs.pausedUntil(now) // vakit bildirimleriyle birlikte duraklatılanlar
+        let notPaused: (PlannedNotification) -> Bool = { p in paused.map { p.fireAt >= $0 } ?? true }
+        if NotifyFeature.friday.isOn { out += friday(place: place, now: now, days: days).filter(notPaused) } // Cuma hatırlatması (#58)
         if NotifyFeature.sky.isOn { out += sky(place: place, now: now, days: days) } // gökyüzü olayları (#154)
         // Fotoğraf ışığı: ekran bir kez açıldıysa, en çok 7 gün (64 bekleyen bildirim sınırı)
         if NotifyFeature.photo.isOn && PhotoPrefs.used { out += photo(place: place, now: now, days: min(days, 7)) }
         // Vakitler'e bağlı olanlar (10 Kasım 2026): Rashdul Qiblat, sünnet oruçlar, Kemenag takviminde isbat akşamı
         if Features.isOn(.prayer) {
-            if NotifyFeature.qibla.isOn { out += rashdul(place: place, now: now) }
-            if NotifyFeature.fasting.isOn { out += fasting(place: place, now: now, days: days) }
+            if NotifyFeature.qibla.isOn { out += rashdul(place: place, now: now).filter(notPaused) }
+            if NotifyFeature.fasting.isOn { out += fasting(place: place, now: now, days: days).filter(notPaused) }
             if NotifyFeature.calendar.isOn { out += isbat(place: place, now: now, days: days) }
             if NotifyFeature.calendar.isOn { out += ramadanEve(place: place, now: now, days: days) }
         }

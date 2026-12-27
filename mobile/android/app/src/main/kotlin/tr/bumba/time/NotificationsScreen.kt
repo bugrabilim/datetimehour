@@ -106,17 +106,7 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
                 }
             }
         }
-        // Vakitler'e bağlı bildirimler (10 Kasım 2026): yalnız Vakitler açıkken görünür ve gelir
-        if (Features.isOn(Tab.PRAYER)) {
-            AppCard(padding = 4) {
-                FeatureToggle(NotifyFeature.FRIDAY, "mosque", Theme.c.gold, ::changed)
-                RowDivider()
-                FeatureToggle(NotifyFeature.QIBLA, "kaaba", Theme.c.gold, ::changed)
-                RowDivider()
-                val fastOn = FeatureToggle(NotifyFeature.FASTING, "star_crescent", Theme.c.gold, ::changed)
-                if (fastOn) FastingOptions(::changed)
-            }
-        }
+        // Cuma, Rashdul Qiblat ve sünnet oruç 27 Aralık 2026'dan beri Vakit bildirimleri sayfasında (patronun isteği)
         NotifyHeading(L("tab.weather"))
         AppCard(padding = 4) {
             val on = FeatureToggle(NotifyFeature.WEATHER, "sun_cloud", Theme.c.sky, ::changed)
@@ -220,7 +210,7 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
 
 /** Özellik satırı; açık mı döner (alttaki ayarlar için) */
 @Composable
-private fun FeatureToggle(f: NotifyFeature, icon: String, tint: Color, changed: () -> Unit): Boolean {
+internal fun FeatureToggle(f: NotifyFeature, icon: String, tint: Color, changed: () -> Unit): Boolean {
     var on by remember { mutableStateOf(FeaturePrefs.isOn(f)) }
     ToggleRow(icon, tint, f.title, f.note, on) {
         on = it
@@ -388,7 +378,7 @@ private fun PhotoOptions(changed: () -> Unit) {
 
 /** Sünnet oruç bildirimi ayrıntısı (10 Kasım 2026; iOS'taki FastingOptionsView ile aynı): hangi oruçlar */
 @Composable
-private fun FastingOptions(changed: () -> Unit) {
+internal fun FastingOptions(changed: () -> Unit) {
     var kinds by remember { mutableStateOf(SunnahFasts.kinds()) }
     androidx.compose.foundation.layout.FlowRow(
         Modifier.fillMaxWidth().padding(start = 50.dp, end = 12.dp, bottom = 10.dp),

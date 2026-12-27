@@ -341,3 +341,20 @@ struct RamadanCard: View {
         .font(.subheadline)
     }
 }
+
+/// Sahur alarmı seçimi (Vakit bildirimleri sayfasında; Ramazan'da ve önceki hafta). Kartın içindekiyle aynı ayar.
+struct SahurAlarmPicker: View {
+    @State private var lead = RamadanAlarms.sahurLead
+
+    var body: some View {
+        Picker(L("ramadan.sahurAlarm"), selection: Binding(get: { lead }, set: {
+            lead = $0
+            UserDefaults.standard.set($0, forKey: RamadanAlarms.sahurKey)
+            Task { await RamadanAlarms.sync() }
+        })) {
+            ForEach(RamadanAlarms.sahurChoices, id: \.self) { m in
+                Text(m == 0 ? L("alarm.snoozeOff") : T("ramadan.sahurLead", m)).tag(m)
+            }
+        }
+    }
+}
