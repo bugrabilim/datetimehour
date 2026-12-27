@@ -3,6 +3,8 @@ package tr.bumba.time
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Event
@@ -135,7 +137,6 @@ fun CalendarScreen() {
             // Başlıkta az simge (doğal tasarım, madde 13): Bugün ve takvim yaprağı "…" menüsünde
             IconButton(onClick = { step(-1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, L("prayer.prevMonth"), tint = Theme.c.accent) }
             IconButton(onClick = { step(1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, L("prayer.nextMonth"), tint = Theme.c.accent) }
-            CalViewMenu(onToday = { go(today) }, onLeaf = { leaf = true }, onRelDays = { relDays = true })
             IconButton(onClick = { DeviceCalendar.add(context, selected) }) { Icon(Icons.Filled.Add, L("calendar.add"), tint = Theme.c.accent) }
         }
         // Görünüm: ay, hafta, gün, ajanda, yıl (2. analiz #116)
@@ -173,12 +174,15 @@ fun CalendarScreen() {
         }
         Spacer(Modifier.height(12.dp))
         if (CalView.mode == "month") DayDetail(selected, today, device[selected].orEmpty())
-        Spacer(Modifier.height(12.dp))
-        Legend()
-        if (month.year in AppData.projectedYears) {
-            Text(L("calendar.projected"), color = Theme.c.muted, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
+        // Renk açıklaması ve notlar ana ekranda değil, "Daha fazla › Nasıl çalışır?"ta; en altta iki düğme
+        // (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4-5)
+        Spacer(Modifier.height(6.dp))
+        PageButtons {
+            PageButton(L("client.today"), Modifier.weight(1f), Icons.Filled.Today) { go(today) }
+            CalViewMenu(Modifier.weight(1f), projected = month.year in AppData.projectedYears,
+                onLeaf = { leaf = true }, onRelDays = { relDays = true })
         }
-        Text(L("hijri.note"), color = Theme.c.muted, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
+        Spacer(Modifier.height(8.dp))
     }
 }
 
@@ -381,17 +385,17 @@ object CalView {
 }
 
 @Composable
-private fun CalViewMenu(onToday: () -> Unit, onLeaf: () -> Unit, onRelDays: () -> Unit) {
+private fun CalViewMenu(modifier: Modifier, projected: Boolean, onLeaf: () -> Unit, onRelDays: () -> Unit) {
     var open by remember { mutableStateOf(false) }
     var countryOpen by remember { mutableStateOf(false) }
-    androidx.compose.foundation.layout.Box {
-        // "⋯" yerine "Daha fazla" (25 Aralık 2026, patronun isteği)
-        androidx.compose.material3.TextButton(onClick = { open = true }) { Text(L("common.more"), color = Theme.c.accent, fontWeight = FontWeight.Medium) }
+    var howOpen by remember { mutableStateOf(false) }
+    androidx.compose.foundation.layout.Box(modifier) {
+        PageButton(L("common.more"), Modifier.fillMaxWidth(), Icons.Filled.GridView) { open = true }
         androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             androidx.compose.material3.DropdownMenuItem(
-                text = { Text(L("client.today")) },
-                leadingIcon = { Icon(Icons.Filled.Today, null, tint = Theme.c.accent) },
-                onClick = { open = false; onToday() },
+                text = { Text(L("common.how")) },
+                leadingIcon = { Icon(Icons.Filled.Info, null, tint = Theme.c.accent) },
+                onClick = { open = false; howOpen = true },
             )
             androidx.compose.material3.DropdownMenuItem(
                 text = { Text(L("leaf.title")) },
@@ -420,6 +424,19 @@ private fun CalViewMenu(onToday: () -> Unit, onLeaf: () -> Unit, onRelDays: () -
         }
     }
     if (countryOpen) CalCountryDialog { countryOpen = false }
+    if (howOpen) androidx.compose.material3.AlertDialog(
+        onDismissRequest = { howOpen = false },
+        confirmButton = { androidx.compose.material3.TextButton({ howOpen = false }) { Text(L("common.done")) } },
+        title = { Text(L("common.how")) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Legend()
+                if (projected) Text(L("calendar.projected"), color = Theme.c.muted, fontSize = 13.sp)
+                Text(L("hijri.note"), color = Theme.c.muted, fontSize = 13.sp)
+            }
+        },
+        containerColor = Theme.c.surface,
+    )
 }
 
 @OptIn(ExperimentalFoundationApi::class)

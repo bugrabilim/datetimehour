@@ -34,6 +34,7 @@ struct CalendarTab: View {
     private var country: String { CalPrefs.country }
     @State private var countrySheet = false
     @State private var leafOpen = false
+    @State private var howOpen = false
 
     /// Yeni etkinlik: boş (seçili gün 09:00) ya da bir özel günden (tüm gün)
     struct AddRequest: Identifiable {
@@ -65,18 +66,13 @@ struct CalendarTab: View {
                     header
                 }
                 if mode == "month" { dayList(today: today, deviceEvents: deviceEvents[selected.dayNumber] ?? []) }
-            }
-            .themedBackground()
-            .listStyle(.plain)
-            .navigationBarTitleDisplayMode(.large)
-            .onAppear { if !CalPrefs.modes.contains(mode) { mode = "month" } }
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button(L("client.today")) { go(to: today) }
-                }
-                // Başlıkta az simge (doğal tasarım, madde 13): takvim yaprağı "…" menüsünde
-                ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
+                // En altta iki düğme: Bugün ve Daha fazla; renk açıklaması ve notlar "Nasıl çalışır?"ta
+                // (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4-5)
+                Section {
+                    HStack(spacing: 10) {
+                        PageButton(title: L("client.today"), icon: "calendar") { go(to: today) }
+                        Menu {
+                            Button { howOpen = true } label: { Label(L("common.how"), systemImage: "info.circle") }
                         Button { leafOpen = true } label: { Label(L("leaf.title"), systemImage: "doc.text.image") }
                         // Dini günler Tümü'nden buraya geldi (25 Aralık 2026)
                         if Features.isOn(.prayer) {
@@ -96,15 +92,44 @@ struct CalendarTab: View {
                             Text(L("calendars.title"))
                             Text(WorldHol.countryName(country))
                         }
-                    } label: { Text(L("common.more")) }
-                        .accessibilityLabel(L("cal.view"))
+                        } label: { PageButtonLabel(title: L("common.more"), icon: "square.grid.2x2.fill") }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(L("cal.view"))
+                    }
+                    .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 16, trailing: 12))
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
                 }
+            }
+            .themedBackground()
+            .listStyle(.plain)
+            .navigationBarTitleDisplayMode(.large)
+            .onAppear { if !CalPrefs.modes.contains(mode) { mode = "month" } }
+            .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { adding = AddRequest(day: selected) } label: { Image(systemName: "plus") }
                         .accessibilityLabel(L("calendar.add"))
                 }
             }
             .navigationDestination(isPresented: $leafOpen) { CalendarLeafView() }
+            .sheet(isPresented: $howOpen) {
+                NavigationStack {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 10) {
+                            legend
+                            if let y = data.years[month.year], y.projected {
+                                Text(L("calendar.projected")).font(.footnote).foregroundStyle(Theme.muted)
+                            }
+                            if CalPrefs.religious { Text(L("hijri.note")).font(.footnote).foregroundStyle(Theme.muted) }
+                        }
+                        .padding(20)
+                    }
+                    .navigationTitle(L("common.how"))
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("common.done")) { howOpen = false } } }
+                }
+                .presentationDetents([.medium, .large])
+            }
             .navigationDestination(isPresented: $relOpen) { ReligiousDaysView() }
             .sheet(item: $adding) { req in
                 EventEditor(configure: { e in
@@ -336,15 +361,6 @@ struct CalendarTab: View {
             }
             .textCase(nil)
             .padding(.vertical, 4)
-        } footer: {
-            VStack(alignment: .leading, spacing: 8) {
-                legend
-                if let y = data.years[month.year], y.projected {
-                    Text(L("calendar.projected")).font(.footnote).foregroundStyle(Theme.muted)
-                }
-                if CalPrefs.religious { Text(L("hijri.note")).font(.footnote).foregroundStyle(Theme.muted) }
-            }
-            .padding(.top, 8)
         }
     }
 
