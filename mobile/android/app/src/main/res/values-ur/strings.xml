@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">منتخب کریں کہ گھڑی کے نیچے کیا دکھے؛ ترتیب بدلنے کے لیے دائیں طرف کا ہینڈل گھسیٹیں۔</string>
     <string name="home_edit">ترمیم</string>
     <string name="home_item_date">تاریخ</string>
-    <string name="home_item_week">ہفتہ اور سال کا دن</string>
+    <string name="home_item_week">ہفتہ وار موسم</string>
     <string name="home_item_hijri">ہجری تاریخ</string>
     <string name="home_item_next">اگلی نماز</string>
     <string name="home_item_prayers">آج کے اوقاتِ نماز</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">ترتیبات میں ایپ کا رنگ بدلیں۔</string>
     <string name="badges_items_saniye_name">سیکنڈ شکاری</string>
     <string name="badges_items_saniye_how">سیکنڈ آن یا آف کرنے کے لیے گھڑی پر ٹیپ کریں۔</string>
-    <string name="badges_items_ilk_model_name">نیا چہرہ</string>
-    <string name="badges_items_ilk_model_how">گھڑی کا کوئی اور انداز آزمائیں۔</string>
     <string name="badges_items_tam_ekran_name">بڑی اسکرین</string>
     <string name="badges_items_tam_ekran_how">گھڑی پوری اسکرین پر کھولیں۔</string>
     <string name="badges_items_duzenle_name">میری اسکرین</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">پومودورو کا ایک مکمل کام کا دور ختم کریں۔</string>
     <string name="badges_items_seri_3_name">مسلسل تین دن</string>
     <string name="badges_items_seri_3_how">مسلسل تین دن ایپ کھولیں۔</string>
-    <string name="badges_items_model_10_name">جمع کرنے والا</string>
-    <string name="badges_items_model_10_how">گھڑی کے 10 مختلف انداز دیکھیں۔</string>
     <string name="badges_items_seri_7_name">ایک ہفتہ</string>
     <string name="badges_items_seri_7_how">مسلسل سات دن ایپ کھولیں۔</string>
-    <string name="badges_items_model_hepsi_name">گھڑی کا استاد</string>
-    <string name="badges_items_model_hepsi_how">گھڑی کے تمام انداز دیکھیں۔</string>
     <string name="settings_notifications">اطلاعات</string>
     <string name="notify_all_note">ہر گھنٹے کی اطلاع کے سوا تمام خصوصیات کی اطلاعات بطورِ طے شدہ آن ہیں؛ جو اطلاعات آپ نہیں چاہتے انہیں یہاں بند کریں، یا ہر گھنٹے کی اطلاع آن کریں۔ اطلاعات آپ کے فون پر تیار ہوتی ہیں؛ صرف موسم کے خلاصے کے لیے موسمی سروس سے رابطہ کیا جاتا ہے۔</string>
     <string name="notify_all_limit">آئی فون زیادہ سے زیادہ 64 اطلاعات پہلے سے طے کر سکتا ہے؛ فہرست پس منظر میں اور ہر بار ایپ کھولنے پر تازہ ہوتی ہے۔</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">نہ پڑھا جانے والا حرف</string>
     <string name="quran_tjCredit">تجوید کے نشانات: quran-tajweed (C. Fair)، CC BY 4.0؛ رنگین منظر میں Tanzil کا عثمانی رسم الخط دکھایا جاتا ہے۔</string>
     <string name="quran_words">الفاظ (EN)</string>
+    <string name="clock_type">گھڑی کی قسم</string>
+    <string name="clock_type_analog">اینالاگ</string>
+    <string name="clock_type_digital">ڈیجیٹل</string>
+    <string name="clock_type_flip">فلپ</string>
+    <string name="home_item_month">ماہانہ کیلنڈر</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

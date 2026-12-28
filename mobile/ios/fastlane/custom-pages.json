@@ -6,10 +6,10 @@
       "name": "Komodin ve masa saati",
       "shots": ["gece", "saat", "kadranlar", "uyku"],
       "locales": {
-        "tr": {"promo": "21 saat modeli ve 25 kadran, uykunuzu bölmeyen kısık kırmızı gece modu, gün doğumu ışığıyla uyandıran alarm. Ücretsiz, reklamsız, hesap gerekmez.", "keywords": ["komodin saati", "gece saati", "masa saati", "büyük saat", "yatak başı saati", "alarm"]},
-        "en-US": {"promo": "21 clock styles and 25 dials, a dim red night mode that won't wake you, and alarms with a gentle sunrise light. Free, no ads, no account.", "keywords": ["bedside clock", "night clock", "standby clock", "desk clock", "nightstand", "big clock", "alarm"]},
-        "de-DE": {"promo": "21 Uhrenmodelle und 25 Zifferblätter, ein gedämpfter roter Nachtmodus, der nicht weckt, und Wecker mit sanftem Sonnenaufgangslicht. Kostenlos, ohne Werbung.", "keywords": ["Nachtuhr", "Nachttischuhr", "Tischuhr", "große Uhr", "wecker"]},
-        "ar-SA": {"promo": "21 شكلًا للساعة و25 مينا، ووضع ليلي أحمر خافت لا يوقظك، ومنبّه بضوء شروق لطيف. مجاني، بلا إعلانات ولا حساب.", "keywords": ["ساعة ليلية", "ساعة مكتب", "ساعة كبيرة", "منبه"]}
+        "tr": {"promo": "3 saat tipi ve 25 kadran, uykunuzu bölmeyen kısık kırmızı gece modu, gün doğumu ışığıyla uyandıran alarm. Ücretsiz, reklamsız, hesap gerekmez.", "keywords": ["komodin saati", "gece saati", "masa saati", "büyük saat", "yatak başı saati", "alarm"]},
+        "en-US": {"promo": "3 clock styles and 25 dials, a dim red night mode that won't wake you, and alarms with a gentle sunrise light. Free, no ads, no account.", "keywords": ["bedside clock", "night clock", "standby clock", "desk clock", "nightstand", "big clock", "alarm"]},
+        "de-DE": {"promo": "3 Uhrenmodelle und 25 Zifferblätter, ein gedämpfter roter Nachtmodus, der nicht weckt, und Wecker mit sanftem Sonnenaufgangslicht. Kostenlos, ohne Werbung.", "keywords": ["Nachtuhr", "Nachttischuhr", "Tischuhr", "große Uhr", "wecker"]},
+        "ar-SA": {"promo": "3 أشكال للساعة و25 مينا، ووضع ليلي أحمر خافت لا يوقظك، ومنبّه بضوء شروق لطيف. مجاني، بلا إعلانات ولا حساب.", "keywords": ["ساعة ليلية", "ساعة مكتب", "ساعة كبيرة", "منبه"]}
       }
     },
     {

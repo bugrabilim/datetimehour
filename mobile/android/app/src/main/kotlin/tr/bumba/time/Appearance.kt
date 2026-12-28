@@ -218,9 +218,28 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
     }
     val now = rememberNow()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        // Kadran koleksiyonu (2. analiz #1)
+        // Saat tipi (28 Aralık 2026, patronun kararı, soru 19): 21 model yerine üç tip ve iki anahtar
+        AppCard {
+            SectionTitle(L("clock.type"))
+            val style = ClockModel.style
+            ClockModelView(style, now, AppPlace.current(), Modifier.fillMaxWidth().height(200.dp))
+            SoftSegmentedRow(Modifier.fillMaxWidth()) {
+                for (m in ClockModel.STYLES) SoftSegment(m == style, { Prefs.saveClockModel(m.ordinal) }) { Text(m.title, maxLines = 1) }
+            }
+            val secOn = if (style == ClockModel.CLASSIC) Prefs.secA else Prefs.secD
+            Row(Modifier.fillMaxWidth().clickable { Prefs.saveSecA(!secOn); Prefs.saveSecD(!secOn) }.padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Text(L("look.seconds"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
+                SoftSwitch(secOn, { Prefs.saveSecA(it); Prefs.saveSecD(it) })
+            }
+            SoftSegmentedRow(Modifier.fillMaxWidth()) {
+                SoftSegment(!Prefs.h12, { Prefs.saveH12(false) }) { Text(L("client.format24")) }
+                SoftSegment(Prefs.h12, { Prefs.saveH12(true) }) { Text(L("client.format12")) }
+            }
+        }
+        // Kadran koleksiyonu (2. analiz #1); yalnız analog saatte
         AppCard(padding = 4) {
-            Row(Modifier.fillMaxWidth().clickable { onRoute("dials") }.padding(horizontal = 12.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (ClockModel.style == ClockModel.CLASSIC) Row(Modifier.fillMaxWidth().clickable { onRoute("dials") }.padding(horizontal = 12.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.Schedule, null, tint = Theme.c.accent)
                 Spacer(Modifier.width(14.dp))
                 Text(L("dial.title"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
@@ -337,22 +356,6 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
             LookSwitch(L("look.secSmall"), ClockLook.secSmall) { ClockLook.saveSecSmall(it) }
             LookSwitch(L("look.tickSound"), ClockLook.tickSound) { ClockLook.saveTickSound(it) }
             Text(L("look.secondsNote"), color = Theme.c.muted, fontSize = 12.sp)
-        }
-        // İkili saat dilimi (21. model) için ikinci şehir (2. analiz #12)
-        AppCard {
-            SectionTitle(L("dual.model"))
-            var open by remember { mutableStateOf(false) }
-            Box {
-                TextButton(onClick = { open = true }) {
-                    Text(L("dual.city") + ": " + (ClockLook.dual()?.displayName ?: ""), color = Theme.c.accent)
-                }
-                androidx.compose.material3.DropdownMenu(open, { open = false }) {
-                    for (c in City.all) androidx.compose.material3.DropdownMenuItem(text = { Text(c.displayName) }, onClick = {
-                        ClockLook.saveDualCity(c.key); open = false
-                    })
-                }
-            }
-            Text(L("dual.note"), color = Theme.c.muted, fontSize = 12.sp)
         }
         // Fotoğraf slaytı: ana fotoğrafa ek en çok 10 fotoğraf sırayla
         AppCard {

@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">Saatin altında görünecek alanları seçin; sağdaki tutamaçla sürükleyerek sıralayın.</string>
     <string name="home_edit">Düzenle</string>
     <string name="home_item_date">Tarih</string>
-    <string name="home_item_week">Hafta ve yılın günü</string>
+    <string name="home_item_week">Haftalık hava</string>
     <string name="home_item_hijri">Hicri tarih</string>
     <string name="home_item_next">Sıradaki vakit</string>
     <string name="home_item_prayers">Bugünün vakitleri</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">Ayarlar\'dan uygulama rengini değiştirin.</string>
     <string name="badges_items_saniye_name">Saniye avcısı</string>
     <string name="badges_items_saniye_how">Saate dokunarak saniyeleri açın ya da kapatın.</string>
-    <string name="badges_items_ilk_model_name">Yeni yüz</string>
-    <string name="badges_items_ilk_model_how">Saat sahnesinde başka bir saat modeline geçin.</string>
     <string name="badges_items_tam_ekran_name">Büyük ekran</string>
     <string name="badges_items_tam_ekran_how">Saati tam ekranda açın.</string>
     <string name="badges_items_duzenle_name">Kendi ekranım</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">Bir pomodoro çalışma süresini sonuna kadar tamamlayın.</string>
     <string name="badges_items_seri_3_name">Üç gün üst üste</string>
     <string name="badges_items_seri_3_how">Uygulamayı üç gün üst üste açın.</string>
-    <string name="badges_items_model_10_name">Koleksiyoncu</string>
-    <string name="badges_items_model_10_how">10 farklı saat modelini görün.</string>
     <string name="badges_items_seri_7_name">Bir hafta</string>
     <string name="badges_items_seri_7_how">Uygulamayı yedi gün üst üste açın.</string>
-    <string name="badges_items_model_hepsi_name">Saat ustası</string>
-    <string name="badges_items_model_hepsi_how">Saat sahnesindeki bütün modelleri görün.</string>
     <string name="settings_notifications">Bildirimler</string>
     <string name="notify_all_note">Saat başı dışında her özelliğin bildirimi varsayılan olarak açıktır; istemediklerinizi buradan kapatabilir, saat başını açabilirsiniz. Bildirimler telefonda hazırlanır; yalnız hava özeti için hava servisine sorulur.</string>
     <string name="notify_all_limit">iPhone önceden en çok 64 bildirim kurabilir; liste arka planda ve uygulamayı her açışınızda yenilenir.</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">Okunmayan harf</string>
     <string name="quran_tjCredit">Tecvit işaretleri: quran-tajweed (C. Fair), CC BY 4.0; renkli görünümde Tanzil\'in Osmanlı hattı gösterilir.</string>
     <string name="quran_words">Kelimeler (EN)</string>
+    <string name="clock_type">Saat tipi</string>
+    <string name="clock_type_analog">Analog</string>
+    <string name="clock_type_digital">Dijital</string>
+    <string name="clock_type_flip">Çevirmeli</string>
+    <string name="home_item_month">Aylık takvim</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

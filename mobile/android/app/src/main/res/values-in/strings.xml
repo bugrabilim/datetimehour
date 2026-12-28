@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">Pilih apa yang tampil di bawah jam; seret pegangan di kanan untuk mengubah urutan.</string>
     <string name="home_edit">Ubah</string>
     <string name="home_item_date">Tanggal</string>
-    <string name="home_item_week">Minggu dan hari dalam setahun</string>
+    <string name="home_item_week">Cuaca mingguan</string>
     <string name="home_item_hijri">Tanggal Hijriah</string>
     <string name="home_item_next">Waktu salat berikutnya</string>
     <string name="home_item_prayers">Jadwal salat hari ini</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">Ubah warna aplikasi di Pengaturan.</string>
     <string name="badges_items_saniye_name">Pemburu detik</string>
     <string name="badges_items_saniye_how">Ketuk jam untuk menyalakan atau mematikan detik.</string>
-    <string name="badges_items_ilk_model_name">Wajah baru</string>
-    <string name="badges_items_ilk_model_how">Beralih ke gaya jam lain.</string>
     <string name="badges_items_tam_ekran_name">Layar besar</string>
     <string name="badges_items_tam_ekran_how">Buka jam dalam layar penuh.</string>
     <string name="badges_items_duzenle_name">Layarku</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">Selesaikan satu sesi kerja pomodoro penuh.</string>
     <string name="badges_items_seri_3_name">Tiga hari berturut-turut</string>
     <string name="badges_items_seri_3_how">Buka aplikasi tiga hari berturut-turut.</string>
-    <string name="badges_items_model_10_name">Kolektor</string>
-    <string name="badges_items_model_10_how">Lihat 10 gaya jam yang berbeda.</string>
     <string name="badges_items_seri_7_name">Satu minggu</string>
     <string name="badges_items_seri_7_how">Buka aplikasi tujuh hari berturut-turut.</string>
-    <string name="badges_items_model_hepsi_name">Ahli jam</string>
-    <string name="badges_items_model_hepsi_how">Lihat semua gaya jam.</string>
     <string name="settings_notifications">Notifikasi</string>
     <string name="notify_all_note">Notifikasi untuk semua fitur, kecuali notifikasi setiap jam, aktif secara bawaan; di sini Anda dapat mematikan yang tidak diinginkan atau menyalakan notifikasi setiap jam. Notifikasi disiapkan di ponsel Anda; hanya ringkasan cuaca yang menghubungi layanan cuaca.</string>
     <string name="notify_all_limit">iPhone dapat menjadwalkan paling banyak 64 notifikasi di muka; daftarnya diperbarui di latar belakang dan setiap kali aplikasi dibuka.</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">Huruf tidak dibaca</string>
     <string name="quran_tjCredit">Tanda tajwid: quran-tajweed (C. Fair), CC BY 4.0; tampilan berwarna memakai rasm Utsmani dari Tanzil.</string>
     <string name="quran_words">Kata (EN)</string>
+    <string name="clock_type">Jenis jam</string>
+    <string name="clock_type_analog">Analog</string>
+    <string name="clock_type_digital">Digital</string>
+    <string name="clock_type_flip">Flip</string>
+    <string name="home_item_month">Kalender bulanan</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

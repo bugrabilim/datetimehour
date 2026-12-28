@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">시계 아래에 나올 항목을 고르고 오른쪽 핸들을 끌어 순서를 바꾸세요.</string>
     <string name="home_edit">편집</string>
     <string name="home_item_date">날짜</string>
-    <string name="home_item_week">주차와 올해 며칠째</string>
+    <string name="home_item_week">주간 날씨</string>
     <string name="home_item_hijri">히즈라력 날짜</string>
     <string name="home_item_next">다음 기도 시간</string>
     <string name="home_item_prayers">오늘의 기도 시간</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">설정에서 앱 색상을 바꾸세요.</string>
     <string name="badges_items_saniye_name">초 사냥꾼</string>
     <string name="badges_items_saniye_how">시계를 눌러 초를 켜거나 끄세요.</string>
-    <string name="badges_items_ilk_model_name">새 얼굴</string>
-    <string name="badges_items_ilk_model_how">시계 무대에서 다른 스타일로 바꾸세요.</string>
     <string name="badges_items_tam_ekran_name">큰 화면</string>
     <string name="badges_items_tam_ekran_how">시계를 전체 화면으로 여세요.</string>
     <string name="badges_items_duzenle_name">나만의 화면</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">뽀모도로 작업 시간을 끝까지 마치세요.</string>
     <string name="badges_items_seri_3_name">3일 연속</string>
     <string name="badges_items_seri_3_how">3일 연속으로 앱을 여세요.</string>
-    <string name="badges_items_model_10_name">수집가</string>
-    <string name="badges_items_model_10_how">시계 스타일 10가지를 보세요.</string>
     <string name="badges_items_seri_7_name">일주일</string>
     <string name="badges_items_seri_7_how">7일 연속으로 앱을 여세요.</string>
-    <string name="badges_items_model_hepsi_name">시계 마스터</string>
-    <string name="badges_items_model_hepsi_how">시계 무대의 모든 스타일을 보세요.</string>
     <string name="settings_notifications">알림</string>
     <string name="notify_all_note">정각 알림을 빼고 모든 기능의 알림이 기본으로 켜져 있습니다. 원하지 않는 것은 여기서 끄고, 정각 알림은 여기서 켤 수 있습니다. 알림은 휴대폰에서 준비되며 날씨 요약만 날씨 서비스에서 받아 옵니다.</string>
     <string name="notify_all_limit">iPhone은 미리 최대 64개의 알림만 예약할 수 있습니다. 목록은 백그라운드에서, 그리고 앱을 열 때마다 갱신됩니다.</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">읽지 않는 글자</string>
     <string name="quran_tjCredit">타즈위드 표시: quran-tajweed(C. Fair), CC BY 4.0. 색상 보기에서는 Tanzil의 우스마니 서체를 보여 줍니다.</string>
     <string name="quran_words">단어 (EN)</string>
+    <string name="clock_type">시계 종류</string>
+    <string name="clock_type_analog">아날로그</string>
+    <string name="clock_type_digital">디지털</string>
+    <string name="clock_type_flip">플립</string>
+    <string name="home_item_month">월간 달력</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

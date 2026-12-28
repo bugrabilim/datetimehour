@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">انتخاب کنید زیر ساعت چه نمایش داده شود؛ برای تغییر ترتیب، دستگیرهٔ کنار هر مورد را بکشید.</string>
     <string name="home_edit">ویرایش</string>
     <string name="home_item_date">تاریخ</string>
-    <string name="home_item_week">هفته و روز سال</string>
+    <string name="home_item_week">هوای هفته</string>
     <string name="home_item_hijri">تاریخ قمری</string>
     <string name="home_item_next">نماز بعدی</string>
     <string name="home_item_prayers">اوقات شرعی امروز</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">رنگ برنامه را در تنظیمات عوض کنید.</string>
     <string name="badges_items_saniye_name">شکارچی ثانیه</string>
     <string name="badges_items_saniye_how">برای روشن یا خاموش کردن ثانیه‌ها روی ساعت بزنید.</string>
-    <string name="badges_items_ilk_model_name">چهرهٔ تازه</string>
-    <string name="badges_items_ilk_model_how">در صفحهٔ ساعت، سبک ساعت را عوض کنید.</string>
     <string name="badges_items_tam_ekran_name">صفحهٔ بزرگ</string>
     <string name="badges_items_tam_ekran_how">ساعت را تمام‌صفحه باز کنید.</string>
     <string name="badges_items_duzenle_name">صفحهٔ من</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">یک نوبت کامل کار پومودورو را تمام کنید.</string>
     <string name="badges_items_seri_3_name">سه روز پیاپی</string>
     <string name="badges_items_seri_3_how">سه روز پیاپی برنامه را باز کنید.</string>
-    <string name="badges_items_model_10_name">مجموعه‌دار</string>
-    <string name="badges_items_model_10_how">10 سبک گوناگون ساعت را ببینید.</string>
     <string name="badges_items_seri_7_name">یک هفته</string>
     <string name="badges_items_seri_7_how">هفت روز پیاپی برنامه را باز کنید.</string>
-    <string name="badges_items_model_hepsi_name">استاد ساعت</string>
-    <string name="badges_items_model_hepsi_how">همهٔ سبک‌های ساعت را ببینید.</string>
     <string name="settings_notifications">اعلان‌ها</string>
     <string name="notify_all_note">اعلان همهٔ ویژگی‌ها به جز اعلان سر هر ساعت به‌طور پیش‌فرض روشن است؛ اینجا می‌توانید اعلان‌هایی را که نمی‌خواهید خاموش کنید یا اعلان ساعتی را روشن کنید. اعلان‌ها روی گوشی شما آماده می‌شوند؛ فقط برای خلاصهٔ آب‌وهوا از سرویس آب‌وهوا داده گرفته می‌شود.</string>
     <string name="notify_all_limit">آیفون حداکثر 64 اعلان را از پیش زمان‌بندی می‌کند؛ فهرست در پس‌زمینه و با هر بار باز کردن برنامه تازه می‌شود.</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">حرف ناخوانا</string>
     <string name="quran_tjCredit">نشانه‌های تجوید: quran-tajweed (C. Fair)، CC BY 4.0؛ در نمای رنگی رسم‌الخط عثمانی Tanzil نمایش داده می‌شود.</string>
     <string name="quran_words">واژه‌ها (EN)</string>
+    <string name="clock_type">نوع ساعت</string>
+    <string name="clock_type_analog">عقربه‌ای</string>
+    <string name="clock_type_digital">دیجیتال</string>
+    <string name="clock_type_flip">ورق‌خور</string>
+    <string name="home_item_month">تقویم ماهانه</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

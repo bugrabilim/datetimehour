@@ -12,7 +12,7 @@ Sedia dari awal, anda yang menambah
 • Selebihnya di Semua, dengan carian
 
 Jam dan widget
-• 21 gaya jam dan 25 dail analog; skrin penuh dan mod malam merah malap
+• 3 gaya jam dan 25 dail analog; skrin penuh dan mod malam merah malap
 • Tambah solat seterusnya, cuaca, tarikh atau jam dunia di bawah jam
 • Widget jam, jam dunia, cuaca, kira detik dan fasa Bulan
 • Di Wear OS: masa, cuaca, solat seterusnya, penggera dan kira detik melalui jubin dan komplikasi

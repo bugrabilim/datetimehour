@@ -683,10 +683,9 @@ class MoreScreensTest {
     }
 
     @Test fun badges() {
-        // Örnek ilerleme: birkaç rozet kazanılmış, 6 model görülmüş, 2 gün seri
+        // Örnek ilerleme: birkaç rozet kazanılmış, 2 gün seri
         BadgeStore.deleteAll()
         listOf(Badge.RENK, Badge.SANIYE, Badge.TAKVIM, Badge.KRONOMETRE).forEach { BadgeStore.hit(it) }
-        (0 until 6).forEach { BadgeStore.sawModel(it, ClockModel.count) }
         BadgeStore.appOpened(LocalDate.now().minusDays(1)); BadgeStore.appOpened()
         page("tr-rozetler", "Rozetler") { BadgesScreen() }
         page("tr-rozetler-koyu", "Rozetler", dark = true) { BadgesScreen() }

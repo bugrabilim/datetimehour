@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">Soat ostida nima chiqishini tanlang; tartibni oʻzgartirish uchun oʻngdagi tutqichni torting.</string>
     <string name="home_edit">Tahrirlash</string>
     <string name="home_item_date">Sana</string>
-    <string name="home_item_week">Hafta va yilning kuni</string>
+    <string name="home_item_week">Haftalik ob-havo</string>
     <string name="home_item_hijri">Hijriy sana</string>
     <string name="home_item_next">Keyingi namoz vaqti</string>
     <string name="home_item_prayers">Bugungi namoz vaqtlari</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">Sozlamalarda ilova rangini oʻzgartiring.</string>
     <string name="badges_items_saniye_name">Soniya ovchisi</string>
     <string name="badges_items_saniye_how">Soniyalarni yoqish yoki oʻchirish uchun soatga bosing.</string>
-    <string name="badges_items_ilk_model_name">Yangi qiyofa</string>
-    <string name="badges_items_ilk_model_how">Soat sahnasida boshqa soat uslubiga oʻting.</string>
     <string name="badges_items_tam_ekran_name">Katta ekran</string>
     <string name="badges_items_tam_ekran_how">Soatni toʻliq ekranda oching.</string>
     <string name="badges_items_duzenle_name">Mening ekranim</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">Toʻliq pomodoro ish seansini yakunlang.</string>
     <string name="badges_items_seri_3_name">Ketma-ket uch kun</string>
     <string name="badges_items_seri_3_how">Ilovani ketma-ket uch kun oching.</string>
-    <string name="badges_items_model_10_name">Kolleksioner</string>
-    <string name="badges_items_model_10_how">10 xil soat uslubini koʻring.</string>
     <string name="badges_items_seri_7_name">Bir hafta</string>
     <string name="badges_items_seri_7_how">Ilovani ketma-ket yetti kun oching.</string>
-    <string name="badges_items_model_hepsi_name">Soat ustasi</string>
-    <string name="badges_items_model_hepsi_how">Soat sahnasidagi har bir uslubni koʻring.</string>
     <string name="settings_notifications">Bildirishnomalar</string>
     <string name="notify_all_note">Har soat boshidagidan tashqari barcha funksiyalar uchun bildirishnomalar sukut boʻyicha yoqiq; keraksizlarini oʻchiring yoki har soatlikni shu yerda yoqing. Bildirishnomalar telefoningizda tayyorlanadi; faqat ob-havo xulosasi ob-havo xizmatiga murojaat qiladi.</string>
     <string name="notify_all_limit">iPhone oldindan koʻpi bilan 64 ta bildirishnoma rejalashtira oladi; roʻyxat fonda va har safar ilovani ochganingizda yangilanadi.</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">O\'qilmaydigan harf</string>
     <string name="quran_tjCredit">Tajvid belgilari: quran-tajweed (C. Fair), CC BY 4.0; rangli ko\'rinishda Tanzil\'ning Usmoniy xati ko\'rsatiladi.</string>
     <string name="quran_words">So\'zlar (EN)</string>
+    <string name="clock_type">Soat turi</string>
+    <string name="clock_type_analog">Analog</string>
+    <string name="clock_type_digital">Raqamli</string>
+    <string name="clock_type_flip">Varaqli</string>
+    <string name="home_item_month">Oylik taqvim</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

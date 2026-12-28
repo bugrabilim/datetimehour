@@ -6,7 +6,7 @@ Lista desde el principio
 • Todo lo demás está en Todo, con búsqueda
 
 Reloj y widgets
-• 21 estilos de reloj y 25 esferas analógicas; pantalla completa y modo noche rojo tenue
+• 3 estilos de reloj y 25 esferas analógicas; pantalla completa y modo noche rojo tenue
 • Muestra el clima, la fecha o relojes mundiales bajo el reloj
 • Widgets de reloj, relojes mundiales, clima, cuentas regresivas y fase lunar
 • En Wear OS, la hora, el clima, la próxima alarma y las cuentas regresivas en mosaicos y complicaciones

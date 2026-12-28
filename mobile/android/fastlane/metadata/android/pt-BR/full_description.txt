@@ -6,7 +6,7 @@ Pronto desde o início
 • Todo o resto fica em Tudo, com busca
 
 Relógio e widgets
-• 21 estilos de relógio e 25 mostradores analógicos; tela cheia e modo noturno vermelho suave
+• 3 estilos de relógio e 25 mostradores analógicos; tela cheia e modo noturno vermelho suave
 • Mostre o clima, a data ou relógios mundiais abaixo do relógio
 • Widgets de relógio, relógios mundiais, clima, contagens regressivas e fase da Lua
 • No Wear OS, hora, clima, próximo alarme e contagens regressivas em blocos e complicações

@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">時計の下に表示するものを選び、右のハンドルをドラッグして並べ替えます。</string>
     <string name="home_edit">編集</string>
     <string name="home_item_date">日付</string>
-    <string name="home_item_week">週番号と年初からの日数</string>
+    <string name="home_item_week">週間天気</string>
     <string name="home_item_hijri">ヒジュラ暦の日付</string>
     <string name="home_item_next">次の礼拝時刻</string>
     <string name="home_item_prayers">今日の礼拝時刻</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">設定でアプリの色を変える。</string>
     <string name="badges_items_saniye_name">秒ハンター</string>
     <string name="badges_items_saniye_how">時計をタップして秒の表示をオン・オフする。</string>
-    <string name="badges_items_ilk_model_name">ニューフェイス</string>
-    <string name="badges_items_ilk_model_how">時計のステージで別のスタイルに切り替える。</string>
     <string name="badges_items_tam_ekran_name">大画面</string>
     <string name="badges_items_tam_ekran_how">時計を全画面で開く。</string>
     <string name="badges_items_duzenle_name">わたしの画面</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">ポモドーロの作業時間を最後までやりきる。</string>
     <string name="badges_items_seri_3_name">3日連続</string>
     <string name="badges_items_seri_3_how">3日続けてアプリを開く。</string>
-    <string name="badges_items_model_10_name">コレクター</string>
-    <string name="badges_items_model_10_how">10種類の時計スタイルを見る。</string>
     <string name="badges_items_seri_7_name">1週間</string>
     <string name="badges_items_seri_7_how">7日続けてアプリを開く。</string>
-    <string name="badges_items_model_hepsi_name">時計マスター</string>
-    <string name="badges_items_model_hepsi_how">時計のステージのすべてのスタイルを見る。</string>
     <string name="settings_notifications">通知</string>
     <string name="notify_all_note">正時の通知以外、すべての機能の通知が最初からオンです。不要なものはここでオフに、正時の通知はここでオンにできます。通知はスマホ上で準備され、天気のまとめだけが天気サービスに問い合わせます。</string>
     <string name="notify_all_limit">iPhoneは前もって最大64件の通知しか予約できません。一覧はバックグラウンドで、またアプリを開くたびに更新されます。</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">発音しない文字</string>
     <string name="quran_tjCredit">タジュウィードの印：quran-tajweed（C. Fair）、CC BY 4.0。色分け表示ではTanzilのウスマーン体を表示します。</string>
     <string name="quran_words">単語 (EN)</string>
+    <string name="clock_type">時計の種類</string>
+    <string name="clock_type_analog">アナログ</string>
+    <string name="clock_type_digital">デジタル</string>
+    <string name="clock_type_flip">パタパタ</string>
+    <string name="home_item_month">月間カレンダー</string>
     <string name="app_name">時刻と日付</string>
 </resources>

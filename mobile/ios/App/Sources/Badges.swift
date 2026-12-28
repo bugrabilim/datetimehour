@@ -7,11 +7,12 @@ import SaatCore
 /// Kimlikler Android'deki `Badge` ile aynıdır; adlar `badges.items.<kimlik>.*` metinleri (app-strings.json).
 enum Badge: String, CaseIterable, Identifiable {
     case renk, saniye
-    case ilkModel = "ilk-model", tamEkran = "tam-ekran"
+    case tamEkran = "tam-ekran"
     case duzenle, takvim, kronometre, zamanlayici, alarm, uyanik, cevirici
     case tarihHesap = "tarih-hesap"
     case dunya, kure, pomodoro
-    case seri3 = "seri-3", model10 = "model-10", seri7 = "seri-7", modelHepsi = "model-hepsi"
+    case seri3 = "seri-3", seri7 = "seri-7"
+    // ilk-model, model-10, model-hepsi 28 Aralık 2026'da kalktı (soru 19: saat modelleri üç tipe indi)
 
     var id: String { rawValue }
     var name: String { L("badges.items.\(rawValue).name") }
@@ -21,7 +22,6 @@ enum Badge: String, CaseIterable, Identifiable {
         switch self {
         case .renk: "paintpalette"
         case .saniye: "hand.tap"
-        case .ilkModel: "clock.arrow.2.circlepath"
         case .tamEkran: "arrow.up.left.and.arrow.down.right"
         case .duzenle: "slider.horizontal.3"
         case .takvim: "calendar"
@@ -35,9 +35,7 @@ enum Badge: String, CaseIterable, Identifiable {
         case .kure: "binoculars"
         case .pomodoro: "leaf"
         case .seri3: "flame"
-        case .model10: "square.grid.3x3"
         case .seri7: "trophy"
-        case .modelHepsi: "crown"
         }
     }
 }
@@ -48,7 +46,6 @@ enum Badge: String, CaseIterable, Identifiable {
 @MainActor @Observable
 final class BadgeStore {
     static let shared = BadgeStore()
-    static let modelGoal = 10
 
     struct Saved: Codable, Equatable {
         /// rozet kimliği → kazanma günü ("2026-10-30")
@@ -84,7 +81,6 @@ final class BadgeStore {
 
     func earned(_ b: Badge) -> String? { saved.r[b.rawValue] }
     var earnedCount: Int { Badge.allCases.filter { saved.r[$0.rawValue] != nil }.count }
-    var modelsSeen: Int { saved.m.nonzeroBitCount }
     var streak: Int { saved.n }
 
     func hit(_ b: Badge) {
@@ -123,18 +119,6 @@ final class BadgeStore {
             try? await Task.sleep(for: .milliseconds(400))
             self.showNext()
         }
-    }
-
-    /// Saat sahnesinde bir model göründü (açılıştaki model dahil)
-    func sawModel(_ index: Int, of total: Int) {
-        guard index >= 0, index < 62 else { return }
-        let m = saved.m | (1 << index)
-        if m != saved.m {
-            saved.m = m
-            persist()
-        }
-        if modelsSeen >= Self.modelGoal { hit(.model10) }
-        if modelsSeen >= total { hit(.modelHepsi) }
     }
 
     /// Uygulama öne geldi: üst üste gün serisi (yalnız son gün ve gün sayısı tutulur)
@@ -288,8 +272,6 @@ struct BadgesView: View {
     private func status(_ b: Badge, _ day: CalendarDay?) -> String {
         if let day { return T("badges.earnedOn", Fmt.day(day)) }
         let progress: (Int, Int)? = switch b {
-        case .model10: (min(store.modelsSeen, BadgeStore.modelGoal), BadgeStore.modelGoal)
-        case .modelHepsi: (store.modelsSeen, ClockModel.allCases.count)
         case .seri3: (min(store.streak, 3), 3)
         case .seri7: (min(store.streak, 7), 7)
         default: nil

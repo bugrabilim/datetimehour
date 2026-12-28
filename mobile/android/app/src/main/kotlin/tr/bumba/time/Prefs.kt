@@ -54,6 +54,8 @@ object Prefs {
             if (sp.contains("clockModel") && clockModel in 0..1) clockModel = 1 - clockModel
             sp.edit().putInt("clockModel", clockModel).putInt("clockModelOrder", 2).apply()
         }
+        ClockModel.migrate(sp) // 28 Aralık 2026: üç saat tipi
+        clockModel = sp.getInt("clockModel", ClockModel.CLASSIC.ordinal)
         province = sp.getString("province", "istanbul")!!
         provinceChosen = sp.contains("province")
         savedPlaces = sp.getString("places.saved", "")!!.split("|").filter { it.isNotEmpty() }

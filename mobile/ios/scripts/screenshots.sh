@@ -56,14 +56,13 @@ shoot tr tr_TR light tr-izinler -openScreen permissions
 shoot hi hi_IN dark hi-izinler -openScreen permissions
 # Ayarlar › Hesap (üyelik aşama 1): girişsiz hâl
 shoot tr tr_TR light tr-hesap -openScreen account
-# Saat modelleri (sitedeki 20 model; -clockModel kimlik)
-for M in classic stack wx-full h-classic h-stack h-wx-full digital digital-date wx-digital-cal flip; do
+# Üç saat tipi (28 Aralık 2026, soru 19; -clockModel kimlik)
+for M in classic digital flip; do
   shoot tr tr_TR light "model-$M" -clockModel "$M"
 done
-shoot tr tr_TR dark model-analog-date-koyu -clockModel analog-date -secA "<true/>"
-shoot ar ar_SA light model-wx-digital-cal-ar -clockModel wx-digital-cal
+shoot tr tr_TR dark model-classic-koyu -clockModel classic -secA "<true/>"
 # Saat ekranında bütün alanlar açık (Ayarlar › Saat ekranı)
-ALL="date,week,hijri,next,prayers,upcoming,world,weather,sun,globe"
+ALL="date,next,week-wx,month,prayers,upcoming,world,weather"
 shoot tr tr_TR light tr-alanlar -homeItems "$ALL" -clockModel digital
 shoot ar ar_SA light ar-alanlar -homeItems "$ALL" -clockModel digital
 # Sekmeler: 0 saat, 1 hava durumu, 2 takvim, 3 dünya saatleri, 4 mevsimler, 5 vakitler, 6 araçlar

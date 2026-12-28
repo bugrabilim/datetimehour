@@ -67,7 +67,10 @@ enum class ClockModel(val id: String) {
     FLIP("flip"), // 20: çevirmeli saat (30 Ekim 2026, rakip analizi #5)
     DUAL("dual"); // 21: ikili saat dilimi (2. analiz #12; yalnız uygulamalarda, sitede yok; sona eklendi, sıra numarası bozulmaz)
 
-    val title: String get() = if (this == DUAL) L("dual.model") else L("stage.models.$id")
+    val title: String get() = when (this) {
+        CLASSIC -> L("clock.type.analog"); DIGITAL -> L("clock.type.digital"); FLIP -> L("clock.type.flip")
+        DUAL -> L("dual.model"); else -> L("stage.models.$id")
+    }
     val number: Int get() = ordinal + 1
     val horizontal: Boolean get() = id.startsWith("h-")
     /** Hava durumu gösteren model */
@@ -78,18 +81,42 @@ enum class ClockModel(val id: String) {
         fun at(i: Int): ClockModel = entries[i.coerceIn(0, entries.size - 1)]
 
         /**
-         * Tam ekranın kendi model seçimi (16 Kasım 2026, sahibin isteği: "tam ekranda varsayılan olarak hava durumlu
-         * model gelmesin"): tam ekranda kaydırılan model `fs.model`'e (kimlik, iOS ile aynı) yazılır, saat ekranının
-         * seçimini değiştirmez. Kayıt yoksa saat ekranındaki model, o hava durumluysa klasik saat.
+         * Saat tipi (28 Aralık 2026, patronun kararı, soru 19): 21 model yerine üç tip (Analog, Dijital, Çevirmeli);
+         * tarih, hava, takvim gibi eklentiler saatin altında Düzenle'den. Kayıt yine `clockModel` sıra numarası (iCloud
+         * ve hesap eşitlemesi bozulmasın); başka bir modelin numarası gelirse en yakın tipe çevrilir.
          */
-        const val FULLSCREEN_KEY = "fs.model"
-        fun fullscreenStart(): Int {
-            val saved = Prefs.store.getString(FULLSCREEN_KEY, null)
-            entries.firstOrNull { it.id == saved }?.let { return it.ordinal }
-            val home = at(Prefs.clockModel)
-            return if (home.showsWeather) CLASSIC.ordinal else home.ordinal
+        val STYLES = listOf(CLASSIC, DIGITAL, FLIP)
+        fun styleOf(m: ClockModel): ClockModel = when {
+            m == FLIP -> FLIP
+            m == DUAL || m.id.contains("digital") -> DIGITAL
+            else -> CLASSIC
         }
-        fun saveFullscreen(i: Int) { Prefs.store.edit().putString(FULLSCREEN_KEY, at(i).id).apply() }
+        val style: ClockModel get() = styleOf(at(Prefs.clockModel))
+
+        /** Eski modelin saatin altına taşıdığı eklentiler (göçte Düzenle'de açılır) */
+        fun extrasOf(m: ClockModel): List<HomeItem> = buildList {
+            val id = m.id
+            if (id.contains("date") || id.contains("full") || id.startsWith("wx-digital") || m == FLIP) add(HomeItem.DATE)
+            if (m == WX_DIGITAL_CAL_WEEK) add(HomeItem.WEEK) else if (id.contains("wx")) add(HomeItem.WEATHER)
+            if (id.contains("cal")) add(HomeItem.MONTH)
+            if (m == DUAL) add(HomeItem.WORLD)
+        }
+
+        /** Bir kez: eski model tipe çevrilir, eklentileri Düzenle'de açılır, tam ekranın ayrı model seçimi silinir */
+        fun migrate(sp: android.content.SharedPreferences) {
+            if (sp.getBoolean("clock.simple", false)) return
+            val old = at(sp.getInt("clockModel", CLASSIC.ordinal))
+            val style = styleOf(old)
+            if (sp.contains("clockModel")) {
+                val extras = extrasOf(old)
+                if (extras.isNotEmpty()) {
+                    val l = HomeLayout(sp.getString("homeItems", null) ?: HomeItem.DEFAULT_RAW)
+                    l.enabled += extras
+                    sp.edit().putString("homeItems", l.raw).apply()
+                }
+            }
+            sp.edit().putInt("clockModel", style.ordinal).putBoolean("clock.simple", true).remove("fs.model").apply()
+        }
     }
 }
 
@@ -160,10 +187,8 @@ fun ClockModelView(model: ClockModel, now: Instant, place: AppPlace, modifier: M
                 }
                 MonthPart(t.toLocalDate(), w * 0.54f)
             }
-            ClockModel.FLIP -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(s * 0.05f)) {
-                FlipPart(t, w * 0.92f, h * 0.55f)
-                DatePart(t, s * 0.065f)
-            }
+            // Tarih artık Düzenle'den saatin altına eklenir (28 Aralık 2026)
+            ClockModel.FLIP -> FlipPart(t, w * 0.92f, h * 0.62f)
             ClockModel.WX_DIGITAL_CAL_WEEK -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = center) {
                 DigitalPart(t, minOf(w * 0.19f, h * 0.2f), w)
                 Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(w * 0.04f)) {
@@ -390,7 +415,7 @@ enum class WxKind { LINE, CARD, WEEK }
  * WEEK (+ önümüzdeki 6 gün). Veri gelene kadar sade bir yer tutucu (yükleme halkası yok).
  */
 @Composable
-private fun WeatherPart(kind: WxKind, place: AppPlace, size: Dp, start: Boolean = false) {
+internal fun WeatherPart(kind: WxKind, place: AppPlace, size: Dp, start: Boolean = false) {
     val d = weatherOverride ?: rememberWeather(place.lat, place.lon)
     Prefs.units
     val f = maxOf(11.dp, size * 0.042f).asSp()

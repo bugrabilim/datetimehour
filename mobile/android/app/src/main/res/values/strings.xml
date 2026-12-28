@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">Choose what appears under the clock; drag the handle on the right to reorder.</string>
     <string name="home_edit">Edit</string>
     <string name="home_item_date">Date</string>
-    <string name="home_item_week">Week and day of year</string>
+    <string name="home_item_week">Weekly weather</string>
     <string name="home_item_hijri">Hijri date</string>
     <string name="home_item_next">Next prayer time</string>
     <string name="home_item_prayers">Today\'s prayer times</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">Change the app color in Settings.</string>
     <string name="badges_items_saniye_name">Second hunter</string>
     <string name="badges_items_saniye_how">Tap the clock to turn the seconds on or off.</string>
-    <string name="badges_items_ilk_model_name">New face</string>
-    <string name="badges_items_ilk_model_how">Switch to another clock style on the clock stage.</string>
     <string name="badges_items_tam_ekran_name">Big screen</string>
     <string name="badges_items_tam_ekran_how">Open the clock in full screen.</string>
     <string name="badges_items_duzenle_name">My screen</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">Finish a full pomodoro work session.</string>
     <string name="badges_items_seri_3_name">Three days in a row</string>
     <string name="badges_items_seri_3_how">Open the app three days in a row.</string>
-    <string name="badges_items_model_10_name">Collector</string>
-    <string name="badges_items_model_10_how">See 10 different clock styles.</string>
     <string name="badges_items_seri_7_name">One week</string>
     <string name="badges_items_seri_7_how">Open the app seven days in a row.</string>
-    <string name="badges_items_model_hepsi_name">Clock master</string>
-    <string name="badges_items_model_hepsi_how">See every style on the clock stage.</string>
     <string name="settings_notifications">Notifications</string>
     <string name="notify_all_note">Notifications for every feature except on-the-hour are on by default; turn off the ones you don\'t want, or turn on the hourly one, here. Notifications are prepared on your phone; only the weather summary asks the weather service.</string>
     <string name="notify_all_limit">iPhone can schedule at most 64 notifications in advance; the list is refreshed in the background and each time you open the app.</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">Silent letter</string>
     <string name="quran_tjCredit">Tajweed marks: quran-tajweed (C. Fair), CC BY 4.0; the coloured view shows Tanzil\'s Uthmani script.</string>
     <string name="quran_words">Words</string>
+    <string name="clock_type">Clock type</string>
+    <string name="clock_type_analog">Analog</string>
+    <string name="clock_type_digital">Digital</string>
+    <string name="clock_type_flip">Flip</string>
+    <string name="home_item_month">Monthly calendar</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

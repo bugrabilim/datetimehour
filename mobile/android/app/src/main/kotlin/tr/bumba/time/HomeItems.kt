@@ -67,14 +67,17 @@ enum class HomeItem(val key: String, val line: String) {
     WEATHER("weather", "sun_cloud"),
     WORLD("world", "globe"),
     UPCOMING("upcoming", "star"),
-    ALARM("alarm", "alarm");
+    ALARM("alarm", "alarm"),
+    // Saat modellerinden taşınanlar (28 Aralık 2026, soru 19)
+    MONTH("month", "leafcal"),
+    WEEK("week-wx", "umbrella"); // "week" eski hafta numarası alanının anahtarı, karışmasın
 
     /** Düzenleyicideki iki tonlu simgenin konu rengi (DUOTONE.md) */
     @Composable
     fun color(): Color = when (this) {
-        DATE, UPCOMING -> Theme.c.sage
+        DATE, UPCOMING, MONTH -> Theme.c.sage
         NEXT, PRAYERS -> Theme.c.gold
-        WORLD, WEATHER -> Theme.c.sky
+        WORLD, WEATHER, WEEK -> Theme.c.sky
         ALARM -> Theme.c.terra
     }
 
@@ -95,8 +98,9 @@ enum class HomeItem(val key: String, val line: String) {
             Tab.CALENDAR
         }
         NEXT, PRAYERS -> Tab.PRAYER
-        WEATHER -> Tab.WEATHER
+        WEATHER, WEEK -> Tab.WEATHER
         WORLD -> Tab.WORLD
+        MONTH -> { Nav.calendarDay = LocalDate.now(); Tab.CALENDAR }
         ALARM -> { Nav.toolsRoute = "alarm"; Tab.TOOLS }
     }
 
@@ -104,7 +108,7 @@ enum class HomeItem(val key: String, val line: String) {
         fun of(key: String) = entries.firstOrNull { it.key == key }
 
         /** Dönen dünya varsayılan olarak açık (18 Ekim 2026, sahibin isteği); "Düzenle" ile kapatılabilir */
-        const val DEFAULT_RAW = "-date,-next,-prayers,-weather,-world,-upcoming,-alarm" // varsayılan: yalnız saat (30 Ekim 2026)
+        const val DEFAULT_RAW = "-date,-next,-prayers,-weather,-world,-upcoming,-alarm,-month,-week-wx" // varsayılan: yalnız saat (30 Ekim 2026)
     }
 }
 
@@ -245,6 +249,12 @@ fun HomeItemView(item: HomeItem, now: Instant, place: AppPlace, globeHeight: Dp,
         HomeItem.WORLD -> WorldMiniCard(now, tap)
         HomeItem.WEATHER -> WeatherMiniCard(place, tap)
         HomeItem.ALARM -> NextAlarmCard(now, tap)
+        HomeItem.MONTH -> AppCard(tap) {
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                MonthPart(place.today(now), minOf(maxWidth, 420.dp))
+            }
+        }
+        HomeItem.WEEK -> AppCard(tap) { WeatherPart(WxKind.WEEK, place, 380.dp, start = true) }
     }
 }
 

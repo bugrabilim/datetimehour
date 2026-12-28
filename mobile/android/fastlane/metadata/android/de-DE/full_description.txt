@@ -6,7 +6,7 @@ Sofort startklar
 • Alles andere finden Sie unter Alle, mit Suche
 
 Uhr und Widgets
-• 21 Uhrenstile und 25 analoge Zifferblätter; Vollbild und gedimmter roter Nachtmodus
+• 3 Uhrenstile und 25 analoge Zifferblätter; Vollbild und gedimmter roter Nachtmodus
 • Wetter, Datum oder Weltuhren unter der Uhr einblenden
 • Widgets für Uhren, Weltuhren, Wetter, Countdowns und die Mondphase
 • Auf Wear OS Uhrzeit, Wetter, nächster Wecker und Countdowns in Kacheln und Komplikationen

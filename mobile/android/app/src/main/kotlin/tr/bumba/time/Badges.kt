@@ -87,7 +87,6 @@ import java.time.LocalDate
 enum class Badge(val id: String, val icon: ImageVector) {
     RENK("renk", Icons.Filled.Palette),
     SANIYE("saniye", Icons.Filled.TouchApp),
-    ILK_MODEL("ilk-model", Icons.Filled.Autorenew),
     TAM_EKRAN("tam-ekran", Icons.Filled.Fullscreen),
     DUZENLE("duzenle", Icons.Filled.Tune),
     TAKVIM("takvim", Icons.Filled.CalendarMonth),
@@ -99,9 +98,8 @@ enum class Badge(val id: String, val icon: ImageVector) {
     DUNYA("dunya", Icons.Filled.Public),
     KURE("kure", Icons.Filled.TravelExplore),
     SERI3("seri-3", Icons.Filled.LocalFireDepartment),
-    MODEL10("model-10", Icons.Filled.GridView),
-    SERI7("seri-7", Icons.Filled.EmojiEvents),
-    MODEL_HEPSI("model-hepsi", Icons.Filled.WorkspacePremium);
+    SERI7("seri-7", Icons.Filled.EmojiEvents);
+    // ilk-model, model-10, model-hepsi 28 Aralık 2026'da kalktı (soru 19: saat modelleri üç tipe indi)
 
     val title: String get() = L("badges.items.$id.name")
     val how: String get() = L("badges.items.$id.how")
@@ -113,7 +111,6 @@ enum class Badge(val id: String, val icon: ImageVector) {
  * g/n: son açılış günü ve üst üste gün sayısı). Eylem günlüğü yok; hiçbir yere gönderilmez.
  */
 object BadgeStore {
-    const val MODEL_GOAL = 10
     private const val KEY = "badges"
 
     data class Saved(val r: Map<String, String> = emptyMap(), val m: Long = 0, val g: String = "", val n: Int = 0)
@@ -148,7 +145,6 @@ object BadgeStore {
 
     fun earned(b: Badge): String? = saved.r[b.id]
     val earnedCount: Int get() = Badge.entries.count { saved.r[it.id] != null }
-    val modelsSeen: Int get() = java.lang.Long.bitCount(saved.m)
 
     fun hit(b: Badge) {
         if (saved.r[b.id] != null) return
@@ -196,18 +192,6 @@ object BadgeStore {
         mp.setVolume(0.5f, 0.5f)
         mp.setOnCompletionListener { it.release() }
         mp.start()
-    }
-
-    /** Saat sahnesinde bir model göründü (açılıştaki model dahil) */
-    fun sawModel(index: Int, total: Int) {
-        if (index !in 0..61) return
-        val m = saved.m or (1L shl index)
-        if (m != saved.m) {
-            saved = saved.copy(m = m)
-            persist()
-        }
-        if (modelsSeen >= MODEL_GOAL) hit(Badge.MODEL10)
-        if (modelsSeen >= total) hit(Badge.MODEL_HEPSI)
     }
 
     /** Uygulama öne geldi: üst üste gün serisi (yalnız son gün ve gün sayısı tutulur) */
@@ -350,8 +334,6 @@ private fun badgeStatus(b: Badge, day: LocalDate?): String {
     if (day != null) return T("badges.earnedOn", Fmt.longDate(day))
     val s = BadgeStore.saved
     val progress = when (b) {
-        Badge.MODEL10 -> minOf(BadgeStore.modelsSeen, BadgeStore.MODEL_GOAL) to BadgeStore.MODEL_GOAL
-        Badge.MODEL_HEPSI -> BadgeStore.modelsSeen to ClockModel.count
         Badge.SERI3 -> minOf(s.n, 3) to 3
         Badge.SERI7 -> minOf(s.n, 7) to 7
         else -> null

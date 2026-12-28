@@ -12,7 +12,7 @@ Namaz vaxtları və ibadət
 • Qalan hər şey Hamısı bölməsində, axtarışla
 
 Saat və vidjetlər
-• 21 saat modeli və 25 analoq siferblat; tam ekran və zəif qırmızı gecə rejimi
+• 3 saat növü və 25 analoq siferblat; tam ekran və zəif qırmızı gecə rejimi
 • Saatın altında növbəti namazı, havanı, tarixi və ya dünya saatlarını göstərin
 • Saat, dünya saatları, hava, geri sayım və Ay fazası vidjetləri
 • Wear OS-da kafel və komplikasiyalarda vaxt, hava, növbəti namaz, zəngli saat və geri sayım

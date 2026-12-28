@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">चुनें कि घड़ी के नीचे क्या दिखे; क्रम बदलने के लिए दाईं ओर का हैंडल खींचें।</string>
     <string name="home_edit">संपादित करें</string>
     <string name="home_item_date">तारीख</string>
-    <string name="home_item_week">सप्ताह और साल का दिन</string>
+    <string name="home_item_week">साप्ताहिक मौसम</string>
     <string name="home_item_hijri">हिजरी तारीख</string>
     <string name="home_item_next">अगली नमाज़ का समय</string>
     <string name="home_item_prayers">आज के नमाज़ के समय</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">सेटिंग्स में ऐप का रंग बदलें।</string>
     <string name="badges_items_saniye_name">सेकंड का शिकारी</string>
     <string name="badges_items_saniye_how">सेकंड चालू या बंद करने के लिए घड़ी पर टैप करें।</string>
-    <string name="badges_items_ilk_model_name">नया चेहरा</string>
-    <string name="badges_items_ilk_model_how">घड़ी के मंच पर कोई दूसरी घड़ी शैली चुनें।</string>
     <string name="badges_items_tam_ekran_name">बड़ी स्क्रीन</string>
     <string name="badges_items_tam_ekran_how">घड़ी को फ़ुल स्क्रीन में खोलें।</string>
     <string name="badges_items_duzenle_name">मेरी स्क्रीन</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">पोमोडोरो का एक पूरा काम सत्र पूरा करें।</string>
     <string name="badges_items_seri_3_name">लगातार तीन दिन</string>
     <string name="badges_items_seri_3_how">ऐप लगातार तीन दिन खोलें।</string>
-    <string name="badges_items_model_10_name">संग्रहकर्ता</string>
-    <string name="badges_items_model_10_how">10 अलग घड़ी शैलियाँ देखें।</string>
     <string name="badges_items_seri_7_name">एक सप्ताह</string>
     <string name="badges_items_seri_7_how">ऐप लगातार सात दिन खोलें।</string>
-    <string name="badges_items_model_hepsi_name">घड़ियों का उस्ताद</string>
-    <string name="badges_items_model_hepsi_how">घड़ी के मंच की हर शैली देखें।</string>
     <string name="settings_notifications">सूचनाएँ</string>
     <string name="notify_all_note">हर घंटे वाली को छोड़कर हर सुविधा की सूचनाएँ डिफ़ॉल्ट रूप से चालू हैं; यहाँ आप अनचाही बंद कर सकते हैं या हर घंटे वाली चालू कर सकते हैं। सूचनाएँ आपके फ़ोन पर बनती हैं; केवल मौसम सारांश मौसम सेवा से पूछता है।</string>
     <string name="notify_all_limit">iPhone पहले से अधिकतम 64 सूचनाएँ तय कर सकता है; सूची बैकग्राउंड में और हर बार ऐप खोलने पर नई होती है।</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">न पढ़ा जाने वाला हर्फ़</string>
     <string name="quran_tjCredit">तजवीद के निशान: quran-tajweed (C. Fair), CC BY 4.0; रंगीन दृश्य में Tanzil की उस्मानी लिपि दिखती है।</string>
     <string name="quran_words">शब्द (EN)</string>
+    <string name="clock_type">घड़ी का प्रकार</string>
+    <string name="clock_type_analog">एनालॉग</string>
+    <string name="clock_type_digital">डिजिटल</string>
+    <string name="clock_type_flip">फ़्लिप</string>
+    <string name="home_item_month">मासिक कैलेंडर</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

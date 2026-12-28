@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">Сағаттың астында не көрінетінін таңдаңыз; ретін өзгерту үшін оң жақтағы тұтқаны сүйреңіз.</string>
     <string name="home_edit">Өңдеу</string>
     <string name="home_item_date">Күн</string>
-    <string name="home_item_week">Апта және жылдың күні</string>
+    <string name="home_item_week">Апталық ауа райы</string>
     <string name="home_item_hijri">Хижри күні</string>
     <string name="home_item_next">Келесі намаз уақыты</string>
     <string name="home_item_prayers">Бүгінгі намаз уақыттары</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">Параметрлерде қолданба түсін өзгертіңіз.</string>
     <string name="badges_items_saniye_name">Секунд аңшысы</string>
     <string name="badges_items_saniye_how">Секундтарды қосу не өшіру үшін сағатты түртіңіз.</string>
-    <string name="badges_items_ilk_model_name">Жаңа кейіп</string>
-    <string name="badges_items_ilk_model_how">Сағат сахнасында басқа сағат стиліне ауысыңыз.</string>
     <string name="badges_items_tam_ekran_name">Үлкен экран</string>
     <string name="badges_items_tam_ekran_how">Сағатты толық экранда ашыңыз.</string>
     <string name="badges_items_duzenle_name">Менің экраным</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">Толық помодоро жұмыс сеансын аяқтаңыз.</string>
     <string name="badges_items_seri_3_name">Қатарынан үш күн</string>
     <string name="badges_items_seri_3_how">Қолданбаны қатарынан үш күн ашыңыз.</string>
-    <string name="badges_items_model_10_name">Жинаушы</string>
-    <string name="badges_items_model_10_how">10 түрлі сағат стилін көріңіз.</string>
     <string name="badges_items_seri_7_name">Бір апта</string>
     <string name="badges_items_seri_7_how">Қолданбаны қатарынан жеті күн ашыңыз.</string>
-    <string name="badges_items_model_hepsi_name">Сағат шебері</string>
-    <string name="badges_items_model_hepsi_how">Сағат сахнасындағы әр стильді көріңіз.</string>
     <string name="settings_notifications">Хабарландырулар</string>
     <string name="notify_all_note">Сағат сайынғыдан басқа барлық мүмкіндіктердің хабарландырулары әдепкіде қосулы; қажетсіздерін өшіріңіз немесе сағат сайынғыны осында қосыңыз. Хабарландырулар телефоныңызда дайындалады; тек ауа райы қорытындысы ауа райы қызметіне сұрау жібереді.</string>
     <string name="notify_all_limit">iPhone алдын ала ең көбі 64 хабарландыру жоспарлай алады; тізім фонда және қолданбаны әр ашқан сайын жаңартылады.</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">Оқылмайтын әріп</string>
     <string name="quran_tjCredit">Тәжуид белгілері: quran-tajweed (C. Fair), CC BY 4.0; түрлі түсті көріністе Tanzil-дің Османи жазуы көрсетіледі.</string>
     <string name="quran_words">Сөздер (EN)</string>
+    <string name="clock_type">Сағат түрі</string>
+    <string name="clock_type_analog">Тілді</string>
+    <string name="clock_type_digital">Цифрлық</string>
+    <string name="clock_type_flip">Аударма</string>
+    <string name="home_item_month">Айлық күнтізбе</string>
     <string name="app_name">Уақыт және дата</string>
 </resources>

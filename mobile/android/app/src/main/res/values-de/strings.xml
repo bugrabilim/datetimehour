@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">Wählen Sie, was unter der Uhr erscheint; ziehen Sie den Griff rechts, um die Reihenfolge zu ändern.</string>
     <string name="home_edit">Bearbeiten</string>
     <string name="home_item_date">Datum</string>
-    <string name="home_item_week">Woche und Tag des Jahres</string>
+    <string name="home_item_week">Wetter der Woche</string>
     <string name="home_item_hijri">Hidschri-Datum</string>
     <string name="home_item_next">Nächste Gebetszeit</string>
     <string name="home_item_prayers">Heutige Gebetszeiten</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">Ändern Sie in den Einstellungen die App-Farbe.</string>
     <string name="badges_items_saniye_name">Sekundenjäger</string>
     <string name="badges_items_saniye_how">Tippen Sie auf die Uhr, um die Sekunden ein- oder auszuschalten.</string>
-    <string name="badges_items_ilk_model_name">Neues Gesicht</string>
-    <string name="badges_items_ilk_model_how">Wechseln Sie in der Uhransicht zu einem anderen Uhrstil.</string>
     <string name="badges_items_tam_ekran_name">Großbild</string>
     <string name="badges_items_tam_ekran_how">Öffnen Sie die Uhr im Vollbild.</string>
     <string name="badges_items_duzenle_name">Mein Bildschirm</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">Beenden Sie eine ganze Pomodoro-Arbeitsphase.</string>
     <string name="badges_items_seri_3_name">Drei Tage in Folge</string>
     <string name="badges_items_seri_3_how">Öffnen Sie die App drei Tage hintereinander.</string>
-    <string name="badges_items_model_10_name">Sammler</string>
-    <string name="badges_items_model_10_how">Sehen Sie sich 10 verschiedene Uhrstile an.</string>
     <string name="badges_items_seri_7_name">Eine Woche</string>
     <string name="badges_items_seri_7_how">Öffnen Sie die App sieben Tage hintereinander.</string>
-    <string name="badges_items_model_hepsi_name">Uhrenmeister</string>
-    <string name="badges_items_model_hepsi_how">Sehen Sie sich alle Uhrstile in der Uhransicht an.</string>
     <string name="settings_notifications">Benachrichtigungen</string>
     <string name="notify_all_note">Außer der stündlichen Benachrichtigung sind alle Benachrichtigungen standardmäßig aktiv; schalten Sie hier ab, was Sie nicht möchten, oder aktivieren Sie die stündliche. Sie werden auf dem Telefon erstellt; nur für die Wetterübersicht wird der Wetterdienst abgefragt.</string>
     <string name="notify_all_limit">Das iPhone kann höchstens 64 Benachrichtigungen im Voraus planen; die Liste wird im Hintergrund und bei jedem Öffnen der App erneuert.</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">Stummer Buchstabe</string>
     <string name="quran_tjCredit">Tadschwid-Markierungen: quran-tajweed (C. Fair), CC BY 4.0; die farbige Ansicht zeigt die uthmanische Schrift von Tanzil.</string>
     <string name="quran_words">Wörter (EN)</string>
+    <string name="clock_type">Uhrtyp</string>
+    <string name="clock_type_analog">Analog</string>
+    <string name="clock_type_digital">Digital</string>
+    <string name="clock_type_flip">Klapp</string>
+    <string name="home_item_month">Monatskalender</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

@@ -6,7 +6,7 @@ Handa mula simula
 • Nasa Lahat ang iba pa, may paghahanap
 
 Orasan at widget
-• 21 estilo ng orasan at 25 analog na dial; full screen at madilim na pulang night mode
+• 3 estilo ng orasan at 25 analog na dial; full screen at madilim na pulang night mode
 • Ipakita ang panahon, petsa o world clock sa ilalim ng orasan
 • Mga widget ng orasan, world clock, panahon, countdown at yugto ng Buwan
 • Sa Wear OS, oras, panahon, susunod na alarm at countdown sa mga tile at complication

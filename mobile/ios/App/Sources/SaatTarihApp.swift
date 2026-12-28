@@ -11,6 +11,8 @@ struct SaatTarihApp: App {
     init() {
         // Özellik aç/kapa: ilk iş, önceki kullanıcıda hepsi açık kalsın (Features.migrate)
         Features.migrate()
+        // Saat modelleri üç tipe indi (28 Aralık 2026, soru 19)
+        ClockModel.migrate()
         // Kaldırılan özelliklerin kalıntıları (28 Aralık 2026)
         Retired.cleanup()
         // 12/24 (10 Kasım 2026, Hindistan araştırması #3): kayıtlı seçim yoksa telefonun ayarına göre (kayda yazılmaz)
@@ -248,7 +250,7 @@ final class Router {
 
     func open(_ item: HomeItem) {
         switch item {
-        case .date, .week, .hijri:
+        case .date, .week, .hijri, .month:
             calendarDay = CalendarDay(Date())
             tab = .calendar
         case .upcoming:
@@ -257,7 +259,7 @@ final class Router {
             tab = .calendar
         case .next, .prayers:
             tab = .prayer
-        case .weather:
+        case .weather, .weekWeather:
             tab = .weather
         case .world, .globe:
             tab = .world

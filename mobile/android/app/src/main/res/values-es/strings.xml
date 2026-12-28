@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">Elija qué aparece bajo el reloj; arrastre el asa de la derecha para cambiar el orden.</string>
     <string name="home_edit">Editar</string>
     <string name="home_item_date">Fecha</string>
-    <string name="home_item_week">Semana y día del año</string>
+    <string name="home_item_week">Tiempo semanal</string>
     <string name="home_item_hijri">Fecha de la Hégira</string>
     <string name="home_item_next">Próxima oración</string>
     <string name="home_item_prayers">Horarios de oración de hoy</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">Cambie el color de la app en Ajustes.</string>
     <string name="badges_items_saniye_name">Cazasegundos</string>
     <string name="badges_items_saniye_how">Toque el reloj para activar o desactivar los segundos.</string>
-    <string name="badges_items_ilk_model_name">Cara nueva</string>
-    <string name="badges_items_ilk_model_how">Cambie a otro estilo de reloj en el escenario del reloj.</string>
     <string name="badges_items_tam_ekran_name">Pantalla grande</string>
     <string name="badges_items_tam_ekran_how">Abra el reloj en pantalla completa.</string>
     <string name="badges_items_duzenle_name">Mi pantalla</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">Termine una sesión completa de trabajo pomodoro.</string>
     <string name="badges_items_seri_3_name">Tres días seguidos</string>
     <string name="badges_items_seri_3_how">Abra la app tres días seguidos.</string>
-    <string name="badges_items_model_10_name">Coleccionista</string>
-    <string name="badges_items_model_10_how">Vea 10 estilos de reloj distintos.</string>
     <string name="badges_items_seri_7_name">Una semana</string>
     <string name="badges_items_seri_7_how">Abra la app siete días seguidos.</string>
-    <string name="badges_items_model_hepsi_name">Maestro relojero</string>
-    <string name="badges_items_model_hepsi_how">Vea todos los estilos del escenario del reloj.</string>
     <string name="settings_notifications">Notificaciones</string>
     <string name="notify_all_note">Las notificaciones de todas las funciones salvo las horas en punto están activadas por defecto; aquí puede desactivar las que no quiera o activar la de cada hora. Las notificaciones se preparan en su teléfono; solo el resumen del tiempo consulta el servicio meteorológico.</string>
     <string name="notify_all_limit">El iPhone puede programar como máximo 64 notificaciones por adelantado; la lista se renueva en segundo plano y cada vez que abre la app.</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">Letra muda</string>
     <string name="quran_tjCredit">Marcas de tajwid: quran-tajweed (C. Fair), CC BY 4.0; la vista en color muestra la escritura uthmani de Tanzil.</string>
     <string name="quran_words">Palabras (EN)</string>
+    <string name="clock_type">Tipo de reloj</string>
+    <string name="clock_type_analog">Analógico</string>
+    <string name="clock_type_digital">Digital</string>
+    <string name="clock_type_flip">Flip</string>
+    <string name="home_item_month">Calendario mensual</string>
     <string name="app_name">Hora y Fecha</string>
 </resources>

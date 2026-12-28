@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">Выберите, что показывать под часами; перетащите маркер справа, чтобы изменить порядок.</string>
     <string name="home_edit">Изменить</string>
     <string name="home_item_date">Дата</string>
-    <string name="home_item_week">Неделя и день года</string>
+    <string name="home_item_week">Погода на неделю</string>
     <string name="home_item_hijri">Дата по хиджре</string>
     <string name="home_item_next">Следующий намаз</string>
     <string name="home_item_prayers">Время намаза сегодня</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">Смените цвет приложения в Настройках.</string>
     <string name="badges_items_saniye_name">Охотник за секундами</string>
     <string name="badges_items_saniye_how">Нажмите на часы, чтобы включить или выключить секунды.</string>
-    <string name="badges_items_ilk_model_name">Новое лицо</string>
-    <string name="badges_items_ilk_model_how">Переключитесь на другой стиль часов.</string>
     <string name="badges_items_tam_ekran_name">Большой экран</string>
     <string name="badges_items_tam_ekran_how">Откройте часы во весь экран.</string>
     <string name="badges_items_duzenle_name">Мой экран</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">Завершите полный рабочий отрезок помидора.</string>
     <string name="badges_items_seri_3_name">Три дня подряд</string>
     <string name="badges_items_seri_3_how">Открывайте приложение три дня подряд.</string>
-    <string name="badges_items_model_10_name">Коллекционер</string>
-    <string name="badges_items_model_10_how">Посмотрите 10 разных стилей часов.</string>
     <string name="badges_items_seri_7_name">Неделя</string>
     <string name="badges_items_seri_7_how">Открывайте приложение семь дней подряд.</string>
-    <string name="badges_items_model_hepsi_name">Мастер часов</string>
-    <string name="badges_items_model_hepsi_how">Посмотрите все стили часов.</string>
     <string name="settings_notifications">Уведомления</string>
     <string name="notify_all_note">Уведомления всех функций, кроме ежечасного, включены по умолчанию; здесь можно выключить ненужные или включить ежечасное. Уведомления готовятся на телефоне; только сводка погоды обращается к погодному сервису.</string>
     <string name="notify_all_limit">iPhone может заранее запланировать не более 64 уведомлений; список обновляется в фоне и при каждом открытии приложения.</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">Непроизносимая буква</string>
     <string name="quran_tjCredit">Разметка таджвида: quran-tajweed (C. Fair), CC BY 4.0; в цветном режиме показан османский шрифт Tanzil.</string>
     <string name="quran_words">Слова (EN)</string>
+    <string name="clock_type">Тип часов</string>
+    <string name="clock_type_analog">Стрелочные</string>
+    <string name="clock_type_digital">Цифровые</string>
+    <string name="clock_type_flip">Перекидные</string>
+    <string name="home_item_month">Календарь на месяц</string>
     <string name="app_name">Время и дата</string>
 </resources>

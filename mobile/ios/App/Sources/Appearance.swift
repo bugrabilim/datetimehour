@@ -211,21 +211,49 @@ struct AppearanceView: View {
     @AppStorage("secSmall") private var secSmall = false
     @AppStorage(TickSound.key) private var tickSound = false
     @AppStorage("fs.banner") private var banner = false
-    @AppStorage(DualZone.key) private var dualCity = ""
     @AppStorage(WeatherScene.clockKey) private var weatherClock = false
+    // Saat tipi ve iki anahtar (28 Aralık 2026, soru 19)
+    @AppStorage("clockModel") private var modelID = ClockModel.classic.rawValue
+    @AppStorage("secA") private var secA = true
+    @AppStorage("secD") private var secD = true
+    @AppStorage("h12") private var h12 = false
 
     private var background: FullscreenBackground { FullscreenBackground(rawValue: bgRaw) ?? (photoVersion > 0 ? .photo : .plain) }
 
     var body: some View {
         Form {
-            // Kadran koleksiyonu (2. analiz #1)
+            // Saat tipi (28 Aralık 2026, patronun kararı, soru 19): 21 model yerine üç tip ve iki anahtar
+            Section(L("clock.type")) {
+                let style = ClockModel.style(of: ClockModel(rawValue: modelID) ?? .classic)
+                TimelineView(.periodic(from: .now, by: 1)) { context in
+                    ClockModelView(model: style, now: context.date, place: PlaceModel.shared.place)
+                        .frame(height: 200)
+                        .allowsHitTesting(false)
+                }
+                Picker(L("clock.type"), selection: Binding(get: { style.rawValue }, set: { modelID = $0 })) {
+                    ForEach(ClockModel.styles) { m in Text(m.styleName).tag(m.rawValue) }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                Toggle(L("look.seconds"), isOn: Binding(get: { style == .classic ? secA : secD },
+                                                        set: { secA = $0; secD = $0 }))
+                Picker(L("client.formatLabel"), selection: $h12) {
+                    Text(L("client.format24")).tag(false)
+                    Text(L("client.format12")).tag(true)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+            }
+            // Kadran koleksiyonu (2. analiz #1); yalnız analog saatte
             Section {
+                if ClockModel.style(of: ClockModel(rawValue: modelID) ?? .classic) == .classic {
                 NavigationLink { DialGalleryView() } label: {
                     LabeledContent {
                         Text(DialFace.current.title)
                     } label: {
                         Label(L("dial.title"), systemImage: "clock")
                     }
+                }
                 }
                 // Widget galerisi (2. analiz #166)
                 NavigationLink { WidgetGalleryView() } label: {
@@ -287,15 +315,6 @@ struct AppearanceView: View {
                 Text(L("look.seconds"))
             } footer: {
                 Text(L("look.secondsNote"))
-            }
-            Section {
-                Picker(L("dual.city"), selection: Binding(get: { DualZone.city(dualCity)?.key ?? "" }, set: { dualCity = $0 })) {
-                    ForEach(City.all) { c in Text(c.displayName).tag(c.key) }
-                }
-            } header: {
-                Text(L("dual.model"))
-            } footer: {
-                Text(L("dual.note"))
             }
             AppIconSection()
             Section {

@@ -6,7 +6,7 @@ PRONTO DESDE O INÍCIO
 • Todo o resto fica em Tudo, com busca
 
 RELÓGIO E WIDGETS
-• 21 estilos de relógio e 25 mostradores analógicos; tela cheia e modo noturno vermelho suave
+• 3 estilos de relógio e 25 mostradores analógicos; tela cheia e modo noturno vermelho suave
 • Mostre o clima, a data ou relógios mundiais abaixo do relógio
 • Widgets de relógio, relógios mundiais, clima, contagens regressivas e fase da Lua
 • No Apple Watch, hora, clima, próximo alarme e contagens regressivas sem abrir o app

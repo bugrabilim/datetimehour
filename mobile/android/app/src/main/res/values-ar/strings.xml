@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">اختر ما يظهر أسفل الساعة، واسحب المقبض على اليمين لتغيير الترتيب.</string>
     <string name="home_edit">تعديل</string>
     <string name="home_item_date">التاريخ</string>
-    <string name="home_item_week">الأسبوع ويوم السنة</string>
+    <string name="home_item_week">طقس الأسبوع</string>
     <string name="home_item_hijri">التاريخ الهجري</string>
     <string name="home_item_next">الصلاة التالية</string>
     <string name="home_item_prayers">مواقيت اليوم</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">غيّر لون التطبيق من الإعدادات.</string>
     <string name="badges_items_saniye_name">صائد الثواني</string>
     <string name="badges_items_saniye_how">المس الساعة لإظهار الثواني أو إخفائها.</string>
-    <string name="badges_items_ilk_model_name">وجه جديد</string>
-    <string name="badges_items_ilk_model_how">انتقل إلى نمط ساعة آخر على منصة الساعة.</string>
     <string name="badges_items_tam_ekran_name">الشاشة الكبيرة</string>
     <string name="badges_items_tam_ekran_how">افتح الساعة بملء الشاشة.</string>
     <string name="badges_items_duzenle_name">شاشتي</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">أكمل فترة عمل بومودورو كاملة.</string>
     <string name="badges_items_seri_3_name">ثلاثة أيام متتالية</string>
     <string name="badges_items_seri_3_how">افتح التطبيق ثلاثة أيام متتالية.</string>
-    <string name="badges_items_model_10_name">جامع الساعات</string>
-    <string name="badges_items_model_10_how">شاهد 10 أنماط ساعة مختلفة.</string>
     <string name="badges_items_seri_7_name">أسبوع كامل</string>
     <string name="badges_items_seri_7_how">افتح التطبيق سبعة أيام متتالية.</string>
-    <string name="badges_items_model_hepsi_name">سيّد الساعات</string>
-    <string name="badges_items_model_hepsi_how">شاهد كل الأنماط على منصة الساعة.</string>
     <string name="settings_notifications">الإشعارات</string>
     <string name="notify_all_note">إشعارات كل ميزة مفعّلة افتراضيًا ما عدا إشعار بداية كل ساعة؛ يمكنك هنا إيقاف ما لا تريده أو تفعيل إشعار كل ساعة. تُجهَّز الإشعارات على هاتفك، ولا يُستعلم إلا عن ملخص الطقس من خدمة الطقس.</string>
     <string name="notify_all_limit">يمكن لجهاز iPhone جدولة 64 إشعارًا كحد أقصى مسبقًا، وتُحدَّث القائمة في الخلفية وعند كل فتح للتطبيق.</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">حرف لا يُلفظ</string>
     <string name="quran_tjCredit">علامات التجويد: quran-tajweed (C. Fair)، CC BY 4.0؛ ويُعرض في العرض الملوَّن الرسم العثماني من Tanzil.</string>
     <string name="quran_words">الكلمات (EN)</string>
+    <string name="clock_type">نوع الساعة</string>
+    <string name="clock_type_analog">تناظرية</string>
+    <string name="clock_type_digital">رقمية</string>
+    <string name="clock_type_flip">قلّابة</string>
+    <string name="home_item_month">التقويم الشهري</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

@@ -6,7 +6,7 @@ Hazır gelir, siz eklersiniz
 • Her şey Tümü'nde, aramayla
 
 Saat ve wıdget'lar
-• 21 saat modeli ve 25 analog kadran; tam ekran ve kısık kırmızı gece modu
+• 3 saat tipi ve 25 analog kadran; tam ekran ve kısık kırmızı gece modu
 • Saatin altına sıradaki vakit, hava, tarih ya da dünya saatlerini ekleyin
 • Saat, dünya saatleri, hava, geri sayım ve Ay evresi widget'ları
 • Wear OS'ta kutucuk ve komplikasyonlarla saat, hava, sıradaki vakit, alarm ve geri sayım

@@ -6,7 +6,7 @@ Prête dès le départ
 • Tout le reste est dans Tout, avec la recherche
 
 Horloge et widgets
-• 21 styles d'horloge et 25 cadrans analogiques ; plein écran et mode nuit rouge tamisé
+• 3 styles d'horloge et 25 cadrans analogiques ; plein écran et mode nuit rouge tamisé
 • Affichez la météo, la date ou les horloges du monde sous l'horloge
 • Widgets d'horloge, horloges du monde, météo, comptes à rebours et phase de la Lune
 • Sur Wear OS, l'heure, la météo, le prochain réveil et les comptes à rebours en tuiles et complications

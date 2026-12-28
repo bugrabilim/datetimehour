@@ -60,7 +60,7 @@ class PlayStoreScreensTest {
     private fun tab(out: String, q: String, t: Tab, bar: List<Tab>?, items: String = HomeItem.DEFAULT_RAW) {
         prep(q)
         if (bar != null) Features.saveBar(bar)
-        Prefs.saveClockModel(ClockModel.STACK.ordinal)
+        Prefs.saveClockModel(ClockModel.CLASSIC.ordinal)
         HomeItems.raw = items
         captureRoboImage("$out.png") { AppTheme { Root(t.ordinal) } }
         HomeItems.raw = HomeItem.DEFAULT_RAW

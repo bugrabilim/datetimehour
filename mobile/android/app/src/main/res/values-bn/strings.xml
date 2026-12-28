@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">ঘড়ির নিচে কী দেখাবে বেছে নিন; ক্রম বদলাতে ডানের হাতল টেনে নিন।</string>
     <string name="home_edit">সম্পাদনা</string>
     <string name="home_item_date">তারিখ</string>
-    <string name="home_item_week">সপ্তাহ ও বছরের দিন</string>
+    <string name="home_item_week">সাপ্তাহিক আবহাওয়া</string>
     <string name="home_item_hijri">হিজরি তারিখ</string>
     <string name="home_item_next">পরের নামাজের সময়</string>
     <string name="home_item_prayers">আজকের নামাজের সময়</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">সেটিংসে অ্যাপের রং বদলান।</string>
     <string name="badges_items_saniye_name">সেকেন্ড শিকারি</string>
     <string name="badges_items_saniye_how">সেকেন্ড চালু বা বন্ধ করতে ঘড়িতে চাপুন।</string>
-    <string name="badges_items_ilk_model_name">নতুন চেহারা</string>
-    <string name="badges_items_ilk_model_how">ঘড়ির মঞ্চে অন্য একটি ঘড়ির ধরনে যান।</string>
     <string name="badges_items_tam_ekran_name">বড় পর্দা</string>
     <string name="badges_items_tam_ekran_how">ঘড়িটি পূর্ণ পর্দায় খুলুন।</string>
     <string name="badges_items_duzenle_name">আমার পর্দা</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">একটি পূর্ণ পোমোডোরো কাজের সেশন শেষ করুন।</string>
     <string name="badges_items_seri_3_name">টানা তিন দিন</string>
     <string name="badges_items_seri_3_how">টানা তিন দিন অ্যাপ খুলুন।</string>
-    <string name="badges_items_model_10_name">সংগ্রাহক</string>
-    <string name="badges_items_model_10_how">10টি আলাদা ঘড়ির ধরন দেখুন।</string>
     <string name="badges_items_seri_7_name">এক সপ্তাহ</string>
     <string name="badges_items_seri_7_how">টানা সাত দিন অ্যাপ খুলুন।</string>
-    <string name="badges_items_model_hepsi_name">ঘড়ির ওস্তাদ</string>
-    <string name="badges_items_model_hepsi_how">ঘড়ির মঞ্চের প্রতিটি ধরন দেখুন।</string>
     <string name="settings_notifications">নোটিফিকেশন</string>
     <string name="notify_all_note">ঘণ্টায় ঘণ্টায় ছাড়া প্রতিটি বৈশিষ্ট্যের নোটিফিকেশন শুরুতে চালু থাকে; যেগুলো চান না সেগুলো বন্ধ করুন, বা ঘণ্টায় ঘণ্টায়টি চালু করুন এখান থেকে। নোটিফিকেশন আপনার ফোনেই তৈরি হয়; শুধু আবহাওয়ার সারাংশ আবহাওয়া সেবার কাছে জানতে চায়।</string>
     <string name="notify_all_limit">iPhone আগে থেকে সর্বোচ্চ 64টি নোটিফিকেশন নির্ধারণ করতে পারে; তালিকাটি পটভূমিতে এবং প্রতিবার অ্যাপ খুললে নতুন হয়।</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">অনুচ্চারিত হরফ</string>
     <string name="quran_tjCredit">তাজবিদ চিহ্ন: quran-tajweed (C. Fair), CC BY 4.0; রঙিন দৃশ্যে Tanzil-এর উসমানি লিপি দেখানো হয়।</string>
     <string name="quran_words">শব্দ (EN)</string>
+    <string name="clock_type">ঘড়ির ধরন</string>
+    <string name="clock_type_analog">অ্যানালগ</string>
+    <string name="clock_type_digital">ডিজিটাল</string>
+    <string name="clock_type_flip">ফ্লিপ</string>
+    <string name="home_item_month">মাসিক ক্যালেন্ডার</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

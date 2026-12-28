@@ -34,7 +34,9 @@ struct ClockTab: View {
                 // Saat ekranında yalnız saat varsa (30 Ekim kararı) saat ve denetim satırı dikeyde ortalanır, saat genişliğe
                 // büyür (2. analiz #94)
                 let onlyClock = items.isEmpty && personalText.isEmpty
-                let stage = onlyClock ? max(280, min(viewport - 150, min(geo.size.width, 640) * 0.95)) : Self.stageHeight(viewport)
+                // Dijital ve çevirmeli saat yatay olduğu için altında eklenti varken daha az yer kaplar (28 Aralık 2026)
+                let stage = onlyClock ? max(280, min(viewport - 150, min(geo.size.width, 640) * 0.95))
+                    : ClockModel.current == .classic ? Self.stageHeight(viewport) : max(170, Self.stageHeight(viewport) * 0.55)
                 VStack(spacing: 0) {
                 ScrollView {
                     VStack(spacing: 16) {
@@ -147,42 +149,24 @@ extension ClockTab {
     }
 }
 
-/// Saat sahnesi: modeller parmakla yatay kaydırılır (altında ad ve ok yok; 4 Kasım 2026, sahibin isteği).
-/// Yükseklik sabit: model değişince alttaki alanlar oynamaz. Saate dokununca saniye açılır/kapanır
-/// (dijitalde varsayılan açık, analogda kapalı).
+/// Saat sahnesi: seçili saat tipi (28 Aralık 2026, soru 19: Analog, Dijital, Çevirmeli; kaydırma yok, tip Ayarlar ›
+/// Saat görünümü'nde). Saate dokununca saniye açılır/kapanır.
 struct ClockStage: View {
     let now: Date
     let place: AppPlace
     var height: CGFloat = 380
     @AppStorage("clockModel") private var modelID = ClockModel.classic.rawValue
 
-    private var model: ClockModel { ClockModel(rawValue: modelID) ?? .classic }
-
     var body: some View {
-        VStack(spacing: 8) {
-            TabView(selection: $modelID) {
-                ForEach(ClockModel.allCases) { m in
-                    ClockModelView(model: m, now: now, place: place)
-                        .padding(.horizontal, 2)
-                        .tag(m.rawValue)
-                }
-            }
-            .tabViewStyle(.page(indexDisplayMode: .never))
+        let style = ClockModel.style(of: ClockModel(rawValue: modelID) ?? .classic)
+        ClockModelView(model: style, now: now, place: place)
+            .padding(.horizontal, 2)
             .frame(height: height)
-            // Model adı ve oklar yok (4 Kasım 2026, sahibin isteği): model parmakla sağa sola kaydırılarak değişir
-            // (VoiceOver'da üç parmakla kaydırma)
-        }
-        .onChange(of: modelID, initial: true) { old, new in
-            // Rozetler: görülen modeller (açılıştaki dahil) ve ilk model değişimi
-            if let i = ClockModel.allCases.firstIndex(where: { $0.rawValue == new }) {
-                BadgeStore.shared.sawModel(i, of: ClockModel.allCases.count)
-            }
-            if old != new { BadgeStore.shared.hit(.ilkModel) }
-        }
+            .accessibilityLabel(style.styleName)
     }
 }
 
-/// Tam ekran saat: 20 model yatay kaydırılır, altında saat ekranındaki alanlar (Ayarlar › Saat ekranı);
+/// Tam ekran saat: seçili saat tipi (sola kaydırınca kronometre), altında saat ekranındaki alanlar (Ayarlar › Saat ekranı);
 /// ekran kapanmaz, çift dokununca ya da düğmeyle çıkılır. Bir alana dokununca tam ekran kapanır, sayfası açılır.
 struct FullscreenClock: View {
     /// Yan çevirince açıldıysa telefon dik tutulunca kapanır
@@ -210,7 +194,7 @@ struct FullscreenClock: View {
     @AppStorage("fs.banner") private var banner = false
     /// Gösterilen sayfa: saat modeli ya da iki yandaki araç sayfası (2. analiz #26: ilk saatten geriye pomodoro,
     /// son saatten sonra kronometre). Saat modeline geçilince seçim kaydedilir.
-    @State private var page = ClockModel.fullscreenStart.rawValue
+    @State private var page = "clock"
     /// Düğmeler dokununca belirir, 4 sn sonra kaybolur (sitedeki tam ekran gibi; 2. analiz #204)
     @State private var controlsShown = true
     @State private var hideTask: Task<Void, Never>?
@@ -259,12 +243,10 @@ struct FullscreenClock: View {
                         let duoOn = duo != "off" && geo.size.width > geo.size.height && !showBanner
                         HStack(spacing: 16) {
                             TabView(selection: $page) {
-                                ForEach(ClockModel.allCases) { m in
-                                    ClockModelView(model: m, now: now, place: place)
-                                        .scaleEffect(scale)
-                                        .padding(.horizontal, 8)
-                                        .tag(m.rawValue)
-                                }
+                                ClockModelView(model: ClockModel.current, now: now, place: place)
+                                    .scaleEffect(scale)
+                                    .padding(.horizontal, 8)
+                                    .tag("clock")
                                 FullscreenToolPage(tool: .stopwatch).tag(FullscreenTool.stopwatch.rawValue)
                             }
                             .tabViewStyle(.page(indexDisplayMode: .never))
@@ -404,14 +386,6 @@ struct FullscreenClock: View {
             if v == .regular, closeOnPortrait { dismiss() }
         }
         .overlay(alignment: .top) { BadgeToast() }
-        .onChange(of: page) { old, new in
-            guard ClockModel(rawValue: new) != nil else { return }
-            UserDefaults.standard.set(new, forKey: ClockModel.fullscreenKey)
-            if let i = ClockModel.allCases.firstIndex(where: { $0.rawValue == new }) {
-                BadgeStore.shared.sawModel(i, of: ClockModel.allCases.count)
-            }
-            if ClockModel(rawValue: old) != nil { BadgeStore.shared.hit(.ilkModel) }
-        }
         .statusBarHidden()
         .persistentSystemOverlays(.hidden)
         .onAppear {
@@ -499,7 +473,7 @@ enum ClockMore {
                 r.tab = .tools
             }
         } + [MoreTile(icon: "palette", title: L("look.title")) { Router.shared.sheet = .appearance },
-         MoreTile(icon: "dial", title: L("dial.title")) { Router.shared.sheet = .dials },
+        ] + (ClockModel.current == .classic ? [MoreTile(icon: "dial", title: L("dial.title")) { Router.shared.sheet = .dials }] : []) + [
          MoreTile(icon: "homeitems", title: L("home.edit")) { Router.shared.sheet = .homeItems },
          MoreTile(icon: "widgets", title: L("widgets.gallery")) { Router.shared.sheet = .widgets }]
     }

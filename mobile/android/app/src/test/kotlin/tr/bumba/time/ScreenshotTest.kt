@@ -243,12 +243,11 @@ class ScreenshotTest {
         shot("tr-saat-canli-hava", Tab.CLOCK)
         Prefs.store.edit().remove(WeatherScene.CLOCK_KEY).commit()
     }
-    @Test fun clockClassic() = shot("tr-saat-analog", Tab.CLOCK, model = 1)
-    @Test fun clockHorizontal() = shot("tr-saat-yatay", Tab.CLOCK, model = 14, weather = true, dark = true)
-    @Test fun clockWxCard() = shot("tr-saat-hava-kart", Tab.CLOCK, model = 5, weather = true)
+    // Üç saat tipi (28 Aralık 2026, soru 19)
+    @Test fun clockDigital() = shot("tr-saat-dijital", Tab.CLOCK, model = ClockModel.DIGITAL.ordinal)
     @Test fun clockFlip() = shot("tr-saat-cevirmeli", Tab.CLOCK, model = ClockModel.FLIP.ordinal, dark = true)
-    @Test fun clockAllItems() = shot("tr-saat-alanlar", Tab.CLOCK, model = 18, weather = true,
-        items = "date,week,hijri,next,prayers,upcoming,world,weather,sun,-globe")
+    @Test fun clockAllItems() = shot("tr-saat-alanlar", Tab.CLOCK, model = ClockModel.DIGITAL.ordinal, weather = true,
+        items = "date,next,week-wx,month,prayers,upcoming,world,weather")
     @Test fun clockArabic() = shot("ar-saat", Tab.CLOCK, "ar", weather = true)
     // Yan çevrilmiş: saat sekmesi tam ekran açılır; diğer sekmelerde alt bar ve sistem çubukları gizli
     @Test fun landscapeClock() = shot("tr-yatay-saat", Tab.CLOCK, "tr-land")
@@ -270,7 +269,6 @@ class ScreenshotTest {
         try { capture("tr-yatay-duo", "tr-land") { FullscreenClock {} } } finally { FsDuo.save("off") }
     }
     // 2. analiz #12, #21, #22: ikili saat dilimi, küçük saniye, tabela
-    @Test fun clockDual() = shot("tr-saat-ikili", Tab.CLOCK, model = ClockModel.DUAL.ordinal)
     @Test fun clockSmallSeconds() {
         ClockLook.saveSecSmall(true)
         try { shot("tr-saat-kucuk-saniye", Tab.CLOCK, model = ClockModel.DIGITAL.ordinal) } finally { ClockLook.saveSecSmall(false) }

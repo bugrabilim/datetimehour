@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">选择时钟下方显示的内容；拖动右侧手柄调整顺序。</string>
     <string name="home_edit">编辑</string>
     <string name="home_item_date">日期</string>
-    <string name="home_item_week">周数和年内天数</string>
+    <string name="home_item_week">一周天气</string>
     <string name="home_item_hijri">伊斯兰历日期</string>
     <string name="home_item_next">下一次礼拜时间</string>
     <string name="home_item_prayers">今天的礼拜时间</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">在设置中更改应用颜色。</string>
     <string name="badges_items_saniye_name">秒针猎人</string>
     <string name="badges_items_saniye_how">轻点时钟以显示或隐藏秒数。</string>
-    <string name="badges_items_ilk_model_name">新面孔</string>
-    <string name="badges_items_ilk_model_how">在时钟舞台上切换到另一种样式。</string>
     <string name="badges_items_tam_ekran_name">大屏幕</string>
     <string name="badges_items_tam_ekran_how">全屏打开时钟。</string>
     <string name="badges_items_duzenle_name">我的屏幕</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">完成一个完整的番茄工作时段。</string>
     <string name="badges_items_seri_3_name">连续三天</string>
     <string name="badges_items_seri_3_how">连续三天打开应用。</string>
-    <string name="badges_items_model_10_name">收藏家</string>
-    <string name="badges_items_model_10_how">看过10种不同的时钟样式。</string>
     <string name="badges_items_seri_7_name">一周</string>
     <string name="badges_items_seri_7_how">连续七天打开应用。</string>
-    <string name="badges_items_model_hepsi_name">时钟大师</string>
-    <string name="badges_items_model_hepsi_how">看遍时钟舞台上的所有样式。</string>
     <string name="settings_notifications">通知</string>
     <string name="notify_all_note">除整点报时外，所有功能的通知默认开启；您可以在这里关闭不需要的，或打开整点通知。通知在手机上生成，只有天气摘要会查询天气服务。</string>
     <string name="notify_all_limit">iPhone最多只能提前安排64条通知；列表会在后台以及每次打开应用时更新。</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">不发音字母</string>
     <string name="quran_tjCredit">泰吉威德标记：quran-tajweed（C. Fair），CC BY 4.0；彩色视图显示Tanzil的奥斯曼体经文。</string>
     <string name="quran_words">逐词 (EN)</string>
+    <string name="clock_type">时钟类型</string>
+    <string name="clock_type_analog">指针</string>
+    <string name="clock_type_digital">数字</string>
+    <string name="clock_type_flip">翻页</string>
+    <string name="home_item_month">月历</string>
     <string name="app_name">时间与日期</string>
 </resources>

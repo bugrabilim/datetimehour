@@ -62,8 +62,8 @@ one() { # sayfa dil-sürümü saat-dilimi önek sıra ad
   local f="$page/$loc" name="${pre}$(printf %02d "$n")-$key"
   case "$key" in
     gece) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -openScreen night -nightMode on ;;
-    saat) if [ "$v" = m ]; then shoot $lang $region "$f" "$name" 6 "$tz" - -clockModel stack -homeItems "$ITEMS"
-          else shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -clockModel stack -homeItems "$ITEMS_N"; fi ;;
+    saat) if [ "$v" = m ]; then shoot $lang $region "$f" "$name" 6 "$tz" - -clockModel classic -homeItems "$ITEMS"
+          else shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -clockModel classic -homeItems "$ITEMS_N"; fi ;;
     kadranlar) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -openScreen dials ;;
     uyku) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -openScreen sleep -sleep.on "<true/>" ;;
     widgetlar) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -openScreen widgets ;;

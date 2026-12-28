@@ -101,7 +101,7 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
     val now = rememberNow()
     val place = AppPlace.current()
     val items = HomeItems.layout.visible
-    val pager = rememberClockPager()
+    val style = ClockModel.style
     // Saniye tık sesi (2. analiz #10; Ayarlar › Saat görünümü)
     val ctx = LocalContext.current
     LaunchedEffect(now.epochSecond) { TickSound.tick(ctx, now.epochSecond) }
@@ -122,7 +122,9 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
         // (2. analiz #94)
         val onlyClock = items.isEmpty() && FsLook.text.isEmpty()
         val stage = if (onlyClock) min((viewport - 150.dp).value, (minOf(maxWidth, 640.dp) * 0.95f).value).dp.coerceAtLeast(280.dp)
-            else stageHeight(viewport)
+            else if (style == ClockModel.CLASSIC) stageHeight(viewport)
+            // Dijital ve çevirmeli saat yatay olduğu için altında eklenti varken daha az yer kaplar
+            else (stageHeight(viewport) * 0.55f).coerceAtLeast(170.dp)
         Column(Modifier.fillMaxSize()) {
         Column(
             Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
@@ -135,12 +137,8 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = if (onlyClock) Arrangement.spacedBy(16.dp, Alignment.CenterVertically) else Arrangement.spacedBy(16.dp),
             ) {
-                // Model adı ve oklar yok (4 Kasım 2026, sahibin isteği): model parmakla sağa sola kaydırılarak değişir;
-                // ekran okuyucu için sayfanın durumu model adı ve sırasıdır
-                val modelState = ClockModel.at(pager.currentPage).title + " · ${pager.currentPage + 1}/${ClockModel.count}"
-                HorizontalPager(pager, Modifier.fillMaxWidth().height(stage).semantics { stateDescription = modelState }) { page ->
-                    ClockModelPage(page, now, place, Modifier.padding(horizontal = 2.dp))
-                }
+                // Tek saat (28 Aralık 2026, soru 19): tip Ayarlar › Saat görünümü'nde (Analog, Dijital, Çevirmeli); kaydırma yok
+                ClockModelView(style, now, place, Modifier.fillMaxWidth().height(stage).padding(horizontal = 2.dp))
                 // Saatin altındaki kişisel metin (rakip analizi #25)
                 if (FsLook.text.isNotEmpty()) Text(FsLook.text, color = Theme.c.text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center)
@@ -163,35 +161,9 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
     }
 }
 
-/** Seçili modelle eşlenen sayfa durumu (Prefs.clockModel; eski 3 modelli kayıtlar 19 içine sıkıştırılır) */
+/** Tam ekran: seçili saat tipi + sonda kronometre sayfası */
 @Composable
-private fun rememberClockPager(): PagerState {
-    val pager = rememberPagerState(initialPage = Prefs.clockModel.coerceIn(0, ClockModel.count - 1)) { ClockModel.count }
-    val first = remember { booleanArrayOf(true) }
-    LaunchedEffect(pager.currentPage) {
-        Prefs.saveClockModel(pager.currentPage)
-        // Rozetler: görülen modeller (açılıştaki dahil) ve ilk model değişimi
-        BadgeStore.sawModel(pager.currentPage, ClockModel.count)
-        if (first[0]) first[0] = false else BadgeStore.hit(Badge.ILK_MODEL)
-    }
-    return pager
-}
-
-/** Tam ekran: saat modelleri + sonda kronometre sayfası; saat sayfasına geçilince model kaydedilir */
-@Composable
-private fun rememberFullscreenPager(): PagerState {
-    val start = remember { ClockModel.fullscreenStart() }
-    val pager = rememberPagerState(initialPage = start) { ClockModel.count + 1 }
-    LaunchedEffect(pager.currentPage) {
-        val m = pager.currentPage
-        if (m in 0 until ClockModel.count) {
-            if (m != start) BadgeStore.hit(Badge.ILK_MODEL)
-            if (m != start || Prefs.store.contains(ClockModel.FULLSCREEN_KEY)) ClockModel.saveFullscreen(m)
-            BadgeStore.sawModel(m, ClockModel.count)
-        }
-    }
-    return pager
-}
+private fun rememberFullscreenPager(): PagerState = rememberPagerState(initialPage = 0) { 2 }
 
 @Composable
 private fun rememberGlobeHeight() = remember { mutableStateOf(260.dp) }
@@ -269,7 +241,7 @@ fun AnalogClock(
 }
 
 /**
- * Tam ekran saat: 20 model yatay kaydırılır, altında saat ekranındaki alanlar (Düzenle ile seçilenler); ekran kapanmaz,
+ * Tam ekran saat: seçili saat tipi (sola kaydırınca kronometre), altında saat ekranındaki alanlar (Düzenle ile seçilenler); ekran kapanmaz,
  * çift dokununca ya da düğmeyle çıkılır. Bir alana dokununca tam ekran kapanır, sayfası açılır.
  */
 @Composable
@@ -392,8 +364,8 @@ fun FullscreenClock(controls: Boolean = true, onExit: () -> Unit) {
                 val pagerView: @Composable (Modifier) -> Unit = { m ->
                     HorizontalPager(pager, m.height(stage)) { page ->
                         when (page) {
-                            ClockModel.count -> FullscreenToolPage(FullscreenTool.STOPWATCH)
-                            else -> ClockModelPage(page, now, place, Modifier.padding(horizontal = 8.dp).graphicsLayer(scaleX = FsLook.scale, scaleY = FsLook.scale))
+                            1 -> FullscreenToolPage(FullscreenTool.STOPWATCH)
+                            else -> ClockModelView(ClockModel.style, now, place, Modifier.fillMaxSize().padding(horizontal = 8.dp).graphicsLayer(scaleX = FsLook.scale, scaleY = FsLook.scale))
                         }
                     }
                 }
@@ -507,7 +479,8 @@ fun clockMoreTiles(onSettings: (String) -> Unit): List<Triple<String, String, ()
     Triple("bed", L("sleep.title"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "sleep" }),
     Triple("knight", L("chess.h1"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "chess" }),
     Triple("palette", L("look.title"), { onSettings("appearance") }),
-    Triple("dial", L("dial.title"), { onSettings("dials") }),
+    // Kadranlar yalnız analog saatte (28 Aralık 2026, soru 19)
+) + (if (ClockModel.style == ClockModel.CLASSIC) listOf(Triple("dial", L("dial.title"), { onSettings("dials") })) else emptyList()) + listOf(
     Triple("homeitems", L("home.edit"), { onSettings("homeItems") }),
     Triple("widgets", L("widgets.gallery"), { onSettings("widgets") }),
 )

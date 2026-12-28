@@ -79,8 +79,8 @@ shots() { # cihaz önek (""|"ipad-") dil bölge klasör vitrin ülke
   for key in $keys; do
     local f="${pre}0$i-$key"
     case $key in
-      saat) if [ "$4" = m ]; then BAR="$BASE" shoot "$1" "$2" "$3" "$f" 6 -clockModel stack -homeItems "$ITEMS"
-            else BAR="$BASE" shoot "$1" "$2" "$3" "$f" 6 -clockModel stack -homeItems "$ITEMS_N"; fi ;;
+      saat) if [ "$4" = m ]; then BAR="$BASE" shoot "$1" "$2" "$3" "$f" 6 -clockModel classic -homeItems "$ITEMS"
+            else BAR="$BASE" shoot "$1" "$2" "$3" "$f" 6 -clockModel classic -homeItems "$ITEMS_N"; fi ;;
       vakitler) BAR="$BAR_PRAYER" shoot "$1" "$2" "$3" "$f" 6 -startTab 5 ;;
       takvim) if [ "$4" = m ]; then takvim "$1" "$2" "$3" "$f" m; else takvim "$1" "$2" "$3" "$f" "$5"; fi ;;
       hava) BAR="$BASE" shoot "$1" "$2" "$3" "$f" 10 -startTab 1 ;;

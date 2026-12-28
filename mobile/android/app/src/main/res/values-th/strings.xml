@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">เลือกสิ่งที่จะแสดงใต้นาฬิกา ลากที่จับทางขวาเพื่อจัดลำดับ</string>
     <string name="home_edit">แก้ไข</string>
     <string name="home_item_date">วันที่</string>
-    <string name="home_item_week">สัปดาห์และวันของปี</string>
+    <string name="home_item_week">อากาศรายสัปดาห์</string>
     <string name="home_item_hijri">วันที่ฮิจเราะห์</string>
     <string name="home_item_next">เวลาละหมาดถัดไป</string>
     <string name="home_item_prayers">เวลาละหมาดวันนี้</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">เปลี่ยนสีของแอปในการตั้งค่า</string>
     <string name="badges_items_saniye_name">นักล่าวินาที</string>
     <string name="badges_items_saniye_how">แตะนาฬิกาเพื่อเปิดหรือปิดวินาที</string>
-    <string name="badges_items_ilk_model_name">หน้าใหม่</string>
-    <string name="badges_items_ilk_model_how">เปลี่ยนไปใช้รูปแบบนาฬิกาอื่นบนเวทีนาฬิกา</string>
     <string name="badges_items_tam_ekran_name">จอใหญ่</string>
     <string name="badges_items_tam_ekran_how">เปิดนาฬิกาแบบเต็มจอ</string>
     <string name="badges_items_duzenle_name">หน้าจอของฉัน</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">ทำงานโพโมโดโรครบหนึ่งช่วง</string>
     <string name="badges_items_seri_3_name">สามวันติด</string>
     <string name="badges_items_seri_3_how">เปิดแอปสามวันติดกัน</string>
-    <string name="badges_items_model_10_name">นักสะสม</string>
-    <string name="badges_items_model_10_how">ดูรูปแบบนาฬิกา 10 แบบที่ต่างกัน</string>
     <string name="badges_items_seri_7_name">หนึ่งสัปดาห์</string>
     <string name="badges_items_seri_7_how">เปิดแอปเจ็ดวันติดกัน</string>
-    <string name="badges_items_model_hepsi_name">ปรมาจารย์นาฬิกา</string>
-    <string name="badges_items_model_hepsi_how">ดูทุกรูปแบบบนเวทีนาฬิกา</string>
     <string name="settings_notifications">การแจ้งเตือน</string>
     <string name="notify_all_note">การแจ้งเตือนของทุกฟีเจอร์เปิดไว้เป็นค่าเริ่มต้น ยกเว้นการแจ้งเตือนทุกต้นชั่วโมง คุณปิดรายการที่ไม่ต้องการหรือเปิดการแจ้งเตือนทุกต้นชั่วโมงได้ที่นี่ การแจ้งเตือนจัดเตรียมบนโทรศัพท์ มีเพียงสรุปสภาพอากาศที่ต้องดึงข้อมูลจากบริการสภาพอากาศ</string>
     <string name="notify_all_limit">iPhone ตั้งการแจ้งเตือนล่วงหน้าได้สูงสุด 64 รายการ รายการจะรีเฟรชในเบื้องหลังและทุกครั้งที่เปิดแอป</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">อักษรที่ไม่ออกเสียง</string>
     <string name="quran_tjCredit">เครื่องหมายตัจญ์วีด: quran-tajweed (C. Fair), CC BY 4.0 มุมมองแบบสีแสดงอักษรอุษมานีของ Tanzil</string>
     <string name="quran_words">รายคำ (EN)</string>
+    <string name="clock_type">ประเภทนาฬิกา</string>
+    <string name="clock_type_analog">อนาล็อก</string>
+    <string name="clock_type_digital">ดิจิทัล</string>
+    <string name="clock_type_flip">พลิก</string>
+    <string name="home_item_month">ปฏิทินรายเดือน</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

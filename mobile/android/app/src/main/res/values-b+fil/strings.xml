@@ -2097,7 +2097,7 @@
     <string name="home_customizeNote">Piliin ang lalabas sa ilalim ng orasan; hilahin ang hawakan sa kanan para baguhin ang pagkakasunod-sunod.</string>
     <string name="home_edit">I-edit</string>
     <string name="home_item_date">Petsa</string>
-    <string name="home_item_week">Linggo at araw ng taon</string>
+    <string name="home_item_week">Lagay ng panahon sa linggo</string>
     <string name="home_item_hijri">Petsang Hijri</string>
     <string name="home_item_next">Susunod na oras ng dasal</string>
     <string name="home_item_prayers">Oras ng dasal ngayon</string>
@@ -2198,8 +2198,6 @@
     <string name="badges_items_renk_how">Palitan ang kulay ng app sa Settings.</string>
     <string name="badges_items_saniye_name">Mangangaso ng segundo</string>
     <string name="badges_items_saniye_how">I-tap ang orasan para i-on o i-off ang segundo.</string>
-    <string name="badges_items_ilk_model_name">Bagong mukha</string>
-    <string name="badges_items_ilk_model_how">Lumipat sa ibang istilo ng orasan sa clock stage.</string>
     <string name="badges_items_tam_ekran_name">Malaking screen</string>
     <string name="badges_items_tam_ekran_how">Buksan ang orasan sa full screen.</string>
     <string name="badges_items_duzenle_name">Aking screen</string>
@@ -2224,12 +2222,8 @@
     <string name="badges_items_pomodoro_how">Tapusin ang isang buong pomodoro work session.</string>
     <string name="badges_items_seri_3_name">Tatlong sunod na araw</string>
     <string name="badges_items_seri_3_how">Buksan ang app nang tatlong sunod na araw.</string>
-    <string name="badges_items_model_10_name">Kolektor</string>
-    <string name="badges_items_model_10_how">Tingnan ang 10 magkakaibang istilo ng orasan.</string>
     <string name="badges_items_seri_7_name">Isang linggo</string>
     <string name="badges_items_seri_7_how">Buksan ang app nang pitong sunod na araw.</string>
-    <string name="badges_items_model_hepsi_name">Master ng orasan</string>
-    <string name="badges_items_model_hepsi_how">Tingnan ang lahat ng istilo sa clock stage.</string>
     <string name="settings_notifications">Mga abiso</string>
     <string name="notify_all_note">Naka-on bilang default ang abiso ng bawat feature maliban sa abiso tuwing eksaktong oras; i-off dito ang mga ayaw mo, o i-on ang abiso tuwing eksaktong oras. Inihahanda sa iyong telepono ang mga abiso; ang buod ng panahon lang ang kumukuha ng datos mula sa weather service.</string>
     <string name="notify_all_limit">Hanggang 64 na abiso lang ang maitatakda nang maaga ng iPhone; nire-refresh ang listahan sa background at tuwing bubuksan mo ang app.</string>
@@ -4530,5 +4524,10 @@
     <string name="quran_tj_silent">Letrang hindi binibigkas</string>
     <string name="quran_tjCredit">Mga marka ng tajweed: quran-tajweed (C. Fair), CC BY 4.0; ipinapakita ng may-kulay na view ang Uthmani na sulat ng Tanzil.</string>
     <string name="quran_words">Mga salita (EN)</string>
+    <string name="clock_type">Uri ng orasan</string>
+    <string name="clock_type_analog">Analog</string>
+    <string name="clock_type_digital">Digital</string>
+    <string name="clock_type_flip">Flip</string>
+    <string name="home_item_month">Buwanang kalendaryo</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>
