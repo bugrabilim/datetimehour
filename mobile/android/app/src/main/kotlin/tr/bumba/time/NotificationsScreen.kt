@@ -277,12 +277,12 @@ fun AskNotificationsOnce() {
         }
         if (sp.getBoolean("notify.asked", false) || Onboarding.pending || sp.getInt("notify.launches", 0) < 2) return@LaunchedEffect
         sp.edit().putBoolean("notify.asked", true).apply()
-        if (!PrayerNotifier.notificationsAllowed(context)) primer = true
+        if (!PrayerNotifier.notificationsAllowed(context)) { primer = true; ReviewPrompt.primerOpen = true }
     }
     if (primer) PermissionPrimer(PermissionKind.NOTIFY, onAllow = {
-        primer = false
+        primer = false; ReviewPrompt.primerOpen = false
         runCatching { launcher.launch(Manifest.permission.POST_NOTIFICATIONS) }
-    }, onNotNow = { primer = false })
+    }, onNotNow = { primer = false; ReviewPrompt.primerOpen = false })
 }
 
 /** Güneş/Ay bildirimi ayrıntısı (2. analiz #152): olaylar, önceden haber verme, (Güneş için) günler */

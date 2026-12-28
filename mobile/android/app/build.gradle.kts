@@ -90,6 +90,7 @@ dependencies {
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.play.location)
+    implementation(libs.play.review)
     implementation(libs.play.wearable)
     implementation(libs.health.connect)
     implementation(libs.zxing.core)

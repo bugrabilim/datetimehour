@@ -1,8 +1,5 @@
 package tr.bumba.time
 
-import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import androidx.compose.animation.AnimatedVisibility
@@ -69,7 +66,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -272,13 +268,10 @@ fun BadgeToast(modifier: Modifier = Modifier, onOpen: () -> Unit = {}) {
  */
 @Composable
 fun BadgesScreen() {
-    val context = LocalContext.current
     var confirming by remember { mutableStateOf(false) }
     var deleted by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         AppCard {
-            Text(L("badges.note"), color = Theme.c.text, fontSize = 14.sp)
-            Text(L("badges.privacyLink"), Modifier.clickable { openUrl(context, privacyUrl()) }, color = Theme.c.accent, fontSize = 14.sp)
             Text(T("badges.count", BadgeStore.earnedCount, Badge.entries.size), color = Theme.c.text, fontWeight = FontWeight.SemiBold)
         }
         AppCard(padding = 4) {
@@ -310,11 +303,14 @@ private fun BadgeRow(b: Badge) {
     val day = BadgeStore.earned(b)?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
     val status = badgeStatus(b, day)
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp)
+        Modifier.fillMaxWidth()
+            // Kazanılan rozet açık yeşil zeminde (28 Aralık 2026, patronun isteği)
+            .then(if (day != null) Modifier.background(Theme.c.okBg, RoundedCornerShape(14.dp)) else Modifier)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
             .clearAndSetSemantics { contentDescription = "${b.title}. ${b.how}. $status" },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(b.icon, null, tint = if (day != null) Theme.c.accent else Theme.c.muted.copy(alpha = 0.5f), modifier = Modifier.size(30.dp))
+        Icon(b.icon, null, tint = if (day != null) Theme.c.ok else Theme.c.muted.copy(alpha = 0.5f), modifier = Modifier.size(30.dp))
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(b.title, color = Theme.c.text, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
@@ -322,7 +318,7 @@ private fun BadgeRow(b: Badge) {
             // Durum yalnız renkle değil simge ve metinle de anlatılır
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(if (day != null) Icons.Filled.Verified else Icons.Filled.Lock, null,
-                    tint = if (day != null) Theme.c.accent else Theme.c.muted, modifier = Modifier.size(14.dp))
+                    tint = if (day != null) Theme.c.ok else Theme.c.muted, modifier = Modifier.size(14.dp))
                 Spacer(Modifier.width(4.dp))
                 Text(status, color = if (day != null) Theme.c.text else Theme.c.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
@@ -343,7 +339,3 @@ private fun badgeStatus(b: Badge, day: LocalDate?): String {
 
 /** Silme ve sıfırlama gibi geri alınamaz eylemler: sitedeki --err rengi */
 internal val DangerRed: Color @Composable get() = Theme.c.err
-
-private fun openUrl(c: Context, url: String) {
-    runCatching { c.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-}

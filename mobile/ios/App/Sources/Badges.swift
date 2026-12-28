@@ -218,15 +218,15 @@ struct BadgesView: View {
     var body: some View {
         List {
             Section {
-                Text(L("badges.note")).font(.footnote)
-                Link(L("badges.privacyLink"), destination: SiteLinks.privacy)
-                    .font(.footnote)
-                    .tint(Theme.accent)
                 Text(T("badges.count", num(store.earnedCount), num(Badge.allCases.count)))
                     .font(.subheadline.weight(.semibold))
             }
             Section {
-                ForEach(Badge.allCases) { b in row(b) }
+                ForEach(Badge.allCases) { b in
+                    row(b)
+                        // Kazanılan rozet açık yeşil zeminde (28 Aralık 2026, patronun isteği)
+                        .listRowBackground(store.earned(b) != nil ? Theme.okBg : nil)
+                }
             }
             Section {
                 Button(L("badges.delete"), role: .destructive) { confirming = true }
@@ -255,7 +255,7 @@ struct BadgesView: View {
             Image(systemName: b.icon)
                 .font(.title2)
                 .frame(width: 36)
-                .foregroundStyle(day != nil ? Theme.accent : Theme.muted.opacity(0.5))
+                .foregroundStyle(day != nil ? Theme.ok : Theme.muted.opacity(0.5))
             VStack(alignment: .leading, spacing: 3) {
                 Text(b.name).font(.headline)
                 Text(b.how).font(.subheadline)

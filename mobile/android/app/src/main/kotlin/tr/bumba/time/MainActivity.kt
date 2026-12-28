@@ -229,6 +229,7 @@ fun Root(start: Int) {
     }
     RefreshAutoPlace()
     AskNotificationsOnce()
+    AskReviewOnce()
     GreetingPromptOnce()
     // Simge kısayolundan "Tam ekran saat"
     LaunchedEffect(Nav.openFullscreen) {

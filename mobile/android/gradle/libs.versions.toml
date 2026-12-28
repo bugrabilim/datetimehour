@@ -15,6 +15,7 @@ protolayout = "1.4.2"
 complications = "1.3.0"
 concurrentFutures = "1.3.0"
 playLocation = "21.3.0"
+playReview = "2.0.2"
 playWearable = "19.0.0"
 healthConnect = "1.1.0"
 zxing = "3.5.3"
@@ -45,6 +46,7 @@ wear-complications = { module = "androidx.wear.watchface:watchface-complications
 concurrent-futures = { module = "androidx.concurrent:concurrent-futures-ktx", version.ref = "concurrentFutures" }
 # Alarm kapatma görevi: QR/barkod okuma (Google Play hizmetleri; kamera izni istemez, görüntü uygulamaya gelmez)
 play-location = { module = "com.google.android.gms:play-services-location", version.ref = "playLocation" }
+play-review = { module = "com.google.android.play:review-ktx", version.ref = "playReview" }
 play-wearable = { module = "com.google.android.gms:play-services-wearable", version.ref = "playWearable" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 # Biten aralık antrenmanını Health Connect'e yazma (yalnız WRITE_EXERCISE; okuma yok)

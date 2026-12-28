@@ -51,6 +51,7 @@ struct SaatTarihApp: App {
                 Task {
                     await PlaceModel.shared.refresh()
                     await PrayerNotifier.askOnce()
+                    await ReviewPrompt.askOnce()
                     await PrayerNotifier.reschedule()
                     await AlarmCenter.refreshSkips()
                     await PrayerAlarms.sync()
