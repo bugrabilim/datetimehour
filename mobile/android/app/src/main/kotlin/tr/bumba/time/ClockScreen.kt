@@ -117,7 +117,7 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
         val markRow = if (onScene) 30.dp else 0.dp
         // Saat araçları satırı (28 Aralık 2026, patronun isteği): alarm, geri sayım, kronometre, uyku
         val toolsRow = 72.dp
-        val viewport = maxHeight - actionBar - markRow - toolsRow * 2
+        val viewport = maxHeight - actionBar - markRow - toolsRow
         val globeHeight = rememberGlobeHeight()
         // Saat ekranında yalnız saat varsa (30 Ekim kararı) saat ve denetim satırı dikeyde ortalanır, saat genişliğe büyür
         // (2. analiz #94)
@@ -175,16 +175,11 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
             // Satranç saati (28 Aralık 2026, patronun isteği; Tümü'den)
             Triple("knight", L("chess.h1"), tool("chess")),
         ))
-        // Eski "Daha fazla"nın içi açık (28 Aralık 2026, patronun isteği): saat görünümü, kadranlar, düzenle, widget'lar
-        chipRow(listOf(
-            Triple("palette", L("look.title"), { onSettings("appearance") }),
-            Triple("dial", L("dial.title"), { onSettings("dials") }),
-            Triple("homeitems", L("home.edit"), { onSettings("homeItems") }),
-            Triple("widgets", L("widgets.gallery"), { onSettings("widgets") }),
-        ))
-        // En altta tek düğme: Tam ekran
-        Row(Modifier.fillMaxWidth().height(actionBar + 8.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        // En altta Tam ekran ve Daha fazla; Daha fazla kare düğmeli pencere açar (28 Aralık 2026, patronun isteği)
+        Row(Modifier.fillMaxWidth().height(actionBar + 8.dp).padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             PageButton(L("clock.fullscreen"), Modifier.weight(1f), Icons.Filled.Fullscreen, onClick = onFullscreen)
+            MoreTilesButton(clockMoreTiles(onSettings), Modifier.weight(1f))
         }
         }
     }
@@ -524,3 +519,11 @@ fun FsDuoPanel(kind: String, now: java.time.Instant, place: AppPlace, height: an
         "weather" -> Column(Modifier.widthIn(max = 420.dp)) { HomeItemView(HomeItem.WEATHER, now, place, 0.dp) { onOpen(it) } }
     }
 }
+
+/** Saat ekranının "Daha fazla" penceresindeki kareler */
+fun clockMoreTiles(onSettings: (String) -> Unit): List<Triple<String, String, () -> Unit>> = listOf(
+    Triple("palette", L("look.title"), { onSettings("appearance") }),
+    Triple("dial", L("dial.title"), { onSettings("dials") }),
+    Triple("homeitems", L("home.editScreen"), { onSettings("homeItems") }),
+    Triple("widgets", L("widgets.gallery"), { onSettings("widgets") }),
+)

@@ -320,6 +320,63 @@ struct PageButtonLabel: View {
 }
 
 /// "Daha fazla" düğmesi: dokununca seçenek listesi
+/// "Daha fazla" penceresindeki kare (iki tonlu simge adı, başlık, eylem)
+struct MoreTile {
+    let icon: String
+    let title: String
+    let action: () -> Void
+}
+
+/// "Daha fazla" düğmesi; dokununca kare düğmeli alt pencere açılır (28 Aralık 2026, patronun isteği: saat ekranı)
+struct MoreTilesButton: View {
+    let tiles: [MoreTile]
+    @State private var open = false
+
+    var body: some View {
+        Button { open = true } label: { PageButtonLabel(title: L("common.more"), icon: "square.grid.2x2.fill") }
+            .buttonStyle(.plain)
+            .sheet(isPresented: $open) {
+                MoreTilesSheet(tiles: tiles) { open = false }
+                    .presentationDetents([.medium])
+                    .presentationDragIndicator(.visible)
+            }
+    }
+}
+
+struct MoreTilesSheet: View {
+    let tiles: [MoreTile]
+    let close: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(L("common.more")).font(AppFonts.section).foregroundStyle(Theme.text).padding(.leading, 4)
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                ForEach(Array(tiles.enumerated()), id: \.offset) { _, t in
+                    Button {
+                        close()
+                        // Pencere kapanınca açılsın (iki pencere üst üste açılamaz)
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { t.action() }
+                    } label: {
+                        VStack(spacing: 8) {
+                            DuoChip(name: t.icon, color: Theme.accent, box: 48, glyph: 27)
+                            Text(t.title).font(.system(size: 14)).foregroundStyle(Theme.text)
+                                .multilineTextAlignment(.center).lineLimit(2)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 112)
+                        .background(Theme.surface2, in: RoundedRectangle(cornerRadius: 20))
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(16)
+        .padding(.top, 8)
+        .background(Theme.surface.ignoresSafeArea())
+    }
+}
+
 struct MoreButton: View {
     let items: [(String, () -> Void)]
 

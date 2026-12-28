@@ -84,6 +84,11 @@ class BarAddTest {
         Nav.tab = Tab.CLOCK
         rule.waitForIdle()
         captureScreenRoboImage("$dir/tr-saat-araclar.png")
+        rule.onNodeWithText(L("common.more")).performClick()
+        rule.waitForIdle()
+        captureScreenRoboImage("$dir/tr-saat-daha-fazla.png")
+        androidx.test.espresso.Espresso.pressBack()
+        rule.waitForIdle()
         Features.saveBar(listOf(Tab.WEATHER, Tab.CALENDAR))
     }
 

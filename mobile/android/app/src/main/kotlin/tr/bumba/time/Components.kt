@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -216,6 +217,44 @@ fun MoreButton(items: List<Pair<String, () -> Unit>>, modifier: Modifier = Modif
 @Composable
 fun PageButtons(content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) {
     Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), content = content)
+}
+
+/** "Daha fazla" düğmesi; açılınca kare düğmeli alt pencere (28 Aralık 2026, patronun isteği: saat ekranı).
+ *  Kare: (iki tonlu simge adı, başlık, eylem) */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+fun MoreTilesButton(tiles: List<Triple<String, String, () -> Unit>>, modifier: Modifier = Modifier) {
+    var open by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    PageButton(L("common.more"), modifier, androidx.compose.material.icons.Icons.Filled.GridView) { open = true }
+    if (open) {
+        androidx.compose.material3.ModalBottomSheet(onDismissRequest = { open = false }, containerColor = Theme.c.surface) {
+            MoreTilesContent(tiles) { open = false }
+        }
+    }
+}
+
+/** Kare düğmeler (alt pencerenin içi; ekran görüntüsü testinde doğrudan çizilir) */
+@Composable
+fun MoreTilesContent(tiles: List<Triple<String, String, () -> Unit>>, close: () -> Unit = {}) {
+    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 28.dp)) {
+        Text(L("common.more"), color = Theme.c.text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold,
+            fontFamily = AppFonts.heading, modifier = Modifier.padding(start = 4.dp, bottom = 14.dp))
+        for (row in tiles.chunked(2)) {
+            Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                for ((icon, title, action) in row) {
+                    Column(Modifier.weight(1f).height(112.dp).clip(RoundedCornerShape(20.dp)).background(Theme.c.surface2)
+                        .clickable { close(); action() }.padding(10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                        DuoChip(icon, Theme.c.accent, box = 48.dp, glyph = 27.dp)
+                        Spacer(Modifier.height(8.dp))
+                        Text(title, color = Theme.c.text, fontSize = 14.sp, maxLines = 2,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+                if (row.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
+    }
 }
 
 /** "…" menüsü: ikincil işler (paylaş, dışa aktar, sıfırla, ayarlar) */
