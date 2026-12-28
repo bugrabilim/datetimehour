@@ -15,9 +15,11 @@ struct SaatLiveActivity: Widget {
                         .activityBackgroundTint(LiveWeatherStyle.sky)
                         .activitySystemActionForegroundColor(.white)
                 } else {
+                    // Koyu yarı saydam zemin, beyaz yazı (28 Aralık 2026, patronun bildirimi: atmosfer rengi kilit ekranında sarı
+                    // görünüyordu ve yazılar okunmuyordu)
                     LiveLockScreen(attributes: context.attributes, state: context.state, stale: context.isStale)
-                        .activityBackgroundTint(Theme.bg)
-                        .activitySystemActionForegroundColor(Theme.text)
+                        .activityBackgroundTint(Color.black.opacity(0.45))
+                        .activitySystemActionForegroundColor(.white)
                 }
             }
             // Hava kartına dokununca Hava sekmesi; diğerlerinde uygulama kaldığı yerde açılır
@@ -46,6 +48,9 @@ struct SaatLiveActivity: Widget {
                     } else {
                         LiveTime(attributes: a, state: s)
                             .font(.title2.weight(.semibold).monospacedDigit())
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.5)
+                            .frame(maxWidth: 130, alignment: .trailing)
                             .foregroundStyle(.white)
                     }
                 }
@@ -86,6 +91,8 @@ struct SaatLiveActivity: Widget {
                 } else {
                     LiveTime(attributes: a, state: s)
                         .monospacedDigit()
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
                         .frame(maxWidth: 64)
                         .foregroundStyle(.white)
                 }
@@ -186,22 +193,26 @@ private struct LiveLockScreen: View {
             HStack(spacing: 12) {
                 Image(systemName: attributes.symbol)
                     .font(.title2)
-                    .foregroundStyle(Theme.muted)
+                    .foregroundStyle(.white.opacity(0.85))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(state.title).font(.headline).foregroundStyle(Theme.text).lineLimit(1)
+                    Text(state.title).font(.headline).foregroundStyle(.white).lineLimit(1)
                     if !state.subtitle.isEmpty {
-                        Text(state.subtitle).font(.subheadline).foregroundStyle(Theme.muted).lineLimit(2)
+                        Text(state.subtitle).font(.subheadline).foregroundStyle(.white.opacity(0.75)).lineLimit(2)
                     }
                 }
                 Spacer(minLength: 8)
+                // Süre tek satırda kalır; sığmazsa küçülür (son rakam alt satıra düşüyordu)
                 LiveTime(attributes: attributes, state: state)
-                    .font(.system(size: 34, weight: .medium, design: .rounded).monospacedDigit())
-                    .foregroundStyle(Theme.text)
+                    .font(.system(size: 32, weight: .medium, design: .rounded).monospacedDigit())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                    .frame(width: 150, alignment: .trailing)
+                    .foregroundStyle(.white)
                     .opacity(stale ? 0.5 : 1)
             }
             if !attributes.countsUp, state.start < state.date {
                 ProgressView(timerInterval: state.start...state.date, countsDown: true) { EmptyView() } currentValueLabel: { EmptyView() }
-                    .tint(Theme.muted)
+                    .tint(.white)
             }
         }
         .padding(16)
