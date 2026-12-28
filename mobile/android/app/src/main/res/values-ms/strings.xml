@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">Tanpa akaun, tanpa iklan, tanpa penjejakan. Lokasi, data peribadi, kalendar dan data kesihatan anda tidak pernah sampai kepada kami dan tidak disimpan dalam pelayan kami. Kebenaran hanya berfungsi di dalam telefon anda.</string>
     <string name="onboard_trust_services">Untuk cuaca dan masjid berhampiran, hanya lokasi anggaran (kira-kira 1 km) dihantar ke perkhidmatan berkaitan; identiti anda tidak pernah dihantar.</string>
     <string name="onboard_trust_servicesN">Kepada perkhidmatan berasaskan lokasi seperti cuaca, hanya lokasi anggaran (kira-kira 1 km) dihantar; identiti anda tidak pernah dihantar.</string>
-    <string name="onboard_trust_later">Anda boleh melihat dan mematikan kebenaran bila-bila masa dalam Tetapan › Kebenaran.</string>
+    <string name="onboard_trust_later">Anda boleh mematikan kebenaran bila-bila masa dalam tetapan telefon.</string>
     <string name="perms_title">Kebenaran</string>
     <string name="perms_status_on">Aktif</string>
     <string name="perms_status_off">Mati</string>

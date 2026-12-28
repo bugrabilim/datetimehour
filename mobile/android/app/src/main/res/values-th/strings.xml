@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">ไม่มีบัญชี ไม่มีโฆษณา ไม่มีการติดตาม ตำแหน่ง ข้อมูลส่วนตัว ปฏิทิน และข้อมูลสุขภาพของคุณไม่ถูกส่งมาถึงเรา และไม่ถูกเก็บบนเซิร์ฟเวอร์ใดของเรา สิทธิ์ต่าง ๆ ทำงานเฉพาะในโทรศัพท์ของคุณ</string>
     <string name="onboard_trust_services">สำหรับสภาพอากาศและมัสยิดใกล้เคียง จะส่งเพียงตำแหน่งโดยประมาณ (ราว 1 กม.) ไปยังบริการนั้น ไม่เคยส่งว่าคุณเป็นใคร</string>
     <string name="onboard_trust_servicesN">บริการที่ใช้ตำแหน่ง เช่น สภาพอากาศ จะได้รับเพียงตำแหน่งโดยประมาณ (ราว 1 กม.) ไม่เคยส่งว่าคุณเป็นใคร</string>
-    <string name="onboard_trust_later">ดูและปิดสิทธิ์ใดก็ได้ทุกเมื่อที่ การตั้งค่า › สิทธิ์</string>
+    <string name="onboard_trust_later">ปิดสิทธิ์ใดก็ได้ทุกเมื่อในการตั้งค่าของโทรศัพท์</string>
     <string name="perms_title">สิทธิ์</string>
     <string name="perms_status_on">เปิด</string>
     <string name="perms_status_off">ปิด</string>

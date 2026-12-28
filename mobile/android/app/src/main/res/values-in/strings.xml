@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">Tanpa akun, tanpa iklan, tanpa pelacakan. Lokasi, data pribadi, kalender, dan data kesehatan Anda tidak pernah sampai ke kami dan tidak disimpan di server kami. Izin hanya bekerja di dalam ponsel Anda.</string>
     <string name="onboard_trust_services">Untuk cuaca dan masjid terdekat, hanya perkiraan lokasi (sekitar 1 km) yang dikirim ke layanan terkait; identitas Anda tidak pernah dikirim.</string>
     <string name="onboard_trust_servicesN">Ke layanan berbasis lokasi seperti cuaca, hanya perkiraan lokasi (sekitar 1 km) yang dikirim; identitas Anda tidak pernah dikirim.</string>
-    <string name="onboard_trust_later">Anda bisa melihat dan mematikan izin kapan saja di Pengaturan › Izin.</string>
+    <string name="onboard_trust_later">Anda bisa mematikan izin kapan saja di pengaturan ponsel.</string>
     <string name="perms_title">Izin</string>
     <string name="perms_status_on">Aktif</string>
     <string name="perms_status_off">Mati</string>

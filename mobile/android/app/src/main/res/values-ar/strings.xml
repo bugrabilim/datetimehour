@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">لا حساب، لا إعلانات، لا تتبّع. موقعك وبياناتك الشخصية وتقويمك وبياناتك الصحية لا تصل إلينا ولا تُخزَّن على أي خادم لنا. الأذونات تعمل داخل هاتفك فقط.</string>
     <string name="onboard_trust_services">للطقس والمساجد القريبة يُرسَل موقع تقريبي فقط (نحو 1 كم) إلى الخدمة المعنية، ولا تُرسَل هويتك أبدًا.</string>
     <string name="onboard_trust_servicesN">لا يُرسَل إلى الخدمات المرتبطة بالموقع، مثل الطقس، إلا موقع تقريبي (نحو 1 كم)، ولا تُرسَل هويتك أبدًا.</string>
-    <string name="onboard_trust_later">يمكنك رؤية أي إذن وإيقافه في أي وقت من الإعدادات › الأذونات.</string>
+    <string name="onboard_trust_later">يمكنك إيقاف أي إذن في أي وقت من إعدادات هاتفك.</string>
     <string name="perms_title">الأذونات</string>
     <string name="perms_status_on">مفعّل</string>
     <string name="perms_status_off">متوقف</string>

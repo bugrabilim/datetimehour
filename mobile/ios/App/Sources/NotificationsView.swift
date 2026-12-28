@@ -31,10 +31,7 @@ struct NotificationsView: View {
 
     var body: some View {
         Form {
-            // Kısa giriş ve başlıklar altında kategoriler (25 Aralık 2026 sadeleştirmesi)
-            Section {
-                Text(L("notify.all.short")).font(.footnote)
-            }
+            // Bütün bildirimler tek kutuda, açıklamasız (28 Aralık 2026, patronun isteği: başlıklar ve notlar kalktı)
             if denied {
                 Section {
                     Text(L("notify.denied"))
@@ -43,33 +40,21 @@ struct NotificationsView: View {
                     }
                 }
             }
-            Section(L("tab.prayer")) {
+            Section {
                 row(L("notify.cat.prayer"), L("notify.cat.prayer.note"), "mosque", Theme.gold, $prayer)
                 if prayer {
                     Button(L("notify.heading")) { showPrayer = true }
                 }
-            }
-            // Cuma, Rashdul Qiblat ve sünnet oruç 27 Aralık 2026'dan beri Vakit bildirimleri sayfasında (patronun isteği)
-            Section(L("tab.weather")) {
+                // Cuma, Rashdul Qiblat ve sünnet oruç 27 Aralık 2026'dan beri Vakit bildirimleri sayfasında (patronun isteği)
                 row(.weather, $weather)
                 if weather {
                     DatePicker(L("notify.cat.weather.time"), selection: minutes($weatherTime), displayedComponents: .hourAndMinute)
                     // Yarın belirgin soğuk/sıcak ve yağmur yaklaşıyor (2. analiz #110)
-                    Toggle(isOn: $weatherAlerts) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(L("notify.weatherAlerts"))
-                            Text(L("notify.weatherAlerts.note")).font(.caption).foregroundStyle(Theme.muted)
-                        }
-                    }
-                    .tint(Theme.accent)
+                    Toggle(L("notify.weatherAlerts"), isOn: $weatherAlerts).tint(Theme.accent)
                 }
-            }
-            Section(L("tab.calendar")) {
                 row(.calendar, $calendar)
                 row(.bedtime, $bedtime)
                 row(.habits, $habits)
-            }
-            Section {
                 row(.hourly, $hourly)
                 if hourly {
                     hourPicker(L("notify.cat.hourly.from"), $hourlyFrom)
@@ -105,21 +90,11 @@ struct NotificationsView: View {
                             }
                         }
                     }
-                    if hourlySound != "system" {
-                        Text(L("notify.cat.hourly.speakNote")).font(.caption).foregroundStyle(Theme.muted)
-                    }
                 }
                 row(.dst, $dst)
-            } header: {
-                Text(L("tab.clock"))
-            } footer: {
-                Text(L("notify.all.limit"))
             }
             // Gök ve dünya bildirimleri kalktı (28 Aralık 2026, patronun isteği: Mevsimler sayfasıyla birlikte)
-            // İzinler Genel'den buraya, en alta (28 Aralık 2026, patronun isteği)
-            Section {
-                NavigationLink { PermissionsView() } label: { BoxLabel(L("perms.title"), duo: "privacy", tint: Theme.sage) }
-            }
+            // İzinler sayfası kalktı (28 Aralık 2026, patronun isteği: iOS ve Android zorunlu kılmıyor)
         }
         .themedBackground()
         .tint(Theme.accent)
@@ -142,12 +117,7 @@ struct NotificationsView: View {
 
     /// Satır: iki tonlu simge (ad ve konu rengi açıkça; DUOTONE.md), başlık ve not
     private func row(_ title: String, _ note: String, _ duo: String, _ tint: Color, _ on: Binding<Bool>) -> some View {
-        Toggle(isOn: on) {
-            VStack(alignment: .leading, spacing: 2) {
-                BoxLabel(title, duo: duo, tint: tint)
-                Text(note).font(.caption).foregroundStyle(Theme.muted)
-            }
-        }
+        Toggle(isOn: on) { BoxLabel(title, duo: duo, tint: tint) }
     }
 
     private func hourPicker(_ title: String, _ value: Binding<Int>) -> some View {

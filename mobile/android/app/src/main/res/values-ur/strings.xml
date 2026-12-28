@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">نہ اکاؤنٹ، نہ اشتہار، نہ ٹریکنگ۔ آپ کا مقام، ذاتی معلومات، کیلنڈر اور صحت کا ڈیٹا ہم تک نہیں آتا اور ہمارے کسی سرور پر محفوظ نہیں ہوتا۔ اجازتیں صرف آپ کے فون کے اندر کام کرتی ہیں۔</string>
     <string name="onboard_trust_services">موسم اور قریبی مساجد کے لیے صرف تخمینی مقام (تقریباً 1 کلومیٹر) متعلقہ سروس کو جاتا ہے؛ آپ کون ہیں، یہ کبھی نہیں جاتا۔</string>
     <string name="onboard_trust_servicesN">موسم جیسی مقام پر مبنی سروسز کو صرف تخمینی مقام (تقریباً 1 کلومیٹر) جاتا ہے؛ آپ کون ہیں، یہ کبھی نہیں جاتا۔</string>
-    <string name="onboard_trust_later">دی گئی اجازتیں جب چاہیں ترتیبات › اجازتیں میں دیکھیں اور بند کریں۔</string>
+    <string name="onboard_trust_later">دی گئی اجازتیں جب چاہیں اپنے فون کی ترتیبات سے بند کر سکتے ہیں۔</string>
     <string name="perms_title">اجازتیں</string>
     <string name="perms_status_on">چالو</string>
     <string name="perms_status_off">بند</string>

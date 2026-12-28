@@ -95,7 +95,7 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
     }
     // Başka sayfada da duranlar ayarlardan kalktı (28 Aralık 2026, patronun kararı, soru 20): konum (Vakitler ve Hava'nın
     // sağ üstü), 24/12 (Saat görünümü), Saat grubu (saat ekranı › Daha fazla); arama onları yine bulur (AllPrefs.settings)
-    val general = arrayOf("features.barTitle", "bar.add", "settings.notifications", "perms.title", "lang.title", "settings.units",
+    val general = arrayOf("features.barTitle", "bar.add", "settings.notifications", "lang.title", "settings.units",
         "settings.pressureUnit", "sync.androidTitle", "android.shortcuts.title")
     val look = arrayOf("settings.color", "settings.appearance", "fontScale.title")
     val clock = arrayOf("look.title", "home.customize", "home.editScreen", "dial.title", "night.title")
@@ -117,8 +117,7 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
             if (shows("features.barTitle", "bar.add", "settings.notifications")) AppCard(padding = 4) {
                 // Alt çubuk (25 Aralık 2026, patronun isteği: kolay bulunsun diye Genel'in başında)
                 if (shows("features.barTitle", "bar.add")) SettingsRow("grid", Theme.c.sage, L("features.barTitle")) { onRoute("features") }
-                // İzinler Bildirimler sayfasının en altında (28 Aralık 2026, patronun isteği)
-                if (shows("settings.notifications", "perms.title")) SettingsRow("bell", Theme.c.sage, L("settings.notifications")) { onRoute("notifications") }
+                if (shows("settings.notifications")) SettingsRow("bell", Theme.c.sage, L("settings.notifications")) { onRoute("notifications") }
             }
             // Görünüm, dil, birimler, basınç birimi tek kutuda, açılır seçimle (28 Aralık 2026, patronun isteği)
             if (shows("settings.appearance", "lang.title", "settings.units", "settings.pressureUnit")) AppCard(padding = 4) {

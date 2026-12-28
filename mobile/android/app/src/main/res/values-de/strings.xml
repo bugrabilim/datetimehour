@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">Kein Konto, keine Werbung, kein Tracking. Ihr Standort, Ihre persönlichen Angaben, Ihr Kalender und Ihre Gesundheitsdaten erreichen uns nie und liegen auf keinem unserer Server. Berechtigungen wirken nur in Ihrem Telefon.</string>
     <string name="onboard_trust_services">Für Wetter und Moscheen in der Nähe geht nur ein ungefährer Standort (etwa 1 km) an den jeweiligen Dienst, nie Ihre Identität.</string>
     <string name="onboard_trust_servicesN">An standortbezogene Dienste wie das Wetter geht nur ein ungefährer Standort (etwa 1 km), nie Ihre Identität.</string>
-    <string name="onboard_trust_later">Erteilte Berechtigungen sehen und widerrufen Sie jederzeit unter Einstellungen › Berechtigungen.</string>
+    <string name="onboard_trust_later">Erteilte Berechtigungen können Sie jederzeit in den Einstellungen Ihres Telefons widerrufen.</string>
     <string name="perms_title">Berechtigungen</string>
     <string name="perms_status_on">An</string>
     <string name="perms_status_off">Aus</string>

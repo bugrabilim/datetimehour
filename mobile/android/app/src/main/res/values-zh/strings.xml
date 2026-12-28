@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">无需账户，没有广告，没有跟踪。您的位置、个人信息、日历和健康数据都不会传给我们，也不会存在我们的任何服务器上。权限只在您的手机内部使用。</string>
     <string name="onboard_trust_services">天气和附近清真寺只会把大致位置（约 1 公里）发给相应服务，绝不会发送您的身份。</string>
     <string name="onboard_trust_servicesN">天气等基于位置的服务只会收到大致位置（约 1 公里），绝不会发送您的身份。</string>
-    <string name="onboard_trust_later">随时可在 设置 › 权限 中查看并关闭任何权限。</string>
+    <string name="onboard_trust_later">随时可在手机设置中关闭任何权限。</string>
     <string name="perms_title">权限</string>
     <string name="perms_status_on">已开启</string>
     <string name="perms_status_off">已关闭</string>

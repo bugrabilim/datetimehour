@@ -34,7 +34,7 @@ struct SettingsView: View {
         // uzun açıklamalar alt sayfada, en üstte arama
         // Başka sayfada da duranlar ayarlardan kalktı (28 Aralık 2026, patronun kararı, soru 20): konum (Vakitler ve Hava'nın
         // sağ üstü), 24/12 (Saat görünümü), Saat grubu (saat ekranı › Daha fazla); arama onları yine bulur (AllPrefs.settings)
-        let general = ["features.barTitle", "bar.add", "settings.notifications", "perms.title", "lang.title", "settings.units",
+        let general = ["features.barTitle", "bar.add", "settings.notifications", "lang.title", "settings.units",
                        "settings.pressureUnit", "sync.title", "siri.title"]
         let look = ["settings.color", "settings.appearance", "fontScale.title"]
         let support = ["support.title", "support.rate", "support.share", "settings.about"]
@@ -43,16 +43,15 @@ struct SettingsView: View {
             if group == nil, shows("account.title", "account.signIn", "account.signUp", "account.delete", "account.download") {
                 Section { AccountRow() }
             }
-            if inGroup("general"), shows("features.barTitle", "bar.add", "settings.notifications", "perms.title") {
+            if inGroup("general"), shows("features.barTitle", "bar.add", "settings.notifications") {
                 Section(L("settings.color.general")) {
                     // Alt çubuk (25 Aralık 2026, patronun isteği: kolay bulunsun diye Genel'in başında)
                     if shows("features.barTitle", "bar.add") {
                         NavigationLink { FeaturesView() } label: { BoxLabel(L("features.barTitle"), duo: "grid", tint: Theme.sage) }
                     }
-                    if shows("settings.notifications", "perms.title") {
+                    if shows("settings.notifications") {
                         NavigationLink { NotificationsView() } label: { BoxLabel(L("settings.notifications"), duo: "bell", tint: Theme.sage) }
                     }
-                    // İzinler Bildirimler sayfasının en altında (28 Aralık 2026, patronun isteği)
                 }
             }
             // Görünüm, dil, birimler, basınç birimi tek kutuda, açılır seçimle (28 Aralık 2026, patronun isteği)

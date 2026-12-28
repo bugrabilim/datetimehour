@@ -729,7 +729,7 @@ enum DebugScreen: String, Identifiable {
         case .retire: RetireView()
         case .exam: ExamTimerView()
         case .classroom: ClassroomView()
-        case .permissions: PermissionsView()
+        case .permissions: NotificationsView() // İzinler sayfası kalktı (28 Aralık 2026)
         case .account: AccountView()
         case .photo: PhotoLightView()
         // Özel ürün sayfası görselleri (15 Kasım 2026)

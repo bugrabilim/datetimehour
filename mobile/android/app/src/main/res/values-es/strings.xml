@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">Sin cuenta, sin anuncios, sin rastreo. Su ubicación, sus datos personales, su calendario y sus datos de salud nunca nos llegan ni se guardan en ningún servidor nuestro. Los permisos solo funcionan dentro de su teléfono.</string>
     <string name="onboard_trust_services">Para el tiempo y las mezquitas cercanas solo se envía una ubicación aproximada (cerca de 1 km) a ese servicio, nunca quién es usted.</string>
     <string name="onboard_trust_servicesN">A los servicios que dependen del lugar, como el tiempo, solo se envía una ubicación aproximada (cerca de 1 km), nunca quién es usted.</string>
-    <string name="onboard_trust_later">Puede ver y desactivar cualquier permiso cuando quiera en Ajustes › Permisos.</string>
+    <string name="onboard_trust_later">Puede desactivar cualquier permiso cuando quiera en los ajustes del teléfono.</string>
     <string name="perms_title">Permisos</string>
     <string name="perms_status_on">Activado</string>
     <string name="perms_status_off">Desactivado</string>

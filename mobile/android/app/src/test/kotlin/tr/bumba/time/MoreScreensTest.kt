@@ -573,8 +573,6 @@ class MoreScreensTest {
         shot("en-kurulum-bilgi", qualifiers = "en") { OnboardingScreen(1) {} }
         shot("en-kurulum-hava", qualifiers = "en") { OnboardingScreen(2) {} }
         // Ayarlar › İzinler
-        page("tr-izinler", "İzinler") { PermissionsScreen() }
-        page("hi-izinler", "अनुमतियाँ", qualifiers = "hi") { PermissionsScreen() }
         // Kısa telefon (en sonda: ekran niteleyicisi sonraki görüntülere geçmesin)
         shot("tr-kurulum-soz-kisa", qualifiers = "tr-w360dp-h640dp") { OnboardingScreen(0) {} }
         Features.save(before)

@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">न खाता, न विज्ञापन, न ट्रैकिंग। आपका स्थान, निजी जानकारी, कैलेंडर और सेहत का डेटा हम तक नहीं आता और हमारे किसी सर्वर पर नहीं रखा जाता। अनुमतियाँ सिर्फ़ आपके फ़ोन के अंदर काम करती हैं।</string>
     <string name="onboard_trust_services">मौसम और पास की मस्जिदों के लिए सिर्फ़ अनुमानित स्थान (लगभग 1 किमी) उस सेवा को जाता है, आप कौन हैं यह कभी नहीं।</string>
     <string name="onboard_trust_servicesN">मौसम जैसी स्थान पर आधारित सेवाओं को सिर्फ़ अनुमानित स्थान (लगभग 1 किमी) जाता है, आप कौन हैं यह कभी नहीं।</string>
-    <string name="onboard_trust_later">दी गई अनुमतियाँ जब चाहें सेटिंग्स › अनुमतियाँ में देखें और बंद करें।</string>
+    <string name="onboard_trust_later">दी गई अनुमतियाँ जब चाहें अपने फ़ोन की सेटिंग्स में बंद कर सकते हैं।</string>
     <string name="perms_title">अनुमतियाँ</string>
     <string name="perms_status_on">चालू</string>
     <string name="perms_status_off">बंद</string>

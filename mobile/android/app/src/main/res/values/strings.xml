@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">No account, no ads, no tracking. Your location, personal details, calendar and health data never reach us and are not stored on any server of ours. Permissions only work inside your phone.</string>
     <string name="onboard_trust_services">For weather and nearby mosques, only an approximate location (about 1 km) goes to the relevant service, never who you are.</string>
     <string name="onboard_trust_servicesN">For location-based services such as weather, only an approximate location (about 1 km) is sent, never who you are.</string>
-    <string name="onboard_trust_later">You can see and turn off any permission at any time in Settings › Permissions.</string>
+    <string name="onboard_trust_later">You can turn off any permission at any time in your phone\'s settings.</string>
     <string name="perms_title">Permissions</string>
     <string name="perms_status_on">On</string>
     <string name="perms_status_off">Off</string>

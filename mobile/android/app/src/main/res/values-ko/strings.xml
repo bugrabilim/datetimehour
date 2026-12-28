@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">계정도, 광고도, 추적도 없어요. 위치, 개인 정보, 일정, 건강 데이터는 저희에게 오지 않고 어떤 서버에도 저장되지 않아요. 권한은 휴대폰 안에서만 쓰여요.</string>
     <string name="onboard_trust_services">날씨와 가까운 모스크 검색에는 대략적인 위치(약 1km)만 해당 서비스로 가고, 누구인지는 절대 보내지 않아요.</string>
     <string name="onboard_trust_servicesN">날씨처럼 위치가 필요한 서비스에는 대략적인 위치(약 1km)만 가고, 누구인지는 절대 보내지 않아요.</string>
-    <string name="onboard_trust_later">허용한 권한은 언제든 설정 › 권한에서 확인하고 끌 수 있어요.</string>
+    <string name="onboard_trust_later">허용한 권한은 언제든 휴대폰 설정에서 끌 수 있어요.</string>
     <string name="perms_title">권한</string>
     <string name="perms_status_on">켜짐</string>
     <string name="perms_status_off">꺼짐</string>

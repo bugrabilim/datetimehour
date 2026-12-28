@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">Pas de compte, pas de pub, pas de pistage. Votre position, vos données personnelles, votre calendrier et vos données de santé ne nous parviennent jamais et ne sont stockés sur aucun de nos serveurs. Les autorisations ne servent qu\'à l\'intérieur de votre téléphone.</string>
     <string name="onboard_trust_services">Pour la météo et les mosquées proches, seule une position approximative (environ 1 km) part vers le service concerné, jamais votre identité.</string>
     <string name="onboard_trust_servicesN">Seule une position approximative (environ 1 km) part vers les services liés au lieu, comme la météo, jamais votre identité.</string>
-    <string name="onboard_trust_later">Vous pouvez voir et retirer chaque autorisation à tout moment dans Réglages › Autorisations.</string>
+    <string name="onboard_trust_later">Vous pouvez retirer chaque autorisation à tout moment dans les réglages de votre téléphone.</string>
     <string name="perms_title">Autorisations</string>
     <string name="perms_status_on">Activée</string>
     <string name="perms_status_off">Désactivée</string>

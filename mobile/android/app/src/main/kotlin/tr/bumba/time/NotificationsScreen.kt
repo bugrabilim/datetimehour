@@ -76,8 +76,7 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
     fun changed() = PrayerNotifier.reschedule(context)
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        // Kısa giriş ve başlıklar altında kategoriler (25 Aralık 2026 sadeleştirmesi)
-        Text(L("notify.all.short"), color = Theme.c.muted, fontSize = 14.sp)
+        // Bütün bildirimler tek kutuda, açıklamasız (28 Aralık 2026, patronun isteği: başlıklar ve notlar kalktı)
         if (!allowed) {
             AppCard {
                 Text(L("notify.denied"), color = Theme.c.text, fontSize = 14.sp)
@@ -89,7 +88,6 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
                 }) { Text(L("notify.openSettings"), color = Theme.c.accent) }
             }
         }
-        NotifyHeading(L("tab.prayer"))
         AppCard(padding = 4) {
             ToggleRow("mosque", Theme.c.gold, L("notify.cat.prayer"), L("notify.cat.prayer.note"), NotifyPrefs.enabled) {
                 NotifyPrefs.saveEnabled(it)
@@ -105,10 +103,8 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
                     Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Theme.c.muted)
                 }
             }
-        }
-        // Cuma, Rashdul Qiblat ve sünnet oruç 27 Aralık 2026'dan beri Vakit bildirimleri sayfasında (patronun isteği)
-        NotifyHeading(L("tab.weather"))
-        AppCard(padding = 4) {
+            // Cuma, Rashdul Qiblat ve sünnet oruç 27 Aralık 2026'dan beri Vakit bildirimleri sayfasında (patronun isteği)
+            RowDivider()
             val on = FeatureToggle(NotifyFeature.WEATHER, "sun_cloud", Theme.c.sky, ::changed)
             if (on) {
                 RowDivider()
@@ -124,18 +120,14 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
                     alerts = it; Prefs.store.edit().putBoolean("notify.weather.alerts", it).apply(); changed()
                 }
             }
-        }
-        NotifyHeading(L("tab.calendar"))
-        AppCard(padding = 4) {
+            RowDivider()
             FeatureToggle(NotifyFeature.CALENDAR, "calendar", Theme.c.sage, ::changed)
             RowDivider()
             FeatureToggle(NotifyFeature.BEDTIME, "bed", Theme.c.terra, ::changed)
             FeatureToggle(NotifyFeature.HABITS, "coffee", Theme.c.terra, ::changed)
-        }
-        NotifyHeading(L("tab.clock"))
-        AppCard(padding = 4) {
-            val on = FeatureToggle(NotifyFeature.HOURLY, "clock", Theme.c.terra, ::changed)
-            if (on) {
+            RowDivider()
+            val hourlyOn = FeatureToggle(NotifyFeature.HOURLY, "clock", Theme.c.terra, ::changed)
+            if (hourlyOn) {
                 RowDivider()
                 TimeChoice(L("notify.cat.hourly.from"), FeaturePrefs.hourlyFrom, (0..23).toList(), { minutesLabel(it * 60) }) {
                     FeaturePrefs.hourlyFrom = it
@@ -182,15 +174,13 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
                             }
                         }
                     }
-                    if (sound != "system") Text(L("notify.cat.hourly.speakNoteAndroid"), color = Theme.c.muted, fontSize = 12.sp)
                 }
             }
             RowDivider()
             FeatureToggle(NotifyFeature.DST, "dst", Theme.c.terra, ::changed)
         }
         // Gök ve dünya bildirimleri kalktı (28 Aralık 2026, patronun isteği: Mevsimler sayfasıyla birlikte)
-        // İzinler Genel'den buraya, en alta (28 Aralık 2026, patronun isteği)
-        AppCard(padding = 4) { SettingsRow("privacy", Theme.c.sage, L("perms.title")) { onRoute("permissions") } }
+        // İzinler sayfası kalktı (28 Aralık 2026, patronun isteği: iOS ve Android zorunlu kılmıyor)
     }
 }
 
@@ -214,10 +204,7 @@ private fun ToggleRow(icon: String, tint: Color, title: String, note: String, on
     ) {
         DuoChip(icon, tint)
         Spacer(Modifier.width(14.dp))
-        Column(Modifier.weight(1f)) {
-            Text(title, color = Theme.c.text, fontSize = 16.sp)
-            Text(note, color = Theme.c.muted, fontSize = 12.sp)
-        }
+        Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
         Spacer(Modifier.width(8.dp))
         SoftSwitch(on, onChange, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
     }

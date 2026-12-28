@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">Hesab yoxdur, reklam yoxdur, izləmə yoxdur. Məkanınız, şəxsi məlumatlarınız, təqviminiz və sağlamlıq məlumatlarınız bizə gəlmir, heç bir serverimizdə saxlanmır. İcazələr yalnız telefonunuzun içində işləyir.</string>
     <string name="onboard_trust_services">Hava proqnozu və yaxınlıqdakı məscidlər üçün yalnız təxmini məkan (təxminən 1 km) həmin xidmətə gedir; kim olduğunuz getmir.</string>
     <string name="onboard_trust_servicesN">Hava proqnozu kimi məkana bağlı xidmətlərə yalnız təxmini məkan (təxminən 1 km) gedir; kim olduğunuz getmir.</string>
-    <string name="onboard_trust_later">Verdiyiniz icazələri istədiyiniz an Parametrlər › İcazələr bölməsində görüb bağlayarsınız.</string>
+    <string name="onboard_trust_later">Verdiyiniz icazələri istədiyiniz an telefonunuzun parametrlərindən bağlaya bilərsiniz.</string>
     <string name="perms_title">İcazələr</string>
     <string name="perms_status_on">Açıq</string>
     <string name="perms_status_off">Bağlı</string>

@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">Hesap yok, reklam yok, takip yok. Konumunuz, kişisel bilgileriniz, takviminiz ve sağlık verileriniz bize gelmez; hiçbir sunucumuzda saklanmaz. İzinler yalnız telefonunuzun içinde iş görür.</string>
     <string name="onboard_trust_services">Hava durumu ve yakındaki camiler için yalnız yaklaşık konum (yaklaşık 1 km) ilgili servise gider; kim olduğunuz gitmez.</string>
     <string name="onboard_trust_servicesN">Hava durumu gibi konuma bağlı servislere yalnız yaklaşık konum (yaklaşık 1 km) gider; kim olduğunuz gitmez.</string>
-    <string name="onboard_trust_later">Verdiğiniz izinleri istediğiniz an Ayarlar › İzinler\'den görür, kapatırsınız.</string>
+    <string name="onboard_trust_later">Verdiğiniz izinleri istediğiniz an telefonunuzun ayarlarından kapatabilirsiniz.</string>
     <string name="perms_title">İzinler</string>
     <string name="perms_status_on">Açık</string>
     <string name="perms_status_off">Kapalı</string>

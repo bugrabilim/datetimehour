@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">Hisob yoʻq, reklama yoʻq, kuzatuv yoʻq. Joylashuvingiz, shaxsiy maʼlumotlaringiz, taqvim va sogʻliq maʼlumotlaringiz bizga hech qachon yetib kelmaydi va bizning hech bir serverimizda saqlanmaydi. Ruxsatlar faqat telefoningiz ichida ishlaydi.</string>
     <string name="onboard_trust_services">Ob-havo va yaqin masjidlar uchun tegishli xizmatga faqat taxminiy joylashuv (taxminan 1 km) yuboriladi, kimligingiz hech qachon yuborilmaydi.</string>
     <string name="onboard_trust_servicesN">Ob-havo kabi joylashuvga asoslangan xizmatlar uchun faqat taxminiy joylashuv (taxminan 1 km) yuboriladi, kimligingiz hech qachon yuborilmaydi.</string>
-    <string name="onboard_trust_later">Har qanday ruxsatni istalgan vaqtda Sozlamalar › Ruxsatlar boʻlimida koʻrishingiz va oʻchirishingiz mumkin.</string>
+    <string name="onboard_trust_later">Har qanday ruxsatni istalgan vaqtda telefon sozlamalarida oʻchirishingiz mumkin.</string>
     <string name="perms_title">Ruxsatlar</string>
     <string name="perms_status_on">Yoqiq</string>
     <string name="perms_status_off">Oʻchiq</string>

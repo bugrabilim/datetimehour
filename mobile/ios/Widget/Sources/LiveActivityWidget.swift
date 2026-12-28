@@ -17,7 +17,7 @@ struct SaatLiveActivity: Widget {
                 } else {
                     LiveLockScreen(attributes: context.attributes, state: context.state, stale: context.isStale)
                         .activityBackgroundTint(Theme.bg)
-                        .activitySystemActionForegroundColor(Theme.accent)
+                        .activitySystemActionForegroundColor(Theme.text)
                 }
             }
             // Hava kartına dokununca Hava sekmesi; diğerlerinde uygulama kaldığı yerde açılır
@@ -32,7 +32,7 @@ struct SaatLiveActivity: Widget {
                         if a.isWeather {
                             LiveWeatherStyle.glyph(s.symbol)
                         } else {
-                            Image(systemName: a.symbol).foregroundStyle(Theme.accent)
+                            Image(systemName: a.symbol).foregroundStyle(.white)
                         }
                     }
                     .font(.subheadline.weight(.semibold))
@@ -46,7 +46,7 @@ struct SaatLiveActivity: Widget {
                     } else {
                         LiveTime(attributes: a, state: s)
                             .font(.title2.weight(.semibold).monospacedDigit())
-                            .foregroundStyle(Theme.accent)
+                            .foregroundStyle(.white)
                     }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
@@ -67,7 +67,7 @@ struct SaatLiveActivity: Widget {
                             }
                             if !a.countsUp, s.start < s.date {
                                 ProgressView(timerInterval: s.start...s.date, countsDown: true) { EmptyView() } currentValueLabel: { EmptyView() }
-                                    .tint(Theme.accent)
+                                    .tint(.white)
                             }
                         }
                     }
@@ -76,7 +76,7 @@ struct SaatLiveActivity: Widget {
                 if a.isWeather {
                     LiveWeatherStyle.glyph(s.symbol)
                 } else {
-                    Image(systemName: a.symbol).foregroundStyle(Theme.accent)
+                    Image(systemName: a.symbol).foregroundStyle(.white)
                 }
             } compactTrailing: {
                 if a.isWeather {
@@ -87,7 +87,7 @@ struct SaatLiveActivity: Widget {
                     LiveTime(attributes: a, state: s)
                         .monospacedDigit()
                         .frame(maxWidth: 64)
-                        .foregroundStyle(Theme.accent)
+                        .foregroundStyle(.white)
                 }
             } minimal: {
                 if a.isWeather {
@@ -97,11 +97,11 @@ struct SaatLiveActivity: Widget {
                         .foregroundStyle(.white)
                         .environment(\.layoutDirection, .leftToRight)
                 } else {
-                    Image(systemName: a.symbol).foregroundStyle(Theme.accent)
+                    Image(systemName: a.symbol).foregroundStyle(.white)
                 }
             }
             .widgetURL(a.isWeather ? URL(string: "saattarih://weather") : nil)
-            .keylineTint(a.isWeather ? LiveWeatherStyle.sky : Theme.accent)
+            .keylineTint(a.isWeather ? LiveWeatherStyle.sky : .white)
         }
     }
 }
@@ -169,6 +169,9 @@ private struct LiveTime: View {
             }
         }
         .multilineTextAlignment(.trailing)
+        // Saniye değişirken rakamlar aşağı kaymasın (28 Aralık 2026, patronun bildirimi): geçiş yok, eşit genişlikli rakam
+        .contentTransition(.identity)
+        .monospacedDigit()
         .environment(\.layoutDirection, .leftToRight)
     }
 }
@@ -183,7 +186,7 @@ private struct LiveLockScreen: View {
             HStack(spacing: 12) {
                 Image(systemName: attributes.symbol)
                     .font(.title2)
-                    .foregroundStyle(Theme.accent)
+                    .foregroundStyle(Theme.muted)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(state.title).font(.headline).foregroundStyle(Theme.text).lineLimit(1)
                     if !state.subtitle.isEmpty {
@@ -192,13 +195,13 @@ private struct LiveLockScreen: View {
                 }
                 Spacer(minLength: 8)
                 LiveTime(attributes: attributes, state: state)
-                    .font(.system(size: 34, weight: .semibold, design: .rounded).monospacedDigit())
-                    .foregroundStyle(Theme.accent)
+                    .font(.system(size: 34, weight: .medium, design: .rounded).monospacedDigit())
+                    .foregroundStyle(Theme.text)
                     .opacity(stale ? 0.5 : 1)
             }
             if !attributes.countsUp, state.start < state.date {
                 ProgressView(timerInterval: state.start...state.date, countsDown: true) { EmptyView() } currentValueLabel: { EmptyView() }
-                    .tint(Theme.accent)
+                    .tint(Theme.muted)
             }
         }
         .padding(16)

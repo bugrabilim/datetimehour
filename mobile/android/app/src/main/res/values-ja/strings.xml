@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">アカウントも広告もトラッキングもありません。位置情報、個人情報、カレンダー、健康データが私たちに届くことはなく、どのサーバーにも保存されません。許可はあなたのスマートフォンの中だけで使われます。</string>
     <string name="onboard_trust_services">天気と近くのモスクの検索には、おおよその位置（約1km）だけがそのサービスに送られます。あなたが誰かは送られません。</string>
     <string name="onboard_trust_servicesN">天気など位置に関わるサービスには、おおよその位置（約1km）だけが送られます。あなたが誰かは送られません。</string>
-    <string name="onboard_trust_later">許可はいつでも 設定 › 許可 で確認し、オフにできます。</string>
+    <string name="onboard_trust_later">許可はいつでも端末の設定でオフにできます。</string>
     <string name="perms_title">許可</string>
     <string name="perms_status_on">オン</string>
     <string name="perms_status_off">オフ</string>

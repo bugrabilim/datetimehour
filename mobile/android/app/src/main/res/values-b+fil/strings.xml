@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">Walang account, walang ad, walang tracking. Hindi kailanman nakararating sa amin ang lokasyon, personal na impormasyon, kalendaryo at health data mo, at hindi ito iniimbak sa anumang server namin. Sa loob lang ng telepono mo gumagana ang mga pahintulot.</string>
     <string name="onboard_trust_services">Para sa panahon at kalapit na moske, tinatayang lokasyon lang (mga 1 km) ang napupunta sa serbisyo, hindi kung sino ka.</string>
     <string name="onboard_trust_servicesN">Sa mga serbisyong nakabatay sa lokasyon gaya ng panahon, tinatayang lokasyon lang (mga 1 km) ang napupunta, hindi kung sino ka.</string>
-    <string name="onboard_trust_later">Makikita at mapapatay mo ang anumang pahintulot anumang oras sa Settings › Mga pahintulot.</string>
+    <string name="onboard_trust_later">Mapapatay mo ang anumang pahintulot anumang oras sa settings ng iyong telepono.</string>
     <string name="perms_title">Mga pahintulot</string>
     <string name="perms_status_on">Bukas</string>
     <string name="perms_status_off">Sarado</string>

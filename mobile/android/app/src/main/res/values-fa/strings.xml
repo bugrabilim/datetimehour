@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">بدون حساب، بدون تبلیغ، بدون ردیابی. موقعیت، اطلاعات شخصی، تقویم و داده‌های سلامت شما به ما نمی‌رسد و روی هیچ سروری از ما ذخیره نمی‌شود. مجوزها فقط درون گوشی شما کار می‌کنند.</string>
     <string name="onboard_trust_services">برای آب‌وهوا و مسجدهای نزدیک فقط موقعیت تقریبی (حدود 1 کیلومتر) به سرویس مربوط فرستاده می‌شود، هرگز هویت شما.</string>
     <string name="onboard_trust_servicesN">به سرویس‌های وابسته به مکان، مثل آب‌وهوا، فقط موقعیت تقریبی (حدود 1 کیلومتر) فرستاده می‌شود، هرگز هویت شما.</string>
-    <string name="onboard_trust_later">مجوزهایی را که داده‌اید هر وقت خواستید در تنظیمات › مجوزها می‌بینید و خاموش می‌کنید.</string>
+    <string name="onboard_trust_later">مجوزهایی را که داده‌اید هر وقت خواستید از تنظیمات گوشی خاموش کنید.</string>
     <string name="perms_title">مجوزها</string>
     <string name="perms_status_on">روشن</string>
     <string name="perms_status_off">خاموش</string>

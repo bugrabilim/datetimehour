@@ -552939,133 +552939,133 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verdiğiniz izinleri istediğiniz an Ayarlar › İzinler'den görür, kapatırsınız."
+            "value": "Verdiğiniz izinleri istediğiniz an telefonunuzun ayarlarından kapatabilirsiniz."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can see and turn off any permission at any time in Settings › Permissions."
+            "value": "You can turn off any permission at any time in your phone's settings."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erteilte Berechtigungen sehen und widerrufen Sie jederzeit unter Einstellungen › Berechtigungen."
+            "value": "Erteilte Berechtigungen können Sie jederzeit in den Einstellungen Ihres Telefons widerrufen."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verdiyiniz icazələri istədiyiniz an Parametrlər › İcazələr bölməsində görüb bağlayarsınız."
+            "value": "Verdiyiniz icazələri istədiyiniz an telefonunuzun parametrlərindən bağlaya bilərsiniz."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يمكنك رؤية أي إذن وإيقافه في أي وقت من الإعدادات › الأذونات."
+            "value": "يمكنك إيقاف أي إذن في أي وقت من إعدادات هاتفك."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anda bisa melihat dan mematikan izin kapan saja di Pengaturan › Izin."
+            "value": "Anda bisa mematikan izin kapan saja di pengaturan ponsel."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "دی گئی اجازتیں جب چاہیں ترتیبات › اجازتیں میں دیکھیں اور بند کریں۔"
+            "value": "دی گئی اجازتیں جب چاہیں اپنے فون کی ترتیبات سے بند کر سکتے ہیں۔"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "مجوزهایی را که داده‌اید هر وقت خواستید در تنظیمات › مجوزها می‌بینید و خاموش می‌کنید."
+            "value": "مجوزهایی را که داده‌اید هر وقت خواستید از تنظیمات گوشی خاموش کنید."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vous pouvez voir et retirer chaque autorisation à tout moment dans Réglages › Autorisations."
+            "value": "Vous pouvez retirer chaque autorisation à tout moment dans les réglages de votre téléphone."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Выданные разрешения можно посмотреть и отключить в любой момент: Настройки › Разрешения."
+            "value": "Выданные разрешения можно отключить в любой момент в настройках телефона."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "許可はいつでも 設定 › 許可 で確認し、オフにできます。"
+            "value": "許可はいつでも端末の設定でオフにできます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "허용한 권한은 언제든 설정 › 권한에서 확인하고 끌 수 있어요."
+            "value": "허용한 권한은 언제든 휴대폰 설정에서 끌 수 있어요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "随时可在 设置 › 权限 中查看并关闭任何权限。"
+            "value": "随时可在手机设置中关闭任何权限。"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Makikita at mapapatay mo ang anumang pahintulot anumang oras sa Settings › Mga pahintulot."
+            "value": "Mapapatay mo ang anumang pahintulot anumang oras sa settings ng iyong telepono."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ดูและปิดสิทธิ์ใดก็ได้ทุกเมื่อที่ การตั้งค่า › สิทธิ์"
+            "value": "ปิดสิทธิ์ใดก็ได้ทุกเมื่อในการตั้งค่าของโทรศัพท์"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puede ver y desactivar cualquier permiso cuando quiera en Ajustes › Permisos."
+            "value": "Puede desactivar cualquier permiso cuando quiera en los ajustes del teléfono."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Você pode ver e desligar qualquer permissão a qualquer momento em Ajustes › Permissões."
+            "value": "Você pode desligar qualquer permissão a qualquer momento nos ajustes do celular."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "दी गई अनुमतियाँ जब चाहें सेटिंग्स › अनुमतियाँ में देखें और बंद करें।"
+            "value": "दी गई अनुमतियाँ जब चाहें अपने फ़ोन की सेटिंग्स में बंद कर सकते हैं।"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "যেকোনো অনুমতি যেকোনো সময় সেটিংস › অনুমতিতে দেখতে ও বন্ধ করতে পারেন।"
+            "value": "যেকোনো অনুমতি যেকোনো সময় ফোনের সেটিংসে বন্ধ করতে পারেন।"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anda boleh melihat dan mematikan kebenaran bila-bila masa dalam Tetapan › Kebenaran."
+            "value": "Anda boleh mematikan kebenaran bila-bila masa dalam tetapan telefon."
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Har qanday ruxsatni istalgan vaqtda Sozlamalar › Ruxsatlar boʻlimida koʻrishingiz va oʻchirishingiz mumkin."
+            "value": "Har qanday ruxsatni istalgan vaqtda telefon sozlamalarida oʻchirishingiz mumkin."
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Кез келген рұқсатты кез келген уақытта Параметрлер › Рұқсаттар бөлімінде көріп, өшіре аласыз."
+            "value": "Кез келген рұқсатты кез келген уақытта телефон параметрлерінен өшіре аласыз."
           }
         }
       }

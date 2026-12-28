@@ -67,74 +67,7 @@ enum AppPermissions {
     }
 }
 
-struct PermissionsView: View {
-    @State private var items: [AppPermissions.Item] = []
-    @Environment(\.scenePhase) private var phase
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                TrustCard()
-                Text(L("perms.note")).font(.footnote).foregroundStyle(Theme.muted)
-                    .fixedSize(horizontal: false, vertical: true)
-                ForEach(items) { item in
-                    Button { AppPermissions.open(item.id) } label: { PermissionRow(item: item) }
-                        .buttonStyle(.plain)
-                        .disabled(item.state == nil)
-                }
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(L("perms.notUsed.title")).font(.headline).foregroundStyle(Theme.text)
-                    Text(L("perms.notUsed.ios")).font(.subheadline).foregroundStyle(Theme.muted)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .card(padding: 16)
-                RoundButton(title: L("perms.open"), prominent: true) { AppPermissions.open("app") }
-            }
-            .padding(16)
-        }
-        .themedBackground()
-        .navigationTitle(L("perms.title"))
-        // Ayarlar'dan dönünce durum yenilenir
-        .task(id: phase) { if phase == .active { items = await AppPermissions.items() } }
-    }
-}
-
-private struct PermissionRow: View {
-    let item: AppPermissions.Item
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            // İki tonlu simge (8 Kasım 2026, DUOTONE.md): İzinler sayfasında hepsi adaçayı
-            DuoChip(name: item.icon, color: Theme.sage)
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text(L("perms.\(item.id).title")).font(.headline).foregroundStyle(Theme.text)
-                    Spacer(minLength: 8)
-                    chip
-                }
-                Text(Onboarding.permWhy(item.id)).font(.footnote).foregroundStyle(Theme.muted)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .card(padding: 14)
-        .accessibilityElement(children: .combine)
-    }
-
-    /// Durum hapı: Açık (vurgu rengi), Kapalı ve Sorulmadı (soluk)
-    private var chip: some View {
-        let key = item.state == nil ? "perms.status.ask" : item.state == true ? "perms.status.on" : "perms.status.off"
-        let on = item.state == true
-        return Text(L(key))
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(on ? Theme.onAccent : Theme.muted)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 4)
-            .background(on ? Theme.accent : Theme.surface2, in: Capsule())
-    }
-}
+// İzinler sayfası kalktı (28 Aralık 2026, patronun isteği: iOS ve Android zorunlu kılmıyor); izin öncesi açıklama ve sayfaya ilk girişte izin aşağıda
 
 /// İzinler sayfaya ilk girişte (24 Aralık 2026, patronun kararı, soru 114): her sayfanın izinleri o sayfa ilk açıldığında tek tek,
 /// önce tek cümlelik açıklamayla sorulur (alarm: AlarmKit, mikrofon, konuşma tanıma; takvim; pomodoro: Ekran Süresi;

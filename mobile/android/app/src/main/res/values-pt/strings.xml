@@ -4037,7 +4037,7 @@
     <string name="onboard_trust_text">Sem conta, sem anúncios, sem rastreamento. Sua localização, seus dados pessoais, sua agenda e seus dados de saúde nunca chegam até nós nem ficam em nenhum servidor nosso. As permissões só funcionam dentro do seu celular.</string>
     <string name="onboard_trust_services">Para o clima e mesquitas próximas, só uma localização aproximada (cerca de 1 km) vai para o serviço, nunca quem você é.</string>
     <string name="onboard_trust_servicesN">Para serviços que dependem do local, como o clima, só vai uma localização aproximada (cerca de 1 km), nunca quem você é.</string>
-    <string name="onboard_trust_later">Você pode ver e desligar qualquer permissão a qualquer momento em Ajustes › Permissões.</string>
+    <string name="onboard_trust_later">Você pode desligar qualquer permissão a qualquer momento nos ajustes do celular.</string>
     <string name="perms_title">Permissões</string>
     <string name="perms_status_on">Ativada</string>
     <string name="perms_status_off">Desativada</string>

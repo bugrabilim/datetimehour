@@ -85,57 +85,7 @@ object AppPermissions {
     }
 }
 
-@Composable
-fun PermissionsScreen() {
-    val context = LocalContext.current
-    // Ayarlardan dönünce durumlar yenilensin
-    var tick by remember { mutableIntStateOf(0) }
-    LifecycleResumeEffect(Unit) {
-        tick++
-        onPauseOrDispose { }
-    }
-    val items = remember { AppPermissions.items() }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        TrustCard()
-        Text(L("perms.note"), color = Theme.c.muted, fontSize = 14.sp, lineHeight = 20.sp)
-        AppCard(padding = 4) {
-            for (item in items) {
-                val on = remember(tick) { runCatching { item.granted(context) }.getOrDefault(false) }
-                PermissionRow(item.id, item.icon, on) { AppPermissions.open(context, item) }
-            }
-        }
-        AppCard(padding = 16) {
-            SectionTitle(L("perms.notUsed.title"))
-            Text(L("perms.notUsed.android"), color = Theme.c.muted, fontSize = 14.sp, lineHeight = 20.sp)
-        }
-        RoundButton(L("perms.open"), false, Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            runCatching { context.startActivity(AppPermissions.appDetails(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-        }
-    }
-}
-
-/** İzin satırı: iki tonlu simge (adaçayı), ad, ne için; sağda durum (Açık / Kapalı) */
-@Composable
-private fun PermissionRow(id: String, icon: String, on: Boolean, onClick: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        DuoChip(icon, Theme.c.sage)
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(L("perms.$id.title"), color = Theme.c.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-            Text(Onboarding.permWhy(id), color = Theme.c.muted, fontSize = 13.sp, lineHeight = 18.sp)
-        }
-        Spacer(Modifier.width(10.dp))
-        Text(
-            L(if (on) "perms.status.on" else "perms.status.off"),
-            Modifier.background(if (on) Theme.c.accent.copy(alpha = 0.14f) else Theme.c.surface2, RoundedCornerShape(50))
-                .padding(horizontal = 10.dp, vertical = 4.dp),
-            color = if (on) Theme.c.accent else Theme.c.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
-        )
-    }
-}
+// İzinler sayfası kalktı (28 Aralık 2026, patronun isteği: iOS ve Android zorunlu kılmıyor)
 
 /**
  * Sayfaya ilk girişte izinler (24 Aralık 2026, patronun kararı, soru 114): sayfa ilk açılınca o sayfanın özelliklerinin izinleri,
