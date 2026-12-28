@@ -91,8 +91,6 @@ enum AllPrefs {
         // Ayarlar grubu (28 Aralık 2026, patronun isteği: "başlıkları buton yap, ayarlar menüsü çok karışık")
         AllEntry(id: "set:account", titleKey: "account.title", icon: "person.crop.circle", cat: .settings, feature: nil, route: .account),
         AllEntry(id: "set:general", titleKey: "settings.color.general", icon: "gearshape", cat: .settings, feature: nil, route: .settingsGroup("general")),
-        AllEntry(id: "set:look", titleKey: "settings.group.look", icon: "paintpalette", cat: .settings, feature: nil, route: .settingsGroup("look")),
-        AllEntry(id: "set:support", titleKey: "support.title", icon: "info.circle", cat: .settings, feature: nil, route: .settingsGroup("support")),
         // Rozetler kendi karesiyle (28 Aralık 2026, patron: "Rozetler butonu nerede göremiyorum")
         AllEntry(id: "set:badges", titleKey: "badges.h1", icon: "rosette", cat: .settings, feature: nil, route: .badges),
     ]

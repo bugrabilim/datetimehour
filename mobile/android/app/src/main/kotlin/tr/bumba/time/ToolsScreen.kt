@@ -77,7 +77,7 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         "sleep" -> Page(L("sleep.title"), onRoute, back = !fromBar, showTitle = false) { SleepScreen() }
         "settings" -> Page(L("settings.title"), onRoute) { SettingsScreen(onRoute) }
         // Tümü'deki Ayarlar grubunun düğmeleri (28 Aralık 2026): her başlık kendi sayfası
-        "settings:general", "settings:look", "settings:support" -> {
+        "settings:general" -> {
             Nav.settingsBack = route
             val g = route.removePrefix("settings:")
             Page(L(SETTINGS_GROUP_TITLES.getValue(g)), onRoute) { SettingsScreen(onRoute, group = g) }

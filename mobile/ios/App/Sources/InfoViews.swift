@@ -21,7 +21,7 @@ struct SettingsView: View {
     private func inGroup(_ g: String) -> Bool { group == nil || group == g }
 
     /// Grupların adları (Tümü'deki düğmeler ve sayfa başlıkları; Android SETTINGS_GROUP_TITLES ile aynı)
-    static let groupTitles = ["general": "settings.color.general", "look": "settings.group.look", "support": "support.title"]
+    static let groupTitles = ["general": "settings.color.general"]
 
     private func shows(_ keys: String...) -> Bool {
         let q = query.trimmingCharacters(in: .whitespaces)
@@ -74,14 +74,14 @@ struct SettingsView: View {
                     }
                 }
             }
-            if inGroup("look"), look.contains(where: { shows($0) }) {
-                Section(L("settings.group.look")) {
+            // Uygulama rengi (yalnız atmosfer), tema ve yazı boyutu Genel'in altında; ayrı "Renk ve görünüm" kutusu kalktı
+            // (28 Aralık 2026, patronun isteği)
+            if inGroup("general"), look.contains(where: { shows($0) }) {
+                Section {
                     if shows("settings.color") {
                         NavigationLink { AccentPickerView() } label: {
                             HStack {
                                 BoxLabel(L("settings.color"), duo: "palette", tint: Theme.dusk)
-                                Spacer()
-                                Circle().fill(Theme.accent).frame(width: 18, height: 18)
                             }
                         }
                     }
@@ -119,7 +119,8 @@ struct SettingsView: View {
                 }
             }
             // Puanla ve paylaş (28 Aralık 2026: QR kod, hata bildir, diğer ürünler, sürüm ve tanıtım satırları kalktı)
-            if inGroup("support"), support.contains(where: { shows($0) }) {
+            // Destek ve paylaşım ayrı kutu değil, Genel'in sonunda (28 Aralık 2026, patronun isteği)
+            if inGroup("general"), support.contains(where: { shows($0) }) {
                 SupportSection()
                 // Hakkında Ayarlar'dadır (Seçenek B); rozetler Tümü'nde, Tümü yokken (hiçbir özellik açık değil) burada
                 Section {
@@ -196,34 +197,9 @@ struct AccentPickerView: View {
             } header: {
                 Text(L("atmo.title"))
             } footer: {
-                Text(L("atmo.daylightNote") + " " + L("atmo.note"))
+                Text(L("atmo.daylightNote"))
             }
-            ForEach(AccentPalette.Group.allCases, id: \.self) { group in
-                Section(L("settings.color.\(group.rawValue)")) {
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 6), spacing: 12) {
-                        let colors = AccentPalette.all.filter { $0.group == group }
-                        ForEach(Array(colors.enumerated()), id: \.element.id) { i, p in
-                            swatch(p, label: L("settings.color.\(group.rawValue)") + " \(i + 1)")
-                        }
-                    }
-                    .padding(.vertical, 6)
-                }
-            }
-            Section {
-                HStack(spacing: 12) {
-                    AnalogClock(date: Date(), showSeconds: true).frame(width: 64, height: 64)
-                    Text(L("app.displayName")).font(.headline)
-                    Spacer()
-                    Text(L("settings.color.sample")).font(.subheadline.weight(.semibold))
-                        .padding(.horizontal, 12).padding(.vertical, 6)
-                        .background(Theme.accent, in: Capsule())
-                        .foregroundStyle(Theme.bg)
-                }
-                .foregroundStyle(Theme.accent)
-            }
-            Section {
-                Button(L("world.reset")) { accent = AccentPalette.defaultID }
-            }
+            // Renk seçenekleri, örnek ve sıfırlama kalktı; yalnız atmosfer (28 Aralık 2026, patronun isteği)
         }
         .themedBackground()
         .tint(Theme.accent)

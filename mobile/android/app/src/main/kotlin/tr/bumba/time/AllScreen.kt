@@ -178,8 +178,6 @@ object AllPrefs {
         // Ayarlar grubu (28 Aralık 2026, patronun isteği: "başlıkları buton yap, ayarlar menüsü çok karışık")
         AllEntry("set:account", "account.title", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "account"),
         AllEntry("set:general", "settings.color.general", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:general"),
-        AllEntry("set:look", "settings.group.look", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:look"),
-        AllEntry("set:support", "support.title", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:support"),
         // Rozetler kendi karesiyle (28 Aralık 2026, patron: "Rozetler butonu nerede göremiyorum")
         AllEntry("set:badges", "badges.h1", Icons.Filled.MilitaryTech, AllCat.SETTINGS, null, route = "badges"),
     )

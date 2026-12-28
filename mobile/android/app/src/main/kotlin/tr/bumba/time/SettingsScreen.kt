@@ -160,9 +160,9 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
                 if (shows("android.shortcuts.title")) SettingsRow("shortcut", Theme.c.sky, L("android.shortcuts.title")) { note = L("android.shortcuts.title") to L("android.shortcuts.note") }
             }
         }
-        // Renk ve görünüm
-        if (inGroup("look") && shows(*look)) {
-            if (group == null) SectionTitle(L("settings.group.look"), Modifier.padding(top = 6.dp))
+        // Uygulama rengi (yalnız atmosfer), tema ve yazı boyutu Genel'in altında; ayrı "Renk ve görünüm" kutusu kalktı
+        // (28 Aralık 2026, patronun isteği)
+        if (inGroup("general") && shows(*look)) {
             if (shows("settings.color")) AppCard(padding = 4) {
                 Row(
                     Modifier.fillMaxWidth().clickable { onRoute("color") }.padding(horizontal = 12.dp, vertical = 10.dp),
@@ -171,7 +171,6 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
                     DuoChip("palette", Theme.c.dusk)
                     Spacer(Modifier.width(14.dp))
                     Text(L("settings.color"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
-                    Box(Modifier.size(18.dp).background(Theme.c.accent, CircleShape))
                     Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Theme.c.muted)
                 }
             }
@@ -190,7 +189,8 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
             if (shows("fontScale.title")) FontScaleCard()
         }
         // Destek: puanla ve paylaş (28 Aralık 2026: QR kod, hata bildir, diğer ürünler, sürüm ve tanıtım satırları kalktı)
-        if (inGroup("support") && shows(*support)) {
+        // Destek ve paylaşım ayrı kutu değil, Genel'in sonunda (28 Aralık 2026, patronun isteği)
+        if (inGroup("general") && shows(*support)) {
             SupportCard(onRoute)
             // Hakkında Ayarlar'dadır (Seçenek B); rozetler Tümü'nde, Tümü yokken (hiçbir özellik açık değil) burada
             AppCard(padding = 4) {
@@ -215,7 +215,7 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
 }
 
 /** Ayarlar gruplarının adları (Tümü'deki düğmeler ve sayfa başlıkları) */
-val SETTINGS_GROUP_TITLES = mapOf("general" to "settings.color.general", "look" to "settings.group.look", "support" to "support.title")
+val SETTINGS_GROUP_TITLES = mapOf("general" to "settings.color.general")
 
 @Composable
 private fun SettingsRow(icon: String, tint: Color, title: String, onClick: () -> Unit) {
@@ -243,43 +243,8 @@ fun ColorScreen() {
                 Atmosphere.ALL.forEach { AtmosphereCard(it) }
             }
             Text(L("atmo.daylightNote"), color = Theme.c.muted, fontSize = 12.sp)
-            Text(L("atmo.note"), color = Theme.c.muted, fontSize = 12.sp)
         }
-        // Duvar kâğıdı renkleri (Material You; Android 12+, 2. analiz #167)
-        if (AccentPalette.hasDynamic) AppCard {
-            val on = Prefs.accent == AccentPalette.DYNAMIC_ID
-            Row(Modifier.fillMaxWidth().clickable { Prefs.saveAccent(AccentPalette.DYNAMIC_ID) }.padding(vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Swatch(AccentPalette.find(AccentPalette.DYNAMIC_ID), L("theme.dynamic"))
-                Column(Modifier.weight(1f)) {
-                    Text(L("theme.dynamic"), color = if (on) Theme.c.accent else Theme.c.text, fontSize = 16.sp,
-                        fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal)
-                    Text(L("theme.dynamicNote"), color = Theme.c.muted, fontSize = 12.sp)
-                }
-            }
-        }
-        for (g in AccentPalette.GROUPS) {
-            AppCard {
-                SectionTitle(L("settings.color.$g"))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    AccentPalette.ALL.filter { it.group == g }.forEachIndexed { i, p ->
-                        Swatch(p, L("settings.color.$g") + " ${i + 1}")
-                    }
-                }
-            }
-        }
-        AppCard {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                AnalogClock(rememberNow().atZone(java.time.ZoneId.systemDefault()), Modifier.size(64.dp))
-                Text(L("app.displayName"), Modifier.weight(1f), color = Theme.c.accent, fontWeight = FontWeight.SemiBold)
-                Text(
-                    L("settings.color.sample"),
-                    Modifier.background(Theme.c.accent, RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 6.dp),
-                    color = Theme.c.bg, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-                )
-            }
-        }
-        TextButton(onClick = { Prefs.saveAccent(AccentPalette.DEFAULT_ID) }) { Text(L("world.reset"), color = Theme.c.accent) }
+        // Renk seçenekleri, örnek ve sıfırlama kalktı; yalnız atmosfer (28 Aralık 2026, patronun isteği)
     }
 }
 
