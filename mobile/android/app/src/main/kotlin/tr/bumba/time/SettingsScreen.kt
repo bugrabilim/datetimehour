@@ -361,7 +361,7 @@ fun AboutScreen() {
             )
         }
         // E-posta listesi, gizlilik bağlantısı ve lisanslar Hakkında'dan kalktı (28 Aralık 2026, patronun isteği):
-        // gizlilik ve lisanslar üye ol ekranında (LegalLinks), liste formu hesap sayfasının 6. bölümünde (ListSignupScreen)
+        // gizlilik ve lisanslar üye ol ekranında (LegalLinks), liste yalnız sitede
     }
 }
 
@@ -384,93 +384,7 @@ fun LegalLinks() {
     }
 }
 
-/** Hesap sayfasının 6. bölümünden açılan e-posta listesi sayfası */
-@Composable
-fun ListSignupScreen() {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) { ListSignup() }
-}
-
 internal fun privacyUrl(): String {
     val l = Strings.lang
     return "https://time.bumba.tr" + if (l == "tr") "/gizlilik/" else "/$l/privacy/"
-}
-
-/** Ortak Bumba listesine katılım talebi (standart 5.43, madde 6: onay kutusu ve aydınlatma bağlantısı yok,
- *  açık rıza ilk e-postadaki onay bağlantısıyla; cevap beklenmeden "Katılım talebiniz alındı", hata gelirse adres geri yazılır) */
-@Composable
-private fun ListSignup() {
-    var email by rememberSaveable { mutableStateOf("") }
-    var received by remember { mutableStateOf(false) }
-    var error by remember { mutableStateOf<String?>(null) }
-    var shownAt by remember { mutableStateOf(0L) }
-    val scope = rememberCoroutineScope()
-    LaunchedEffect(shownAt) {
-        if (shownAt == 0L) return@LaunchedEffect
-        delay(10_000)
-        received = false
-    }
-    AppCard {
-        SectionTitle(L("list.label"))
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.weight(1f)) {
-                if (received) {
-                    Text(L("list.received"), Modifier.fillMaxWidth().clickable { received = false }.padding(vertical = 14.dp),
-                        color = Theme.c.ok, fontSize = 15.sp)
-                } else {
-                    OutlinedTextField(email, { email = it.trim(); error = null }, Modifier.fillMaxWidth(),
-                        placeholder = { Text(L("list.placeholder")) }, singleLine = true,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email))
-                }
-            }
-            RoundButton(L("list.submit"), true, Modifier.heightIn(min = 48.dp)) {
-                val address = email.trim()
-                if (!ListForm.valid(address)) { received = false; error = L("list.badEmail"); return@RoundButton }
-                error = null
-                email = ""
-                received = true
-                shownAt = System.currentTimeMillis()
-                scope.launch {
-                    val res = withContext(Dispatchers.IO) { ListForm.join(address) }
-                    if (res != "tamam") {
-                        received = false
-                        email = address
-                        error = L(if (res == "gecersiz-eposta") "list.badEmail" else "list.sendFail")
-                    }
-                }
-            }
-        }
-        error?.let { Text(it, color = Theme.c.err, fontSize = 13.sp) }
-    }
-}
-
-/** Liste servisinin isteği (sitedeki `main.js` `listForm` ile aynı alanlar; `riza` ve `donus` yok) */
-internal object ListForm {
-    private val pattern = Regex("^[^\\s@<>\"',;]+@[^\\s@<>\"',;]+\\.[^\\s@<>\"',;]{2,}$")
-
-    fun valid(email: String) = email.length <= 254 && pattern.matches(email)
-
-    fun fields(email: String): Map<String, String> {
-        val lang = if (Strings.lang == "tr") "tr" else "en"
-        val privacy = "https://time.bumba.tr" + if (lang == "tr") "/gizlilik/" else "/en/privacy/"
-        return mapOf("site" to "saat-tarih", "eposta" to email, "dil" to lang, "gizlilik" to privacy,
-            "kaynak" to "https://time.bumba.tr/android", "web_sitesi" to "")
-    }
-
-    /** Servisin `durum` cevabı ("tamam", "gecersiz-eposta", …); bağlantı yoksa "hata" */
-    fun join(email: String): String = runCatching {
-        val body = fields(email).entries.joinToString("&") { "${it.key}=${URLEncoder.encode(it.value, "UTF-8")}" }
-        val c = URL("https://bumbagroup.com/api/liste/katil").openConnection() as HttpURLConnection
-        c.instanceFollowRedirects = false
-        c.requestMethod = "POST"
-        c.doOutput = true
-        c.connectTimeout = 15_000
-        c.readTimeout = 15_000
-        c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
-        c.setRequestProperty("Accept", "application/json")
-        c.outputStream.use { it.write(body.toByteArray()) }
-        val stream = if (c.responseCode < 400) c.inputStream else c.errorStream
-        val text = stream?.bufferedReader()?.use { it.readText() } ?: ""
-        c.disconnect()
-        org.json.JSONObject(text).optString("durum", "hata")
-    }.getOrDefault("hata")
 }

@@ -661,9 +661,7 @@ private fun SignedIn(onRoute: (String) -> Unit, open: String, setOpen: (String) 
             Text(A("celebrateNote"), color = Theme.c.muted, fontSize = 13.sp)
             RoundButton(A("save"), true, Modifier.fillMaxWidth()) { run("emails", { Account.setCelebrate(celebrate) }, "account.saved") }
             CardMessage("emails")
-            Text(A("list"), color = Theme.c.text, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-            Text(A("listNote"), color = Theme.c.muted, fontSize = 13.sp)
-            TextButton({ onRoute("listSignup") }) { Text(A("listJoin"), color = Theme.c.accent) }
+            // E-posta listesi uygulamalardan kalktı, yalnız sitede (28 Aralık 2026, patronun isteği)
         }
     }
     Group(A("tabMembership"), open == "uyelikler", { toggle("uyelikler") }) {

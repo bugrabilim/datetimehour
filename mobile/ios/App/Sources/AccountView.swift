@@ -658,11 +658,7 @@ private struct AccountSignedIn: View {
                 run("emails", { await Account.shared.setCelebrate(on) }, ok: "account.saved")
             }
             message("emails")
-            VStack(alignment: .leading, spacing: 4) {
-                Text(A("list")).font(.subheadline.weight(.medium))
-                Text(A("listNote")).font(.footnote).foregroundStyle(Theme.muted)
-            }
-            NavigationLink(A("listJoin")) { ListSignupView() }
+            // E-posta listesi uygulamalardan kalktı, yalnız sitede (28 Aralık 2026, patronun isteği)
         } header: { Numbered(n: 6, title: A("emails")) }
     }
 

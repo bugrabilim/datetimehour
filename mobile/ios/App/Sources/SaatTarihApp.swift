@@ -744,7 +744,7 @@ enum DebugScreen: String, Identifiable {
         case .homeItems: HomeItemsView()
         case .privacy: PrivacyView()
         case .about: AboutView()
-        case .list: ListSignupView()
+        case .list: AboutView() // e-posta listesi uygulamadan kalktı (28 Aralık 2026)
         case .google: GoogleCalendarGuide()
         case .badges: BadgesView()
         case .notifications: NotificationsView()
