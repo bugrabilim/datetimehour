@@ -337,7 +337,7 @@ struct MoreTilesButton: View {
             .buttonStyle(.plain)
             .sheet(isPresented: $open) {
                 MoreTilesSheet(tiles: tiles) { open = false }
-                    .presentationDetents([.medium])
+                    .presentationDetents([.height(300)])
                     .presentationDragIndicator(.visible)
             }
     }
@@ -357,13 +357,14 @@ struct MoreTilesSheet: View {
                         // Pencere kapanınca açılsın (iki pencere üst üste açılamaz)
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { t.action() }
                     } label: {
-                        VStack(spacing: 8) {
-                            DuoChip(name: t.icon, color: Theme.accent, box: 48, glyph: 27)
-                            Text(t.title).font(.system(size: 14)).foregroundStyle(Theme.text)
-                                .multilineTextAlignment(.center).lineLimit(2)
+                        // Kutunun içinde ayrıca daire yok (patron: "buton içinde buton olmasın")
+                        VStack(spacing: 6) {
+                            DuoIcon(name: t.icon, size: 26, color: Theme.accent)
+                            Text(t.title).font(.system(size: 13)).foregroundStyle(Theme.text)
+                                .lineLimit(1).minimumScaleFactor(0.8)
                         }
-                        .frame(maxWidth: .infinity, minHeight: 112)
-                        .background(Theme.surface2, in: RoundedRectangle(cornerRadius: 20))
+                        .frame(maxWidth: .infinity, minHeight: 76)
+                        .background(Theme.surface2, in: RoundedRectangle(cornerRadius: 16))
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
