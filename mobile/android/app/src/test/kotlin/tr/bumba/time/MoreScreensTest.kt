@@ -142,6 +142,10 @@ class MoreScreensTest {
 
     @Test fun settings() = page("tr-ayarlar", "Ayarlar") { SettingsScreen({}) }
     @Test fun settingsGroup() = page("tr-ayarlar-genel", "Genel") { SettingsScreen({}, group = "general") }
+    /** Ayarlar sekmesindeki grup sayfaları tam boy (28 Aralık 2026, patronla gözden geçirme) */
+    @Test fun settingsGroupsFull() {
+        for ((g, t) in SETTINGS_GROUP_TITLES) page("tr-ayarlar-$g-tam", L(t), qualifiers = "tr-h2600dp") { SettingsScreen({}, group = g) }
+    }
     @Test fun colors() = page("tr-renk", "Uygulama rengi") { ColorScreen() }
     @Test fun about() = page("tr-hakkinda", "Hakkında") { AboutScreen() }
     @Test fun aboutDark() = page("tr-hakkinda-koyu", "Hakkında", dark = true) { AboutScreen() }
