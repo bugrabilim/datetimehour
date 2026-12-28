@@ -152,10 +152,11 @@ object AllPrefs {
         AllEntry("countdowns", "tools.hub.cards.countdown.name", Icons.Filled.HourglassBottom, AllCat.TIME, Tab.TOOLS, route = "countdowns", words = "countdowns.heading", grid = false),
         AllEntry("stopwatch", "tools.hub.cards.stopwatch.name", Icons.Filled.Timer, AllCat.TIME, Tab.TOOLS, route = "stopwatch", grid = false),
         AllEntry("sleep", "sleep.title", Icons.Filled.Bedtime, AllCat.TIME, Tab.TOOLS, route = "sleep", grid = false),
-        AllEntry("chess", "chess.h1", Icons.Filled.Games, AllCat.TIME, Tab.TOOLS, route = "chess"),
+        AllEntry("chess", "chess.h1", Icons.Filled.Games, AllCat.TIME, Tab.TOOLS, route = "chess", grid = false),
         AllEntry("calendar", "tab.calendar", Icons.Filled.CalendarMonth, AllCat.PLAN, Tab.CALENDAR, tab = Tab.CALENDAR,
             words = "leaf.title relday.title", grid = false),
-        AllEntry("groups", "group.title", Icons.Filled.Groups, AllCat.PLAN, Tab.TOOLS, route = "groups",
+        // Gruplar Ayarlar grubunda (28 Aralık 2026, patronun isteği)
+        AllEntry("groups", "group.title", Icons.Filled.Groups, AllCat.SETTINGS, Tab.TOOLS, route = "groups",
             words = "circle.title circle.kindZikir circle.kindHatim group.k.geri-sayim group.k.dunya group.k.oylama group.k.alarm group.k.gozlem"),
         AllEntry("greet", "greet.title", Icons.Filled.Celebration, AllCat.PLAN, Tab.TOOLS, route = "greet",
             words = "greet.titleN greet.birthday greet.newyear greet.anniversary greet.graduation greet.newjob", grid = false),
@@ -344,10 +345,12 @@ fun AllScreen(onRoute: (String?) -> Unit) {
                 // İbadet kareleri Vakitler › Daha fazla'da (28 Aralık 2026, patronun isteği); Vakitler alt çubukta değilse
                 // yalnız Vakitler karesi kalır. Aramada hepsi çıkar.
                 val list = AllPrefs.entries.filter { it.cat == cat && it.grid && AllPrefs.visible(it) }
-                    .filter { cat != AllCat.FAITH || (it.id == "prayer" && Tab.PRAYER !in Features.barTabs()) }
+                    // 28 Aralık 2026: bu sayfa artık "Ayarlar"; ibadet kareleri Vakitler › Daha fazla'da
+                    .filter { cat != AllCat.FAITH }
                 if (list.isEmpty()) continue
                 Spacer(Modifier.height(10.dp))
-                if (SectionTitle(L(cat.key), cat.name)) {
+                // Sayfanın kendisi Ayarlar: o grubun başlığı yok
+                if (cat == AllCat.SETTINGS || SectionTitle(L(cat.key), cat.name)) {
                     TileGrid(list, columns = 4, fav = false, onOpen = { AllPrefs.open(it, onRoute) }, onLong = {})
                 }
             }

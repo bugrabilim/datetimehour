@@ -519,7 +519,7 @@ struct ClockToolsRow: View {
     }
 
     static func icon(_ id: String) -> String {
-        switch id { case "alarm": "alarm"; case "countdowns": "hourglass"; case "stopwatch": "stopwatch"; default: "bed" }
+        switch id { case "alarm": "alarm"; case "countdowns": "hourglass"; case "stopwatch": "stopwatch"; case "chess": "knight"; default: "bed" }
     }
 
     static func title(_ id: String) -> String {
@@ -527,6 +527,7 @@ struct ClockToolsRow: View {
         case "alarm": L("tools.hub.cards.alarm.name")
         case "countdowns": L("tools.hub.cards.countdown.name")
         case "stopwatch": L("tools.hub.cards.stopwatch.name")
+        case "chess": L("chess.h1")
         default: L("sleep.title")
         }
     }

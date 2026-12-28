@@ -63,10 +63,7 @@ object LiveNotifications {
         runCatching { TimeWidgets.refresh(app) }
         val nm = NotificationManagerCompat.from(app)
         val items = ArrayList<Item>()
-        for (t in TimerItem.load()) if (t.running && t.end > now) {
-            items += Item("timer-${t.id}", t.name.ifBlank { L("tools.timer") }, Fmt.duration(t.total / 1000), t.end, true,
-                Tab.TOOLS, "timer", R.drawable.ic_stat_alarm)
-        }
+        // Zamanlayıcı kalktı (28 Aralık 2026, patronun isteği)
         val sp = Prefs.store
         val swStart = sp.getLong("sw.start", 0L)
         if (swStart > 0) {
@@ -75,7 +72,8 @@ object LiveNotifications {
         }
         val prayer = if (sp.getBoolean(PRAYER_KEY, true)) prayerItem(now) else null
         prayer?.let { items += it.first }
-        val sun = if (sp.getBoolean(SUN_KEY, false)) sunItem(now) else null
+        // Güneş sayacı Mevsimler'le birlikte kalktı (28 Aralık 2026)
+        val sun: Pair<Item, Long>? = null
         sun?.let { items += it.first }
         val weather = if (weatherLive(now)) weatherItem(now) else null
         weather?.let { items += it }

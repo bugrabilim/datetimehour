@@ -2209,7 +2209,7 @@
     <string name="badges_items_kronometre_name">Go!</string>
     <string name="badges_items_kronometre_how">Start the stopwatch.</string>
     <string name="badges_items_zamanlayici_name">Countdown</string>
-    <string name="badges_items_zamanlayici_how">Start a timer.</string>
+    <string name="badges_items_zamanlayici_how">Add a countdown.</string>
     <string name="badges_items_alarm_name">Early bird</string>
     <string name="badges_items_alarm_how">Set an alarm.</string>
     <string name="badges_items_cevirici_name">Time translator</string>

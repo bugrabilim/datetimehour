@@ -12,7 +12,7 @@ enum Features {
     static let barMax = 4
     static let optional: [AppTab] = [.weather, .calendar, .world, .seasons, .prayer, .tools]
     /// Alt çubuğa girebilenler (Araçlar her zaman "Tümü"nde)
-    /// 28 Aralık 2026 (patronun isteği): Mevsimler kalktı; Dünya çubuğa sabit (`pin`)
+    /// 28 Aralık 2026 (patronun isteği): Mevsimler kalktı; Dünya Hava ve Takvim gibi seçmeli
     static let barOptions: [AppTab] = [.weather, .calendar, .world, .prayer]
     /// Birden çok özellik aynı anda açılınca (ilk kurulum, göç) çubuğa giriş sırası
     static let barDefault: [AppTab] = [.prayer, .weather, .calendar, .world]
@@ -54,7 +54,7 @@ enum Features {
         let d = UserDefaults.standard
         let old = parse(d.string(forKey: key) ?? "")
         d.set(raw(set), forKey: key)
-        // Yalnız Vakitler kapanabilir (öbürleri hep açık); Dünya'nın yeri korunur (28 Aralık 2026)
+        // Yalnız Vakitler kapanabilir (öbürleri hep açık; 28 Aralık 2026)
         var bar = parseBar(d.string(forKey: barKey) ?? "").filter { $0 != .prayer || set.contains(.prayer) }
         let room = barMax - barTools.count
         for t in barDefault where set.contains(t) && !old.contains(t) && !bar.contains(t) && bar.count < room { bar.append(t) }
@@ -67,16 +67,10 @@ enum Features {
         save(s)
     }
 
-    /// Dünya çubukta sabit (28 Aralık 2026, patronun isteği): yoksa eklenir, çubuk doluysa sondaki çıkar
-    static func pin(_ list: [AppTab]) -> [AppTab] {
+    static func saveBar(_ list: [AppTab]) {
         var l: [AppTab] = []
         for t in list where barOptions.contains(t) && !l.contains(t) { l.append(t) }
-        l = Array(l.prefix(barMax))
-        return l.contains(.world) ? l : Array(l.prefix(barMax - 1)) + [.world]
-    }
-
-    static func saveBar(_ list: [AppTab]) {
-        UserDefaults.standard.set(pin(list).map(\.key).joined(separator: ","), forKey: barKey)
+        UserDefaults.standard.set(l.prefix(barMax).map(\.key).joined(separator: ","), forKey: barKey)
     }
 
     /// Sürükleyerek sıralama (28 Aralık 2026): `tab` bir yer sağa (+1) ya da sola (−1)
@@ -115,19 +109,19 @@ enum Features {
         case "alarm": .alarm
         case "countdowns": .countdowns
         case "stopwatch": .stopwatch
+        case "chess": .chess
         case "greetN": .greetN
         default: .greet
         }
     }
     /// Saat ekranındaki dört düğmenin açtığı araçlar (28 Aralık 2026, patronun isteği; Tümü'den çıktılar)
-    static let clockTools = ["alarm", "countdowns", "stopwatch", "sleep"]
+    static let clockTools = ["alarm", "countdowns", "stopwatch", "sleep", "chess"]
     static func toolTitle(_ id: String) -> String { id == "sleep" ? L("sleep.title") : id == "greetN" ? L("greet.titleN") : L("greet.title") }
     static func toolIcon(_ id: String) -> String { id == "sleep" ? "bed" : id == "greetN" ? "party" : "love_letter" }
 
     /// "Alt çubukta" işareti; çubuk doluysa false
     @discardableResult static func toggleBar(_ tab: AppTab) -> Bool {
         var bar = parseBar(UserDefaults.standard.string(forKey: barKey) ?? "")
-        if tab == .world { return false }
         if let i = bar.firstIndex(of: tab) { bar.remove(at: i); saveBar(bar); return true }
         guard bar.count + barTools.count < barMax, barOptions.contains(tab), isOn(tab) else { return false }
         bar.append(tab)
@@ -166,8 +160,13 @@ enum Features {
             var b = parseBar(defaults.string(forKey: barKey) ?? "")
             if isOn(.prayer), !b.contains(.prayer), b.count + barTools.count < barMax { b.append(.prayer); saveBar(b) }
         }
-        // Dünya çubukta sabit, Mevsimler ve çubuktaki araçlar kalktı (28 Aralık 2026)
-        saveBar(parseBar(defaults.string(forKey: barKey) ?? "").filter(isOn))
+        // Mevsimler ve çubuktaki araçlar kalktı; Dünya çubukta yer varsa bir kez eklenir (28 Aralık 2026, patronun isteği)
+        var b3 = parseBar(defaults.string(forKey: barKey) ?? "").filter(isOn)
+        if !defaults.bool(forKey: "features.bar.v3") {
+            defaults.set(true, forKey: "features.bar.v3")
+            if !b3.contains(.world), b3.count < barMax { b3.append(.world) }
+        }
+        saveBar(b3)
         defaults.removeObject(forKey: toolsKey)
         // Tanıtımın yeni sürümü (sorulu akış, 1.1) önceki kullanıcıya da bir kez açılır
         Onboarding.checkVersion()
@@ -185,7 +184,7 @@ struct FeaturesView: View {
         let list = Features.parseBar(bar)
         let tools = Features.parseTools(barTools)
         let room = Features.barRoom(bar: bar, tools: barTools)
-        let tabChoices = [AppTab.weather, .calendar, .prayer].filter { !list.contains($0) }
+        let tabChoices = [AppTab.weather, .calendar, .prayer, .world].filter { !list.contains($0) }
         let toolChoices: [String] = []
         Form {
             Section {
@@ -258,8 +257,7 @@ struct FeaturesView: View {
             Button { move(list, i, 1) } label: { Image(systemName: "chevron.down") }
                 .disabled(i == list.count - 1)
                 .accessibilityLabel(L("features.moveDown"))
-            // Dünya çubuğa sabit (28 Aralık 2026)
-            if tab != .world { removeButton { Features.toggleBar(tab) } }
+            removeButton { Features.toggleBar(tab) }
         }
         .buttonStyle(.borderless)
     }

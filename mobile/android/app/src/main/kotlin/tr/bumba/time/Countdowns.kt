@@ -190,6 +190,8 @@ fun CountdownsScreen() {
     fun update(list: List<CountdownItem>) {
         // Silinen ya da fotoğrafı kaldırılan geri sayımların dosyaları silinir
         for (old in items) if (list.none { it.id == old.id && it.photo != 0L }) PhotoFile.remove(context, old.photoName)
+        // "Geri sayım" rozeti (28 Aralık 2026: zamanlayıcı kalktı, rozet geri sayım eklemeye bağlandı)
+        if (list.size > items.size) BadgeStore.hit(Badge.ZAMANLAYICI)
         items = list
         CountdownItem.save(list)
         WidgetUpdater.updateAll(context)

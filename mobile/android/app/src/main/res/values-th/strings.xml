@@ -2209,7 +2209,7 @@
     <string name="badges_items_kronometre_name">เริ่ม!</string>
     <string name="badges_items_kronometre_how">เริ่มนาฬิกาจับเวลา</string>
     <string name="badges_items_zamanlayici_name">นับถอยหลัง</string>
-    <string name="badges_items_zamanlayici_how">เริ่มตัวจับเวลา</string>
+    <string name="badges_items_zamanlayici_how">เพิ่มการนับถอยหลัง</string>
     <string name="badges_items_alarm_name">ตื่นเช้า</string>
     <string name="badges_items_alarm_how">ตั้งนาฬิกาปลุก</string>
     <string name="badges_items_cevirici_name">ล่ามเวลา</string>

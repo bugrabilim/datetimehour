@@ -2209,7 +2209,7 @@
     <string name="badges_items_kronometre_name">출발!</string>
     <string name="badges_items_kronometre_how">스톱워치를 시작하세요.</string>
     <string name="badges_items_zamanlayici_name">카운트다운</string>
-    <string name="badges_items_zamanlayici_how">타이머를 시작하세요.</string>
+    <string name="badges_items_zamanlayici_how">카운트다운을 추가하세요.</string>
     <string name="badges_items_alarm_name">아침형 인간</string>
     <string name="badges_items_alarm_how">알람을 맞추세요.</string>
     <string name="badges_items_cevirici_name">시간 통역사</string>

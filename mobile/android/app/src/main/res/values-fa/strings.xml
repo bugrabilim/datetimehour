@@ -2209,7 +2209,7 @@
     <string name="badges_items_kronometre_name">حرکت!</string>
     <string name="badges_items_kronometre_how">کرنومتر را راه بیندازید.</string>
     <string name="badges_items_zamanlayici_name">شمارش معکوس</string>
-    <string name="badges_items_zamanlayici_how">یک تایمر راه بیندازید.</string>
+    <string name="badges_items_zamanlayici_how">یک شمارش معکوس اضافه کنید.</string>
     <string name="badges_items_alarm_name">سحرخیز</string>
     <string name="badges_items_alarm_how">یک هشدار تنظیم کنید.</string>
     <string name="badges_items_cevirici_name">مترجم زمان</string>

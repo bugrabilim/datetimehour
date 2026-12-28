@@ -51,7 +51,8 @@ enum Onboarding {
 
     /// Yeni kurulumda açılan bölümler; Vakitler'i başta soran dillerde Vakitler de (bildirimleri için; çubukta değil, Tümü'nde).
     /// Alt çubukta Hava ve Takvim, üçüncü yer "Ekle" düğmesiyle kişinin seçimine kalır (24 Aralık 2026, patronun isteği).
-    static var quick: [AppTab] { prayerFirst ? [.weather, .calendar, .prayer] : [.weather, .calendar] }
+    /// 28 Aralık 2026: Dünya da çubukta (patronun isteği)
+    static var quick: [AppTab] { prayerFirst ? [.weather, .calendar, .prayer, .world] : [.weather, .calendar, .world] }
 
     /// Features.migrate'ten: tanıtımın bu sürümü görülmediyse (yeni kurulum ya da güncelleme) bir kez işaretler
     static func checkVersion() {

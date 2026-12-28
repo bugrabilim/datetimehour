@@ -33,15 +33,11 @@ class FeatureNotifierTest {
         val now = Instant.parse("2026-10-30T10:00:00Z")
         val all = FeatureNotifier.plan(context, now)
         assertTrue(all.all { it.at.isAfter(now) })
-        // 14 gün boyunca gün doğumu ve batımı, en az bir dolunay ve yeni ay; saat başı varsayılan kapalı
-        assertTrue(all.count { it.id.startsWith("sunrise-") } >= 13)
-        assertTrue(all.count { it.id.startsWith("sunset-") } >= 13)
+        // Gün doğumu/batımı, Ay ve mevsim bildirimleri kalktı (28 Aralık 2026); saat başı varsayılan kapalı
+        assertEquals(0, all.count { it.id.startsWith("sunrise-") || it.id.startsWith("sunset-") || it.id.startsWith("moon-") || it.id.startsWith("season-") })
         assertEquals(0, all.count { it.id.startsWith("hourly-") })
         FeaturePrefs.set(NotifyFeature.HOURLY, true)
         assertTrue(FeatureNotifier.plan(context, now).count { it.id.startsWith("hourly-") } in 13..26)
-        assertTrue(all.any { it.id.startsWith("moon-full-") } && all.any { it.id.startsWith("moon-new-") })
-        // Sonraki mevsim başlangıcı: 21 Aralık 2026 kış gündönümü
-        assertTrue(all.any { it.id.startsWith("season-") && it.at.toString().startsWith("2026-12-21") })
         all.filter { it.id.startsWith("cal-") }.forEach { assertTrue(it.title.isNotBlank()) }
 
         NotifyFeature.entries.forEach { FeaturePrefs.set(it, false) }
@@ -90,32 +86,6 @@ class FeatureNotifierTest {
         assertTrue(out.none { it.id == "weather-alert-2026-11-05" })
     }
 
-    /** Güneş/Ay bildirimi ayrıntısı (2. analiz #152): olay seçimi, önceden haber verme, günler */
-    @Test fun sunMoonOptions() = runBlocking {
-        NotifyFeature.entries.forEach { FeaturePrefs.set(it, false) }
-        FeaturePrefs.set(NotifyFeature.SUN, true)
-        FeaturePrefs.set(NotifyFeature.MOON, true)
-        val now = Instant.parse("2026-11-03T10:00:00Z")
-        SunMoonPrefs.sunEvents = setOf("goldenPm")
-        SunMoonPrefs.sunLead = 15
-        SunMoonPrefs.sunDays = setOf(6, 7)
-        SunMoonPrefs.moonEvents = setOf("quarter", "eclipse")
-        SunMoonPrefs.moonLead = 60
-        val all = FeatureNotifier.plan(context, now)
-        val golden = all.filter { it.id.startsWith("goldenpm-") }
-        assertTrue(golden.isNotEmpty() && all.none { it.id.startsWith("sunrise-") || it.id.startsWith("sunset-") })
-        // Yalnız hafta sonu
-        val place = AppPlace.current()
-        assertTrue(golden.all { it.at.plusSeconds(900).atZone(place.zone).dayOfWeek.value in setOf(6, 7) })
-        assertTrue(all.any { it.id.startsWith("moon-fq-") } && all.any { it.id.startsWith("moon-lq-") })
-        assertTrue(all.none { it.id.startsWith("moon-full-") || it.id.startsWith("moon-new-") })
-        // Dördün 1 saat önce
-        val fq = all.first { it.id.startsWith("moon-fq-") }
-        assertEquals(fq.id.substringAfterLast('-').toLong() * 60, fq.at.epochSecond + 3600 - (fq.at.epochSecond + 3600) % 60)
-        listOf("notify.sun.events", "notify.sun.lead", "notify.sun.days", "notify.moon.events", "notify.moon.lead").forEach { Prefs.store.edit().remove(it).commit() }
-        NotifyFeature.entries.forEach { Prefs.store.edit().remove(it.key).commit() }
-    }
-
     /** Fotoğraf ışığı (9 Kasım 2026): ekran açılmadan hiç yok; açılınca varsayılan akşam altın saatten 20 dk önce, en çok 7 gün */
     /** Kamet ve "Kıldınız mı?" (27 Aralık 2026): varsayılan kapalı; kamet vakitten seçilen dakika sonra; işaretlenen
      *  vaktin "Kıldınız mı?" bildirimi alıcıda gösterilmez */
@@ -151,33 +121,4 @@ class FeatureNotifierTest {
         NotifyFeature.entries.forEach { Prefs.store.edit().remove(it.key).commit() }
     }
 
-    @Test fun photoLight() = runBlocking {
-        NotifyFeature.entries.forEach { FeaturePrefs.set(it, false) }
-        FeaturePrefs.set(NotifyFeature.PHOTO, true)
-        val now = Instant.parse("2026-11-09T05:00:00Z")
-        PhotoPrefs.used = false
-        assertTrue(FeatureNotifier.plan(context, now).none { it.id.startsWith("photo-") })
-        PhotoPrefs.used = true
-        val all = FeatureNotifier.plan(context, now)
-        val gold = all.filter { it.id.startsWith("photo-pmGold-") }
-        assertEquals(7, gold.size)
-        assertTrue(all.none { it.id.startsWith("photo-") && !it.id.startsWith("photo-pmGold-") })
-        val place = AppPlace.current()
-        val first = PhotoDay(place.today(now), place)
-        assertEquals(first.start("pmGold")!!.minusSeconds(20 * 60), gold.first().at)
-        assertEquals(T("photoApp.n.pmGold", 20), gold.first().title)
-        assertEquals(Tab.TOOLS, gold.first().tab)
-        // Sabah mavi saat, 60 dk önce; önbellekte tahmin varsa gövdede yazar
-        PhotoPrefs.events = setOf("amBlue")
-        PhotoPrefs.lead = 60
-        val t = PhotoDay(place.today(now).plusDays(1), place).sunrise!!.toEpochMilli()
-        PhotoSky.seed(place.lat, place.lon, listOf(tr.bumba.time.core.PhotoLight.Sample(t, 10.0, 40.0, 10.0, 0.0)))
-        val blue = FeatureNotifier.plan(context, now).filter { it.id.startsWith("photo-") }
-        assertTrue(blue.isNotEmpty() && blue.all { it.id.startsWith("photo-amBlue-") })
-        val tomorrow = PhotoDay(place.today(now).plusDays(1), place)
-        val tomorrowBlue = blue.first { it.id == "photo-amBlue-${tomorrow.start("amBlue")!!.epochSecond / 60}" }
-        assertTrue(tomorrowBlue.body.endsWith(T("photoApp.n.q", L("photoApp.q.good"))))
-        listOf(PhotoPrefs.USED, PhotoPrefs.LEAD, PhotoPrefs.EVENTS).forEach { Prefs.store.edit().remove(it).commit() }
-        NotifyFeature.entries.forEach { Prefs.store.edit().remove(it.key).commit() }
-    }
 }

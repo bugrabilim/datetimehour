@@ -2209,7 +2209,7 @@
     <string name="badges_items_kronometre_name">Mulai!</string>
     <string name="badges_items_kronometre_how">Jalankan stopwatch.</string>
     <string name="badges_items_zamanlayici_name">Hitung mundur</string>
-    <string name="badges_items_zamanlayici_how">Jalankan pengatur waktu.</string>
+    <string name="badges_items_zamanlayici_how">Tambahkan hitung mundur.</string>
     <string name="badges_items_alarm_name">Bangun pagi</string>
     <string name="badges_items_alarm_how">Pasang alarm.</string>
     <string name="badges_items_cevirici_name">Penerjemah waktu</string>

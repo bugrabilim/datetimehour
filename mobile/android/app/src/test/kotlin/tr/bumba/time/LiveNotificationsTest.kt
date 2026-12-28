@@ -25,14 +25,14 @@ class LiveNotificationsTest {
         Prefs.store.edit().putLong("sw.start", now - 5_000).putLong("sw.acc", 1_000).putBoolean(LiveNotifications.PRAYER_KEY, false).apply()
         LiveNotifications.sync(c, now)
         val n = active()
-        assertEquals(2, n.size) // duraklatılan zamanlayıcı yok
-        assertTrue(n.any { it.extras.getString("android.title") == "Çay" && it.`when` == now + 200_000 })
+        // Zamanlayıcı kalktı (28 Aralık 2026): yalnız kronometre
+        assertEquals(1, n.size)
         // Kronometre: başlangıç duraklamalar düşülerek
         assertTrue(n.any { it.`when` == now - 6_000 })
         // Sıradaki vakit açılınca eklenir
         Prefs.store.edit().putBoolean(LiveNotifications.PRAYER_KEY, true).apply()
         LiveNotifications.sync(c, now)
-        assertEquals(3, active().size)
+        assertEquals(2, active().size)
         // Kronometre durunca ve zamanlayıcı bitince kalkar
         Prefs.store.edit().putLong("sw.start", 0).putBoolean(LiveNotifications.PRAYER_KEY, false).apply()
         LiveNotifications.sync(c, now + 300_000)

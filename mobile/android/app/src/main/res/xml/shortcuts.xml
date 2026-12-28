@@ -17,20 +17,6 @@
     </shortcut>
     <shortcut
         android:enabled="true"
-        android:icon="@drawable/ic_sc_timer"
-        android:shortcutId="timer"
-        android:shortcutShortLabel="@string/siri_short_timer">
-        <intent
-            android:action="android.intent.action.VIEW"
-            android:targetClass="tr.bumba.time.MainActivity"
-            android:targetPackage="tr.bumba.time">
-            <extra
-                android:name="shortcut"
-                android:value="timer" />
-        </intent>
-    </shortcut>
-    <shortcut
-        android:enabled="true"
         android:icon="@drawable/ic_sc_alarm"
         android:shortcutId="alarm"
         android:shortcutShortLabel="@string/siri_short_alarm">

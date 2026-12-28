@@ -75,7 +75,6 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         "timer", "countdowns" -> Page(L("tools.hub.cards.countdown.name"), onRoute, showTitle = false) { CountdownsScreen() }
         "stopwatch" -> Page(L("tools.hub.cards.stopwatch.name"), onRoute, showTitle = false) { Stopwatch() }
         "sleep" -> Page(L("sleep.title"), onRoute, back = !fromBar, showTitle = false) { SleepScreen() }
-        "planner" -> Page(L("planner.h1"), onRoute, showTitle = false) { MeetingPlannerScreen() }
         "settings" -> Page(L("settings.title"), onRoute) { SettingsScreen(onRoute) }
         // Tümü'deki Ayarlar grubunun düğmeleri (28 Aralık 2026): her başlık kendi sayfası
         "settings:general", "settings:look", "settings:clock", "settings:backup", "settings:support" -> {
@@ -122,11 +121,7 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         "kaaba" -> KaabaScreen { onRoute(null) }
         "guide" -> PrayerGuideScreen({ onRoute(null) }) { onRoute("duas") }
         "leaf" -> CalendarLeafScreen { onRoute(null) }
-        "moon" -> Page(L("moon.calendarLink"), onRoute, showTitle = false) { MoonScreen() }
-        "sky" -> Page(L("sky.h1"), onRoute, showTitle = false) { SkyScreen() }
-        "sunpath" -> Page(L("sunpath.title"), onRoute, showTitle = false) { SunPathScreen() }
-        // Fotoğraf ışığı (9 Kasım 2026): altın/mavi saat, gün doğumu ve batımı tahmini
-        "photo" -> Page(L("photoApp.title"), onRoute, showTitle = false) { PhotoLightScreen() }
+        // Ay, gece gökyüzü, Güneş yolu ve fotoğraf ışığı Mevsimler'le birlikte kalktı (28 Aralık 2026, patronun isteği)
         // Satranç saati (sitedeki araçlardan uygulamada kalan tek araç; 25 Aralık 2026)
         "chess" -> Page(L("chess.h1"), onRoute, showTitle = false) { ChessClockScreen() }
         else -> if (route?.startsWith("quran:") == true) QuranScreen(route.removePrefix("quran:").toIntOrNull()) { onRoute(null) }

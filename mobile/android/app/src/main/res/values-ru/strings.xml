@@ -2209,7 +2209,7 @@
     <string name="badges_items_kronometre_name">Марш!</string>
     <string name="badges_items_kronometre_how">Запустите секундомер.</string>
     <string name="badges_items_zamanlayici_name">Обратный отсчёт</string>
-    <string name="badges_items_zamanlayici_how">Запустите таймер.</string>
+    <string name="badges_items_zamanlayici_how">Добавьте обратный отсчёт.</string>
     <string name="badges_items_alarm_name">Ранняя пташка</string>
     <string name="badges_items_alarm_how">Поставьте будильник.</string>
     <string name="badges_items_cevirici_name">Переводчик времени</string>

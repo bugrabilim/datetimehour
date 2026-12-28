@@ -83,7 +83,9 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
 
     /// Varsayılan: saat başı kapalı, diğerleri açık (30 Ekim 2026, sahibin kararı)
     var defaultOn: Bool { self != .hourly && self != .fasting && self != .kamet && self != .prayed }
-    var isOn: Bool { UserDefaults.standard.object(forKey: key) as? Bool ?? defaultOn }
+    /// Kaldırılan ekranların bildirimleri (28 Aralık 2026, patronun isteği: Mevsimler, Ay, gece gökyüzü, fotoğraf ışığı)
+    static let retired: Set<NotifyFeature> = [.seasons, .moon, .sun, .sky, .photo]
+    var isOn: Bool { !Self.retired.contains(self) && (UserDefaults.standard.object(forKey: key) as? Bool ?? defaultOn) }
 
     /// Hava özetinin saati (gece yarısından dakika; varsayılan 07.30)
     static let weatherTimeKey = "notify.weatherTime"

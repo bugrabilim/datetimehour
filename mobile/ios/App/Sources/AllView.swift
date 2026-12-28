@@ -64,10 +64,11 @@ enum AllPrefs {
                  words: ["countdowns.heading"], grid: false),
         AllEntry(id: "stopwatch", titleKey: "tools.hub.cards.stopwatch.name", icon: "stopwatch", cat: .time, feature: .tools, route: .stopwatch, grid: false),
         AllEntry(id: "sleep", titleKey: "sleep.title", icon: "bed.double", cat: .time, feature: .tools, route: .sleep, grid: false),
-        AllEntry(id: "chess", titleKey: "chess.h1", icon: "checkerboard.rectangle", cat: .time, feature: .tools, route: .chess),
+        AllEntry(id: "chess", titleKey: "chess.h1", icon: "checkerboard.rectangle", cat: .time, feature: .tools, route: .chess, grid: false),
         AllEntry(id: "calendar", titleKey: "tab.calendar", icon: "calendar", cat: .plan, feature: .calendar, tab: .calendar,
                  words: ["leaf.title", "relday.title"], grid: false),
-        AllEntry(id: "groups", titleKey: "group.title", icon: "person.3", cat: .plan, feature: .tools, route: .groups,
+        // Gruplar Ayarlar grubunda (28 Aralık 2026, patronun isteği)
+        AllEntry(id: "groups", titleKey: "group.title", icon: "person.3", cat: .settings, feature: .tools, route: .groups,
                  words: ["circle.title"]),
         AllEntry(id: "greet", titleKey: "greet.title", icon: "gift", cat: .plan, feature: .tools, route: .greet,
                  words: ["greet.titleN"], grid: false),
@@ -188,7 +189,7 @@ struct AllView: View {
         }
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: L("all.search"))
         .themedBackground()
-        .navigationTitle(L("tab.all"))
+        .navigationTitle(L("settings.title"))
         // Başlık yok (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 1); geri düğmesi için ad durur
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -219,10 +220,16 @@ struct AllView: View {
             // İbadet kareleri Vakitler › Daha fazla'da (28 Aralık 2026, patronun isteği); Vakitler alt çubukta değilse yalnız
             // Vakitler karesi kalır. Aramada hepsi çıkar.
             let list = AllPrefs.entries.filter { $0.cat == cat && $0.grid && AllPrefs.visible($0) }
-                .filter { cat != .faith || ($0.id == "prayer" && !Features.barTabs(raw: "", bar: UserDefaults.standard.string(forKey: Features.barKey) ?? "").contains(.prayer)) }
+                // 28 Aralık 2026: bu sayfa artık "Ayarlar"; ibadet kareleri Vakitler › Daha fazla'da
+                .filter { _ in cat != .faith }
             if !list.isEmpty {
-                sectionTitle(cat.title, key: "\(cat)").padding(.top, 8)
-                if isOpen("\(cat)") { grid(list, fav: false) }
+                // Sayfanın kendisi Ayarlar: o grubun başlığı yok
+                if cat == .settings {
+                    grid(list, fav: false).padding(.top, 8)
+                } else {
+                    sectionTitle(cat.title, key: "\(cat)").padding(.top, 8)
+                    if isOpen("\(cat)") { grid(list, fav: false) }
+                }
             }
         }
         // Vakitler kapalıyken görünür giriş (26 Aralık 2026, Ramazan rakip analizi #20): tanıtımda sorulmayan dillerde de

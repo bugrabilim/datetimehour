@@ -233,7 +233,7 @@ enum LineIconMap {
         case .world: "globe"
         case .seasons: "leaf"
         case .prayer: "mosque"
-        case .tools: "grid"
+        case .tools: "gear"
         }
     }
 

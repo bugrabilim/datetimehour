@@ -149,7 +149,8 @@ object Onboarding {
     }
 
     /** Yeni kurulumda açılan bölümler; Vakitler'i başta soran dillerde Vakitler de (bildirimleri için; çubukta değil, Tümü'nde) */
-    val QUICK: List<Tab> get() = if (prayerFirst) listOf(Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER) else listOf(Tab.WEATHER, Tab.CALENDAR)
+    /** 28 Aralık 2026: Dünya da çubukta (patronun isteği) */
+    val QUICK: List<Tab> get() = if (prayerFirst) listOf(Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.WORLD) else listOf(Tab.WEATHER, Tab.CALENDAR, Tab.WORLD)
 
     /**
      * Bitince: yeni kurulumda standart düzen açılır, öbür bölümler ve bildirimleri kapalı başlar; Vakitler açıksa saatin altında

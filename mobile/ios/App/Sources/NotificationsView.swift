@@ -115,18 +115,7 @@ struct NotificationsView: View {
             } footer: {
                 Text(L("notify.all.limit"))
             }
-            Section(L("all.cat.sky")) {
-                row(.seasons, $seasons)
-                row(.moon, $moon)
-                // Olay seçimi ve önceden haber verme (2. analiz #152)
-                if moon { SunMoonOptionsView(moon: true) { reschedule() } }
-                row(.sun, $sun)
-                if sun { SunMoonOptionsView(moon: false) { reschedule() } }
-                row(.sky, $sky)
-                // Fotoğraf ışığı (9 Kasım 2026): yalnız ekran bir kez açıldıysa kurulur (notta yazar)
-                row(.photo, $photo)
-                if photo { PhotoOptionsView { reschedule() } }
-            }
+            // Gök ve dünya bildirimleri kalktı (28 Aralık 2026, patronun isteği: Mevsimler sayfasıyla birlikte)
         }
         .themedBackground()
         .tint(Theme.accent)

@@ -11,6 +11,8 @@ struct SaatTarihApp: App {
     init() {
         // Özellik aç/kapa: ilk iş, önceki kullanıcıda hepsi açık kalsın (Features.migrate)
         Features.migrate()
+        // Kaldırılan özelliklerin kalıntıları (28 Aralık 2026)
+        Retired.cleanup()
         // 12/24 (10 Kasım 2026, Hindistan araştırması #3): kayıtlı seçim yoksa telefonun ayarına göre (kayda yazılmaz)
         let h12 = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: .current)?.contains("a") ?? false
         UserDefaults.standard.register(defaults: ["h12": h12])
@@ -136,7 +138,8 @@ enum AppTab: Int, CaseIterable {
     }
 
     /// Alt çubuktaki ad: Araçlar sekmesi "Tümü" olarak görünür (Seçenek B)
-    var barTitle: String { self == .tools ? L("tab.all") : title }
+    /// 28 Aralık 2026 (patronun isteği): "Tümü" sekmesinin adı "Ayarlar"
+    var barTitle: String { self == .tools ? L("settings.title") : title }
 }
 
 /// Araçlar sekmesindeki sayfalar
@@ -188,21 +191,15 @@ final class Router {
         sheet = nil
         switch url.host() ?? "" {
         case "fullscreen": openFullscreen()
-        case "timer":
-            // Widget'taki hazır süre (2. analiz #136): saattarih://timer?min=5
-            if let m = Self.queryInt(url, "min"), m > 0 { QuickStart.timer(minutes: m) }
-            tab = .tools; toolsPath = [.timer]
-        case "pomodoro": tab = .tools; toolsPath = [.timer] // pomodoro 25 Aralık 2026'da kalktı (eski widget bağlantısı)
+        // Zamanlayıcı kalktı (28 Aralık 2026, patronun isteği): eski widget bağlantıları geri sayımları açar
+        case "timer", "pomodoro": clockTool = true; tab = .tools; toolsPath = [.countdowns]
         case "stopwatch": tab = .tools; toolsPath = [.stopwatch]
         // Fotoğraf ışığı bildirimi (9 Kasım 2026)
-        case "photo": tab = .tools; toolsPath = [.photo]
-        case "panchang": tab = .seasons
+        // Fotoğraf ışığı, Ay ve gece gökyüzü Mevsimler'le birlikte kalktı (28 Aralık 2026): eski bağlantılar Saat'i açar
+        case "photo", "moon", "sky", "seasons", "panchang": tab = .clock
         // Özel gün bildirimi ya da açılıştaki soru: tebrik kartları
         case "greet": Greetings.markPrompted(); tab = .tools; toolsPath = [.greet]
         // Bildirimlerden (NotificationRoute)
-        case "seasons": tab = .seasons
-        case "moon": tab = .tools; toolsPath = [.moon]
-        case "sky": tab = .tools; toolsPath = [.sky]
         case "qibla": tab = .tools; toolsPath = [.qibla]
         case "sleep": tab = .tools; toolsPath = [.sleep]
         case "kaaba": tab = .tools; toolsPath = [.kaaba]
@@ -217,7 +214,7 @@ final class Router {
         case "world": tab = .world
         // Sitedeki "Uygulamaya ekle" ya da paylaşılan geri sayım (2. analiz #138)
         case "countdown":
-            if CountdownItem.importURL(url) { tab = .tools; toolsPath = [.timer] }
+            if CountdownItem.importURL(url) { clockTool = true; tab = .tools; toolsPath = [.countdowns] }
         // Halka daveti (üyelik aşama 2c): saattarih://davet?kod=KOD; Halkalar › Kodla katıl kodla açılır
         case "davet":
             if let code = Circles.code(from: url) {
@@ -346,8 +343,8 @@ struct RootView: View {
         .onChange(of: router.tab) { old, new in
             if Features.barTabs(raw: features, bar: bar).contains(old) { backTab = old }
             if new != .tools { router.clockTool = false }
-            // Mevsimler sayfası kalktı (28 Aralık 2026, patronun isteği): bildirim ve widget'lardan gelen Ay sayfasını açar
-            if new == .seasons { router.toolsPath = [.moon]; router.tab = .tools }
+            // Mevsimler sayfası kalktı (28 Aralık 2026, patronun isteği): eski widget bağlantıları Saat'i açar
+            if new == .seasons { router.tab = .clock }
         }
         .statusBarHidden(landscape)
         .persistentSystemOverlays(landscape ? .hidden : .automatic)
@@ -600,7 +597,7 @@ private struct TabBar: View {
                 else if shown < -slotW / 2, i > 0 { Features.moveBar(tab, -1); dragShift -= slotW }
             }
             .onEnded { v in
-                if case .second(true, let d) = v, abs(d?.translation.width ?? 0) < 12, tab != .world { removeAsk = tab }
+                if case .second(true, let d) = v, abs(d?.translation.width ?? 0) < 12 { removeAsk = tab }
                 dragging = nil; dx = 0; dragShift = 0
             }
     }
@@ -614,7 +611,7 @@ private struct TabBar: View {
     /// "Ekle": menü "Alt çubuğa ekle"
     private var addMenu: some View {
         let inBar = Features.parseBar(bar)
-        let tabChoices = [AppTab.weather, .calendar, .prayer].filter { !inBar.contains($0) }
+        let tabChoices = [AppTab.weather, .calendar, .prayer, .world].filter { !inBar.contains($0) }
         let toolChoices: [String] = []
         return Menu {
             Section(L("bar.addTitle")) {

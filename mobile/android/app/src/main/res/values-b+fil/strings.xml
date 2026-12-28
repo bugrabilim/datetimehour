@@ -2209,7 +2209,7 @@
     <string name="badges_items_kronometre_name">Takbo!</string>
     <string name="badges_items_kronometre_how">Simulan ang stopwatch.</string>
     <string name="badges_items_zamanlayici_name">Countdown</string>
-    <string name="badges_items_zamanlayici_how">Magsimula ng timer.</string>
+    <string name="badges_items_zamanlayici_how">Magdagdag ng countdown.</string>
     <string name="badges_items_alarm_name">Maagang gising</string>
     <string name="badges_items_alarm_how">Magtakda ng alarma.</string>
     <string name="badges_items_cevirici_name">Tagasalin ng oras</string>

@@ -266,8 +266,8 @@ fun Root(start: Int) {
     LaunchedEffect(tab) { if (!offBar) backTab = tab }
     // Alt çubuktaki araç kısayolu (uyku, tebrik) bir sekme gibi: geri tuşu Saat'e döner
     val barTool = tab == Tab.TOOLS && toolsRoute != null && (toolsRoute in Features.barTools || toolsRoute in CLOCK_TOOLS)
-    // Mevsimler sayfası kalktı (28 Aralık 2026, patronun isteği): bildirim ve widget'lardan gelen Ay sayfasını açar
-    LaunchedEffect(tab) { if (tab == Tab.SEASONS) { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "moon" } }
+    // Mevsimler sayfası kalktı (28 Aralık 2026, patronun isteği): eski widget bağlantıları Saat'i açar
+    LaunchedEffect(tab) { if (tab == Tab.SEASONS) Nav.tab = Tab.CLOCK }
     BackHandler(enabled = tab == Tab.TOOLS && toolsRoute != null && !barTool) { Nav.toolsRoute = null }
     BackHandler(enabled = tab != Tab.CLOCK && !(tab == Tab.TOOLS && toolsRoute != null && !barTool)) {
         Nav.tab = if (offBar) backTab else Tab.CLOCK
@@ -298,7 +298,7 @@ fun Root(start: Int) {
                 Tab.WEATHER -> WeatherScreen()
                 Tab.CALENDAR -> CalendarScreen()
                 Tab.WORLD -> WorldScreen()
-                Tab.SEASONS -> SeasonsScreen()
+                Tab.SEASONS -> {}
                 Tab.PRAYER -> PrayerScreen()
                 Tab.TOOLS -> ToolsScreen(toolsRoute) { r ->
                     // Saat ekranından açılan araçta geri Saat'e döner
@@ -342,8 +342,7 @@ private fun TabBar(tabs: List<Tab>, selected: Tab, route: String?, onTool: (Stri
                 androidx.compose.runtime.key(t) {
                     val on = if (t == Tab.CLOCK) selected == Tab.CLOCK || clockTool else t == selected && !clockTool
                     val movable = t != Tab.CLOCK && t != Tab.TOOLS
-                    // Dünya çubuğa sabit: kaldırılamaz, yeri değişebilir
-                    val removable = movable && t != Tab.WORLD
+                    val removable = movable
                     BarItem(
                         LineIconMap.tab(t), Features.label(t), on,
                         onRemove = if (removable) ({ Features.toggleBar(t) }) else null,
@@ -369,12 +368,12 @@ private fun TabBar(tabs: List<Tab>, selected: Tab, route: String?, onTool: (Stri
 }
 
 /** Saat ekranındaki dört düğmenin açtığı araçlar (28 Aralık 2026, patronun isteği; Tümü'den çıktılar) */
-val CLOCK_TOOLS = setOf("alarm", "countdowns", "stopwatch", "sleep")
+val CLOCK_TOOLS = setOf("alarm", "countdowns", "stopwatch", "sleep", "chess")
 
 /** Çubuk öğesinin sürükleme olayları */
 private class BarDrag(val onStart: () -> Unit, val onDrag: (Float) -> Unit, val onEnd: () -> Unit)
 
-/** Çubuktaki tek öğe; basılı tutup sürükleyince yer değişir, sürüklemeden bırakınca (Saat, Dünya ve Tümü dışında)
+/** Çubuktaki tek öğe; basılı tutup sürükleyince yer değişir, sürüklemeden bırakınca (Saat ve Tümü dışında)
  *  "Alt çubuktan kaldır" */
 @Composable
 private fun RowScope.BarItem(icon: String, label: String, on: Boolean, onRemove: (() -> Unit)?, modifier: Modifier = Modifier,
@@ -437,7 +436,7 @@ private fun RowScope.BarAddSlot(onSelect: (Tab) -> Unit, onTool: (String) -> Uni
         DropdownMenu(open, onDismissRequest = { open = false }) {
             Text(L("bar.addTitle"), color = Theme.c.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
-            val tabs = listOf(Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER).filter { it !in Features.bar }
+            val tabs = listOf(Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.WORLD).filter { it !in Features.bar }
             for (t in tabs) DropdownMenuItem(
                 // Dünya menüde "Dünya saatleri" (anlaşılsın diye; patronun isteği)
                 text = { Text(L(if (t == Tab.WORLD) "world.h1" else t.key), color = Theme.c.text, fontSize = 16.sp) },

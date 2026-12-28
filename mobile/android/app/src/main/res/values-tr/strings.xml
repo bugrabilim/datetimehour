@@ -2209,7 +2209,7 @@
     <string name="badges_items_kronometre_name">Start!</string>
     <string name="badges_items_kronometre_how">Kronometreyi başlatın.</string>
     <string name="badges_items_zamanlayici_name">Geri sayım</string>
-    <string name="badges_items_zamanlayici_how">Bir zamanlayıcı başlatın.</string>
+    <string name="badges_items_zamanlayici_how">Bir geri sayım ekleyin.</string>
     <string name="badges_items_alarm_name">Erkenci</string>
     <string name="badges_items_alarm_how">Bir alarm kurun.</string>
     <string name="badges_items_cevirici_name">Saat çevirmeni</string>

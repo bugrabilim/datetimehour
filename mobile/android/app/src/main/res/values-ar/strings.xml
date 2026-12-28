@@ -2209,7 +2209,7 @@
     <string name="badges_items_kronometre_name">انطلق!</string>
     <string name="badges_items_kronometre_how">شغّل ساعة الإيقاف.</string>
     <string name="badges_items_zamanlayici_name">العدّ التنازلي</string>
-    <string name="badges_items_zamanlayici_how">ابدأ مؤقّتًا.</string>
+    <string name="badges_items_zamanlayici_how">أضف عدًّا تنازليًا.</string>
     <string name="badges_items_alarm_name">المبكّر</string>
     <string name="badges_items_alarm_how">اضبط منبّهًا.</string>
     <string name="badges_items_cevirici_name">مترجم الوقت</string>

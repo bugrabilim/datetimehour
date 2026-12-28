@@ -188,23 +188,7 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
             RowDivider()
             FeatureToggle(NotifyFeature.DST, "dst", Theme.c.terra, ::changed)
         }
-        NotifyHeading(L("all.cat.sky"))
-        AppCard(padding = 4) {
-            FeatureToggle(NotifyFeature.SEASONS, "leaf", Theme.c.sky, ::changed)
-            RowDivider()
-            val moonOn = FeatureToggle(NotifyFeature.MOON, "moon", Theme.c.sky, ::changed)
-            // Olay seçimi ve önceden haber verme (2. analiz #152)
-            if (moonOn) SunMoonOptions(moon = true, ::changed)
-            RowDivider()
-            val sunOn = FeatureToggle(NotifyFeature.SUN, "sunrise", Theme.c.sky, ::changed)
-            if (sunOn) SunMoonOptions(moon = false, ::changed)
-            RowDivider()
-            FeatureToggle(NotifyFeature.SKY, "telescope", Theme.c.sky, ::changed)
-            RowDivider()
-            // Fotoğraf ışığı (9 Kasım 2026): hangi ışık ve kaç dakika önce; ekran bir kez açılınca çalışır
-            val photoOn = FeatureToggle(NotifyFeature.PHOTO, "aperture", Theme.c.sky, ::changed)
-            if (photoOn) PhotoOptions(::changed)
-        }
+        // Gök ve dünya bildirimleri kalktı (28 Aralık 2026, patronun isteği: Mevsimler sayfasıyla birlikte)
     }
 }
 

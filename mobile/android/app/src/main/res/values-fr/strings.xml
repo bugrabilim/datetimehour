@@ -2209,7 +2209,7 @@
     <string name="badges_items_kronometre_name">Partez !</string>
     <string name="badges_items_kronometre_how">Lancez le chronomètre.</string>
     <string name="badges_items_zamanlayici_name">Compte à rebours</string>
-    <string name="badges_items_zamanlayici_how">Lancez un minuteur.</string>
+    <string name="badges_items_zamanlayici_how">Ajoutez un compte à rebours.</string>
     <string name="badges_items_alarm_name">Lève-tôt</string>
     <string name="badges_items_alarm_how">Réglez une alarme.</string>
     <string name="badges_items_cevirici_name">Traducteur d’heures</string>

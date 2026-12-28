@@ -2209,7 +2209,7 @@
     <string name="badges_items_kronometre_name">スタート！</string>
     <string name="badges_items_kronometre_how">ストップウォッチを始める。</string>
     <string name="badges_items_zamanlayici_name">カウントダウン</string>
-    <string name="badges_items_zamanlayici_how">タイマーを始める。</string>
+    <string name="badges_items_zamanlayici_how">カウントダウンを追加します。</string>
     <string name="badges_items_alarm_name">早起き</string>
     <string name="badges_items_alarm_how">アラームを設定する。</string>
     <string name="badges_items_cevirici_name">時間の通訳</string>

@@ -457,6 +457,7 @@ object AlarmScheduler {
 
     /** Uygulama ya da telefon yeniden başlayınca: alarmlar ve süren zamanlayıcı/pomodoro yeniden kurulur */
     fun restoreAll(c: Context) {
+        Retired.cleanup(c)
         sync(c)
         GeoAlarms.sync(c)
         RamadanAlarms.sync(c)

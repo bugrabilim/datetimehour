@@ -2209,7 +2209,7 @@
     <string name="badges_items_kronometre_name">Los!</string>
     <string name="badges_items_kronometre_how">Starten Sie die Stoppuhr.</string>
     <string name="badges_items_zamanlayici_name">Countdown</string>
-    <string name="badges_items_zamanlayici_how">Starten Sie einen Timer.</string>
+    <string name="badges_items_zamanlayici_how">Fügen Sie einen Countdown hinzu.</string>
     <string name="badges_items_alarm_name">Frühaufsteher</string>
     <string name="badges_items_alarm_how">Stellen Sie einen Wecker.</string>
     <string name="badges_items_cevirici_name">Zeitübersetzer</string>

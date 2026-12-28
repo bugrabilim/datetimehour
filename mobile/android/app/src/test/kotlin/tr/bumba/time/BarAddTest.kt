@@ -39,17 +39,19 @@ class BarAddTest {
         Prefs.saveUnits("metric")
         Nav.tab = Tab.CLOCK; Nav.toolsRoute = null
         rule.setContent { AppTheme { Root(Tab.CLOCK.ordinal) } }
-        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.CALENDAR, Tab.WORLD, Tab.TOOLS), Features.barTabs())
+        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.CALENDAR, Tab.TOOLS), Features.barTabs())
         rule.onNodeWithText(L("bar.add")).performClick()
         rule.waitForIdle()
         captureScreenRoboImage("$dir/tr-alt-cubuk-ekle-menu.png")
         rule.onNodeWithText(L("tab.prayer")).performClick()
         rule.waitForIdle()
-        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.CALENDAR, Tab.WORLD, Tab.PRAYER, Tab.TOOLS), Features.barTabs())
+        Features.toggleBar(Tab.WORLD)
+        rule.waitForIdle()
+        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.WORLD, Tab.TOOLS), Features.barTabs())
         rule.onAllNodesWithText(L("bar.add")).assertCountEquals(0)
-        // Dünya kaldırılamaz; Takvim çıkınca "Ekle" yeniden görünür
-        assertEquals(false, Features.toggleBar(Tab.WORLD))
-        Features.toggleBar(Tab.CALENDAR)
+        // Dünya da öbürleri gibi çıkarılır; bir yer boşalınca "Ekle" yeniden görünür
+        assertEquals(true, Features.toggleBar(Tab.WORLD))
+        rule.waitForIdle()
         rule.waitForIdle()
         rule.onAllNodesWithText(L("bar.add")).assertCountEquals(1)
         Nav.tab = Tab.CLOCK

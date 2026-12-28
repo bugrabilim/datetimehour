@@ -2209,7 +2209,7 @@
     <string name="badges_items_kronometre_name">开始！</string>
     <string name="badges_items_kronometre_how">启动秒表。</string>
     <string name="badges_items_zamanlayici_name">倒计时</string>
-    <string name="badges_items_zamanlayici_how">启动计时器。</string>
+    <string name="badges_items_zamanlayici_how">添加一个倒计时。</string>
     <string name="badges_items_alarm_name">早起的鸟</string>
     <string name="badges_items_alarm_how">设一个闹钟。</string>
     <string name="badges_items_cevirici_name">时间翻译官</string>

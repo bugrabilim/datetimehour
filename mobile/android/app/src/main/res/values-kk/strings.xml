@@ -2209,7 +2209,7 @@
     <string name="badges_items_kronometre_name">Кеттік!</string>
     <string name="badges_items_kronometre_how">Секундомерді іске қосыңыз.</string>
     <string name="badges_items_zamanlayici_name">Кері санақ</string>
-    <string name="badges_items_zamanlayici_how">Таймерді іске қосыңыз.</string>
+    <string name="badges_items_zamanlayici_how">Кері санақ қосыңыз.</string>
     <string name="badges_items_alarm_name">Ерте тұратын</string>
     <string name="badges_items_alarm_how">Оятқыш орнатыңыз.</string>
     <string name="badges_items_cevirici_name">Уақыт аудармашысы</string>

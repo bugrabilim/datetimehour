@@ -2209,7 +2209,7 @@
     <string name="badges_items_kronometre_name">¡Ya!</string>
     <string name="badges_items_kronometre_how">Inicie el cronómetro.</string>
     <string name="badges_items_zamanlayici_name">Cuenta atrás</string>
-    <string name="badges_items_zamanlayici_how">Inicie un temporizador.</string>
+    <string name="badges_items_zamanlayici_how">Añada una cuenta regresiva.</string>
     <string name="badges_items_alarm_name">Madrugador</string>
     <string name="badges_items_alarm_how">Ponga una alarma.</string>
     <string name="badges_items_cevirici_name">Traductor de horas</string>

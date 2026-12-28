@@ -41,27 +41,26 @@ class FeaturesTest {
         Features.save(setOf(Tab.TOOLS, Tab.WEATHER))
         assertEquals("weather,tools", Prefs.store.getString(Features.KEY, null))
         assertEquals(setOf(Tab.WEATHER, Tab.TOOLS), Features.parse("tools,weather,nope"))
-        // Dünya çubuğa sabit (28 Aralık 2026)
-        assertEquals(listOf(Tab.CLOCK, Tab.WORLD, Tab.WEATHER, Tab.TOOLS), Features.barTabs())
+        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.TOOLS), Features.barTabs())
         Features.set(Tab.WEATHER, false)
         assertEquals("tools", Prefs.store.getString(Features.KEY, null))
         // Hava hep açık (yalnız Vakitler kapanır), çubukta kalır
-        assertEquals(listOf(Tab.CLOCK, Tab.WORLD, Tab.WEATHER, Tab.TOOLS), Features.barTabs())
+        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.TOOLS), Features.barTabs())
     }
 
     @Test fun barChoice() {
         Features.save(emptySet())
         Features.saveBar(emptyList())
         for (t in listOf(Tab.PRAYER, Tab.CALENDAR, Tab.WEATHER)) Features.set(t, true)
-        // 28 Aralık 2026: Dünya sabit, Mevsimler çubuğa giremez; çubuk dolunca ekleme olmaz
-        assertEquals(listOf(Tab.WORLD, Tab.PRAYER, Tab.CALENDAR, Tab.WEATHER), Features.bar)
+        Features.toggleBar(Tab.WORLD)
+        // 28 Aralık 2026: Dünya seçmeli, Mevsimler çubuğa giremez; çubuk dolunca ekleme olmaz
+        assertEquals(listOf(Tab.PRAYER, Tab.CALENDAR, Tab.WEATHER, Tab.WORLD), Features.bar)
         assertEquals(0, Features.barRoom)
-        assertEquals(false, Features.toggleBar(Tab.WORLD))
         assertEquals(false, Features.toggleBar(Tab.SEASONS))
         assertEquals(true, Features.toggleBar(Tab.CALENDAR))
         assertEquals(1, Features.barRoom)
         assertEquals(true, Features.toggleBar(Tab.CALENDAR))
-        Features.moveBar(Tab.WORLD, 1)
+        Features.moveBar(Tab.WORLD, -1)
         assertEquals(listOf(Tab.PRAYER, Tab.WORLD, Tab.WEATHER, Tab.CALENDAR), Features.bar)
         assertEquals("prayer,world,weather,calendar", Prefs.store.getString(Features.BAR_KEY, null))
         // Kapanan özellik çubuktan çıkar, Dünya kalır

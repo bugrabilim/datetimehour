@@ -160,6 +160,8 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
                 Triple("countdowns", "hourglass", L("tools.hub.cards.countdown.name")),
                 Triple("stopwatch", "stopwatch", L("tools.hub.cards.stopwatch.name")),
                 Triple("sleep", "bed", L("sleep.title")),
+                // Satranç saati (28 Aralık 2026, patronun isteği; Tümü'den)
+                Triple("chess", "knight", L("chess.h1")),
             )) {
                 Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).clickable { Nav.tab = Tab.TOOLS; Nav.toolsRoute = r }
                     .padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {

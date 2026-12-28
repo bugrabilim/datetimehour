@@ -67,7 +67,10 @@ enum class NotifyFeature(val id: String, val tab: Tab) {
 object FeaturePrefs {
     private val sp get() = Prefs.store
 
-    fun isOn(f: NotifyFeature): Boolean = sp.getBoolean(f.key, f.defaultOn)
+    /** Kaldırılan ekranların bildirimleri (28 Aralık 2026, patronun isteği: Mevsimler, Ay, gece gökyüzü, fotoğraf ışığı) */
+    val RETIRED = setOf(NotifyFeature.SEASONS, NotifyFeature.MOON, NotifyFeature.SUN, NotifyFeature.SKY, NotifyFeature.PHOTO)
+
+    fun isOn(f: NotifyFeature): Boolean = f !in RETIRED && sp.getBoolean(f.key, f.defaultOn)
     fun set(f: NotifyFeature, on: Boolean) = sp.edit().putBoolean(f.key, on).apply()
 
     /** Kamet hatırlatmasının vakitten sonraki dakikası (varsayılan 10) */

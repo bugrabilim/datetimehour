@@ -2209,7 +2209,7 @@
     <string name="badges_items_kronometre_name">চলো!</string>
     <string name="badges_items_kronometre_how">স্টপওয়াচ চালু করুন।</string>
     <string name="badges_items_zamanlayici_name">কাউন্টডাউন</string>
-    <string name="badges_items_zamanlayici_how">একটি টাইমার চালু করুন।</string>
+    <string name="badges_items_zamanlayici_how">একটি কাউন্টডাউন যোগ করুন।</string>
     <string name="badges_items_alarm_name">ভোরের পাখি</string>
     <string name="badges_items_alarm_how">একটি অ্যালার্ম দিন।</string>
     <string name="badges_items_cevirici_name">সময়ের অনুবাদক</string>

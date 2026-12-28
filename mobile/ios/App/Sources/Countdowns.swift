@@ -263,6 +263,8 @@ struct CountdownsView: View {
     private func update(_ list: [CountdownItem]) {
         // Silinen ya da fotoğrafı kaldırılan geri sayımların dosyaları silinir
         for old in items where !list.contains(where: { $0.id == old.id && $0.photo != nil }) { PhotoFile.remove(old.photoName) }
+        // "Geri sayım" rozeti (28 Aralık 2026: zamanlayıcı kalktı, rozet geri sayım eklemeye bağlandı)
+        if list.count > items.count { BadgeStore.shared.hit(.zamanlayici) }
         items = list
         CountdownItem.save(list)
         Task { await PrayerNotifier.reschedule() } // hatırlatmalar özellik bildirimleriyle birlikte kurulur

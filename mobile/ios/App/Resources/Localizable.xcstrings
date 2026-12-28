@@ -302503,133 +302503,133 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bir zamanlayıcı başlatın."
+            "value": "Bir geri sayım ekleyin."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start a timer."
+            "value": "Add a countdown."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starten Sie einen Timer."
+            "value": "Fügen Sie einen Countdown hinzu."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bir taymer başladın."
+            "value": "Bir geri sayım əlavə edin."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ابدأ مؤقّتًا."
+            "value": "أضف عدًّا تنازليًا."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jalankan pengatur waktu."
+            "value": "Tambahkan hitung mundur."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "ایک ٹائمر شروع کریں۔"
+            "value": "ایک الٹی گنتی شامل کریں۔"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "یک تایمر راه بیندازید."
+            "value": "یک شمارش معکوس اضافه کنید."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lancez un minuteur."
+            "value": "Ajoutez un compte à rebours."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Запустите таймер."
+            "value": "Добавьте обратный отсчёт."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "タイマーを始める。"
+            "value": "カウントダウンを追加します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "타이머를 시작하세요."
+            "value": "카운트다운을 추가하세요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "启动计时器。"
+            "value": "添加一个倒计时。"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magsimula ng timer."
+            "value": "Magdagdag ng countdown."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เริ่มตัวจับเวลา"
+            "value": "เพิ่มการนับถอยหลัง"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicie un temporizador."
+            "value": "Añada una cuenta regresiva."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicie um temporizador."
+            "value": "Adicione uma contagem regressiva."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "टाइमर शुरू करें।"
+            "value": "एक उलटी गिनती जोड़ें।"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "একটি টাইমার চালু করুন।"
+            "value": "একটি কাউন্টডাউন যোগ করুন।"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jalankan pemasa."
+            "value": "Tambah kiraan detik."
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taymerni ishga tushiring."
+            "value": "Teskari sanoq qoʻshing."
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Таймерді іске қосыңыз."
+            "value": "Кері санақ қосыңыз."
           }
         }
       }

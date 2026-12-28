@@ -55,7 +55,7 @@ object Features {
     const val BAR_MAX = 4
     val OPTIONAL = listOf(Tab.WEATHER, Tab.CALENDAR, Tab.WORLD, Tab.SEASONS, Tab.PRAYER, Tab.TOOLS)
     /** Alt çubuğa girebilen özellikler (Araçlar her zaman "Tümü"nde) */
-    /** 28 Aralık 2026 (patronun isteği): Mevsimler kalktı; Dünya çubuğa sabit ([pin]) */
+    /** 28 Aralık 2026 (patronun isteği): Mevsimler kalktı; Dünya Hava ve Takvim gibi seçmeli */
     val BAR_OPTIONS = listOf(Tab.WEATHER, Tab.CALENDAR, Tab.WORLD, Tab.PRAYER)
     /** Birden çok özellik aynı anda açılınca (ilk kurulum, göç) çubuğa giriş sırası */
     private val BAR_DEFAULT = listOf(Tab.PRAYER, Tab.WEATHER, Tab.CALENDAR, Tab.WORLD)
@@ -96,9 +96,17 @@ object Features {
             val b = BAR_DEFAULT.filter { it in enabled }.take(BAR_MAX)
             sp.edit().putString(BAR_KEY, b.joinToString(",") { id(it) }).apply()
         }
-        bar = pin(parseBar(sp.getString(BAR_KEY, "")!!).filter { isOn(it) })
+        bar = parseBar(sp.getString(BAR_KEY, "")!!).filter { isOn(it) }
         sp.edit().putString(BAR_KEY, bar.joinToString(",") { id(it) }).remove(TOOLS_KEY).apply()
         barTools = emptyList()
+        // 28 Aralık 2026 (patronun isteği): Dünya çubukta yer varsa bir kez eklenir; sonra öbürleri gibi çıkarılabilir
+        if (!sp.getBoolean("features.bar.v3", false)) {
+            sp.edit().putBoolean("features.bar.v3", true).apply()
+            if (Tab.WORLD !in bar && bar.size < BAR_MAX) {
+                bar = bar + Tab.WORLD
+                sp.edit().putString(BAR_KEY, bar.joinToString(",") { id(it) }).apply()
+            }
+        }
         // Çubuk 4 yere çıkınca (25 Aralık 2026) Vakitler açıksa ve çubukta değilse bir kez eklenir
         if (!sp.getBoolean("features.bar.v2", false)) {
             sp.edit().putBoolean("features.bar.v2", true).apply()
@@ -124,26 +132,19 @@ object Features {
         val added = v - enabled
         enabled = v
         Prefs.store.edit().putString(KEY, OPTIONAL.filter { it in v }.joinToString(",") { id(it) }).apply()
-        // Yalnız Vakitler kapanabilir (öbürleri hep açık); Dünya'nın yeri korunur
+        // Yalnız Vakitler kapanabilir (öbürleri hep açık)
         var b = bar.filter { it != Tab.PRAYER || Tab.PRAYER in v }
         for (t in BAR_DEFAULT) if (t in added && t !in b && b.size + barTools.size < BAR_MAX) b = b + t
         saveBar(b)
     }
 
-    /** Dünya çubukta sabit (28 Aralık 2026, patronun isteği): yoksa eklenir, çubuk doluysa sondaki çıkar */
-    fun pin(list: List<Tab>): List<Tab> {
-        val l = list.filter { it in BAR_OPTIONS }.distinct().take(BAR_MAX)
-        return if (Tab.WORLD in l) l else l.take(BAR_MAX - 1) + Tab.WORLD
-    }
-
     fun saveBar(list: List<Tab>) {
-        bar = pin(list.filter { it in BAR_OPTIONS }.distinct().take(BAR_MAX - barTools.size))
+        bar = list.filter { it in BAR_OPTIONS }.distinct().take(BAR_MAX - barTools.size)
         Prefs.store.edit().putString(BAR_KEY, bar.joinToString(",") { id(it) }).apply()
     }
 
     /** "Alt çubukta" işareti; çubuk doluysa false döner */
     fun toggleBar(t: Tab): Boolean {
-        if (t == Tab.WORLD) return false
         if (t in bar) { saveBar(bar - t); return true }
         if (barRoom <= 0 || t !in BAR_OPTIONS || !isOn(t)) return false
         saveBar(bar + t)
@@ -182,7 +183,8 @@ object Features {
         else listOf(Tab.CLOCK) + bar.filter { isOn(it) }.take(BAR_MAX) + Tab.TOOLS
 
     /** Çubuktaki ad: Araçlar sekmesi "Tümü" olarak görünür */
-    fun label(t: Tab) = if (t == Tab.TOOLS) L("tab.all") else L(t.key)
+    /** 28 Aralık 2026 (patronun isteği): "Tümü" sekmesinin adı "Ayarlar" (içinde yalnız ayarlar kaldı) */
+    fun label(t: Tab) = if (t == Tab.TOOLS) L("settings.title") else L(t.key)
 }
 
 /** Ayarlar › Alt çubuk (25 Aralık 2026, patronun isteği: "ayarlardan bu butonu değiştirebileceğim yeri kolayca bulamadım"):
@@ -205,7 +207,7 @@ fun FeaturesScreen() {
                     IconButton(onClick = { Features.moveBar(t, 1) }, enabled = i < Features.bar.size - 1) {
                         Icon(Icons.Filled.KeyboardArrowDown, L("features.moveDown"), tint = if (i < Features.bar.size - 1) Theme.c.accent else Theme.c.border)
                     }
-                    if (t != Tab.WORLD) BarRemoveButton { Features.toggleBar(t) }
+                    BarRemoveButton { Features.toggleBar(t) }
                 }
             }
             for (r in Features.barTools) {
@@ -220,7 +222,7 @@ fun FeaturesScreen() {
         }
         Text(L("bar.hint"), color = Theme.c.muted, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 4.dp))
         Text(L("bar.addTitle"), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp, fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 4.dp))
-        val tabs = listOf(Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER).filter { it !in Features.bar }
+        val tabs = listOf(Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.WORLD).filter { it !in Features.bar }
         val tools = emptyList<String>()
         AppCard(padding = 4) {
             for ((i, t) in tabs.withIndex()) {
