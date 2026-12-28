@@ -82,6 +82,8 @@
     <string name="prayer_method_kemenagNote">วิธี Kemenag ใช้กับพื้นที่ราบต่ำ: ในพื้นที่สูง (สูงกว่าราว 600 เมตร) Kemenag ประกาศเวลาดวงอาทิตย์ขึ้นและมัฆริบต่างไป 4–5 นาที เวลาอิมซากคือ 10 นาทีก่อนฟัจร์เพื่อความรอบคอบ</string>
     <string name="prayer_method_rowImsak">อิมซาก</string>
     <string name="prayer_method_rowDuha">ฎุฮา</string>
+    <string name="prayer_method_highLatLabel">กฎสำหรับละติจูดสูง</string>
+    <string name="prayer_method_highLatNote">ในฤดูร้อนที่กลางคืนสั้น ฟัจญ์รอาจเร็วมากและอิชาอ์อาจดึกมาก กฎที่เลือกจะคงฟัจญ์รและอิชาอ์ไว้ภายในสัดส่วนนี้ของกลางคืนนับจากดวงอาทิตย์ขึ้นและตก โปรดสอบถามมัสยิดหรือองค์กรในท้องถิ่นว่าใช้กฎใด</string>
     <string name="prayer_method_names_diyanet">ดียาเนต (ตุรกี)</string>
     <string name="prayer_method_names_mwl">สันนิบาตมุสลิมโลก</string>
     <string name="prayer_method_names_isna">สมาคมอิสลามแห่งอเมริกาเหนือ (ISNA)</string>
@@ -127,7 +129,7 @@
     <string name="wear_noLocation">ไม่ทราบตำแหน่ง จึงแสดงอิสตันบูล</string>
     <string name="wear_phonePlace">สถานที่จาก iPhone</string>
     <string name="wear_today">วันนี้</string>
-    <string name="prayer_method_app">วิธีคำนวณ</string>
+    <string name="prayer_method_app">การคำนวณเวลาละหมาด</string>
     <string name="prayer_method_appNote">ในตุรกี เวลาทางการเป็นของดียาเนต ตัวเลือกของคุณจะเปลี่ยนเวลา การแจ้งเตือน นาฬิกาปลุก และตารางรายเดือน วิดเจ็ตบนหน้าจอโฮมและนาฬิกาข้อมือยังใช้วิธีของดียาเนต</string>
     <string name="prayer_arc_title">ดวงอาทิตย์และดวงจันทร์</string>
     <string name="prayer_arc_day">อีก %1$s ถึงดวงอาทิตย์ตก</string>
@@ -181,5 +183,18 @@
     <string name="watch_countdown_name">นับถอยหลัง</string>
     <string name="watch_countdown_desc">การนับถอยหลังที่ใกล้ที่สุดจากโทรศัพท์ของคุณ</string>
     <string name="watch_countdown_none">ไม่มีการนับถอยหลัง</string>
+    <string name="prayer_adjust_title">ปรับนาที</string>
+    <string name="prayer_adjust_note">หากตารางเวลาของมัสยิดต่างกันไม่กี่นาที ปรับเวลาได้ที่นี่ การแจ้งเตือน นาฬิกาปลุก วิดเจ็ต และตารางรอมฎอนจะใช้ค่านี้ด้วย</string>
+    <string name="prayer_adjust_reset">รีเซ็ต</string>
+    <string name="prayer_adjust_min">%1$s นาที</string>
+    <string name="prayer_asrShafi">อัศริ (ชาฟิอี)</string>
+    <string name="prayer_asrHanafiAlt">อัศริ (ฮะนะฟี)</string>
+    <string name="prayer_highLat_title">กฎสำหรับละติจูดสูง</string>
+    <string name="prayer_highLat_auto">อัตโนมัติ (หนึ่งในเจ็ดของกลางคืนเมื่อจำเป็นเท่านั้น)</string>
+    <string name="prayer_highLat_seventh">หนึ่งในเจ็ดของกลางคืน</string>
+    <string name="prayer_highLat_midnight">กึ่งกลางคืน</string>
+    <string name="prayer_highLat_angle">สัดส่วนตามมุม</string>
+    <string name="prayer_highLat_note">ในฤดูร้อนที่กลางคืนสั้น ฟัจญ์รอาจเร็วมากและอิชาอ์อาจดึกมาก กฎที่เลือกจะคงฟัจญ์รและอิชาอ์ไว้ภายในสัดส่วนนี้ของกลางคืนนับจากดวงอาทิตย์ขึ้นและตก โปรดสอบถามมัสยิดหรือองค์กรในท้องถิ่นว่าใช้กฎใด</string>
+    <string name="prayer_tawafAlt">ผู้คนเดินเวียนรอบกะอ์บะฮ์</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

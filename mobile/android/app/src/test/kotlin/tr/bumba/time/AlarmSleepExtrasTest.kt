@@ -22,10 +22,9 @@ class AlarmSleepExtrasTest {
     }
 
     @Test fun newFieldsRoundTrip() {
-        val a = AlarmItem(hour = 7, minute = 0, shakeSnooze = true, preAlarm = 20, openApp = "com.example", sleepPlan = true)
+        val a = AlarmItem(hour = 7, minute = 0, preAlarm = 20, sleepPlan = true)
         val b = AlarmItem.fromJson(a.toJson())
-        assertEquals(a.shakeSnooze, b.shakeSnooze); assertEquals(20, b.preAlarm)
-        assertEquals("com.example", b.openApp); assertTrue(b.sleepPlan)
+        assertEquals(20, b.preAlarm); assertTrue(b.sleepPlan)
     }
 
     @Test fun vacationPause() {
@@ -46,9 +45,5 @@ class AlarmSleepExtrasTest {
         // Öğleden sonra kapatılan alarm kalkış sayılmaz
         SleepLog.recordWake(ms("2026-11-04T15:00"))
         assertEquals(1, SleepLog.load().size)
-    }
-
-    @Test fun journalTags() {
-        assertEquals(setOf("kahve", "spor"), Journal.tags("Bugün #Kahve içtim, #spor yaptım. #kahve"))
     }
 }

@@ -11,7 +11,15 @@ struct ToolsTab: View {
     var body: some View {
         NavigationStack(path: $router.toolsPath) {
             AllView()
-                .navigationDestination(for: ToolRoute.self) { route in route.view }
+                .navigationDestination(for: ToolRoute.self) { route in
+                    // Alt çubuktan açılan araçta geri düğmesi yok (24 Aralık 2026, patronun isteği): sekme gibi davranır
+                    route.view
+                        .navigationBarBackButtonHidden(router.barTool.map(Features.toolRoute) == route && router.toolsPath.first == route)
+                }
+        }
+        // Saat ekranındaki düğmeden açılan araçtan geri gelince Saat sekmesine dönülür (28 Aralık 2026)
+        .onChange(of: router.toolsPath) { _, path in
+            if path.isEmpty && router.clockTool { router.clockTool = false; router.tab = .clock }
         }
     }
 }
@@ -106,12 +114,8 @@ struct StopwatchView: View {
         // Kilit ekranı / Dynamic Island: çalışan kronometre
         .onChange(of: start) { LiveActivities.sync() }
         .navigationTitle(L("tools.hub.cards.stopwatch.name"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                MoreMenu(items: menuItems)
-            }
-        }
         .fullScreenCover(isPresented: $full) { fullscreen }
     }
 
@@ -138,14 +142,14 @@ struct StopwatchView: View {
         Group {
             if start > 0 {
                 ToolPrimaryBar(primary: L("tools.stopwatch.stop"), secondary: L("tools.stopwatch.lap"),
-                               onSecondary: { lapsRaw = (laps + [t]).map { String($0) }.joined(separator: ",") }) {
+                               onSecondary: { lapsRaw = (laps + [t]).map { String($0) }.joined(separator: ",") }, more: menuItems) {
                     acc = t
                     start = 0
                 }
             } else {
                 ToolPrimaryBar(primary: L(t > 0 ? "tools.stopwatch.resume" : "tools.stopwatch.start"),
                                secondary: t > 0 ? L("tools.stopwatch.reset") : nil,
-                               onSecondary: { acc = 0; lapsRaw = "" }) {
+                               onSecondary: { acc = 0; lapsRaw = "" }, more: menuItems) {
                     start = Date().timeIntervalSinceReferenceDate
                     BadgeStore.shared.hit(.kronometre)
                 }
@@ -276,7 +280,7 @@ struct StopwatchView: View {
                 } label: { Label(L("sw.multi.add"), systemImage: "plus") }
                     .foregroundStyle(Theme.accent)
             }
-            Text(L("sw.multi.note")).font(.footnote).foregroundStyle(Theme.muted)
+            // Açıklama ana ekranda yok (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4)
         } header: {
             Text(L("sw.multi.heading"))
         }
@@ -312,6 +316,7 @@ struct TimerView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("tools.timer"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
     }
 }
@@ -327,45 +332,13 @@ struct AlarmsView: View {
     @State private var quickMsg = ""
     @State private var pickingEvent = false
     @AppStorage(CalendarAlarm.leadKey) private var calLead = 15
+    @State private var moreOpen = false
 
     var body: some View {
         List {
-            // Uzun açıklamalar "Nasıl çalışır?" alt sayfasında (doğal tasarım madde 13)
-            Section {
-                HowItWorks(sections: [(L("alarm.fromCalendar"), L("alarm.fromCalendarNote"))])
-            }
-            .listRowBackground(Color.clear)
-            .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
-            // Sıradaki alarm (2. analiz #51)
+            // Sıradaki alarm büyük, kartsız (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 3)
             if items.contains(where: \.enabled) {
-                Section { AlarmListHeadCard(items: items) }
-            }
-            // Hızlı alarm (rakip analizi #17): şu andan X dakika sonrasına bir kezlik alarm
-            Section(L("alarm.quick")) {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach([5, 10, 15, 20, 30, 45, 60], id: \.self) { m in
-                            Button(T("alarm.quickIn", m)) { quick(m) }
-                                .buttonStyle(.bordered)
-                                .tint(Theme.accent)
-                        }
-                    }
-                }
-                if !quickMsg.isEmpty { Text(quickMsg).font(.footnote).foregroundStyle(Theme.text) }
-            }
-            // Takvimdeki etkinliğe alarm ve konuma bağlı hatırlatıcı (rakip analizi listesi #93)
-            Section {
-                Picker(L("alarm.calLead"), selection: $calLead) {
-                    ForEach(CalendarAlarm.leads, id: \.self) { m in
-                        Text(m == 0 ? L("alarm.calLead.zero") : T("alarm.preMin", m)).tag(m)
-                    }
-                }
-                Button { pickingEvent = true } label: { Label { Text(L("alarm.fromCalendar")) } icon: { DuoIcon(name: "calendar", size: 20, color: Theme.accent) } }
-                NavigationLink {
-                    GeoAlarmsView()
-                } label: {
-                    Label { Text(L("geo.title")) } icon: { DuoIcon(name: "pin", size: 20, color: Theme.accent) }
-                }
+                Section { AlarmListHeadCard(items: items).listRowBackground(Color.clear) }
             }
             if items.isEmpty {
                 // Boş durum (2. analiz #96)
@@ -406,27 +379,71 @@ struct AlarmsView: View {
                     .onDelete { items.remove(atOffsets: $0) }
                 }
             }
+            // Hızlı alarm (rakip analizi #17): şu andan X dakika sonrasına bir kezlik alarm
+            Section(L("alarm.quick")) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach([5, 10, 15, 20, 30, 45, 60], id: \.self) { m in
+                            Button(T("alarm.quickIn", m)) { quick(m) }
+                                .buttonStyle(.bordered)
+                                .tint(Theme.accent)
+                        }
+                    }
+                }
+                if !quickMsg.isEmpty { Text(quickMsg).font(.footnote).foregroundStyle(Theme.text) }
+            }
+            if denied { Section { Text(L("alarm.denied")).foregroundStyle(Theme.err) } }
+            // En altta iki düğme: Alarm ekle ve Daha fazla (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 5)
+            Section {
+                HStack(spacing: 10) {
+                    PageButton(title: L("tools.alarm.add"), icon: "plus") {
+                        let now = Calendar.current.dateComponents([.hour, .minute], from: Date())
+                        editing = AlarmItem(hour: now.hour ?? 7, minute: now.minute ?? 0)
+                    }
+                    PageButton(title: L("common.more"), icon: "square.grid.2x2.fill") { moreOpen = true }
+                }
+                .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+                .listRowBackground(Color.clear).listRowSeparator(.hidden)
+            }
+        }
+        .sheet(isPresented: $moreOpen) {
+            NavigationStack {
+                List {
             // Tatil modu (2. analiz #44)
             VacationSection {
                 Task { await AlarmCenter.sync(items); await PrayerNotifier.reschedule() }
             }
-            Section {
-                if denied { Text(L("alarm.denied")).foregroundStyle(Theme.err) }
-                AlarmNote()
+            // Takvimdeki etkinliğe alarm ve konuma bağlı hatırlatıcı (rakip analizi listesi #93)
+            // "Daha fazla" (25 Aralık 2026 sadeleştirmesi): takvim ve konum alt seçenekleri sayfanın sonunda
+            Section(L("common.more")) {
+                Picker(L("alarm.calLead"), selection: $calLead) {
+                    ForEach(CalendarAlarm.leads, id: \.self) { m in
+                        Text(m == 0 ? L("alarm.calLead.zero") : T("alarm.preMin", m)).tag(m)
+                    }
+                }
+                Button { moreOpen = false; DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { pickingEvent = true } } label: { Label { Text(L("alarm.fromCalendar")) } icon: { DuoIcon(name: "calendar", size: 20, color: Theme.accent) } }
+                if GeoAlarms.enabled {
+                    NavigationLink {
+                        GeoAlarmsView()
+                    } label: {
+                        Label { Text(L("geo.title")) } icon: { DuoIcon(name: "pin", size: 20, color: Theme.accent) }
+                    }
+                }
+                HowItWorks(sections: [(L("alarm.fromCalendar"), L("alarm.fromCalendarNote"))])
             }
+            Section { AlarmNote() }
+                }
+                .themedBackground()
+                .navigationTitle(L("common.more"))
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("common.done")) { moreOpen = false } } }
+            }
+            .tint(Theme.accent)
         }
         .themedBackground()
         .navigationTitle(L("tools.hub.cards.alarm.name"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    let now = Calendar.current.dateComponents([.hour, .minute], from: Date())
-                    editing = AlarmItem(hour: now.hour ?? 7, minute: now.minute ?? 0)
-                } label: { Image(systemName: "plus") }
-                .accessibilityLabel(L("tools.alarm.add"))
-            }
-        }
         .modifier(AlarmSheets(items: $items, editing: $editing, pickingEvent: $pickingEvent, quickMsg: $quickMsg, calLead: calLead, denied: $denied))
     }
 
@@ -582,8 +599,6 @@ private struct AlarmEditor: View {
     @State var item: AlarmItem
     let onSave: (AlarmItem) -> Void
     @State private var time = Date()
-    @State private var scanning = false
-    @State private var shootingRef = false
     @State private var tryTask = false
     @State private var tried = false
 
@@ -762,7 +777,6 @@ private struct AlarmEditor: View {
                             if item.snoozeShrink { Text(L("alarm.snoozeShrinkNote")) }
                         }
                     }
-                    AlarmWallSection(item: $item)
                     Section {
                         Toggle(L("alarm.rise"), isOn: $item.rise)
                             .tint(Theme.accent)
@@ -814,7 +828,7 @@ private struct AlarmEditor: View {
                     // Kapatma görevi ve uyanma denetimi (rakip analizi #13)
                     Section {
                         Picker(L("alarm.task"), selection: $item.task) {
-                            ForEach(WakeTask.kinds + ["random"], id: \.self) { k in Text(L("alarm.task.\(k)")).tag(k) }
+                            ForEach(AlarmItem.taskKinds + ["random"], id: \.self) { k in Text(L("alarm.task.\(k)")).tag(k) }
                         }
                         // Görev zinciri (2. analiz #34): asıl görevden sonra en çok iki görev daha
                         if item.task != "none" {
@@ -824,7 +838,7 @@ private struct AlarmEditor: View {
                                     if list.indices.contains(i) { list[i] = v } else { list.append(v) }
                                     item.chain = Array(list.prefix(i + 1).filter { $0 != "none" }) + (v == "none" ? [] : Array(list.dropFirst(i + 1)))
                                 })) {
-                                    ForEach(WakeTask.kinds + ["random"], id: \.self) { k in Text(L("alarm.task.\(k)")).tag(k) }
+                                    ForEach(AlarmItem.taskKinds + ["random"], id: \.self) { k in Text(L("alarm.task.\(k)")).tag(k) }
                                 }
                             }
                             // Önizleme (2. analiz #35): alarm çalmadan görevi dene
@@ -835,31 +849,6 @@ private struct AlarmEditor: View {
                                 ForEach(1...3, id: \.self) { n in Text(L("alarm.task.level.\(n)")).tag(n) }
                             }
                         }
-                        if item.task == "code" {
-                            if CodeScannerView.available {
-                                Button(L(item.code.isEmpty ? "alarm.code.save" : "alarm.code.change")) { scanning = true }
-                            } else {
-                                Text(L("wake.noCamera")).font(.footnote).foregroundStyle(Theme.muted)
-                            }
-                            Text(L(item.code.isEmpty ? "alarm.code.missing" : "alarm.code.saved")).font(.footnote).foregroundStyle(Theme.muted)
-                        }
-                        if item.task == "photo" {
-                            if CameraShot.available {
-                                Button(L(item.code.hasPrefix(PhotoHash.prefix) ? "alarm.photo.change" : "alarm.photo.save")) { shootingRef = true }
-                            } else {
-                                Text(L("wake.noCamera")).font(.footnote).foregroundStyle(Theme.muted)
-                            }
-                            Text(L(item.code.hasPrefix(PhotoHash.prefix) ? "alarm.photo.saved" : "alarm.photo.missing")).font(.footnote).foregroundStyle(Theme.muted)
-                        }
-                        if item.task == "object" {
-                            Picker(L("alarm.task.objectTarget"), selection: Binding(
-                                get: { item.code.hasPrefix(ObjectTarget.prefix) ? String(item.code.dropFirst(ObjectTarget.prefix.count)) : "" },
-                                set: { item.code = $0.isEmpty ? "" : ObjectTarget.prefix + $0 }
-                            )) {
-                                Text(L("alarm.task.object.random")).tag("")
-                                ForEach(WakeTask.objectIds, id: \.self) { id in Text(L("wake.object." + id)).tag(id) }
-                            }
-                        }
                         Toggle(L("alarm.wakeCheck"), isOn: $item.wakeCheck).tint(Theme.accent)
                     } header: {
                         Text(L("alarm.task.heading"))
@@ -867,20 +856,6 @@ private struct AlarmEditor: View {
                 }
             }
             .themedBackground()
-            .sheet(isPresented: $scanning) {
-                CodeScannerView { value in
-                    item.code = value
-                    scanning = false
-                }
-                .ignoresSafeArea()
-            }
-            .fullScreenCover(isPresented: $shootingRef) {
-                CameraShot { img in
-                    shootingRef = false
-                    if let img, let h = PhotoHash.of(img) { item.code = PhotoHash.encode(h) }
-                }
-                .ignoresSafeArea()
-            }
             .sheet(isPresented: $tryTask) {
                 NavigationStack {
                     Group {

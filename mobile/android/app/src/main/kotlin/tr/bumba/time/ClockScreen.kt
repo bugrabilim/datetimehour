@@ -7,6 +7,8 @@ import android.app.Activity
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateZoom
@@ -99,7 +101,7 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
     val now = rememberNow()
     val place = AppPlace.current()
     val items = HomeItems.layout.visible
-    val pager = rememberClockPager()
+    val style = ClockModel.style
     // Saniye tık sesi (2. analiz #10; Ayarlar › Saat görünümü)
     val ctx = LocalContext.current
     LaunchedEffect(now.epochSecond) { TickSound.tick(ctx, now.epochSecond) }
@@ -113,13 +115,16 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
         // Düğme satırı alt çubuğun hemen üstünde, başparmak bölgesinde (2. analiz #202)
         val actionBar = 56.dp
         val markRow = if (onScene) 30.dp else 0.dp
+        // Saat araçları satırı (28 Aralık 2026, patronun isteği): alarm, geri sayım, kronometre, uyku
         val viewport = maxHeight - actionBar - markRow
         val globeHeight = rememberGlobeHeight()
         // Saat ekranında yalnız saat varsa (30 Ekim kararı) saat ve denetim satırı dikeyde ortalanır, saat genişliğe büyür
         // (2. analiz #94)
         val onlyClock = items.isEmpty() && FsLook.text.isEmpty()
         val stage = if (onlyClock) min((viewport - 150.dp).value, (minOf(maxWidth, 640.dp) * 0.95f).value).dp.coerceAtLeast(280.dp)
-            else stageHeight(viewport)
+            else if (style == ClockModel.CLASSIC) stageHeight(viewport)
+            // Dijital ve çevirmeli saat yatay olduğu için altında eklenti varken daha az yer kaplar
+            else (stageHeight(viewport) * 0.55f).coerceAtLeast(170.dp)
         Column(Modifier.fillMaxSize()) {
         Column(
             Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
@@ -128,16 +133,12 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
             Column(
                 Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)
                     .then(if (onlyClock) Modifier.heightIn(min = viewport - 20.dp) else Modifier)
-                    .fitGlobe(viewport, globeHeight, HomeItem.GLOBE in items),
+                    .fitGlobe(viewport, globeHeight, false),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = if (onlyClock) Arrangement.spacedBy(16.dp, Alignment.CenterVertically) else Arrangement.spacedBy(16.dp),
             ) {
-                // Model adı ve oklar yok (4 Kasım 2026, sahibin isteği): model parmakla sağa sola kaydırılarak değişir;
-                // ekran okuyucu için sayfanın durumu model adı ve sırasıdır
-                val modelState = ClockModel.at(pager.currentPage).title + " · ${pager.currentPage + 1}/${ClockModel.count}"
-                HorizontalPager(pager, Modifier.fillMaxWidth().height(stage).semantics { stateDescription = modelState }) { page ->
-                    ClockModelPage(page, now, place, Modifier.padding(horizontal = 2.dp))
-                }
+                // Tek saat (28 Aralık 2026, soru 19): tip Ayarlar › Saat görünümü'nde (Analog, Dijital, Çevirmeli); kaydırma yok
+                ClockModelView(style, now, place, Modifier.fillMaxWidth().height(stage).padding(horizontal = 2.dp))
                 // Saatin altındaki kişisel metin (rakip analizi #25)
                 if (FsLook.text.isNotEmpty()) Text(FsLook.text, color = Theme.c.text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center)
@@ -146,57 +147,23 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
                 }
                 // Yenilikler: yeni kadranlar bir kez tanıtılır (2. analiz #1)
                 Box(Modifier.padding(horizontal = 16.dp)) { DialNewsCard { onSettings("dials") } }
-                // Hiçbir özellik açık değilse (ilk açılış) özellikleri açmaya çağıran tek satır; kurulum geçildiyse alt çubukta
-                // "Kuruluma devam et" aynı işi gördüğü için gösterilmez
-                if (Features.enabled.isEmpty() && !Onboarding.resume) {
-                    TextButton(onClick = { onSettings("features") }) {
-                        Icon(Icons.Filled.Apps, null, tint = Theme.c.muted, modifier = Modifier.size(18.dp))
-                        Text(" " + L("features.hint"), color = Theme.c.muted, fontSize = 14.sp, textAlign = TextAlign.Center)
-                    }
-                }
+                // "Özellikleri aç" satırı 25 Aralık 2026'da kalktı: alt çubuktaki Ekle düğmesi var
             }
         }
         if (onScene) WeatherAttribution(Modifier.fillMaxWidth().height(markRow).wrapContentHeight())
-        Row(Modifier.fillMaxWidth().height(actionBar), horizontalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onFullscreen) {
-                Icon(Icons.Filled.Fullscreen, null, tint = ctrl)
-                Text(" " + L("clock.fullscreen"), color = ctrl, fontWeight = FontWeight.SemiBold)
-            }
+        // En altta Tam ekran ve Daha fazla; Daha fazla kare düğmeli pencere açar (28 Aralık 2026, patronun isteği)
+        Row(Modifier.fillMaxWidth().height(actionBar + 8.dp).padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            PageButton(L("clock.fullscreen"), Modifier.weight(1f), Icons.Filled.Fullscreen, onClick = onFullscreen)
+            MoreTilesButton(clockMoreTiles(onSettings), Modifier.weight(1f))
         }
         }
     }
 }
 
-/** Seçili modelle eşlenen sayfa durumu (Prefs.clockModel; eski 3 modelli kayıtlar 19 içine sıkıştırılır) */
+/** Tam ekran: seçili saat tipi + sonda kronometre sayfası */
 @Composable
-private fun rememberClockPager(): PagerState {
-    val pager = rememberPagerState(initialPage = Prefs.clockModel.coerceIn(0, ClockModel.count - 1)) { ClockModel.count }
-    val first = remember { booleanArrayOf(true) }
-    LaunchedEffect(pager.currentPage) {
-        Prefs.saveClockModel(pager.currentPage)
-        // Rozetler: görülen modeller (açılıştaki dahil) ve ilk model değişimi
-        BadgeStore.sawModel(pager.currentPage, ClockModel.count)
-        if (first[0]) first[0] = false else BadgeStore.hit(Badge.ILK_MODEL)
-    }
-    return pager
-}
-
-/** Tam ekran: saat modelleri + iki yanda araç sayfaları; saat sayfasına geçilince model kaydedilir */
-@Composable
-private fun rememberFullscreenPager(): PagerState {
-    val start = remember { ClockModel.fullscreenStart() }
-    val pager = rememberPagerState(initialPage = start + 1) { ClockModel.count + 2 }
-    LaunchedEffect(pager.currentPage) {
-        val m = pager.currentPage - 1
-        if (m in 0 until ClockModel.count) {
-            if (m != start) BadgeStore.hit(Badge.ILK_MODEL)
-            if (m != start || Prefs.store.contains(ClockModel.FULLSCREEN_KEY)) ClockModel.saveFullscreen(m)
-            BadgeStore.sawModel(m, ClockModel.count)
-        }
-    }
-    return pager
-}
+private fun rememberFullscreenPager(): PagerState = rememberPagerState(initialPage = 0) { 2 }
 
 @Composable
 private fun rememberGlobeHeight() = remember { mutableStateOf(260.dp) }
@@ -274,7 +241,7 @@ fun AnalogClock(
 }
 
 /**
- * Tam ekran saat: 20 model yatay kaydırılır, altında saat ekranındaki alanlar (Düzenle ile seçilenler); ekran kapanmaz,
+ * Tam ekran saat: seçili saat tipi (sola kaydırınca kronometre), altında saat ekranındaki alanlar (Düzenle ile seçilenler); ekran kapanmaz,
  * çift dokununca ya da düğmeyle çıkılır. Bir alana dokununca tam ekran kapanır, sayfası açılır.
  */
 @Composable
@@ -282,7 +249,7 @@ fun FullscreenClock(controls: Boolean = true, onExit: () -> Unit) {
     val now = rememberNow()
     val place = AppPlace.current()
     val items = HomeItems.layout.visible
-    // Saat modellerinin iki yanında araç sayfaları (2. analiz #26): 0 = pomodoro, son = kronometre
+    // Saat modellerinden sonra kronometre sayfası (2. analiz #26)
     val pager = rememberFullscreenPager()
     HideSystemBars()
     // Arka plan: fotoğraf (koyulaştırılmış) ya da hareketli; ikisinde de yazılar koyu temanın açık renklerine geçer
@@ -290,8 +257,7 @@ fun FullscreenClock(controls: Boolean = true, onExit: () -> Unit) {
     // Gün doğumu ışığı (rakip analizi #17): alarmdan önce zemin siyahtan sıcak beyaza döner, parlaklık artar
     val sunrise = AlarmItem.nextSunrise(now.toEpochMilli())
         ?.let { (at, window) -> tr.bumba.time.core.SunriseLight.level(now.toEpochMilli(), at, window) } ?: 0.0
-    val ambientDark = rememberAmbientDark(Prefs.nightMode == "light")
-    val night = sunrise == 0.0 && NightMode.active(Prefs.nightMode, place.lat, place.lon, now.toEpochMilli(), ambientDark)
+    val night = sunrise == 0.0 && NightMode.active(Prefs.nightMode, place.lat, place.lon, now.toEpochMilli())
     // Uyku zamanlayıcısı (rakip analizi #1): süre dolunca ekran kararır, telefon kendini kilitleyebilir, uyku sesleri durur
     val context = LocalContext.current
     var sleepUntil by remember { mutableLongStateOf(Prefs.store.getLong(SleepTimer.KEY, 0L)) }
@@ -375,7 +341,7 @@ fun FullscreenClock(controls: Boolean = true, onExit: () -> Unit) {
         ) {
             Column(
                 Modifier.offset(dx.dp, dy.dp).widthIn(max = if (landscape && FsDuo.current != "off") 1400.dp else 720.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)
-                    .fitGlobe(viewport, globeHeight, HomeItem.GLOBE in items),
+                    .fitGlobe(viewport, globeHeight, false),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
@@ -398,9 +364,8 @@ fun FullscreenClock(controls: Boolean = true, onExit: () -> Unit) {
                 val pagerView: @Composable (Modifier) -> Unit = { m ->
                     HorizontalPager(pager, m.height(stage)) { page ->
                         when (page) {
-                            0 -> FullscreenToolPage(FullscreenTool.POMODORO)
-                            ClockModel.count + 1 -> FullscreenToolPage(FullscreenTool.STOPWATCH)
-                            else -> ClockModelPage(page - 1, now, place, Modifier.padding(horizontal = 8.dp).graphicsLayer(scaleX = FsLook.scale, scaleY = FsLook.scale))
+                            1 -> FullscreenToolPage(FullscreenTool.STOPWATCH)
+                            else -> ClockModelView(ClockModel.style, now, place, Modifier.fillMaxSize().padding(horizontal = 8.dp).graphicsLayer(scaleX = FsLook.scale, scaleY = FsLook.scale))
                         }
                     }
                 }
@@ -504,3 +469,18 @@ fun FsDuoPanel(kind: String, now: java.time.Instant, place: AppPlace, height: an
         "weather" -> Column(Modifier.widthIn(max = 420.dp)) { HomeItemView(HomeItem.WEATHER, now, place, 0.dp) { onOpen(it) } }
     }
 }
+
+/** Saat ekranının "Daha fazla" penceresindeki kareler */
+fun clockMoreTiles(onSettings: (String) -> Unit): List<Triple<String, String, () -> Unit>> = listOf(
+    // Araçlar da burada (28 Aralık 2026, patron: "daha fazlaya basınca tüm kutular gözüksün")
+    Triple("alarm", L("tools.hub.cards.alarm.name"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "alarm" }),
+    Triple("hourglass", L("tools.hub.cards.countdown.name"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "countdowns" }),
+    Triple("stopwatch", L("tools.hub.cards.stopwatch.name"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "stopwatch" }),
+    Triple("bed", L("sleep.title"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "sleep" }),
+    Triple("knight", L("chess.h1"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "chess" }),
+    Triple("palette", L("look.title"), { onSettings("appearance") }),
+    // Kadranlar yalnız analog saatte (28 Aralık 2026, soru 19)
+) + (if (ClockModel.style == ClockModel.CLASSIC) listOf(Triple("dial", L("dial.title"), { onSettings("dials") })) else emptyList()) + listOf(
+    Triple("homeitems", L("home.edit"), { onSettings("homeItems") }),
+    Triple("widgets", L("widgets.gallery"), { onSettings("widgets") }),
+)

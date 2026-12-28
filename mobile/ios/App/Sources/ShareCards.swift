@@ -114,7 +114,6 @@ struct CountdownShareCard: View {
     var body: some View {
         let at = item.effective(now: now)
         ShareCardFrame {
-            Text(item.emoji).font(.system(size: 54))
             Text(item.title.isEmpty ? L("tools.hub.cards.countdown.name") : item.title).font(.title2.weight(.bold))
             Text(countdownText(at, now: now))
                 .font(.system(size: 40, weight: .heavy, design: .rounded))
@@ -161,7 +160,7 @@ struct MoonShareCard: View {
         let m = Nature.moon(at: place.startOfDay(day).addingTimeInterval(21 * 3600))
         let rs = place.moonRiseSet(day)
         ShareCardFrame {
-            Text(moonPhaseEmoji[m.phaseIndex]).font(.system(size: 72))
+            moonPhaseStill(m.phaseIndex, size: 80)
             Text(L("nature.phases.\(moonPhaseKeys[m.phaseIndex])")).font(.title2.weight(.bold))
                 .foregroundStyle(Color(red: 1, green: 0.82, blue: 0.45))
             Text(T("nature.illumination", Int((m.illumination * 100).rounded())))
@@ -181,11 +180,10 @@ struct FocusShareCard: View {
 
     var body: some View {
         ShareCardFrame {
-            Text("🍅").font(.system(size: 56))
             Text(T("share.focus", Fmt.hm(seconds: minutes * 60))).font(.title.weight(.heavy))
                 .foregroundStyle(Color(red: 1, green: 0.82, blue: 0.45))
             Text(T("tools.pomodoro.statLine", sessions, minutes))
-            if streak >= 2 { Text("🔥 " + T("tools.pomodoro.streak", streak)) }
+            if streak >= 2 { Text(T("tools.pomodoro.streak", streak)) }
             if let task, !task.isEmpty { Text("✦ " + task).font(.subheadline).opacity(0.85) }
         }
     }

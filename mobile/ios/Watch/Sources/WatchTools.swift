@@ -11,7 +11,6 @@ struct WatchToolsList: View {
         List {
             NavigationLink { WatchTimer() } label: { Label(L("watch.timer"), systemImage: "timer") }
             NavigationLink { WatchStopwatch() } label: { Label(L("watch.stopwatch"), systemImage: "stopwatch") }
-            NavigationLink { WatchPomodoro() } label: { Label(L("watch.pomodoro"), systemImage: "leaf") }
             NavigationLink { WatchWorld() } label: { Label(L("watch.world"), systemImage: "globe") }
             NavigationLink { WatchZikir() } label: { Label(L("watch.zikir"), systemImage: "circle.grid.cross") }
         }
@@ -148,7 +147,7 @@ struct WatchPomodoro: View {
                     }
                     .tint(.orange)
                 }
-                Text("🍅 \(done)").font(.footnote).foregroundStyle(.secondary)
+                (Text(Image(systemName: "timer")) + Text(" \(done)")).font(.footnote).foregroundStyle(.secondary)
             }
         }
         .navigationTitle(L("watch.pomodoro"))

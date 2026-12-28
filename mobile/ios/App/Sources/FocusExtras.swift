@@ -296,14 +296,17 @@ struct FocusForest: View {
 
     var body: some View {
         let month = String(BadgeStore.day(Date()).prefix(7))
-        let trees = log.filter { $0.d.hasPrefix(month) }.map { $0.m < 25 ? "🌱" : $0.m <= 50 ? "🌳" : "🌲" }
+        let trees = log.filter { $0.d.hasPrefix(month) }.map { $0.m < 25 ? CGFloat(14) : $0.m <= 50 ? CGFloat(18) : CGFloat(22) }
         VStack(alignment: .leading, spacing: 8) {
             SectionTitle(text: L("forest.title"))
             if trees.isEmpty {
                 Text(L("forest.empty")).font(.subheadline).foregroundStyle(Theme.muted)
             } else {
                 Text(T("forest.count", trees.count)).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accent)
-                Text(trees.prefix(120).joined()).font(.title2).lineSpacing(2)
+                // Ağaçlar iki tonlu yaprak simgesi (boy oturumun süresine göre; 27 Aralık 2026'dan beri emoji yok)
+                LazyVGrid(columns: Array(repeating: GridItem(.fixed(24), spacing: 2), count: 12), spacing: 2) {
+                    ForEach(Array(trees.prefix(120).enumerated()), id: \.offset) { _, s in DuoIcon(name: "leaf", size: s, color: Theme.sage) }
+                }
                     .accessibilityHidden(true)
             }
             Text(L("forest.note")).font(.caption).foregroundStyle(Theme.muted)

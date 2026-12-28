@@ -13,13 +13,57 @@ import WidgetKit
 
 // MARK: - Hesap yöntemi
 
+/// Vakitlerin dakika düzeltmesi (26 Aralık 2026, Ramazan rakip analizi #3: "camim farklı okuyor"): imsak, güneş, öğle,
+/// ikindi, akşam, yatsı için −30…+30 dk; `prayer.adjust` = "f,s,d,a,m,i". Android'deki PrayerAdjust ile aynı anahtar.
+/// Widget'lar App Group'tan okur (`PrayerMethod.publish`).
+enum PrayerAdjust {
+    static let key = "prayer.adjust"
+    static let maxMinutes = 30
+    static let order: [Prayer] = [.fajr, .sunrise, .dhuhr, .asr, .maghrib, .isha]
+    static func values(_ d: UserDefaults = .standard) -> [Int] {
+        let parts = (d.string(forKey: key) ?? "").split(separator: ",").map { Int($0.trimmingCharacters(in: .whitespaces)) ?? 0 }
+        return (0..<6).map { i in max(-maxMinutes, min(maxMinutes, i < parts.count ? parts[i] : 0)) }
+    }
+    static func get(_ p: Prayer) -> Int { values()[order.firstIndex(of: p) ?? 0] }
+    static func set(_ p: Prayer, _ v: Int) {
+        var a = values()
+        a[order.firstIndex(of: p) ?? 0] = max(-maxMinutes, min(maxMinutes, v))
+        if a.allSatisfy({ $0 == 0 }) { UserDefaults.standard.removeObject(forKey: key) }
+        else { UserDefaults.standard.set(a.map(String.init).joined(separator: ","), forKey: key) }
+        PrayerMethod.publish()
+    }
+    static func reset() { UserDefaults.standard.removeObject(forKey: key); PrayerMethod.publish() }
+    static func adjustments(_ d: UserDefaults = .standard) -> PrayerTimes.Adjustments? {
+        let a = values(d)
+        guard a.contains(where: { $0 != 0 }) else { return nil }
+        return PrayerTimes.Adjustments(fajr: Double(a[0]), sunrise: Double(a[1]), dhuhr: Double(a[2]),
+                                       asr: Double(a[3]), maghrib: Double(a[4]), isha: Double(a[5]))
+    }
+}
+
+/// Yüksek enlem kuralı (26 Aralık 2026, Ramazan rakip analizi #15): "" otomatik, seventh, midnight, angle (sitedeki HIGH_LAT)
+enum PrayerHighLat {
+    static let key = "prayer.highLat"
+    static let options = [""] + PrayerTimes.highLatRules
+    static func value(_ d: UserDefaults = .standard) -> String {
+        let v = d.string(forKey: key) ?? ""
+        return PrayerTimes.highLatRules.contains(v) ? v : ""
+    }
+    static func set(_ v: String) {
+        if v.isEmpty { UserDefaults.standard.removeObject(forKey: key) } else { UserDefaults.standard.set(v, forKey: key) }
+        PrayerMethod.publish()
+    }
+    /// Ayar yalnız 48° kuzeyde ya da güneyde ya da kural seçilmişse görünür
+    static func relevant(_ p: AppPlace) -> Bool { !value().isEmpty || abs(p.lat) >= 48 }
+}
+
 enum PrayerMethod {
     static let methodKey = "prayer.method"
     static let hanafiKey = "prayer.hanafi"
     /// Kullanıcı yöntem seçti mi (seçmediyse yerin saat dilimine göre varsayılan; 10 Kasım 2026, sitedeki defaultMethod)
     static var chosen: Bool { UserDefaults.standard.object(forKey: methodKey) != nil }
     static func regionDefault(_ p: AppPlace) -> (id: String, hanafi: Bool) {
-        PrayerTimes.defaultMethod(timeZone: p.zone.identifier, latitude: p.lat, longitude: p.lon)
+        PrayerTimes.defaultMethod(timeZone: p.zone.identifier, latitude: p.lat, longitude: p.lon, lang: AppLocale.code)
     }
     static func id(for p: AppPlace) -> String {
         chosen ? (UserDefaults.standard.string(forKey: methodKey) ?? "diyanet") : regionDefault(p).id
@@ -27,7 +71,11 @@ enum PrayerMethod {
     static func hanafi(for p: AppPlace) -> Bool {
         chosen ? UserDefaults.standard.bool(forKey: hanafiKey) : regionDefault(p).hanafi
     }
-    static func parameters(for p: AppPlace) -> PrayerTimes.Parameters { .method(id(for: p), hanafi: hanafi(for: p)) }
+    /// Yöntem, ikindi ve kullanıcının dakika düzeltmesi; Ramazan yatsısı günlük (`AppPlace.schedule`)
+    static func parameters(for p: AppPlace) -> PrayerTimes.Parameters {
+        PrayerTimes.Parameters.method(id(for: p), hanafi: hanafi(for: p))
+            .forDay(ramadan: false, user: PrayerAdjust.adjustments(), highLat: PrayerHighLat.value().isEmpty ? nil : PrayerHighLat.value())
+    }
     /// Yöntem bölgeden mi geldi (Diyanet dışı bir varsayılan)
     static func fromRegion(_ p: AppPlace) -> Bool {
         guard !chosen else { return false }
@@ -58,6 +106,11 @@ enum PrayerMethod {
             g.removeObject(forKey: methodKey)
             g.removeObject(forKey: hanafiKey)
         }
+        if let a = UserDefaults.standard.string(forKey: PrayerAdjust.key) { g.set(a, forKey: PrayerAdjust.key) }
+        else { g.removeObject(forKey: PrayerAdjust.key) }
+        let hl = PrayerHighLat.value()
+        if hl.isEmpty { g.removeObject(forKey: PrayerHighLat.key) } else { g.set(hl, forKey: PrayerHighLat.key) }
+        g.set(AppLocale.code, forKey: "app.lang")
     }
 }
 
@@ -68,6 +121,7 @@ struct PrayerMethodView: View {
     @State private var regional = PrayerMethod.fromRegion(AppPlace.stored())
     @State private var hijriCal = Hijri.setting
     @State private var hijriOffset = Hijri.offset
+    @State private var highLat = PrayerHighLat.value()
 
     var body: some View {
         Form {
@@ -92,10 +146,23 @@ struct PrayerMethodView: View {
                     Text(L("prayer.method.appNote"))
                 }
             }
+            // Yüksek enlem kuralı (26 Aralık 2026, Ramazan rakip analizi #15): yalnız 48°'nin ötesinde
+            if PrayerHighLat.relevant(place) {
+                Section {
+                    Picker(L("prayer.highLat.title"), selection: $highLat) {
+                        ForEach(PrayerHighLat.options, id: \.self) { Text(L("prayer.highLat." + ($0.isEmpty ? "auto" : $0))).tag($0) }
+                    }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
+                    .onChange(of: highLat) { _, v in PrayerHighLat.set(v); refresh() }
+                } header: { Text(L("prayer.highLat.title")) } footer: { Text(L("prayer.highLat.note")) }
+            }
+            // Dakika düzeltmesi (26 Aralık 2026, Ramazan rakip analizi #3)
+            PrayerAdjustSection { refresh() }
             // Hicri takvim: Diyanet, Endonezya (Kemenag) ya da yere göre; ay başı ±1 gün (10 Kasım 2026)
             Section {
                 Picker(L("hijriCal.title"), selection: $hijriCal) {
-                    ForEach(["auto", "diyanet", "kemenag"], id: \.self) { Text(L("hijriCal.\($0)")).tag($0) }
+                    ForEach(["auto", "diyanet", "kemenag", "ummalqura"], id: \.self) { Text(L("hijriCal.\($0)")).tag($0) }
                 }
                 .pickerStyle(.inline)
                 .labelsHidden()
@@ -147,6 +214,33 @@ struct PrayerMethodView: View {
             await PrayerAlarms.sync()
             LiveActivities.sync()
         }
+    }
+}
+
+/// Vakitlerin dakika düzeltmesi: her vakit için adımlayıcı (±30 dk), "Sıfırla"
+struct PrayerAdjustSection: View {
+    var onChange: () -> Void
+    @State private var values = PrayerAdjust.values()
+
+    var body: some View {
+        Section {
+            ForEach(Array(PrayerAdjust.order.enumerated()), id: \.offset) { i, p in
+                Stepper(value: Binding(get: { values[i] }, set: { v in
+                    PrayerAdjust.set(p, v); values = PrayerAdjust.values(); onChange()
+                }), in: -PrayerAdjust.maxMinutes...PrayerAdjust.maxMinutes) {
+                    HStack {
+                        Text(p.localizedName)
+                        Spacer()
+                        Text((values[i] > 0 ? "+" : "") + T("prayer.adjust.min", values[i]))
+                            .monospacedDigit()
+                            .foregroundStyle(values[i] == 0 ? Theme.muted : Theme.ink)
+                    }
+                }
+            }
+            if values.contains(where: { $0 != 0 }) {
+                Button(L("prayer.adjust.reset")) { PrayerAdjust.reset(); values = PrayerAdjust.values(); onChange() }
+            }
+        } header: { Text(L("prayer.adjust.title")) } footer: { Text(L("prayer.adjust.note")) }
     }
 }
 
@@ -234,61 +328,22 @@ struct SunMoonArc: View {
     }
 }
 
-// MARK: - Vakitte alarm (iOS 26+ AlarmKit)
+// MARK: - Vakitte alarm (27 Aralık 2026'da kalktı; önceki sürümden kalan alarmlar silinir)
 
 enum PrayerAlarms {
     static let key = "prayer.alarm"
     private static let idsKey = "prayer.alarm.ids"
-    static let days = 3
 
-    static var selected: Set<Prayer> {
-        Set((UserDefaults.standard.string(forKey: key) ?? "").split(separator: ",").compactMap { Prayer(rawValue: String($0)) })
-    }
-    static func setSelected(_ s: Set<Prayer>) {
-        UserDefaults.standard.set(Prayer.allCases.filter(s.contains).map(\.rawValue).joined(separator: ","), forKey: key)
-    }
-    static var supported: Bool { if #available(iOS 26.0, *) { return true } else { return false } }
-
-    /// Önümüzdeki 3 günün seçili vakitleri (geçmiş olanlar hariç)
-    static func plan(now: Date = Date()) -> [(Prayer, Date)] {
-        let sel = selected
-        guard !sel.isEmpty else { return [] }
-        let schedule = AppPlace.stored().schedule
-        return (0..<days).flatMap { d in
-            schedule.entries(on: now.addingTimeInterval(Double(d) * 86400)).filter { sel.contains($0.prayer) && $0.at > now }.map { ($0.prayer, $0.at) }
-        }
-    }
-
-    /// Kurulu vakit alarmlarını siler, seçime göre yeniden kurar (açılış, arka plan yenilemesi, ayar değişimi)
     @MainActor static func sync() async {
+        let ud = UserDefaults.standard
+        guard ud.object(forKey: idsKey) != nil || ud.object(forKey: key) != nil else { return }
         #if canImport(AlarmKit)
         if #available(iOS 26.0, *) {
-            for id in (UserDefaults.standard.stringArray(forKey: idsKey) ?? []).compactMap(UUID.init(uuidString:)) { KitAlarms.cancel(id: id) }
-            var ids: [String] = []
-            for (prayer, at) in plan() {
-                let id = UUID()
-                if await KitAlarms.schedule(id: id, at: at, title: T("prayer.alarm.title", prayer.localizedName)) { ids.append(id.uuidString) }
-            }
-            UserDefaults.standard.set(ids, forKey: idsKey)
+            for id in (ud.stringArray(forKey: idsKey) ?? []).compactMap(UUID.init(uuidString:)) { KitAlarms.cancel(id: id) }
         }
         #endif
-    }
-}
-
-/// Vakitte alarm satırları (bildirim ayarının "Gelişmiş" bölümünde; başlık ve not orada)
-struct PrayerAlarmRows: View {
-    @State private var sel = PrayerAlarms.selected
-    var body: some View {
-        if PrayerAlarms.supported {
-            Text(L("prayer.alarm.heading")).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.muted)
-            ForEach(Prayer.allCases, id: \.self) { p in
-                Toggle(p.localizedName, isOn: Binding(get: { sel.contains(p) }, set: { on in
-                    if on { sel.insert(p) } else { sel.remove(p) }
-                    PrayerAlarms.setSelected(sel)
-                    Task { await PrayerAlarms.sync() }
-                }))
-            }
-        }
+        ud.removeObject(forKey: idsKey)
+        ud.removeObject(forKey: key)
     }
 }
 

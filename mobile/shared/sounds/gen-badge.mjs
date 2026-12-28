@@ -1,6 +1,7 @@
 // Rozet kazanınca çalan kısa başarım sesi (sahibin isteği, 15 Kasım 2026): yükselen üç nota + parıltı, 1,1 sn,
 // telifsiz sentez. 16 Kasım 2026: sahibin bildirimiyle ("çok yüksek") tepe %85'ten %25'e indi
-// (≈ −11 dB), parıltı ve tiz kısmi tonlar yumuşadı. Kullanım (ffmpeg gerekir): node mobile/shared/sounds/gen-badge.mjs
+// (≈ −11 dB), parıltı ve tiz kısmi tonlar yumuşadı. 28 Aralık 2026: patron yine "çok yüksek" dedi, tepe %8 (≈ −10 dB daha);
+// Android ayrıca çalarken ses düzeyini 0,5 yapar. Kullanım (ffmpeg gerekir): node mobile/shared/sounds/gen-badge.mjs
 //   → mobile/ios/App/Resources/badge-win.caf (IMA4) ve mobile/android/app/src/main/res/raw/badge_win.ogg (Vorbis)
 import { writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -27,7 +28,7 @@ function add(start, len, fn) {
 });
 let peak = 0;
 for (let i = 0; i < N; i++) { buf[i] *= Math.min(1, (N - i) / (RATE * 0.15)); peak = Math.max(peak, Math.abs(buf[i])); }
-const pcm = Int16Array.from(buf, (v) => Math.round((v * 0.25) / (peak || 1) * 32767));
+const pcm = Int16Array.from(buf, (v) => Math.round((v * 0.08) / (peak || 1) * 32767));
 const h = Buffer.alloc(44);
 h.write("RIFF", 0); h.writeUInt32LE(36 + pcm.length * 2, 4); h.write("WAVE", 8);
 h.write("fmt ", 12); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22);

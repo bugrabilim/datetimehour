@@ -142,45 +142,6 @@ object SleepLog {
     }
 }
 
-/** Alarm ekranında el feneri (2. analiz #41): arka kameranın flaşı, izin istemez */
-object Torch {
-    private fun id(c: Context): String? {
-        val cm = c.getSystemService(CameraManager::class.java) ?: return null
-        return runCatching { cm.cameraIdList.firstOrNull { cm.getCameraCharacteristics(it).get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true } }.getOrNull()
-    }
-
-    fun available(c: Context) = id(c) != null
-
-    fun set(c: Context, on: Boolean) {
-        val cm = c.getSystemService(CameraManager::class.java) ?: return
-        id(c)?.let { runCatching { cm.setTorchMode(it, on) } }
-    }
-}
-
-/** Çalarken sallayınca erteleme (2. analiz #41): 1 sn içinde iki kez 2,2 g üstü sarsıntı */
-@Composable
-fun ShakeToSnooze(enabled: Boolean, onShake: () -> Unit) {
-    val context = LocalContext.current
-    DisposableEffect(enabled) {
-        val sm = context.getSystemService(SensorManager::class.java)
-        val acc = sm?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
-        var last = 0L
-        var fired = false
-        val l = object : SensorEventListener {
-            override fun onSensorChanged(e: SensorEvent) {
-                val g = sqrt(e.values[0] * e.values[0] + e.values[1] * e.values[1] + e.values[2] * e.values[2]) / SensorManager.GRAVITY_EARTH
-                if (g < 2.2f || fired) return
-                val now = System.currentTimeMillis()
-                if (now - last in 120..1000) { fired = true; onShake() }
-                last = now
-            }
-            override fun onAccuracyChanged(s: Sensor?, a: Int) {}
-        }
-        if (enabled && acc != null) sm.registerListener(l, acc, SensorManager.SENSOR_DELAY_GAME)
-        onDispose { sm?.unregisterListener(l) }
-    }
-}
-
 /** Listede büyük "sıradaki alarm X sa Y dk sonra" kartı (2. analiz #51) */
 @Composable
 fun NextAlarmCard(items: List<AlarmItem>, nowMs: Long) {
@@ -191,6 +152,21 @@ fun NextAlarmCard(items: List<AlarmItem>, nowMs: Long) {
             fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium)
         Text(Fmt.time(Instant.ofEpochMilli(next).atZone(ZoneId.systemDefault())) + " · " + Fmt.longDate(Instant.ofEpochMilli(next).atZone(ZoneId.systemDefault()).toLocalDate()),
             color = Theme.c.muted, fontSize = 14.sp)
+    }
+}
+
+/** Sıradaki alarm: listenin üstünde tek satır */
+@Composable
+fun NextAlarmLine(items: List<AlarmItem>, nowMs: Long) {
+    val next = items.filter { it.enabled }.map { it.nextAt(nowMs) }.filter { it != AlarmItem.NEVER }.minOrNull() ?: return
+    val mins = ((next - nowMs + 59_999) / 60_000).toInt()
+    val at = Instant.ofEpochMilli(next).atZone(ZoneId.systemDefault())
+    // Kahraman öğe (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 3): kalan süre büyük, saat altında
+    androidx.compose.foundation.layout.Column(Modifier.padding(top = 8.dp, bottom = 4.dp)) {
+        Text(T("alarm.nextIn", Fmt.hm(mins * 60)), color = Theme.c.text, fontSize = 22.sp,
+            fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, fontFamily = AppFonts.heading)
+        Text(Fmt.longDate(at.toLocalDate()) + " · " + Fmt.bare(at) + Fmt.ampm(at).let { if (it.isEmpty()) "" else " $it" },
+            color = Theme.c.muted, fontSize = 16.sp)
     }
 }
 
@@ -319,41 +295,6 @@ fun EnergyBlocksCard() {
         }
         Text(L("energy.note"), color = Theme.c.muted, fontSize = 12.sp)
     }
-}
-
-/** Uygulama seçici (alarm kapanınca açılacak uygulama, 2. analiz #43): ana ekranda simgesi olanlar */
-@Composable
-fun OpenAppRow(pkg: String, onChange: (String) -> Unit) {
-    val context = LocalContext.current
-    var open by remember { mutableStateOf(false) }
-    val apps = remember { FocusBlock.launchable(context) }
-    val name = apps.firstOrNull { it.first == pkg }?.second ?: L("alarm.openAppNone")
-    Row(Modifier.fillMaxWidth().clickable { open = true }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(L("alarm.openApp"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-        Text(name, color = Theme.c.accent, fontSize = 15.sp, maxLines = 1)
-    }
-    if (open) androidx.compose.material3.AlertDialog(
-        onDismissRequest = { open = false },
-        confirmButton = {},
-        title = { Text(L("alarm.openApp")) },
-        text = {
-            androidx.compose.foundation.lazy.LazyColumn {
-                item { Text(L("alarm.openAppNone"), Modifier.fillMaxWidth().clickable { onChange(""); open = false }.padding(vertical = 10.dp), color = Theme.c.text) }
-                items(apps.size) { i ->
-                    Text(apps[i].second, Modifier.fillMaxWidth().clickable { onChange(apps[i].first); open = false }.padding(vertical = 10.dp),
-                        color = if (apps[i].first == pkg) Theme.c.accent else Theme.c.text)
-                }
-            }
-        },
-        containerColor = Theme.c.surface,
-    )
-}
-
-/** Alarm kapanınca seçilen uygulamayı açar */
-fun launchApp(c: Context, pkg: String): Boolean {
-    if (pkg.isEmpty()) return false
-    val i = c.packageManager.getLaunchIntentForPackage(pkg) ?: return false
-    return runCatching { c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
 }
 
 /** Uyku planının kalkış alarmı (2. analiz #52): tek alarm, `sleepPlan` işaretli; plan değişince saati ve günleri güncellenir */

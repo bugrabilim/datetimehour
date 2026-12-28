@@ -197,9 +197,6 @@ struct TimerPresetsView: View {
                     chip(widgetFormat("watch.minutes", "\(m)"), "saattarih://timer?min=\(m)").frame(height: family == .systemSmall ? 46 : 54)
                 }
             }
-            if family == .systemMedium {
-                chip("🍅 " + L("widget.focus.start"), "saattarih://pomodoro?start=1").frame(height: 34)
-            }
         }
         .containerBackground(for: .widget) { Theme.bg }
     }
@@ -209,7 +206,7 @@ struct FocusStartWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "focus-start", provider: PresetProvider()) { _ in
             VStack(spacing: 10) {
-                Text("🍅").font(.system(size: 34))
+                Image(systemName: "timer").font(.system(size: 30)).foregroundStyle(Theme.accent)
                 Text(L("widget.focus.name")).font(.caption.weight(.semibold)).foregroundStyle(Theme.muted)
                 Text(L("widget.focus.start"))
                     .font(.subheadline.weight(.bold))

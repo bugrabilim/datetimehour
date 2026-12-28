@@ -211,22 +211,49 @@ struct AppearanceView: View {
     @AppStorage("secSmall") private var secSmall = false
     @AppStorage(TickSound.key) private var tickSound = false
     @AppStorage("fs.banner") private var banner = false
-    @AppStorage(DualZone.key) private var dualCity = ""
     @AppStorage(WeatherScene.clockKey) private var weatherClock = false
-    @AppStorage(WeatherScene.tabKey) private var weatherTab = true
+    // Saat tipi ve iki anahtar (28 Aralık 2026, soru 19)
+    @AppStorage("clockModel") private var modelID = ClockModel.classic.rawValue
+    @AppStorage("secA") private var secA = true
+    @AppStorage("secD") private var secD = true
+    @AppStorage("h12") private var h12 = false
 
     private var background: FullscreenBackground { FullscreenBackground(rawValue: bgRaw) ?? (photoVersion > 0 ? .photo : .plain) }
 
     var body: some View {
         Form {
-            // Kadran koleksiyonu (2. analiz #1)
+            // Saat tipi (28 Aralık 2026, patronun kararı, soru 19): 21 model yerine üç tip ve iki anahtar
+            Section(L("clock.type")) {
+                let style = ClockModel.style(of: ClockModel(rawValue: modelID) ?? .classic)
+                TimelineView(.periodic(from: .now, by: 1)) { context in
+                    ClockModelView(model: style, now: context.date, place: PlaceModel.shared.place)
+                        .frame(height: 200)
+                        .allowsHitTesting(false)
+                }
+                Picker(L("clock.type"), selection: Binding(get: { style.rawValue }, set: { modelID = $0 })) {
+                    ForEach(ClockModel.styles) { m in Text(m.styleName).tag(m.rawValue) }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                Toggle(L("look.seconds"), isOn: Binding(get: { style == .classic ? secA : secD },
+                                                        set: { secA = $0; secD = $0 }))
+                Picker(L("client.formatLabel"), selection: $h12) {
+                    Text(L("client.format24")).tag(false)
+                    Text(L("client.format12")).tag(true)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+            }
+            // Kadran koleksiyonu (2. analiz #1); yalnız analog saatte
             Section {
+                if ClockModel.style(of: ClockModel(rawValue: modelID) ?? .classic) == .classic {
                 NavigationLink { DialGalleryView() } label: {
                     LabeledContent {
                         Text(DialFace.current.title)
                     } label: {
                         Label(L("dial.title"), systemImage: "clock")
                     }
+                }
                 }
                 // Widget galerisi (2. analiz #166)
                 NavigationLink { WidgetGalleryView() } label: {
@@ -241,7 +268,7 @@ struct AppearanceView: View {
             }
             Section(L("look.font")) {
                 TimelineView(.periodic(from: .now, by: 1)) { context in
-                    Text(Fmt.time(context.date, seconds: true))
+                    Text(Fmt.bare(context.date, seconds: true))
                         .font((ClockFont(rawValue: clockFont) ?? .rounded).font(52))
                         .monospacedDigit()
                         .foregroundStyle(Theme.ink)
@@ -255,26 +282,10 @@ struct AppearanceView: View {
                 }
                 .pickerStyle(.inline)
                 .labelsHidden()
-                // Rakam rengi ve dış hatlı rakamlar (2. analiz #24): dijital saatlerde
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(L("look.digitColor")).font(.subheadline).foregroundStyle(Theme.muted)
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 10) {
-                            swatch(Theme.ink, L("wall.none"), digitColor == "theme") { digitColor = "theme" }
-                            ForEach(ClockDigits.colors.map(\.id), id: \.self) { id in digitSwatch(id) }
-                        }
-                        .padding(4)
-                    }
-                }
-                Toggle(L("look.outline"), isOn: $digitOutline)
             }
             // Yatayda saatin yanında (2. analiz #169)
             Section {
                 FsDuoPicker()
-            }
-            // Dijital rakam görünümü (2. analiz #9)
-            Section(L("digital.style")) {
-                DigitalStylePicker()
             }
             // Çevirmeli saat (2. analiz #20): iki rakam tek kart, köşede küçük saniye, kart çizgisi, kart rengi
             Section(L("stage.models.flip")) {
@@ -304,15 +315,6 @@ struct AppearanceView: View {
                 Text(L("look.seconds"))
             } footer: {
                 Text(L("look.secondsNote"))
-            }
-            Section {
-                Picker(L("dual.city"), selection: Binding(get: { DualZone.city(dualCity)?.key ?? "" }, set: { dualCity = $0 })) {
-                    ForEach(City.all) { c in Text(c.displayName).tag(c.key) }
-                }
-            } header: {
-                Text(L("dual.model"))
-            } footer: {
-                Text(L("dual.note"))
             }
             AppIconSection()
             Section {
@@ -384,7 +386,6 @@ struct AppearanceView: View {
             // Hava neyse ekran öyle (2. analiz #193): saat ekranının zemini ve hava sekmesinin üst kartı
             Section {
                 Toggle(L("look.weatherClock"), isOn: $weatherClock)
-                Toggle(L("look.weatherTab"), isOn: $weatherTab)
             } header: {
                 Text(L("look.weatherAnim"))
             } footer: {
@@ -459,7 +460,7 @@ struct AppearanceView: View {
                 Theme.bg
             }
             TimelineView(.periodic(from: .now, by: 1)) { context in
-                Text(Fmt.time(context.date))
+                Text(Fmt.bare(context.date))
                     .font((ClockFont(rawValue: clockFont) ?? .rounded).font(44))
                     .monospacedDigit()
                     .foregroundStyle(Theme.ink)

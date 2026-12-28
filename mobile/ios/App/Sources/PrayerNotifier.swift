@@ -9,7 +9,6 @@ enum NotificationPrefs {
     static let prayersKey = "notify.prayers"
     static let leadKey = "notify.lead"
     static let defaultPrayers = encode(PrayerAlerts.Settings.defaultPrayers)
-
     static func decode(_ raw: String) -> Set<Prayer> {
         Set(raw.split(separator: ",").compactMap { Prayer(rawValue: String($0)) })
     }
@@ -124,7 +123,7 @@ enum PrayerNotifier {
                 guard mine == generation else { return }
             }
             planned += alerts.map { a in
-                let name = a.prayer.localizedName
+                let name = a.prayer.ramadanName(at: a.prayerAt, zone: place.zone)
                 let lead = settings.lead(a.prayer)
                 return PlannedNotification(
                     id: "prayer-\(Int(a.prayerAt.timeIntervalSince1970))-\(a.prayer.rawValue)", fireAt: a.fireAt,
@@ -135,7 +134,9 @@ enum PrayerNotifier {
                     category: PrayerSnooze.category,
                     // Uzun basınca açılan içerik (NotifyContent uzantısı): vakte kalan süre ve kıble yönü
                     info: ["prayerAt": String(Int(a.prayerAt.timeIntervalSince1970)), "prayer": name,
-                           "lat": String(place.lat), "lon": String(place.lon), "place": place.name])
+                           "lat": String(place.lat), "lon": String(place.lon), "place": place.name]
+                        .merging(NotificationSounds.effective(NotificationPrefs.soundMode(a.prayer), prayer: a.prayer, lead: lead) == .adhan
+                                 ? ["adhan": AdhanVoice.current.resource] : [:]) { a, _ in a })
             }
         }
         planned += await FeatureNotifier.planned(place: place, now: now)
@@ -226,6 +227,13 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        // Uygulama açıkken ezan uygulamanın içinde çalar: bildirim afişi kalkınca sistem sesi yarıda kesiliyordu
+        // (25 Aralık 2026, patronun bildirimi). Uygulama kapalıyken ses sistemin elindedir.
+        if let res = notification.request.content.userInfo["adhan"] as? String {
+            MainActor.assumeIsolated { NotificationSounds.playAdhan(resource: res) }
+            completionHandler([.banner, .list])
+            return
+        }
         completionHandler([.banner, .list, .sound])
     }
 }
@@ -239,14 +247,15 @@ enum NotificationRoute {
         if id == "reopen" { return "prayer" }
         let head = id.split(separator: "-").first.map(String.init) ?? id
         switch head {
-        case "prayer", "fast", "fri": return "prayer"
+        case "prayer", "fast", "fri", "kamet": return "prayer"
+        case "prayed": return "track"
         case "rashdul": return "qibla"
         case "weather": return "weather"
         // Tebrik kartı olan özel gün (kandil, bayram…): bildirim tebrik kartını açar (10 Aralık 2026, patronun isteği)
         case "cal":
             if let day = CalendarDay(iso: String(id.dropFirst(4))), Greetings.occasionOn(day) != nil { return "greet" }
             return "calendar"
-        case "daily", "isbat": return "calendar"
+        case "isbat": return "calendar"
         case "season", "sunrise", "sunset", "goldenam", "goldenpm", "noon", "dawn", "dusk": return "seasons"
         case "moon": return "moon"
         case "sky": return "sky"

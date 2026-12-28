@@ -132,6 +132,18 @@ object Groups {
     }
 
     /** Alarm önerisinin günleri: bit i → ISO gün i+1 */
+    /** Önümüzdeki Ramazan günlerinin akşam (iftar) vakitleri, yerin saatiyle; Vakitler kapalıysa ya da Ramazan değilse boş */
+    fun iftarSlots(now: Instant = Instant.now()): List<ZonedDateTime> {
+        if (!Features.isOn(Tab.PRAYER)) return emptyList()
+        val place = AppPlace.current()
+        val today = place.today(now)
+        return (0..40).asSequence().map { today.plusDays(it.toLong()) }
+            .filter { Hijri.date(it)?.month == 9 }
+            .mapNotNull { d -> place.entries(d).firstOrNull { it.prayer == tr.bumba.time.core.Prayer.MAGHRIB }?.at }
+            .filter { it.isAfter(now) }.take(7)
+            .map { it.atZone(ZoneId.systemDefault()).withSecond(0).withNano(0) }.toList()
+    }
+
     fun daysOf(mask: Int) = (0..6).filter { mask and (1 shl it) != 0 }.map { it + 1 }
 }
 
@@ -151,7 +163,7 @@ private fun dateTimeText(t: Instant, zone: ZoneId = ZoneId.systemDefault()): Str
 
 /** Gruplar: liste, kur, kodla katıl; seçilince ayrıntı */
 @Composable
-fun GroupsScreen(onBack: () -> Unit, onAccount: () -> Unit) {
+fun GroupsScreen(onBack: () -> Unit, showBar: Boolean = true, onAccount: () -> Unit) {
     var groups by remember { mutableStateOf<List<JSONObject>?>(null) }
     var err by remember { mutableStateOf<String?>(null) }
     var open by remember { mutableStateOf<String?>(null) }
@@ -174,7 +186,7 @@ fun GroupsScreen(onBack: () -> Unit, onAccount: () -> Unit) {
         "join" -> { BackHandler { sheet = null }; GroupJoin({ sheet = null }) { id -> sheet = null; open = id }; return }
     }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("group.title"), onBack)
+        if (showBar) SubBar(L("group.title"), onBack, showTitle = false)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(L("group.intro"), color = Theme.c.muted, fontSize = 15.sp, lineHeight = 21.sp)
@@ -218,7 +230,7 @@ private fun GroupCard(g: JSONObject, onClick: () -> Unit) {
         val line = when (kind) {
             "geri-sayim" -> {
                 val days = java.time.temporal.ChronoUnit.DAYS.between(LocalDate.now(), Groups.target(g, now).atZone(ZoneId.systemDefault()).toLocalDate())
-                g.optString("simge") + " " + if (days <= 0) L("group.cd.today") else T("group.cd.days", days)
+                if (days <= 0) L("group.cd.today") else T("group.cd.days", days)
             }
             "odak" -> if (g.has("oturum")) L("group.f.left") + ": " + hms((g.getJSONObject("oturum").getLong("bas") + g.getJSONObject("oturum").getInt("dk") * 60_000L - now.toEpochMilli()) / 1000) else null
             "alarm" -> g.optInt("bekleyen").takeIf { it > 0 }?.let { L("group.a.incoming") + ": " + it }
@@ -270,7 +282,7 @@ internal fun GroupCreate(onBack: () -> Unit, onDone: (String) -> Unit) {
                 Text(L("group.cd.icon"), color = Theme.c.muted, fontSize = 13.sp)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     for (e in Groups.ICONS) Box(Modifier.clip(RoundedCornerShape(10.dp)).clickable { icon = e }
-                        .then(if (e == icon) Modifier.paper(Theme.c.accentSoft, 10) else Modifier).padding(8.dp)) { Text(e, fontSize = 22.sp) }
+                        .then(if (e == icon) Modifier.paper(Theme.c.accentSoft, 10) else Modifier).padding(8.dp)) { EventIcon(e, 24.dp) }
                 }
             }
             if (kind == "oylama") AppCard {
@@ -285,6 +297,12 @@ internal fun GroupCreate(onBack: () -> Unit, onDone: (String) -> Unit) {
                     pickDateTime(context, slots.lastOrNull()?.plusHours(1) ?: ZonedDateTime.now().plusDays(1).withHour(10).withMinute(0)) { p ->
                         slots = (slots + p.withSecond(0).withNano(0)).distinct().sortedBy { it.toInstant() }
                     }
+                }
+                // Birlikte iftar (26 Aralık 2026, Ramazan rakip analizi #22): Ramazan'da ya da hazırlık haftasında önümüzdeki
+                // (en çok 7) iftar vakti tek dokunuşla aday olur; yer uygulamadaki konum
+                val iftars = remember { Groups.iftarSlots() }
+                if (iftars.isNotEmpty() && slots.size < 12) RoundButton(L("group.p.iftar"), false, Modifier.fillMaxWidth()) {
+                    slots = (slots + iftars).distinct().sortedBy { it.toInstant() }.take(12)
                 }
             }
             CommunityRules()
@@ -452,7 +470,7 @@ private fun CountdownSection(g: JSONObject, onAdded: () -> Unit, onEdit: (Long) 
     val t = Groups.target(g, now)
     val left = maxOf(0L, (t.toEpochMilli() - now.toEpochMilli()) / 1000)
     AppCard {
-        Text(g.optString("simge", "🎉"), fontSize = 34.sp)
+        EventIcon(g.optString("simge", "🎉"), 34.dp)
         Text(if (left == 0L) L("group.cd.today") else T("group.cd.days", left / 86_400), color = Theme.c.text, fontSize = 28.sp, fontWeight = FontWeight.Light, style = Tnum)
         if (left > 0) Text(hms(left % 86_400), color = Theme.c.muted, fontSize = 16.sp, style = Tnum)
         Text(dateTimeText(t), color = Theme.c.muted, fontSize = 14.sp)

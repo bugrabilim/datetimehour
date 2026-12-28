@@ -442,7 +442,6 @@ struct TimersView: View {
                         EmptyState(icon: "hourglass", title: L("timers.heading"), text: L("timers.multiNote"))
                     }
                     if !items.isEmpty {
-                        Text(L("timers.heading")).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.muted)
                         VStack(spacing: 0) {
                             ForEach(items) { t in
                                 row(t, now: now)
@@ -472,12 +471,6 @@ struct TimersView: View {
                         HStack {
                             Text(L("timers.history.heading")).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.muted)
                             Spacer()
-                            Button(L("timers.history.clear")) {
-                                TimerHistory.clear()
-                                history = []
-                            }
-                            .font(.footnote)
-                            .foregroundStyle(Theme.accent)
                         }
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack {
@@ -495,7 +488,9 @@ struct TimersView: View {
             }
             // Araç kalıbı (2. analiz #200): yeni zamanlayıcı alt sayfada, altta tek ana düğme
             .safeAreaInset(edge: .bottom) {
-                ToolPrimaryBar(primary: L("timers.new")) { newSheet = true }
+                ToolPrimaryBar(primary: L("timers.new"), more: history.isEmpty ? [] : [
+                    MoreItem(title: L("timers.history.clear"), icon: "trash", destructive: true) { TimerHistory.clear(); history = [] },
+                ]) { newSheet = true }
             }
             .onChange(of: now / 500) {
                 // Ekran açıkken biten zamanlayıcı sesli duyurulur (bir kez)
@@ -612,7 +607,7 @@ struct TimersView: View {
                         Label("\(i)", systemImage: i == 0 ? "circle.slash" : "circle.fill").tag(i)
                     }
                 }
-            } label: { Image(systemName: "ellipsis.circle") }
+            } label: { Text(L("common.more")) }
                 .foregroundStyle(Theme.accent)
                 .accessibilityLabel(L("timers.more"))
             Group {

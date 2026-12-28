@@ -1089,6 +1089,7 @@ html[dir="rtl"] .tl-axis, html[dir="rtl"] .tl-items { direction: ltr; }
 /* Kıble (30 Ekim 2026): pusula kadranı telefonun yönüyle döner, iğne kıbleyi gösterir; hizalanınca vurgu rengi */
 .kb { margin-top: 1rem; }
 .kb h2 { margin: 0 0 0.75rem; font-size: 1.35rem; }
+.kb-pick { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; }
 .kb-player { position: relative; width: 100%; max-width: 56rem; aspect-ratio: 16 / 9; margin: 0 0 0.75rem; border-radius: 14px; background: var(--surface2); display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .kb-player.is-live { background: #000; }
 .kb-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

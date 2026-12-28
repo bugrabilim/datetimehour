@@ -5,7 +5,8 @@ import SwiftUI
 /// yüz sağa (kıbleye) dönük. Abdest adımları simgeyle. Kayıt yok.
 enum GuideFigures {
     static let prayer = ["stand", "takbir", "fold", "ruku", "stand", "sajda", "fold", "sit", "salam"]
-    static let wudu = ["🤲", "✋", "👄", "👃", "🙂", "💪", "💆", "👂", "🦶"]
+    /// Abdest adımlarının sayısı (27 Aralık 2026'dan beri emoji yerine numaralı daire)
+    static let wuduSteps = 9
     static let diff: Set<Int> = [1, 2, 3, 5, 7]
 
     struct Pose {
@@ -95,7 +96,7 @@ struct GuidePictureCard: View {
 
     var body: some View {
         let isPrayer = mode == "prayer"
-        let n = isPrayer ? GuideFigures.prayer.count : GuideFigures.wudu.count
+        let n = isPrayer ? GuideFigures.prayer.count : GuideFigures.wuduSteps
         let i = min(max(0, step), n - 1)
         let texts = isPrayer ? howto : wudu
         VStack(alignment: .leading, spacing: 10) {
@@ -117,7 +118,13 @@ struct GuidePictureCard: View {
                 if isPrayer {
                     GuideFigure(id: GuideFigures.prayer[i], female: female).frame(width: 200, height: 200)
                 } else {
-                    Text(GuideFigures.wudu[i]).font(.system(size: 96))
+                    ZStack {
+                        Circle().fill(Theme.sky.opacity(0.16)).frame(width: 150, height: 150)
+                        VStack(spacing: 0) {
+                            DuoIcon(name: i == 0 ? "hands" : "rain", size: 40, color: Theme.sky)
+                            Text("\(i + 1)").font(AppFonts.numerals(60)).foregroundStyle(Theme.sky)
+                        }
+                    }
                 }
             }
             .frame(maxWidth: .infinity, minHeight: 200)

@@ -1,5 +1,9 @@
 package tr.bumba.time
 
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,7 +39,8 @@ import org.json.JSONObject
 object GuideFigures {
     /** Namaz adımı → duruş (guide.json howto sırası) */
     val PRAYER = listOf("stand", "takbir", "fold", "ruku", "stand", "sajda", "fold", "sit", "salam")
-    val WUDU = listOf("🤲", "✋", "👄", "👃", "🙂", "💪", "💆", "👂", "🦶")
+    /** Abdest adımlarının sayısı (27 Aralık 2026'dan beri emoji yerine numaralı daire) */
+    const val WUDU_STEPS = 9
     /** Erkek ve kadında farkı yazılan adımlar */
     val DIFF = setOf(1, 2, 3, 5, 7)
 
@@ -97,7 +102,7 @@ fun GuidePictureCard(data: JSONObject?) {
         val s = sections.getJSONObject(i)
         if (s.optString("id") == (if (mode == "prayer") "howto" else "wudu")) steps = s.optJSONArray("steps")
     }
-    val n = if (mode == "prayer") GuideFigures.PRAYER.size else GuideFigures.WUDU.size
+    val n = if (mode == "prayer") GuideFigures.PRAYER.size else GuideFigures.WUDU_STEPS
     val i = step.coerceIn(0, n - 1)
     AppCard {
         SectionTitle(L("guide.pic.title"))
@@ -112,7 +117,10 @@ fun GuidePictureCard(data: JSONObject?) {
         }
         Box(Modifier.fillMaxWidth().height(200.dp), contentAlignment = Alignment.Center) {
             if (mode == "prayer") GuideFigure(GuideFigures.PRAYER[i], female, Theme.c.ink, Theme.c.accent, Modifier.size(200.dp))
-            else Text(GuideFigures.WUDU[i], fontSize = 96.sp)
+            else Box(Modifier.size(150.dp).clip(CircleShape).background(Theme.c.sky.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
+                DuoIcon(if (i == 0) "hands" else "rain", 40.dp, Theme.c.sky, modifier = Modifier.align(Alignment.TopCenter).padding(top = 18.dp))
+                Text("${i + 1}", color = Theme.c.sky, fontSize = 64.sp, fontFamily = AppFonts.numerals, modifier = Modifier.padding(top = 30.dp))
+            }
         }
         Text("${i + 1}/$n", Modifier.fillMaxWidth(), color = Theme.c.accent, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         val text = steps?.optJSONObject(i)?.let { o -> o.optString(lang).ifEmpty { o.optString("en") } } ?: ""

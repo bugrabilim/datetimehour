@@ -13,6 +13,7 @@ struct CalendarTab: View {
     @State private var showing: EKEvent?
     @State private var deleting: EKEvent?
     @State private var googleGuide = false
+    @State private var relOpen = false
     @State private var router = Router.shared
     @State private var device = DeviceCalendar.shared
     private let data = CalendarData.shared
@@ -33,6 +34,7 @@ struct CalendarTab: View {
     private var country: String { CalPrefs.country }
     @State private var countrySheet = false
     @State private var leafOpen = false
+    @State private var howOpen = false
 
     /// Yeni etkinlik: boş (seçili gün 09:00) ya da bir özel günden (tüm gün)
     struct AddRequest: Identifiable {
@@ -64,18 +66,20 @@ struct CalendarTab: View {
                     header
                 }
                 if mode == "month" { dayList(today: today, deviceEvents: deviceEvents[selected.dayNumber] ?? []) }
-            }
-            .themedBackground()
-            .listStyle(.plain)
-            .navigationBarTitleDisplayMode(.large)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button(L("client.today")) { go(to: today) }
-                }
-                // Başlıkta az simge (doğal tasarım, madde 13): takvim yaprağı "…" menüsünde
-                ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
+                // En altta iki düğme: Bugün ve Daha fazla; renk açıklaması ve notlar "Nasıl çalışır?"ta
+                // (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4-5)
+                Section {
+                    HStack(spacing: 10) {
+                        PageButton(title: L("client.today"), icon: "calendar") { go(to: today) }
+                        Menu {
+                            Button { howOpen = true } label: { Label(L("common.how"), systemImage: "info.circle") }
                         Button { leafOpen = true } label: { Label(L("leaf.title"), systemImage: "doc.text.image") }
+                        // Dini günler Tümü'nden buraya geldi (25 Aralık 2026)
+                        if Features.isOn(.prayer) {
+                            Button { relOpen = true } label: {
+                                Label(L("relday.title"), systemImage: "calendar.badge.exclamationmark")
+                            }
+                        }
                         Divider()
                         Toggle(L("cal.weekNo"), isOn: $showWeek)
                         Toggle(L("cal.moon"), isOn: $showMoon)
@@ -88,15 +92,45 @@ struct CalendarTab: View {
                             Text(L("calendars.title"))
                             Text(WorldHol.countryName(country))
                         }
-                    } label: { Image(systemName: "ellipsis.circle") }
-                        .accessibilityLabel(L("cal.view"))
+                        } label: { PageButtonLabel(title: L("common.more"), icon: "square.grid.2x2.fill") }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(L("cal.view"))
+                    }
+                    .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 16, trailing: 12))
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
                 }
+            }
+            .themedBackground()
+            .listStyle(.plain)
+            .navigationBarTitleDisplayMode(.large)
+            .onAppear { if !CalPrefs.modes.contains(mode) { mode = "month" } }
+            .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { adding = AddRequest(day: selected) } label: { Image(systemName: "plus") }
                         .accessibilityLabel(L("calendar.add"))
                 }
             }
             .navigationDestination(isPresented: $leafOpen) { CalendarLeafView() }
+            .sheet(isPresented: $howOpen) {
+                NavigationStack {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 10) {
+                            legend
+                            if let y = data.years[month.year], y.projected {
+                                Text(L("calendar.projected")).font(.footnote).foregroundStyle(Theme.muted)
+                            }
+                            if CalPrefs.religious { Text(L("hijri.note")).font(.footnote).foregroundStyle(Theme.muted) }
+                        }
+                        .padding(20)
+                    }
+                    .navigationTitle(L("common.how"))
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("common.done")) { howOpen = false } } }
+                }
+                .presentationDetents([.medium, .large])
+            }
+            .navigationDestination(isPresented: $relOpen) { ReligiousDaysView() }
             .sheet(item: $adding) { req in
                 EventEditor(configure: { e in
                     if let title = req.title {
@@ -211,7 +245,7 @@ struct CalendarTab: View {
                 DayTimelineView(day: selected)
             }
         case "agenda":
-            AgendaListView(from: selected) { pick($0); mode = "day" }
+            AgendaListView(from: selected) { pick($0); mode = "month" }
         case "year":
             YearHeatmapView(year: selected.year, today: today, deviceCounts: yearCounts(selected.year)) { m in
                 pick(m)
@@ -327,23 +361,6 @@ struct CalendarTab: View {
             }
             .textCase(nil)
             .padding(.vertical, 4)
-        } footer: {
-            VStack(alignment: .leading, spacing: 8) {
-                legend
-                Button {
-                    googleGuide = true
-                } label: {
-                    Label(L("google.button"), systemImage: "link.badge.plus")
-                        .font(.subheadline.weight(.semibold))
-                }
-                .tint(Theme.accent)
-                .padding(.top, 4)
-                if let y = data.years[month.year], y.projected {
-                    Text(L("calendar.projected")).font(.footnote).foregroundStyle(Theme.muted)
-                }
-                if CalPrefs.religious { Text(L("hijri.note")).font(.footnote).foregroundStyle(Theme.muted) }
-            }
-            .padding(.top, 8)
         }
     }
 
@@ -431,7 +448,7 @@ struct MonthGrid: View {
         for k in k0...(k0 + 3) {
             for full in [false, true] {
                 let d = CalendarDay(Date(timeIntervalSince1970: Double(Nature.phaseMilliseconds(k: k, full: full)) / 1000))
-                if d.year == month.year && d.month == month.month { out[d.dayNumber] = full ? "🌕" : "🌑" }
+                if d.year == month.year && d.month == month.month { out[d.dayNumber] = full ? "full" : "new" }
             }
         }
         return out
@@ -526,7 +543,8 @@ struct MonthGrid: View {
             }
         }
         .overlay(alignment: .topTrailing) {
-            if let moon { Text(moon).font(.system(size: 9)).padding(.trailing, 1) }
+            // Yeni ay ve dolunay küçük Meteocons simgesiyle (27 Aralık 2026'dan beri emoji yok)
+            if let moon { moonPhaseStill(moon == "full" ? 4 : 0, size: 11).padding(.trailing, 1) }
         }
         .overlay(alignment: .topLeading) {
             // Saat değişimi günü: "⏱" emojisinin yerine iki tonlu simge (8 Kasım 2026)

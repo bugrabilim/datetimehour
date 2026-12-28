@@ -39,6 +39,7 @@ import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Star
@@ -66,6 +67,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
@@ -100,6 +102,7 @@ object Quran {
         private set
     private var arabic: List<String> = emptyList()
     private var english: List<String> = emptyList()
+    private var latin: List<String> = emptyList()
 
     fun load(c: Context) {
         if (::suras.isInitialized) return
@@ -114,20 +117,58 @@ object Quran {
         juz = (0 until j.length()).map { j.getJSONArray(it).let { r -> r.getInt(0) to r.getInt(1) } }
         arabic = read("quran-ar.txt").lineSequence().take(6236).toList()
         english = read("quran-en.txt").lineSequence().take(6236).toList()
+        latin = read("quran-tl.txt").lineSequence().take(6236).toList()
     }
 
     fun ar(sura: Int, aya: Int) = arabic[suras[sura - 1].start + aya - 1]
     fun en(sura: Int, aya: Int) = english[suras[sura - 1].start + aya - 1]
+    /** Latin okunuş (Tanzil, 27 Aralık 2026) */
+    fun tl(sura: Int, aya: Int) = latin[suras[sura - 1].start + aya - 1]
+
+    /** Tecvit görünümü (27 Aralık 2026, namaz rakip analizi B4): Tanzil Osmanlı hattı ve cpfair/quran-tajweed işaretleri
+     *  (CC BY 4.0; konumlar gen-religion.mjs'de güncel metne taşınır). Ayet başına [kural, başlangıç, bitiş, …] */
+    private var uthmani: List<String> = emptyList()
+    private var tajweed: List<IntArray> = emptyList()
+    fun loadTajweed(c: Context) {
+        if (uthmani.isNotEmpty()) return
+        runCatching {
+            uthmani = c.assets.open("quran-uth.txt").bufferedReader().use { it.readText() }.lineSequence().take(6236).toList()
+            val a = JSONArray(c.assets.open("tajweed.json").bufferedReader().use { it.readText() })
+            tajweed = (0 until a.length()).map { i -> a.getJSONArray(i).let { r -> IntArray(r.length()) { r.getInt(it) } } }
+        }
+    }
+    fun uth(sura: Int, aya: Int) = uthmani.getOrNull(suras[sura - 1].start + aya - 1) ?: ar(sura, aya)
+    fun tajweedMarks(sura: Int, aya: Int): IntArray = tajweed.getOrNull(suras[sura - 1].start + aya - 1) ?: IntArray(0)
 
     /** Diyanet'in meal sitesinde ayet */
     fun diyanetUrl(sura: Int, aya: Int) = "https://kuran.diyanet.gov.tr/kuran?sure=$sura&ayet=$aya&mode=kuran-meal"
 
     /** Arayüz dilinde resmî meal sitesi (10 Kasım 2026): Türkçe ve Azerice Diyanet, Endonezce Kemenag; diğer dillerde yok */
-    val mealSite: String? get() = when (Strings.lang) { "tr", "az" -> "diyanet"; "id" -> "kemenag"; else -> null }
+    /** 26 Aralık 2026 (Ramazan rakip analizi #18): Urduca, Bengalce, Fransızca ve Rusçada Quran.com'un o dildeki sayfası */
+    val mealSite: String? get() = when (Strings.lang) { "tr", "az" -> "diyanet"; "id" -> "kemenag"; "ur", "bn", "fr", "ru", "ms", "uz", "kk" -> "qurancom"; else -> null }
 
-    /** Meal sitesinde ayet aralığı (Kemenag: quran.kemenag.go.id/quran/per-ayat/surah/S?from=A&to=B) */
-    fun mealUrl(sura: Int, aya: Int, to: Int = aya) =
-        if (mealSite == "kemenag") "https://quran.kemenag.go.id/quran/per-ayat/surah/$sura?from=$aya&to=$to" else diyanetUrl(sura, aya)
+    /** Meal sitesinde ayet aralığı (Kemenag: quran.kemenag.go.id/quran/per-ayat/surah/S?from=A&to=B; Quran.com: /dil/S/A-B) */
+    fun mealUrl(sura: Int, aya: Int, to: Int = aya) = when (mealSite) {
+        "kemenag" -> "https://quran.kemenag.go.id/quran/per-ayat/surah/$sura?from=$aya&to=$to"
+        "qurancom" -> "https://quran.com/${Strings.lang}/$sura/" + (if (to > aya) "$aya-$to" else "$aya")
+        else -> diyanetUrl(sura, aya)
+    }
+    /** Sureyi dinle (27 Aralık 2026, namaz rakip analizi B1): ses kayıtlarının hakkı okuyanlarda olduğu için uygulamada çalınmaz,
+     *  resmî/yaygın sitenin sure sayfası açılır (Türkçe ve Azerice Diyanet, diğer dillerde Quran.com) */
+    fun listenUrl(sura: Int) = when (Strings.lang) {
+        "tr", "az" -> "https://kuran.diyanet.gov.tr/kuran?sure=$sura&ayet=1&mode=kuran-meal"
+        else -> if (mealSite == "qurancom") "https://quran.com/${Strings.lang}/$sura" else "https://quran.com/$sura"
+    }
+    /** Ayetin tefsiri (B3): Türkçe ve Azerice Diyanet Kur'an Yolu tefsiri, Arapçada Quran.com İbn Kesir (Arapça), diğerlerinde İngilizce İbn Kesir */
+    fun tafsirUrl(sura: Int, aya: Int) = when (Strings.lang) {
+        "tr", "az" -> "https://kuran.diyanet.gov.tr/tefsir/sure/$sura/ayet/$aya?kaynak=1"
+        "ar" -> "https://quran.com/$sura:$aya/tafsirs/ar-tafsir-ibn-kathir"
+        else -> "https://quran.com/$sura:$aya/tafsirs/en-tafisr-ibn-kathir"
+    }
+    /** Kelime kelime anlam (B5): açık lisanslı kelime meali yok; Quranic Arabic Corpus'un ayet sayfası (İngilizce) */
+    fun wordsUrl(sura: Int, aya: Int) = "https://corpus.quran.com/wordbyword.jsp?chapter=$sura&verse=$aya"
+    /** Meal bağlantısının adı ("quran.diyanet", "quran.kemenag", "quran.qurancom") ve dua kaynağı ("dua.…Ref") */
+    val mealKey: String get() = when (mealSite) { "kemenag" -> "kemenag"; "qurancom" -> "qurancom"; else -> "diyanet" }
 
     /** Kaldığım yer "sure:ayet" */
     var bookmark: Pair<Int, Int>?
@@ -138,6 +179,46 @@ object Quran {
 
 private fun openUrl(c: Context, url: String) {
     runCatching { c.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+}
+
+@Composable
+private fun RtlText(text: androidx.compose.ui.text.AnnotatedString, size: Int, modifier: Modifier = Modifier, color: Color = Theme.c.ink) {
+    Text(text, modifier.fillMaxWidth(), color = color, fontSize = size.sp, lineHeight = (size * 1.9).sp, fontFamily = AppFonts.arabic,
+        textAlign = TextAlign.Right, style = androidx.compose.ui.text.TextStyle(textDirection = TextDirection.Rtl))
+}
+
+/** Tecvit renk grupları: kural sırası gen-religion.mjs TJ_RULES ile aynı */
+object Tajweed {
+    val GROUPS = listOf("madd", "ghunna", "idgham", "qalqala", "silent")
+    fun group(rule: Int) = when (rule) { in 0..2 -> 4; in 3..7 -> 0; in 8..13 -> 1; in 14..16 -> 2; else -> 3 }
+    fun color(g: Int, dark: Boolean): Color = when (g) {
+        0 -> if (dark) Color(0xFFF08A80) else Color(0xFFC62828)
+        1 -> if (dark) Color(0xFF7FCB83) else Color(0xFF2E7D32)
+        2 -> if (dark) Color(0xFF7DB9F2) else Color(0xFF1565C0)
+        3 -> if (dark) Color(0xFFCB8BDB) else Color(0xFF7B1FA2)
+        else -> if (dark) Color(0xFF8C8C8C) else Color(0xFF9A9A9A)
+    }
+    fun styled(text: String, marks: IntArray, dark: Boolean) = androidx.compose.ui.text.buildAnnotatedString {
+        append(text)
+        var i = 0
+        while (i + 2 < marks.size) {
+            val st = marks[i + 1].coerceIn(0, text.length); val en = marks[i + 2].coerceIn(st, text.length)
+            addStyle(androidx.compose.ui.text.SpanStyle(color = color(group(marks[i]), dark)), st, en)
+            i += 3
+        }
+    }
+}
+
+@Composable
+private fun TajweedLegend(dark: Boolean, ink: Color) {
+    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Tajweed.GROUPS.forEachIndexed { g, k ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(10.dp).background(Tajweed.color(g, dark), androidx.compose.foundation.shape.CircleShape))
+                Text(" " + L("quran.tj.$k"), color = ink, fontSize = 12.sp)
+            }
+        }
+    }
 }
 
 @Composable
@@ -218,6 +299,10 @@ private fun QuranCredits() {
             Text(L("quran.creditKemenag"), color = Theme.c.muted, fontSize = 12.sp)
             Text("quran.kemenag.go.id", Modifier.clickable { openUrl(context, "https://quran.kemenag.go.id") }, color = Theme.c.accent, fontSize = 12.sp)
         }
+        if (Quran.mealSite == "qurancom") {
+            Text(L("quran.creditQurancom"), color = Theme.c.muted, fontSize = 12.sp)
+            Text("quran.com", Modifier.clickable { openUrl(context, "https://quran.com/${Strings.lang}") }, color = Theme.c.accent, fontSize = 12.sp)
+        }
     }
 }
 
@@ -228,6 +313,9 @@ fun SuraScreen(sura: Int, startAya: Int, onBack: () -> Unit) {
     val s = Quran.suras[sura - 1]
     var size by remember { mutableIntStateOf(Prefs.store.getInt("quran.size", 24)) }
     var showEn by remember { mutableStateOf(Prefs.store.getBoolean("quran.en", Strings.lang == "en" || Strings.lang == "de")) }
+    var showTl by remember { mutableStateOf(Prefs.store.getBoolean("quran.tl", false)) }
+    // Tecvit renkleri kalktı (28 Aralık 2026, patronun kararı, soru 17)
+    val showTj = false
     var mark by remember { mutableStateOf(Quran.bookmark) }
     var themeId by remember { mutableStateOf(QuranPlan.theme) }
     val pal = QuranPlan.palette(themeId)
@@ -250,9 +338,19 @@ fun SuraScreen(sura: Int, startAya: Int, onBack: () -> Unit) {
                     SoftSwitch(showEn, { showEn = it; Prefs.store.edit().putBoolean("quran.en", it).apply() },
                         colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
                 }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(L("quran.showTl"), Modifier.weight(1f), color = pal.ink, fontSize = 14.sp)
+                    SoftSwitch(showTl, { showTl = it; Prefs.store.edit().putBoolean("quran.tl", it).apply() },
+                        colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+                }
+                TextButton(onClick = { openUrl(context, Quran.listenUrl(sura)) }) {
+                    Icon(Icons.Filled.PlayArrow, null, tint = Theme.c.accent, modifier = Modifier.size(18.dp))
+                    Text(" " + L("quran.listen"), color = Theme.c.accent)
+                    Icon(Icons.AutoMirrored.Filled.OpenInNew, null, tint = Theme.c.accent, modifier = Modifier.padding(start = 4.dp).size(16.dp))
+                }
                 if (Quran.mealSite != null) {
                     TextButton(onClick = { openUrl(context, Quran.mealUrl(sura, 1, s.ayas)) }) {
-                        Text(L(if (Quran.mealSite == "kemenag") "quran.kemenag" else "quran.diyanet"), color = Theme.c.accent)
+                        Text(L("quran.${Quran.mealKey}"), color = Theme.c.accent)
                         Icon(Icons.AutoMirrored.Filled.OpenInNew, null, tint = Theme.c.accent, modifier = Modifier.size(16.dp))
                     }
                 }
@@ -271,11 +369,15 @@ fun SuraScreen(sura: Int, startAya: Int, onBack: () -> Unit) {
                         Ltr { Text("$sura:$a", color = Theme.c.accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, style = Tnum) }
                         if (marked) Icon(Icons.Filled.Bookmark, L("quran.bookmark"), tint = Theme.c.accent, modifier = Modifier.padding(start = 6.dp).size(14.dp))
                         Spacer(Modifier.weight(1f))
+                        Text(L("quran.words"), Modifier.clickable { openUrl(context, Quran.wordsUrl(sura, a)) }.padding(horizontal = 6.dp), color = Theme.c.accent, fontSize = 12.sp)
+                        Text(L("quran.tafsir"), Modifier.clickable { openUrl(context, Quran.tafsirUrl(sura, a)) }.padding(horizontal = 6.dp), color = Theme.c.accent, fontSize = 12.sp)
                         if (Quran.mealSite != null) {
-                            Text(L("quran.meal"), Modifier.clickable { openUrl(context, Quran.mealUrl(sura, a)) }, color = Theme.c.accent, fontSize = 12.sp)
+                            Text(L("quran.meal"), Modifier.clickable { openUrl(context, Quran.mealUrl(sura, a)) }.padding(start = 6.dp), color = Theme.c.accent, fontSize = 12.sp)
                         }
                     }
-                    RtlText(Quran.ar(sura, a), size, color = pal.ink)
+                    if (showTj) RtlText(Tajweed.styled(Quran.uth(sura, a), Quran.tajweedMarks(sura, a), pal.bg.luminance() < 0.4f), size, color = pal.ink)
+                    else RtlText(Quran.ar(sura, a), size, color = pal.ink)
+                    if (showTl) Ltr { Text(Quran.tl(sura, a), color = pal.ink, fontSize = 15.sp, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic) }
                     if (showEn) Text(Quran.en(sura, a), color = pal.muted, fontSize = 14.sp)
                 }
             }
@@ -315,7 +417,7 @@ object Duas {
 }
 
 @Composable
-fun DuasScreen(onBack: () -> Unit) {
+fun DuasScreen(showBar: Boolean = true, onBack: () -> Unit) {
     val context = LocalContext.current
     val duas = remember { Duas.load(context) }
     // Sesle okuma (4 Kasım 2026, sahibin isteği): telefonun konuşma sesiyle Arapçası ve anlamı; insan sesi kaydı değil
@@ -353,7 +455,7 @@ fun DuasScreen(onBack: () -> Unit) {
     val ramadanDay = AppData.ramadans.firstOrNull { today in it }?.let { java.time.temporal.ChronoUnit.DAYS.between(it.start, today).toInt() + 1 }
     val quranDuas = duas.filter { it.refs.isNotEmpty() }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("dua.title"), onBack = onBack)
+        if (showBar) SubBar(L("dua.title"), onBack = onBack)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // Mihrap kemeri ve hatem şeridi (doğal tasarım madde 15)
             ArchBanner(Modifier.fillMaxWidth().height(50.dp), Theme.c.gold, 0.22f)
@@ -407,7 +509,7 @@ fun DuasScreen(onBack: () -> Unit) {
                 if (d.refs.isNotEmpty() && Quran.mealSite != null) {
                     for (r in d.refs) {
                         val (s, a) = r.split(":").map { it.toInt() }
-                        Text(T(if (Quran.mealSite == "kemenag") "dua.kemenagRef" else "dua.diyanetRef", r), Modifier.clickable { openUrl(context, Quran.mealUrl(s, a)) }, color = Theme.c.accent, fontSize = 13.sp)
+                        Text(T("dua.${Quran.mealKey}Ref", r), Modifier.clickable { openUrl(context, Quran.mealUrl(s, a)) }, color = Theme.c.accent, fontSize = 13.sp)
                     }
                 }
             }
@@ -503,7 +605,13 @@ fun ZikirScreen(onBack: () -> Unit) {
         kind = kinds[(i + dir + kinds.size) % kinds.size].first; count = 0; save()
     }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("zikir.title"), onBack = onBack)
+        // Tesbih görünümü ve sallayınca geri al "Daha fazla" menüsünde (25 Aralık 2026 sadeleştirmesi)
+        SubBar(L("zikir.title"), onBack = onBack) {
+            MoreMenu(listOf(
+                ((if (beads) "✓ " else "") + L("zikir.beads")) to { beads = !beads; save() },
+                ((if (shakeUndo) "✓ " else "") + L("zikir.shakeUndo")) to { shakeUndo = !shakeUndo; save() },
+            ))
+        }
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -576,18 +684,10 @@ fun ZikirScreen(onBack: () -> Unit) {
                 RoundButton(L("zikir.undo"), false, Modifier.width(130.dp)) { undo() }
                 RoundButton(L("zikir.reset"), false, Modifier.width(140.dp)) { confirm = true }
             }
-            Text(L("zikir.undoHint"), color = Theme.c.muted, fontSize = 12.sp, textAlign = TextAlign.Center)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(L("zikir.beads"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-                SoftSwitch(beads, { beads = it; save() }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(L("zikir.shakeUndo"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-                SoftSwitch(shakeUndo, { shakeUndo = it; save() }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-            }
             Row2(L("zikir.today"), "$todayCount")
             Row2(L("zikir.total"), "$total")
-            Text(L("zikir.note"), color = Theme.c.muted, fontSize = 12.sp)
+            // Açıklamalar "Nasıl çalışır?"ta (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4)
+            HowItWorks(listOf(null to L("zikir.undoHint"), null to L("zikir.note")))
         }
     }
     if (confirm) AlertDialog(
@@ -694,14 +794,14 @@ fun TrackerScreen(onBack: () -> Unit) {
                         }
                     }
                     Text(T("track.week", Tracker.weekCount(today)), color = Theme.c.muted, fontSize = 13.sp)
-                    PauseRow { version++ }
+                    // Hayız/nifas duraklatması ve istatistik kartı kalktı (28 Aralık 2026, patronun kararı, soru 15);
+                    // açık kalmış eski duraklatma bir kez kapanır
+                    LaunchedEffect(Unit) { if (TrackX.pausedFrom != null) { TrackX.pausedFrom = null; version++ } }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(L("track.inline"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
                         SoftSwitch(TrackX.inline, { TrackX.inline = it; version++ }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
                     }
-                    Text(L("track.inlineNote"), color = Theme.c.muted, fontSize = 12.sp)
                 }
-                TrackerStatsCard(today, version)
                 AppCard {
                     SectionTitle(L("track.kaza"))
                     for (k in Tracker.KAZA) Row(verticalAlignment = Alignment.CenterVertically) {
@@ -711,7 +811,6 @@ fun TrackerScreen(onBack: () -> Unit) {
                         IconButton(onClick = { Tracker.setKaza(k, Tracker.kaza(k) + 1); version++ }) { Icon(Icons.Filled.Add, L("track.kazaAdd"), tint = Theme.c.accent) }
                     }
                     KazaPace()
-                    Text(L("track.kazaNote"), color = Theme.c.muted, fontSize = 12.sp)
                 }
                 LifetimeKazaCard { version++ }
                 AppCard {
@@ -739,7 +838,8 @@ fun TrackerScreen(onBack: () -> Unit) {
                     FastKazaRows { version++ }
                 }
             }
-            Text(L("track.privacy"), color = Theme.c.muted, fontSize = 12.sp)
+            // Açıklamalar "Nasıl çalışır?"ta (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4)
+            HowItWorks(listOf(L("track.inline") to L("track.inlineNote"), L("track.kaza") to L("track.kazaNote"), L("settings.privacy") to L("track.privacy")))
             TextButton(onClick = { confirm = true }) { Text(L("track.clear"), color = DangerRed) }
         }
     }
@@ -844,8 +944,32 @@ fun ZakatScreen(onBack: () -> Unit) {
                     Text(T("zakat.fidyahText", i.year, Fitre.rupiah(i.fidyah.toLong())), color = Theme.c.muted, fontSize = 12.sp)
                 }
             }
-            // Fitre (rakip analizi #14): Diyanet'in açıkladığı kişi başı tutar (assets/fitre.json)
-            if (std == "diyanet") Fitre.info?.let { f ->
+            // Fitre (rakip analizi #14): Diyanet'in açıkladığı kişi başı tutar (assets/fitre.json); 26 Aralık 2026'dan beri
+            // yalnız Türkçe/Azerice arayüzde ya da yer Türkiye'deyken. Başka yerde kurumun açıkladığı tutar elle yazılır.
+            val tlFitre = Strings.lang == "tr" || Strings.lang == "az" ||
+                runCatching { tr.bumba.time.core.PrayerTimes.region(AppPlace.current().zone.id) == "TR" }.getOrDefault(false)
+            if (std == "diyanet" && !tlFitre) {
+                var people by remember { mutableStateOf(1) }
+                var amountText by remember { mutableStateOf(Prefs.store.getString("zakat.fitreAmount", "") ?: "") }
+                val amount = amountText.replace(",", ".").toDoubleOrNull()
+                AppCard {
+                    SectionTitle(L("zakat.fitreHeading"))
+                    OutlinedTextField(amountText, { t ->
+                        amountText = t.filter { it.isDigit() || it == ',' || it == '.' }.take(10)
+                        Prefs.store.edit().putString("zakat.fitreAmount", amountText).apply()
+                    }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(L("zakat.fitreAmount")) },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(L("zakat.fitrePeople"), Modifier.weight(1f), color = Theme.c.text, fontSize = 14.sp)
+                        IconButton(onClick = { people = (people - 1).coerceIn(1, 99) }) { Icon(Icons.Filled.Remove, null, tint = Theme.c.accent) }
+                        Text(people.toString(), color = Theme.c.text, fontSize = 17.sp, style = Tnum)
+                        IconButton(onClick = { people = (people + 1).coerceIn(1, 99) }) { Icon(Icons.Filled.Add, null, tint = Theme.c.accent) }
+                    }
+                    if (amount != null) Row2(L("zakat.fitreTotal"), fmtMoney(amount * people), bold = true, color = Theme.c.accent)
+                    Text(L("zakat.fitreCustomNote"), color = Theme.c.muted, fontSize = 12.sp)
+                }
+            }
+            if (std == "diyanet" && tlFitre) Fitre.info?.let { f ->
                 var people by remember { mutableStateOf(1) }
                 AppCard {
                     SectionTitle(L("zakat.fitreHeading"))

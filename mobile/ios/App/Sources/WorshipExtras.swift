@@ -60,11 +60,14 @@ enum RelDays {
 /// Vakitler'de: "Yaklaşan: Arefe · 3 gün kaldı"; dokununca dini günler listesi
 struct UpcomingReligiousLine: View {
     let today: CalendarDay
+    /// Vakitler ana sayfasında büyük (27 Aralık 2026, patronun isteği)
+    var big = false
     var body: some View {
-        if let e = RelDays.next(today) {
+        // Vakitler ana sayfasında yalnız son 5 günde (27 Aralık 2026, patronun isteği)
+        if let e = RelDays.next(today), !big || RelDays.days(today, e.day) <= 5 {
             NavigationLink { ReligiousDaysView() } label: {
                 Text(T("relday.upcoming", e.name, RelDays.whenText(e.day, today)))
-                    .font(.subheadline.weight(.medium))
+                    .font(big ? .system(size: 18, weight: .semibold) : .subheadline.weight(.medium))
                     .foregroundStyle(Theme.accent)
                     .multilineTextAlignment(.leading)
             }
@@ -140,6 +143,7 @@ struct ReligiousDaysView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("relday.title"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
         .onAppear {
             let ys = RelDays.years
@@ -368,18 +372,20 @@ struct SkyCountdown: View {
     var body: some View {
         let left = Int(next.at.timeIntervalSince(now).rounded(.up))
         let sky = skyColors(entries, now, dark: scheme == .dark)
+        // Ramazan'da akşam "İftar", imsak "Sahur (imsak)" (26 Aralık 2026, Ramazan rakip analizi #4)
+        let nextName = next.prayer.ramadanName(at: next.at, zone: PlaceModel.shared.place.zone)
         Button { words.toggle() } label: {
             VStack(spacing: 4) {
                 if words {
                     LineIcon(name: prayerLineIcon(next.prayer), size: 26, c1: sky.text, c2: sky.text)
-                    Text(countdownWords(left, next.prayer.localizedName))
+                    Text(countdownWords(left, nextName))
                         .font(AppFonts.serif ? .custom("Literata-Medium", size: 28, relativeTo: .title) : .system(size: 28, weight: .semibold))
                         .multilineTextAlignment(.center)
                 } else {
                     // Simge ve "… vaktine kalan süre" tek satırda (16 Kasım 2026: Vakitler ekranı Yatsı'ya kadar sığsın)
                     HStack(spacing: 8) {
                         LineIcon(name: prayerLineIcon(next.prayer), size: 22, c1: sky.text, c2: sky.text)
-                        Text(String(format: String(localized: "prayer.nextIn"), next.prayer.localizedName))
+                        Text(String(format: String(localized: "prayer.nextIn"), nextName))
                             .font(.subheadline).opacity(0.88)
                     }
                     // Büyük sayaç: ince (300) ve tablo rakamlı (doğal tasarım bölüm 3.2)
@@ -406,7 +412,7 @@ struct SkyCountdown: View {
             }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(countdownWords(left, next.prayer.localizedName))
+        .accessibilityLabel(countdownWords(left, next.prayer.ramadanName(at: next.at, zone: PlaceModel.shared.place.zone)))
         .accessibilityHint(L("prayer.wordsHint"))
     }
 }

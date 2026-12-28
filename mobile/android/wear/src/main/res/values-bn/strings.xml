@@ -82,6 +82,8 @@
     <string name="prayer_method_kemenagNote">কেমেনাগ পদ্ধতি নিচু এলাকার জন্য: উঁচু এলাকায় (প্রায় 600 মিটারের ওপরে) কেমেনাগ সূর্যোদয় ও মাগরিবের সময় 4–5 মিনিট আলাদা প্রকাশ করে। সতর্কতা হিসেবে ইমসাক ফজরের 10 মিনিট আগে।</string>
     <string name="prayer_method_rowImsak">ইমসাক</string>
     <string name="prayer_method_rowDuha">চাশত (দুহা)</string>
+    <string name="prayer_method_highLatLabel">উচ্চ অক্ষাংশের নিয়ম</string>
+    <string name="prayer_method_highLatNote">গ্রীষ্মে রাত ছোট হলে ফজর খুব আগে আর এশা খুব দেরিতে আসতে পারে। বেছে নেওয়া নিয়মটি ফজর ও এশাকে সূর্যোদয় ও সূর্যাস্ত থেকে রাতের এই ভাগের মধ্যে রাখে। আপনার স্থানীয় মসজিদ বা প্রতিষ্ঠান কোন নিয়ম মানে তা জেনে নিন।</string>
     <string name="prayer_method_names_diyanet">দিয়ানেত (তুরস্ক)</string>
     <string name="prayer_method_names_mwl">মুসলিম ওয়ার্ল্ড লীগ</string>
     <string name="prayer_method_names_isna">ইসলামিক সোসাইটি অব নর্থ আমেরিকা (ISNA)</string>
@@ -127,7 +129,7 @@
     <string name="wear_noLocation">অবস্থান পাওয়া যাচ্ছে না; ইস্তাম্বুল দেখানো হচ্ছে।</string>
     <string name="wear_phonePlace">iPhone-এর জায়গা</string>
     <string name="wear_today">আজ</string>
-    <string name="prayer_method_app">হিসাবের পদ্ধতি</string>
+    <string name="prayer_method_app">নামাজের সময় গণনা</string>
     <string name="prayer_method_appNote">তুরস্কে সরকারি সময় দিয়ানেতের। আপনার পছন্দ সময়, নোটিফিকেশন, অ্যালার্ম ও মাসিক তালিকা বদলায়; হোম স্ক্রিন উইজেট ও ঘড়ি দিয়ানেত পদ্ধতিতেই থাকে।</string>
     <string name="prayer_arc_title">সূর্য ও চাঁদ</string>
     <string name="prayer_arc_day">সূর্যাস্তের %1$s বাকি</string>
@@ -181,5 +183,18 @@
     <string name="watch_countdown_name">কাউন্টডাউন</string>
     <string name="watch_countdown_desc">ফোন থেকে আপনার সবচেয়ে কাছের কাউন্টডাউন।</string>
     <string name="watch_countdown_none">কোনো কাউন্টডাউন নেই</string>
+    <string name="prayer_adjust_title">মিনিট সমন্বয়</string>
+    <string name="prayer_adjust_note">আপনার মসজিদের সময়সূচি কয়েক মিনিট আলাদা হলে এখানে সময় এগিয়ে-পিছিয়ে নিন। বিজ্ঞপ্তি, অ্যালার্ম, উইজেট ও রমজানের সময়সূচিও এই মান ব্যবহার করে।</string>
+    <string name="prayer_adjust_reset">রিসেট</string>
+    <string name="prayer_adjust_min">%1$s মিনিট</string>
+    <string name="prayer_asrShafi">আসর (শাফেয়ি)</string>
+    <string name="prayer_asrHanafiAlt">আসর (হানাফি)</string>
+    <string name="prayer_highLat_title">উচ্চ অক্ষাংশের নিয়ম</string>
+    <string name="prayer_highLat_auto">স্বয়ংক্রিয় (প্রয়োজন হলেই রাতের সাত ভাগের এক ভাগ)</string>
+    <string name="prayer_highLat_seventh">রাতের সাত ভাগের এক ভাগ</string>
+    <string name="prayer_highLat_midnight">মধ্যরাত</string>
+    <string name="prayer_highLat_angle">কোণ অনুযায়ী ভাগ</string>
+    <string name="prayer_highLat_note">গ্রীষ্মে রাত ছোট হলে ফজর খুব আগে আর এশা খুব দেরিতে আসতে পারে। বেছে নেওয়া নিয়মটি ফজর ও এশাকে সূর্যোদয় ও সূর্যাস্ত থেকে রাতের এই ভাগের মধ্যে রাখে। আপনার স্থানীয় মসজিদ বা প্রতিষ্ঠান কোন নিয়ম মানে তা জেনে নিন।</string>
+    <string name="prayer_tawafAlt">কাবার চারপাশে তাওয়াফরত মানুষ</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

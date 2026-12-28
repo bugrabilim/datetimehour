@@ -7,33 +7,7 @@ import SaatCore
    (intent.*), Siri ifadeleri AppShortcuts.xcstrings'te (gen-strings.mjs "siri.phrase.*"; buradaki İngilizce ifadeler
    app-strings.json'daki "en" değerleriyle birebir aynı olmalı, gen-strings denetler). */
 
-struct StartTimerIntent: AppIntent {
-    static let title: LocalizedStringResource = "intent.timer.title"
-    static var description = IntentDescription("intent.timer.desc")
-
-    @Parameter(title: "intent.timer.minutes", requestValueDialog: IntentDialog("intent.timer.ask"))
-    var minutes: Int
-
-    @Parameter(title: "intent.timer.name")
-    var name: String?
-
-    @MainActor
-    func perform() async throws -> some IntentResult & ProvidesDialog {
-        let minutes = max(1, min(1440, self.minutes))
-        let ms = Int64(minutes) * 60_000
-        var t = TimerItem(name: (name ?? "").trimmingCharacters(in: .whitespaces), total: ms)
-        t.end = TimerItem.nowMs + ms
-        var items = TimerItem.load()
-        items.append(t)
-        TimerItem.save(items)
-        if let id = UUID(uuidString: t.id) {
-            await AlarmCenter.schedule(id: id, at: Date(timeIntervalSince1970: Double(t.end) / 1000), title: t.doneTitle)
-        }
-        BadgeStore.shared.hit(.zamanlayici)
-        LiveActivities.sync()
-        return .result(dialog: IntentDialog(LocalizedStringResource(stringLiteral: T("intent.timer.done", minutes))))
-    }
-}
+// Zamanlayıcı kalktı (28 Aralık 2026, patronun isteği): StartTimerIntent silindi
 
 struct SetAlarmIntent: AppIntent {
     static let title: LocalizedStringResource = "intent.alarm.title"
@@ -106,10 +80,7 @@ struct TodayDateIntent: AppIntent {
 
 struct SaatTarihShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
-        AppShortcut(intent: StartTimerIntent(), phrases: [
-            "Start a timer in \(.applicationName)",
-            "Set a \(.applicationName) timer",
-        ], shortTitle: "siri.short.timer", systemImageName: "timer")
+        // Zamanlayıcı kalktı (28 Aralık 2026, patronun isteği): "zamanlayıcı başlat" Siri komutu yok
         AppShortcut(intent: SetAlarmIntent(), phrases: [
             "Set an alarm in \(.applicationName)",
         ], shortTitle: "siri.short.alarm", systemImageName: "alarm")

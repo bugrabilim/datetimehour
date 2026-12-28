@@ -93,12 +93,29 @@ struct KemenagVectors: Decodable {
     struct Region: Decodable {
         let tz: String
         let lat: Double, lon: Double
+        let lang: String
         let method: String
         let hanafi: Bool
     }
+    struct DayParam: Decodable {
+        let method: String
+        let ramadan: Bool
+        let user: [Double]
+        let lat: Double, lon: Double, tz: Double
+        let times: [Double]
+    }
     let keys: [String]
     let cases: [Case]
+    struct HighLat: Decodable {
+        let method: String
+        let rule: String
+        let lat: Double, lon: Double, tz: Double
+        let date: [Int]
+        let times: [Double?]
+    }
     let region: [Region]
+    let dayParams: [DayParam]
+    let highLat: [HighLat]
 }
 
 struct KaalVectors: Decodable {

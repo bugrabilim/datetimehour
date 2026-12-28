@@ -159,7 +159,7 @@ struct DigitalStylePicker: View {
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { ctx in
-            let t = Fmt.time(ctx.date, seconds: true)
+            let t = Fmt.bare(ctx.date, seconds: true)
             Group {
                 if style == "vertical" {
                     let parts = t.split(separator: ":").map(String.init)

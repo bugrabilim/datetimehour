@@ -93,7 +93,7 @@ struct MoonImage: View {
             Image(decorative: img, scale: 3).resizable().frame(width: size, height: size)
         } else {
             let idx = Int(fraction * 8 + 0.5) % 8
-            Text(["🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘"][idx]).font(.system(size: size * 0.8))
+            MoonPhaseIcon(index: idx, size: size)
         }
     }
 }

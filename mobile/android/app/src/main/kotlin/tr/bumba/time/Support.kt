@@ -113,7 +113,7 @@ object Support {
 fun SupportCard(onRoute: (String) -> Unit) {
     val context = LocalContext.current
     AppCard(padding = 4) {
-        SectionTitle(L("support.title"), Modifier.padding(start = 12.dp, top = 10.dp))
+        // Başlık sayfanın kendisinde (28 Aralık 2026: kartın içindeki tekrar kalktı)
         SupportRow("star", L("support.rate")) { Support.rate(context) }
         SupportRow("share", L("support.share")) { Support.share(context) }
         SupportRow("qr", L("support.qr")) { onRoute("shareQr") }

@@ -189,17 +189,6 @@ fun nightPolygon(ms: Long, w: Float, h: Float): List<Pair<Float, Float>> {
     return pts
 }
 
-@Composable
-fun WorldMapCard(entries: List<WorldEntry>, now: Instant, modifier: Modifier = Modifier) {
-    val ctx = LocalContext.current
-    val tex: ImageBitmap? = remember { WorldMapTexture.bitmap(ctx)?.asImageBitmap() }
-    val density = LocalDensity.current
-    val ink = Theme.c.text
-    Canvas(modifier.fillMaxWidth().aspectRatio(2f).clip(RoundedCornerShape(14.dp)).background(Color(0xFF0E1A2E))) {
-        drawWorldMap(tex, entries, now, density.density, ink)
-    }
-}
-
 fun DrawScope.drawWorldMap(tex: ImageBitmap?, entries: List<WorldEntry>, now: Instant, d: Float, ink: Color, labels: Boolean = true) {
     val w = size.width
     val h = size.height
@@ -243,117 +232,6 @@ fun DrawScope.drawWorldMap(tex: ImageBitmap?, entries: List<WorldEntry>, now: In
         if (boxes.any { android.graphics.RectF.intersects(it, box) }) continue
         boxes += box
         drawContext.canvas.nativeCanvas.drawText(text, lx, y + 4 * d, paint)
-    }
-}
-
-/** 24 saatlik kadran: renkli ibreler (uygulama renginden başlayan sabit palet) */
-private val HAND_COLORS = listOf(0xFFE4572E, 0xFF2E86AB, 0xFF3BB273, 0xFFF4B400, 0xFF8E44AD, 0xFFE91E63, 0xFF00ACC1, 0xFF795548)
-
-@Composable
-fun WorldDial(entries: List<WorldEntry>, now: Instant, onShift: (Long) -> Unit, modifier: Modifier = Modifier) {
-    val density = LocalDensity.current
-    val cur by rememberUpdatedState(now)
-    val shiftCb by rememberUpdatedState(onShift)
-    val ink = Theme.c.text
-    val muted = Theme.c.muted
-    val accent = Theme.c.accent
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Canvas(
-            Modifier.widthIn(max = 360.dp).fillMaxWidth().aspectRatio(1f).pointerInput(Unit) {
-                var last = 0.0
-                detectDragGestures(
-                    onDragStart = { p -> last = atan2((p.y - size.height / 2f).toDouble(), (p.x - size.width / 2f).toDouble()) },
-                ) { change, _ ->
-                    val p = change.position
-                    val a = atan2((p.y - size.height / 2f).toDouble(), (p.x - size.width / 2f).toDouble())
-                    var da = a - last
-                    if (da > PI) da -= 2 * PI
-                    if (da < -PI) da += 2 * PI
-                    last = a
-                    // Saat yönünde döndürmek ileri götürür: 2π = 24 saat
-                    val minutes = da / (2 * PI) * 1440
-                    shiftCb(cur.toEpochMilli() + (minutes * 60_000).toLong())
-                }
-            },
-        ) {
-            val d = density.density
-            val c = Offset(size.width / 2, size.height / 2)
-            val r = min(size.width, size.height) / 2 - 4 * d
-            // Üst yarı gündüz, alt yarı gece
-            drawArc(Color(0xFFD5E8FF), 180f, 180f, true, topLeft = Offset(c.x - r, c.y - r), size = Size(2 * r, 2 * r))
-            drawArc(Color(0xFF1B2440), 0f, 180f, true, topLeft = Offset(c.x - r, c.y - r), size = Size(2 * r, 2 * r))
-            drawCircle(ink.copy(alpha = 0.25f), r, c, style = Stroke(1.5f * d))
-            val tp = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-                textSize = 11f * d
-                textAlign = android.graphics.Paint.Align.CENTER
-            }
-            // Saat çizgileri ve rakamlar (0 altta, 12 üstte)
-            for (hr in 0 until 24) {
-                val ang = (hr / 24.0 * 360 + 90) * PI / 180 // 0 saat altta
-                val cs = cos(ang).toFloat()
-                val sn = sin(ang).toFloat()
-                val dayHalf = hr in 6..18
-                val major = hr % 3 == 0
-                val col = if (dayHalf) Color(0xFF14233A) else Color(0xFFE8ECF8)
-                drawLine(col.copy(alpha = 0.7f), Offset(c.x + cs * r * 0.9f, c.y + sn * r * 0.9f), Offset(c.x + cs * r * (if (major) 0.8f else 0.86f), c.y + sn * r * (if (major) 0.8f else 0.86f)), strokeWidth = (if (major) 2f else 1f) * d)
-                if (major) {
-                    tp.color = android.graphics.Color.argb(220, (col.red * 255).toInt(), (col.green * 255).toInt(), (col.blue * 255).toInt())
-                    // 6 ve 18 gündüz/gece sınırında: yazı sınırın üstüne alınır
-                    val dy = if (hr == 6 || hr == 18) -8 * d else 4 * d
-                    if (hr == 6 || hr == 18) tp.color = android.graphics.Color.argb(220, 20, 35, 58)
-                    drawContext.canvas.nativeCanvas.drawText(hr.toString(), c.x + cs * r * 0.7f, c.y + sn * r * 0.7f + dy, tp)
-                }
-            }
-            // İbreler
-            val lp = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-                textSize = 10.5f * d
-                typeface = android.graphics.Typeface.DEFAULT_BOLD
-                textAlign = android.graphics.Paint.Align.CENTER
-                setShadowLayer(3f * d, 0f, 0f, android.graphics.Color.BLACK)
-                color = android.graphics.Color.WHITE
-            }
-            entries.take(8).forEachIndexed { i, e ->
-                val t = cur.atZone(e.zone)
-                val hrs = t.hour + t.minute / 60.0
-                val ang = (hrs / 24.0 * 360 + 90) * PI / 180
-                val cs = cos(ang).toFloat()
-                val sn = sin(ang).toFloat()
-                val col = Color(HAND_COLORS[i % HAND_COLORS.size])
-                val len = r * (0.62f - (i % 4) * 0.08f)
-                drawLine(col, c, Offset(c.x + cs * len, c.y + sn * len), strokeWidth = 3.5f * d, cap = StrokeCap.Round)
-                drawCircle(col, 4.5f * d, Offset(c.x + cs * len, c.y + sn * len))
-                val lx = c.x + cs * (len + 14 * d)
-                val ly = c.y + sn * (len + 14 * d)
-                drawContext.canvas.nativeCanvas.drawText(e.displayName.take(10), lx, ly + 4 * d, lp)
-            }
-            drawCircle(accent, 6f * d, c)
-        }
-        Text(L("world.dialHint"), color = muted, fontSize = 12.sp)
-        // İbre renkleri ve saatler
-        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            entries.take(8).forEachIndexed { i, e ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Canvas(Modifier.padding(end = 4.dp).size(10.dp)) { drawCircle(Color(HAND_COLORS[i % HAND_COLORS.size])) }
-                    Text(e.displayName + " " + Fmt.time(cur.atZone(e.zone)), color = ink, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                }
-            }
-        }
-    }
-}
-
-/** Küre / harita / kadran seçimi (`world.view`) */
-@Composable
-fun WorldViewSwitch(view: String, onChange: (String) -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
-        for (k in listOf("globe", "map", "dial")) {
-            val on = k == view
-            Text(
-                L("world.view.$k"),
-                Modifier.clip(RoundedCornerShape(50)).background(if (on) Theme.c.accent else Theme.c.surface)
-                    .clickable { onChange(k) }.padding(horizontal = 14.dp, vertical = 8.dp),
-                color = if (on) (if (Theme.c.dark) Color.Black else Color.White) else Theme.c.text, fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
-            )
-        }
     }
 }
 

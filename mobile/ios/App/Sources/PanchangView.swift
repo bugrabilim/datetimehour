@@ -30,7 +30,7 @@ struct PanchangDay {
     func clock(_ h: Double?) -> String {
         guard let h else { return "—" }
         let d = at(h)
-        return [Fmt.time(d, tz: place.zone), Fmt.ampm(d, tz: place.zone)].filter { !$0.isEmpty }.joined(separator: " ")
+        return [Fmt.bare(d, tz: place.zone), Fmt.ampm(d, tz: place.zone)].filter { !$0.isEmpty }.joined(separator: " ")
     }
     func span(_ r: (Double, Double)?) -> String { r.map { clock($0.0) + "–" + clock($0.1) } ?? "—" }
     var label: String { L("calendar.weekdaysShort.\(date.weekday)") + " \(date.day)" }

@@ -127,12 +127,14 @@ object RelDays {
 
 /** Vakitler'de: "Yaklaşan: Arefe · 3 gün kaldı"; dokununca dini günler listesi */
 @Composable
-fun UpcomingReligiousLine(today: LocalDate, onOpen: () -> Unit) {
+fun UpcomingReligiousLine(today: LocalDate, big: Boolean = false, onOpen: () -> Unit) {
     val e = RelDays.next(today) ?: return
+    // Vakitler ana sayfasında büyük ve yalnız son 5 günde (27 Aralık 2026, patronun isteği)
+    if (big && java.time.temporal.ChronoUnit.DAYS.between(today, e.date) > 5) return
     Text(
         T("relday.upcoming", e.name, RelDays.whenText(e.date, today)),
         Modifier.clickable(onClick = onOpen).padding(vertical = 2.dp),
-        color = Theme.c.accent, fontSize = 14.sp, fontWeight = FontWeight.Medium,
+        color = Theme.c.accent, fontSize = if (big) 18.sp else 14.sp, fontWeight = if (big) FontWeight.SemiBold else FontWeight.Medium,
     )
 }
 
@@ -143,7 +145,7 @@ fun ReligiousDaysScreen(onBack: () -> Unit) {
     val years = remember { RelDays.years() }
     var year by remember { mutableIntStateOf(today.year.coerceIn(years.firstOrNull() ?: today.year, years.lastOrNull() ?: today.year)) }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("relday.title"), onBack = onBack)
+        SubBar(L("relday.title"), onBack = onBack, showTitle = false)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             RelDays.next(today)?.let { e ->
                 AppCard(background = Theme.c.accentSoft) {
@@ -609,6 +611,7 @@ fun PrayedSummary(day: LocalDate, entries: List<AppPlace.Entry>, now: Instant, v
 /** Gökyüzü zeminli kalan süre bloğu (#65, #66): dokununca sözle/saat olarak */
 @Composable
 fun SkyCountdown(entries: List<AppPlace.Entry>, next: AppPlace.Entry, now: Instant) {
+    val nextName = next.prayer.ramadanTitle(next.at, AppPlace.current().zone)
     var words by remember { mutableStateOf(Prefs.store.getBoolean("prayer.words", false)) }
     val left = next.at.epochSecond - now.epochSecond
     val sky = skyColors(entries, now, Theme.c.dark)
@@ -616,7 +619,7 @@ fun SkyCountdown(entries: List<AppPlace.Entry>, next: AppPlace.Entry, now: Insta
     androidx.compose.foundation.layout.Box(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Brush.verticalGradient(sky.colors))
             .clickable { words = !words; Prefs.store.edit().putBoolean("prayer.words", words).apply() }
-            .semantics { contentDescription = countdownWords(left, next.prayer.title) + ". " + L("prayer.wordsHint") },
+            .semantics { contentDescription = countdownWords(left, nextName) + ". " + L("prayer.wordsHint") },
     ) {
     HatemMotif(Modifier.align(Alignment.TopEnd).offset(x = 28.dp, y = (-28).dp).size(110.dp), sky.text, 0.10f)
     SkylineMotif(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(34.dp), sky.text, 0.12f)
@@ -626,13 +629,13 @@ fun SkyCountdown(entries: List<AppPlace.Entry>, next: AppPlace.Entry, now: Insta
     ) {
         if (words) {
             LineIcon(LineIconMap.prayer(next.prayer), 26.dp, c1 = sky.text, c2 = sky.text)
-            Text(countdownWords(left, next.prayer.title), color = sky.text, fontSize = 30.sp, fontFamily = AppFonts.heading,
+            Text(countdownWords(left, nextName), color = sky.text, fontSize = 30.sp, fontFamily = AppFonts.heading,
                 fontWeight = FontWeight.Medium, textAlign = TextAlign.Center)
         } else {
             // Simge ve "… vaktine kalan süre" tek satırda (16 Kasım 2026: Vakitler ekranı Yatsı'ya kadar sığsın)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 LineIcon(LineIconMap.prayer(next.prayer), 22.dp, c1 = sky.text, c2 = sky.text)
-                Text(T("prayer.nextIn", next.prayer.title), color = sky.text.copy(alpha = 0.88f), fontSize = 15.sp)
+                Text(T("prayer.nextIn", nextName), color = sky.text.copy(alpha = 0.88f), fontSize = 15.sp)
             }
             // Büyük sayaç: ince (300) ve tablo rakamlı (doğal tasarım bölüm 3.2)
             Text(Fmt.countdown(left), color = sky.text, fontSize = 52.sp, fontWeight = FontWeight.Light, style = Tnum)

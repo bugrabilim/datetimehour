@@ -40,9 +40,28 @@ final class MethodsCrescentTests: XCTestCase {
             }
         }
         for r in file.region {
-            let d = PrayerTimes.defaultMethod(timeZone: r.tz, latitude: r.lat, longitude: r.lon)
-            XCTAssertEqual(d.id, r.method, r.tz)
+            let d = PrayerTimes.defaultMethod(timeZone: r.tz, latitude: r.lat, longitude: r.lon, lang: r.lang)
+            XCTAssertEqual(d.id, r.method, "\(r.tz) \(r.lang)")
             XCTAssertEqual(d.hanafi, r.hanafi, "\(r.tz) \(r.lat)")
+        }
+        // Ümmü'l-Kura Ramazan yatsısı ve kullanıcı dakika düzeltmesi (sitedeki dayParams)
+        for c in file.dayParams {
+            let u = PrayerTimes.Adjustments(fajr: c.user[0], sunrise: c.user[1], dhuhr: c.user[2], asr: c.user[3], maghrib: c.user[4], isha: c.user[5])
+            let p = PrayerTimes.Parameters.method(c.method, hanafi: false).forDay(ramadan: c.ramadan, user: u)
+            let day = PrayerTimes.times(year: 2027, month: 2, day: 20, latitude: c.lat, longitude: c.lon, utcOffset: c.tz, parameters: p)
+            for (i, prayer) in Prayer.allCases.enumerated() {
+                XCTAssertEqual(day[prayer] ?? .nan, c.times[i], accuracy: 1e-6, "\(c.method) \(c.ramadan) \(prayer.rawValue)")
+            }
+        }
+        // Yüksek enlem kuralı (sitedeki dayParams highLat)
+        XCTAssertGreaterThanOrEqual(file.highLat.count, 40)
+        for c in file.highLat {
+            let p = PrayerTimes.Parameters.method(c.method, hanafi: false).forDay(ramadan: false, user: nil, highLat: c.rule.isEmpty ? nil : c.rule)
+            let day = PrayerTimes.times(year: c.date[0], month: c.date[1], day: c.date[2], latitude: c.lat, longitude: c.lon, utcOffset: c.tz, parameters: p)
+            for (i, prayer) in Prayer.allCases.enumerated() {
+                let msg = "\(c.method) \(c.rule) \(c.lat) \(c.date) \(prayer.rawValue)"
+                if let want = c.times[i] { XCTAssertEqual(day[prayer] ?? .nan, want, accuracy: 1e-6, msg) } else { XCTAssertNil(day[prayer], msg) }
+            }
         }
     }
 

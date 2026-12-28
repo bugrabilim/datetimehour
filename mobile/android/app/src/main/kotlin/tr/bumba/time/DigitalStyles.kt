@@ -27,7 +27,8 @@ import kotlin.math.min
 object DigitalStyle {
     const val KEY = "digital.style"
     val ALL = listOf("plain", "led", "lcd", "matrix", "roll", "vertical")
-    val current: String get() = Prefs.store.getString(KEY, "plain")?.takeIf { it in ALL } ?: "plain"
+    /** Seçim 25 Aralık 2026'da ayardan kalktı (sadeleştirme): her zaman düz rakam */
+    val current: String get() = "plain"
     fun save(v: String) = Prefs.store.edit().putString(KEY, v).apply()
 
     /** Yedi bölüt: a üst, b sağ üst, c sağ alt, d alt, e sol alt, f sol üst, g orta (bit 0..6) */

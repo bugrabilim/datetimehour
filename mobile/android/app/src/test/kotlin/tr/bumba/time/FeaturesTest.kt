@@ -31,36 +31,41 @@ class FeaturesTest {
         Features.load(sp)
         assertEquals(Features.OPTIONAL.toSet(), Features.enabled)
         assertEquals("weather,calendar,world,seasons,prayer,tools", sp.getString(Features.KEY, null))
-        // Seçenek B göçü: çubukta Saat, Vakitler, Hava, Takvim ve Tümü (en çok 5)
-        assertEquals("prayer,weather,calendar", sp.getString(Features.BAR_KEY, null))
-        assertEquals(listOf(Tab.CLOCK, Tab.PRAYER, Tab.WEATHER, Tab.CALENDAR, Tab.TOOLS), Features.barTabs())
+        // Seçenek B göçü: çubukta Saat, açık özellikler varsayılan sırayla (en çok 4) ve Tümü
+        assertEquals("prayer,weather,calendar,world", sp.getString(Features.BAR_KEY, null))
+        assertEquals(listOf(Tab.CLOCK, Tab.PRAYER, Tab.WEATHER, Tab.CALENDAR, Tab.WORLD, Tab.TOOLS), Features.barTabs())
     }
 
     @Test fun saveKeepsOrder() {
+        Features.saveBar(emptyList())
         Features.save(setOf(Tab.TOOLS, Tab.WEATHER))
         assertEquals("weather,tools", Prefs.store.getString(Features.KEY, null))
         assertEquals(setOf(Tab.WEATHER, Tab.TOOLS), Features.parse("tools,weather,nope"))
         assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.TOOLS), Features.barTabs())
         Features.set(Tab.WEATHER, false)
         assertEquals("tools", Prefs.store.getString(Features.KEY, null))
-        // Yalnız Araçlar açık: Saat ve Tümü
-        assertEquals(listOf(Tab.CLOCK, Tab.TOOLS), Features.barTabs())
+        // Hava hep açık (yalnız Vakitler kapanır), çubukta kalır
+        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.TOOLS), Features.barTabs())
     }
 
     @Test fun barChoice() {
         Features.save(emptySet())
-        for (t in listOf(Tab.WORLD, Tab.SEASONS, Tab.PRAYER, Tab.CALENDAR)) Features.set(t, true)
-        // İlk açılan 3 özellik kendiliğinden çubuğa girer, dördüncüsü Tümü'nde kalır
-        assertEquals(listOf(Tab.WORLD, Tab.SEASONS, Tab.PRAYER), Features.bar)
-        assertEquals(false, Features.toggleBar(Tab.CALENDAR))
-        assertEquals(true, Features.toggleBar(Tab.SEASONS))
+        Features.saveBar(emptyList())
+        for (t in listOf(Tab.PRAYER, Tab.CALENDAR, Tab.WEATHER)) Features.set(t, true)
+        Features.toggleBar(Tab.WORLD)
+        // 28 Aralık 2026: Dünya seçmeli, Mevsimler çubuğa giremez; çubuk dolunca ekleme olmaz
+        assertEquals(listOf(Tab.PRAYER, Tab.CALENDAR, Tab.WEATHER, Tab.WORLD), Features.bar)
+        assertEquals(0, Features.barRoom)
+        assertEquals(false, Features.toggleBar(Tab.SEASONS))
         assertEquals(true, Features.toggleBar(Tab.CALENDAR))
-        Features.moveBar(Tab.CALENDAR, -1)
-        assertEquals(listOf(Tab.WORLD, Tab.CALENDAR, Tab.PRAYER), Features.bar)
-        assertEquals("world,calendar,prayer", Prefs.store.getString(Features.BAR_KEY, null))
-        // Kapanan özellik çubuktan çıkar
-        Features.set(Tab.WORLD, false)
-        assertEquals(listOf(Tab.CLOCK, Tab.CALENDAR, Tab.PRAYER, Tab.TOOLS), Features.barTabs())
+        assertEquals(1, Features.barRoom)
+        assertEquals(true, Features.toggleBar(Tab.CALENDAR))
+        Features.moveBar(Tab.WORLD, -1)
+        assertEquals(listOf(Tab.PRAYER, Tab.WORLD, Tab.WEATHER, Tab.CALENDAR), Features.bar)
+        assertEquals("prayer,world,weather,calendar", Prefs.store.getString(Features.BAR_KEY, null))
+        // Kapanan özellik çubuktan çıkar, Dünya kalır
+        Features.set(Tab.PRAYER, false)
+        assertEquals(listOf(Tab.CLOCK, Tab.WORLD, Tab.WEATHER, Tab.CALENDAR, Tab.TOOLS), Features.barTabs())
         // Araçlar çubuğa giremez (her zaman Tümü)
         Features.set(Tab.TOOLS, true)
         assertEquals(false, Features.toggleBar(Tab.TOOLS))
@@ -77,10 +82,10 @@ class FeaturesTest {
         assertEquals("alarm,quran,timer", Prefs.store.getString(AllPrefs.FAVS, null))
         AllPrefs.used("zikir"); AllPrefs.used("alarm"); AllPrefs.used("zikir")
         assertEquals(listOf("zikir", "alarm"), AllPrefs.recent)
-        // Arama: araç ve ayar sayfası bulunur; kapalı özelliğin girişi çıkmaz
+        // Arama: araç ve ayar sayfası bulunur; Vakitler kapalıyken de ibadet araçları çıkar (26 Aralık 2026, açılınca Vakitler açılır)
         assertTrue(AllPrefs.search(L("tools.hub.cards.stopwatch.name").uppercase()).any { it.first.id == "stopwatch" })
         assertTrue(AllPrefs.search(L("settings.notifications")).any { it.first.id == "s:notifications" })
         Features.set(Tab.PRAYER, false)
-        assertTrue(AllPrefs.search(L("qibla.title")).none { it.first.id == "qibla" })
+        assertTrue(AllPrefs.search(L("qibla.title")).any { it.first.id == "qibla" })
     }
 }

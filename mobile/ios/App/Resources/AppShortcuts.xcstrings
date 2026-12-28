@@ -117,6 +117,24 @@
             "state": "translated",
             "value": "টাইমার"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemasa"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taymer"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Таймер"
+          }
         }
       }
     },
@@ -235,6 +253,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "অ্যালার্ম"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penggera"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budilnik"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оятқыш"
           }
         }
       }
@@ -355,6 +391,24 @@
             "state": "translated",
             "value": "পূর্ণ পর্দার ঘড়ি"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jam skrin penuh"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toʻliq ekranli soat"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Толық экран сағат"
+          }
         }
       }
     },
@@ -473,6 +527,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "পরের নামাজ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solat seterusnya"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keyingi namoz"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Келесі намаз"
           }
         }
       }
@@ -593,243 +665,23 @@
             "state": "translated",
             "value": "আজকের তারিখ"
           }
-        }
-      }
-    },
-    "Start a timer in ${applicationName}": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
+        },
+        "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "${applicationName} ile zamanlayıcı kur"
+            "value": "Tarikh hari ini"
           }
         },
-        "en": {
+        "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start a timer in ${applicationName}"
+            "value": "Bugungi sana"
           }
         },
-        "de": {
+        "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starte einen Timer in ${applicationName}"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} ilə taymer qur"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ابدأ مؤقتًا في ${applicationName}"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mulai pengatur waktu di ${applicationName}"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} میں ٹائمر شروع کرو"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "در ${applicationName} تایمر را شروع کن"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lance un minuteur dans ${applicationName}"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Запусти таймер в приложении ${applicationName}"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName}でタイマーを開始"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName}에서 타이머 시작"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用${applicationName}开始计时"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Magsimula ng timer sa ${applicationName}"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เริ่มตัวจับเวลาใน ${applicationName}"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inicia un temporizador en ${applicationName}"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Iniciar um temporizador no ${applicationName}"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} में टाइमर शुरू करो"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName}-এ টাইমার চালু করো"
-          }
-        }
-      }
-    },
-    "Set a ${applicationName} timer": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} zamanlayıcı başlat"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Set a ${applicationName} timer"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stelle einen Timer mit ${applicationName}"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} taymerini başlat"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اضبط مؤقت ${applicationName}"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pasang pengatur waktu ${applicationName}"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} کا ٹائمر لگاؤ"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "در ${applicationName} یک تایمر تنظیم کن"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Règle un minuteur avec ${applicationName}"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Поставь таймер в приложении ${applicationName}"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName}のタイマーをセット"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} 타이머 맞춰 줘"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设置${applicationName}计时器"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Magtakda ng timer sa ${applicationName}"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ตั้งตัวจับเวลาด้วย ${applicationName}"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pon un temporizador de ${applicationName}"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Criar um temporizador no ${applicationName}"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} का टाइमर लगाओ"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} টাইমার দাও"
+            "value": "Бүгінгі күн"
           }
         }
       }
@@ -950,6 +802,24 @@
             "state": "translated",
             "value": "${applicationName}-এ অ্যালার্ম দাও"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tetapkan penggera dalam ${applicationName}"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} da budilnik oʻrnat"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ішінде оятқыш орнат"
+          }
         }
       }
     },
@@ -1068,6 +938,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "${applicationName}-এ ঘড়ি দেখাও"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunjukkan jam dalam ${applicationName}"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} da soatni koʻrsat"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ішінде сағатты көрсет"
           }
         }
       }
@@ -1188,6 +1076,24 @@
             "state": "translated",
             "value": "${applicationName}-এ পূর্ণ পর্দার ঘড়ি খোলো"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka jam skrin penuh dalam ${applicationName}"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} da toʻliq ekranli soatni och"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ішінде толық экран сағатты аш"
+          }
         }
       }
     },
@@ -1306,6 +1212,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "${applicationName}-এ পরের নামাজ কখন"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bila solat seterusnya dalam ${applicationName}"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} da keyingi namoz qachon"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ішінде келесі намаз қашан"
           }
         }
       }
@@ -1426,6 +1350,24 @@
             "state": "translated",
             "value": "${applicationName}-এ পরের নামাজের সময়"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waktu solat seterusnya dalam ${applicationName}"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} da keyingi namoz vaqti"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ішінде келесі намаз уақыты"
+          }
         }
       }
     },
@@ -1545,6 +1487,24 @@
             "state": "translated",
             "value": "${applicationName}-এ আজ কত তারিখ"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarikh hari ini dalam ${applicationName}"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} da bugun qaysi sana"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ішінде бүгін қай күн"
+          }
         }
       }
     },
@@ -1663,6 +1623,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "${applicationName}-এ হিজরি তারিখ কত"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarikh Hijrah dalam ${applicationName}"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} da hijriy sana qanday"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ішінде хижри күні қандай"
           }
         }
       }

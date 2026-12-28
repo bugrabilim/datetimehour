@@ -114,6 +114,7 @@ struct MeetingPlannerView: View {
         }
         .themedBackground()
         .navigationTitle(L("planner.h1"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
         .toolbar { EditButton() }
         .onAppear { device.reload() }

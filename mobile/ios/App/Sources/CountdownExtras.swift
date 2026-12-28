@@ -119,7 +119,7 @@ struct CountdownDetailView: View {
                     background
                     VStack(spacing: 18) {
                         Spacer()
-                        Text(item.emoji).font(.system(size: 64))
+                        EventIcon(code: item.emoji, size: 64, color: .white)
                         Text(item.title.isEmpty ? L("tools.hub.cards.countdown.name") : item.title)
                             .font(.title.bold()).multilineTextAlignment(.center)
                         Text(Fmt.longDate(at) + " " + Fmt.time(at) + item.ordinalText(at: at)).font(.subheadline).opacity(0.8)

@@ -1,1 +1,1 @@
-salat,shalat,azan,imsakiyah,puasa,quran,tasbih,ramadan,masjid,doa,hijriah,kalender,stopwatch,dunia
+salat,shalat,azan,imsakiyah,puasa,quran,tasbih,ramadan,masjid,doa,hijriah,stopwatch,dunia,alarm

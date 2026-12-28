@@ -115,23 +115,6 @@ struct MacPanel: View {
         VStack(spacing: 14) {
             DeskClock(place: model.place, scale: 0.42)
             Divider()
-            // Pomodoro (2. analiz #143)
-            HStack(spacing: 10) {
-                Text("🍅").font(.title2)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(model.pomoPhase == "work" ? L("watch.work") : L("watch.break")).font(.headline)
-                    Text(model.pomoRunning ? model.pomoText() : String(format: L("watch.minutes"), "\(model.pomoMinutes)"))
-                        .font(.system(.title3, design: .rounded).weight(.semibold)).monospacedDigit()
-                }
-                Spacer()
-                Text("× \(model.pomoDone)").foregroundStyle(.secondary)
-                if model.pomoRunning || model.pomoEnd > 0 {
-                    Button(L("watch.reset")) { model.pomoReset() }
-                }
-                if !model.pomoRunning {
-                    Button(L("watch.start")) { model.pomoStart() }.keyboardShortcut(.defaultAction)
-                }
-            }
             Divider()
             Picker(L("wear.place"), selection: $sel) {
                 Text(L("widget.province.auto")).tag("auto")

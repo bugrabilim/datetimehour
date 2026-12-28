@@ -139,11 +139,12 @@ struct AlarmItem: Codable, Identifiable, Hashable {
 
     var title: String { label.isEmpty ? L("tools.alarm.defaultLabel") : label }
 
-    /// Kaydı eksik görev matematiğe düşer: kod okutmada kod, fotoğrafta özet ("ph:…") yoksa
+    /// Kamera isteyen görevler 24 Aralık 2026'da kalktı (patronun kararı, soru 115): kod okutma, fotoğraf ve nesne; eski kayıtta
+    /// matematik. Android ile aynı.
+    static let cameraTasks: Set<String> = ["code", "photo", "object"]
+    static let taskKinds = WakeTask.kinds.filter { !cameraTasks.contains($0) }
     static func effectiveTask(_ task: String, code: String) -> String {
-        if task == "code" && (code.isEmpty || code.hasPrefix(PhotoHash.prefix) || code.hasPrefix(ObjectTarget.prefix)) { return "math" }
-        if task == "photo" && !code.hasPrefix(PhotoHash.prefix) { return "math" }
-        return task
+        cameraTasks.contains(task) ? "math" : task
     }
 
     /// Durdurulunca istenecek görev ve denetim (görev ya da denetim yoksa nil)

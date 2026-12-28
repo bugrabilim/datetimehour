@@ -1879,5 +1879,302 @@
    "subject": "আপনার ব্যাজ মুছে ফেলা হয়েছে",
    "body": "আপনার Saat Tarih অ্যাকাউন্টের ব্যাজ মুছে ফেলা হয়েছে। অ্যাকাউন্ট ও অন্য তথ্য রয়ে গেছে।"
   }
+ },
+ "ms": {
+  "verify": {
+   "subject": "Sahkan alamat e-mel anda",
+   "body": "Ketik butang di bawah untuk melengkapkan penciptaan akaun Saat Tarih anda. Pautan sah selama 24 jam.",
+   "button": "Sahkan alamat saya"
+  },
+  "reset": {
+   "subject": "Tetapkan semula kata laluan",
+   "body": "Ada permintaan untuk menetapkan semula kata laluan akaun Saat Tarih anda. Ketik butang di bawah untuk mencipta kata laluan baharu. Pautan sah selama 1 jam.",
+   "button": "Cipta kata laluan baharu"
+  },
+  "exists": {
+   "subject": "Anda sudah mempunyai akaun dengan alamat ini",
+   "body": "Seseorang cuba mencipta akaun Saat Tarih baharu dengan alamat e-mel ini, tetapi anda sudah mempunyai akaun dengan alamat ini. Jika anda lupa kata laluan, gunakan \"Lupa kata laluan\" di skrin log masuk."
+  },
+  "changeOld": {
+   "subject": "Alamat e-mel anda akan berubah",
+   "body": "Kami menerima permintaan untuk menukar alamat e-mel akaun Saat Tarih anda kepada {email}. Jika permintaan ini daripada anda, sahkan dengan butang di bawah.",
+   "button": "Sahkan perubahan"
+  },
+  "deleted": {
+   "subject": "Akaun anda telah dipadam",
+   "body": "Akaun Saat Tarih anda dan maklumat yang berkaitan dengannya telah dipadam. E-mel ucapan yang sudah dijadualkan masih boleh tiba paling lewat dalam 7 hari. Anda masih boleh menggunakan aplikasi dan laman web tanpa akaun."
+  },
+  "ignore": "Jika anda tidak membuat permintaan ini, abaikan e-mel ini; tiada apa-apa berubah dalam akaun anda.",
+  "footer": "Anda menerima e-mel ini kerana ada tindakan pada akaun Saat Tarih anda. Saat Tarih ialah produk Bumba Life.",
+  "passwordChanged": {
+   "subject": "Kata laluan anda telah ditukar",
+   "body": "Kata laluan akaun Saat Tarih anda telah ditukar dan sesi yang terbuka telah ditutup. Jika bukan anda yang menukarnya, segera cipta kata laluan baharu melalui \"Lupa kata laluan\" dan tulis kepada {iletisim}."
+  },
+  "suspended": {
+   "subject": "Akaun anda digantung",
+   "body": "Akaun Saat Tarih anda digantung. Sebab: {sebep}. Semasa digantung anda tidak boleh log masuk; maklumat anda tidak dipadam. Untuk pertanyaan, permintaan pemadaman atau salinan data anda, tulis kepada {iletisim}."
+  },
+  "reopened": {
+   "subject": "Akaun anda dibuka semula",
+   "body": "Penggantungan akaun Saat Tarih anda telah ditarik balik. Anda boleh log masuk semula dengan alamat e-mel dan kata laluan anda."
+  },
+  "banned": {
+   "subject": "Akaun anda ditutup secara kekal",
+   "body": "Akaun Saat Tarih anda dan keahlian anda dalam semua produk Bumba ditutup secara kekal. Sebab: {sebep}. Profil dan data penggunaan anda telah dipadam, dan alamat e-mel ini tidak boleh digunakan untuk menyertai produk Bumba lagi. Untuk pertanyaan, tulis kepada {iletisim}."
+  },
+  "linkedOpened": {
+   "subject": "Keahlian Saat Tarih anda telah dibuka",
+   "body": "Dengan keahlian Bumba anda, akaun dalam Saat Tarih juga telah dibuka. Anda boleh log masuk dengan alamat e-mel dan kata laluan yang sama. Jika anda tidak memintanya, tulis kepada {iletisim}."
+  },
+  "linkedClosed": {
+   "subject": "Akaun Saat Tarih anda telah ditutup",
+   "body": "Akaun Saat Tarih anda dan maklumat anda dalam produk ini telah dipadam. Keahlian anda dalam produk Bumba lain kekal sah."
+  },
+  "suspendedUntil": "Penggantungan berakhir secara automatik pada {tarih}.",
+  "hello": "Helo {ad},",
+  "helloNoName": "Helo,",
+  "celebrate": {
+   "birthday": {
+    "subject": "Selamat hari jadi!",
+    "body": "{selam} Kami di Saat Tarih mengucapkan selamat hari jadi. Semoga sentiasa sihat dan bahagia."
+   },
+   "anniversary": {
+    "subject": "Keahlian anda berusia {n} tahun",
+    "body": "{selam} Keahlian Saat Tarih anda hari ini berusia {n} tahun. Terima kasih kerana bersama kami."
+   },
+   "newyear": {
+    "subject": "Selamat Tahun Baharu!",
+    "body": "{selam} Selamat Tahun Baharu! Semoga tahun baharu membawa kesihatan dan kedamaian kepada anda dan orang tersayang."
+   },
+   "holiday": {
+    "subject": "Selamat {gun}",
+    "body": "{selam} Selamat {gun}! Semoga hari anda indah bersama orang tersayang."
+   }
+  },
+  "footerCelebrate": "Anda menerima e-mel ucapan ini kerana keahlian Saat Tarih anda; ia tanpa promosi. Saat Tarih ialah produk Bumba Life.",
+  "unsubscribe": "Matikan e-mel ucapan",
+  "merged": {
+   "subject": "Akaun anda telah digabungkan",
+   "body": "Akaun {urunler} anda yang dicipta dengan alamat e-mel ini telah digabungkan menjadi satu akaun; nombor ahli Bumba anda {no}. Kata laluan anda tidak berubah. Pilih kata laluan produk mana yang mahu anda gunakan melalui pautan di bawah; pautan sah selama 7 hari dan tidak melog masuk anda. Anda juga boleh memilih di halaman akaun selepas log masuk. Jika anda tidak menjangkakan ini, tulis kepada {iletisim}.",
+   "button": "Pilih kata laluan"
+  },
+  "opened": {
+   "subject": "Akaun Saat Tarih anda telah dibuka",
+   "body": "Alamat e-mel anda telah disahkan dan akaun Saat Tarih anda telah dibuka. Anda boleh log masuk di laman web dan aplikasi dengan alamat e-mel dan kata laluan anda. Jika bukan anda yang melakukannya, tulis kepada {iletisim}.",
+   "button": "Buka akaun saya"
+  },
+  "openedNo": "Nombor ahli Bumba anda: {no}.",
+  "deleteAsk": {
+   "subject": "Permintaan memadam akaun anda",
+   "body": "Kami menerima permintaan untuk memadam akaun Saat Tarih anda. Untuk memadamnya, ketik butang di bawah dan sahkan di halaman yang dibuka. Pautan sah hingga {tarih}; jika tidak disahkan sebelum itu, permintaan dibatalkan dan akaun anda tidak berubah.",
+   "button": "Buka halaman pemadaman"
+  },
+  "dataDeleteAsk": {
+   "subject": "Permintaan memadam lencana anda",
+   "body": "Kami menerima permintaan untuk memadam lencana dalam akaun Saat Tarih anda. Untuk memadamnya, ketik butang di bawah dan sahkan di halaman yang dibuka. Pautan sah hingga {tarih}; jika tidak disahkan sebelum itu, permintaan dibatalkan.",
+   "button": "Buka halaman pemadaman"
+  },
+  "dataDeleted": {
+   "subject": "Lencana anda telah dipadam",
+   "body": "Lencana dalam akaun Saat Tarih anda telah dipadam. Akaun dan maklumat anda yang lain kekal."
+  }
+ },
+ "uz": {
+  "verify": {
+   "subject": "E-pochta manzilingizni tasdiqlang",
+   "body": "Saat Tarih hisobingizni yaratishni yakunlash uchun quyidagi tugmani bosing. Havola 24 soat amal qiladi.",
+   "button": "Manzilimni tasdiqlash"
+  },
+  "reset": {
+   "subject": "Parolingizni tiklash",
+   "body": "Saat Tarih hisobingiz uchun parolni tiklash soʻraldi. Yangi parol tanlash uchun quyidagi tugmani bosing. Havola 1 soat amal qiladi.",
+   "button": "Yangi parol tanlash"
+  },
+  "exists": {
+   "subject": "Bu manzil bilan sizda allaqachon hisob bor",
+   "body": "Kimdir bu e-pochta manzili bilan yangi Saat Tarih hisobi yaratishga urindi, lekin sizda u bilan allaqachon hisob bor. Parolingizni eslay olmasangiz, kirish ekranidagi «Parolni unutdim»dan foydalaning."
+  },
+  "changeOld": {
+   "subject": "E-pochta manzilingiz oʻzgarmoqda",
+   "body": "Saat Tarih hisobingizning e-pochta manzilini {email} ga oʻzgartirish soʻrovini oldik. Bu soʻrovni siz qilgan boʻlsangiz, quyidagi tugma bilan tasdiqlang.",
+   "button": "Oʻzgarishni tasdiqlash"
+  },
+  "deleted": {
+   "subject": "Hisobingiz oʻchirildi",
+   "body": "Saat Tarih hisobingiz va unga bogʻliq maʼlumotlar oʻchirildi. Allaqachon rejalashtirilgan tabrik xati 7 kun ichida kelishi mumkin. Ilova va saytdan hisobsiz foydalanishda davom etishingiz mumkin."
+  },
+  "ignore": "Bu soʻrovni siz qilmagan boʻlsangiz, bu xatga eʼtibor bermasligingiz mumkin; hisobingizda hech narsa oʻzgarmaydi.",
+  "footer": "Bu xatni Saat Tarih hisobingizdagi amal tufayli oldingiz. Saat Tarih — Bumba Life mahsuloti.",
+  "passwordChanged": {
+   "subject": "Parolingiz oʻzgardi",
+   "body": "Saat Tarih hisobingiz paroli oʻzgardi va ochiq seanslaringizdan chiqildi. Bu oʻzgarishni siz qilmagan boʻlsangiz, darhol kirish ekranidagi «Parolni unutdim» orqali yangi parol oʻrnating va {iletisim} manziliga yozing."
+  },
+  "suspended": {
+   "subject": "Hisobingiz toʻxtatildi",
+   "body": "Saat Tarih hisobingiz toʻxtatildi. Sabab: {sebep}. Toʻxtatilgan vaqtda kira olmaysiz; maʼlumotlaringiz oʻchirilmaydi. Savollar uchun yoki oʻchirish yoxud maʼlumotlaringiz nusxasini soʻrash uchun {iletisim} manziliga yozing."
+  },
+  "reopened": {
+   "subject": "Hisobingiz qayta ochildi",
+   "body": "Saat Tarih hisobingizdagi toʻxtatish olib tashlandi. E-pochta manzilingiz va parolingiz bilan qayta kirishingiz mumkin."
+  },
+  "banned": {
+   "subject": "Hisobingiz butunlay yopildi",
+   "body": "Saat Tarih hisobingiz va barcha Bumba mahsulotlaridagi aʼzoligingiz butunlay yopildi. Sabab: {sebep}. Profilingiz va foydalanish maʼlumotlaringiz oʻchirildi, bu e-pochta manzili bilan Bumba mahsulotlariga qayta qoʻshilib boʻlmaydi. Savollar uchun {iletisim} manziliga yozing."
+  },
+  "linkedOpened": {
+   "subject": "Saat Tarih aʼzoligingiz ochildi",
+   "body": "Bumba aʼzoligingizning endi Saat Tarih da ham hisobi bor. Xuddi shu e-pochta manzili va parol bilan kirishingiz mumkin. Buni soʻramagan boʻlsangiz, {iletisim} manziliga yozing."
+  },
+  "linkedClosed": {
+   "subject": "Saat Tarih hisobingiz yopildi",
+   "body": "Saat Tarih hisobingiz va bu mahsulotdagi maʼlumotlaringiz oʻchirildi. Boshqa Bumba mahsulotlaridagi aʼzoligingiz davom etadi."
+  },
+  "suspendedUntil": "Toʻxtatish {tarih} da avtomatik tugaydi.",
+  "hello": "Assalomu alaykum, {ad},",
+  "helloNoName": "Assalomu alaykum,",
+  "celebrate": {
+   "birthday": {
+    "subject": "Tugʻilgan kuningiz bilan!",
+    "body": "{selam} Saat Tarih jamoasi sizni tugʻilgan kuningiz bilan tabriklaydi va oldinda koʻp sogʻlom, baxtli yillar tilaydi."
+   },
+   "anniversary": {
+    "subject": "Aʼzoligingizga {n} yil toʻldi",
+    "body": "{selam} Bugun Saat Tarih aʼzoligingizga {n} yil toʻldi. Biz bilan boʻlganingiz uchun rahmat."
+   },
+   "newyear": {
+    "subject": "Yangi yilingiz bilan!",
+    "body": "{selam} Yangi yilingiz bilan! Yangi yil sizga va yaqinlaringizga sogʻlik va tinchlik olib kelsin."
+   },
+   "holiday": {
+    "subject": "{gun} muborak",
+    "body": "{selam} {gun} muborak! Yaxshi koʻrgan insonlaringiz bilan goʻzal kun tilaymiz."
+   }
+  },
+  "footerCelebrate": "Bu tabrik xatini Saat Tarih aʼzoligingiz tufayli oldingiz; unda reklama yoʻq. Saat Tarih — Bumba Life mahsuloti.",
+  "unsubscribe": "Tabrik xatlarini oʻchirish",
+  "merged": {
+   "subject": "Hisoblaringiz birlashtirildi",
+   "body": "Bu e-pochta manzili bilan ochilgan {urunler} hisoblaringiz bitta hisobga birlashtirildi; Bumba aʼzolik raqamingiz {no}. Parolingiz oʻzgarmadi. Qaysi mahsulot paroli bilan davom etmoqchi ekaningizni tanlash uchun quyidagi havoladan foydalaning; havola 7 kun amal qiladi va tizimga kiritmaydi. Tanlovni kirgandan keyin hisob sahifangizda ham qilishingiz mumkin. Buni kutmagan boʻlsangiz, {iletisim} manziliga yozing.",
+   "button": "Parolimni tanlash"
+  },
+  "opened": {
+   "subject": "Saat Tarih hisobingiz ochildi",
+   "body": "E-pochta manzilingiz tasdiqlandi va Saat Tarih hisobingiz ochildi. Saytga va ilovaga e-pochta manzilingiz va parolingiz bilan kirishingiz mumkin. Buni siz qilmagan boʻlsangiz, {iletisim} manziliga yozing.",
+   "button": "Hisobimga oʻtish"
+  },
+  "openedNo": "Bumba aʼzolik raqamingiz: {no}.",
+  "deleteAsk": {
+   "subject": "Hisobingizni oʻchirish soʻrovi",
+   "body": "Saat Tarih hisobingizni oʻchirish soʻrovini oldik. Uni oʻchirish uchun quyidagi tugmani bosing va ochilgan sahifada tasdiqlang. Havola {tarih} gacha amal qiladi; shu vaqtgacha tasdiqlamasangiz, soʻrov bekor qilinadi va hisobingizda hech narsa oʻzgarmaydi.",
+   "button": "Oʻchirish sahifasini ochish"
+  },
+  "dataDeleteAsk": {
+   "subject": "Nishonlaringizni oʻchirish soʻrovi",
+   "body": "Saat Tarih hisobingizdagi nishonlarni oʻchirish soʻrovini oldik. Ularni oʻchirish uchun quyidagi tugmani bosing va ochilgan sahifada tasdiqlang. Havola {tarih} gacha amal qiladi; shu vaqtgacha tasdiqlamasangiz, soʻrov bekor qilinadi.",
+   "button": "Oʻchirish sahifasini ochish"
+  },
+  "dataDeleted": {
+   "subject": "Nishonlaringiz oʻchirildi",
+   "body": "Saat Tarih hisobingizdagi nishonlar oʻchirildi. Hisobingiz va boshqa maʼlumotlaringiz qoladi."
+  }
+ },
+ "kk": {
+  "verify": {
+   "subject": "Электрондық пошта мекенжайыңызды растаңыз",
+   "body": "Saat Tarih тіркелгіңізді жасауды аяқтау үшін төмендегі түймені түртіңіз. Сілтеме 24 сағат жарамды.",
+   "button": "Мекенжайымды растау"
+  },
+  "reset": {
+   "subject": "Құпиясөзіңізді қалпына келтіру",
+   "body": "Saat Tarih тіркелгіңіз үшін құпиясөзді қалпына келтіру сұралды. Жаңа құпиясөз таңдау үшін төмендегі түймені түртіңіз. Сілтеме 1 сағат жарамды.",
+   "button": "Жаңа құпиясөз таңдау"
+  },
+  "exists": {
+   "subject": "Бұл мекенжаймен сізде тіркелгі бар",
+   "body": "Біреу осы электрондық пошта мекенжайымен жаңа Saat Tarih тіркелгісін жасамақ болды, бірақ сізде онымен тіркелгі бар. Құпиясөзіңізді есіңізге түсіре алмасаңыз, кіру экранындағы «Құпиясөзді ұмыттым» тармағын пайдаланыңыз."
+  },
+  "changeOld": {
+   "subject": "Электрондық пошта мекенжайыңыз өзгеруде",
+   "body": "Saat Tarih тіркелгіңіздің электрондық пошта мекенжайын {email} мекенжайына өзгерту сұрауын алдық. Бұл сұрауды сіз жасаған болсаңыз, төмендегі түймемен растаңыз.",
+   "button": "Өзгерісті растау"
+  },
+  "deleted": {
+   "subject": "Тіркелгіңіз жойылды",
+   "body": "Saat Tarih тіркелгіңіз және оған байланысты ақпарат жойылды. Жоспарланған құттықтау хаты 7 күн ішінде келуі мүмкін. Қолданба мен сайтты тіркелгісіз пайдалана беруге болады."
+  },
+  "ignore": "Бұл сұрауды сіз жасамаған болсаңыз, бұл хатқа мән бермеуге болады; тіркелгіңізде ештеңе өзгермейді.",
+  "footer": "Бұл хатты Saat Tarih тіркелгіңіздегі әрекетке байланысты алдыңыз. Saat Tarih — Bumba Life өнімі.",
+  "passwordChanged": {
+   "subject": "Құпиясөзіңіз өзгерді",
+   "body": "Saat Tarih тіркелгіңіздің құпиясөзі өзгерді және ашық сеанстарыңыздан шығарылды. Бұл өзгерісті сіз жасамаған болсаңыз, дереу кіру экранындағы «Құпиясөзді ұмыттым» арқылы жаңа құпиясөз орнатып, {iletisim} мекенжайына жазыңыз."
+  },
+  "suspended": {
+   "subject": "Тіркелгіңіз тоқтатылды",
+   "body": "Saat Tarih тіркелгіңіз тоқтатылды. Себебі: {sebep}. Тоқтатылған кезде кіре алмайсыз; ақпаратыңыз жойылмайды. Сұрақтар бойынша не жоюды не деректеріңіздің көшірмесін сұрау үшін {iletisim} мекенжайына жазыңыз."
+  },
+  "reopened": {
+   "subject": "Тіркелгіңіз қайта ашылды",
+   "body": "Saat Tarih тіркелгіңіздегі тоқтату алынды. Электрондық пошта мекенжайыңыз бен құпиясөзіңізбен қайта кіре аласыз."
+  },
+  "banned": {
+   "subject": "Тіркелгіңіз біржола жабылды",
+   "body": "Saat Tarih тіркелгіңіз және барлық Bumba өнімдеріндегі мүшелігіңіз біржола жабылды. Себебі: {sebep}. Профиліңіз бен пайдалану деректеріңіз жойылды, бұл электрондық пошта мекенжайымен Bumba өнімдеріне қайта қосылу мүмкін емес. Сұрақтар бойынша {iletisim} мекенжайына жазыңыз."
+  },
+  "linkedOpened": {
+   "subject": "Saat Tarih мүшелігіңіз ашылды",
+   "body": "Bumba мүшелігіңіздің енді Saat Tarih-та да тіркелгісі бар. Дәл сол электрондық пошта мекенжайы мен құпиясөзбен кіре аласыз. Мұны сұрамаған болсаңыз, {iletisim} мекенжайына жазыңыз."
+  },
+  "linkedClosed": {
+   "subject": "Saat Tarih тіркелгіңіз жабылды",
+   "body": "Saat Tarih тіркелгіңіз және осы өнімдегі ақпаратыңыз жойылды. Басқа Bumba өнімдеріндегі мүшелігіңіз жалғасады."
+  },
+  "suspendedUntil": "Тоқтату {tarih} күні автоматты түрде аяқталады.",
+  "hello": "Сәлеметсіз бе, {ad},",
+  "helloNoName": "Сәлеметсіз бе,",
+  "celebrate": {
+   "birthday": {
+    "subject": "Туған күніңізбен!",
+    "body": "{selam} Saat Tarih ұжымы сізді туған күніңізбен құттықтап, алдағы талай дені сау, бақытты жылдар тілейді."
+   },
+   "anniversary": {
+    "subject": "Мүшелігіңізге {n} жыл толды",
+    "body": "{selam} Бүгін Saat Tarih мүшелігіңізге {n} жыл толды. Бізбен бірге болғаныңыз үшін рақмет."
+   },
+   "newyear": {
+    "subject": "Жаңа жылыңызбен!",
+    "body": "{selam} Жаңа жылыңызбен! Жаңа жыл сізге және жақындарыңызға денсаулық пен тыныштық әкелсін."
+   },
+   "holiday": {
+    "subject": "{gun} құтты болсын",
+    "body": "{selam} {gun} құтты болсын! Жақсы көретін адамдарыңызбен әдемі күн тілейміз."
+   }
+  },
+  "footerCelebrate": "Бұл құттықтау хатын Saat Tarih мүшелігіңізге байланысты алдыңыз; онда жарнама жоқ. Saat Tarih — Bumba Life өнімі.",
+  "unsubscribe": "Құттықтау хаттарын өшіру",
+  "merged": {
+   "subject": "Тіркелгілеріңіз біріктірілді",
+   "body": "Осы электрондық пошта мекенжайымен ашылған {urunler} тіркелгілеріңіз бір тіркелгіге біріктірілді; Bumba мүшелік нөміріңіз {no}. Құпиясөзіңіз өзгерген жоқ. Қай өнімнің құпиясөзімен жалғастырғыңыз келетінін таңдау үшін төмендегі сілтемені пайдаланыңыз; сілтеме 7 күн жарамды және жүйеге кіргізбейді. Таңдауды кіргеннен кейін тіркелгі бетіңізде де жасай аласыз. Мұны күтпеген болсаңыз, {iletisim} мекенжайына жазыңыз.",
+   "button": "Құпиясөзімді таңдау"
+  },
+  "opened": {
+   "subject": "Saat Tarih тіркелгіңіз ашылды",
+   "body": "Электрондық пошта мекенжайыңыз расталды және Saat Tarih тіркелгіңіз ашылды. Сайтқа және қолданбаға электрондық пошта мекенжайыңыз бен құпиясөзіңізбен кіре аласыз. Мұны сіз жасамаған болсаңыз, {iletisim} мекенжайына жазыңыз.",
+   "button": "Тіркелгіме өту"
+  },
+  "openedNo": "Bumba мүшелік нөміріңіз: {no}.",
+  "deleteAsk": {
+   "subject": "Тіркелгіңізді жою сұрауы",
+   "body": "Saat Tarih тіркелгіңізді жою сұрауын алдық. Оны жою үшін төмендегі түймені түртіп, ашылған бетте растаңыз. Сілтеме {tarih} дейін жарамды; оған дейін растамасаңыз, сұрау жойылады және тіркелгіңізде ештеңе өзгермейді.",
+   "button": "Жою бетін ашу"
+  },
+  "dataDeleteAsk": {
+   "subject": "Төсбелгілеріңізді жою сұрауы",
+   "body": "Saat Tarih тіркелгіңіздегі төсбелгілерді жою сұрауын алдық. Оларды жою үшін төмендегі түймені түртіп, ашылған бетте растаңыз. Сілтеме {tarih} дейін жарамды; оған дейін растамасаңыз, сұрау жойылады.",
+   "button": "Жою бетін ашу"
+  },
+  "dataDeleted": {
+   "subject": "Төсбелгілеріңіз жойылды",
+   "body": "Saat Tarih тіркелгіңіздегі төсбелгілер жойылды. Тіркелгіңіз бен басқа ақпаратыңыз қалады."
+  }
  }
 }

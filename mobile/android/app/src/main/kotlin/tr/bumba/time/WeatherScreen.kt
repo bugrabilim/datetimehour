@@ -1,5 +1,6 @@
 package tr.bumba.time
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -7,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,9 +36,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.draw.clip
@@ -58,12 +64,17 @@ import java.time.Instant
  */
 @Composable
 fun WeatherScreen() {
+    // Bildirim alanında hava varsayılan açık (27 Aralık 2026, patronun isteği): sayfaya ilk girişte açılır, bildirim izni
+    // yoksa aynı anda sorulur; kapatmak Ayarlar › Saat görünümü'nden ya da Hızlı Ayarlar'dan
+    PageGate("weather", listOf("notify"))
+    val liveCtx = LocalContext.current
+    LaunchedEffect(Unit) { if (!PageGate.disabled) LiveNotifications.enableByDefault(liveCtx) }
     // Ay takvimi alt sayfası (Ay kartına dokununca; Mevsimler'deki gibi)
     var moonPage by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     if (moonPage) {
         androidx.activity.compose.BackHandler { moonPage = false }
         Column(Modifier.fillMaxSize()) {
-            SubBar(L("moon.calendarLink"), onBack = { moonPage = false })
+            SubBar(L("moon.calendarLink"), onBack = { moonPage = false }, showTitle = false)
             MoonScreen()
         }
         return
@@ -79,34 +90,52 @@ fun WeatherScreen() {
         val w = WeatherCache.weather(place.lat, place.lon, force = attempt > 0)
         if (w != null) data = w else failed = data == null
     }
+    // Kartlar aşağıda (27 Aralık 2026, patronun isteği): kaydırmadan 10 günlük tahminin ilk üç günü ekranın altında
+    // görünecek kadar boşluk; yukarısı hava sahnesine kalır. Üçüncü günün alt kenarı ölçülür, boşluk ona göre ayarlanır.
+    val scroll = rememberScrollState()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    var viewBottom by remember { mutableStateOf(0f) }
+    var gap by remember { mutableStateOf(0f) }
+    val anchor = remember { DailyAnchor() }
+    anchor.report = { bottom ->
+        val margin = with(density) { 6.dp.toPx() }
+        // Yerleşmemiş satır 0 bildirir; boşluk ekran yüksekliğini geçmez
+        val want = (viewBottom - (bottom + scroll.value - gap) - margin).coerceIn(0f, viewBottom * 0.6f)
+        if (viewBottom > 0f && bottom > 0f && kotlin.math.abs(want - gap) > 1f) gap = want
+    }
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        Modifier.fillMaxSize().onGloballyPositioned { viewBottom = it.boundsInRoot().bottom }
+            .verticalScroll(scroll).padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        PlacePicker()
+        // Başlık yok; konum sağ üstte, köşeden içeride (27 Aralık 2026, patronun isteği: bazı telefonlarda en köşeye
+        // dokunulamıyor). iOS'ta da aynı yerde.
         val d = data
+        Row(Modifier.fillMaxWidth().padding(start = 40.dp, end = 6.dp, top = 4.dp), horizontalArrangement = Arrangement.End) {
+            PlacePicker(Modifier.heightIn(min = 48.dp))
+        }
         when {
             d != null -> {
                 Current(d)
-                val ctx = LocalContext.current
+                Spacer(Modifier.height(with(density) { gap.toDp() }))
                 var editing by remember { mutableStateOf(false) }
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    // Paylaşım kartı (2. analiz #105)
-                    TextButton(onClick = { Share.image(ctx, ShareCards.weather(place, d), "hava.png", L("share.card")) }) {
-                        DuoIcon("share", 18.dp, Theme.c.accent); Spacer(Modifier.width(6.dp)); Text(L("share.card"), color = Theme.c.accent)
-                    }
-                    TextButton(onClick = { editing = true }) { Text(L("weather.cards"), color = Theme.c.accent) }
-                }
+                remember { WeatherCards.migrate() }
+                var onSet by remember { mutableStateOf(WeatherCards.on()) }
                 // Kartlar kişinin sırasıyla (16 Kasım 2026, sahibin isteği): saatlik ve 10 günlük tahmin varsayılan olarak en
                 // üstte; bir kartı basılı tutup sürükleyerek ya da "Kartları sırala"dan yeri değişir
                 var orderRaw by remember { mutableStateOf(Prefs.store.getString(WeatherCards.KEY, "") ?: "") }
-                ReorderColumn(WeatherCards.order(orderRaw), onOrder = {
-                    orderRaw = it.joinToString(","); Prefs.store.edit().putString(WeatherCards.KEY, orderRaw).apply()
-                }) { id -> WeatherCardContent(id, d, place) { moonPage = true } }
-                if (editing) WeatherCardsDialog(WeatherCards.order(orderRaw), onOrder = {
-                    orderRaw = it.joinToString(","); Prefs.store.edit().putString(WeatherCards.KEY, orderRaw).apply()
+                val shown = WeatherCards.order(orderRaw).filter { it in onSet }
+                ReorderColumn(shown, onOrder = { v ->
+                    val rest = WeatherCards.order(orderRaw).filter { it !in onSet }
+                    orderRaw = (v + rest).joinToString(","); Prefs.store.edit().putString(WeatherCards.KEY, orderRaw).apply()
+                }) { id -> CompositionLocalProvider(LocalDailyAnchor provides anchor) { WeatherCardContent(id, d, place) { moonPage = true } } }
+                if (editing) WeatherCardsDialog(WeatherCards.order(orderRaw), onSet, onOrder = { list, on ->
+                    orderRaw = list.joinToString(","); Prefs.store.edit().putString(WeatherCards.KEY, orderRaw).apply()
+                    onSet = on; WeatherCards.saveOn(on)
                 }, onDismiss = { editing = false })
+                // En altta yalnız "Kartları sırala" düğmesi (27 Aralık 2026, patronun isteği; "Daha fazla" bölümü kalktı)
+                RoundButton(L("common.more"), false, "sliders", Modifier.fillMaxWidth()) { editing = true }
             }
             failed -> {
                 Text(L("weather.error"), color = Theme.c.muted, textAlign = TextAlign.Center)
@@ -125,78 +154,89 @@ fun WeatherScreen() {
  *  Kayıtta olmayan yeni kart sona eklenir. */
 object WeatherCards {
     const val KEY = "weather.order"
-    val ALL = listOf("hourly", "daily", "now", "chart", "activities", "details", "air", "sun", "moon", "meteogram", "models", "report", "live")
+    /** 25 Aralık 2026 sadeleştirmesi: saatlik şerit ve grafik tek kart, meteogram, model karşılaştırması ve "Dışarıda ne
+     *  yapılır?" kalktı; varsayılan olarak 5 kart açık ([DEFAULT_ON]), öbürleri "Kartlar"dan açılır (`weather.on`). */
+    // 27 Aralık 2026 (patronun isteği): "Şimdi" kartı ve hava etkinliğinin anahtarı (artık Ayarlar › Saat görünümü'nde)
+    // kalktı; Ay varsayılan açık ve en altta, Güneş ve Ay sondan bir önce; Ayrıntılar ile Güneş ve Ay varsayılan kapalı
+    // Tek konulu kartlar (WeatherTiles: UV, rüzgâr, nem, hissedilen, 24 saatlik yağış, basınç, görüş) varsayılan kapalı
+    val ALL = listOf("hourly", "daily", "air", "details") + WeatherTiles.IDS + listOf("report", "sun", "moon")
+    val DEFAULT_ON = listOf("hourly", "daily", "air", "humid", "moon")
+    const val ON_KEY = "weather.on"
+    fun on(): Set<String> = Prefs.store.getString(ON_KEY, null)?.split(",")?.filter { it in ALL }?.toSet() ?: DEFAULT_ON.toSet()
+    fun saveOn(v: Set<String>) { Prefs.store.edit().putString(ON_KEY, ALL.filter { it in v }.joinToString(",")).apply() }
+
+    /** Bir kezlik (27 Aralık 2026, patronun isteği: saatlik kart 10 günlüğün üstünde olsun): eski kayıtta saatlik kart
+     *  kapalıysa ya da aşağıdaysa açılır ve günlük tahminin hemen üstüne alınır */
+    fun migrate() {
+        val s = Prefs.store
+        if (s.getBoolean("weather.order.v2", false)) return
+        val e = s.edit().putBoolean("weather.order.v2", true)
+        s.getString(KEY, null)?.takeIf { it.isNotEmpty() }?.let { raw ->
+            val o = order(raw).filter { it != "hourly" }.toMutableList()
+            o.add(o.indexOf("daily").coerceAtLeast(0), "hourly")
+            e.putString(KEY, o.joinToString(","))
+        }
+        s.getString(ON_KEY, null)?.let { raw -> e.putString(ON_KEY, ALL.filter { it in raw.split(",") || it == "hourly" }.joinToString(",")) }
+        e.apply()
+        // İkinci kez (27 Aralık 2026): Ay açılır; Güneş ve Ay ile Ay en alta alınır
+        if (s.getBoolean("weather.order.v3", false)) return
+        val e3 = s.edit().putBoolean("weather.order.v3", true)
+        s.getString(KEY, null)?.takeIf { it.isNotEmpty() }?.let { raw ->
+            e3.putString(KEY, (order(raw).filter { it != "sun" && it != "moon" } + listOf("sun", "moon")).joinToString(","))
+        }
+        s.getString(ON_KEY, null)?.let { raw ->
+            val on = raw.split(",").toSet() + "moon"
+            e3.putString(ON_KEY, ALL.filter { it in on }.joinToString(","))
+        }
+        e3.apply()
+        // Üçüncü kez (27 Aralık 2026, patronun isteği): nem kartı varsayılan açık; kayıtlı seçime bir kez eklenir
+        if (s.getBoolean("weather.order.v4", false)) return
+        val e4 = s.edit().putBoolean("weather.order.v4", true)
+        s.getString(ON_KEY, null)?.let { raw -> e4.putString(ON_KEY, ALL.filter { it in raw.split(",").toSet() + "humid" }.joinToString(",")) }
+        e4.apply()
+    }
 
     fun order(raw: String): List<String> {
         val out = raw.split(",").filter { it in ALL }.distinct().toMutableList()
-        ALL.forEach { if (it !in out) out += it }
+        // Kayıtta olmayan yeni kart Güneş ve Ay'ın üstüne girer (Ay en altta kalsın)
+        ALL.forEach { if (it !in out) { val i = out.indexOf("sun"); if (i >= 0 && it != "sun" && it != "moon") out.add(i, it) else out += it } }
         return out
     }
 
     fun title(id: String): String = when (id) {
-        "hourly" -> L("weather.hourlyHeading")
+        "hourly" -> L("wxc.hourly")
         "daily" -> L("weather.dailyHeading10")
-        "now" -> L("weather.now")
-        "chart" -> L("weather.card.chart")
-        "activities" -> L("act.title")
         "details" -> L("weather.details")
+        in WeatherTiles.IDS -> WeatherTiles.title(id)
         "air" -> L("aqi.title")
         "sun" -> L("weather.card.sun")
         "moon" -> L("nature.moonHeading")
-        "meteogram" -> L("meteo.title")
-        "models" -> L("models.title")
-        "report" -> L("wxr.title")
-        else -> L("live.weather.toggleAndroid")
+        else -> L("wxr.title")
     }
 }
 
 @Composable
 private fun WeatherCardContent(id: String, d: WeatherData, place: AppPlace, openMoon: () -> Unit) {
     when (id) {
-        "hourly" -> Hourly(d)
+        // Saatlik eğri, çipler ve ayrıntı tek kartta (şerit ve grafik aynı bilgiyi iki kez gösteriyordu)
+        "hourly" -> HourlyChart(d)
         "daily" -> Daily(d)
-        "now" -> NowCard(d)
-        "chart" -> HourlyChart(d)
-        // Dışarıdaki işlere uygunluk (2. analiz #113)
-        "activities" -> ActivitiesCard(d)
         "details" -> Details(d)
+        in WeatherTiles.IDS -> WeatherTile(id, d)
         // Hava kalitesi ve polen (2. analiz #111)
         "air" -> AirCard(place)
         // Güneş yayı ve Ay (2. analiz #109)
         "sun" -> SunMoonArc(Instant.now(), place)
         "moon" -> WeatherMoonCard(place, openMoon)
-        // Meteogram ve model karşılaştırma (2. analiz #114)
-        "meteogram" -> MeteogramCard(d)
-        "models" -> ModelsCard(place)
         // Anonim hava bildirimi (üyelik aşama 2d; girişliyken, sunucuda açıksa)
         "report" -> WeatherReportCard(place.lat, place.lon)
-        "live" -> LiveWeatherCard()
-    }
-}
-
-/** Bildirim alanında ve kilit ekranında hava (4 Kasım 2026; iOS'taki Dynamic Island karşılığı, kolay aç/kapa) */
-@Composable
-private fun LiveWeatherCard() {
-    val ctx = LocalContext.current
-    var liveWeather by remember { mutableStateOf(Prefs.store.getBoolean(LiveNotifications.WEATHER_KEY, false)) }
-    AppCard {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(L("live.weather.toggleAndroid"), color = Theme.c.text, fontSize = 15.sp)
-                Text(L("live.weather.noteAndroid"), color = Theme.c.muted, fontSize = 12.sp)
-            }
-            SoftSwitch(liveWeather, {
-                liveWeather = it
-                LiveNotifications.setWeather(ctx, it)
-            })
-        }
     }
 }
 
 /** Kartları basılı tutup sürükleyerek sıralayan sütun. Sürüklenen kartın görünür ortası başka bir kartın üstüne gelince
  *  sıra değişir; kart parmağın altında kalsın diye kaydırma, kartın yeni yerine göre hesaplanır. */
 @Composable
-fun ReorderColumn(items: List<String>, onOrder: (List<String>) -> Unit, content: @Composable (String) -> Unit) {
+fun ReorderColumn(items: List<String>, onOrder: (List<String>) -> Unit, spacing: androidx.compose.ui.unit.Dp = 16.dp, content: @Composable (String) -> Unit) {
     var list by remember(items) { mutableStateOf(items) }
     val tops = remember { androidx.compose.runtime.mutableStateMapOf<String, Float>() }
     val heights = remember { androidx.compose.runtime.mutableStateMapOf<String, Int>() }
@@ -204,7 +244,7 @@ fun ReorderColumn(items: List<String>, onOrder: (List<String>) -> Unit, content:
     var startTop by remember { mutableStateOf(0f) }
     var moved by remember { mutableStateOf(0f) }
     val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing)) {
         list.forEach { id ->
             androidx.compose.runtime.key(id) {
                 val isDragged = dragging == id
@@ -248,28 +288,85 @@ fun ReorderColumn(items: List<String>, onOrder: (List<String>) -> Unit, content:
     }
 }
 
-/** "Kartları sırala": yukarı/aşağı düğmeleriyle sıralama (ekran okuyucu ve sürüklemeyi sevmeyenler için) */
+/** "Daha fazla" penceresi (27 Aralık 2026, patronun isteği): kart satırın sağındaki tutamaçtan tutulup sürüklenerek
+ *  sıralanır (yukarı/aşağı okları kalktı); "Varsayılana dön" ve "Tamam" kaydırılan listenin dışında, hep görünür. */
 @Composable
-private fun WeatherCardsDialog(order: List<String>, onOrder: (List<String>) -> Unit, onDismiss: () -> Unit) {
+private fun WeatherCardsDialog(order: List<String>, on: Set<String>, onOrder: (List<String>, Set<String>) -> Unit, onDismiss: () -> Unit) {
     var list by remember { mutableStateOf(order) }
-    androidx.compose.material3.AlertDialog(
-        onDismissRequest = { onOrder(list); onDismiss() },
-        title = { Text(L("weather.cards")) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(L("weather.cardsHint"), color = Theme.c.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp))
-                list.forEachIndexed { i, id ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(WeatherCards.title(id), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-                        TextButton(onClick = { list = list.toMutableList().apply { add(i - 1, removeAt(i)) } }, enabled = i > 0) { Text("↑") }
-                        TextButton(onClick = { list = list.toMutableList().apply { add(i + 1, removeAt(i)) } }, enabled = i < list.size - 1) { Text("↓") }
+    var sel by remember { mutableStateOf(on) }
+    var dragging by remember { mutableStateOf<String?>(null) }
+    var moved by remember { mutableStateOf(0f) }
+    val rowH = 52.dp
+    val rowPx = with(androidx.compose.ui.platform.LocalDensity.current) { rowH.toPx() }
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val close = { onOrder(list, sel); onDismiss() }
+    androidx.compose.ui.window.Dialog(onDismissRequest = close) {
+        androidx.compose.material3.Surface(shape = RoundedCornerShape(28.dp), color = Theme.c.surface) {
+            Column(Modifier.padding(top = 24.dp, bottom = 12.dp)) {
+                Text(L("common.more"), Modifier.padding(horizontal = 24.dp), color = Theme.c.text, fontSize = 22.sp)
+                Text(L("weather.cardsHint"), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), color = Theme.c.muted, fontSize = 13.sp)
+                Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState(), enabled = dragging == null)) {
+                    list.forEach { id ->
+                        androidx.compose.runtime.key(id) {
+                            val isDragged = dragging == id
+                            Row(
+                                Modifier.fillMaxWidth().height(rowH)
+                                    .zIndex(if (isDragged) 1f else 0f)
+                                    .graphicsLayer { if (isDragged) { translationY = moved; shadowElevation = 8f } }
+                                    .background(if (isDragged) Theme.c.surface2 else Theme.c.surface)
+                                    .padding(start = 12.dp, end = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                androidx.compose.material3.Checkbox(id in sel, { c -> sel = if (c) sel + id else sel - id })
+                                Text(WeatherCards.title(id), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
+                                androidx.compose.material3.Icon(
+                                    androidx.compose.material.icons.Icons.Filled.DragHandle, null,
+                                    Modifier.size(48.dp).padding(12.dp).pointerInput(id) {
+                                        detectDragGestures(
+                                            onDragStart = {
+                                                dragging = id; moved = 0f
+                                                haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                            },
+                                            onDrag = { change, amount ->
+                                                change.consume()
+                                                moved += amount.y
+                                                val i = list.indexOf(id)
+                                                val step = (moved / rowPx).toInt()
+                                                val j = (i + step).coerceIn(0, list.size - 1)
+                                                if (j != i) {
+                                                    list = list.toMutableList().apply { add(j, removeAt(i)) }
+                                                    moved -= (j - i) * rowPx
+                                                }
+                                            },
+                                            onDragEnd = { dragging = null; moved = 0f },
+                                            onDragCancel = { dragging = null; moved = 0f },
+                                        )
+                                    },
+                                    tint = Theme.c.muted,
+                                )
+                            }
+                        }
                     }
                 }
-                TextButton(onClick = { list = WeatherCards.ALL }) { Text(L("world.reset"), color = Theme.c.accent) }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    TextButton(onClick = { list = WeatherCards.order(""); sel = WeatherCards.DEFAULT_ON.toSet() }) { Text(L("world.reset"), color = Theme.c.accent) }
+                    Spacer(Modifier.weight(1f))
+                    TextButton(close) { Text(L("common.done"), color = Theme.c.accent) }
+                }
             }
-        },
-        confirmButton = { TextButton({ onOrder(list); onDismiss() }) { Text(L("common.done"), color = Theme.c.accent) } },
-    )
+        }
+    }
+}
+
+/** "Daha fazla" bölümündeki satır: iki tonlu simge, ad, ok */
+@Composable
+fun MoreRow(icon: String, title: String, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        DuoChip(icon, Theme.c.accent, box = 32.dp, glyph = 19.dp)
+        Spacer(Modifier.width(12.dp))
+        Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
+        androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Theme.c.muted)
+    }
 }
 
 /** Open-Meteo atfı (CC BY 4.0; sitedeki metin), dokununca open-meteo.com */
@@ -294,42 +391,14 @@ private fun WeatherHero(scene: WeatherScene?, content: @Composable androidx.comp
 @Composable
 private fun Current(d: WeatherData) {
     val c = d.current
-    WeatherHero(if (Prefs.store.getBoolean(WeatherScene.TAB_KEY, true)) WeatherScene.of(c) else null) {
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            // Simge ve sıcaklık yan yana (16 Kasım 2026): tahminler ilk ekrana sığsın
-            Ltr {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    WeatherIcon(d.condition, c.isDay, 52.dp)
-                    Text(Units.temp(c.temp), color = Theme.c.text, fontSize = 56.sp, fontFamily = AppFonts.numerals, fontWeight = FontWeight.Medium)
-                }
-            }
-            Text(d.condition.label, color = Theme.c.text, fontSize = 20.sp)
-            d.today?.let { Ltr { Text("↑ ${Units.temp(it.max)}   ↓ ${Units.temp(it.min)}", color = Theme.c.muted) } }
-            // Sözlü günlük özet (2. analiz #108)
-            val sum = WeatherSpeech.summary(d)
-            if (sum.isNotEmpty()) Text(sum, color = Theme.c.text, fontSize = 15.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
-        }
-    }
-}
-
-/** Şu anki ölçümler; 16 Kasım 2026'ya kadar üst kartın içindeydi */
-@Composable
-private fun NowCard(d: WeatherData) {
-    val c = d.current
-    AppCard {
-        SectionTitle(L("weather.now"))
-        val W = tr.bumba.time.core.WeatherWords
-        Row(Modifier.fillMaxWidth()) {
-            Pill(L("weather.feelsLike"), Units.temp(c.feels), Modifier.weight(1f), W.feels(c.temp, c.feels)?.let { L(it) })
-            Pill(L("weather.humidity"), Fmt.percent(Math.round(c.humidity).toInt()), Modifier.weight(1f), L(W.humidity(c.humidity)))
-        }
-        Row(Modifier.fillMaxWidth()) {
-            Pill(L("weather.wind"), Units.wind(c.wind), Modifier.weight(1f), L(W.wind(c.wind)))
-            Pill(L("weather.uv"), "${Math.round(c.uv)}", Modifier.weight(1f), L(W.uv(c.uv)))
-        }
-        Row(Modifier.fillMaxWidth()) {
-            Pill(L("weather.rainChanceShort"), Fmt.percent(d.rainNow), Modifier.weight(1f))
-            Pill(L("weather.pressure"), Units.pressure(c.pressure), Modifier.weight(1f))
+    // Apple Hava'daki düzen (27 Aralık 2026, patronun isteği): konum adı, büyük ince sıcaklık, hissedilen, en düşük ve en
+    // yüksek; durum adı yazılmaz (zeminden ve simgelerden belli). Konum adına dokununca konum değişir.
+    WeatherHero(WeatherScene.of(c)) {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Ltr { Text(Units.temp(c.temp), color = Theme.c.text, fontSize = 96.sp, fontWeight = FontWeight.Thin, lineHeight = 100.sp) }
+            // Yalnız hissedilen (27 Aralık 2026, patronun isteği: en düşük/en yüksek ve alttaki özet kalktı)
+            val line = L("weather.feelsLike") + ": " + Units.temp(c.feels)
+            Ltr { Text(line, color = Theme.c.text, fontSize = 19.sp, fontWeight = FontWeight.Medium, maxLines = 1, softWrap = false) }
         }
     }
 }
@@ -392,7 +461,7 @@ private fun WeatherMoonCard(place: AppPlace, onOpen: () -> Unit) {
     AppCard(Modifier.clickable(onClick = onOpen)) {
         SectionTitle(L("nature.moonHeading"))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(MOON_PHASE_EMOJI[moon.phaseIndex], fontSize = 40.sp)
+            MoonPhaseIcon(moon.phaseIndex, 40.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(L("nature.phases.${MOON_PHASE_KEYS[moon.phaseIndex]}"), color = Theme.c.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
@@ -400,8 +469,8 @@ private fun WeatherMoonCard(place: AppPlace, onOpen: () -> Unit) {
                 Text("↑ ${moonTime(rs.rise, place, "nature.moonNoRise")}   ↓ ${moonTime(rs.set, place, "nature.moonNoSet")}", color = Theme.c.text, fontSize = 13.sp)
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text("🌑 " + T("weather.moonDays", days(moon.nextNewMoon)), color = Theme.c.muted, fontSize = 13.sp)
-                Text("🌕 " + T("weather.moonDays", days(moon.nextFullMoon)), color = Theme.c.muted, fontSize = 13.sp)
+                Text(L("nature.phases.new") + ": " + T("weather.moonDays", days(moon.nextNewMoon)), color = Theme.c.muted, fontSize = 13.sp)
+                Text(L("nature.phases.full") + ": " + T("weather.moonDays", days(moon.nextFullMoon)), color = Theme.c.muted, fontSize = 13.sp)
             }
         }
     }
@@ -428,21 +497,32 @@ private fun Hourly(d: WeatherData) {
     }
 }
 
+/** 10 günlük tahminin üçüncü gününün alt kenarı (sayfa boşluğu bunu ekranın altına getirir) */
+class DailyAnchor { var report: ((Float) -> Unit)? = null }
+val LocalDailyAnchor = androidx.compose.runtime.staticCompositionLocalOf<DailyAnchor?> { null }
+
 @Composable
 private fun Daily(d: WeatherData) {
-    val days = d.daily.take(14)
+    val anchor = LocalDailyAnchor.current
+    val days = d.daily.take(10)  // iOS ile aynı: WeatherKit en çok 10 gün verir
     // Güne dokununca ayrıntı (2. analiz #107)
     var open by remember { mutableStateOf<WeatherData.Day?>(null) }
     open?.let { DayDetailDialog(d, it) { open = null } }
     val lo = days.minOfOrNull { it.min } ?: 0.0
     val hi = days.maxOfOrNull { it.max } ?: 1.0
     AppCard {
-        SectionTitle(L("weather.dailyHeading"))
+        SectionTitle(L("weather.dailyHeading10"))
         days.forEachIndexed { i, day ->
             Ltr {
-                Row(Modifier.fillMaxWidth().height(36.dp).clickable { open = day }, verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (i == 0) L("client.today") else Fmt.weekdayShort(day.date), Modifier.width(56.dp), color = Theme.c.text)
-                    Box(Modifier.width(32.dp)) { WeatherIcon(WeatherCode.of(day.code), size = 22.dp) }
+                Row(Modifier.fillMaxWidth().height(48.dp).clickable { open = day }
+                    .then(if (i == 2) Modifier.onGloballyPositioned { anchor?.report?.invoke(it.boundsInRoot().bottom) } else Modifier),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (i == 0) L("client.today") else Fmt.weekdayShort(day.date), Modifier.width(56.dp), color = Theme.c.text, fontSize = 17.sp)
+                    // Simgenin altında yağış ihtimali (%20 ve üstü; Apple Hava gibi)
+                    Column(Modifier.width(44.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        WeatherIcon(WeatherCode.of(day.code), size = 26.dp)
+                        if (day.rain >= 20) Text(Fmt.percent(day.rain), color = RAIN_TEXT, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    }
                     Text(Units.temp(day.min), Modifier.width(42.dp), color = Theme.c.muted, textAlign = TextAlign.Center)
                     BoxWithConstraints(Modifier.weight(1f).height(6.dp)) {
                         val w = maxWidth.value
@@ -461,6 +541,9 @@ private fun Daily(d: WeatherData) {
         }
     }
 }
+
+/** Yağış ihtimali yazısı (açık mavi; iki temada okunur) */
+val RAIN_TEXT = Color(0xFF3B9BEA)
 
 /** Sayılar ve saatler Arapçada da soldan sağa */
 @Composable

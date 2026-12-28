@@ -113,12 +113,12 @@ private fun flag(cc: String) = if (cc.length == 2) cc.uppercase().map { Characte
 
 /** Ülke kodları ve telefon kodları (server/data/countries.json'dan; gen-strings uygulamaya kopyalar) */
 private object Countries {
-    private var cache: List<Triple<String, String, String>>? = null
-    fun list(context: android.content.Context): List<Triple<String, String, String>> = cache ?: run {
+    private var cache: Pair<String, List<Triple<String, String, String>>>? = null
+    fun list(context: android.content.Context): List<Triple<String, String, String>> = cache?.takeIf { it.first == Strings.lang }?.second ?: run {
         val o = runCatching { JSONObject(context.assets.open("countries.json").bufferedReader().readText()).getJSONObject("ulkeler") }.getOrNull() ?: JSONObject()
         val loc = Strings.locale
         o.keys().asSequence().map { cc -> Triple(cc, o.optString(cc), Locale("", cc).getDisplayCountry(loc)) }
-            .sortedWith(compareBy(java.text.Collator.getInstance(loc)) { it.third }).toList().also { cache = it }
+            .sortedWith(compareBy(java.text.Collator.getInstance(loc)) { it.third }).toList().also { cache = Strings.lang to it }
     }
 }
 

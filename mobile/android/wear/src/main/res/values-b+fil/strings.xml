@@ -82,6 +82,8 @@
     <string name="prayer_method_kemenagNote">Para sa mabababang lugar ang paraang Kemenag: sa kabundukan (higit sa mga 600 m), iba nang 4–5 minuto ang inilalathalang pagsikat ng araw at maghrib ng Kemenag. Ang imsak ay 10 minuto bago ang fajr bilang pag-iingat.</string>
     <string name="prayer_method_rowImsak">Imsak</string>
     <string name="prayer_method_rowDuha">Duha</string>
+    <string name="prayer_method_highLatLabel">Panuntunan sa mataas na latitude</string>
+    <string name="prayer_method_highLatNote">Sa tag-araw, kapag maikli ang gabi, maaaring napakaaga ng Fajr at napakagabi ng Isha. Pinananatili ng napiling panuntunan ang Fajr at Isha sa bahaging ito ng gabi mula sa pagsikat at paglubog ng araw. Tanungin ang lokal na masjid o organisasyon kung aling panuntunan ang sinusunod nila.</string>
     <string name="prayer_method_names_diyanet">Diyanet (Türkiye)</string>
     <string name="prayer_method_names_mwl">Muslim World League</string>
     <string name="prayer_method_names_isna">Islamic Society of North America (ISNA)</string>
@@ -127,7 +129,7 @@
     <string name="wear_noLocation">Walang lokasyon; ipinapakita ang Istanbul.</string>
     <string name="wear_phonePlace">Lugar mula sa iPhone</string>
     <string name="wear_today">Ngayon</string>
-    <string name="prayer_method_app">Paraan ng pagkuwenta</string>
+    <string name="prayer_method_app">Pagkuwenta ng oras ng dasal</string>
     <string name="prayer_method_appNote">Sa Türkiye, ang opisyal na oras ay sa Diyanet. Binabago ng pinili mo ang oras, abiso, alarma at buwanang talaan; nananatili sa paraan ng Diyanet ang mga widget sa home screen at ang relo.</string>
     <string name="prayer_arc_title">Araw at Buwan</string>
     <string name="prayer_arc_day">%1$s bago lumubog ang araw</string>
@@ -181,5 +183,18 @@
     <string name="watch_countdown_name">Countdown</string>
     <string name="watch_countdown_desc">Ang pinakamalapit mong countdown mula sa telepono.</string>
     <string name="watch_countdown_none">Walang countdown</string>
+    <string name="prayer_adjust_title">Pag-aayos ng minuto</string>
+    <string name="prayer_adjust_note">Kung ilang minuto ang pagkakaiba ng iskedyul ng inyong moske, iusog dito ang mga oras. Gagamitin din ito ng mga notification, alarm, widget at iskedyul ng Ramadan.</string>
+    <string name="prayer_adjust_reset">I-reset</string>
+    <string name="prayer_adjust_min">%1$s min</string>
+    <string name="prayer_asrShafi">Asr (Shafi\'i)</string>
+    <string name="prayer_asrHanafiAlt">Asr (Hanafi)</string>
+    <string name="prayer_highLat_title">Panuntunan sa mataas na latitude</string>
+    <string name="prayer_highLat_auto">Awtomatiko (ikapitong bahagi ng gabi kapag kailangan lang)</string>
+    <string name="prayer_highLat_seventh">Ikapitong bahagi ng gabi</string>
+    <string name="prayer_highLat_midnight">Kalahati ng gabi</string>
+    <string name="prayer_highLat_angle">Bahagi ayon sa anggulo</string>
+    <string name="prayer_highLat_note">Sa tag-araw, kapag maikli ang gabi, maaaring napakaaga ng Fajr at napakagabi ng Isha. Pinananatili ng napiling panuntunan ang Fajr at Isha sa bahaging ito ng gabi mula sa pagsikat at paglubog ng araw. Tanungin ang lokal na masjid o organisasyon kung aling panuntunan ang sinusunod nila.</string>
+    <string name="prayer_tawafAlt">Mga taong nagtatawaf sa paligid ng Kaaba</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

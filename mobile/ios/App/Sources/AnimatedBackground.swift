@@ -59,7 +59,6 @@ struct WeatherScene: Equatable {
     static let windyKmh = 30.0
     /// Saat ekranının zemini hava (varsayılan kapalı) ve hava sekmesinin üst kartı (varsayılan açık)
     static let clockKey = "clock.weatherBg"
-    static let tabKey = "weather.anim"
 
     init(kind: SkyWeather, precip: Double = 0, wind: Double = 0, cloud: Double = -1) {
         var k = kind

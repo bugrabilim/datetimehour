@@ -7,6 +7,7 @@ Vakit bildirimlerinde "Ezan" ses seçeneği, vaktinde bir ezanın ilk cümlesini
 |---|---|---|---|
 | `azeez` (varsayılan) | `ezan.caf`, `res/raw/ezan.ogg` | Aaqib Azeez, 5 sn | CC BY-SA 4.0 |
 | `medina` | `ezan-medina.caf`, `res/raw/ezan_medina.ogg` | Medine, Mescid-i Nebevî (kaydedenin beyanı), 17,7 sn | CC BY 3.0 |
+| `full` | `ezan-full.caf` (29,5 sn, bildirim), `ezan-full-long.caf` (uygulama içi), `res/raw/ezan_tam.ogg` | Aaqib Azeez, tam ezan, 85,2 sn | CC BY-SA 4.0 |
 
 Android'de ezan, ses başına ayrı bildirim kanalının sesidir (`prayer-adhan-<kimlik>`): sistem kaydı sonuna kadar çalar,
 sessiz modda ve Rahatsız Etmeyin'de çalmaz. Yeni kayıt eklemek: dosyaları üret, iOS `AdhanVoice`, Android
@@ -34,6 +35,20 @@ ffmpeg -ss 0.30 -t 5.0 -i adhan.mp3 -ac 1 \
   -af "afade=t=in:st=0:d=0.05,afade=t=out:st=4.55:d=0.45,loudnorm=I=-16:TP=-1.5:LRA=11" -ar 44100 clip.wav
 ffmpeg -i clip.wav -c:a pcm_s16le -f caf mobile/ios/App/Resources/ezan.caf          # iOS (bildirim sesi en çok 30 sn)
 ffmpeg -i clip.wav -c:a libvorbis -q:a 5 mobile/android/app/src/main/res/raw/ezan.ogg # Android
+```
+
+## Tam ezan (`full`, 27 Aralık 2026, namaz rakip analizi B2)
+
+Aynı Aaqib Azeez dosyası (SHA-256 yukarıda), baştan 85,2. saniyeye kadar; sonda 1,5 sn yumuşatma, `loudnorm` (−16 LUFS).
+Android'de tamamı çalar. iPhone'da bildirim sesi en çok 30 sn olduğu için bildirim dosyası ilk 29,5 sn (sonda 2 sn
+yumuşatma); uygulama açıkken `ezan-full-long.caf` (22.050 Hz IMA4) tamamını çalar (`AdhanVoice.inAppResource`).
+
+```sh
+ffmpeg -t 85.2 -i adhan.mp3 -ac 1 -af "afade=t=out:st=83.7:d=1.5,loudnorm=I=-16:TP=-1.5:LRA=11" -ar 44100 full.wav
+ffmpeg -t 29.5 -i full.wav -af "afade=t=out:st=27.5:d=2" short.wav
+ffmpeg -i full.wav -c:a libvorbis -q:a 3 mobile/android/app/src/main/res/raw/ezan_tam.ogg
+ffmpeg -i short.wav -c:a adpcm_ima_qt -f caf mobile/ios/App/Resources/ezan-full.caf
+ffmpeg -i full.wav -ar 22050 -c:a adpcm_ima_qt -f caf mobile/ios/App/Resources/ezan-full-long.caf
 ```
 
 ## Medine (`medina`)

@@ -43,8 +43,6 @@ enum class NotifyFeature(val id: String, val tab: Tab) {
     HABITS("habits", Tab.TOOLS),
     /** Cuma hatırlatması (2. analiz #58): Cuma öğleden 45 dk önce */
     FRIDAY("friday", Tab.PRAYER),
-    /** Günün sözü (2. analiz #16): her sabah 08.00'de takvim yaprağındaki söz */
-    DAILY("daily", Tab.CALENDAR),
     /** Gökyüzü olayları (2. analiz #154): meteor yağmuru zirveleri, kavuşumlar, karşı konumlar; o gecenin akşamı 20.00 */
     SKY("sky", Tab.SEASONS),
     /** Fotoğraf ışığı (9 Kasım 2026): seçilen altın/mavi saatten önce; yalnız Fotoğraf ışığı bir kez açıldıysa (`photo.used`) */
@@ -52,11 +50,15 @@ enum class NotifyFeature(val id: String, val tab: Tab) {
     /** Rashdul Qiblat (10 Kasım 2026): Güneş Kâbe'nin üstüne gelmeden 30 dk önce, yılda iki kez; yalnız Vakitler açıkken */
     QIBLA("qibla", Tab.PRAYER),
     /** Sünnet oruçlar (10 Kasım 2026; varsayılan kapalı): oruçtan önceki akşam 20.00; yalnız Vakitler açıkken */
-    FASTING("fasting", Tab.PRAYER);
+    FASTING("fasting", Tab.PRAYER),
+    /** Kamet hatırlatması (27 Aralık 2026, namaz rakip analizi A): vakitten seçilen dakika sonra; varsayılan kapalı */
+    KAMET("kamet", Tab.PRAYER),
+    /** "Kıldınız mı?" (27 Aralık 2026, namaz rakip analizi A): vakit çıkmadan önce, Takip'te işaretlenmediyse; varsayılan kapalı */
+    PRAYED("prayed", Tab.PRAYER);
 
     val key: String get() = "notify.$id"
     /** Varsayılan: saat başı ve sünnet oruçlar kapalı, diğerleri açık (30 Ekim 2026, sahibin kararı) */
-    val defaultOn: Boolean get() = this != HOURLY && this != FASTING
+    val defaultOn: Boolean get() = this != HOURLY && this != FASTING && this != KAMET && this != PRAYED
     val title: String get() = when (this) { PHOTO -> L("photoApp.title"); QIBLA -> L("qibla.rashdul"); else -> L("notify.cat.$id") }
     val note: String get() = if (this == PHOTO) L("photoApp.notify.note") else L("notify.cat.$id.note")
 }
@@ -65,8 +67,17 @@ enum class NotifyFeature(val id: String, val tab: Tab) {
 object FeaturePrefs {
     private val sp get() = Prefs.store
 
-    fun isOn(f: NotifyFeature): Boolean = sp.getBoolean(f.key, f.defaultOn)
+    /** Kaldırılan ekranların bildirimleri (28 Aralık 2026, patronun isteği: Mevsimler, Ay, gece gökyüzü, fotoğraf ışığı) */
+    val RETIRED = setOf(NotifyFeature.SEASONS, NotifyFeature.MOON, NotifyFeature.SUN, NotifyFeature.SKY, NotifyFeature.PHOTO)
+
+    fun isOn(f: NotifyFeature): Boolean = f !in RETIRED && sp.getBoolean(f.key, f.defaultOn)
     fun set(f: NotifyFeature, on: Boolean) = sp.edit().putBoolean(f.key, on).apply()
+
+    /** Kamet hatırlatmasının vakitten sonraki dakikası (varsayılan 10) */
+    val KAMET_MINUTES = listOf(5, 10, 15, 20, 30)
+    var kametMinutes: Int
+        get() = sp.getInt("notify.kamet.min", 10)
+        set(v) = sp.edit().putInt("notify.kamet.min", v).apply()
 
     /** Hava özetinin saati (gece yarısından dakika; varsayılan 07.30) */
     var weatherMinutes: Int
@@ -173,14 +184,16 @@ object FeatureNotifier {
         if (FeaturePrefs.isOn(NotifyFeature.BEDTIME)) out += SleepPlan.reminders(now, days) // uyku planı kuruluysa
         if (FeaturePrefs.isOn(NotifyFeature.HABITS)) out += SleepPlan.habits(now, days)
         if (FeaturePrefs.isOn(NotifyFeature.FRIDAY)) out += friday(place, now, days)
-        if (FeaturePrefs.isOn(NotifyFeature.DAILY)) out += daily(context, now, minOf(days, 7))
         if (FeaturePrefs.isOn(NotifyFeature.SKY)) out += sky(context, place, now, days)
         if (FeaturePrefs.isOn(NotifyFeature.PHOTO) && PhotoPrefs.used) out += photo(place, now, minOf(days, 7))
         // Vakitler'e bağlı olanlar (10 Kasım 2026): Rashdul Qiblat, sünnet oruçlar, Kemenag takviminde isbat akşamı
         if (Features.isOn(Tab.PRAYER)) {
             if (FeaturePrefs.isOn(NotifyFeature.QIBLA)) out += rashdul(place, now)
             if (FeaturePrefs.isOn(NotifyFeature.FASTING)) out += fasting(place, now, days)
+            if (FeaturePrefs.isOn(NotifyFeature.KAMET)) out += kamet(place, now, minOf(days, 3))
+            if (FeaturePrefs.isOn(NotifyFeature.PRAYED)) out += prayed(place, now, minOf(days, 3))
             if (FeaturePrefs.isOn(NotifyFeature.CALENDAR)) out += isbat(place, now, days)
+            if (FeaturePrefs.isOn(NotifyFeature.CALENDAR)) out += ramadanEve(place, now, days)
         }
         return out.filter { it.at.isAfter(now) }
     }
@@ -231,6 +244,20 @@ object FeatureNotifier {
             val fire = day.atTime(16, 0).atZone(place.zone).toInstant()
             if (!fire.isAfter(now)) return@mapNotNull null
             Planned("isbat-$day", fire, L("notify.n.isbat"), T("notify.n.isbatBody", L("hijri.month.${h.month + 1}"), Fmt.longDate(first)), Tab.CALENDAR)
+        }
+    }
+
+    /** Ramazan'dan önceki akşam (uygulamanın hicri takvimine göre, ±1 düzeltmesi dahil) 18.00'de "Ramazan yarın başlıyor";
+     *  dokununca Vakitler'deki Ramazan kartı (başlangıç günü oradan değiştirilir). 26 Aralık 2026, Ramazan rakip analizi. */
+    internal fun ramadanEve(place: AppPlace, now: Instant, days: Int): List<Planned> {
+        val today = place.today(now)
+        return (0..days).mapNotNull { i ->
+            val day = today.plusDays(i.toLong())
+            val h = Hijri.date(day.plusDays(1)) ?: return@mapNotNull null
+            if (h.month != 9 || h.day != 1) return@mapNotNull null
+            val fire = day.atTime(18, 0).atZone(place.zone).toInstant()
+            if (!fire.isAfter(now)) return@mapNotNull null
+            Planned("ramadan-eve-$day", fire, L("ramadan.tomorrowTitle"), L("ramadan.tomorrowBody"), Tab.PRAYER)
         }
     }
 
@@ -309,18 +336,6 @@ object FeatureNotifier {
         return out
     }
 
-    /** Her gün Güneş doğarken ve batarken (vakit düzeltmeleri olmadan; Mevsimler'deki saatler) */
-    /** Günün sözü (2. analiz #16): her gün 08.00'de (telefonun saatiyle) takvim yaprağındaki söz */
-    private fun daily(context: Context, now: Instant, days: Int): List<Planned> {
-        val zone = java.time.ZoneId.systemDefault()
-        val today = now.atZone(zone).toLocalDate()
-        return (0 until days).mapNotNull { i ->
-            val day = today.plusDays(i.toLong())
-            val text = Sayings.today(context, day) ?: return@mapNotNull null
-            Planned("daily-$day", day.atTime(8, 0).atZone(zone).toInstant(), L("notify.n.daily"), text, NotifyFeature.DAILY.tab)
-        }
-    }
-
     /**
      * Fotoğraf ışığı (9 Kasım 2026): seçilen ışık (sabah/akşam mavi ve altın saat) başlamadan [PhotoPrefs.lead] dakika önce.
      * Gövdede yer, başlangıç saati ve önbellekte varsa o günün gün doğumu/batımı tahmini (bildirim için ağa çıkılmaz).
@@ -341,6 +356,42 @@ object FeatureNotifier {
                 val body = "${place.name} · ${p.clock(at)}" + (q?.let { " · " + T("photoApp.n.q", L("photoApp.q.${it.key}")) } ?: "")
                 Planned("photo-$e-${at.epochSecond / 60}", fire, T("photoApp.n.$e", leadMin), body, NotifyFeature.PHOTO.tab)
             }
+        }
+    }
+
+    private val FARD = listOf(tr.bumba.time.core.Prayer.FAJR, tr.bumba.time.core.Prayer.DHUHR, tr.bumba.time.core.Prayer.ASR,
+        tr.bumba.time.core.Prayer.MAGHRIB, tr.bumba.time.core.Prayer.ISHA)
+
+    /** Kamet: beş vaktin her birinden seçilen dakika sonra */
+    internal fun kamet(place: AppPlace, now: Instant, days: Int): List<Planned> {
+        val lead = FeaturePrefs.kametMinutes * 60L
+        val today = place.today(now)
+        return (0 until days).flatMap { i ->
+            place.entries(today.plusDays(i.toLong())).filter { it.prayer in FARD }.map { e ->
+                val name = e.prayer.ramadanTitle(e.at, place.zone)
+                Planned("kamet-${e.at.epochSecond / 60}", e.at.plusSeconds(lead), T("notify.n.kamet", name), place.name, Tab.PRAYER)
+            }
+        }
+    }
+
+    /** "Kıldınız mı?": sabah güneşten 20 dk, öğle ve ikindi sonraki vakitten 30 dk, akşam yatsıdan 15 dk önce; yatsı
+     *  vaktinden 2 saat sonra (en geç 23.30). Kimlik `prayed-<gün>-<sıra>`: alıcı o vakit Takip'te işaretlendiyse göstermez */
+    internal fun prayed(place: AppPlace, now: Instant, days: Int): List<Planned> {
+        val today = place.today(now)
+        return (0 until days).flatMap { i ->
+            val day = today.plusDays(i.toLong())
+            val es = place.entries(day)
+            fun at(p: tr.bumba.time.core.Prayer) = es.firstOrNull { it.prayer == p }?.at
+            val late = day.atTime(23, 30).atZone(place.zone).toInstant()
+            listOfNotNull(
+                at(tr.bumba.time.core.Prayer.SUNRISE)?.minusSeconds(20 * 60),
+                at(tr.bumba.time.core.Prayer.ASR)?.minusSeconds(30 * 60),
+                at(tr.bumba.time.core.Prayer.MAGHRIB)?.minusSeconds(30 * 60),
+                at(tr.bumba.time.core.Prayer.ISHA)?.minusSeconds(15 * 60),
+                at(tr.bumba.time.core.Prayer.ISHA)?.let { t -> minOf(t.plusSeconds(2 * 3600), late).takeIf { it.isAfter(t.plusSeconds(15 * 60)) } },
+            ).let { fires -> if (fires.size < 5) emptyList() else fires.mapIndexed { k, fire ->
+                Planned("prayed-$day-$k", fire, T("notify.n.prayed", FARD[k].title), L("notify.n.prayedBody"), Tab.PRAYER)
+            } }
         }
     }
 
@@ -427,7 +478,7 @@ object FeatureNotifier {
             if (day.dayOfWeek.value !in days) emptyList()
             else slots.map { (h, m) ->
                 val at = day.atTime(h, m).atZone(zone)
-                val label = listOf(Fmt.time(at), Fmt.ampm(at)).filter { it.isNotEmpty() }.joinToString(" ")
+                val label = listOf(Fmt.bare(at), Fmt.ampm(at)).filter { it.isNotEmpty() }.joinToString(" ")
                 val time = T("alarm.speakText", label)
                 val hour = w?.hourly?.lastOrNull { !it.at.isAfter(at.toInstant().plusSeconds(1800)) }
                 val line = hour?.let { T("notify.n.hourlyWeather", L("weather.codes.${WeatherCode.of(it.code).key}"), Units.temp(it.temp)) }
@@ -479,7 +530,7 @@ object FeatureNotifier {
         return "${Fmt.longDate(z.toLocalDate())} · ${Fmt.hm(at, place.zone)}"
     }
 
-    private val TOOL_ROUTES = listOf("photo", "sleep", "sky", "moon", "qibla", "timer", "alarm", "greet")
+    private val TOOL_ROUTES = listOf("photo", "sleep", "sky", "moon", "qibla", "timer", "alarm", "greet", "track")
 
     /** Bildirim kimliğinden Tümü'deki ekran; yoksa yalnız sekme açılır */
     fun toolRoute(id: String): String? = when (id.substringBefore('-')) {
@@ -488,6 +539,7 @@ object FeatureNotifier {
         "sky" -> "sky"
         "moon" -> "moon"
         "rashdul" -> "qibla"
+        "prayed" -> "track"
         "cd" -> "timer"
         "alarmpre", "prealarm" -> "alarm"
         // Tebrik kartı olan özel gün (kandil, bayram…): bildirim tebrik kartını açar (10 Aralık 2026, patronun isteği)
@@ -523,6 +575,14 @@ object FeatureNotifier {
 
 /** Özellik alarmı geldi: bildirim, sonra plan yeniden kurulur (hava için kısa ağ beklemesi) */
 class FeatureAlarmReceiver : BroadcastReceiver() {
+    /** "Kıldınız mı?" bildirimi: o vakit Takip'te işaretlendiyse gösterilmez (`prayed-<gün>-<sıra>`) */
+    private fun alreadyPrayed(id: String?): Boolean {
+        if (id == null || !id.startsWith("prayed-")) return false
+        val k = id.substringAfterLast('-').toIntOrNull() ?: return false
+        val day = runCatching { java.time.LocalDate.parse(id.removePrefix("prayed-").substringBeforeLast('-')) }.getOrNull() ?: return false
+        return Tracker.dayMask(day) and (1 shl k) != 0
+    }
+
     override fun onReceive(context: Context, intent: Intent) {
         val id = intent.getStringExtra("id")
         val title = intent.getStringExtra("title")
@@ -534,7 +594,7 @@ class FeatureAlarmReceiver : BroadcastReceiver() {
             else -> null
         }
         val speak = intent.getStringExtra("speak")
-        val show = id != null && title != null && (feature == null || FeaturePrefs.isOn(feature))
+        val show = id != null && title != null && (feature == null || FeaturePrefs.isOn(feature)) && !alreadyPrayed(id)
         if (show) {
             FeatureNotifier.deliver(context, id!!, title!!, intent.getStringExtra("body").orEmpty(), intent.getIntExtra("tab", 0),
                 silent = speak != null)

@@ -17,11 +17,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -151,13 +153,14 @@ fun ToolFrame(
     center: Boolean = false,
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
 ) {
+    // Ekran düzeni (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md): başlık satırı yalnız içerik varsa; "Daha fazla"
+    // üstte yazı bağlantısı değil, altta ana düğmenin yanında çerçeveli düğme
     Column(Modifier.fillMaxSize()) {
         androidx.compose.foundation.layout.Row(
             Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             androidx.compose.foundation.layout.Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) { header() }
-            if (menu.isNotEmpty()) MoreMenu(menu)
         }
         Column(
             Modifier.weight(1f).fillMaxWidth()
@@ -166,13 +169,90 @@ fun ToolFrame(
             horizontalAlignment = if (center) Alignment.CenterHorizontally else Alignment.Start,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) { content() }
-        if (primary != null) {
+        if (primary != null || menu.isNotEmpty()) {
             androidx.compose.foundation.layout.Row(
                 Modifier.fillMaxWidth().background(Theme.c.bg.copy(alpha = 0.92f)).padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                // Üç düğme sığmaz: ikincil düğme varsa Daha fazla yalnız simge (kare)
+                if (menu.isNotEmpty()) MoreButton(menu, if (secondary != null) Modifier.width(56.dp) else Modifier.weight(1f), compact = secondary != null)
                 if (secondary != null) RoundButton(secondary, false, Modifier.weight(1f), onSecondary)
-                RoundButton(primary, true, Modifier.weight(if (secondary != null) 1.4f else 1f), onPrimary)
+                if (primary != null) RoundButton(primary, true, Modifier.weight(if (secondary != null || menu.isNotEmpty()) 1.3f else 1f), onPrimary)
+            }
+        }
+    }
+}
+
+/** Sayfanın altındaki çerçeveli düğme (Vakitler'deki gibi; yarım genişlik, 52 dp) */
+@Composable
+fun PageButton(title: String, modifier: Modifier = Modifier, icon: ImageVector? = null, onClick: () -> Unit) {
+    androidx.compose.material3.OutlinedButton(onClick = onClick, modifier = modifier.heightIn(min = 52.dp),
+        shape = RoundedCornerShape(16.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Theme.c.accent),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp)) {
+        if (icon != null) { Icon(icon, null, tint = Theme.c.accent); Spacer(Modifier.width(8.dp)) }
+        Text(title, color = Theme.c.accent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/** Altta "Daha fazla" düğmesi: dokununca seçenek listesi */
+@Composable
+fun MoreButton(items: List<Pair<String, () -> Unit>>, modifier: Modifier = Modifier, compact: Boolean = false) {
+    var open by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    Box(modifier) {
+        if (compact) androidx.compose.material3.OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+            shape = RoundedCornerShape(16.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Theme.c.accent),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
+            Icon(androidx.compose.material.icons.Icons.Filled.GridView, L("common.more"), tint = Theme.c.accent)
+        }
+        else PageButton(L("common.more"), Modifier.fillMaxWidth(), androidx.compose.material.icons.Icons.Filled.GridView) { open = true }
+        androidx.compose.material3.DropdownMenu(open, { open = false }) {
+            for ((label, action) in items) {
+                androidx.compose.material3.DropdownMenuItem({ Text(label) }, { open = false; action() })
+            }
+        }
+    }
+}
+
+/** Sayfanın en altındaki iki düğme (ana eylem ve Daha fazla; docs/tasarim-ilkeleri-2026-12.md madde 5) */
+@Composable
+fun PageButtons(content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), content = content)
+}
+
+/** "Daha fazla" düğmesi; açılınca kare düğmeli alt pencere (28 Aralık 2026, patronun isteği: saat ekranı).
+ *  Kare: (iki tonlu simge adı, başlık, eylem) */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+fun MoreTilesButton(tiles: List<Triple<String, String, () -> Unit>>, modifier: Modifier = Modifier) {
+    var open by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    PageButton(L("common.more"), modifier, androidx.compose.material.icons.Icons.Filled.GridView) { open = true }
+    if (open) {
+        androidx.compose.material3.ModalBottomSheet(onDismissRequest = { open = false }, containerColor = Theme.c.surface) {
+            MoreTilesContent(tiles) { open = false }
+        }
+    }
+}
+
+/** Kare düğmeler (alt pencerenin içi; ekran görüntüsü testinde doğrudan çizilir) */
+@Composable
+fun MoreTilesContent(tiles: List<Triple<String, String, () -> Unit>>, close: () -> Unit = {}) {
+    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 28.dp)) {
+        Text(L("common.more"), color = Theme.c.text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold,
+            fontFamily = AppFonts.heading, modifier = Modifier.padding(start = 4.dp, bottom = 14.dp))
+        for (row in tiles.chunked(3)) {
+            Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                for ((icon, title, action) in row) {
+                    Column(Modifier.weight(1f).height(76.dp).clip(RoundedCornerShape(16.dp)).background(Theme.c.surface2)
+                        .clickable { close(); action() }.padding(10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                        // Kutunun içinde ayrıca daire yok (patron: "buton içinde buton olmasın")
+                        DuoIcon(icon, 26.dp, Theme.c.accent)
+                        Spacer(Modifier.height(6.dp))
+                        Text(title, color = Theme.c.text, fontSize = 13.sp, maxLines = 1,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
@@ -183,8 +263,9 @@ fun ToolFrame(
 fun MoreMenu(items: List<Pair<String, () -> Unit>>) {
     var open by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     androidx.compose.foundation.layout.Box {
-        androidx.compose.material3.IconButton(onClick = { open = true }) {
-            Icon(androidx.compose.material.icons.Icons.Filled.MoreVert, L("timers.more"), tint = Theme.c.accent)
+        // "⋯" yerine yazıyla "Daha fazla" (25 Aralık 2026, patronun isteği)
+        androidx.compose.material3.TextButton(onClick = { open = true }) {
+            Text(L("common.more"), color = Theme.c.accent, fontWeight = FontWeight.Medium)
         }
         androidx.compose.material3.DropdownMenu(open, { open = false }) {
             for ((label, action) in items) {

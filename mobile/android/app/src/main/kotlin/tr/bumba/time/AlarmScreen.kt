@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.UnfoldMore
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -69,6 +70,8 @@ import java.time.LocalTime
 /** Alarmlar (iOS'taki AlarmsView): liste, aç/kapat, dokununca düzenle, + ile yeni; uygulama kapalıyken de çalar */
 @Composable
 fun AlarmScreen(onGeo: () -> Unit = {}) {
+    // İzinler sayfaya ilk girişte (24 Aralık 2026, patronun kararı, soru 114)
+    PageGate("alarm", listOf("exactAlarm", "fullScreen", "mic"))
     val context = LocalContext.current
     var items by remember { mutableStateOf(AlarmItem.load()) }
     var editing by remember { mutableStateOf<AlarmItem?>(null) }
@@ -90,6 +93,7 @@ fun AlarmScreen(onGeo: () -> Unit = {}) {
         items = list.sortedWith(compareBy({ it.hour }, { it.minute }))
         AlarmItem.save(items)
         AlarmScheduler.sync(context, items)
+        AlarmSong.cleanup(context, items)
         // Bildirim izni ilk alarm eklenirken istenir (Android 13+)
         if (!notify && !primed && Build.VERSION.SDK_INT >= 33 && items.any { it.enabled }) { primed = true; primer = true }
     }
@@ -101,68 +105,8 @@ fun AlarmScreen(onGeo: () -> Unit = {}) {
     var quickMsg by remember { mutableStateOf("") }
     val nowMs = rememberNow().toEpochMilli()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        // Uzun açıklamalar "Nasıl çalışır?" alt sayfasında (doğal tasarım madde 13)
-        HowItWorks(listOf(
-            L("alarm.fromCalendar") to L("alarm.fromCalendarNote"),
-        ))
-        // Sıradaki alarm (2. analiz #51)
-        NextAlarmCard(items, nowMs)
-        // Hızlı alarm (rakip analizi #17): şu andan X dakika sonrasına bir kezlik alarm
-        Text(L("alarm.quick"), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp, fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (m in listOf(5, 10, 15, 20, 30, 45, 60)) {
-                Box(
-                    Modifier.background(Theme.c.surface2, RoundedCornerShape(50)).clickable {
-                        val at = java.time.ZonedDateTime.now().plusMinutes(m.toLong())
-                        update(items + AlarmItem(hour = at.hour, minute = at.minute, label = T("alarm.quickIn", m), preNotify = 0))
-                        quickMsg = T("alarm.quickSet", Fmt.time(at))
-                        BadgeStore.hit(Badge.ALARM)
-                    }.padding(horizontal = 14.dp, vertical = 8.dp),
-                ) { Text(T("alarm.quickIn", m), color = Theme.c.accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold) }
-            }
-        }
-        if (quickMsg.isNotEmpty()) Text(quickMsg, color = Theme.c.text, fontSize = 13.sp)
-        // Takvimdeki etkinliğe alarm ve konuma bağlı hatırlatıcı (rakip analizi listesi #93)
-        var calLead by remember { mutableStateOf(Prefs.store.getInt(CalendarAlarm.LEAD_KEY, 15)) }
-        var pickingEvent by remember { mutableStateOf(false) }
-        AppCard(padding = 12) {
-            ChoiceRow(L("alarm.calLead"), if (calLead == 0) L("alarm.calLead.zero") else T("alarm.preMin", calLead),
-                CalendarAlarm.LEADS.map { it to if (it == 0) L("alarm.calLead.zero") else T("alarm.preMin", it) }) {
-                calLead = it
-                Prefs.store.edit().putInt(CalendarAlarm.LEAD_KEY, it).apply()
-            }
-            Row(Modifier.fillMaxWidth().clickable {
-                DeviceCalendar.reload(context)
-                pickingEvent = true
-            }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                DuoIcon("calendar", 20.dp, Theme.c.accent)
-                Text("  " + L("alarm.fromCalendar"), color = Theme.c.accent, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-            }
-            // Konuma bağlı hatırlatıcılar ilk Play sürümünde kapalı (GeoAlarms.ENABLED; arka planda konum izni istenmez)
-            if (GeoAlarms.ENABLED) Row(Modifier.fillMaxWidth().clickable { onGeo() }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                DuoIcon("pin", 20.dp, Theme.c.accent)
-                Text("  " + L("geo.title"), color = Theme.c.accent, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-            }
-        }
-        if (pickingEvent) {
-            CalendarEventDialog(onDismiss = { pickingEvent = false }) { title, start ->
-                pickingEvent = false
-                val item = CalendarAlarm.item(title, start, calLead)
-                if (item == null) quickMsg = L("alarm.fromCalendarPast")
-                else {
-                    update(items + item)
-                    quickMsg = T("alarm.quickSet", Fmt.longDate(start.toLocalDate()) + " " + item.timeText)
-                    BadgeStore.hit(Badge.ALARM)
-                }
-            }
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(L("tools.alarm.listHeading"), Modifier.weight(1f), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp, fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium)
-            IconButton(onClick = {
-                val now = LocalTime.now()
-                editing = AlarmItem(hour = now.hour, minute = now.minute)
-            }) { Icon(Icons.Filled.Add, L("tools.alarm.add"), tint = Theme.c.accent) }
-        }
+        // Sıradaki alarm listenin üstünde tek satır (25 Aralık 2026 sadeleştirmesi)
+        NextAlarmLine(items, nowMs)
         // Uyku planının kalkış alarmı ayrı başlıkta (2. analiz #52)
         val sleepItems = items.filter { it.sleepPlan }
         val list = items.filter { !it.sleepPlan }
@@ -203,7 +147,7 @@ fun AlarmScreen(onGeo: () -> Unit = {}) {
                                         Spacer(Modifier.width(5.dp))
                                     }
                                     Text((if (item.chain.isNotEmpty()) "+${item.chain.size} " else "") + item.title + " · " + item.repeatText +
-                                        (if (item.link.isNotEmpty()) " · ▶ " + (if (MusicLink.kind(item.link) == "spotify") "Spotify" else "YouTube") else "") +
+                                        (if (item.music.isNotEmpty()) " · ♪ " + item.musicName else "") +
                                         (if (item.smart > 0) " · " + L("alarm.smart") else "") + (if (item.preAlarm > 0) " · " + L("alarm.preAlarm") else ""),
                                         color = Theme.c.muted, fontSize = 14.sp)
                                 }
@@ -237,8 +181,21 @@ fun AlarmScreen(onGeo: () -> Unit = {}) {
             }
         }
         }
-        // Tatil modu (2. analiz #44)
-        VacationCard()
+        // Hızlı alarm (rakip analizi #17): şu andan X dakika sonrasına bir kezlik alarm
+        Text(L("alarm.quick"), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp, fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (m in listOf(5, 10, 15, 20, 30, 45, 60)) {
+                Box(
+                    Modifier.background(Theme.c.surface2, RoundedCornerShape(50)).clickable {
+                        val at = java.time.ZonedDateTime.now().plusMinutes(m.toLong())
+                        update(items + AlarmItem(hour = at.hour, minute = at.minute, label = T("alarm.quickIn", m), preNotify = 0))
+                        quickMsg = T("alarm.quickSet", Fmt.time(at))
+                        BadgeStore.hit(Badge.ALARM)
+                    }.padding(horizontal = 14.dp, vertical = 8.dp),
+                ) { Text(T("alarm.quickIn", m), color = Theme.c.accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold) }
+            }
+        }
+        if (quickMsg.isNotEmpty()) Text(quickMsg, color = Theme.c.text, fontSize = 13.sp)
         // İzin eksikse: dokununca ilgili ayar açılır
         if (items.any { it.enabled } && (!exact || !notify)) {
             Text(
@@ -252,7 +209,63 @@ fun AlarmScreen(onGeo: () -> Unit = {}) {
                 color = Theme.c.err, fontSize = 14.sp,
             )
         }
-        Text(L("alarm.realNote"), Modifier.padding(horizontal = 4.dp), color = Theme.c.muted, fontSize = 13.sp)
+        // Takvimdeki etkinliğe alarm ve konuma bağlı hatırlatıcı (rakip analizi listesi #93)
+        var calLead by remember { mutableStateOf(Prefs.store.getInt(CalendarAlarm.LEAD_KEY, 15)) }
+        var pickingEvent by remember { mutableStateOf(false) }
+        // En altta iki düğme: Alarm ekle ve Daha fazla (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 5).
+        // Daha fazla: tatil modu, takvimdeki etkinliğe alarm, nasıl çalışır
+        var moreOpen by remember { mutableStateOf(false) }
+        PageButtons {
+            PageButton(L("tools.alarm.add"), Modifier.weight(1f), Icons.Filled.Add) {
+                val now = LocalTime.now()
+                editing = AlarmItem(hour = now.hour, minute = now.minute)
+            }
+            PageButton(L("common.more"), Modifier.weight(1f), Icons.Filled.GridView) { moreOpen = true }
+        }
+        if (moreOpen) androidx.compose.material3.AlertDialog(
+            onDismissRequest = { moreOpen = false },
+            confirmButton = { androidx.compose.material3.TextButton({ moreOpen = false }) { Text(L("common.done")) } },
+            title = { Text(L("common.more")) },
+            containerColor = Theme.c.bg,
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    // Tatil modu (2. analiz #44)
+                    VacationCard()
+                    AppCard(padding = 12) {
+                        ChoiceRow(L("alarm.calLead"), if (calLead == 0) L("alarm.calLead.zero") else T("alarm.preMin", calLead),
+                            CalendarAlarm.LEADS.map { it to if (it == 0) L("alarm.calLead.zero") else T("alarm.preMin", it) }) {
+                            calLead = it
+                            Prefs.store.edit().putInt(CalendarAlarm.LEAD_KEY, it).apply()
+                        }
+                        Row(Modifier.fillMaxWidth().clickable {
+                            DeviceCalendar.reload(context)
+                            pickingEvent = true; moreOpen = false
+                        }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            DuoIcon("calendar", 20.dp, Theme.c.accent)
+                            Text("  " + L("alarm.fromCalendar"), color = Theme.c.accent, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                        }
+                        // Konuma bağlı hatırlatıcılar ilk Play sürümünde kapalı (GeoAlarms.ENABLED; arka planda konum izni istenmez)
+                        if (GeoAlarms.ENABLED) Row(Modifier.fillMaxWidth().clickable { moreOpen = false; onGeo() }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            DuoIcon("pin", 20.dp, Theme.c.accent)
+                            Text("  " + L("geo.title"), color = Theme.c.accent, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                        }
+                    }
+                    Text(L("alarm.realNote"), color = Theme.c.muted, fontSize = 13.sp)
+                }
+            },
+        )
+        if (pickingEvent) {
+            CalendarEventDialog(onDismiss = { pickingEvent = false }) { title, start ->
+                pickingEvent = false
+                val item = CalendarAlarm.item(title, start, calLead)
+                if (item == null) quickMsg = L("alarm.fromCalendarPast")
+                else {
+                    update(items + item)
+                    quickMsg = T("alarm.quickSet", Fmt.longDate(start.toLocalDate()) + " " + item.timeText)
+                    BadgeStore.hit(Badge.ALARM)
+                }
+            }
+        }
     }
 
     editing?.let { item ->
@@ -284,7 +297,6 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
     var pickDate by remember { mutableStateOf(0) }
     var snooze by remember { mutableStateOf(item.snooze) }
     var sound by remember { mutableStateOf(item.sound) }
-    var vibrate by remember { mutableStateOf(item.vibrate) }
     var snoozeMax by remember { mutableStateOf(item.snoozeMax) }
     var rise by remember { mutableStateOf(item.rise) }
     var skipHolidays by remember { mutableStateOf(item.skipHolidays) }
@@ -293,32 +305,21 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
     var taskLevel by remember { mutableStateOf(item.taskLevel) }
     var code by remember { mutableStateOf(item.code) }
     // Fotoğraf görevi: kayıtlı yerin özeti (fotoğraf saklanmaz)
-    val takeRef = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.TakePicturePreview()) { bmp ->
-        if (bmp != null) code = PhotoHash.encode(PhotoHash.of(bmp))
-    }
     var wakeCheck by remember { mutableStateOf(item.wakeCheck) }
     var preNotify by remember { mutableStateOf(item.preNotify) }
     var speak by remember { mutableStateOf(item.speak) }
-    // Müzik bağlantısı (Spotify/YouTube) ve akıllı alarm penceresi (31 Ekim 2026)
-    var link by remember { mutableStateOf(item.link) }
+    // Telefondaki şarkı (27 Aralık 2026, iOS'taki gibi) ve akıllı alarm penceresi
+    var music by remember { mutableStateOf(Triple(item.music, item.musicName, item.musicStart)) }
     var smart by remember { mutableStateOf(item.smart) }
-    var shakeSnooze by remember { mutableStateOf(item.shakeSnooze) }
     var preAlarm by remember { mutableStateOf(item.preAlarm) }
-    var openApp by remember { mutableStateOf(item.openApp) }
-    var wall by remember { mutableStateOf(item.wall) }
     // 2. analiz #40, #132, #153, #34, #39
     var snoozeShrink by remember { mutableStateOf(item.snoozeShrink) }
     var snoozeEnd by remember { mutableStateOf(item.snoozeEnd) }
-    var volume by remember { mutableStateOf(item.volume) }
     var tz by remember { mutableStateOf(item.tz) }
     var sun by remember { mutableStateOf(item.sun) }
     var sunOffset by remember { mutableStateOf(item.sunOffset) }
     var chain by remember { mutableStateOf(item.chain) }
-    var snoozeTask by remember { mutableStateOf(item.snoozeTask) }
-    var keyAction by remember { mutableStateOf(item.keyAction) }
-    var powerAction by remember { mutableStateOf(item.powerAction) }
     var tryTask by remember { mutableStateOf(false) }
-    val linkNorm = MusicLink.normalize(link)
     // Zil sesi seçici (sistem penceresi); "Sessiz" seçilirse varsayılana dönülür
     val pickSound = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         if (r.resultCode == android.app.Activity.RESULT_OK) {
@@ -385,10 +386,6 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
                 }
                 ChoiceRow(L("alarm.snooze"), if (snooze == 0) L("alarm.snoozeOff") else T("alarm.snoozeMin", snooze),
                     AlarmItem.SNOOZE_CHOICES.map { it to (if (it == 0) L("alarm.snoozeOff") else T("alarm.snoozeMin", it)) }) { snooze = it }
-                // Ses düzeyi (2. analiz #40): alarm ses düzeyinin yüzdesi
-                fun volText(v: Int) = if (v == 0) L("alarm.volume.phone") else Fmt.percent(v)
-                ChoiceRow(L("alarm.volume"), volText(volume), AlarmItem.VOLUME_CHOICES.map { it to volText(it) }) { volume = it }
-                Text(L("alarm.volumeNote"), color = Theme.c.muted, fontSize = 12.sp)
                 Row(
                     Modifier.fillMaxWidth().clickable {
                         val current = sound.takeIf { it.isNotEmpty() }?.let(Uri::parse) ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
@@ -412,17 +409,8 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
                     Text(AlarmTones.id(sound)?.let { L("tone.$it") } ?: "›", color = Theme.c.text, fontSize = 15.sp, maxLines = 1)
                 }
                 if (toneLibrary) AlarmToneDialog(sound, { sound = it; toneLibrary = false }, { toneLibrary = false })
-                // Alarm ekranı duvar kâğıdı (2. analiz #2)
-                var wallPicker by remember { mutableStateOf(false) }
-                Row(Modifier.fillMaxWidth().clickable { wallPicker = true }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(L("wall.title"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-                    Text(AlarmWalls.title(wall), color = Theme.c.text, fontSize = 15.sp, maxLines = 1)
-                }
-                if (wallPicker) AlarmWallDialog(wall, time.hour, time.minute, { wall = it; wallPicker = false }, { wallPicker = false })
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(L("alarm.vibrate"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-                    SoftSwitch(vibrate, { vibrate = it }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-                }
+                // Telefondaki şarkı (iOS'taki "Müzik" bölümü ile aynı): seçilen şarkının 30 saniyelik bölümü çalar
+                AlarmSongRow(music.first, music.second) { key, name, start -> music = Triple(key, name, start) }
                 // Gelişmiş (2. analiz #201): kapalı gelir; saat, günler, ses ve erteleme üstte kalır
                 Row(
                     Modifier.fillMaxWidth().clickable { advanced = !advanced }.padding(vertical = 6.dp),
@@ -438,7 +426,6 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
                     HowItWorks(listOf(
                         L("alarm.smart") to L("alarm.smart.note"),
                         L("alarm.sunrise") to L("alarm.sunriseNote"),
-                        L("alarm.keys") to L("alarm.keysNote"),
                         L("alarm.task.heading") to (L("alarm.task.note") + " " + L("alarm.code.hint")),
                         L("alarm.wakeCheck") to L("alarm.wakeCheck.note"),
                     ))
@@ -483,9 +470,6 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
                         val endChoices = (if (snoozeEnd !in ends) ends + snoozeEnd else ends)
                         fun endText(e: String) = if (e.isEmpty()) L("alarm.snoozeEnd.none") else e
                         ChoiceRow(L("alarm.snoozeEnd"), endText(snoozeEnd), endChoices.indices.map { it to endText(endChoices[it]) }) { snoozeEnd = endChoices[it] }
-                        // 2. analiz #39: ertelemek için görev
-                        val snoozeKinds = listOf("none", "math", "memory", "typing", "shake", "random")
-                        ChoiceRow(L("alarm.snoozeTask"), L("alarm.task.$snoozeTask"), snoozeKinds.indices.map { it to L("alarm.task.${snoozeKinds[it]}") }) { snoozeTask = snoozeKinds[it] }
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
@@ -493,16 +477,6 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
                             Text(L("alarm.riseNote"), color = Theme.c.muted, fontSize = 12.sp)
                         }
                         SoftSwitch(rise, { rise = it }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-                    }
-                    // Müzik bağlantısı: çalınca Spotify ya da YouTube'da açılır, alarm sesi 1 dk sonra (MusicLink)
-                    OutlinedTextField(link, { link = it.take(300) }, Modifier.fillMaxWidth(), singleLine = true,
-                        label = { Text(L("alarm.link")) }, placeholder = { Text(L("alarm.link.placeholder")) },
-                        isError = linkNorm == null,
-                        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Uri))
-                    Text(L(if (linkNorm == null) "alarm.link.invalid" else "alarm.link.note"),
-                        color = if (linkNorm == null) Theme.c.err else Theme.c.muted, fontSize = 12.sp)
-                    if (!linkNorm.isNullOrEmpty()) TextButton(onClick = { MusicLink.open(context, linkNorm) }) {
-                        Text("▶ " + L("alarm.link.try"), color = Theme.c.accent)
                     }
                     // Akıllı alarm (SmartSleep): Uyku ekranındaki oturum açıkken pencerede hafif uyku algılanırsa erken çalar
                     fun smartText(m: Int) = if (m == 0) L("alarm.snoozeOff") else T("alarm.smartMin", m)
@@ -518,27 +492,14 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
                     fun preText(m: Int) = if (m == 0) L("alarm.preOff") else T("alarm.preMin", m)
                     ChoiceRow(L("alarm.pre"), preText(preNotify), AlarmItem.PRE_NOTIFY_CHOICES.map { it to preText(it) }) { preNotify = it }
                     Text(L("alarm.preNote"), color = Theme.c.muted, fontSize = 12.sp)
-                    // Sakin ön alarm (2. analiz #42), sallayınca ertele (#41), kapanınca uygulama aç (#43)
+                    // Sakin ön alarm (2. analiz #42)
                     ChoiceRow(L("alarm.preAlarm"), preText(preAlarm), AlarmItem.PRE_ALARM_CHOICES.map { it to preText(it) }) { preAlarm = it }
                     Text(L("alarm.preAlarmNote"), color = Theme.c.muted, fontSize = 12.sp)
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(L("alarm.shakeSnooze"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-                        SoftSwitch(shakeSnooze, { shakeSnooze = it }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-                    }
-                    // Ses tuşu ve güç tuşu (2. analiz #39)
-                    val keyNames = AlarmItem.KEY_ACTIONS
-                    ChoiceRow(L("alarm.keys"), L("alarm.key.$keyAction"), keyNames.indices.map { it to L("alarm.key.${keyNames[it]}") }) { keyAction = keyNames[it] }
-                    ChoiceRow(L("alarm.power"), L("alarm.key.$powerAction"), keyNames.indices.map { it to L("alarm.key.${keyNames[it]}") }) { powerAction = keyNames[it] }
-                    OpenAppRow(openApp) { openApp = it }
                     // Gün doğumu ışığı (rakip analizi #17): tam ekran saat açıkken alarmdan önce ekran yavaşça aydınlanır
                     fun sunriseText(m: Int) = if (m == 0) L("alarm.snoozeOff") else T("alarm.sunriseMin", m)
                     ChoiceRow(L("alarm.sunrise"), sunriseText(sunrise), AlarmItem.SUNRISE_CHOICES.map { it to sunriseText(it) }) { sunrise = it }
                     // Kapatma görevi ve uyanma denetimi (rakip analizi #13)
-                    val hasLight = remember {
-                        (context.getSystemService(android.content.Context.SENSOR_SERVICE) as? android.hardware.SensorManager)
-                            ?.getDefaultSensor(android.hardware.Sensor.TYPE_LIGHT) != null
-                    }
-                    val kinds = tr.bumba.time.core.WakeTask.KINDS + (if (hasLight) listOf("light") else emptyList()) + "random"
+                    val kinds = AlarmItem.TASK_KINDS + "random"
                     ChoiceRow(L("alarm.task"), L("alarm.task.$task"), kinds.indices.map { it to L("alarm.task.${kinds[it]}") }) { task = kinds[it] }
                     // Görev zinciri (2. analiz #34): asıl görevden sonra en çok iki görev daha
                     if (task != "none") {
@@ -560,29 +521,8 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
                     if (task == "math") {
                         ChoiceRow(L("alarm.task.level"), L("alarm.task.level.$taskLevel"), (1..3).map { it to L("alarm.task.level.$it") }) { taskLevel = it }
                     }
-                    if (task == "code") {
-                        TextButton(onClick = { CodeScan.scan(context, onCode = { code = it }, onFail = {}) }) {
-                            Text(L(if (code.isEmpty()) "alarm.code.save" else "alarm.code.change"), color = Theme.c.accent)
-                        }
-                        Text(L(if (code.isEmpty()) "alarm.code.missing" else "alarm.code.saved"), color = Theme.c.muted, fontSize = 12.sp)
-                    }
                     if (task == "memory") {
                         ChoiceRow(L("alarm.task.level"), L("alarm.task.level.$taskLevel"), (1..3).map { it to L("alarm.task.level.$it") }) { taskLevel = it }
-                    }
-                    if (task == "photo") {
-                        val hasPhoto = code.startsWith(PhotoHash.PREFIX)
-                        TextButton(onClick = { runCatching { takeRef.launch(null) } }) {
-                            Text(L(if (hasPhoto) "alarm.photo.change" else "alarm.photo.save"), color = Theme.c.accent)
-                        }
-                        Text(L(if (hasPhoto) "alarm.photo.saved" else "alarm.photo.missing"), color = Theme.c.muted, fontSize = 12.sp)
-                    }
-                    if (task == "object") {
-                        val ids = listOf("") + tr.bumba.time.core.WakeTask.OBJECTS.keys
-                        val cur = code.takeIf { it.startsWith(ObjectTarget.PREFIX) }?.removePrefix(ObjectTarget.PREFIX) ?: ""
-                        fun name(id: String) = if (id.isEmpty()) L("alarm.task.object.random") else L("wake.object.$id")
-                        ChoiceRow(L("alarm.task.objectTarget"), name(cur), ids.indices.map { it to name(ids[it]) }) { i ->
-                            code = if (ids[i].isEmpty()) "" else ObjectTarget.PREFIX + ids[i]
-                        }
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(L("alarm.wakeCheck"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
@@ -593,17 +533,16 @@ private fun AlarmEditor(item: AlarmItem, isNew: Boolean, onDismiss: () -> Unit, 
             }
         },
         confirmButton = {
-            TextButton(enabled = linkNorm != null, onClick = {
+            TextButton(onClick = {
                 onSave(item.copy(hour = time.hour, minute = time.minute, label = label.trim(), days = days, enabled = true,
-                    link = linkNorm ?: "", smart = smart, shakeSnooze = shakeSnooze, preAlarm = preAlarm, openApp = openApp, wall = wall,
-                    snooze = snooze, skipUntil = 0, sound = sound, vibrate = vibrate, snoozeMax = snoozeMax, rise = rise,
+                    music = music.first, musicName = music.second, musicStart = music.third, smart = smart, preAlarm = preAlarm,
+                    snooze = snooze, skipUntil = 0, sound = sound, snoozeMax = snoozeMax, rise = rise,
                     skipHolidays = skipHolidays && days.isNotEmpty(), sunrise = sunrise, task = task, taskLevel = taskLevel,
                     code = code, wakeCheck = wakeCheck, preNotify = preNotify, speak = speak,
                     date = if (days.isEmpty()) onDate else "", every = if (days.isEmpty()) 1 else every, anchor = anchor,
                     until = if (days.isEmpty()) "" else until,
-                    snoozeShrink = snoozeShrink, snoozeEnd = snoozeEnd, volume = volume, tz = if (sun.isEmpty()) tz else "", sun = sun,
-                    sunOffset = sunOffset, chain = if (task == "none") emptyList() else chain.filter { it != "none" },
-                    snoozeTask = snoozeTask, keyAction = keyAction, powerAction = powerAction))
+                    snoozeShrink = snoozeShrink, snoozeEnd = snoozeEnd, tz = if (sun.isEmpty()) tz else "", sun = sun,
+                    sunOffset = sunOffset, chain = if (task == "none") emptyList() else chain.filter { it != "none" }))
             }) { Text(L("alarm.save"), color = Theme.c.accent) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(L("alarm.cancel"), color = Theme.c.muted) } },

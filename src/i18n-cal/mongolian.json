@@ -169,5 +169,32 @@
    "tsagaanSar": "ৎসাগান সার (মঙ্গোল নববর্ষ)",
    "chinggis": "চেঙ্গিস খানের জন্মদিন (জাতীয় গৌরব দিবস)"
   }
+ },
+ "ms": {
+  "name": "Kalendar Mongolia",
+  "desc": "Tsagaan Sar (Tahun Baharu Mongolia) dan hari lahir Genghis Khan mengikut kalendar lunisolar Mongolia.",
+  "note": "Kalendar tradisional Mongolia ialah versi Genden Baharu (Tögs Buyant) bagi kalendar Tibet. Tsagaan Sar biasanya jatuh pada hari yang sama dengan Losar Tibet, tetapi pada sesetengah tahun berbeza sehari atau sebulan; di Mongolia ia cuti umum tiga hari. Hari lahir Genghis Khan ialah hari pertama bulan pertama musim sejuk (cuti umum sejak 2012).",
+  "ev": {
+   "tsagaanSar": "Tsagaan Sar (Tahun Baharu Mongolia)",
+   "chinggis": "Hari Lahir Genghis Khan (Hari Kebanggaan Negara)"
+  }
+ },
+ "uz": {
+  "name": "Moʻgʻul taqvimi",
+  "desc": "Moʻgʻul oy-quyosh taqvimidagi Sagaan Sar (Moʻgʻul yangi yili) va Chingizxonning tugʻilgan kuni.",
+  "note": "Moʻgʻulistonning anʼanaviy taqvimi Tibet taqvimining Yangi Genden (Tögs Buyant) talqini. Sagaan Sar odatda Tibet Losari bilan bir kunga toʻgʻri keladi, ammo baʼzi yillarda bir kun yoki bir oy farq qiladi; Moʻgʻulistonda u uch kunlik rasmiy bayram. Chingizxonning tugʻilgan kuni birinchi qish oyining birinchi kuni (2012-yildan beri rasmiy bayram).",
+  "ev": {
+   "tsagaanSar": "Sagaan Sar (Moʻgʻul yangi yili)",
+   "chinggis": "Chingizxonning tugʻilgan kuni (Milliy gʻurur kuni)"
+  }
+ },
+ "kk": {
+  "name": "Моңғол күнтізбесі",
+  "desc": "Моңғол ай-күн күнтізбесіндегі Цагаан Сар (Моңғол жаңа жылы) және Шыңғыс ханның туған күні.",
+  "note": "Моңғолияның дәстүрлі күнтізбесі — Тибет күнтізбесінің Жаңа Генден (Төгс Буянт) нұсқасы. Цагаан Сар әдетте Тибеттің Лосарымен бір күнге түседі, бірақ кейбір жылдары бір күн не бір ай айырма болады; Моңғолияда ол үш күндік ресми мереке. Шыңғыс ханның туған күні — бірінші қыс айының бірінші күні (2012 жылдан бері ресми мереке).",
+  "ev": {
+   "tsagaanSar": "Цагаан Сар (Моңғол жаңа жылы)",
+   "chinggis": "Шыңғыс ханның туған күні (Ұлттық мақтаныш күні)"
+  }
  }
 }

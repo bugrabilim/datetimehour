@@ -11,35 +11,39 @@ struct WeatherView: View {
     @AppStorage("units") private var units = Units.systemDefault
     @State private var data: Weather?
     @State private var failed = false
-    /// Üst kartta hava canlandırması (2. analiz #193; Ayarlar › Saat görünümü)
-    @AppStorage(WeatherScene.tabKey) private var animate = true
+    /// Kartları aşağı itecek boşluk ve ekran yüksekliği (üçüncü günün alt kenarı ekranın altına gelsin)
+    @State private var gap: CGFloat = 0
+    @State private var viewH: CGFloat = 0
     /// Paylaşım kartı (2. analiz #105)
-    @State private var sharing = false
     /// Gün ayrıntısı (2. analiz #107)
     @State private var openDay: Int?
     /// Kartların sırası (WeatherCards) ve sürüklerken üstünde durulan kart
     @AppStorage(WeatherCards.key) private var orderRaw = ""
+    @AppStorage(WeatherCards.onKey) private var onRaw = ""
     @State private var dropTarget: String?
     @State private var editingCards = false
     @Environment(\.colorScheme) private var colorScheme
 
     private var zone: TimeZone { PlaceModel.shared.place.zone }
-    /// Sayfanın zeminindeki hava sahnesi (canlandırma açık ve veri geldiyse)
-    private var pageScene: WeatherScene? { animate ? data.map { WeatherScene($0.currentWeather) } : nil }
+    /// Sayfanın zeminindeki hava sahnesi (veri geldiyse; 27 Aralık 2026, patronun isteği: hep açık, kapatma yok)
+    private var pageScene: WeatherScene? { data.map { WeatherScene($0.currentWeather) } }
 
     var body: some View {
         let place = PlaceModel.shared.place
         ScrollView {
             VStack(spacing: 18) {
-                // Dokununca konum değişir (il ya da konumum; 18 Ekim 2026, sahibin isteği)
-                PlacePicker(font: .headline)
+                // Başlık yok; konum sağ üstte, köşeden içeride (27 Aralık 2026, patronun isteği: bazı telefonlarda en köşeye
+                // dokunulamıyor). Android'de de aynı yerde.
+                HStack { Spacer(minLength: 40); PlacePicker(font: .headline).lineLimit(1).frame(minHeight: 44) }
+                    .padding(.trailing, 6).padding(.top, 4)
                 if let d = data {
                     current(d)
-                    // İşaret verinin hemen altında, kaydırmadan görünür (App Review 5.2.5)
-                    AppleWeatherMark()
+                    // Kartlar aşağıda (27 Aralık 2026, patronun isteği): kaydırmadan 10 günlük tahminin ilk üç günü ekranın
+                    // altında görünür; yukarısı hava sahnesine kalır
+                    Color.clear.frame(height: gap)
                     // Kartlar kişinin sırasıyla (16 Kasım 2026, sahibin isteği): saatlik ve 10 günlük tahmin varsayılan olarak
                     // en üstte; bir kartı basılı tutup sürükleyerek ya da "Kartları sırala"dan yeri değişir
-                    ForEach(WeatherCards.order(orderRaw), id: \.self) { id in
+                    ForEach(WeatherCards.shown(orderRaw, onRaw), id: \.self) { id in
                         card(id, d, place)
                             .draggable(id) {
                                 Text(WeatherCards.title(id)).font(.headline).padding(12)
@@ -56,6 +60,14 @@ struct WeatherView: View {
                                 }
                             }
                     }
+                    // En altta yalnız "Kartları sırala" düğmesi (27 Aralık 2026, patronun isteği; "Daha fazla" bölümü kalktı)
+                    Button { editingCards = true } label: {
+                        Label(L("common.more"), systemImage: "slider.horizontal.3").frame(maxWidth: .infinity).padding(.vertical, 6)
+                    }
+                    .buttonStyle(.bordered).buttonBorderShape(.capsule).tint(Theme.accent)
+                    // Apple Hava Durumu işareti aynı sayfanın en altında (27 Aralık 2026, patronun isteği; App Review 5.2.5:
+                    // WeatherKit verisinin gösterildiği ekranda görünür olmalı)
+                    AppleWeatherMark().padding(.top, 8)
                 } else if failed {
                     Text(L("weather.error")).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
                     Button(L("weather.retry")) { Task { await load(place) } }.tint(Theme.accent)
@@ -66,7 +78,14 @@ struct WeatherView: View {
             .padding(16)
             .frame(maxWidth: 560)
             .frame(maxWidth: .infinity)
+            .coordinateSpace(name: "wxPage")
+            .onPreferenceChange(DailyAnchorKey.self) { bottom in
+                guard bottom > 0, viewH > 0 else { return }
+                let want = min(max(0, viewH - (bottom - gap) - 6), viewH * 0.6)
+                if abs(want - gap) > 1 { gap = want }
+            }
         }
+        .background(GeometryReader { g in Color.clear.onAppear { viewH = g.size.height }.onChange(of: g.size.height) { _, h in viewH = h } })
         // Hava neyse ekran öyle (4 Kasım 2026, sahibin isteği): canlandırma açıkken yağmur, kar, bulut bütün sayfada;
         // okunurluk için sahnenin üstünde hafif karartma, yazılar koyu temanın açık renkleri
         .background {
@@ -80,28 +99,19 @@ struct WeatherView: View {
             }
         }
         .environment(\.colorScheme, pageScene != nil ? .dark : colorScheme)
-        .navigationTitle(L("weather.h1"))
-        .navigationBarTitleDisplayMode(.large)
-        .toolbar {
-            if data != nil {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        Button { sharing = true } label: { Label(L("share.card"), systemImage: "square.and.arrow.up") }
-                        Button { editingCards = true } label: { Label(L("weather.cards"), systemImage: "arrow.up.arrow.down") }
-                    } label: { Image(systemName: "ellipsis") }
-                    .accessibilityLabel(L("common.more"))
-                }
-            }
-        }
-        .sheet(isPresented: $editingCards) { WeatherCardsEditor(orderRaw: $orderRaw) }
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $editingCards) { WeatherCardsEditor(orderRaw: $orderRaw, onRaw: $onRaw) }
         .task(id: place.key) { await load(place) }
+        .onAppear {
+            WeatherCards.migrate(&orderRaw, &onRaw)
+            // Kilit ekranında ve Dynamic Island'da hava varsayılan açık (27 Aralık 2026, patronun isteği): kişi hiç
+            // seçmediyse sayfaya ilk girişte açılır (Live Activity izin istemez); kapatmak Saat görünümü'nden
+            if !LiveWeather.isSet { Task { await LiveWeather.apply(true) } }
+        }
         .sheet(isPresented: Binding(get: { openDay != nil }, set: { if !$0 { openDay = nil } })) {
             if let d = data, let i = openDay, i < d.dailyForecast.count {
                 DayDetailSheet(weather: d, day: d.dailyForecast[i], zone: zone)
             }
-        }
-        .sheet(isPresented: $sharing) {
-            if let d = data { ShareCardSheet(title: L("share.card")) { WeatherShareCard(place: place, weather: d) } }
         }
         .refreshable { await load(place) }
     }
@@ -115,80 +125,43 @@ struct WeatherView: View {
         }
     }
 
-    private func current(_ d: Weather) -> some View {
-        let c = d.currentWeather
-        return VStack(spacing: 6) {
-            // Simge ve sıcaklık yan yana (16 Kasım 2026): tahminler ilk ekrana sığsın
-            HStack(spacing: 14) {
-                icon(c.symbolName, size: 52)
-                Text(temp(c.temperature))
-                    .font(AppFonts.numerals(56))
-            }
-            .environment(\.layoutDirection, .leftToRight)
-            Text(c.condition.description).font(.title3)
-            if let today = d.dailyForecast.first {
-                Text("↑ \(temp(today.highTemperature))   ↓ \(temp(today.lowTemperature))")
-                    .foregroundStyle(Theme.muted)
-                    .environment(\.layoutDirection, .leftToRight)
-            }
-            // Sözlü günlük özet (2. analiz #108)
-            let sum = WeatherSpeech.summary(d, zone: zone)
-            if !sum.isEmpty { Text(sum).font(.subheadline).multilineTextAlignment(.center).padding(.top, 2) }
-        }
-        .frame(maxWidth: .infinity)
-        .modifier(WeatherHero(scene: animate ? WeatherScene(c) : nil))
+    private func feelsLine(_ d: Weather) -> String {
+        // Yalnız hissedilen (27 Aralık 2026, patronun isteği: en düşük/en yüksek kalktı)
+        L("weather.feelsLike") + ": " + temp(d.currentWeather.apparentTemperature)
     }
 
-    /// Şu anki ölçümler (hissedilen, nem, rüzgâr, UV, yağış ihtimali, basınç); 16 Kasım 2026'ya kadar üst kartın içindeydi
-    private func nowCard(_ d: Weather) -> some View {
+    private func current(_ d: Weather) -> some View {
         let c = d.currentWeather
-        let rain = d.hourlyForecast.first(where: { $0.date >= Date().addingTimeInterval(-3600) })?.precipitationChance ?? 0
-        return VStack(alignment: .leading, spacing: 10) {
-            SectionTitle(text: L("weather.now"))
-            let tc = c.temperature.converted(to: .celsius).value, fc = c.apparentTemperature.converted(to: .celsius).value
-            let wk = c.wind.speed.converted(to: .kilometersPerHour).value
-            Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 8) {
-                GridRow {
-                    pill(L("weather.feelsLike"), temp(c.apparentTemperature), WeatherWords.feels(tc, fc).map { L($0) })
-                    pill(L("weather.humidity"), Fmt.percent(Int((c.humidity * 100).rounded())), L(WeatherWords.humidity(c.humidity * 100)))
-                }
-                GridRow {
-                    pill(L("weather.wind"), Units.wind(c.wind.speed), L(WeatherWords.wind(wk)))
-                    pill(L("weather.uv"), "\(c.uvIndex.value)", L(WeatherWords.uv(Double(c.uvIndex.value))))
-                }
-                GridRow {
-                    pill(L("weather.rainChanceShort"), Fmt.percent(Int((rain * 100).rounded())))
-                    pill(L("weather.pressure"), Units.pressure(c.pressure))
-                }
-            }
+        // Apple Hava'daki düzen (27 Aralık 2026, patronun isteği): konum adı, büyük ince sıcaklık, hissedilen, en düşük ve
+        // en yüksek; durum adı yazılmaz (zeminden ve simgelerden belli). Konum adına dokununca konum değişir.
+        return VStack(spacing: 2) {
+            Text(temp(c.temperature))
+                .font(.system(size: 96, weight: .thin))
+                .environment(\.layoutDirection, .leftToRight)
+                .accessibilityLabel(c.condition.description + ", " + temp(c.temperature))
+            // Yalnız hissedilen; alttaki özet kalktı (27 Aralık 2026, patronun isteği)
+            Text(feelsLine(d)).font(.title3.weight(.medium)).lineLimit(1).minimumScaleFactor(0.7)
+                .environment(\.layoutDirection, .leftToRight)
         }
-        .card()
+        .frame(maxWidth: .infinity)
+        .modifier(WeatherHero(scene: WeatherScene(c)))
     }
 
     @ViewBuilder
     private func card(_ id: String, _ d: Weather, _ place: AppPlace) -> some View {
         switch id {
-        case "hourly": hourly(d)
+        case "hourly": HourlyChartCard(weather: d, zone: zone)
         case "daily": daily(d)
-        case "now": nowCard(d)
         // Resmî uyarılar (2. analiz #112; WeatherKit, kaynak varsa)
-        case "alerts": WeatherAlertsCard(alerts: d.weatherAlerts ?? [])
-        // Saatlik eğri (2. analiz #107)
-        case "chart": HourlyChartCard(weather: d, zone: zone)
-        // Dışarıdaki işlere uygunluk (2. analiz #113)
-        case "activities": ActivitiesCard(weather: d, zone: zone)
         case "details": details(d)
+        case _ where WeatherTiles.ids.contains(id): WeatherTile(id: id, weather: d, zone: zone)
         // Hava kalitesi ve polen (2. analiz #111; Open-Meteo)
         case "air": AirCard(place: place)
         // Güneş yayı ve Ay (2. analiz #109)
         case "sun": SunMoonArc(now: Date(), place: place)
         case "moon": moonCard(place)
-        // Meteogram (WeatherKit) ve model karşılaştırma (Open-Meteo; 2. analiz #114)
-        case "meteogram": MeteogramCard(weather: d, zone: zone)
-        case "models": ModelsCard(place: place)
         case "report": WeatherReportCard(lat: place.lat, lon: place.lon)
         // Kilit ekranında ve Dynamic Island'da hava (4 Kasım 2026, sahibin isteği; kolay aç/kapa)
-        case "live": LiveWeatherToggle().frame(maxWidth: .infinity, alignment: .leading).card()
         default: EmptyView()
         }
     }
@@ -252,7 +225,7 @@ struct WeatherView: View {
             VStack(alignment: .leading, spacing: 8) {
                 SectionTitle(text: L("nature.moonHeading"))
                 HStack(spacing: 12) {
-                    Text(moonPhaseEmoji[moon.phaseIndex]).font(.system(size: 40))
+                    MoonPhaseIcon(index: moon.phaseIndex, size: 40)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(L("nature.phases.\(moonPhaseKeys[moon.phaseIndex])")).font(.headline)
                         Text(T("nature.illumination", Int((moon.illumination * 100).rounded()))).font(.caption).foregroundStyle(Theme.muted)
@@ -261,8 +234,8 @@ struct WeatherView: View {
                     }
                     Spacer()
                     VStack(alignment: .trailing, spacing: 2) {
-                        Text("🌑 " + T("weather.moonDays", days(moon.nextNewMoon))).font(.caption).foregroundStyle(Theme.muted)
-                        Text("🌕 " + T("weather.moonDays", days(moon.nextFullMoon))).font(.caption).foregroundStyle(Theme.muted)
+                        Text(L("nature.phases.new") + ": " + T("weather.moonDays", days(moon.nextNewMoon))).font(.caption).foregroundStyle(Theme.muted)
+                        Text(L("nature.phases.full") + ": " + T("weather.moonDays", days(moon.nextFullMoon))).font(.caption).foregroundStyle(Theme.muted)
                     }
                 }
             }
@@ -308,8 +281,19 @@ struct WeatherView: View {
                 HStack(spacing: 10) {
                     Text(i == 0 ? L("client.today") : L("calendar.weekdaysShort.\(CalendarDay(day.date, timeZone: zone).weekday)"))
                         .frame(width: 52, alignment: .leading)
-                    icon(day.symbolName, size: 20).frame(width: 28)
+                    // Simgenin altında yağış ihtimali (%20 ve üstü; Apple Hava gibi)
+                    VStack(spacing: 0) {
+                        icon(day.symbolName, size: 22)
+                        if day.precipitationChance >= 0.2 {
+                            Text(Fmt.percent(Int((day.precipitationChance * 100).rounded())))
+                                .font(.caption2.weight(.semibold)).foregroundStyle(Color(red: 0.23, green: 0.61, blue: 0.92))
+                        }
+                    }
+                    .frame(width: 40)
                     Text(temp(day.lowTemperature)).foregroundStyle(Theme.muted).frame(width: 40)
+                        .background(i == 2 ? GeometryReader { g in
+                            Color.clear.preference(key: DailyAnchorKey.self, value: g.frame(in: .named("wxPage")).maxY)
+                        } : nil)
                     GeometryReader { g in
                         let w = g.size.width
                         let span = max(1, hi - lo)
@@ -349,13 +333,65 @@ struct WeatherView: View {
 /// Kayıtta olmayan yeni kart sona eklenir.
 enum WeatherCards {
     static let key = "weather.order"
-    static let all = ["hourly", "daily", "now", "alerts", "chart", "activities", "details", "air", "sun", "moon",
-                      "meteogram", "models", "report", "live"]
+    /// 25 Aralık 2026 sadeleştirmesi (Android ile aynı): etkinlik uygunluğu, meteogram ve model karşılaştırması kalktı;
+    /// saatlik eğri saatlik kartın yerine geçti; kartlar açılıp kapanır (`weather.on`), varsayılan beş kart. WeatherKit'in
+    /// resmî uyarı kartı 27 Aralık 2026'da Android ile eşitlemede kalktı (Open-Meteo'da yok)
+    /// 27 Aralık 2026 (patronun isteği; Android ile aynı): "Şimdi" kartı ve hava etkinliğinin anahtarı (Saat görünümü'nde
+    /// duruyor) kalktı; Ay varsayılan açık ve en altta, Güneş ve Ay sondan bir önce; Ayrıntılar ile Güneş ve Ay kapalı
+    /// Tek konulu kartlar (WeatherTiles: UV, rüzgâr, nem, hissedilen, 24 saatlik yağış, basınç, görüş) varsayılan kapalı
+    static let all = ["hourly", "daily", "air", "details"] + WeatherTiles.ids + ["report", "sun", "moon"]
+    static let onKey = "weather.on"
+    static let defaultOn = ["hourly", "daily", "air", "humid", "moon"]
+
+    /// Bir kezlik (27 Aralık 2026, patronun isteği: saatlik kart 10 günlüğün üstünde olsun): eski kayıtta saatlik kart
+    /// kapalıysa ya da aşağıdaysa açılır ve günlük tahminin hemen üstüne alınır
+    static let fixKey = "weather.order.v2"
+    static func migrate(_ orderRaw: inout String, _ onRaw: inout String) {
+        let d = UserDefaults.standard
+        if !d.bool(forKey: fixKey) {
+            d.set(true, forKey: fixKey)
+            var o = order(orderRaw).filter { $0 != "hourly" }
+            o.insert("hourly", at: o.firstIndex(of: "daily") ?? 0)
+            if !orderRaw.isEmpty { orderRaw = o.joined(separator: ",") }
+            if !onRaw.isEmpty {
+                var on = Set(onRaw.split(separator: ",").map(String.init)); on.insert("hourly")
+                onRaw = all.filter(on.contains).joined(separator: ",")
+            }
+        }
+        // İkinci kez (27 Aralık 2026): Ay açılır; Güneş ve Ay ile Ay en alta alınır
+        guard !d.bool(forKey: "weather.order.v3") else { migrateHumid(&onRaw); return }
+        d.set(true, forKey: "weather.order.v3")
+        if !orderRaw.isEmpty { orderRaw = (order(orderRaw).filter { $0 != "sun" && $0 != "moon" } + ["sun", "moon"]).joined(separator: ",") }
+        if !onRaw.isEmpty {
+            let on = Set(onRaw.split(separator: ",").map(String.init)).union(["moon"])
+            onRaw = all.filter(on.contains).joined(separator: ",")
+        }
+        migrateHumid(&onRaw)
+    }
+
+    /// Üçüncü kez (27 Aralık 2026, patronun isteği; Android ile aynı): nem kartı varsayılan açık, kayıtlı seçime bir kez eklenir
+    private static func migrateHumid(_ onRaw: inout String) {
+        let d = UserDefaults.standard
+        guard !d.bool(forKey: "weather.order.v4") else { return }
+        d.set(true, forKey: "weather.order.v4")
+        if !onRaw.isEmpty {
+            let on = Set(onRaw.split(separator: ",").map(String.init)).union(["humid"])
+            onRaw = all.filter(on.contains).joined(separator: ",")
+        }
+    }
+
+    static func shown(_ orderRaw: String, _ onRaw: String) -> [String] {
+        let on = onRaw.isEmpty ? Set(defaultOn) : Set(onRaw.split(separator: ",").map(String.init))
+        return order(orderRaw).filter(on.contains)
+    }
 
     static func order(_ raw: String) -> [String] {
         var out: [String] = []
         for id in raw.split(separator: ",").map(String.init) where all.contains(id) && !out.contains(id) { out.append(id) }
-        for id in all where !out.contains(id) { out.append(id) }
+        // Kayıtta olmayan yeni kart Güneş ve Ay'ın üstüne girer (Ay en altta kalsın)
+        for id in all where !out.contains(id) {
+            if id != "sun", id != "moon", let i = out.firstIndex(of: "sun") { out.insert(id, at: i) } else { out.append(id) }
+        }
         return out
     }
 
@@ -370,13 +406,13 @@ enum WeatherCards {
 
     static func title(_ id: String) -> String {
         switch id {
-        case "hourly": return L("weather.hourlyHeading")
+        case "hourly": return L("wxc.hourly")
         case "daily": return L("weather.dailyHeading10")
-        case "now": return L("weather.now")
         case "alerts": return L("wx.alerts")
         case "chart": return L("weather.card.chart")
         case "activities": return L("act.title")
         case "details": return L("weather.details")
+        case _ where WeatherTiles.ids.contains(id): return WeatherTiles.title(id)
         case "air": return L("aqi.title")
         case "sun": return L("weather.card.sun")
         case "moon": return L("nature.moonHeading")
@@ -391,6 +427,16 @@ enum WeatherCards {
 /// "Kartları sırala": sürükleyerek sıralama listesi ve varsayılana dönüş
 struct WeatherCardsEditor: View {
     @Binding var orderRaw: String
+    @Binding var onRaw: String
+
+    private func isOn(_ id: String) -> Bool {
+        onRaw.isEmpty ? WeatherCards.defaultOn.contains(id) : onRaw.split(separator: ",").map(String.init).contains(id)
+    }
+    private func set(_ id: String, _ v: Bool) {
+        var s = Set(WeatherCards.all.filter(isOn))
+        if v { s.insert(id) } else { s.remove(id) }
+        onRaw = WeatherCards.all.filter(s.contains).joined(separator: ",")
+    }
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -398,7 +444,8 @@ struct WeatherCardsEditor: View {
             List {
                 Section {
                     ForEach(WeatherCards.order(orderRaw), id: \.self) { id in
-                        Text(WeatherCards.title(id))
+                        Toggle(WeatherCards.title(id), isOn: Binding(get: { isOn(id) }, set: { set(id, $0) }))
+                            .tint(Theme.accent)
                     }
                     .onMove { from, to in
                         var o = WeatherCards.order(orderRaw)
@@ -409,11 +456,11 @@ struct WeatherCardsEditor: View {
                     Text(L("weather.cardsHint"))
                 }
                 Section {
-                    Button(L("world.reset")) { orderRaw = "" }.tint(Theme.accent)
+                    Button(L("world.reset")) { orderRaw = ""; onRaw = "" }.tint(Theme.accent)
                 }
             }
             .environment(\.editMode, .constant(.active))
-            .navigationTitle(L("weather.cards"))
+            .navigationTitle(L("common.more"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("common.done")) { dismiss() } } }
         }
@@ -529,7 +576,7 @@ enum WeatherSpeech {
         }
     }
 
-    static func summary(_ d: Weather, zone: TimeZone, now: Date = Date()) -> String {
+    static func summary(_ d: Weather, zone: TimeZone, now: Date = Date(), skipDefault: Bool = false) -> String {
         guard let today = d.dailyForecast.first else { return "" }
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = zone
@@ -541,6 +588,7 @@ enum WeatherSpeech {
         let s = WeatherWords.summary(Array(next), todayMax: today.highTemperature.converted(to: .celsius).value, tomorrowMax: tomorrow)
         switch s.key {
         case "weather.sum.default":
+            if skipDefault { return "" }
             return T(s.key, d.currentWeather.condition.description, Units.temp(today.highTemperature), Units.temp(today.lowTemperature))
         case "weather.sum.colder", "weather.sum.warmer":
             return T(s.key, Units.delta(s.n))
@@ -549,4 +597,10 @@ enum WeatherSpeech {
             return T(s.key, Fmt.time(at, tz: zone))
         }
     }
+}
+
+/// 10 günlük tahminin üçüncü gününün alt kenarı (sayfadaki boşluk bunu ekranın altına getirir)
+private struct DailyAnchorKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
 }

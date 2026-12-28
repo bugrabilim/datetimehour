@@ -82,6 +82,8 @@
     <string name="prayer_method_kemenagNote">Kemenag 방식은 저지대 기준입니다. 고지대(해발 약 600m 이상)에서는 Kemenag의 일출과 마그립 시각이 4~5분 다릅니다. 임삭은 예방 차원에서 파즈르 10분 전입니다.</string>
     <string name="prayer_method_rowImsak">임삭</string>
     <string name="prayer_method_rowDuha">두하</string>
+    <string name="prayer_method_highLatLabel">고위도 규칙</string>
+    <string name="prayer_method_highLatNote">여름에 밤이 짧으면 파즈르가 매우 이르고 이샤가 매우 늦을 수 있습니다. 선택한 규칙은 파즈르와 이샤를 일출과 일몰로부터 밤의 이 비율 안에 둡니다. 지역 모스크나 단체에 어떤 규칙을 쓰는지 물어보세요.</string>
     <string name="prayer_method_names_diyanet">디야넷(튀르키예)</string>
     <string name="prayer_method_names_mwl">무슬림 세계 연맹</string>
     <string name="prayer_method_names_isna">북미 이슬람 협회(ISNA)</string>
@@ -127,7 +129,7 @@
     <string name="wear_noLocation">위치를 알 수 없어 이스탄불을 보여 줍니다.</string>
     <string name="wear_phonePlace">iPhone의 장소</string>
     <string name="wear_today">오늘</string>
-    <string name="prayer_method_app">계산 방법</string>
+    <string name="prayer_method_app">기도 시간 계산</string>
     <string name="prayer_method_appNote">튀르키예에서 공식 시간은 디야넷의 것입니다. 선택한 방법에 따라 시간, 알림, 알람, 월간 표가 바뀝니다. 홈 화면 위젯과 워치는 디야넷 방법을 유지합니다.</string>
     <string name="prayer_arc_title">태양과 달</string>
     <string name="prayer_arc_day">일몰까지 %1$s</string>
@@ -181,5 +183,18 @@
     <string name="watch_countdown_name">카운트다운</string>
     <string name="watch_countdown_desc">휴대폰에 있는 가장 가까운 카운트다운.</string>
     <string name="watch_countdown_none">카운트다운 없음</string>
+    <string name="prayer_adjust_title">분 단위 조정</string>
+    <string name="prayer_adjust_note">다니는 모스크의 시간표와 몇 분 차이가 나면 여기서 시간을 옮기세요. 알림, 알람, 위젯, 라마단 시간표에도 적용됩니다.</string>
+    <string name="prayer_adjust_reset">초기화</string>
+    <string name="prayer_adjust_min">%1$s분</string>
+    <string name="prayer_asrShafi">아스르 (샤피이)</string>
+    <string name="prayer_asrHanafiAlt">아스르 (하나피)</string>
+    <string name="prayer_highLat_title">고위도 규칙</string>
+    <string name="prayer_highLat_auto">자동 (필요할 때만 밤의 7분의 1)</string>
+    <string name="prayer_highLat_seventh">밤의 7분의 1</string>
+    <string name="prayer_highLat_midnight">밤의 중간</string>
+    <string name="prayer_highLat_angle">각도 기준 비율</string>
+    <string name="prayer_highLat_note">여름에 밤이 짧으면 파즈르가 매우 이르고 이샤가 매우 늦을 수 있습니다. 선택한 규칙은 파즈르와 이샤를 일출과 일몰로부터 밤의 이 비율 안에 둡니다. 지역 모스크나 단체에 어떤 규칙을 쓰는지 물어보세요.</string>
+    <string name="prayer_tawafAlt">카바 주위를 타와프하는 사람들</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

@@ -121,7 +121,8 @@ object Imsakiye {
         fit(t, place.name, 40f, 700f)
         t.color = GOLD
         c.drawText(place.name, w / 2, 318f, t)
-        val range = dateFull(ramadan.start) + " – " + dateFull(ramadan.endInclusive)
+        // Tarih aralığı ve hesap yöntemi (26 Aralık 2026: paylaşılan görselde hangi takvimle hesaplandığı yazar)
+        val range = dateFull(ramadan.start) + " – " + dateFull(ramadan.endInclusive) + " · " + PrayerMethod.label(place)
         val tn = text(Typeface.NORMAL)
         fit(tn, range, 26f, 860f)
         tn.color = argb(0.85, CREAM)

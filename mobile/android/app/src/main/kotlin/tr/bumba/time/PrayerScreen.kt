@@ -3,6 +3,7 @@ package tr.bumba.time
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.border
 import androidx.compose.ui.draw.clip
@@ -27,6 +28,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
@@ -58,6 +60,8 @@ import java.time.YearMonth
  */
 @Composable
 fun PrayerScreen() {
+    // İzinler sayfaya ilk girişte (24 Aralık 2026, patronun kararı, soru 114)
+    PageGate("prayer", listOf("dnd"))
     var page by rememberSaveable { mutableStateOf<String?>(null) }
     val place = AppPlace.current()
     val ramadan = Imsakiye.nextRamadan(place.today())
@@ -68,20 +72,17 @@ fun PrayerScreen() {
         "method" -> { BackHandler { page = null }; PrayerMethodScreen { page = null }; return }
         // İbadet bölümü (Religion.kt)
         "quran" -> { BackHandler { page = null }; QuranScreen { page = null }; return }
-        "duas" -> { BackHandler { page = null }; DuasScreen { page = null }; return }
+        "duas", "esma", "hadith" -> { val start = page!!; ReadingsScreen(start) { page = null }; return }
         "zikir" -> { BackHandler { page = null }; ZikirScreen { page = null }; return }
         // Halkalar (üyelik aşama 2b): ortak zikir ve hatim
-        "circles" -> { BackHandler { page = null }; CirclesScreen({ page = null }) { Nav.tool("account") }; return }
+        "circles" -> { BackHandler { page = null }; GroupsHub("circles") { page = null }; return }
         "track" -> { BackHandler { page = null }; TrackerScreen { page = null }; return }
         "zakat" -> { BackHandler { page = null }; ZakatScreen { page = null }; return }
         "reldays" -> { BackHandler { page = null }; ReligiousDaysScreen { page = null }; return }
         "greet" -> { BackHandler { page = null }; GreetingScreen { page = null }; return }
-        "esma" -> { BackHandler { page = null }; EsmaScreen { page = null }; return }
         "kaaba" -> { BackHandler { page = null }; KaabaScreen { page = null }; return }
-        "hadith" -> { BackHandler { page = null }; HadithScreen { page = null }; return }
         "guide" -> { BackHandler { page = null }; PrayerGuideScreen({ page = null }) { page = "duas" }; return }
-        // İbadet sayfası (2. analiz #199): bütün ibadet bölümleri tek listede
-        "worship" -> { BackHandler { page = null }; WorshipHub({ page = null }) { page = it }; return }
+        "more" -> { BackHandler { page = null }; PrayerMore(place, ramadan, { page = null }) { page = it }; return }
         "imsakiye" -> if (ramadan != null) {
             BackHandler { page = null }
             ImsakiyeScreen(place, ramadan) { page = null }
@@ -95,31 +96,33 @@ fun PrayerScreen() {
     NotifyPrefs.load()
     Column(Modifier.fillMaxSize()) {
         val shareCtx = androidx.compose.ui.platform.LocalContext.current
-        SubBar(L("tab.prayer"), actions = {
-            IconButton(onClick = { page = "notify" }) {
-                Icon(
-                    if (NotifyPrefs.enabled) Icons.Filled.Notifications else Icons.Outlined.Notifications,
-                    L("notify.heading"), tint = Theme.c.accent,
-                )
-            }
-        })
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(top = 16.dp, bottom = 16.dp),
             horizontalAlignment = Alignment.Start,
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            PlacePicker()
+            // Başlık ve sağ üstteki zil yok; konum hava sayfasındaki gibi sağ üstte, köşeden içeride
+            // (27 Aralık 2026, patronun isteği). iOS'ta da aynı.
+            Row(Modifier.fillMaxWidth().padding(start = 40.dp, end = 6.dp, top = 4.dp), horizontalArrangement = Arrangement.End) {
+                PlacePicker(Modifier.heightIn(min = 48.dp))
+            }
             SavedPlaceChips()
-            // Bugünün miladi ve hicri tarihi (Diyanet takvimi)
-            Hijri.date(today)?.let { Text(Fmt.longDate(today) + " · " + it.text, color = Theme.c.muted, fontSize = 13.sp) }
-            UpcomingReligiousLine(today) { page = "reldays" }
+            // Bugünün miladi ve hicri tarihi büyük (Diyanet takvimi)
+            Text(Fmt.longDate(today), color = Theme.c.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold, fontFamily = AppFonts.heading)
+            Hijri.date(today)?.let { Text(it.text, color = Theme.c.text, fontSize = 19.sp) }
+            UpcomingReligiousLine(today, big = true) { page = "reldays" }
             if (next != null) SkyCountdown(entries, next, now)
+            // Kâbe ve tavaf (27 Aralık 2026, patronun isteği); iOS'ta da aynı
+            TawafView()
+            // Ramazan kartı (26 Aralık 2026): yalnız Şaban'ın son haftası, Ramazan ve bayramın ilk günü
+            RamadanCard(place, now) { page = it }
             var trackV by remember { androidx.compose.runtime.mutableIntStateOf(0) }
             val inline = TrackX.inline
             AppCard {
                 SectionTitle(L("prayer.today"))
                 // Kemenag'ın ek satırları: ihtiyat imsakı sabahtan önce, duha güneşten sonra (yalnız o yöntemde)
                 val extraRows = remember(today, place) { place.extraRows(today) }
+                val altAsr = remember(today, place) { place.altAsr(today) }
                 @Composable fun SubRow(label: String, at: java.time.Instant?) {
                     if (at == null) return
                     Row(Modifier.fillMaxWidth().padding(start = 42.dp, end = 10.dp, top = 2.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -146,37 +149,58 @@ fun PrayerScreen() {
                         if (inline) PrayedMark(today, e, now, trackV) { trackV++ }
                     }
                     if (e.prayer == Prayer.SUNRISE) SubRow(L("prayer.method.rowDuha"), extraRows?.second)
+                    if (e.prayer == Prayer.ASR && altAsr != null) SubRow(L(if (altAsr.first) "prayer.asrHanafiAlt" else "prayer.asrShafi"), altAsr.second)
                 }
                 if (inline) PrayedSummary(today, entries, now, trackV) { trackV++ }
             }
-            PrayerVisual(now, place, entries)
-            // Bayram namazı (Diyanet: güneş + 38 dk), ezani saat ve Türkiye Takvimi ek vakitleri yalnız Diyanet yönteminde
-            val diyanet = PrayerMethod.isDiyanet(place)
-            if (diyanet) BayramRow(today, now, place)
-            if (diyanet) EzaniRow(today, now, place)
-            RamadanCountdown(now, place)
-            KerahatCard(entries, place)
-            if (diyanet) ExtraTimesCard(today, place)
-            // İbadet satırı (2. analiz #199): dört kare, hepsi "İbadet" sayfasında; kilit ekranı anahtarı Bildirimler'de
-            Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(L("worship.title"), Modifier.weight(1f), color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-                TextButton(onClick = { page = "worship" }) { Text(L("countdowns.all") + " ›", color = Theme.c.accent) }
+            // Bayram namazı (Diyanet: güneş + 38 dk) yalnız bayram ve arefe günü görünür
+            if (PrayerMethod.isDiyanet(place)) BayramRow(today, now, place)
+            // En altta iki düğme: Bildirimler ve Daha fazla (27 Aralık 2026, patronun isteği; "Daha fazla" kendi sayfasında)
+            Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                PrayerButton(if (NotifyPrefs.enabled) Icons.Filled.Notifications else Icons.Outlined.Notifications,
+                    L("settings.notifications"), Modifier.weight(1f)) { page = "notify" }
+                PrayerButton(Icons.Filled.GridView, L("common.more"), Modifier.weight(1f)) { page = "more" }
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                WorshipTile("compass", L("qibla.title"), Modifier.weight(1f)) { page = "qibla" }
-                WorshipTile("book", L("quran.title"), Modifier.weight(1f)) { page = "quran" }
-                WorshipTile("beads", L("zikir.title"), Modifier.weight(1f)) { page = "zikir" }
-                WorshipTile("checklist", L("track.title"), Modifier.weight(1f)) { page = "track" }
-            }
-            // Eski "…" menüsü (sahibin isteği, 15 Kasım 2026: üstteki üç nokta kalktı, içindekiler İbadet'in altında)
+        }
+    }
+}
+
+/** Vakitler'in altındaki iki düğmeden biri (çerçeveli, yarım genişlik) */
+@Composable
+private fun PrayerButton(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, modifier: Modifier, onClick: () -> Unit) {
+    OutlinedButton(onClick = onClick, modifier.heightIn(min = 52.dp),
+        shape = RoundedCornerShape(16.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Theme.c.accent)) {
+        Icon(icon, null, tint = Theme.c.accent)
+        Spacer(Modifier.width(8.dp))
+        Text(title, color = Theme.c.accent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+    }
+}
+
+/** Vakitler › Daha fazla: ibadet bölümleri ve vakit araçları (27 Aralık 2026, patronun isteği: ayrı sayfa) */
+@Composable
+internal fun PrayerMore(place: AppPlace, ramadan: ClosedRange<java.time.LocalDate>?, onBack: () -> Unit, open: (String) -> Unit) {
+    val shareCtx = androidx.compose.ui.platform.LocalContext.current
+    Column(Modifier.fillMaxSize()) {
+        SubBar(L("common.more"), onBack)
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)) {
             AppCard {
-                ToolRow("share", L("share.prayer")) {
-                    Share.image(shareCtx, ShareCards.prayer(place, java.time.Instant.now()), "vakitler-${place.today(now)}.png", L("share.prayer"))
-                }
-                ToolRow("calendar", L("prayer.monthly")) { page = "monthly" }
-                ToolRow("sliders", L("prayer.method.app"),
-                    if (PrayerMethod.id(place) != "diyanet" || PrayerMethod.hanafi(place)) PrayerMethod.name(PrayerMethod.id(place)) else null) { page = "method" }
-                if (ramadan != null) ToolRow("night", T("imsakiye.title", ramadan.start.year)) { page = "imsakiye" }
+                ToolRow("compass", L("qibla.title")) { open("qibla") }
+                ToolRow("book", L("quran.title")) { open("quran") }
+                ToolRow("beads", L("zikir.title")) { open("zikir") }
+                ToolRow("checklist", L("track.title")) { open("track") }
+                ToolRow("hands", L("readings.title")) { open("duas") }
+                ToolRow("guide", L("guide.title")) { open("guide") }
+                ToolRow("kaaba", L("kaaba.h1")) { open("kaaba") }
+                ToolRow("coin", L("zakat.title")) { open("zakat") }
+                // Tebrik kartları Tümü'den buraya (28 Aralık 2026, patronun isteği)
+                ToolRow("love_letter", L("greet.title")) { open("greet") }
+                // Ayrıntılar, Vakitleri paylaş ve Diğer ibadet bölümleri (Miras, Elifba) kalktı (28 Aralık 2026, patronun kararı, soru 16)
+                ToolRow("calendar", L("prayer.monthly")) { open("monthly") }
+                // "Vakit hesaplama: Diyanet" (28 Aralık 2026, patronun kararı, soru 14: "Hesap yöntemi" anlaşılmıyordu)
+                ToolRow("sliders", L("prayer.method.app"), PrayerMethod.name(PrayerMethod.id(place))) { open("method") }
+                if (ramadan != null) ToolRow("night", T("imsakiye.title", ramadan.start.year)) { open("imsakiye") }
             }
         }
     }
@@ -189,74 +213,13 @@ private fun ToolRow(icon: String, title: String, value: String? = null, onClick:
         verticalAlignment = Alignment.CenterVertically) {
         DuoChip(icon, Theme.c.gold, box = 32.dp, glyph = 19.dp)
         Spacer(Modifier.width(12.dp))
-        Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-        if (value != null) Text(value, color = Theme.c.muted, fontSize = 13.sp, maxLines = 1)
+        // Değer başlığın altında (uzun kurum adı başlığı bölmesin)
+        Column(Modifier.weight(1f).padding(vertical = 4.dp)) {
+            Text(title, color = Theme.c.text, fontSize = 15.sp)
+            if (value != null) Text(value, color = Theme.c.muted, fontSize = 13.sp, maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+        }
         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Theme.c.muted)
-    }
-}
-
-/** İbadet satırındaki kare: simge kutusu ve kısa ad */
-@Composable
-private fun WorshipTile(icon: String, title: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Column(
-        modifier.aspectRatio(1f).paper(radius = 16).clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick).padding(6.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        DuoChip(icon, Theme.c.gold, box = 42.dp, glyph = 25.dp)
-        Spacer(Modifier.height(5.dp))
-        Text(title, color = Theme.c.text, fontSize = 12.sp, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            lineHeight = 14.sp, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-    }
-}
-
-/** İbadet sayfası (2. analiz #199): Vakitler'deki dört karenin "Tümü"sü */
-@Composable
-private fun WorshipHub(onBack: () -> Unit, open: (String) -> Unit) {
-    Column(Modifier.fillMaxSize()) {
-        SubBar(L("worship.title"), onBack)
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            LinkCard("compass", L("qibla.link")) { open("qibla") }
-            LinkCard("kaaba", L("kaaba.h1")) { open("kaaba") }
-            LinkCard("book", L("quran.title")) { open("quran") }
-            LinkCard("hands", L("dua.title")) { open("duas") }
-            LinkCard("sparkles", L("esma.title")) { open("esma") }
-            LinkCard("scroll", L("hadith.title")) { open("hadith") }
-            LinkCard("guide", L("guide.title")) { open("guide") }
-            LinkCard("beads", L("zikir.title")) { open("zikir") }
-            LinkCard("people", L("circle.title")) { open("circles") }
-            LinkCard("checklist", L("track.title")) { open("track") }
-            LinkCard("star_crescent", L("relday.title")) { open("reldays") }
-            LinkCard("love_letter", L("greet.title")) { open("greet") }
-            LinkCard("coin", L("zakat.title")) { open("zakat") }
-        }
-    }
-}
-
-/** Kerahat vakitleri (rakip analizi #12; sitedeki namaz sayfasıyla aynı): yaklaşık 45 dk, açılır kart */
-@Composable
-private fun KerahatCard(entries: List<AppPlace.Entry>, place: AppPlace) {
-    fun at(p: Prayer) = entries.firstOrNull { it.prayer == p }?.at
-    val sr = at(Prayer.SUNRISE) ?: return
-    val dh = at(Prayer.DHUHR) ?: return
-    val mg = at(Prayer.MAGHRIB) ?: return
-    val k = tr.bumba.time.core.PrayerTimes.KERAHAT_MIN * 60L
-    var open by remember { mutableStateOf(false) }
-    AppCard(Modifier.clickable { open = !open }) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(L("prayer.kerahatHeading"), Modifier.weight(1f), color = Theme.c.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
-            Icon(if (open) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, null, tint = Theme.c.muted)
-        }
-        if (open) {
-            for ((key, a, b) in listOf(Triple("israk", sr, sr.plusSeconds(k)), Triple("istiva", dh.minusSeconds(k), dh), Triple("isfirar", mg.minusSeconds(k), mg))) {
-                Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                    Text(L("prayer.kerahatNames.$key"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-                    Text(Fmt.hm(a, place.zone) + "–" + Fmt.hm(b, place.zone), color = Theme.c.text, fontSize = 15.sp, style = Tnum)
-                }
-            }
-            HowItWorks(listOf(L("prayer.kerahatHeading") to L("prayer.kerahatNote")))
-        }
     }
 }
 
@@ -293,7 +256,7 @@ private fun EzaniRow(today: java.time.LocalDate, now: java.time.Instant, place: 
 
 /** Bayram namazı (2. analiz #56): bayramın ilk günü öğleye kadar, arefe günü "yarın"; Diyanet kuralı güneş + 38 dk */
 @Composable
-private fun BayramRow(today: java.time.LocalDate, now: java.time.Instant, place: AppPlace) {
+internal fun BayramRow(today: java.time.LocalDate, now: java.time.Instant, place: AppPlace) {
     fun isBayram(d: java.time.LocalDate) = AppData.events[d].orEmpty().any { (it.key == "rb1" || it.key == "kb1") && it.date == d }
     fun at(d: java.time.LocalDate): java.time.Instant? {
         val day = tr.bumba.time.core.PrayerTimes.times(d, place.lat, place.lon, place.zone)

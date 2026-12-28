@@ -336,6 +336,9 @@ object Speaker {
         "pt" -> Locale.forLanguageTag("pt-BR")
         "hi" -> Locale.forLanguageTag("hi-IN")
         "bn" -> Locale.forLanguageTag("bn-BD")
+        "ms" -> Locale.forLanguageTag("ms-MY")
+        "uz" -> Locale.forLanguageTag("uz-UZ")
+        "kk" -> Locale.forLanguageTag("kk-KZ")
         else -> Locale.forLanguageTag("tr-TR")
     }
 
@@ -449,7 +452,6 @@ fun TimersScreen() {
             EmptyState(Icons.Filled.HourglassBottom, L("timers.heading"), L("timers.multiNote"))
         }
         if (items.isNotEmpty()) {
-            SectionTitle(L("timers.heading"))
             AppCard(padding = 4) {
                 items.forEachIndexed { i, t ->
                     val rem = t.remaining(now)
@@ -466,7 +468,7 @@ fun TimersScreen() {
                             if (t.repeats) Text("↻", color = tint, fontSize = 12.sp)
                         }
                         Spacer(Modifier.width(10.dp))
-                        Column(Modifier.weight(1f)) {
+                        Column(Modifier.weight(1f).clickable { menu = true }) {
                             Text(t.name.ifBlank { clock(t.total / 1000) }, color = Theme.c.muted, fontSize = 13.sp, maxLines = 1)
                             Ltr {
                                 Text(if (done) L("tools.countdown.finished") else clock((rem + 999) / 1000),
@@ -478,7 +480,8 @@ fun TimersScreen() {
                         }
                         // ±10 dk, +1 sa, tekrar, renk (2. analiz #133)
                         Box {
-                            IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, L("timers.more"), tint = Theme.c.accent) }
+                            // Satırdaki "Daha fazla" yazısı kalktı: süreye dokununca açılır (27 Aralık 2026; satır sıkışıyordu)
+                            Spacer(Modifier.size(1.dp))
                             androidx.compose.material3.DropdownMenu(menu, { menu = false }) {
                                 for ((label, d) in listOf("+10 " + L("tools.countdown.minutesShort") to 600_000L, "+1 " + L("tools.countdown.hoursShort") to 3_600_000L,
                                     "−1 " + L("tools.countdown.minutesShort") to -60_000L, "−10 " + L("tools.countdown.minutesShort") to -600_000L)) {

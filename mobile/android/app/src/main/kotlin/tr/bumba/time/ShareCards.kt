@@ -80,6 +80,15 @@ object ShareCards {
             c.save(); c.translate(PAD, y); l.draw(c); c.restore()
             y += l.height + gap
         }
+        /** Meteocons'un durağan görseli (hava, Ay evresi; 27 Aralık 2026'dan beri emoji yerine) */
+        fun pic(name: String, size: Float, gap: Float = 12f) {
+            val id = Meteocons.png(name)
+            if (id == 0) return
+            val bmp = android.graphics.BitmapFactory.decodeResource(Strings.appContext.resources, id) ?: return
+            val x = if (Strings.isRtl) W - PAD - size else PAD
+            c.drawBitmap(bmp, null, RectF(x, y, x + size, y + size), Paint(Paint.FILTER_BITMAP_FLAG))
+            y += size + gap
+        }
         fun row(left: String, right: String, p: TextPaint, gap: Float = 18f) {
             val h = p.fontSpacing
             val a = if (Strings.isRtl) right else left
@@ -127,7 +136,6 @@ object ShareCards {
     fun countdown(item: CountdownItem, now: Instant): Bitmap {
         val at = item.effective(now)
         return render(900) { p ->
-            p.block(item.emoji, paint(120f), 16f)
             p.block(item.title.ifBlank { L("tools.hub.cards.countdown.name") }, paint(64f, bold = true), 20f)
             p.block(countdownText(at, now), paint(96f, bold = true, color = GOLD), 20f)
             p.block(Fmt.longDate(at.atZone(ZoneId.systemDefault()).toLocalDate()), paint(40f, alpha = 220))
@@ -138,7 +146,8 @@ object ShareCards {
     fun weather(place: AppPlace, d: WeatherData): Bitmap = render(980) { p ->
         p.block(place.name, paint(64f, bold = true), 8f)
         p.block(Fmt.longDate(java.time.LocalDate.now(d.zone)), paint(40f, alpha = 220), 24f)
-        p.block(d.condition.icon(d.current.isDay) + "  " + Units.temp(d.current.temp), paint(128f, bold = true, color = GOLD), 12f)
+        p.pic(d.condition.line(d.current.isDay), 160f, 4f)
+        p.block(Units.temp(d.current.temp), paint(128f, bold = true, color = GOLD), 12f)
         p.block(d.condition.label, paint(52f, bold = true), 8f)
         d.today?.let { p.block("↑ ${Units.temp(it.max)}   ↓ ${Units.temp(it.min)}", paint(44f, alpha = 230), 20f) }
         val sum = WeatherSpeech.summary(d)
@@ -151,7 +160,7 @@ object ShareCards {
         val m = tr.bumba.time.core.Nature.moon(day.atTime(21, 0).atZone(place.zone).toInstant().toEpochMilli())
         val rs = moonRiseSet(place, day)
         return render(900) { p ->
-            p.block(MOON_PHASE_EMOJI[m.phaseIndex], paint(160f), 12f)
+            p.pic("moon_${m.phaseIndex}", 180f)
             p.block(L("nature.phases.${MOON_PHASE_KEYS[m.phaseIndex]}"), paint(64f, bold = true, color = GOLD), 12f)
             p.block(T("nature.illumination", Math.round(m.illumination * 100)), paint(44f), 12f)
             p.block(Fmt.longDate(day) + " · " + place.name, paint(40f, alpha = 220), 12f)
@@ -161,10 +170,9 @@ object ShareCards {
 
     /** Odak (2. analiz #105): "Bugün 3 sa 58 dk odaklandım", tur sayısı, seri, en çok çalışılan görev */
     fun focus(minutes: Int, sessions: Int, streak: Int, task: String?): Bitmap = render(860) { p ->
-        p.block("🍅", paint(120f), 12f)
         p.block(T("share.focus", Fmt.hm(minutes * 60)), paint(68f, bold = true, color = GOLD), 16f)
         p.block(T("tools.pomodoro.statLine", sessions, minutes), paint(44f), 12f)
-        if (streak >= 2) p.block("🔥 " + T("tools.pomodoro.streak", streak), paint(44f), 12f)
+        if (streak >= 2) p.block(T("tools.pomodoro.streak", streak), paint(44f), 12f)
         if (!task.isNullOrBlank()) p.block("✦ $task", paint(40f, alpha = 220))
     }
 }

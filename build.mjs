@@ -22,14 +22,14 @@ const ORIGIN = (process.env.SITE_ORIGIN || cfg.origin).replace(/\/+$/, "");
 const HOST = new URL(ORIGIN).host;
 const UMAMI_ID = process.env.UMAMI_ID ?? cfg.umamiId ?? "";
 /* Diller: tr (varsayılan) ve en zorunlu; diğerleri src/i18n/<dil>.json varsa derlenir. */
-const ALL_LANGS = ["tr", "en", "de", "az", "ar", "id", "ur", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn"];
+const ALL_LANGS = ["tr", "en", "de", "az", "ar", "id", "ur", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn", "ms", "uz", "kk"];
 const LANGS = ALL_LANGS.filter((l) => fs.existsSync(path.join(ROOT, "src/i18n", `${l}.json`)));
 const I = Object.fromEntries(LANGS.map((l) => [l, readJson(`src/i18n/${l}.json`)]));
 /* Kapsayıcı takvimler (9 Kasım 2026): takvim başına metin dosyası src/i18n-cal/<id>.json, burada t.cals.<id> olarak birleşir */
 const CAL_TEXTS = loadCalTexts(ROOT);
 for (const l of LANGS) I[l].cals = Object.fromEntries(CALENDARS.map(({ meta }) => [meta.id, CAL_TEXTS[meta.id][l]]));
 const CITIES = readJson("src/data/cities.json");
-const LANG_NAMES = { tr: "Türkçe", en: "English", de: "Deutsch", az: "Azərbaycanca", ar: "العربية", id: "Bahasa Indonesia", ur: "اردو", fa: "فارسی", fr: "Français", ru: "Русский", ja: "日本語", ko: "한국어", zh: "简体中文", fil: "Filipino", th: "ไทย", es: "Español", pt: "Português", hi: "हिन्दी", bn: "বাংলা" };
+const LANG_NAMES = { tr: "Türkçe", en: "English", de: "Deutsch", az: "Azərbaycanca", ar: "العربية", id: "Bahasa Indonesia", ur: "اردو", fa: "فارسی", fr: "Français", ru: "Русский", ja: "日本語", ko: "한국어", zh: "简体中文", fil: "Filipino", th: "ไทย", es: "Español", pt: "Português", hi: "हिन्दी", bn: "বাংলা", ms: "Bahasa Melayu", uz: "Oʻzbekcha", kk: "Қазақша" };
 /* Ortak liste servisinin bildiği diller (bumbagroup.com/api/liste/katil); servis yeni dil eklediğinde buraya yaz */
 const LIST_LANGS = ["tr", "en"];
 /* Sağdan sola yazılan diller */
@@ -405,7 +405,7 @@ function faqHtml(items, headingId) {
 /* SSS: bütün sayfaların soruları tek sayfada (/sss/) toplanır; sayfalarda yalnız oraya bağlantı kalır */
 /* Menüde "Namaz vakitleri" bu dillerde ikinci, diğerlerinde sonda (9 Kasım 2026, sahibin kararı; Müslüman olmayanlar raporu A6).
    Uygulamalardaki ilk kurulum soru sırasıyla aynı dil grubu. Sayfalar ve adresler aynı kalır. */
-const PRAYER_FIRST_LANGS = new Set(["tr", "ar", "id", "ur", "fa", "bn"]);
+const PRAYER_FIRST_LANGS = new Set(["tr", "ar", "id", "ur", "fa", "bn", "ms", "uz", "kk"]);
 const FAQ_ORDER = ["general", "world", "diff", "converter", "planner", "poll", "calendar", "bridge", "countdowns", "stopwatch", "countdown", "alarm", "pomodoro", "week", "tz", "zones", "dst", "tzn", "unix", "worldHol", "datecalc", "timeCalc", "daysUntil", "hijriConv", "interval", "chess", "metronome", "talking", "zodiac", "sleepCalc", "examTimer", "classroom", "embed", "prayer", "qibla", "kaaba", "zakat", "retire", "nature", "sky", "photo", "panchang", "otd", "weather"];
 const FAQ_GROUPS = {};
 function addFaq(lang, id, title, href, items) {
@@ -2102,7 +2102,7 @@ const PROVINCES = readJson("src/data/provinces.json");
 const PRAYER_KEYS = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"];
 /* İl adı: Latin dışı yazılı dillerde kendi yazısıyla (provinces.json ar/ru/fa/ja/ko/zh/th); Türkçe ve Azericede Türkçe
    yazımla; diğerlerinde İ → I */
-const NATIVE_PROV = ["ar", "ru", "fa", "ja", "ko", "zh", "th", "hi", "bn"];
+const NATIVE_PROV = ["ar", "ru", "fa", "ja", "ko", "zh", "th", "hi", "bn", "kk"];
 const provName = (lang, p) => (p[lang] && NATIVE_PROV.includes(lang) ? p[lang] : lang === "tr" || lang === "az" ? p.name : p.name.replace(/İ/g, "I"));
 const prayerPath = (lang, p) => `${ROUTES[lang].prayer}${p.slug}/`;
 
@@ -2135,6 +2135,9 @@ function prayerBody(lang, prov, extra = "") {
           <select id="pr-method" data-pr-method>${Object.keys(s.method.names).map((k) => `<option value="${k}">${esc(s.method.names[k])}</option>`).join("")}</select>
           <label class="field-label" for="pr-asr">${esc(s.method.asrLabel)}</label>
           <select id="pr-asr" data-pr-asr><option value="0">${esc(s.method.asrStd)}</option><option value="1">${esc(s.method.asrHanafi)}</option></select>
+          <div data-pr-highlat-box hidden><label class="field-label" for="pr-highlat">${esc(s.method.highLatLabel)}</label>
+          <select id="pr-highlat" data-pr-highlat>${["", "seventh", "midnight", "angle"].map((k) => `<option value="${k}">${esc(s.method.highLat[k || "auto"])}</option>`).join("")}</select>
+          <p class="meta">${esc(s.method.highLatNote)}</p></div>
           <p class="meta">${esc(s.method.note)}</p>
         </details>
       </div>
@@ -2200,7 +2203,7 @@ const placeClient = (s) => ({ locating: s.locating, locationDenied: s.locationDe
 const RAMADANS = readJson("src/data/holidays.json").ramadans.filter((r) => r.to);
 // Bayramın ilk günleri (Ramazan ve Kurban; bayram namazı satırı için, 2. analiz #56)
 const BAYRAM_DAYS = HOL_YEARS.flatMap((y) => YEAR_DATA[y].events.filter((e) => e.key === "rb1" || e.key === "kb1").map((e) => e.date));
-const prayerClient = (s) => ({ pl: placeClient(s), pr: { nextIn: s.nextIn, monthHeading: s.monthHeading, tableCaption: s.tableCaption, names: s.names, mActive: s.method.active, mNames: s.method.names, mRegion: s.method.region, hanafi: s.method.hanafiShort, bayram: s.bayram, bayramTomorrow: s.bayramTomorrow, bayramNote: s.bayramNote, bayramDays: BAYRAM_DAYS, ezani: s.ezani }, im: { ramadans: RAMADANS, heading: s.imHeading, title: s.imTitle, alt: s.imAlt, day: s.imDay, date: s.imDate, sahur: s.imSahur, iftar: s.imIftar, note: s.imNote, brand: s.imBrand, file: s.imFile, names: s.names, rowImsak: s.method.rowImsak } });
+const prayerClient = (s) => ({ pl: placeClient(s), pr: { nextIn: s.nextIn, monthHeading: s.monthHeading, tableCaption: s.tableCaption, names: s.names, mActive: s.method.active, mNames: s.method.names, mRegion: s.method.region, hanafi: s.method.hanafiShort, bayram: s.bayram, bayramTomorrow: s.bayramTomorrow, bayramNote: s.bayramNote, bayramDays: BAYRAM_DAYS, ezani: s.ezani, iftar: s.imIftar, sahur: s.imSahur }, im: { ramadans: RAMADANS, heading: s.imHeading, title: s.imTitle, alt: s.imAlt, day: s.imDay, date: s.imDate, sahur: s.imSahur, iftar: s.imIftar, note: s.imNote, brand: s.imBrand, file: s.imFile, names: s.names, rowImsak: s.method.rowImsak } });
 const weatherClient = (t) => { const w = t.weather; return { feelsLike: w.feelsLike, humidity: w.humidity, wind: w.wind, windFrom: w.windFrom, rainChance: w.rainChance, loading: w.loading, error: w.error, codes: w.codes, compass: w.compass, fsNeed: t.client.fsWeatherNeed, fsLink: t.client.fsWeatherLink, fsFail: t.client.fsWeatherFail, consent: t.consent.wxBlocked, allow: t.consent.showWeather }; };
 
 /* ---------- Saat dilimi kısaltmaları, yaz saati değişimleri, Unix zamanı (30 Ekim 2026, rakip analizi #25) ----------
@@ -2977,9 +2980,13 @@ function buildQibla(lang) {
 const KAABA = JSON.parse(fs.readFileSync("src/data/kaaba.json", "utf8"));
 const KAABA_CHANNEL = KAABA.channel;
 const KAABA_EMBED = `https://www.youtube-nocookie.com/embed/${KAABA.video}?rel=0&playsinline=1`;
+/* Medine canlı (26 Aralık 2026, Ramazan rakip analizi #17): aynı kurumun Saudi Sunnah TV kanalı, Kâbe sayfasında seçimle */
+const MEDINA_EMBED = `https://www.youtube-nocookie.com/embed/${KAABA.medina.video}?rel=0&playsinline=1`;
+const playerPage = (embed, title) => `<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><title>${title}</title><link rel="stylesheet" href="/assets/kaaba-player.css"></head><body><iframe src="${embed}" title="${title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></body></html>\n`;
 /* Uygulamaların oynatıcı sayfası (betiksiz, dizinlenmez): uygulamalar bunu açar, video kimliği değişince yeni uygulama sürümü
    gerekmez. YouTube yönlendiren (Referer) ister; sayfa sitenin kendi adresinde olduğu için gider. */
-write("kabe-canli/oynatici/index.html", `<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Kaaba live</title><link rel="stylesheet" href="/assets/kaaba-player.css"></head><body><iframe src="${KAABA_EMBED}" title="Kaaba live" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></body></html>\n`);
+write("kabe-canli/oynatici/index.html", playerPage(KAABA_EMBED, "Kaaba live"));
+write("kabe-canli/oynatici-medine/index.html", playerPage(MEDINA_EMBED, "Madinah live"));
 write("assets/kaaba-player.css", "html,body{margin:0;height:100%;background:#000}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}\n");
 const KHUTBA_BASE = "https://dinhizmetleri.diyanet.gov.tr/kategoriler/yayinlarimiz/hutbeler/";
 const KHUTBA = [
@@ -2993,13 +3000,16 @@ function buildKaaba(lang) {
   const s = t.kaaba;
   const trail = [{ name: t.ui.home, path: ROUTES[lang].home }, { name: s.h1, path: ROUTES[lang].kaaba }];
   const yt = `https://www.youtube.com/channel/${KAABA_CHANNEL}/live`;
-  const hero = `<section class="kb" data-kaaba data-kb-src="${esc(KAABA_EMBED)}" aria-labelledby="kb-h">
-      <h2 id="kb-h">${esc(s.liveHeading)}</h2>
+  const ytMd = `https://www.youtube.com/channel/${KAABA.medina.channel}/live`;
+  const hero = `<section class="kb" data-kaaba data-kb-src="${esc(KAABA_EMBED)}" data-kb-src-medina="${esc(MEDINA_EMBED)}" aria-labelledby="kb-h">
+      <h2 id="kb-h" data-kb-heading data-kb-h-medina="${esc(s.liveHeadingMedina)}">${esc(s.liveHeading)}</h2>
+      <div class="seg kb-pick" role="group" aria-label="${esc(s.pick)}"><button type="button" class="btn btn-sm" data-kb-pick="mecca" aria-pressed="true">${esc(s.mecca)}</button><button type="button" class="btn btn-sm btn-ghost" data-kb-pick="medina" aria-pressed="false">${esc(s.medina)}</button></div>
       <div class="kb-player" data-kb-player>
         <p class="meta consent-ph kb-ph" data-kb-ph>${esc(s.blocked)} <button type="button" class="btn btn-sm" data-consent-allow-ext>${esc(s.show)}</button></p>
       </div>
       <noscript><p class="meta">${esc(t.ui.noscript)} <a href="${yt}" target="_blank" rel="noopener">${esc(s.ytLink)}</a></p></noscript>
-      <p class="meta">${esc(s.source)} <a href="${yt}" target="_blank" rel="noopener">${esc(s.ytLink)}</a></p>
+      <p class="meta" data-kb-for="mecca">${esc(s.source)} <a href="${yt}" target="_blank" rel="noopener">${esc(s.ytLink)}</a></p>
+      <p class="meta" data-kb-for="medina" hidden>${esc(s.sourceMedina)} <a href="${ytMd}" target="_blank" rel="noopener">${esc(s.ytLink)}</a></p>
       <p class="meta">${esc(s.offline)}</p>
       <dl class="qb-facts"><div class="fact"><dt>${esc(s.meccaTime)}</dt><dd data-live="time" data-tz="Asia/Riyadh">--:--</dd></div></dl>
     </section>`;

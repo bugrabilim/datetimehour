@@ -8,6 +8,8 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,9 +20,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.PlayCircle
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material3.Icon
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
@@ -33,11 +34,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -76,113 +79,141 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
     }
     fun changed() = PrayerNotifier.reschedule(context)
 
+    // Ana anahtar yok (27 Aralık 2026, patronun isteği): vakitler tek tek açılır. Kapalıyken (ilk kurulumda "Hayır"
+    // ya da eski sürümde kapatılmış) bir vakit açılırsa yalnız o vakit seçilir ve bildirimler açılır.
+    var pending by remember { mutableStateOf<Prayer?>(null) }
+    fun turnOn(p: Prayer) {
+        NotifyPrefs.savePrayers(if (NotifyPrefs.enabled) NotifyPrefs.prayers + p else setOf(p))
+        NotifyPrefs.saveEnabled(true)
+        denied = !PrayerNotifier.notificationsAllowed(context)
+        changed()
+    }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
-        NotifyPrefs.saveEnabled(ok)
+        pending?.let { turnOn(it) }
+        pending = null
         denied = !ok
         changed()
     }
-    fun setEnabled(on: Boolean) {
+    fun toggle(p: Prayer, on: Boolean) {
         if (!on) {
-            NotifyPrefs.saveEnabled(false)
-            denied = false
+            NotifyPrefs.savePrayers(NotifyPrefs.prayers - p)
             changed()
             return
         }
         if (Build.VERSION.SDK_INT >= 33 && !PrayerNotifier.notificationsAllowed(context)) {
+            pending = p
             permission.launch(Manifest.permission.POST_NOTIFICATIONS)
             return
         }
-        val ok = PrayerNotifier.notificationsAllowed(context)
-        NotifyPrefs.saveEnabled(ok)
-        denied = !ok
-        changed()
+        turnOn(p)
     }
+    fun openNotifySettings() = context.startActivity(
+        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),
+    )
 
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("notify.heading"), onBack)
-        Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            // Düzen (sahibin isteği, 15 Kasım 2026: "geniş yer tutuyor, kafa karıştırıyor"): aç/kapat; her vakit tek satır
-            // (anahtar + dokununca o vaktin süre, ses, günleri); genel süre ve ses açılır listede; "Gelişmiş"te kilit
-            // ekranı, vakitte alarm ve sessize alma. iOS'taki NotificationSettingsView ile aynı düzen.
-            AppCard {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(L("notify.enable"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
-                    SoftSwitch(enabled, ::setEnabled, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-                }
-            }
+    // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, patronun kararı, soru 13)
+    SubBar(L("settings.notifications"), onBack)
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        // Düzen: izin satırı (yalnız izin yoksa),
+        // vakitler (sık satırlar, vaktin adına dokununca o vaktin süre, ses, günleri), genel bildirim zamanı ve ses,
+        // en altta kilit ekranında sıradaki vakit ve (Android) sessize alma. iOS'taki NotificationSettingsView ile aynı.
+        // Tek izin satırı (27 Aralık 2026, patronun isteği): önce bildirim izni, o varsa Android 12+'da
+        // "Alarmlar ve hatırlatıcılar" (bildirim tam dakikasında gelsin diye); ikisi de varsa satır yok
+        val exactMissing = enabled && NotifyPrefs.prayers.isNotEmpty() && !exact && Build.VERSION.SDK_INT >= 31
+        if (denied || exactMissing) PermLine(L("notify.permOff"), L("notify.permAllow")) {
             if (denied) {
-                AppCard {
-                    Text(L("notify.denied"), color = Theme.c.text, fontSize = 14.sp)
-                    TextButton(onClick = {
-                        context.startActivity(
-                            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),
-                        )
-                    }) { Text(L("notify.openSettings"), color = Theme.c.accent) }
-                }
-            }
-            if (enabled && !exact && Build.VERSION.SDK_INT >= 31) {
-                AppCard {
-                    Text(L("notify.exact"), color = Theme.c.text, fontSize = 14.sp)
-                    TextButton(onClick = {
-                        context.startActivity(
-                            Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + context.packageName)),
-                        )
-                    }) { Text(L("notify.exactAllow"), color = Theme.c.accent) }
-                }
-            }
-            if (enabled) {
-                PrayersCard(changed = { changed() })
-                AppCard {
-                    ChoiceRow(L("notify.lead"), leadLabel(NotifyPrefs.lead), PrayerAlerts.LEAD_CHOICES.mapIndexed { i, m -> i to leadLabel(m) }) { i ->
-                        NotifyPrefs.saveLead(PrayerAlerts.LEAD_CHOICES[i]); changed()
-                    }
-                    ChoiceRow(L("notify.sound"), L("notify.sound.${NotifyPrefs.sound}"), NotifyPrefs.SOUNDS.mapIndexed { i, x -> i to L("notify.sound.$x") }) { i ->
-                        NotifyPrefs.saveSound(NotifyPrefs.SOUNDS[i]); changed()
-                    }
-                    if (NotifyPrefs.sound == "adhan") {
-                        ChoiceRow(L("notify.adhanVoice"), L("notify.adhan.${NotifyPrefs.adhanVoice}"), NotifyPrefs.ADHAN_VOICES.mapIndexed { i, v -> i to L("notify.adhan.$v") }) { i ->
-                            NotifyPrefs.saveAdhanVoice(NotifyPrefs.ADHAN_VOICES[i]); changed()
-                        }
-                    }
-                    TextButton(onClick = { scope.launch { NotificationSounds.preview(context, NotifyPrefs.sound, NotifyPrefs.lead) } }) {
-                        Icon(Icons.Filled.PlayCircle, null, tint = Theme.c.accent)
-                        Text("  " + L("notify.sound.preview"), color = Theme.c.accent, fontWeight = FontWeight.SemiBold)
-                    }
-                    if (NotifyPrefs.sound == "adhan") {
-                        val credit = if (NotifyPrefs.adhanVoice == "azeez") "notify.sound.adhanCredit" else "notify.adhan.credit.${NotifyPrefs.adhanVoice}"
-                        Text(L(credit), color = Theme.c.muted, fontSize = 11.sp)
-                    }
-                    if (NotifyPrefs.sound == "voice" && voice != null && voice != NotificationSounds.VoiceStatus.GOOD) {
-                        Text(L("notify.sound.betterAndroid"), color = Theme.c.muted, fontSize = 13.sp)
-                    }
-                }
-            }
-            var advanced by remember { mutableStateOf(false) }
+                if (Build.VERSION.SDK_INT >= 33 && !PrayerNotifier.notificationsAllowed(context) && pending == null) {
+                    permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                } else openNotifySettings()
+            } else context.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + context.packageName)))
+        }
+        PrayersCard(changed = { changed() }, toggle = ::toggle)
+        if (enabled && NotifyPrefs.prayers.isNotEmpty()) {
             AppCard {
-                Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).clickable { advanced = !advanced }, verticalAlignment = Alignment.CenterVertically) {
-                    Text(L("alarm.advanced"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-                    Icon(if (advanced) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, tint = Theme.c.muted)
+                ChoiceRow(L("notify.timing"), leadLabel(NotifyPrefs.lead), PrayerAlerts.LEAD_CHOICES.mapIndexed { i, m -> i to leadLabel(m) }) { i ->
+                    NotifyPrefs.saveLead(PrayerAlerts.LEAD_CHOICES[i]); changed()
                 }
-                if (advanced) {
-                    // Bildirim alanında ve kilit ekranında sıradaki vakit (iOS'taki Live Activity karşılığı)
-                    var liveOn by remember { mutableStateOf(Prefs.store.getBoolean(LiveNotifications.PRAYER_KEY, false)) }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(L("live.prayer.toggle"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
-                        SoftSwitch(liveOn, { on ->
-                            liveOn = on
-                            Prefs.store.edit().putBoolean(LiveNotifications.PRAYER_KEY, on).apply()
-                            LiveNotifications.sync(context)
-                        }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+                ChoiceRow(L("notify.sound"), L("notify.sound.${NotifyPrefs.sound}"), NotifyPrefs.SOUNDS.mapIndexed { i, x -> i to L("notify.sound.$x") }) { i ->
+                    NotifyPrefs.saveSound(NotifyPrefs.SOUNDS[i]); changed()
+                }
+                if (NotifyPrefs.sound == "adhan") {
+                    ChoiceRow(L("notify.adhanVoice"), L("notify.adhan.${NotifyPrefs.adhanVoice}"), NotifyPrefs.ADHAN_VOICES.mapIndexed { i, v -> i to L("notify.adhan.$v") }) { i ->
+                        NotifyPrefs.saveAdhanVoice(NotifyPrefs.ADHAN_VOICES[i]); changed()
                     }
                 }
+                // Dinle: küçük düğme (ezan kaydının atfı Hakkında'da)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    androidx.compose.material3.OutlinedButton(
+                        onClick = { scope.launch { NotificationSounds.preview(context, NotifyPrefs.sound, NotifyPrefs.lead) } },
+                        shape = androidx.compose.foundation.shape.RoundedCornerShape(50),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, Theme.c.accent),
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 4.dp),
+                        modifier = Modifier.heightIn(min = 36.dp),
+                    ) {
+                        Icon(Icons.Filled.PlayCircle, null, tint = Theme.c.accent)
+                        Text("  " + L("notify.sound.preview"), color = Theme.c.accent, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                    }
+                }
+                if (NotifyPrefs.sound == "voice" && voice != null && voice != NotificationSounds.VoiceStatus.GOOD) {
+                    Text(L("notify.sound.betterAndroid"), color = Theme.c.muted, fontSize = 13.sp)
+                }
             }
-            if (advanced) {
-                PrayerAlarmCard()
-                PrayerSilentCard()
-            }
+        }
+        // Kilit ekranında sıradaki vakit varsayılan açık, ayarı yok; sessize alma ve vakitte alarm kalktı (27 Aralık 2026, patronun isteği)
+        // Diğer hatırlatmalar (27 Aralık 2026, patronun isteği; Ayarlar › Bildirimler'den taşındı): Ramazan'da ve
+        // Ramazan'dan önceki hafta sahur alarmı, Cuma, Rashdul Qiblat, sünnet oruçlar
+        Text(L("notify.otherTitle"), Modifier.padding(top = 6.dp), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp,
+            fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium)
+        val rState = remember { Ramadan.state(AppPlace.current().today(java.time.Instant.now())) }
+        if (rState.phase == Ramadan.Phase.SOON || rState.phase == Ramadan.Phase.DURING) {
+            AppCard { SahurAlarmRow { resumed++ } }
+        }
+        AppCard(padding = 4) {
+            FeatureToggle(NotifyFeature.FRIDAY, "mosque", Theme.c.gold, ::changed)
+            HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
+            FeatureToggle(NotifyFeature.QIBLA, "kaaba", Theme.c.gold, ::changed)
+            HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
+            val fastOn = FeatureToggle(NotifyFeature.FASTING, "star_crescent", Theme.c.gold, ::changed)
+            if (fastOn) FastingOptions(::changed)
+            HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
+            val kametOn = FeatureToggle(NotifyFeature.KAMET, "bell", Theme.c.gold, ::changed)
+            if (kametOn) KametOptions(::changed)
+            HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
+            FeatureToggle(NotifyFeature.PRAYED, "checklist", Theme.c.gold, ::changed)
+        }
+    }
+    }
+}
+
+/** Kamet hatırlatmasının vakitten sonraki dakikası */
+@Composable
+private fun KametOptions(changed: () -> Unit) {
+    var min by remember { mutableStateOf(FeaturePrefs.kametMinutes) }
+    androidx.compose.foundation.layout.FlowRow(
+        Modifier.fillMaxWidth().padding(start = 50.dp, end = 12.dp, bottom = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        for (m in FeaturePrefs.KAMET_MINUTES) {
+            val on = m == min
+            Text(T("notify.kamet.after", m), Modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(50))
+                .background(if (on) Theme.c.accent else Theme.c.surface2)
+                .clickable { min = m; FeaturePrefs.kametMinutes = m; changed() }
+                .padding(horizontal = 12.dp, vertical = 6.dp), color = if (on) Theme.c.onAccent else Theme.c.text, fontSize = 13.sp)
+        }
+    }
+}
+
+/** Tek satırlık izin uyarısı ve düğmesi */
+@Composable
+private fun PermLine(text: String, action: String, onClick: () -> Unit) {
+    AppCard(padding = 12, background = Theme.c.accentSoft) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(text, Modifier.weight(1f).padding(start = 8.dp), color = Theme.c.text, fontSize = 14.sp)
+            TextButton(onClick = onClick) { Text(action, color = Theme.c.accent, fontWeight = FontWeight.SemiBold) }
         }
     }
 }
@@ -190,33 +221,38 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
 /** Vakitler (2. analiz #54 ile birleşik): her vakit tek satır, anahtar; satıra dokununca o vaktin süre, ses ve günleri
     (boşsa genel ayar) */
 @Composable
-private fun PrayersCard(changed: () -> Unit) {
+private fun PrayersCard(changed: () -> Unit, toggle: (Prayer, Boolean) -> Unit) {
     @Suppress("UNUSED_VARIABLE") val v = NotifyPrefs.perVersion
     var open by remember { mutableStateOf<Prayer?>(null) }
-    val selected = NotifyPrefs.prayers
+    val selected = if (NotifyPrefs.enabled) NotifyPrefs.prayers else emptySet()
     AppCard {
-        SectionTitle(L("notify.prayers"))
+        SectionTitle(L("notify.toggleTitle"))
         for (p in Prayer.entries) {
             val on = p in selected
             val lead = NotifyPrefs.leadFor(p)
             val snd = NotifyPrefs.rawSoundFor(p)
             val days = NotifyPrefs.days(p)
-            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(enabled = on) { open = if (open == p) null else p },
+            val custom = lead >= 0 || snd.isNotEmpty() || days.isNotEmpty()
+            Row(Modifier.fillMaxWidth().heightIn(min = 40.dp).clickable(enabled = on) { open = if (open == p) null else p },
                 verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(p.title, color = Theme.c.text, fontSize = 16.sp)
-                    if (on) Text(leadLabel(if (lead >= 0) lead else NotifyPrefs.lead), color = Theme.c.muted, fontSize = 13.sp)
+                    if (on && custom) Text(leadLabel(if (lead >= 0) lead else NotifyPrefs.lead) + " · " + L("notify.perPrayer.custom"),
+                        color = Theme.c.muted, fontSize = 12.sp)
                 }
-                if (on) Icon(if (open == p) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, tint = Theme.c.muted)
-                SoftSwitch(on, { x ->
-                    NotifyPrefs.savePrayers(if (x) selected + p else selected - p)
-                    if (!x && open == p) open = null
-                    changed()
-                }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+                // Sık liste: anahtarın en küçük dokunma alanı 36 dp (satırın tamamı 40 dp)
+                androidx.compose.runtime.CompositionLocalProvider(
+                    androidx.compose.material3.LocalMinimumInteractiveComponentSize provides 36.dp,
+                ) {
+                    SoftSwitch(on, { x ->
+                        toggle(p, x)
+                        if (!x && open == p) open = null
+                    }, modifier = Modifier.scale(0.85f), colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+                }
             }
             if (on && open == p) {
                 val leads = listOf(-1) + PrayerAlerts.LEAD_CHOICES
-                ChoiceRow(L("notify.lead"), leadLabel(lead), leads.mapIndexed { i, m -> i to leadLabel(m) }) { i ->
+                ChoiceRow(L("notify.timing"), leadLabel(lead), leads.mapIndexed { i, m -> i to leadLabel(m) }) { i ->
                     NotifyPrefs.saveLeadFor(p, leads[i]); changed()
                 }
                 val sounds = listOf("") + NotifyPrefs.SOUNDS
@@ -242,7 +278,7 @@ private fun PrayersCard(changed: () -> Unit) {
                 }
             }
         }
-        Text(L("notify.perPrayer.note"), color = Theme.c.muted, fontSize = 13.sp)
+        if (selected.isNotEmpty()) Text(L("notify.perPrayer.tap"), color = Theme.c.muted, fontSize = 13.sp)
     }
 }
 

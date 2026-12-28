@@ -43,8 +43,6 @@ enum AppPermissions {
         let cal = EKEventStore.authorizationStatus(for: .event)
         out.append(Item(id: "calendar", icon: "calendar",
                         state: cal == .notDetermined ? nil : (cal == .fullAccess || cal == .writeOnly)))
-        let cam = AVCaptureDevice.authorizationStatus(for: .video)
-        out.append(Item(id: "camera", icon: "camera", state: cam == .notDetermined ? nil : cam == .authorized))
         let mic = AVAudioApplication.shared.recordPermission
         out.append(Item(id: "mic", icon: "mic", state: mic == .undetermined ? nil : mic == .granted))
         let sp = SFSpeechRecognizer.authorizationStatus()
@@ -136,4 +134,71 @@ private struct PermissionRow: View {
             .padding(.vertical, 4)
             .background(on ? Theme.accent : Theme.surface2, in: Capsule())
     }
+}
+
+/// İzinler sayfaya ilk girişte (24 Aralık 2026, patronun kararı, soru 114): her sayfanın izinleri o sayfa ilk açıldığında tek tek,
+/// önce tek cümlelik açıklamayla sorulur (alarm: AlarmKit, mikrofon, konuşma tanıma; takvim; pomodoro: Ekran Süresi;
+/// zamanlayıcı: Sağlık). Sayfa başına bir kez (`perm.page.<sayfa>`). CI ekran görüntülerinde kapalı (`-perm.gate.off`).
+/// Android'deki PageGate ile aynı.
+private struct PageGate: ViewModifier {
+    let page: String
+    let ids: [String]
+    @State private var queue: [String] = []
+
+    func body(content: Content) -> some View {
+        content
+            .task {
+                let d = UserDefaults.standard
+                let key = "perm.page." + page
+                guard !d.bool(forKey: "perm.gate.off"), !d.bool(forKey: key) else { return }
+                d.set(true, forKey: key)
+                var q: [String] = []
+                for id in ids where await Self.undetermined(id) { q.append(id) }
+                queue = q
+            }
+            .alert(queue.first.map { L("perms.\($0).title") } ?? "", isPresented: Binding(get: { !queue.isEmpty }, set: { _ in })) {
+                Button(L("perm.allow")) { let id = queue.removeFirst(); Task { await Self.request(id) } }
+                Button(L("perm.notNow"), role: .cancel) { queue.removeFirst() }
+            } message: {
+                Text((queue.first.map { Onboarding.permWhy($0) } ?? "") + "\n\n" + L("onboard.trust.later"))
+            }
+    }
+
+    /// Henüz sorulmamış mı (verilmiş ya da reddedilmiş izin yeniden sorulmaz)
+    private static func undetermined(_ id: String) async -> Bool {
+        switch id {
+        case "alarm":
+            #if canImport(AlarmKit)
+            if #available(iOS 26.0, *) { return AlarmManager.shared.authorizationState == .notDetermined }
+            #endif
+            return await PrayerNotifier.authorizationStatus() == .notDetermined
+        case "calendar": return EKEventStore.authorizationStatus(for: .event) == .notDetermined
+        case "mic": return AVAudioApplication.shared.recordPermission == .undetermined
+        case "speech": return SFSpeechRecognizer.authorizationStatus() == .notDetermined
+        case "health":
+            return HealthLog.available && HKHealthStore().authorizationStatus(for: HKObjectType.workoutType()) == .notDetermined
+        case "screenTime": return FocusBlock.available && AuthorizationCenter.shared.authorizationStatus == .notDetermined
+        default: return false
+        }
+    }
+
+    private static func request(_ id: String) async {
+        switch id {
+        case "alarm":
+            #if canImport(AlarmKit)
+            if #available(iOS 26.0, *) { _ = try? await AlarmManager.shared.requestAuthorization(); return }
+            #endif
+            _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
+        case "calendar": await DeviceCalendar.shared.requestAccess()
+        case "mic": _ = await AVAudioApplication.requestRecordPermission()
+        case "speech": await withCheckedContinuation { c in SFSpeechRecognizer.requestAuthorization { _ in c.resume() } }
+        case "health": _ = await HealthLog.requestAccess()
+        case "screenTime": _ = await FocusBlock.requestAuthorization()
+        default: break
+        }
+    }
+}
+
+extension View {
+    func pageGate(_ page: String, _ ids: [String]) -> some View { modifier(PageGate(page: page, ids: ids)) }
 }

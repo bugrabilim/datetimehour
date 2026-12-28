@@ -125,10 +125,30 @@ struct ToolPrimaryBar: View {
     let primary: String
     var secondary: String?
     var onSecondary: () -> Void = {}
+    /// "Daha fazla" altta, ana düğmenin yanında (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 5);
+    /// ikincil düğme varsa yalnız simge
+    var more: [MoreItem] = []
     let onPrimary: () -> Void
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 10) {
+            if !more.isEmpty {
+                Menu {
+                    ForEach(more) { item in
+                        Button(role: item.destructive ? .destructive : nil, action: item.action) { Label(item.title, systemImage: item.icon) }
+                    }
+                } label: {
+                    if secondary != nil {
+                        Image(systemName: "square.grid.2x2.fill").foregroundStyle(Theme.accent)
+                            .frame(width: 56, height: 52)
+                            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.accent, lineWidth: 1))
+                            .accessibilityLabel(L("common.more"))
+                    } else {
+                        PageButtonLabel(title: L("common.more"), icon: "square.grid.2x2.fill")
+                    }
+                }
+                .buttonStyle(.plain)
+            }
             if let secondary {
                 RoundButton(title: secondary, action: onSecondary)
             }
@@ -146,7 +166,7 @@ struct MoreItem: Identifiable {
     let title: String
     let icon: String
     var destructive = false
-    let action: () -> Void
+    let action: @MainActor () -> Void
 }
 
 /// "…" menüsü: paylaş, dışa aktar, sıfırla, ayarlar gibi ikincil işler
@@ -161,9 +181,9 @@ struct MoreMenu: View {
                 }
             }
         } label: {
-            Image(systemName: "ellipsis.circle")
+            // "⋯" yerine yazıyla "Daha fazla" (25 Aralık 2026, patronun kararı)
+            Text(L("common.more"))
         }
-        .accessibilityLabel(L("timers.more"))
     }
 }
 
@@ -242,5 +262,142 @@ struct HowItWorksSheet: View {
                 ToolbarItem(placement: .confirmationAction) { Button(L("common.done")) { dismiss() } }
             }
         }
+    }
+}
+
+/// Sayfa sonundaki "Daha fazla" bölümünün satırı (25 Aralık 2026 sadeleştirmesi; Android MoreRow)
+struct MoreLinkRow: View {
+    let icon: String
+    let title: String
+    let action: @MainActor () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Image(systemName: icon).foregroundStyle(Theme.accent).frame(width: 28)
+                Text(title).foregroundStyle(Theme.text)
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+
+// MARK: - Sayfanın altındaki düğmeler (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 5)
+
+/// Çerçeveli, yarım genişlikte düğme (Vakitler'deki gibi; 52 pt)
+struct PageButton: View {
+    let title: String
+    var icon: String? = nil
+    let action: @MainActor () -> Void
+
+    var body: some View {
+        Button(action: action) { PageButtonLabel(title: title, icon: icon) }
+            .buttonStyle(.plain)
+    }
+}
+
+struct PageButtonLabel: View {
+    let title: String
+    var icon: String? = nil
+    @Environment(\.onScene) private var onScene
+
+    var body: some View {
+        let tint = onScene ? Color.white : Theme.accent
+        HStack(spacing: 8) {
+            if let icon { Image(systemName: icon) }
+            Text(title).font(.system(size: 16, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+        }
+        .foregroundStyle(tint)
+        .frame(maxWidth: .infinity, minHeight: 52)
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(tint, lineWidth: 1))
+        .contentShape(Rectangle())
+    }
+}
+
+/// "Daha fazla" düğmesi: dokununca seçenek listesi
+/// "Daha fazla" penceresindeki kare (iki tonlu simge adı, başlık, eylem)
+struct MoreTile {
+    let icon: String
+    let title: String
+    let action: @MainActor () -> Void
+}
+
+/// "Daha fazla" düğmesi; dokununca kare düğmeli alt pencere açılır (28 Aralık 2026, patronun isteği: saat ekranı)
+struct MoreTilesButton: View {
+    let tiles: [MoreTile]
+    @State private var open = false
+
+    var body: some View {
+        Button { open = true } label: { PageButtonLabel(title: L("common.more"), icon: "square.grid.2x2.fill") }
+            .buttonStyle(.plain)
+            .sheet(isPresented: $open) {
+                MoreTilesSheet(tiles: tiles) { open = false }
+                    .presentationDetents([.height(CGFloat(110 + ((tiles.count + 2) / 3) * 86))])
+                    .presentationDragIndicator(.visible)
+            }
+    }
+}
+
+struct MoreTilesSheet: View {
+    let tiles: [MoreTile]
+    let close: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(L("common.more")).font(AppFonts.section).foregroundStyle(Theme.text).padding(.leading, 4)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
+                ForEach(Array(tiles.enumerated()), id: \.offset) { _, t in
+                    Button {
+                        close()
+                        // Pencere kapanınca açılsın (iki pencere üst üste açılamaz)
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { t.action() }
+                    } label: {
+                        // Kutunun içinde ayrıca daire yok (patron: "buton içinde buton olmasın")
+                        VStack(spacing: 6) {
+                            DuoIcon(name: t.icon, size: 26, color: Theme.accent)
+                            Text(t.title).font(.system(size: 13)).foregroundStyle(Theme.text)
+                                .lineLimit(1).minimumScaleFactor(0.8)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 76)
+                        .background(Theme.surface2, in: RoundedRectangle(cornerRadius: 16))
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(16)
+        .padding(.top, 8)
+        .background(Theme.surface.ignoresSafeArea())
+    }
+}
+
+struct MoreButton: View {
+    let items: [(String, () -> Void)]
+
+    var body: some View {
+        Menu {
+            ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                Button(item.0, action: item.1)
+            }
+        } label: {
+            PageButtonLabel(title: L("common.more"), icon: "square.grid.2x2.fill")
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+extension View {
+    /// Araç sayfasında başlık yok, yalnız geri düğmesi (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 1);
+    /// ad geri düğmesi ve ekran okuyucu için durur
+    func hiddenPageTitle() -> some View {
+        self.navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1).accessibilityHidden(true) } }
     }
 }

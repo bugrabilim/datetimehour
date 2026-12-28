@@ -159,7 +159,7 @@ struct MoonDataSection: View {
             LabeledContent(L("moon.firstQuarter"), value: dt(q.0))
             LabeledContent(L("moon.lastQuarter"), value: dt(q.1))
             if let sup {
-                Text("🌕 " + T("sky.superMoon", Fmt.longDate(Date(timeIntervalSince1970: sup / 1000), tz: place.zone)))
+                Text(T("sky.superMoon", Fmt.longDate(Date(timeIntervalSince1970: sup / 1000), tz: place.zone)))
                     .font(.footnote).foregroundStyle(Theme.accent)
             }
         }

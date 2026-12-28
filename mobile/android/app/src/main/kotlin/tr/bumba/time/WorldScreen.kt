@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.RemoveCircle
@@ -55,32 +56,25 @@ import java.time.ZoneId
 import java.time.ZoneOffset
 
 /**
- * Dünya saatleri (iOS'taki WorldClockView): üstte dönen dünya; konum ve "başka bir zamana bak"; seçili şehirler
- * (sitedeki varsayılan 12 şehir) ve saat farkı. Düzenle ve + şehir listesinin başında; düzenlerken çıkar ve sırala.
+ * Dünya saatleri (iOS'taki WorldClockView). 28 Aralık 2026, patronun isteği: başlık, konum seçimi, "Daha fazla",
+ * "Düzenle", "Şehir ekle" ve "başka bir zamana bak" yok; dönen dünyanın altında sağda +, şehir sola çekilince silinir,
+ * basılı tutup sürükleyince yeri değişir.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WorldScreen() {
-    val live = rememberNow()
+    val now = rememberNow()
     val here = ZoneId.systemDefault()
     val keys = Prefs.world.split(",").filter { it.isNotEmpty() }
-    val cities = keys.mapNotNull { k -> WorldEntry.of(k) }
+    val cities = keys.mapNotNull { k -> WorldEntry.of(k) }.associateBy { it.key }
     // Şehre dokununca ayrıntı (2. analiz #129)
     var detail by remember { mutableStateOf<WorldEntry?>(null) }
     var labelsVersion by remember { mutableStateOf(0) }
-    var editing by remember { mutableStateOf(false) }
     var adding by remember { mutableStateOf(false) }
-    var shift by rememberSaveable { mutableStateOf(false) }
-    var whenMs by rememberSaveable { mutableStateOf(System.currentTimeMillis()) }
-    var picking by remember { mutableStateOf<String?>(null) }
-    val now = if (shift) Instant.ofEpochMilli(whenMs) else live
-    // Küre / harita / 24 saat kadranı (2. analiz #129, #131) ve şehir başına hava
-    var view by remember { mutableStateOf(Prefs.store.getString("world.view", "globe") ?: "globe") }
-    val wxVersion = rememberWorldWeather(cities)
+    val wxVersion = rememberWorldWeather(cities.values.toList())
 
     fun save(list: List<String>) = Prefs.saveWorld(list.joinToString(","))
 
-    // Şehir satırı (tek sütunda ya da tablette iki sütunda; 2. analiz #145)
     @Composable
     fun cityRow(city: WorldEntry) {
         labelsVersion
@@ -89,17 +83,12 @@ fun WorldScreen() {
         // Şehirde gün farklıysa ertesi/önceki gün işareti ve haftanın günü
         val dayShift = java.time.temporal.ChronoUnit.DAYS.between(now.atZone(here).toLocalDate(), t.toLocalDate())
         val dayNote = if (dayShift != 0L) (if (dayShift > 0) "+1 " else "−1 ") + Fmt.weekdayShort(t.toLocalDate()) else ""
-        Column(Modifier.padding(horizontal = 16.dp)) {
-            Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).clickable(enabled = !editing) { detail = city }.padding(vertical = 6.dp),
+        Column(Modifier.background(Theme.c.bg).padding(horizontal = 16.dp)) {
+            Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).clickable { detail = city; BadgeStore.hit(Badge.CEVIRICI) }.padding(vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically) {
-                if (editing) {
-                    IconButton(onClick = { save(keys.filter { it != city.key }) }) {
-                        Icon(Icons.Filled.RemoveCircle, L("world.remove"), tint = Theme.c.err)
-                    }
-                }
                 Column(Modifier.weight(1f)) {
                     city.label?.let { Text(it, color = Theme.c.accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1) }
-                    Text((if (city.flag.isNotEmpty()) city.flag + " " else "") + city.name, color = Theme.c.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    Text(city.name, color = Theme.c.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                     Text(
                         when {
                             diff == 0 -> L("client.diffSame")
@@ -111,29 +100,16 @@ fun WorldScreen() {
                     // Yaz saati uyarısı (rakip analizi #30): şehirde 7 gün içinde saat değişiyorsa
                     city.dstNote(now)?.let { Text("⟳ $it", color = Theme.c.accent, fontSize = 12.sp) }
                 }
-                if (editing) {
-                    val i = keys.indexOf(city.key)
-                    IconButton(onClick = { if (i > 0) save(keys.toMutableList().apply { add(i - 1, removeAt(i)) }) }, enabled = i > 0) {
-                        Icon(Icons.Filled.KeyboardArrowUp, null, tint = if (i > 0) Theme.c.accent else Theme.c.muted)
-                    }
-                    IconButton(onClick = { if (i < keys.size - 1) save(keys.toMutableList().apply { add(i + 1, removeAt(i)) }) }, enabled = i < keys.size - 1) {
-                        Icon(Icons.Filled.KeyboardArrowDown, null, tint = if (i < keys.size - 1) Theme.c.accent else Theme.c.muted)
-                    }
-                } else {
-                    // Küçük gök penceresi + kutusuz saat (doğal tasarım 4 Kasım 2026; önceden göz alan açık mavi kutu, 2. analiz #129)
-                    val light = city.light(now)
-                    val fg = Theme.c.text
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    SkyWindow(light)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SkyWindow(city.light(now))
                     Column(horizontalAlignment = Alignment.End) {
                         Ltr {
-                            Text(Fmt.time(t) + (Fmt.ampm(t).let { if (it.isEmpty()) "" else " $it" }),
-                                color = fg, fontSize = 26.sp, fontWeight = FontWeight.Light, style = Tnum)
+                            Text(Fmt.bare(t) + (Fmt.ampm(t).let { if (it.isEmpty()) "" else " $it" }),
+                                color = Theme.c.text, fontSize = 26.sp, fontWeight = FontWeight.Light, style = Tnum)
                         }
                         if (dayNote.isNotEmpty()) Text(dayNote, color = Theme.c.accent, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                         wxVersion
                         WorldWeather.cached(city.key)?.let {
-                            // Hava verisi 3D simgeyle (8 Kasım 2026; metindeki emoji yerine)
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 WeatherIcon(WeatherCode.of(it.code), it.isDay, 16.dp)
                                 Spacer(Modifier.width(3.dp))
@@ -141,74 +117,48 @@ fun WorldScreen() {
                             }
                         }
                     }
-                    }
                 }
             }
             HorizontalDivider(color = Theme.c.border.copy(alpha = 0.5f))
         }
     }
-    // Tablet ve katlanırda iki sütun (düzenlerken tek sütun)
-    val wide = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600 && !editing
+
     LazyColumn(Modifier.fillMaxSize()) {
         item {
-            WorldViewSwitch(view) { view = it; Prefs.store.edit().putString("world.view", it).apply() }
-            when (view) {
-                "map" -> WorldMapCard(cities, now, Modifier.padding(horizontal = 16.dp))
-                "dial" -> WorldDial(cities, now, onShift = { ms -> shift = true; whenMs = ms; BadgeStore.hit(Badge.CEVIRICI) }, Modifier.fillMaxWidth().padding(horizontal = 16.dp))
-                else -> GlobeView(Modifier.fillMaxWidth().height(340.dp))
+            Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp).clip(RoundedCornerShape(24.dp))) {
+                GlobeView(Modifier.fillMaxWidth().height(280.dp))
             }
         }
         item {
-            AppCard(Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(L("settings.location"), Modifier.weight(1f), color = Theme.c.text)
-                    PlacePicker(size = 16.sp)
+            Row(Modifier.fillMaxWidth().padding(end = 6.dp), horizontalArrangement = Arrangement.End) {
+                IconButton(onClick = { adding = true }, Modifier.size(48.dp)) {
+                    Icon(Icons.Filled.Add, L("world.addCity"), tint = Theme.c.accent, modifier = Modifier.size(30.dp))
                 }
-                HorizontalDivider(color = Theme.c.border.copy(alpha = 0.5f))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(L("world.changeTime"), Modifier.weight(1f), color = Theme.c.text)
-                    SoftSwitch(shift, {
-                        shift = it
-                        if (it) whenMs = System.currentTimeMillis()
-                    }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-                }
-                if (shift) {
-                    val t = Instant.ofEpochMilli(whenMs).atZone(here)
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Text(L("converter.whenLabel"), Modifier.weight(1f), color = Theme.c.text)
-                        Text(Fmt.shortDate(t.toLocalDate()), Modifier.clickable { picking = "date" }, color = Theme.c.accent, fontWeight = FontWeight.SemiBold)
-                        Ltr {
-                            Text(Fmt.time(t), Modifier.clickable { picking = "time" }, color = Theme.c.accent, fontWeight = FontWeight.SemiBold)
-                        }
+            }
+        }
+        item {
+            ReorderColumn(keys.filter { it in cities }, onOrder = { save(it) }, spacing = 0.dp) { k ->
+                val city = cities[k] ?: return@ReorderColumn
+                val state = androidx.compose.material3.rememberSwipeToDismissBoxState()
+                androidx.compose.runtime.LaunchedEffect(state.currentValue) {
+                    if (state.currentValue == androidx.compose.material3.SwipeToDismissBoxValue.EndToStart) {
+                        save(Prefs.world.split(",").filter { it.isNotEmpty() && it != k })
                     }
                 }
+                androidx.compose.material3.SwipeToDismissBox(
+                    state, enableDismissFromStartToEnd = false,
+                    backgroundContent = {
+                        Box(Modifier.fillMaxSize().background(Theme.c.err).padding(end = 24.dp), contentAlignment = Alignment.CenterEnd) {
+                            Icon(Icons.Filled.Delete, L("world.remove"), tint = Color.White)
+                        }
+                    },
+                ) { cityRow(city) }
             }
         }
         item {
-            // Düzenle ve + şehir listesinin başında (iOS gibi)
-            Row(
-                Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(L("world.h1"), Modifier.weight(1f), color = Theme.c.muted, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                TextButton(onClick = { editing = !editing }) {
-                    Text(if (editing) L("world.done") else L("home.edit"), color = Theme.c.accent, fontWeight = FontWeight.SemiBold)
-                }
-                IconButton(onClick = { adding = true }) { Icon(Icons.Filled.Add, L("world.addCity"), tint = Theme.c.accent) }
-            }
-        }
-        if (wide) items(cities.chunked(2), key = { it.first().key }) { pair ->
-            Row(Modifier.fillMaxWidth()) {
-                for (c in pair) Box(Modifier.weight(1f)) { cityRow(c) }
-                if (pair.size == 1) Spacer(Modifier.weight(1f))
-            }
-        } else items(cities, key = { it.key }) { city -> cityRow(city) }
-        item {
-            if (cities.any { WorldWeather.cached(it.key) != null }) {
-                Text(L("world.wxNote") + " · " + L("weather.attribution"), Modifier.padding(horizontal = 20.dp, vertical = 6.dp), color = Theme.c.muted, fontSize = 12.sp)
-            }
-            TextButton(onClick = { Prefs.saveWorld(City.DEFAULT_KEYS) }, modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) {
-                Text(L("world.reset"), color = Theme.c.accent, fontSize = 13.sp)
+            // Open-Meteo lisansı atıf ister (CC BY 4.0); yalnız hava gösterilirken
+            if (cities.keys.any { WorldWeather.cached(it) != null }) {
+                Text(L("weather.attribution"), Modifier.padding(16.dp), color = Theme.c.muted, fontSize = 11.sp)
             }
         }
     }
@@ -233,7 +183,7 @@ fun WorldScreen() {
                                 adding = false
                             }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
-                                    Text((if (c.flag.isNotEmpty()) c.flag + " " else "") + c.name, color = Theme.c.text)
+                                    Text(c.name, color = Theme.c.text)
                                     if (c.country.isNotEmpty()) Text(c.country, color = Theme.c.muted, fontSize = 12.sp)
                                 }
                                 Ltr { Text(Fmt.time(Instant.now().atZone(c.zone)), color = Theme.c.muted, fontSize = 13.sp, style = Tnum) }
@@ -246,42 +196,6 @@ fun WorldScreen() {
     }
 
     detail?.let { c -> WorldDetailDialog(c, now, onClose = { detail = null; labelsVersion++ }) }
-
-    // Tarih ve saat seçimi ("başka bir zamana bak"): cihazın saat diliminde
-    when (picking) {
-        "date" -> {
-            val cur = Instant.ofEpochMilli(whenMs).atZone(here)
-            val state = rememberDatePickerState(initialSelectedDateMillis = cur.toLocalDate().atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli())
-            DatePickerDialog(
-                onDismissRequest = { picking = null },
-                confirmButton = {
-                    TextButton(onClick = {
-                        state.selectedDateMillis?.let {
-                            val day = Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate()
-                            whenMs = LocalDateTime.of(day, cur.toLocalTime()).atZone(here).toInstant().toEpochMilli()
-                            BadgeStore.hit(Badge.CEVIRICI)
-                        }
-                        picking = null
-                    }) { Text(L("common.done")) }
-                },
-            ) { DatePicker(state) }
-        }
-        "time" -> {
-            val cur = Instant.ofEpochMilli(whenMs).atZone(here)
-            val state = rememberTimePickerState(cur.hour, cur.minute, is24Hour = !Prefs.h12)
-            AlertDialog(
-                onDismissRequest = { picking = null },
-                confirmButton = {
-                    TextButton(onClick = {
-                        whenMs = cur.withHour(state.hour).withMinute(state.minute).withSecond(0).toInstant().toEpochMilli()
-                        BadgeStore.hit(Badge.CEVIRICI)
-                        picking = null
-                    }) { Text(L("common.done")) }
-                },
-                text = { TimePicker(state) },
-            )
-        }
-    }
 }
 
 /** Şehir ayrıntısı (2. analiz #129): yerel saat ve tarih, saat dilimi, UTC farkı, kısaltma, gün doğumu/batımı ve gün
@@ -297,7 +211,7 @@ private fun WorldDetailDialog(c: WorldEntry, now: Instant, onClose: () -> Unit) 
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (c.country.isNotEmpty()) Text(c.country, color = Theme.c.muted)
-                Ltr { Text(Fmt.time(t) + (Fmt.ampm(t).let { if (it.isEmpty()) "" else " $it" }), color = Theme.c.text, fontSize = 40.sp, fontWeight = FontWeight.Light, style = Tnum) }
+                Ltr { Text(Fmt.bare(t) + (Fmt.ampm(t).let { if (it.isEmpty()) "" else " $it" }), color = Theme.c.text, fontSize = 40.sp, fontWeight = FontWeight.Light, style = Tnum) }
                 Text(Fmt.longDate(t.toLocalDate()), color = Theme.c.text)
                 Text(c.zone.id + " · " + c.abbr(now) + " · " + c.utcOffset(now), color = Theme.c.muted, fontSize = 13.sp)
                 if (c.lat != null && c.lon != null) {
@@ -316,7 +230,10 @@ private fun WorldDetailDialog(c: WorldEntry, now: Instant, onClose: () -> Unit) 
                     }
                 }
                 val moon = tr.bumba.time.core.Nature.moon(now.toEpochMilli())
-                Text(MOON_PHASE_EMOJI[moon.phaseIndex] + " " + L("nature.phases.${MOON_PHASE_KEYS[moon.phaseIndex]}"), color = Theme.c.text)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    MoonPhaseIcon(moon.phaseIndex, 26.dp)
+                    Text(L("nature.phases.${MOON_PHASE_KEYS[moon.phaseIndex]}"), color = Theme.c.text)
+                }
                 c.dstNote(now, 60)?.let { Text("⟳ $it", color = Theme.c.accent, fontSize = 13.sp) }
                 androidx.compose.material3.OutlinedTextField(label, { label = it.take(30) }, Modifier.fillMaxWidth(), singleLine = true,
                     label = { Text(L("world.label")) }, placeholder = { Text(L("world.labelHint")) })

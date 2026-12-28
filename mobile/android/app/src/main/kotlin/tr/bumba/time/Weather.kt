@@ -42,6 +42,8 @@ data class WeatherData(
         val at: Instant, val temp: Double, val code: Int, val rain: Int, val isDay: Boolean, val wind: Double = 0.0,
         val feels: Double = temp, val mm: Double = 0.0, val gust: Double = -1.0, val dir: Double = 0.0,
         val humidity: Double = -1.0, val uv: Double = 0.0,
+        /** hPa (bilinmiyorsa NaN; basınç kartındaki eğilim için) */
+        val pressure: Double = Double.NaN,
     )
     data class Day(
         val date: LocalDate, val code: Int, val max: Double, val min: Double, val rain: Int,
@@ -59,55 +61,46 @@ data class WeatherData(
 }
 
 /** WMO hava kodu → sitedeki anahtar ("weather.codes.<key>") ve simge (gündüz, gece) */
-enum class WeatherCode(val key: String, val day: String, val night: String) {
-    CLEAR("clear", "☀️", "🌙"),
-    MOSTLY_CLEAR("mostlyClear", "🌤️", "🌙"),
-    PARTLY("partly", "⛅", "☁️"),
-    OVERCAST("overcast", "☁️", "☁️"),
-    FOG("fog", "🌫️", "🌫️"),
-    DRIZZLE("drizzle", "🌦️", "🌧️"),
-    FREEZING_DRIZZLE("freezingDrizzle", "🌧️", "🌧️"),
-    RAIN("rain", "🌧️", "🌧️"),
-    FREEZING_RAIN("freezingRain", "🌧️", "🌧️"),
-    SNOW("snow", "🌨️", "🌨️"),
-    SNOW_GRAINS("snowGrains", "❄️", "❄️"),
-    SHOWERS("showers", "🌦️", "🌧️"),
-    SNOW_SHOWERS("snowShowers", "🌨️", "🌨️"),
-    THUNDER("thunder", "⛈️", "⛈️"),
-    THUNDER_HAIL("thunderHail", "⛈️", "⛈️");
+enum class WeatherCode(val key: String) {
+    CLEAR("clear"),
+    MOSTLY_CLEAR("mostlyClear"),
+    PARTLY("partly"),
+    OVERCAST("overcast"),
+    FOG("fog"),
+    DRIZZLE("drizzle"),
+    FREEZING_DRIZZLE("freezingDrizzle"),
+    RAIN("rain"),
+    FREEZING_RAIN("freezingRain"),
+    SNOW("snow"),
+    SNOW_GRAINS("snowGrains"),
+    SHOWERS("showers"),
+    SNOW_SHOWERS("snowShowers"),
+    THUNDER("thunder"),
+    THUNDER_HAIL("thunderHail");
 
     val label: String get() = L("weather.codes.$key")
-    fun icon(isDay: Boolean = true) = if (isDay) day else night
 
     /**
-     * 3D simge adı (4 Kasım 2026, sahibin seçimi: gerçekçi bulut; Icons3D): açık gündüz güneş, gece ay; az bulutlu,
-     * parçalı bulutlu ve sağanakta gündüz güneşli bulut; kapalı bulut; yağmur, kar, sis, fırtına.
+     * Hava simgesi adı (27 Aralık 2026, patronun kararı: emoji yok, hareketli Meteocons; Meteocons.kt): gündüz ve gece eşleri
+     * ayrı (az/parçalı bulutlu, sağanak, kar sağanağı gece ay ile).
      */
     fun line(isDay: Boolean = true): String = when (this) {
         CLEAR -> if (isDay) "sun" else "moon"
-        MOSTLY_CLEAR -> if (isDay) "sun_small_cloud" else "moon"
-        PARTLY -> if (isDay) "sun_cloud" else "cloud"
+        MOSTLY_CLEAR -> if (isDay) "sun_small_cloud" else "moon_cloud"
+        PARTLY -> if (isDay) "sun_cloud" else "moon_cloud"
         OVERCAST -> "cloud"
         FOG -> "fog"
-        SHOWERS -> if (isDay) "sun_rain" else "rain"
-        DRIZZLE, FREEZING_DRIZZLE, RAIN, FREEZING_RAIN -> "rain"
-        SNOW, SNOW_GRAINS, SNOW_SHOWERS -> "snow"
-        THUNDER, THUNDER_HAIL -> "storm"
+        SHOWERS -> if (isDay) "sun_rain" else "moon_rain"
+        DRIZZLE, FREEZING_DRIZZLE -> "drizzle"
+        RAIN -> "rain"
+        FREEZING_RAIN -> "sleet"
+        SNOW, SNOW_GRAINS -> "snow"
+        SNOW_SHOWERS -> if (isDay) "sun_snow" else "moon_snow"
+        THUNDER, THUNDER_HAIL -> if (isDay) "storm_day" else "storm_night"
     }
 
-    /** Widget'taki karşılığı (aynı 3D görsel: res/drawable-nodpi/e3d_*.png) */
-    fun widgetIcon(isDay: Boolean = true): Int = when (line(isDay)) {
-        "sun" -> R.drawable.e3d_sun
-        "moon" -> R.drawable.e3d_moon
-        "sun_small_cloud" -> R.drawable.e3d_sun_small_cloud
-        "sun_cloud" -> R.drawable.e3d_sun_cloud
-        "sun_rain" -> R.drawable.e3d_sun_rain
-        "fog" -> R.drawable.e3d_fog
-        "rain" -> R.drawable.e3d_rain
-        "snow" -> R.drawable.e3d_snow
-        "storm" -> R.drawable.e3d_storm
-        else -> R.drawable.e3d_cloud
-    }
+    /** Widget'taki karşılığı (Meteocons'un durağan görseli: res/drawable-nodpi/mc_*.png) */
+    fun widgetIcon(isDay: Boolean = true): Int = Meteocons.png(line(isDay)).takeIf { it != 0 } ?: R.drawable.mc_cloud
 
     companion object {
         fun of(c: Int): WeatherCode = when (c) {
@@ -166,10 +159,10 @@ object WeatherCache {
             "&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m," +
             "wind_direction_10m,pressure_msl,is_day,uv_index,cloud_cover,wind_gusts_10m,visibility,dew_point_2m" +
             "&hourly=temperature_2m,precipitation_probability,weather_code,is_day,wind_speed_10m," +
-            "apparent_temperature,precipitation,wind_gusts_10m,wind_direction_10m,relative_humidity_2m,uv_index" +
+            "apparent_temperature,precipitation,wind_gusts_10m,wind_direction_10m,relative_humidity_2m,uv_index,pressure_msl" +
             "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max,precipitation_sum," +
             "wind_speed_10m_max,wind_direction_10m_dominant" +
-            "&timezone=auto&forecast_days=14"
+            "&timezone=auto&forecast_days=10"
         val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = 10_000
         c.readTimeout = 15_000
@@ -220,6 +213,7 @@ object WeatherCache {
                 dir = hd("wind_direction_10m", i, 0.0),
                 humidity = hd("relative_humidity_2m", i, -1.0),
                 uv = hd("uv_index", i, 0.0),
+                pressure = hd("pressure_msl", i, Double.NaN),
             )
         }
         val d = o.getJSONObject("daily")
@@ -299,11 +293,11 @@ object WeatherSpeech {
         d.hourly.filter { it.at.isAfter(now.minusSeconds(3600)) }.take(12)
             .map { tr.bumba.time.core.WeatherWords.Hour(it.at.atZone(d.zone).hour, it.code, it.rain, it.wind) }
 
-    fun summary(d: WeatherData, now: Instant = Instant.now()): String {
+    fun summary(d: WeatherData, now: Instant = Instant.now(), skipDefault: Boolean = false): String {
         val today = d.daily.firstOrNull() ?: return ""
         val s = tr.bumba.time.core.WeatherWords.summary(next(d, now), today.max, d.daily.getOrNull(1)?.max)
         return when (s.key) {
-            "weather.sum.default" -> T(s.key, d.condition.label, Units.temp(today.max), Units.temp(today.min))
+            "weather.sum.default" -> if (skipDefault) "" else T(s.key, d.condition.label, Units.temp(today.max), Units.temp(today.min))
             "weather.sum.colder", "weather.sum.warmer" -> T(s.key, Units.delta(s.n))
             else -> T(s.key, Fmt.hm(today.date.atTime(s.hour, 0).atZone(d.zone).toInstant(), d.zone))
         }
@@ -361,54 +355,9 @@ object AirCache {
     }
 }
 
-/** Model karşılaştırma (2. analiz #114): ECMWF, GFS ve ICON'un günlük en yüksek/en düşük sıcaklık ve yağış tahmini */
-data class ModelDay(val date: LocalDate, val max: Double, val min: Double, val mm: Double)
-
-object ModelCache {
-    val MODELS = listOf("ecmwf_ifs025" to "ECMWF", "gfs_seamless" to "GFS", "icon_seamless" to "ICON")
-    private var cache: Triple<String, Long, Map<String, List<ModelDay>>>? = null
-
-    fun seed(lat: Double, lon: Double, data: Map<String, List<ModelDay>>) {
-        cache = Triple(String.format(Locale.ROOT, "%.2f,%.2f", lat, lon), System.currentTimeMillis(), data)
-    }
-
-    suspend fun get(lat: Double, lon: Double): Map<String, List<ModelDay>>? {
-        val k = String.format(Locale.ROOT, "%.2f,%.2f", lat, lon)
-        cache?.let { if (it.first == k && System.currentTimeMillis() - it.second < 60 * 60_000) return it.third }
-        val v = withContext(Dispatchers.IO) {
-            runCatching {
-                val (la, lo) = k.split(",")
-                val url = "https://api.open-meteo.com/v1/forecast?latitude=$la&longitude=$lo&timezone=auto&forecast_days=7" +
-                    "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&models=" + MODELS.joinToString(",") { it.first }
-                val c = URL(url).openConnection() as HttpURLConnection
-                c.connectTimeout = 10_000; c.readTimeout = 15_000
-                val body = try {
-                    if (c.responseCode != 200) error("HTTP ${c.responseCode}")
-                    c.inputStream.bufferedReader().use { it.readText() }
-                } finally { c.disconnect() }
-                parse(JSONObject(body))
-            }.getOrNull()
-        }
-        if (v != null) cache = Triple(k, System.currentTimeMillis(), v)
-        return v
-    }
-
-    fun parse(o: JSONObject): Map<String, List<ModelDay>> {
-        val d = o.getJSONObject("daily")
-        val t = d.getJSONArray("time")
-        return MODELS.associate { (id, name) ->
-            fun arr(n: String) = d.optJSONArray("${n}_$id")
-            val mx = arr("temperature_2m_max"); val mn = arr("temperature_2m_min"); val pr = arr("precipitation_sum")
-            name to (0 until t.length()).mapNotNull { i ->
-                if (mx == null || mn == null || mx.isNull(i) || mn.isNull(i)) null
-                else ModelDay(LocalDate.parse(t.getString(i)), mx.getDouble(i), mn.getDouble(i), pr?.optDouble(i, 0.0)?.takeIf { !it.isNaN() } ?: 0.0)
-            }
-        }.filterValues { it.isNotEmpty() }
-    }
-}
 
 /**
- * Hava simgesi: gerçekçi 3D görsel (4 Kasım 2026, sahibin seçimi; Icons3D, Fluent Emoji 3D). Ekran okuyucuya durumun
+ * Hava simgesi: hareketli Meteocons (27 Aralık 2026, patronun kararı; Meteocons.kt). Ekran okuyucuya durumun
  * adı söylenir. `color` artık kullanılmıyor (eski çağrılar için duruyor).
  */
 @Composable

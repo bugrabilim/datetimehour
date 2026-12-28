@@ -42,7 +42,7 @@ shoot() { # dil bölge klasör dosya bekleme saat-dilimi alt-çubuk [ek argüman
   local extra=()
   if [ -n "$7" ] && [ "$7" != - ]; then extra=(-features.bar "$7"); fi
   SIMCTL_CHILD_TZ="$6" xcrun simctl launch "$UDID" "$BUNDLE" -AppleLanguages "($1)" -AppleLocale "$2" -notify.asked "<true/>" \
-    -dial.seen2 "<true/>" -onboard.seen "<integer>9</integer>" -features "weather,calendar,world,seasons,prayer,tools" \
+    -dial.seen2 "<true/>" -onboard.seen "<integer>9</integer>" -perm.gate.off "<true/>" -features "weather,calendar,world,seasons,prayer,tools" \
     ${extra[@]+"${extra[@]}"} "${@:8}"
   sleep "$5"
   xcrun simctl io "$UDID" screenshot "$OUT/$3/$4.png"
@@ -62,8 +62,8 @@ one() { # sayfa dil-sürümü saat-dilimi önek sıra ad
   local f="$page/$loc" name="${pre}$(printf %02d "$n")-$key"
   case "$key" in
     gece) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -openScreen night -nightMode on ;;
-    saat) if [ "$v" = m ]; then shoot $lang $region "$f" "$name" 6 "$tz" - -clockModel stack -homeItems "$ITEMS"
-          else shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -clockModel stack -homeItems "$ITEMS_N"; fi ;;
+    saat) if [ "$v" = m ]; then shoot $lang $region "$f" "$name" 6 "$tz" - -clockModel classic -homeItems "$ITEMS"
+          else shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -clockModel classic -homeItems "$ITEMS_N"; fi ;;
     kadranlar) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -openScreen dials ;;
     uyku) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -openScreen sleep -sleep.on "<true/>" ;;
     widgetlar) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -openScreen widgets ;;
@@ -72,22 +72,17 @@ one() { # sayfa dil-sürümü saat-dilimi önek sıra ad
     imsakiye) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -openScreen imsakiye ;;
     takvim) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -startTab 2 ;;
     planlayici) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -openScreen planner ;;
-    panchang) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -openScreen panchang ;;
-    takvimler)
-      if [ "$page" = panchang ]; then shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -startTab 2 -cal.extra hindu -cal.hidden religious
-      else shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -startTab 2 -cal.extra "chinese,jewish,hindu,christian" -cal.hidden religious; fi ;;
-    kopru) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -openScreen bridge ;;
+    takvimler) shoot $lang $region "$f" "$name" 6 "$tz" "$bar" -startTab 2 -cal.extra "chinese,jewish,hindu,christian" -cal.hidden religious ;;
     *) echo "bilinmeyen çekim: $key" >&2; exit 1 ;;
   esac
 }
 
-# Satırlar: sayfa dil-sürümü saat-dilimi ad1,ad2,… (köprü tatil yalnız Türkçede: Türkiye'nin tatilleri)
+# Satırlar: sayfa dil-sürümü saat-dilimi ad1,ad2,…
 PLAN=$(python3 -c '
 import json, sys
 for p in json.load(open(sys.argv[1]))["pages"]:
     for loc in p["locales"]:
-        shots = [s for s in p["shots"] if s != "kopru" or loc == "tr"]
-        print(p["id"], loc, p.get("tz", "Europe/Istanbul"), ",".join(shots))' "$PAGES")
+        print(p["id"], loc, p.get("tz", "Europe/Istanbul"), ",".join(p["shots"]))' "$PAGES")
 
 run() { # önek (iPhone: "", iPad: "ipad-")
   echo "$PLAN" | while read -r page loc tz shots; do

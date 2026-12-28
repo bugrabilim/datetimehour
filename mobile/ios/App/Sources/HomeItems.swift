@@ -6,10 +6,12 @@ import WeatherKit
 /// Saat ekranında saatin altında görünebilecek alanlar. Seçim ve sıra "homeItems" anahtarında:
 /// bütün alanlar sırayla, kapalı olanın başında "-" ("date,week,next,-prayers,…").
 enum HomeItem: String, CaseIterable, Identifiable {
-    case date, week, hijri, next, prayers, upcoming, world, weather, sun, globe, battery, alarm
+    case date, week, hijri, next, prayers, upcoming, world, weather, sun, globe, battery, alarm, month
+    /// Haftalık hava; "week" eski hafta numarası alanının anahtarı olduğu için "week-wx" (28 Aralık 2026)
+    case weekWeather = "week-wx"
 
     var id: String { rawValue }
-    var title: String { L("home.item.\(rawValue)") }
+    var title: String { self == .weekWeather ? L("home.item.week") : L("home.item.\(rawValue)") }
 
     var icon: String {
         switch self {
@@ -25,6 +27,8 @@ enum HomeItem: String, CaseIterable, Identifiable {
         case .globe: return "globe.europe.africa"
         case .battery: return "battery.75percent"
         case .alarm: return "alarm"
+        case .month: return "calendar"
+        case .weekWeather: return "umbrella"
         }
     }
 
@@ -43,20 +47,24 @@ enum HomeItem: String, CaseIterable, Identifiable {
         case .globe: return "globe"
         case .battery: return "battery"
         case .alarm: return "alarm"
+        case .month: return "leafcal"
+        case .weekWeather: return "umbrella"
         }
     }
 
     var tint: Color {
         switch self {
-        case .date, .week, .hijri, .upcoming: return Theme.sage
+        case .date, .week, .hijri, .upcoming, .month: return Theme.sage
         case .next, .prayers: return Theme.gold
-        case .world, .weather, .sun, .globe: return Theme.sky
+        case .world, .weather, .sun, .globe, .weekWeather: return Theme.sky
         case .battery, .alarm: return Theme.terra
         }
     }
 
     /// Dönen dünya varsayılan olarak açık (18 Ekim 2026, sahibin isteği); "Düzenle" ile kapatılabilir
-    static let defaultRaw = "-date,-week,-hijri,-next,-prayers,-upcoming,-world,-weather,-sun,-globe,-battery,-alarm" // varsayılan: yalnız saat (30 Ekim 2026)
+    static let defaultRaw = "-date,-next,-prayers,-weather,-world,-upcoming,-alarm,-month,-week-wx" // varsayılan: yalnız saat (30 Ekim 2026)
+    /// 25 Aralık 2026 sadeleştirmesi (Android ile aynı yedi alan): hafta, hicri, Güneş, dönen dünya ve pil kalktı
+    static let shown: [HomeItem] = [.date, .next, .prayers, .weather, .world, .upcoming, .alarm, .month, .weekWeather]
 }
 
 struct HomeLayout {
@@ -68,12 +76,13 @@ struct HomeLayout {
         var enabled = Set<HomeItem>()
         for part in raw.split(separator: ",") {
             let off = part.hasPrefix("-")
-            guard let item = HomeItem(rawValue: String(off ? part.dropFirst() : part)), !order.contains(item) else { continue }
+            guard let item = HomeItem(rawValue: String(off ? part.dropFirst() : part)), HomeItem.shown.contains(item),
+                  !order.contains(item) else { continue }
             order.append(item)
             if !off { enabled.insert(item) }
         }
         // sonradan eklenen alanlar sona; varsayılanda açıksa açık gelir
-        let added = HomeItem.allCases.filter { !order.contains($0) }
+        let added = HomeItem.shown.filter { !order.contains($0) }
         if !added.isEmpty {
             let defaults = HomeLayout(raw: HomeItem.defaultRaw).enabled
             enabled.formUnion(added.filter(defaults.contains))
@@ -199,6 +208,14 @@ struct HomeItemView: View {
             BatteryLine()
         case .alarm:
             NextAlarmCard(now: now)
+        case .month:
+            MonthPart(now: now, width: min(UIScreen.main.bounds.width - 72, 420))
+                .frame(maxWidth: .infinity)
+                .card()
+        case .weekWeather:
+            WeatherPart(kind: .week, place: place, size: 380, alignment: .leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .card()
         }
     }
 }
@@ -340,7 +357,7 @@ private struct WorldMiniCard: View {
             ForEach(Array(cities)) { c in
                 VStack(alignment: .leading, spacing: 0) {
                     Text(c.displayName).font(.caption).foregroundStyle(Theme.muted).lineLimit(1)
-                    Text(Fmt.time(now, tz: c.zone) + (Fmt.ampm(now, tz: c.zone).isEmpty ? "" : " " + Fmt.ampm(now, tz: c.zone)))
+                    Text(Fmt.bare(now, tz: c.zone) + (Fmt.ampm(now, tz: c.zone).isEmpty ? "" : " " + Fmt.ampm(now, tz: c.zone)))
                         .font(.title3.weight(.semibold).monospacedDigit())
                         .foregroundStyle(Theme.text)
                         .environment(\.layoutDirection, .leftToRight)

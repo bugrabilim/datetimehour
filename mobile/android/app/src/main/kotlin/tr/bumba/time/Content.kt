@@ -75,7 +75,7 @@ object Esma {
     fun load(c: Context): List<Name> = runCatching {
         val a = JSONArray(asset(c, "esma.json") ?: "[]")
         // Sütunlar: [ar, Türkçe okunuş, Latin okunuş, tr, en, de, az, id, ur, fa, fr, ru, ja, ko, zh, fil, th, es, pt, hi, bn]; Farsça ve Urducada okunuş yok (ad Arapça yazıyla okunur)
-        val col = when (Strings.lang) { "tr" -> 3; "en" -> 4; "de" -> 5; "az" -> 6; "id" -> 7; "ur" -> 8; "fa" -> 9; "fr" -> 10; "ru" -> 11; "ja" -> 12; "ko" -> 13; "zh" -> 14; "fil" -> 15; "th" -> 16; "es" -> 17; "pt" -> 18; "hi" -> 19; "bn" -> 20; else -> -1 }
+        val col = when (Strings.lang) { "tr" -> 3; "en" -> 4; "de" -> 5; "az" -> 6; "id" -> 7; "ur" -> 8; "fa" -> 9; "fr" -> 10; "ru" -> 11; "ja" -> 12; "ko" -> 13; "zh" -> 14; "fil" -> 15; "th" -> 16; "es" -> 17; "pt" -> 18; "hi" -> 19; "bn" -> 20; "ms" -> 21; "uz" -> 22; "kk" -> 23; else -> -1 }
         (0 until a.length()).map { i ->
             val r = a.getJSONArray(i)
             val read = when (Strings.lang) { "tr", "az" -> r.getString(1); "ur", "fa" -> ""; else -> r.getString(2) }
@@ -85,7 +85,7 @@ object Esma {
 }
 
 @Composable
-fun EsmaScreen(onBack: () -> Unit) {
+fun EsmaScreen(showBar: Boolean = true, onBack: () -> Unit) {
     val context = LocalContext.current
     val all = remember { Esma.load(context) }
     var q by rememberSaveable { mutableStateOf("") }
@@ -94,7 +94,7 @@ fun EsmaScreen(onBack: () -> Unit) {
     val list = q.trim().lowercase().let { s -> if (s.isEmpty()) all else all.filter { it.read.lowercase().contains(s) || it.meaning.lowercase().contains(s) || it.ar.contains(s) } }
     detail?.let { n -> EsmaCard(n) { detail = null } }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("esma.title"), onBack = onBack)
+        if (showBar) SubBar(L("esma.title"), onBack = onBack)
         OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp), placeholder = { Text(L("esma.search")) }, singleLine = true)
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
             items(list, key = { it.no }) { n ->
@@ -121,8 +121,9 @@ object Hadiths {
         val source: String get() = T("hadith.source", narrator, book, no.toString())
     }
 
-    private var cache: List<Hadith>? = null
-    fun load(c: Context): List<Hadith> = cache ?: runCatching {
+    // Önbellek dile bağlı: uygulama içinden dil değişince eski dildeki metin kalmasın
+    private var cache: Pair<String, List<Hadith>>? = null
+    fun load(c: Context): List<Hadith> = cache?.takeIf { it.first == Strings.lang }?.second ?: runCatching {
         val a = JSONArray(asset(c, "hadith.json") ?: "[]")
         val lang = Strings.lang
         fun JSONObject.l(k: String) = getJSONObject(k).let { o -> o.optString(lang).ifEmpty { o.optString("en") } }
@@ -130,7 +131,7 @@ object Hadiths {
             val o = a.getJSONObject(i)
             Hadith(o.getInt("n"), o.getString("ar"), o.l("r"), o.l("s"), if (lang == "ar") "" else o.l("t"))
         }
-    }.getOrDefault(emptyList()).also { cache = it }
+    }.getOrDefault(emptyList()).also { cache = Strings.lang to it }
 
     /** Günün hadisi: yılın gününe göre sırayla (iOS ile aynı: epoch günü mod sayı) */
     fun today(c: Context, day: LocalDate = LocalDate.now()): Hadith? = load(c).let { if (it.isEmpty()) null else it[Math.floorMod(day.toEpochDay(), it.size.toLong()).toInt()] }
@@ -146,11 +147,11 @@ private fun HadithCard(h: Hadiths.Hadith) {
 }
 
 @Composable
-fun HadithScreen(onBack: () -> Unit) {
+fun HadithScreen(showBar: Boolean = true, onBack: () -> Unit) {
     val context = LocalContext.current
     val all = remember { Hadiths.load(context) }
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("hadith.title"), onBack = onBack)
+        if (showBar) SubBar(L("hadith.title"), onBack = onBack)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Hadiths.today(context)?.let { SectionTitle(L("hadith.today")); HadithCard(it) }
             SectionTitle(L("hadith.title"))
@@ -241,7 +242,7 @@ fun CalendarLeafScreen(onBack: () -> Unit) {
     val events = AppData.events[day].orEmpty()
     val locale = Strings.locale
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("leaf.title"), onBack = onBack)
+        SubBar(L("leaf.title"), onBack = onBack, showTitle = false)
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp).pointerInput(iso) {
                 var total = 0f

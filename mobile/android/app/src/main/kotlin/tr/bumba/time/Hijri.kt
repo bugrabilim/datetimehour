@@ -19,13 +19,27 @@ data class HijriDate(val year: Int, val month: Int, val day: Int) {
  *
  * Endonezya takvimi (10 Kasım 2026; assets/hijri-id.json, lib/hijri.mjs hijriTableId: Kemenag takvimi, isbat kararları,
  * dışında MABIMS hesabı): `hijri.cal` "auto" (varsayılan; yer Endonezya'daysa Endonezya, değilse Diyanet), "diyanet" ya da
- * "kemenag". `hijri.offset` −1/0/+1: ay başı bir gün önce/sonra (Hindistan gibi hilalin bir gün geç görüldüğü yerler için).
+ * "kemenag". 26 Aralık 2026 (Ramazan rakip analizi #5): "ummalqura" (Suudi Arabistan'ın resmî takvimi; Java'nın HijrahDate'i)
+ * eklendi; "auto"da Suudi Arabistan, Yemen ve Körfez ülkelerinde Ümmü'l-Kura. `hijri.offset` −1/0/+1: ay başı bir gün önce/sonra (Hindistan gibi hilalin bir gün geç görüldüğü yerler için).
  */
 object Hijri {
     const val CAL = "hijri.cal"
     const val OFFSET = "hijri.offset"
     private var diyanet: List<Triple<Long, Int, Int>> = emptyList()
     private var kemenag: List<Triple<Long, Int, Int>> = emptyList()
+    /** Ümmü'l-Kura ay başları (Java HijrahDate), Diyanet tablosunun aralığında */
+    private val ummalqura: List<Triple<Long, Int, Int>> by lazy {
+        runCatching {
+            val out = ArrayList<Triple<Long, Int, Int>>()
+            for (y in 1446..1454) for (m in 1..12) {
+                val d = LocalDate.from(java.time.chrono.HijrahDate.of(y, m, 1))
+                out += Triple(d.toEpochDay(), y, m)
+            }
+            out += Triple(LocalDate.from(java.time.chrono.HijrahDate.of(1455, 1, 1)).toEpochDay(), 1455, 1)
+            out.toList()
+        }.getOrDefault(emptyList())
+    }
+    private val UMM_REGIONS = setOf("SA", "YE", "AE", "OM", "BH", "KW", "QA")
 
     private fun parse(json: String): List<Triple<Long, Int, Int>> {
         val a = JSONArray(json)
@@ -57,12 +71,19 @@ object Hijri {
     val offset: Int get() = if (Prefs.ready) Prefs.store.getInt(OFFSET, 0).coerceIn(-1, 1) else 0
     /** Yerin bölgesi Endonezya mı (otomatik seçim için) */
     fun regionIsIndonesia(zone: String = placeZone()) = PrayerTimes.region(zone) == "ID"
+    /** Yer Suudi Arabistan, Yemen ya da Körfez'de mi (otomatik seçimde Ümmü'l-Kura) */
+    fun regionIsUmmAlQura(zone: String = placeZone()) = PrayerTimes.region(zone) in UMM_REGIONS
 
-    /** Kullanılan takvim: "diyanet" ya da "kemenag" */
+    /** Kullanılan takvim: "diyanet", "kemenag" ya da "ummalqura" */
     val calendar: String get() = when (setting) {
         "kemenag" -> if (hasKemenag) "kemenag" else "diyanet"
+        "ummalqura" -> if (ummalqura.isNotEmpty()) "ummalqura" else "diyanet"
         "diyanet" -> "diyanet"
-        else -> if (hasKemenag && regionIsIndonesia()) "kemenag" else "diyanet"
+        else -> when {
+            hasKemenag && regionIsIndonesia() -> "kemenag"
+            ummalqura.isNotEmpty() && regionIsUmmAlQura() -> "ummalqura"
+            else -> "diyanet"
+        }
     }
 
     /** Takvim ve düzeltme anahtarı ("diyanet:0" varsayılan): önbellekler bununla yenilenir */
@@ -75,7 +96,7 @@ object Hijri {
     private val table: List<Triple<Long, Int, Int>> get() {
         val k = key
         if (k != cacheKey) {
-            val base = if (calendar == "kemenag") kemenag else diyanet
+            val base = when (calendar) { "kemenag" -> kemenag; "ummalqura" -> ummalqura; else -> diyanet }
             val off = offset.toLong()
             cacheTable = if (off == 0L) base else base.map { Triple(it.first + off, it.second, it.third) }
             cacheKey = k

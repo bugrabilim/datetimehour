@@ -66,35 +66,37 @@ import kotlinx.coroutines.delay
  */
 @Composable
 fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
+    // Alt çubuktan açılan araçta geri düğmesi yok (çubuktaki bir sekme gibi; 24 Aralık 2026, patronun isteği)
+    val fromBar = route != null && route in Features.barTools
     when (route) {
-        "alarm" -> Page(L("tools.hub.cards.alarm.name"), onRoute) { AlarmScreen { onRoute("geo") } }
+        "alarm" -> Page(L("tools.hub.cards.alarm.name"), onRoute, showTitle = false) { AlarmScreen { onRoute("geo") } }
         "geo" -> Page(L("geo.title"), { onRoute("alarm") }) { GeoAlarmsScreen() }
-        "timer" -> Page(L("tools.timer"), onRoute) { TimerScreen() }
-        "stopwatch" -> Page(L("tools.hub.cards.stopwatch.name"), onRoute) { Stopwatch() }
-        "pomodoro" -> Page(L("tools.hub.cards.pomodoro.name"), onRoute) { PomodoroScreen() }
-        "sleep" -> Page(L("sleep.title"), onRoute) { SleepScreen() }
-        "journal" -> Page(L("journal.title"), onRoute) { JournalScreen() }
-        "breath" -> Page(L("breath.title"), onRoute) { BreathScreen() }
-        "study" -> Page(L("study.title"), onRoute) { StudyScreen() }
-        "wakeGame" -> Page(L("wakegame.title"), onRoute) { WakeGameScreen() }
-        "planner" -> Page(L("planner.h1"), onRoute) { MeetingPlannerScreen() }
-        "datecalc" -> Page(L("tools.hub.cards.datecalc.name"), onRoute) { DateCalcScreen() }
+        // Zamanlayıcı kalktı (28 Aralık 2026, patronun isteği); eski bağlantılar geri sayımları açar
+        "timer", "countdowns" -> Page(L("tools.hub.cards.countdown.name"), onRoute, showTitle = false) { CountdownsScreen() }
+        "stopwatch" -> Page(L("tools.hub.cards.stopwatch.name"), onRoute, showTitle = false) { Stopwatch() }
+        "sleep" -> Page(L("sleep.title"), onRoute, back = !fromBar, showTitle = false) { SleepScreen() }
         "settings" -> Page(L("settings.title"), onRoute) { SettingsScreen(onRoute) }
-        "color" -> Page(L("settings.color"), { onRoute("settings") }) { ColorScreen() }
-        "appearance" -> Page(L("look.title"), { onRoute("settings") }) { AppearanceScreen { onRoute(it) } }
+        // Tümü'deki Ayarlar grubunun düğmeleri (28 Aralık 2026): her başlık kendi sayfası
+        "settings:general", "settings:look", "settings:support" -> {
+            Nav.settingsBack = route
+            val g = route.removePrefix("settings:")
+            Page(L(SETTINGS_GROUP_TITLES.getValue(g)), onRoute) { SettingsScreen(onRoute, group = g) }
+        }
+        "color" -> Page(L("settings.color"), { onRoute(Nav.settingsBack) }) { ColorScreen() }
+        "appearance" -> Page(L("look.title"), { onRoute(Nav.settingsBack) }) { AppearanceScreen { onRoute(it) } }
         "dials" -> Page(L("dial.title"), { onRoute("appearance") }) { DialGalleryScreen() }
         "widgets" -> Page(L("widgets.gallery"), { onRoute("appearance") }) { WidgetGalleryScreen() }
-        "homeItems" -> Page(L("home.customize"), { onRoute("settings") }) { HomeItemsEditor() }
-        "features" -> Page(L("features.title"), { onRoute("settings") }) { FeaturesScreen() }
-        "permissions" -> Page(L("perms.title"), { onRoute("settings") }) { PermissionsScreen() }
+        "homeItems" -> Page(L("home.customize"), { onRoute(Nav.settingsBack) }) { HomeItemsEditor() }
+        "features" -> Page(L("features.barTitle"), { onRoute(Nav.settingsBack) }) { FeaturesScreen() }
+        "permissions" -> Page(L("perms.title"), { onRoute(Nav.settingsBack) }) { PermissionsScreen() }
         // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı, e-posta + şifre
-        "account" -> Page(L("account.title"), { onRoute("settings") }) { AccountScreen { onRoute(it) } }
+        "account" -> Page(L("account.title"), { onRoute(null) }) { AccountScreen { onRoute(it) } }
         "about" -> Page(L("settings.about"), onRoute) { AboutScreen() }
-        "shareQr" -> Page(L("support.qr"), { onRoute("settings") }) { ShareQrScreen() }
-        "reportProblem" -> Page(L("account.fbTitle"), { onRoute("settings") }) { FeedbackScreen() }
-        "language" -> Page(L("lang.title"), { onRoute("settings") }) { LanguageScreen() }
-        "badges" -> Page(L("badges.h1"), onRoute) { BadgesScreen() }
-        "notifications" -> Page(L("settings.notifications"), { onRoute("settings") }) { NotificationsScreen(onRoute) }
+        "shareQr" -> Page(L("support.qr"), { onRoute(Nav.settingsBack) }) { ShareQrScreen() }
+        "reportProblem" -> Page(L("account.fbTitle"), { onRoute(Nav.settingsBack) }) { FeedbackScreen() }
+        "language" -> Page(L("lang.title"), { onRoute(Nav.settingsBack) }) { LanguageScreen() }
+        "badges" -> Page(L("badges.h1"), { onRoute(Nav.settingsBack) }) { BadgesScreen() }
+        "notifications" -> Page(L("settings.notifications"), { onRoute(Nav.settingsBack) }) { NotificationsScreen(onRoute) }
         "prayerNotify" -> {
             BackHandler { onRoute("notifications") }
             NotificationSettingsScreen { onRoute("notifications") }
@@ -102,40 +104,33 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         // Tümü'nden açılan ibadet, Ay ve takvim yaprağı sayfaları (kendi geri düğmeleriyle)
         "qibla" -> QiblaScreen { onRoute(null) }
         "quran" -> QuranScreen { onRoute(null) }
-        "duas" -> DuasScreen { onRoute(null) }
+        // Dualar, Esma ve hadis tek sayfa (25 Aralık 2026)
+        "duas", "esma", "hadith" -> ReadingsScreen(route) { onRoute(null) }
         "zikir" -> ZikirScreen { onRoute(null) }
-        "circles" -> CirclesScreen({ onRoute(null) }) { onRoute("account") }
-        "groups" -> GroupsScreen({ onRoute(null) }) { onRoute("account") }
+        // Halkalar ve gruplar tek sayfa (25 Aralık 2026)
+        "circles", "groups" -> GroupsHub(route) { onRoute(null) }
         "track" -> TrackerScreen { onRoute(null) }
         "zakat" -> ZakatScreen { onRoute(null) }
         "reldays" -> ReligiousDaysScreen { onRoute(null) }
-        "greet" -> GreetingScreen { onRoute(null) }
+        "greet" -> GreetingScreen(onBack = if (fromBar) null else ({ onRoute(null) }))
         // Kutlama kartları (nötr vesileler; 10 Kasım 2026)
-        "greetN" -> GreetingScreen(neutral = true) { onRoute(null) }
-        "esma" -> EsmaScreen { onRoute(null) }
+        "greetN" -> GreetingScreen(neutral = true, onBack = if (fromBar) null else ({ onRoute(null) }))
         // Kâbe canlı ve Cuma hutbesi (28 Kasım 2026)
         "kaaba" -> KaabaScreen { onRoute(null) }
-        "hadith" -> HadithScreen { onRoute(null) }
         "guide" -> PrayerGuideScreen({ onRoute(null) }) { onRoute("duas") }
         "leaf" -> CalendarLeafScreen { onRoute(null) }
-        "moon" -> Page(L("moon.calendarLink"), onRoute) { MoonScreen() }
-        "sky" -> Page(L("sky.h1"), onRoute) { SkyScreen() }
-        "sunpath" -> Page(L("sunpath.title"), onRoute) { SunPathScreen() }
-        // Fotoğraf ışığı (9 Kasım 2026): altın/mavi saat, gün doğumu ve batımı tahmini
-        "photo" -> Page(L("photoApp.title"), onRoute) { PhotoLightScreen() }
-        // Panchang ve Rahu Kaal (10 Kasım 2026, Hindistan araştırması #9)
-        "panchang" -> Page(L("panchang.h1"), onRoute) { PanchangScreen() }
-        // Sitedeki dokuz araç (4 Kasım 2026)
-        in SITE_TOOL_TITLES.keys -> Page(L(SITE_TOOL_TITLES.getValue(route!!)), onRoute) { SiteToolScreen(route) }
+        // Ay, gece gökyüzü, Güneş yolu ve fotoğraf ışığı Mevsimler'le birlikte kalktı (28 Aralık 2026, patronun isteği)
+        // Satranç saati (sitedeki araçlardan uygulamada kalan tek araç; 25 Aralık 2026)
+        "chess" -> Page(L("chess.h1"), onRoute, showTitle = false) { ChessClockScreen() }
         else -> if (route?.startsWith("quran:") == true) QuranScreen(route.removePrefix("quran:").toIntOrNull()) { onRoute(null) }
             else AllScreen(onRoute)
     }
 }
 
 @Composable
-private fun Page(title: String, onRoute: (String?) -> Unit, content: @Composable () -> Unit) {
+private fun Page(title: String, onRoute: (String?) -> Unit, back: Boolean = true, showTitle: Boolean = true, content: @Composable () -> Unit) {
     Column(Modifier.fillMaxSize()) {
-        SubBar(title, onBack = { onRoute(null) })
+        SubBar(title, onBack = if (back) ({ onRoute(null) }) else null, showTitle = showTitle)
         Box(Modifier.weight(1f)) { content() }
     }
 }
@@ -305,7 +300,7 @@ private fun Stopwatch() {
                 now = System.currentTimeMillis()
                 saveExtra(extra + StopwatchItem(start = now))
             }) { Text("+ " + L("sw.multi.add"), color = Theme.c.accent) }
-            Text(L("sw.multi.note"), color = Theme.c.muted, fontSize = 13.sp)
+            // Açıklama ana ekranda yok (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4)
             Spacer(Modifier.height(16.dp))
         }
     }

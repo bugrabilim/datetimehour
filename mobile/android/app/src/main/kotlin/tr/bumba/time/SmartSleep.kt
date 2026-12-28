@@ -30,6 +30,8 @@ import tr.bumba.time.core.SmartWake
  * belirtisi (iki dakika hareket) görünce alarmı hemen çaldırır; o alarmın asıl çalması atlanır. Hareket yoksa alarm her
  * zamanki gibi saatinde çalar (AlarmManager), oturum alarmdan 2 dk sonra kendiliğinden kapanır. Mikrofon ve kayıt yok;
  * hareket verisi yalnız bellekte, son 10 dakika.
+ * 27 Aralık 2026 (iOS ile eşitleme; iPhone uygulamayı arka planda askıya alır): oturum yalnız uygulama açıkken (ekran
+ * kararır, SmartSleepDim) ya da uyku sesi çalarken sürer; ikisi de yoksa kapanır ve alarm normal saatinde çalar.
  */
 object SmartSleep {
     const val ACTION_START = "tr.bumba.time.SMART_START"
@@ -46,6 +48,14 @@ object SmartSleep {
     /** Ekranda gösterilen: pencerede hareketli bulunan dakika sayısı ve pencerede izleniyor mu */
     @Volatile var movingMinutes = 0
     @Volatile var watching = false
+    /** Uygulama ekranda mı (MainActivity onStart/onStop) */
+    @Volatile var appVisible = false
+
+    /** Oturum sürebilir mi: uygulama açık ya da uyku sesi çalıyor (iPhone'daki sınırla aynı) */
+    fun allowed(): Boolean = appVisible || SoundService.source == "sleep"
+
+    /** Uygulamadan çıkınca: uyku sesi yoksa oturum kapanır */
+    fun onAppHidden(c: Context) { appVisible = false; if (session != null && !allowed()) stop(c) }
 
     /** Akıllı alarm penceresi seçili sıradaki alarm ve çalma anı */
     fun next(now: Long = System.currentTimeMillis()): Pair<AlarmItem, Long>? =
@@ -155,7 +165,17 @@ class SmartSleepService : Service(), SensorEventListener {
         // Alarm çaldıktan sonra oturum kapanır
         handler.postDelayed({ SmartSleep.stop(this) }, (s.at + SmartWake.AFTER_MS - now).coerceAtLeast(1000L))
         if (now >= s.windowStart) listen(s) else waitForWindow(s)
+        handler.post(guard)
         return START_NOT_STICKY
+    }
+
+    /** Uygulama kapandı ve uyku sesi de bittiyse oturum kapanır (30 sn'de bir) */
+    private val guard = object : Runnable {
+        override fun run() {
+            if (SmartSleep.session == null) return
+            if (!SmartSleep.allowed()) { SmartSleep.stop(this@SmartSleepService); return }
+            handler.postDelayed(this, 30_000L)
+        }
     }
 
     /** Pencere başına kadar uyur: tam zamanlı alarm hizmeti yeniden başlatır */

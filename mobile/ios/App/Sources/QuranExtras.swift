@@ -172,31 +172,14 @@ struct HatimCard: View {
 
 /// Sure ekranının üstünde zemin ve günlük hedef seçimi
 struct QuranReadingOptions: View {
-    @AppStorage(QuranPlan.themeKey) private var theme = "app"
+    // Okuma zemini seçimi kalktı (28 Aralık 2026, patronun kararı, soru 17)
+    private let theme = "app"
     @AppStorage(QuranPlan.goalKey) private var goal = 0
     @AppStorage(Quran.bookmarkKey) private var bookmark = ""
 
     var body: some View {
         let pal = QuranPlan.palette(theme)
         VStack(alignment: .leading, spacing: 8) {
-            Text(L("quran.theme")).font(.footnote).foregroundStyle(pal.muted)
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(QuranPlan.themes, id: \.self) { t in
-                        let p = QuranPlan.palette(t)
-                        Button { theme = t } label: {
-                            HStack(spacing: 5) {
-                                Circle().fill(t == theme ? Theme.accent : p.bg).frame(width: 12, height: 12)
-                                Text(L("quran.theme.\(t)")).font(.footnote.weight(t == theme ? .bold : .regular)).foregroundStyle(p.ink)
-                            }
-                            .padding(.horizontal, 12).padding(.vertical, 7)
-                            .background(p.card, in: Capsule())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityAddTraits(t == theme ? .isSelected : [])
-                    }
-                }
-            }
             Picker(L("quran.goal"), selection: $goal) {
                 ForEach(QuranPlan.goals, id: \.self) { g in
                     Text(g == 0 ? L("quran.goalOff") : T("quran.goalAyas", g)).tag(g)

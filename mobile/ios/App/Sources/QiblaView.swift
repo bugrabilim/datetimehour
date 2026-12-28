@@ -86,28 +86,15 @@ struct QiblaView: View {
                 } else {
                     dial(bearing: q.bearing)
                     status(bearing: q.bearing)
-                    QiblaStylePicker()
+                    // Pusula görünümü seçimi kalktı, tek tasarım (25 Aralık 2026 sadeleştirmesi)
                 }
                 facts(place: place, q: q, atKaaba: atKaaba)
                 if !atKaaba {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(L("qibla.map")).font(.headline).foregroundStyle(Theme.text)
-                        QiblaRouteMap(place: place)
-                        Text(L("qibla.mapNoteIos")).font(.footnote).foregroundStyle(Theme.muted)
-                    }
-                    .card()
-                    if compass.available {
-                        NavigationLink {
-                            QiblaCameraView(bearing: q.bearing)
-                        } label: {
-                            HStack {
-                                Label(L("qibla.camera"), systemImage: "camera.viewfinder").foregroundStyle(Theme.text)
-                                Spacer()
-                                Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
-                            }
-                            .card()
-                        }
-                    }
+                    // Kâbe'ye uzanan yol haritası kalktı (28 Aralık 2026, patronun kararı, soru 17)
+                    // Açıklamalar "Nasıl çalışır?"ta (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4)
+                    HowItWorks(sections: [(L("qibla.angle"), L("qibla.angleNote")), (L("qibla.time"), L("qibla.timeNote")),
+                                          (L("qibla.rashdul"), L("qibla.rashdulNote"))])
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 NavigationLink {
                     NearbyMosquesView(place: place)
@@ -133,6 +120,7 @@ struct QiblaView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("qibla.title"))
+        // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, soru 13)
         .navigationBarTitleDisplayMode(.large)
         .onAppear { compass.start() }
         .onDisappear { compass.stop() }
@@ -184,8 +172,7 @@ struct QiblaView: View {
                         .offset(y: -108)
                         .rotationEffect(.degrees(Double(d)))
                 }
-                Text("🕋")
-                    .font(.system(size: 30))
+                DuoIcon(name: "kaaba", size: 30, color: Theme.gold)
                     .rotationEffect(.degrees(heading - bearing))
                     .offset(y: -150)
                     .rotationEffect(.degrees(bearing))
@@ -234,7 +221,7 @@ struct QiblaView: View {
         let t = Qibla.time(year: today.year, month: today.month, day: today.day, latitude: place.lat, longitude: place.lon, utcOffset: tz)
         return VStack(spacing: 0) {
             if !atKaaba {
-                row(L("qibla.angle"), degrees(q.bearing), note: L("qibla.angleNote"))
+                row(L("qibla.angle"), degrees(q.bearing))
                 Divider()
             }
             row(L("qibla.distance"), distanceText(q.km))
@@ -242,14 +229,14 @@ struct QiblaView: View {
                 Divider()
                 if let t {
                     // Namaz vakitleri gibi dakikaya yuvarlanır (Diyanet'in kıble saatiyle aynı)
-                    row(L("qibla.time"), place.hm(place.startOfDay(today).addingTimeInterval((t * 60).rounded() * 60)), note: L("qibla.timeNote"))
+                    row(L("qibla.time"), place.hm(place.startOfDay(today).addingTimeInterval((t * 60).rounded() * 60)))
                 } else {
                     row(L("qibla.time"), "–", note: L("qibla.noTime"))
                 }
                 // Rashdul Qiblat (10 Kasım 2026): Güneş'in Kâbe'nin üstünden geçtiği sıradaki an, yerin saatiyle
                 let rq = rashdul(place: place)
                 Divider()
-                row(L("qibla.rashdul"), Fmt.shortDateTime(rq.at, tz: place.zone), note: L(rq.sunUp ? "qibla.rashdulNote" : "qibla.rashdulNight"))
+                row(L("qibla.rashdul"), Fmt.shortDateTime(rq.at, tz: place.zone), note: rq.sunUp ? nil : L("qibla.rashdulNight"))
             }
         }
         .card()
@@ -406,6 +393,7 @@ struct NearbyMosquesView: View {
         }
         .themedBackground()
         .navigationTitle(L("qibla.mosques"))
+        // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, soru 13)
         .navigationBarTitleDisplayMode(.large)
         .task { await load() }
         .fullScreenCover(isPresented: $bigMap) {

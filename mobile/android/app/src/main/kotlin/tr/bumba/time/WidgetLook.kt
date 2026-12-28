@@ -225,7 +225,7 @@ object WidgetLook {
             v.setViewVisibility(viewId, View.GONE)
             return
         }
-        v.setTextViewText(viewId, "⏰ " + Fmt.time(Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault())))
+        v.setTextViewText(viewId, L("home.item.alarm") + " " + Fmt.time(Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault())))
         v.setViewVisibility(viewId, View.VISIBLE)
     }
 }

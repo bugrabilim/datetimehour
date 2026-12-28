@@ -13,6 +13,14 @@
   var months = CAL.monthsTitle || CAL.months || [];
   var order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"];
   var TR_TZ = "Europe/Istanbul";
+  var LANG = (doc.documentElement.lang || "").slice(0, 2);
+  /* Ramazan günleri (Ümmü'l-Kura'da yatsı 120 dk; P.dayParams) */
+  var RAMS = ((S.T.im || {}).ramadans) || [];
+  function inRamadan(y, m, d) {
+    var iso = y + "-" + pad(m) + "-" + pad(d);
+    for (var i = 0; i < RAMS.length; i++) if (RAMS[i].from <= iso && (!RAMS[i].to || iso <= RAMS[i].to)) return true;
+    return false;
+  }
 
   var placeEl = root.querySelector("[data-pr-place]");
   var labelEl = root.querySelector("[data-pr-nextlabel]");
@@ -27,6 +35,8 @@
   var state = null, view = null, lastDay = "", nextAt = 0, nextKey = "";
   /* Hesap yöntemi ve ikindi (sth-prayer: { m, h }); varsayılan Diyanet, standart ikindi */
   var mSel = doc.querySelector("[data-pr-method]"), aSel = doc.querySelector("[data-pr-asr]"), mAct = doc.querySelector("[data-pr-method-active]");
+  /* Yüksek enlem kuralı (26 Aralık 2026; sth-prayer.l): yalnız 48°'nin ötesinde ya da seçilmişse görünür */
+  var lSel = doc.querySelector("[data-pr-highlat]"), lBox = doc.querySelector("[data-pr-highlat-box]");
   /* Kullanıcı seçmediyse yöntem yerin saat dilimine göre (10 Kasım 2026, P.defaultMethod): Endonezya Kemenag,
      Güney Asya Karaçi + Hanefî … Seçim yapılınca (Diyanet dahil) saklanır ve her yerde o kullanılır. */
   var stored = {}; try { stored = JSON.parse(S.store("sth-prayer") || "{}") || {}; } catch (e) {}
@@ -34,13 +44,15 @@
   var mKem = doc.querySelector("[data-pr-kemenag]"), trOnly = doc.querySelectorAll("[data-pr-tr]");
   function resolveMethod() {
     if (stored.m && P.METHODS[stored.m]) { method = { m: stored.m, h: stored.h ? 1 : 0 }; fromRegion = false; }
-    else if (state) { method = P.defaultMethod(state.tz, state.lat, state.lon); fromRegion = method.m !== "diyanet" || !!method.h; }
-    params = P.methodParams(method.m, !!method.h);
+    else if (state) { method = P.defaultMethod(state.tz, state.lat, state.lon, LANG); fromRegion = method.m !== "diyanet" || !!method.h; }
+    params = P.dayParams(P.methodParams(method.m, !!method.h), false, null, stored.l);
   }
   function showMethod() {
     if (mSel) mSel.value = P.METHODS[method.m] ? method.m : "diyanet";
     if (aSel) aSel.value = method.h ? "1" : "0";
     if (mKem) mKem.hidden = method.m !== "kemenag";
+    if (lSel) lSel.value = P.HIGH_LAT.indexOf(stored.l) >= 0 ? stored.l : "";
+    if (lBox) lBox.hidden = !(lSel && lSel.value) && !(state && Math.abs(state.lat) >= 48);
     // Türkiye Takvimi ek vakitleri ve ezani saat Diyanet'e özgü: başka yöntemde gizlenir
     Array.prototype.forEach.call(trOnly, function (el) { el.hidden = method.m !== "diyanet"; });
     if (!mAct) return;
@@ -50,6 +62,7 @@
   }
   function setMethod() {
     stored = { m: mSel ? mSel.value : "diyanet", h: aSel && aSel.value === "1" ? 1 : 0 };
+    if (lSel && lSel.value) stored.l = lSel.value;
     S.store("sth-prayer", JSON.stringify(stored));
     resolveMethod();
     showMethod();
@@ -58,6 +71,7 @@
   }
   if (mSel) mSel.addEventListener("change", setMethod);
   if (aSel) aSel.addEventListener("change", setMethod);
+  if (lSel) lSel.addEventListener("change", setMethod);
 
   function pad(n) { return String(n).padStart(2, "0"); }
   function fmt(min) {
@@ -69,10 +83,11 @@
   /* Günün vakitleri: gece yarısından itibaren dakika (yuvarlanmış) */
   function dayTimes(y, m, d) {
     var off = offHours(y, m, d);
-    var r = P.times(y, m, d, state.lat, state.lon, off, params);
+    var dp = P.dayParams(params, inRamadan(y, m, d));
+    var r = P.times(y, m, d, state.lat, state.lon, off, dp);
     var out = { off: off };
-    order.forEach(function (k) { out[k] = P.toMin(r[k], params, k); });
-    var ex = P.methodRows(y, m, d, state.lat, state.lon, off, params, out.fajr);
+    order.forEach(function (k) { out[k] = P.toMin(r[k], dp, k); });
+    var ex = P.methodRows(y, m, d, state.lat, state.lon, off, dp, out.fajr);
     out.imsak = ex ? ex.imsak : null; out.duha = ex ? ex.duha : null;
     return out;
   }
@@ -154,7 +169,14 @@
     if (!nx) { nextAt = 0; nextKey = ""; labelEl.textContent = " "; cdEl.textContent = "–"; return; }
     nextAt = nx.at; nextKey = nx.key;
     if (nx.today && rows[nx.key]) rows[nx.key].classList.add("is-next");
-    labelEl.textContent = S.tpl(T.nextIn, { name: T.names[nx.key] });
+    // Ramazan'da akşam "İftar", imsak "Sahur" (26 Aralık 2026; uygulamalardaki ana sayaçla aynı)
+    var name = T.names[nx.key];
+    if ((nx.key === "maghrib" || nx.key === "fajr") && state) {
+      var q = S.parts(new Date(nx.at), state.tz);
+      if (inRamadan(q.year, q.month, q.day)) name = (nx.key === "maghrib" ? T.iftar : T.sahur) || name;
+      if (name && T.nextIn.indexOf("{name}") === 0) name = name.charAt(0).toLocaleUpperCase(LANG || "tr") + name.slice(1);
+    }
+    labelEl.textContent = S.tpl(T.nextIn, { name: name });
   }
   function tick() {
     if (!state) return;

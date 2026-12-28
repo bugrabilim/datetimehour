@@ -12,7 +12,7 @@ enum CalPrefs {
     static let hijriNavKey = "cal.hijriNav"
     static let countryKey = "cal.country"
     static let hiddenKey = "cal.hidden"
-    static let modes = ["month", "week", "day", "agenda", "year"]
+    static let modes = ["month", "agenda", "year"] // hafta ve gün 25 Aralık 2026 sadeleştirmesinde kalktı
 
     static var country: String {
         if let c = UserDefaults.standard.string(forKey: countryKey), !c.isEmpty { return c }

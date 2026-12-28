@@ -25,7 +25,7 @@ import kotlin.math.min
  * seçili alarmda bildirim sessiz kanaldan gelir, alarmın sesi bu ön plan hizmetinde (tür mediaPlayback) alarm ses
  * düzeyiyle döngüde çalar ve ilk 30 sn'de kısıktan tam sese çıkar; titreşim de buradan. Kapat/ertele ya da 10 dk sonra
  * durur. Hizmet başlatılamazsa (izin, arka plan kısıtı) AlarmScheduler normal sesli bildirime döner.
- * Müzik bağlantılı alarmda (31 Ekim 2026, MusicLink) bağlantı açılır; ses, titreşim ve konuşma 1 dk sonra başlar.
+ * Telefondaki şarkıyla alarmda (27 Aralık 2026, AlarmSong) seçilen 30 saniyelik bölüm döngüde çalar.
  */
 class AlarmRingService : Service() {
     private val handler = Handler(Looper.getMainLooper())
@@ -54,31 +54,37 @@ class AlarmRingService : Service() {
         release()
         current = id
         val item = AlarmItem.find(id)
-        // Müzik bağlantısı: bağlantı açılır, alarmın kendi sesi ve titreşimi 1 dk sonra başlar (MusicLink)
-        val delay = if (item?.link?.isNotEmpty() == true) MusicLink.DELAY_MS else 0L
-        if (delay > 0) MusicLink.openOnce(this, id, item!!.link) // arka plandan açılamazsa alarm ekranı açar
-        val uri: Uri? = item?.sound?.takeIf { it.isNotEmpty() }?.let(Uri::parse)
+        // Telefondaki şarkı (AlarmSong): seçilen bölüm; dosya yoksa zil sesi
+        val song = item?.music?.let { AlarmSong.file(this, it) }
+        val uri: Uri? = song?.let(Uri::fromFile)
+            ?: item?.sound?.takeIf { it.isNotEmpty() }?.let(Uri::parse)
             ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
             ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
         soundUri = uri
         rising = item?.rise == true
-        // 2. analiz #40: alarm başına ses düzeyi (telefonun alarm ses düzeyine göre oran)
-        level = item?.volume?.takeIf { it in 1..99 }?.let { it / 100f } ?: 1f
-        player = makePlayer(uri, startNow = delay == 0L)
-        started = SystemClock.elapsedRealtime() + delay
-        val begin = Runnable {
-            if (delay > 0) runCatching { player?.start() }
-            if (item?.vibrate != false) vibrate()
-            if (rising) handler.post(ramp)
-            if (item?.speak == true) startSpeech()
-        }
-        if (delay > 0) handler.postDelayed(begin, delay) else begin.run()
+        songStart = if (song != null) (item.musicStart * 1000) else -1
+        player = makePlayer(uri, startNow = true)
+        started = SystemClock.elapsedRealtime()
+        vibrate()
+        if (rising) handler.post(ramp)
+        if (item?.speak == true) startSpeech()
+        if (songStart >= 0) handler.postDelayed(loopSong, AlarmSong.LENGTH_MS.toLong())
         // Kimse kapatmazsa 10 dk sonra susar (bildirim kalkar)
-        handler.postDelayed({ AlarmScheduler.stop(this, id) }, delay + 10 * 60_000L)
+        handler.postDelayed({ AlarmScheduler.stop(this, id) }, 10 * 60_000L)
         return START_NOT_STICKY
     }
 
     private var soundUri: Uri? = null
+    /** Şarkının bölümünün başı (ms; -1 = şarkı değil) */
+    private var songStart = -1
+
+    /** Şarkıda 30 sn'lik bölüm döngüsü (iPhone'daki 30 sn'lik alarm sesiyle aynı) */
+    private val loopSong = object : Runnable {
+        override fun run() {
+            runCatching { player?.seekTo(songStart) }
+            handler.postDelayed(this, AlarmSong.LENGTH_MS.toLong())
+        }
+    }
 
     /** Alarm sesi oynatıcısı (alarm akışı; kulaklıkta çalma seçeneği 4 Kasım 2026'da sahibin kararıyla kaldırıldı, 2. analiz #79) */
     private fun makePlayer(uri: Uri?, startNow: Boolean): MediaPlayer? = runCatching {
@@ -91,6 +97,7 @@ class AlarmRingService : Service() {
             isLooping = true
             setVolume((if (rising) MIN_VOLUME else 1f) * level, (if (rising) MIN_VOLUME else 1f) * level)
             prepare()
+            if (songStart > 0) seekTo(songStart)
             if (startNow) start()
         }
     }.getOrNull()

@@ -19,4 +19,7 @@
     <locale android:name="pt" />
     <locale android:name="hi" />
     <locale android:name="bn" />
+    <locale android:name="ms" />
+    <locale android:name="uz" />
+    <locale android:name="kk" />
 </locale-config>

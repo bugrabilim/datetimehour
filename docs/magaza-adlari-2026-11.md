@@ -82,13 +82,15 @@ gizlilik/destek/pazarlama adresleri). Malayca (ms) ve Geleneksel Çince (zh-Hant
 > Bu tablo `mobile/ios/fastlane/metadata/<dil>/{name,subtitle}.txt` dosyalarından üretildi (9 Kasım 2026); ad değişirse
 > yeniden üretilir. "(ek)": o mağazada ek dil sürümü olarak dizinlenir, gösterim cihaz diline göre.
 
+25 Aralık 2026 (patronun kararı, soru 121): beş Müslüman vitrinli dilde ad genel araçlarla başlar, namaz sonda (virgülsüz, 30 karakter sınırı); alt başlıkta vakitler, ezan, kıble. Play'de varsayılan ve `muslim` sayfalarının başlığı ve kısa açıklaması da aynı.
+
 | Dil sürümü | Ad | Alt başlık | Dizinlendiği mağazalar |
 |---|---|---|---|
-| tr | Saat Tarih: Namaz Vakitleri | Ezan vakti, kıble, hava, alarm | Türkiye, Kıbrıs (ek) |
-| ar-SA | الوقت والتاريخ: مواقيت الصلاة | الأذان، القبلة، الطقس، المنبه | Arap ülkeleri, Mısır, Kuzey Afrika (ek); ABD (ek) |
-| id | Jam & Tanggal: Jadwal Sholat | Adzan, kiblat, cuaca & alarm | Endonezya (ek) |
-| ms | Masa & Tarikh: Waktu Solat | Azan, kiblat, cuaca & penggera | Malezya (ek) |
-| ur-PK | وقت اور تاریخ: نماز کے اوقات | اذان، قبلہ، موسم اور الارم | Pakistan, Hindistan (ek) |
+| tr | Saat Tarih: Hava Takvim Namaz | Vakitler, ezan, kıble, alarm | Türkiye, Kıbrıs (ek) |
+| ar-SA | الوقت والتاريخ: طقس تقويم صلاة | مواقيت وأذان وقبلة ومنبه | Arap ülkeleri, Mısır, Kuzey Afrika (ek); ABD (ek) |
+| id | Jam & Tanggal: Kalender Sholat | Jadwal, adzan, kiblat, cuaca | Endonezya (ek) |
+| ms | Masa & Tarikh: Takwim Solat | Waktu, azan, kiblat, cuaca | Malezya (ek) |
+| ur-PK | وقت اور تاریخ: کیلنڈر نماز | اوقات، اذان، قبلہ، موسم | Pakistan, Hindistan (ek) |
 | en-GB | Time & Date: Clock & Widgets | Alarms, weather & prayer times | İngiltere (varsayılan); Hindistan, Pakistan, Endonezya, Malezya, Körfez, Mısır, Türkiye, Orta Asya, Afrika'nın çoğu (varsayılan); Avrupa'nın çoğunda ek |
 | bn-BD | সময় ও তারিখ: ঘড়ি ও উইজেট | অ্যালার্ম, আবহাওয়া ও নামাজ | Hindistan (ek; Bangladeş'te App Store yok) |
 | fr-FR | Heure & Date: Réveil & Widgets | Météo et horaires de prière | Fransa (varsayılan); Kuzey ve Batı Afrika, Mısır, ABD (ek) |

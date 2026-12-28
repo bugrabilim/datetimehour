@@ -82,6 +82,8 @@
     <string name="prayer_method_kemenagNote">The Kemenag method is for low-lying places: in highlands (above about 600 m) Kemenag publishes sunrise and maghrib 4–5 minutes differently. Imsak is 10 minutes before fajr as a precaution.</string>
     <string name="prayer_method_rowImsak">Imsak</string>
     <string name="prayer_method_rowDuha">Duha</string>
+    <string name="prayer_method_highLatLabel">High-latitude rule</string>
+    <string name="prayer_method_highLatNote">In summer, when nights are short, fajr can come very early and isha very late. The chosen rule keeps fajr and isha within this portion of the night from sunrise and sunset. Ask your local mosque or organisation which rule it follows.</string>
     <string name="prayer_method_names_diyanet">Diyanet (Türkiye)</string>
     <string name="prayer_method_names_mwl">Muslim World League</string>
     <string name="prayer_method_names_isna">Islamic Society of North America (ISNA)</string>
@@ -127,7 +129,7 @@
     <string name="wear_noLocation">Location unavailable; showing Istanbul.</string>
     <string name="wear_phonePlace">Place from iPhone</string>
     <string name="wear_today">Today</string>
-    <string name="prayer_method_app">Calculation method</string>
+    <string name="prayer_method_app">Prayer time calculation</string>
     <string name="prayer_method_appNote">In Türkiye the official times are Diyanet\'s. Your choice changes the times, notifications, alarms and monthly table; home screen widgets and the watch keep the Diyanet method.</string>
     <string name="prayer_arc_title">Sun and Moon</string>
     <string name="prayer_arc_day">%1$s until sunset</string>
@@ -181,5 +183,18 @@
     <string name="watch_countdown_name">Countdown</string>
     <string name="watch_countdown_desc">Your nearest countdown from your phone.</string>
     <string name="watch_countdown_none">No countdown</string>
+    <string name="prayer_adjust_title">Minute adjustment</string>
+    <string name="prayer_adjust_note">If your mosque\'s timetable differs by a few minutes, shift the times here. Notifications, alarms, widgets and the Ramadan timetable use it too.</string>
+    <string name="prayer_adjust_reset">Reset</string>
+    <string name="prayer_adjust_min">%1$s min</string>
+    <string name="prayer_asrShafi">Asr (Shafi\'i)</string>
+    <string name="prayer_asrHanafiAlt">Asr (Hanafi)</string>
+    <string name="prayer_highLat_title">High-latitude rule</string>
+    <string name="prayer_highLat_auto">Automatic (one-seventh of the night only when needed)</string>
+    <string name="prayer_highLat_seventh">One-seventh of the night</string>
+    <string name="prayer_highLat_midnight">Middle of the night</string>
+    <string name="prayer_highLat_angle">Angle-based portion</string>
+    <string name="prayer_highLat_note">In summer, when nights are short, fajr can come very early and isha very late. The chosen rule keeps fajr and isha within this portion of the night from sunrise and sunset. Ask your local mosque or organisation which rule it follows.</string>
+    <string name="prayer_tawafAlt">People circling the Kaaba in tawaf</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

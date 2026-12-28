@@ -11,6 +11,10 @@ struct SaatTarihApp: App {
     init() {
         // Özellik aç/kapa: ilk iş, önceki kullanıcıda hepsi açık kalsın (Features.migrate)
         Features.migrate()
+        // Saat modelleri üç tipe indi (28 Aralık 2026, soru 19)
+        ClockModel.migrate()
+        // Kaldırılan özelliklerin kalıntıları (28 Aralık 2026)
+        Retired.cleanup()
         // 12/24 (10 Kasım 2026, Hindistan araştırması #3): kayıtlı seçim yoksa telefonun ayarına göre (kayda yazılmaz)
         let h12 = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: .current)?.contains("a") ?? false
         UserDefaults.standard.register(defaults: ["h12": h12])
@@ -50,6 +54,7 @@ struct SaatTarihApp: App {
                     await PrayerNotifier.reschedule()
                     await AlarmCenter.refreshSkips()
                     await PrayerAlarms.sync()
+                    await RamadanAlarms.sync()
                     await GeoAlarms.refresh()
                 }
                 // Aralık antrenmanı sürüyorsa sesli duyurular (uygulama yeniden açılmış olabilir)
@@ -135,12 +140,15 @@ enum AppTab: Int, CaseIterable {
     }
 
     /// Alt çubuktaki ad: Araçlar sekmesi "Tümü" olarak görünür (Seçenek B)
-    var barTitle: String { self == .tools ? L("tab.all") : title }
+    /// 28 Aralık 2026 (patronun isteği): "Tümü" sekmesinin adı "Ayarlar"
+    var barTitle: String { self == .tools ? L("settings.title") : title }
 }
 
 /// Araçlar sekmesindeki sayfalar
 enum ToolRoute: Hashable {
     case alarm, timer, stopwatch, pomodoro, study, wakeGame, sleep, journal, breath, planner, datecalc, settings, about, badges
+    // Geri sayımlar (28 Aralık 2026: zamanlayıcı kalktı, saat ekranındaki düğmeden) ve Tümü'deki Ayarlar grubunun sayfaları
+    case countdowns, settingsGroup(String)
     // Tümü'nden açılan sayfalar (Seçenek B, 2. analiz #195): ibadet, Ay, takvim yaprağı ve ayar sayfaları
     case qibla, quran, duas, zikir, track, zakat, reldays, greet, esma, hadith, guide, leaf, moon, sky, sunpath, photo
     // Panchang ve Rahu Kaal (10 Kasım 2026, Hindistan araştırması #9); kutlama kartları (nötr vesileler)
@@ -163,6 +171,10 @@ final class Router {
     /// Ekran görüntüsü için: -startTab 2 ile o sekmede açılır
     var tab = AppTab(rawValue: UserDefaults.standard.integer(forKey: "startTab")) ?? .clock
     var toolsPath: [ToolRoute] = []
+    /// Alt çubuktan açılan araç (Features.barTools): sayfasında geri düğmesi yok, çubukta onun düğmesi seçili
+    var barTool: String?
+    /// Saat ekranındaki düğmeden açılan araç (28 Aralık 2026): geri gelince Saat sekmesine dönülür
+    var clockTool = false
     /// Takvim sekmesi bu günü açar (saat ekranından)
     var calendarDay: CalendarDay?
     /// Saat ekranındaki dişliden açılan ayarlar (Araçlar kapalıyken de ulaşılsın)
@@ -181,29 +193,21 @@ final class Router {
         sheet = nil
         switch url.host() ?? "" {
         case "fullscreen": openFullscreen()
-        case "timer":
-            // Widget'taki hazır süre (2. analiz #136): saattarih://timer?min=5
-            if let m = Self.queryInt(url, "min"), m > 0 { QuickStart.timer(minutes: m) }
-            tab = .tools; toolsPath = [.timer]
-        case "pomodoro":
-            // Odak widget'ı: saattarih://pomodoro?start=1 çalışma süresini başlatır
-            if Self.queryInt(url, "start") == 1 { QuickStart.focus() }
-            tab = .tools; toolsPath = [.pomodoro]
+        // Zamanlayıcı kalktı (28 Aralık 2026, patronun isteği): eski widget bağlantıları geri sayımları açar
+        case "timer", "pomodoro": clockTool = true; tab = .tools; toolsPath = [.countdowns]
         case "stopwatch": tab = .tools; toolsPath = [.stopwatch]
         // Fotoğraf ışığı bildirimi (9 Kasım 2026)
-        case "photo": tab = .tools; toolsPath = [.photo]
-        case "panchang": tab = .tools; toolsPath = [.panchang]
+        // Fotoğraf ışığı, Ay ve gece gökyüzü Mevsimler'le birlikte kalktı (28 Aralık 2026): eski bağlantılar Saat'i açar
+        case "photo", "moon", "sky", "seasons", "panchang": tab = .clock
         // Özel gün bildirimi ya da açılıştaki soru: tebrik kartları
         case "greet": Greetings.markPrompted(); tab = .tools; toolsPath = [.greet]
         // Bildirimlerden (NotificationRoute)
-        case "seasons": tab = .seasons
-        case "moon": tab = .tools; toolsPath = [.moon]
-        case "sky": tab = .tools; toolsPath = [.sky]
         case "qibla": tab = .tools; toolsPath = [.qibla]
         case "sleep": tab = .tools; toolsPath = [.sleep]
         case "kaaba": tab = .tools; toolsPath = [.kaaba]
         case "alarm": tab = .tools; toolsPath = [.alarm]
         case "prayer": tab = .prayer
+        case "track": tab = .tools; toolsPath = [.track] // "Kıldınız mı?" bildirimi
         // Kilit ekranındaki ve Dynamic Island'daki hava etkinliği
         case "weather": tab = .weather
         // Widget'a dokununca açılacak ekran (2. analiz #168)
@@ -212,7 +216,7 @@ final class Router {
         case "world": tab = .world
         // Sitedeki "Uygulamaya ekle" ya da paylaşılan geri sayım (2. analiz #138)
         case "countdown":
-            if CountdownItem.importURL(url) { tab = .tools; toolsPath = [.timer] }
+            if CountdownItem.importURL(url) { clockTool = true; tab = .tools; toolsPath = [.countdowns] }
         // Halka daveti (üyelik aşama 2c): saattarih://davet?kod=KOD; Halkalar › Kodla katıl kodla açılır
         case "davet":
             if let code = Circles.code(from: url) {
@@ -227,6 +231,17 @@ final class Router {
         URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == name }?.value.flatMap { Int($0) }
     }
 
+    /// Rozet bildirimine dokununca (28 Aralık 2026): tam ekran ve ayar sayfası kapanır, Ayarlar › Rozetler açılır
+    func openBadges() {
+        sheet = nil
+        wantsFullscreen = false
+        clockTool = false
+        barTool = nil
+        tab = .tools
+        toolsPath = [.badges]
+        NotificationCenter.default.post(name: .closeFullscreen, object: nil)
+    }
+
     func openFullscreen() {
         sheet = nil
         tab = .clock
@@ -235,7 +250,7 @@ final class Router {
 
     func open(_ item: HomeItem) {
         switch item {
-        case .date, .week, .hijri:
+        case .date, .week, .hijri, .month:
             calendarDay = CalendarDay(Date())
             tab = .calendar
         case .upcoming:
@@ -244,7 +259,7 @@ final class Router {
             tab = .calendar
         case .next, .prayers:
             tab = .prayer
-        case .weather:
+        case .weather, .weekWeather:
             tab = .weather
         case .world, .globe:
             tab = .world
@@ -269,7 +284,6 @@ struct RootView: View {
     @AppStorage(Features.key) private var features = ""
     @AppStorage(Features.barKey) private var bar = ""
     /// Geçilen kurulum: alt çubuğun ortasında "Kuruluma devam et" (5 Kasım 2026, sahibin isteği)
-    @AppStorage(Onboarding.resumeKey) private var resume = false
     @State private var router = Router.shared
     /// Klavye açıkken alt bar gizlenir (sistemin sekme çubuğu gibi; klavyenin üstüne binmez)
     @State private var keyboard = false
@@ -334,13 +348,16 @@ struct RootView: View {
                         .frame(maxWidth: .infinity)
                         .background(AppBackdrop().ignoresSafeArea())
                     if !keyboard && !landscape && tabs.count > 1 {
-                        TabBar(tabs: tabs, selection: $router.tab, resume: resume && tabs.count == 2)
+                        TabBar(tabs: tabs, selection: $router.tab)
                     }
                 }
             }
         }
-        .onChange(of: router.tab) { old, _ in
+        .onChange(of: router.tab) { old, new in
             if Features.barTabs(raw: features, bar: bar).contains(old) { backTab = old }
+            if new != .tools { router.clockTool = false }
+            // Mevsimler sayfası kalktı (28 Aralık 2026, patronun isteği): eski widget bağlantıları Saat'i açar
+            if new == .seasons { router.tab = .clock }
         }
         .statusBarHidden(landscape)
         .persistentSystemOverlays(landscape ? .hidden : .automatic)
@@ -377,11 +394,7 @@ struct RootView: View {
             .preferredColorScheme(scheme)
         }
         .sheet(isPresented: $morning) { MorningCard().preferredColorScheme(scheme) }
-        // Kişi ayarlardan bir şey değiştirirse "Kuruluma devam et" kalkar
-        .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification).receive(on: RunLoop.main)) { _ in
-            if !onboarding { Onboarding.checkResume() }
-        }
-        // Ayarlar › Destek › Tanıtımı yeniden göster (ve "Kuruluma devam et"): açık sayfa kapanır, sonra sihirbaz açılır
+        // Ayarlar › Destek › Tanıtımı yeniden göster: açık sayfa kapanır, sonra sihirbaz açılır
         .onReceive(NotificationCenter.default.publisher(for: Onboarding.replayNote)) { _ in
             router.sheet = nil
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { onboarding = true }
@@ -436,7 +449,7 @@ struct RootView: View {
         switch router.tab {
         case .clock: ClockTab()
         case .weather: NavigationStack { WeatherView() }
-        case .calendar: CalendarTab()
+        case .calendar: CalendarTab().pageGate("calendar", ["calendar"])
         case .world: NavigationStack { WorldClockView() }
         case .seasons: NavigationStack { SeasonsView() }
         case .prayer: PrayerTab()
@@ -456,7 +469,8 @@ private struct Sidebar: View {
     @AppStorage(Features.key) private var features = ""
 
     var body: some View {
-        let on = Features.parse(features)
+        let _ = features // değişince yeniden çizilir
+        let on = Set(Features.barOptions.filter(Features.isOn))
         List {
             Section {
                 ForEach([AppTab.clock] + Features.barOptions.filter(on.contains), id: \.self) { t in
@@ -509,63 +523,165 @@ private struct Sidebar: View {
     }
 }
 
-/// Alt bar: açık özelliklerin düğmeleri (simge + kısa ad; seçili olan uygulama renginde)
+/// Alt bar: açık özelliklerin düğmeleri (simge + kısa ad; seçili olan uygulama renginde). 24 Aralık 2026'dan beri (patronun isteği)
+/// boş yer varsa Tümü'nden önce "Ekle": menüden Vakitler, Dünya saatleri, Uyku ve Tebrik/Kutlama kartları (sıra her dilde aynı;
+/// çubuktan çıkarılmışsa Hava ve Takvim de). Uzun basınca "Alt çubuktan kaldır". Android'deki TabBar ile aynı.
 private struct TabBar: View {
     let tabs: [AppTab]
     @Binding var selection: AppTab
-    /// Geçilen kurulum (yalnız Saat açık): ortada "Kuruluma devam et", Tümü sağda
-    var resume = false
+    @State private var router = Router.shared
+    @AppStorage(Features.key) private var features = ""
+    @AppStorage(Features.barKey) private var bar = ""
+    @AppStorage(Features.toolsKey) private var barTools = ""
+    /// Basılı tutup sağa sola sürükleyerek sıralama (28 Aralık 2026, patronun isteği)
+    @State private var dragging: AppTab?
+    @State private var dx: CGFloat = 0
+    @State private var dragShift: CGFloat = 0
+    @State private var slotW: CGFloat = 0
+    @State private var removeAsk: AppTab?
+
+    private var tools: [String] { Features.parseTools(barTools) }
+    /// Çubuktan açılan araç gösteriliyorsa onun düğmesi seçili (Tümü değil)
+    private var activeTool: String? {
+        guard selection == .tools, let t = router.barTool, router.toolsPath.first == Features.toolRoute(t) else { return nil }
+        return t
+    }
+    /// Saat ekranındaki düğmeden açılan araç: Saat seçili görünür
+    private var clockTool: Bool { selection == .tools && router.clockTool }
 
     var body: some View {
+        let room = Features.barRoom(bar: bar, tools: barTools)
+        let middle = tabs.filter { $0 != .tools }
         HStack(spacing: 0) {
-            ForEach(Array(tabs.enumerated()), id: \.element) { i, tab in
-                if i == 1 && resume {
-                    Button { Onboarding.resumeSetup() } label: {
-                        Text(L("onboard.resume"))
-                            .font(.subheadline.weight(.semibold))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                            .foregroundStyle(Theme.onAccent)
-                            .padding(.horizontal, 14)
-                            .padding(.vertical, 11)
-                            .frame(maxWidth: .infinity)
-                            .background(Theme.accent, in: Capsule())
-                    }
-                    .buttonStyle(.plain)
-                    .padding(.horizontal, 6)
-                    .layoutPriority(1)
-                }
-                let on = tab == selection
-                Button {
-                    // Seçili sekmeye yeniden dokununca Araçlar'da açık sayfadan listeye dönülür
-                    if tab == selection, tab == .tools { Router.shared.toolsPath = [] }
+            ForEach(middle, id: \.self) { tab in
+                let on = tab == .clock ? (selection == .clock || clockTool) : (tab == selection && activeTool == nil && !clockTool)
+                let movable = tab != .clock
+                item(DuoIcon(name: LineIconMap.tab(tab), size: 24, color: on ? Theme.accent : Theme.muted),
+                     title: tab.barTitle, on: on) {
                     selection = tab
-                } label: {
-                    VStack(spacing: 3) {
-                        // Seçili sekmede simgenin arkasında ana rengin açık tonunda hap (sitedeki .nav gibi; 2. analiz #95)
-                        // İki tonlu simgeler (8 Kasım 2026, sahibin seçimi "B Karma"): seçili sekme ana renkte, diğerleri soluk
-                        DuoIcon(name: LineIconMap.tab(tab), size: 24, color: on ? Theme.accent : Theme.muted)
-                            .frame(width: 56, height: 30)
-                            .background(Capsule().fill(on ? Theme.accentSoft : Color.clear))
-                        Text(tab.barTitle)
-                            .font(.system(size: 11, weight: on ? .medium : .regular))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.top, 5)
-                    .padding(.bottom, 3)
-                    .contentShape(Rectangle())
-                    .foregroundStyle(on ? Theme.accent : Theme.muted)
+                    router.barTool = nil
+                    router.clockTool = false
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(tab.barTitle)
-                .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
+                .offset(x: dragging == tab ? dx - dragShift : 0)
+                .scaleEffect(dragging == tab ? 1.1 : 1)
+                .zIndex(dragging == tab ? 1 : 0)
+                .simultaneousGesture(dragGesture(tab), including: movable ? .all : .subviews)
+            }
+            if room > 0 { addMenu }
+            item(DuoIcon(name: LineIconMap.tab(.tools), size: 24, color: selection == .tools && activeTool == nil && !clockTool ? Theme.accent : Theme.muted),
+                 title: AppTab.tools.barTitle, on: selection == .tools && activeTool == nil && !clockTool) {
+                // Seçili sekmeye yeniden dokununca Tümü'nün listesine dönülür
+                if selection == .tools { router.toolsPath = [] }
+                router.barTool = nil
+                router.clockTool = false
+                selection = .tools
             }
         }
         .padding(.horizontal, 2)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { w in
+            slotW = w / CGFloat(max(1, middle.count + (room > 0 ? 1 : 0) + 1))
+        }
         .background(.bar)
         .overlay(alignment: .top) { Divider() }
+        // Sürüklemeden bırakılınca (Saat, Dünya ve Tümü dışında) "Alt çubuktan kaldır"
+        .confirmationDialog(removeAsk?.barTitle ?? "", isPresented: Binding(get: { removeAsk != nil }, set: { if !$0 { removeAsk = nil } }),
+                            titleVisibility: .visible) {
+            Button(L("bar.remove"), role: .destructive) {
+                if let t = removeAsk {
+                    Features.toggleBar(t)
+                    if selection == t { selection = .clock }
+                }
+                removeAsk = nil
+            }
+        }
+    }
+
+    private func dragGesture(_ tab: AppTab) -> some Gesture {
+        LongPressGesture(minimumDuration: 0.4)
+            .sequenced(before: DragGesture(minimumDistance: 0))
+            .onChanged { v in
+                guard case .second(true, let d) = v else { return }
+                if dragging != tab { dragging = tab; dragShift = 0; UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
+                dx = d?.translation.width ?? 0
+                let shown = dx - dragShift
+                let list = Features.parseBar(bar)
+                guard slotW > 0, let i = list.firstIndex(of: tab) else { return }
+                if shown > slotW / 2, i < list.count - 1 { Features.moveBar(tab, 1); dragShift += slotW }
+                else if shown < -slotW / 2, i > 0 { Features.moveBar(tab, -1); dragShift -= slotW }
+            }
+            .onEnded { v in
+                if case .second(true, let d) = v, abs(d?.translation.width ?? 0) < 12 { removeAsk = tab }
+                dragging = nil; dx = 0; dragShift = 0
+            }
+    }
+
+    private func open(_ t: String) {
+        router.barTool = t
+        router.toolsPath = [Features.toolRoute(t)]
+        selection = .tools
+    }
+
+    /// "Ekle": menü "Alt çubuğa ekle"
+    private var addMenu: some View {
+        let inBar = Features.parseBar(bar)
+        let tabChoices = [AppTab.weather, .calendar, .prayer, .world].filter { !inBar.contains($0) }
+        let toolChoices: [String] = []
+        return Menu {
+            Section(L("bar.addTitle")) {
+                ForEach(tabChoices, id: \.self) { t in
+                    Button {
+                        if !Features.isOn(t) { Features.set(t, on: true) }
+                        if !Features.parseBar(UserDefaults.standard.string(forKey: Features.barKey) ?? "").contains(t) { Features.toggleBar(t) }
+                        router.barTool = nil
+                        selection = t
+                    } label: {
+                        // Dünya saatleri tam adıyla (patronun isteği: "Dünya" anlaşılmayabilir)
+                        Text(t == .world ? L("world.h1") : t.title)
+                    }
+                }
+                ForEach(toolChoices, id: \.self) { id in
+                    Button {
+                        Features.addBarTool(id)
+                        open(id)
+                    } label: { Text(Features.toolTitle(id)) }
+                }
+            }
+        } label: {
+            VStack(spacing: 3) {
+                Image(systemName: "plus").font(.system(size: 16, weight: .semibold))
+                    .frame(width: 44, height: 28)
+                    .overlay(Capsule().strokeBorder(Theme.accent.opacity(0.7), lineWidth: 1.5))
+                Text(L("bar.add")).font(.system(size: 11)).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .foregroundStyle(Theme.accent)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 5).padding(.bottom, 3)
+            .contentShape(Rectangle())
+        }
+        .accessibilityLabel(L("bar.addTitle"))
+    }
+
+    private func item(_ icon: some View, title: String, on: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 3) {
+                // Seçili sekmede simgenin arkasında ana rengin açık tonunda hap (sitedeki .nav gibi; 2. analiz #95)
+                icon
+                    .frame(width: 56, height: 30)
+                    .background(Capsule().fill(on ? Theme.accentSoft : Color.clear))
+                Text(title)
+                    .font(.system(size: 11, weight: on ? .medium : .regular))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.top, 5)
+            .padding(.bottom, 3)
+            .contentShape(Rectangle())
+            .foregroundStyle(on ? Theme.accent : Theme.muted)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
     }
 }
 
@@ -661,4 +777,9 @@ enum DebugScreen: String, Identifiable {
                 .statusBarHidden()
         }
     }
+}
+
+extension Notification.Name {
+    /// Tam ekran saati kapatır (rozet bildirimine dokununca)
+    static let closeFullscreen = Notification.Name("saattarih.closeFullscreen")
 }

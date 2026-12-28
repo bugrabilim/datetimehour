@@ -79,24 +79,28 @@ import java.net.URLEncoder
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(onRoute: (String) -> Unit) {
-    // Beş başlık (2. analiz #198): Genel, Renk ve görünüm, Saat, Yedek ve kısayollar, Destek; satırda şimdiki değer,
+fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
+    // Üç başlık (28 Aralık 2026, soru 20; önce beşti, 2. analiz #198): Genel, Renk ve görünüm, Destek; satırda şimdiki değer,
     // uzun açıklamalar alt sayfada (penceresinde), en üstte arama
     var query by rememberSaveable { mutableStateOf("") }
     var note by remember { mutableStateOf<Pair<String, String>?>(null) }
+    // Tümü'deki grup düğmesinden açılınca yalnız o grup (28 Aralık 2026)
+    fun inGroup(g: String) = group == null || group == g
     fun shows(vararg keys: String): Boolean {
         val q = District.fold(query.trim())
         return q.isEmpty() || keys.any { District.fold(L(it)).contains(q) }
     }
-    val general = arrayOf("features.title", "settings.location", "settings.notifications", "perms.title", "lang.title", "settings.units",
-        "settings.pressureUnit", "client.formatLabel", "settings.keepAwake")
+    // Başka sayfada da duranlar ayarlardan kalktı (28 Aralık 2026, patronun kararı, soru 20): konum (Vakitler ve Hava'nın
+    // sağ üstü), 24/12 (Saat görünümü), Saat grubu (saat ekranı › Daha fazla); arama onları yine bulur (AllPrefs.settings)
+    val general = arrayOf("features.barTitle", "bar.add", "settings.notifications", "perms.title", "lang.title", "settings.units",
+        "settings.pressureUnit", "settings.keepAwake", "sync.androidTitle", "android.shortcuts.title")
     val look = arrayOf("settings.color", "settings.appearance", "fontScale.title")
     val clock = arrayOf("look.title", "home.customize", "home.editScreen", "dial.title", "night.title")
     val backup = arrayOf("sync.androidTitle", "android.shortcuts.title")
     val support = arrayOf("support.title", "support.rate", "support.share", "support.qr", "account.fbTitle", "support.moreApps",
-        "support.version", "badges.h1", "settings.about", "onboard.replay")
+        "support.version", "settings.about", "onboard.replay")
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        OutlinedTextField(
+        if (group == null) OutlinedTextField(
             query, { query = it }, Modifier.fillMaxWidth(), singleLine = true,
             placeholder = { Text(L("settings.search")) },
             leadingIcon = { Icon(Icons.Filled.Search, null, tint = Theme.c.muted) },
@@ -104,18 +108,13 @@ fun SettingsScreen(onRoute: (String) -> Unit) {
             shape = RoundedCornerShape(14.dp),
         )
         // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı; satırda e-posta ya da "Giriş yapılmadı"
-        if (shows("account.title", "account.signIn", "account.signUp", "account.delete", "account.download")) AccountSettingsRow { onRoute("account") }
+        if (group == null && shows("account.title", "account.signIn", "account.signUp", "account.delete", "account.download")) AccountSettingsRow { onRoute("account") }
         // Genel
-        if (shows(*general)) {
-            SectionTitle(L("settings.color.general"), Modifier.padding(top = 6.dp))
+        if (inGroup("general") && shows(*general)) {
+            if (group == null) SectionTitle(L("settings.color.general"), Modifier.padding(top = 6.dp))
             AppCard(padding = 4) {
-                if (shows("features.title")) SettingsRow("features", Theme.c.sage, L("features.title")) { onRoute("features") }
-                if (shows("settings.location")) Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    DuoChip("pin", Theme.c.sage)
-                    Spacer(Modifier.width(14.dp))
-                    Text(L("settings.location"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
-                    PlacePicker(size = 15.sp)
-                }
+                // Alt çubuk (25 Aralık 2026, patronun isteği: kolay bulunsun diye Genel'in başında)
+                if (shows("features.barTitle", "bar.add")) SettingsRow("grid", Theme.c.sage, L("features.barTitle")) { onRoute("features") }
                 if (shows("settings.notifications")) SettingsRow("bell", Theme.c.sage, L("settings.notifications")) { onRoute("notifications") }
                 // İzinler (5 Kasım 2026): ne istiyoruz, ne için, durumu; kapatmak için telefonun ayarı
                 if (shows("perms.title")) SettingsRow("privacy", Theme.c.sage, L("perms.title")) { onRoute("permissions") }
@@ -128,14 +127,7 @@ fun SettingsScreen(onRoute: (String) -> Unit) {
             }
             // Dil (2. analiz #5): telefonun ayarlarına gitmeden
             if (shows("lang.title")) LanguageSettingsRow { onRoute("language") }
-            if (shows("settings.units", "settings.pressureUnit", "client.formatLabel")) AppCard {
-                if (shows("client.formatLabel")) {
-                    SectionTitle(L("client.formatLabel"))
-                    SoftSegmentedRow(Modifier.fillMaxWidth()) {
-                        SoftSegment(!Prefs.h12, { Prefs.saveH12(false) }) { Text(L("client.format24")) }
-                        SoftSegment(Prefs.h12, { Prefs.saveH12(true) }) { Text(L("client.format12")) }
-                    }
-                }
+            if (shows("settings.units", "settings.pressureUnit")) AppCard {
                 if (shows("settings.units")) {
                     SectionTitle(L("settings.units"))
                     val opts = listOf("metric", "imperial")
@@ -161,10 +153,17 @@ fun SettingsScreen(onRoute: (String) -> Unit) {
                     }
                 }
             }
+            // Yedek ve kısayollar (28 Aralık 2026: ayrı kutu kalktı, Genel'in sonunda); açıklamalar pencerede
+            if (shows("sync.androidTitle", "android.shortcuts.title")) AppCard(padding = 4) {
+                // Sunucusuz yedek: telefonun Google yedeği (res/xml/data_extraction_rules.xml); hesap ve sunucu yok
+                if (shows("sync.androidTitle")) SettingsRow("backup", Theme.c.sky, L("sync.androidTitle")) { note = L("sync.androidTitle") to L("sync.androidNote") }
+                // Simge kısayolları, asistan/uygulamalardan alarm, şarjda ekran koruyucu (rakip analizi #7)
+                if (shows("android.shortcuts.title")) SettingsRow("shortcut", Theme.c.sky, L("android.shortcuts.title")) { note = L("android.shortcuts.title") to L("android.shortcuts.note") }
+            }
         }
         // Renk ve görünüm
-        if (shows(*look)) {
-            SectionTitle(L("settings.group.look"), Modifier.padding(top = 6.dp))
+        if (inGroup("look") && shows(*look)) {
+            if (group == null) SectionTitle(L("settings.group.look"), Modifier.padding(top = 6.dp))
             if (shows("settings.color")) AppCard(padding = 4) {
                 Row(
                     Modifier.fillMaxWidth().clickable { onRoute("color") }.padding(horizontal = 12.dp, vertical = 10.dp),
@@ -191,36 +190,18 @@ fun SettingsScreen(onRoute: (String) -> Unit) {
             // Yazı boyutu (2. analiz #77): uygulamanın bütün yazıları, %100 telefonun ayarı
             if (shows("fontScale.title")) FontScaleCard()
         }
-        // Saat
-        if (shows(*clock)) {
-            SectionTitle(L("tab.clock"), Modifier.padding(top = 6.dp))
-            AppCard(padding = 4) {
-                if (shows("look.title", "dial.title", "night.title")) SettingsRow("clock", Theme.c.terra, L("look.title")) { onRoute("appearance") }
-                if (shows("home.customize", "home.editScreen")) SettingsRow("homeitems", Theme.c.terra, L("home.editScreen")) { onRoute("homeItems") }
-            }
-        }
-        // Yedek ve kısayollar: açıklamalar pencerede
-        if (shows(*backup)) {
-            SectionTitle(L("settings.group.backup"), Modifier.padding(top = 6.dp))
-            AppCard(padding = 4) {
-                // Sunucusuz yedek: telefonun Google yedeği (res/xml/data_extraction_rules.xml); hesap ve sunucu yok
-                if (shows("sync.androidTitle")) SettingsRow("backup", Theme.c.sky, L("sync.androidTitle")) { note = L("sync.androidTitle") to L("sync.androidNote") }
-                // Simge kısayolları, asistan/uygulamalardan zamanlayıcı-alarm, şarjda ekran koruyucu (rakip analizi #7)
-                if (shows("android.shortcuts.title")) SettingsRow("shortcut", Theme.c.sky, L("android.shortcuts.title")) { note = L("android.shortcuts.title") to L("android.shortcuts.note") }
-            }
-        }
         // Destek: puanla, paylaş, QR kod, geri bildirim, Bumba'nın diğer ürünleri, sürüm (2. analiz #6, #81)
-        if (shows(*support)) {
+        if (inGroup("support") && shows(*support)) {
             SupportCard(onRoute)
             // Hakkında Ayarlar'dadır (Seçenek B); rozetler Tümü'nde, Tümü yokken (hiçbir özellik açık değil) burada
             AppCard(padding = 4) {
-                if (Features.enabled.isEmpty()) SettingsRow("medal", Theme.c.gold, L("badges.h1")) { onRoute("badges") }
+                // Rozetler yalnız ayarlar ızgarasındaki kendi karesinde (28 Aralık 2026, soru 20)
                 SettingsRow("info", Theme.c.gold, L("settings.about")) { onRoute("about") }
                 // İlk kurulumdaki altı adımlık tanıtım (4 Kasım 2026, sahibin isteği)
                 SettingsRow("cap", Theme.c.gold, L("onboard.replay")) { Onboarding.replay() }
             }
         }
-        if (!shows(*general, *look, *clock, *backup, *support)) {
+        if (group == null && !shows(*general, *look, *support)) {
             EmptyState(Icons.Filled.Search, L("settings.noResult"), null)
         }
     }
@@ -234,6 +215,9 @@ fun SettingsScreen(onRoute: (String) -> Unit) {
         )
     }
 }
+
+/** Ayarlar gruplarının adları (Tümü'deki düğmeler ve sayfa başlıkları) */
+val SETTINGS_GROUP_TITLES = mapOf("general" to "settings.color.general", "look" to "settings.group.look", "support" to "support.title")
 
 @Composable
 private fun SettingsRow(icon: String, tint: Color, title: String, onClick: () -> Unit) {
@@ -379,15 +363,13 @@ fun AboutScreen() {
             )
         }
         ListSignup()
-        // Gizlilik açık hâlde Hakkında'nın altında
-        AppCard {
-            SectionTitle(L("settings.privacy"))
-            Text(L("settings.privacyNoteAndroid"), color = Theme.c.text, fontSize = 14.sp)
-            Text(L("privacy.full"), Modifier.clickable { open(privacyUrl()) }, color = Theme.c.accent)
-        }
+        // Gizlilik metni uygulamadan kalktı (25 Aralık 2026, patronun kararı): tek düğme sitenin gizlilik sayfasını açar
+        RoundButton(L("settings.privacy"), false, Modifier.fillMaxWidth()) { open(privacyUrl()) }
         // Açık lisanslı parçalar (3D simgeler MIT, yazı tipleri OFL; 4 Kasım 2026; iki tonlu simgeler Phosphor MIT, 8 Kasım 2026)
         Text(L("about.credits"), color = Theme.c.muted, fontSize = 12.sp)
-        Text(L("about.license"), Modifier.clickable { open("https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE") },
+        Text(L("notify.sound.adhanCredit"), color = Theme.c.muted, fontSize = 12.sp)
+        Text(L("notify.adhan.credit.medina"), color = Theme.c.muted, fontSize = 12.sp)
+        Text(L("about.license"), Modifier.clickable { open("https://github.com/basmilius/meteocons/blob/main/LICENSE") },
             color = Theme.c.accent, fontSize = 12.sp)
         Text(L("about.licensePhosphor"), Modifier.clickable { open("https://github.com/phosphor-icons/core/blob/main/LICENSE") },
             color = Theme.c.accent, fontSize = 12.sp)

@@ -119,6 +119,8 @@ zamanı" ekranını açar (`SYSTEM_ALERT_WINDOW` ile, aşağıda 6). Süre bitin
 alarm penceresinde (10–30 dk) ivmeölçeri okur, hafif uyku belirtisi (iki dakika hareket) görünce alarmı erken çalar;
 alarmdan 2 dk sonra ya da bildirimdeki "Durdur" ile kapanır. Tür `health`, izin `FOREGROUND_SERVICE_HEALTH`, önkoşul
 `HIGH_SAMPLING_RATE_SENSORS` (normal izin, sorulmaz; vücut sensörü ve etkinlik tanıma izni yok). Mikrofon ve kayıt yok.
+27 Aralık 2026'dan beri (iOS ile eşitleme) oturum yalnız uygulama açıkken (ekran kararır) ya da uyku sesi çalarken sürer;
+ikisi de yoksa kapanır ve alarm normal saatinde çalar.
 
 - **Tür:** Health
 - **Açıklama, yapıştır:**
@@ -135,9 +137,9 @@ alarmdan 2 dk sonra ya da bildirimdeki "Durdur" ile kapanır. Tür `health`, izi
 
 - **Video:** Alarm düzenle › Akıllı alarm "30 dk" → Uyku › Akıllı alarmla uyu → bildirim görünür → telefonu sallayınca
   (emülatörde sanal sensörle) alarm erken çalar. 30–60 sn.
-- **Alarm müziği bağlantısı** (Spotify/YouTube, `MusicLink`): yeni izin yok; alarm çalınca bağlantı `ACTION_VIEW` ile o
-  uygulamada açılır, alarm sesi `AlarmRingService`'te 1 dk sonra başlar (1b'deki mediaPlayback kullanımı). Veri güvenliği:
-  bağlantı cihazdan çıkmaz (yalnız kullanıcının seçtiği uygulamada açılır).
+- **Telefondaki şarkıyla alarm** (27 Aralık 2026, `AlarmSong`; Spotify/YouTube bağlantısının yerine): yeni izin yok; şarkı
+  sistemin dosya seçicisiyle seçilir, uygulamanın kendi klasörüne kopyalanır ve 30 saniyelik bölümü `AlarmRingService`'te
+  çalar (1b'deki mediaPlayback kullanımı). Veri güvenliği: şarkı cihazdan çıkmaz.
 
 ## 2. Tam ekran bildirim izni (Full-screen intent)
 
@@ -168,7 +170,7 @@ Sitedeki gizlilik sayfasının "Android uygulaması" bölümüyle aynı olmalı:
   beyanına girer (aynı amaç).
 - Takvim etkinlikleri, fotoğraflar, rozetler, pomodoro geçmişi, uyku planı ve tercihler telefondan çıkmaz: "toplanmaz".
 - Kâbe canlı (28 Kasım 2026): İbadet › Kâbe canlı ekranında "Canlı yayını göster"e dokununca Suudi Yayın Kurumu'nun
-  resmî YouTube yayını WebView'de sitedeki oynatıcı sayfasıyla (time.bumba.tr/kabe-canli/oynatici/, YouTube'un gelişmiş gizlilik
+  resmî YouTube yayını (Mekke; 26 Aralık 2026'dan beri seçimle Medine, aynı kurumun Sunnah TV kanalı) WebView'de sitedeki oynatıcı sayfasıyla (time.bumba.tr/kabe-canli/oynatici/ ve /oynatici-medine/, YouTube'un gelişmiş gizlilik
   oynatıcısı youtube-nocookie.com) açılır; uygulama
   YouTube SDK'sı içermez, veri bize gelmez ("toplanmaz"). Yayın içeriği YouTube'dan gelir; Play'in "Kullanıcı tarafından
   oluşturulan içerik" ya da "Medya" beyanı gerekmez (resmî yayıncının kendi kanalı, uygulama içinde arama ya da yükleme yok).
@@ -176,8 +178,8 @@ Sitedeki gizlilik sayfasının "Android uygulaması" bölümüyle aynı olmalı:
   "toplanmaz". Dini inanç Play'in "hassas veri" türüdür ama uygulama bu veriyi toplamaz ve göndermez; beyan değişmez.
 - Android yedeği (`data_extraction_rules.xml`): tercihler ve fotoğraflar telefonun Google yedeğine girer; bu Google'ın
   kullanıcı adına yaptığı yedektir, geliştiriciye gelmez (Play'in tanımında "toplama" sayılmaz).
-- Alarm kapatma görevindeki QR/barkod okuma Google kod tarayıcısıyla (Play hizmetleri) yapılır: uygulama kamera izni
-  istemez, görüntü uygulamaya gelmez, yalnız okunan değer gelir ve telefonda saklanır ("toplanmaz").
+- Kamera yok (24 Aralık 2026, patronun kararı, soru 115): kod okutma, fotoğraf ve nesne bulma görevleri kalktı; uygulama
+  kamera kullanmaz, Google kod tarayıcısı ve ML Kit görüntü etiketleme kitaplıkları pakette yok.
 - **Hesap (isteğe bağlı; 10 Kasım 2026, üyelik aşama 1):** Ayarlar › Hesap'tan e-posta + şifreyle açılırsa toplanır:
   **E-posta adresi** ve **Ad** (görünen ad, isteğe bağlı) ile **Kullanıcı kimlikleri** (hesap kimliği); amaç
   "Hesap yönetimi" ve "Uygulama işlevi", paylaşılmaz (Resend ve sunucu barındırma hizmet sağlayıcısıdır, Play'in
@@ -242,13 +244,11 @@ Gizlilik politikası adresi: https://time.bumba.tr/gizlilik/ (İngilizce: https:
 - **Rahatsız Etmeyin erişimi** (`ACCESS_NOTIFICATION_POLICY`): "Vakitte sessize al" (isteğe bağlı) için; kullanıcı
   sistem ayarlarından verir, beyan gerekmez.
 - **Widget'lar ve Hızlı Ayarlar kutucukları** (zikirmatik, kronometre, tam ekran saat): yeni izin yok.
-- Veri güvenliği: sabah günlüğü, fotoğraflı alarm görevinin özeti ve Health Connect'e yazılan antrenman uygulama
+- Veri güvenliği: sabah günlüğü ve Health Connect'e yazılan antrenman uygulama
   sunucusuna gitmez ("toplanmaz"; Health Connect telefondaki sistem deposudur).
-- **Mikrofon** (`RECORD_AUDIO`, 4 Kasım 2026): yalnız "sesli okuma" alarm görevinde, görev ekranında istenir; yalnız
+- **Mikrofon** (`RECORD_AUDIO`, 4 Kasım 2026): yalnız "sesli okuma" alarm görevinde; izin Alarm sayfasına ilk girişte sorulur (24 Aralık 2026); yalnız
   Android'in cihaz içi konuşma tanıması (Android 12+) kullanılır, ses kaydedilmez ve gönderilmez (cihaz içi tanıma yoksa
   yazma görevi). Beyan formu yok. Veri güvenliği: ses "toplanmaz" (yalnız cihazda, geçici işlenir).
-- **Nesne bulma görevi** (4 Kasım 2026): sistem kamerasının küçük fotoğrafı Google Play hizmetlerinin cihaz içi görüntü
-  etiketleme modeliyle (`play-services-mlkit-image-labeling`) tanınır; kamera izni istenmez, fotoğraf saklanmaz.
 
 ## 7. Konum hatırlatıcıları, odak engeli ve Android TV (31 Ekim 2026, sıradaki sürüm)
 
@@ -334,7 +334,9 @@ halkalar ve gruplar üyelik ister; patronun onayı "Üyelik şart değil").
 
 ## 11. Mağaza ekran görüntüleri ve öne çıkan görsel (8 Aralık 2026, patronun kararı, soru 84: bütün diller)
 Her Play dilinde 8 telefon görseli (1080×1920: önce söz sayfası, sonra 7 ekran; App Store'daki sırayla, Vakitler'i başta
-soran dillerde Vakitler ikinci, diğerlerinde sonda) ve öne çıkan görsel (1024×500; simge, mağaza adı, söz satırları).
+soran dillerde Vakitler ikinci, diğerlerinde sonda; 24 Aralık 2026'dan beri, patronun onayı soru 117: saat, vakitler,
+takvim, hava, dünya, araçlar, gece; alt çubuk yeni kurulumdaki gibi Saat · Hava · Takvim · Ekle · Tümü, takvimde hava satırı yok,
+imsakiye ve uyku sette yok) ve öne çıkan görsel (1024×500; simge, mağaza adı, söz satırları).
 Üretmek için: `./gradlew :app:testDebugUnitTest --tests '*PlayStoreScreensTest*' -Pplay.shots` (ham ekranlar
 `app/build/screens/play/<Play dili>/`), sonra `node mobile/ios/scripts/frame-screenshots.mjs --play-shots
 mobile/android/app/build/screens/play <çıktı>` → `<çıktı>/<Play dili>/images/{phoneScreenshots/*.png,featureGraphic.png}`.
@@ -370,7 +372,7 @@ ekranlarında **"Demoyu gez"** de var (23 Aralık 2026, patronun isteği; hesaps
   şiddet → Hayır · engelleme özelliği → Evet · bildirme özelliği → Evet · sohbet denetleniyor mu → Evet (sohbet yok;
   adlar süzgeçten geçer, bildirimler incelenir) · etkileşimler yalnız davet edilenlerle sınırlanabiliyor mu → Evet.
 - Online içerik: indirmenin parçası olmayan, uygulamadan erişilen içeriği öne çıkarıyor mu (Netflix filmleri, Spotify
-  şarkıları, haber makaleleri örneği) → Saat Tarih'te Hayır seçildi (Kâbe canlı yayını resmî yayıncının tek kanalı,
+  şarkıları, haber makaleleri örneği) → Saat Tarih'te Hayır seçildi (Kâbe ve Medine canlı yayınları resmî yayıncının iki kanalı,
   katalog değil; hava ve harita veridir).
 - Yaş kısıtlamasına tabi ürünler (sigara, alkol, silah, kumar) → Hayır.
 - Çeşitli: gerçek ve tam konumu diğer kullanıcılarla paylaşıyor mu → Hayır · dijital ürün satın alma → Hayır · nakit

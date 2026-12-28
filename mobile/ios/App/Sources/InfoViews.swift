@@ -4,7 +4,8 @@ import AppIntents
 // MARK: Ayarlar
 
 struct SettingsView: View {
-    @AppStorage("h12") private var h12 = false
+    /// Tümü'deki Ayarlar grubunun düğmesinden açılınca yalnız o grup (28 Aralık 2026): general, look, support
+    var group: String? = nil
     @AppStorage("keepAwake") private var keepAwake = true
     @AppStorage("appearance") private var appearance = "system"
     @AppStorage("units") private var units = Units.systemDefault
@@ -17,33 +18,36 @@ struct SettingsView: View {
     /// Ayarlarda arama (2. analiz #198): satır başlıklarında geçen sözcükler
     @State private var query = ""
 
+    private func inGroup(_ g: String) -> Bool { group == nil || group == g }
+
+    /// Grupların adları (Tümü'deki düğmeler ve sayfa başlıkları; Android SETTINGS_GROUP_TITLES ile aynı)
+    static let groupTitles = ["general": "settings.color.general", "look": "settings.group.look", "support": "support.title"]
+
     private func shows(_ keys: String...) -> Bool {
         let q = query.trimmingCharacters(in: .whitespaces)
         return q.isEmpty || keys.contains { L($0).localizedStandardContains(q) }
     }
 
     var body: some View {
-        // Beş başlık (2. analiz #198): Genel, Renk ve görünüm, Saat, Yedek ve kısayollar, Destek; satırda şimdiki değer,
+        // Üç başlık (28 Aralık 2026, soru 20): Genel, Renk ve görünüm, Destek; satırda şimdiki değer,
         // uzun açıklamalar alt sayfada, en üstte arama
-        let general = ["features.title", "settings.location", "settings.notifications", "perms.title", "lang.title", "settings.units",
-                       "settings.pressureUnit", "client.formatLabel", "settings.keepAwake"]
+        // Başka sayfada da duranlar ayarlardan kalktı (28 Aralık 2026, patronun kararı, soru 20): konum (Vakitler ve Hava'nın
+        // sağ üstü), 24/12 (Saat görünümü), Saat grubu (saat ekranı › Daha fazla); arama onları yine bulur (AllPrefs.settings)
+        let general = ["features.barTitle", "bar.add", "settings.notifications", "perms.title", "lang.title", "settings.units",
+                       "settings.pressureUnit", "settings.keepAwake", "sync.title", "siri.title"]
         let look = ["settings.color", "settings.appearance", "fontScale.title"]
-        let clock = ["look.title", "home.customize", "home.editScreen", "dial.title", "night.title"]
-        let backup = ["sync.title", "siri.title"]
         let support = ["support.title", "support.rate", "support.share", "support.qr", "account.fbTitle", "support.moreApps",
-                       "support.version", "badges.h1", "settings.about", "onboard.replay"]
+                       "support.version", "settings.about", "onboard.replay"]
         Form {
             // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı; satırda e-posta ya da "Giriş yapılmadı"
-            if shows("account.title", "account.signIn", "account.signUp", "account.delete", "account.download") {
+            if group == nil, shows("account.title", "account.signIn", "account.signUp", "account.delete", "account.download") {
                 Section { AccountRow() }
             }
-            if general.contains(where: { shows($0) }) {
+            if inGroup("general"), general.contains(where: { shows($0) }) {
                 Section(L("settings.color.general")) {
-                    if shows("features.title") {
-                        NavigationLink { FeaturesView() } label: { BoxLabel(L("features.title"), duo: "features", tint: Theme.sage) }
-                    }
-                    if shows("settings.location") {
-                        LabeledContent { PlacePicker(font: .body) } label: { BoxLabel(L("settings.location"), duo: "pin", tint: Theme.sage) }
+                    // Alt çubuk (25 Aralık 2026, patronun isteği: kolay bulunsun diye Genel'in başında)
+                    if shows("features.barTitle", "bar.add") {
+                        NavigationLink { FeaturesView() } label: { BoxLabel(L("features.barTitle"), duo: "grid", tint: Theme.sage) }
                     }
                     if shows("settings.notifications") {
                         NavigationLink { NotificationsView() } label: { BoxLabel(L("settings.notifications"), duo: "bell", tint: Theme.sage) }
@@ -66,18 +70,12 @@ struct SettingsView: View {
                             ForEach(["hPa", "mmHg", "inHg"], id: \.self) { Text($0).tag($0) }
                         } label: { BoxLabel(L("settings.pressureUnit"), duo: "gauge", tint: Theme.sage) }
                     }
-                    if shows("client.formatLabel") {
-                        Picker(selection: $h12) {
-                            Text(L("client.format24")).tag(false)
-                            Text(L("client.format12")).tag(true)
-                        } label: { BoxLabel(L("client.formatLabel"), duo: "clock", tint: Theme.sage) }
-                    }
                     if shows("settings.keepAwake") {
                         Toggle(isOn: $keepAwake) { BoxLabel(L("settings.keepAwake"), duo: "sun", tint: Theme.sage) }
                     }
                 }
             }
-            if look.contains(where: { shows($0) }) {
+            if inGroup("look"), look.contains(where: { shows($0) }) {
                 Section(L("settings.group.look")) {
                     if shows("settings.color") {
                         NavigationLink { AccentPickerView() } label: {
@@ -99,19 +97,9 @@ struct SettingsView: View {
                     if shows("fontScale.title") { FontScaleRow() }
                 }
             }
-            if clock.contains(where: { shows($0) }) {
-                Section(L("tab.clock")) {
-                    if shows("look.title", "dial.title", "night.title") {
-                        NavigationLink { AppearanceView() } label: { BoxLabel(L("look.title"), duo: "clock", tint: Theme.terra) }
-                    }
-                    // Saat ekranındaki "Düzenle" düğmesinin yerine (4 Kasım 2026, sahibin isteği)
-                    if shows("home.customize", "home.editScreen") {
-                        NavigationLink { HomeItemsView() } label: { BoxLabel(L("home.editScreen"), duo: "homeitems", tint: Theme.terra) }
-                    }
-                }
-            }
-            if backup.contains(where: { shows($0) }) {
-                Section(L("settings.group.backup")) {
+            // Yedek ve kısayollar (28 Aralık 2026: ayrı kutu kalktı, Genel'in sonunda)
+            if inGroup("general"), shows("sync.title", "siri.title") {
+                Section {
                     // Sunucusuz eşitleme (CloudSync.swift): aynı Apple hesabındaki cihazlar arasında, iCloud anahtar-değer deposu
                     if shows("sync.title") {
                         Toggle(isOn: Binding(get: { syncOn }, set: { syncOn = $0; CloudSync.setEnabled($0) })) {
@@ -132,28 +120,39 @@ struct SettingsView: View {
                 }
             }
             // Puanla, paylaş, QR kod, geri bildirim, Bumba'nın diğer ürünleri, sürüm (2. analiz #6, #81)
-            if support.contains(where: { shows($0) }) {
+            if inGroup("support"), support.contains(where: { shows($0) }) {
                 SupportSection()
                 // Hakkında Ayarlar'dadır (Seçenek B); rozetler Tümü'nde, Tümü yokken (hiçbir özellik açık değil) burada
                 Section {
-                    if Features.parse(features).isEmpty {
-                        NavigationLink { BadgesView() } label: { BoxLabel(L("badges.h1"), duo: "medal", tint: Theme.gold) }
-                    }
+                    // Rozetler yalnız ayarlar ızgarasındaki kendi karesinde (28 Aralık 2026, soru 20)
                     NavigationLink { AboutView() } label: { BoxLabel(L("settings.about"), duo: "info", tint: Theme.gold) }
                     // İlk kurulumdaki altı adımlık tanıtım (4 Kasım 2026, sahibin isteği)
                     Button { Onboarding.replay() } label: { BoxLabel(L("onboard.replay"), duo: "cap", tint: Theme.gold) }
                         .foregroundStyle(Theme.text)
                 }
             }
-            if ![general, look, clock, backup, support].joined().contains(where: { shows($0) }) {
+            if group == nil, ![general, look, support].joined().contains(where: { shows($0) }) {
                 ContentUnavailableView.search(text: query)
             }
         }
-        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: L("settings.search"))
+        .modifier(SettingsSearch(on: group == nil, query: $query))
         .themedBackground()
         .tint(Theme.accent)
-        .navigationTitle(L("settings.title"))
+        .navigationTitle(group.map { L(SettingsView.groupTitles[$0] ?? "settings.title") } ?? L("settings.title"))
         .navigationBarTitleDisplayMode(.large)
+    }
+}
+
+/// Arama yalnız bütün ayarlar sayfasında (grup sayfasında yok)
+private struct SettingsSearch: ViewModifier {
+    let on: Bool
+    @Binding var query: String
+    func body(content: Content) -> some View {
+        if on {
+            content.searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: L("settings.search"))
+        } else {
+            content
+        }
     }
 }
 
@@ -361,16 +360,16 @@ struct AboutView: View {
             .tint(Theme.text)
             // E-posta listesi doğrudan burada (düğme değil, yazma alanı; 18 Ekim 2026, sahibin isteği)
             ListSignupSection()
-            // Gizlilik açık hâlde Hakkında'nın altında
-            Section(L("settings.privacy")) {
-                Text(L("settings.privacyNote")).font(.subheadline)
-                Link(L("privacy.full"), destination: SiteLinks.privacy)
+            // Gizlilik metni uygulamadan kalktı (25 Aralık 2026, patronun kararı): tek düğme sitenin gizlilik sayfasını açar
+            Section {
+                Link(L("settings.privacy"), destination: SiteLinks.privacy)
                     .tint(Theme.accent)
             }
             // Açık lisanslı parçalar (3D simgeler MIT, yazı tipleri OFL; 4 Kasım 2026; iki tonlu simgeler Phosphor MIT, 8 Kasım 2026)
             Section {
                 Text(L("about.credits")).font(.footnote).foregroundStyle(Theme.muted)
-                Link(L("about.license"), destination: URL(string: "https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE")!)
+                ForEach(AdhanVoice.allCases, id: \.rawValue) { Text($0.credit).font(.footnote).foregroundStyle(Theme.muted) }
+                Link(L("about.license"), destination: URL(string: "https://github.com/basmilius/meteocons/blob/main/LICENSE")!)
                     .font(.footnote)
                     .tint(Theme.accent)
                 Link(L("about.licensePhosphor"), destination: URL(string: "https://github.com/phosphor-icons/core/blob/main/LICENSE")!)

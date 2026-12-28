@@ -82,6 +82,8 @@
     <string name="prayer_method_kemenagNote">Метод Kemenag рассчитан на низменности: в высокогорье (выше примерно 600 м) Kemenag публикует восход и магриб с разницей в 4–5 минут. Имсак — за 10 минут до фаджра, для предосторожности.</string>
     <string name="prayer_method_rowImsak">Имсак</string>
     <string name="prayer_method_rowDuha">Духа</string>
+    <string name="prayer_method_highLatLabel">Правило для высоких широт</string>
+    <string name="prayer_method_highLatNote">Летом, когда ночи короткие, фаджр может наступать очень рано, а иша очень поздно. Выбранное правило удерживает фаджр и иша в этой доле ночи от восхода и заката. Уточните в местной мечети или организации, какое правило там используется.</string>
     <string name="prayer_method_names_diyanet">Diyanet (Турция)</string>
     <string name="prayer_method_names_mwl">Всемирная исламская лига</string>
     <string name="prayer_method_names_isna">Исламское общество Северной Америки (ISNA)</string>
@@ -127,7 +129,7 @@
     <string name="wear_noLocation">Местоположение недоступно; показан Стамбул.</string>
     <string name="wear_phonePlace">Место с iPhone</string>
     <string name="wear_today">Сегодня</string>
-    <string name="prayer_method_app">Метод расчёта</string>
+    <string name="prayer_method_app">Расчёт времени намаза</string>
     <string name="prayer_method_appNote">В Турции официальное время — по Diyanet. Ваш выбор меняет время, уведомления, будильники и месячную таблицу; виджеты на главном экране и смарт-часы по-прежнему используют метод Diyanet.</string>
     <string name="prayer_arc_title">Солнце и Луна</string>
     <string name="prayer_arc_day">До заката %1$s</string>
@@ -181,5 +183,18 @@
     <string name="watch_countdown_name">Обратный отсчёт</string>
     <string name="watch_countdown_desc">Ближайший обратный отсчёт с вашего телефона.</string>
     <string name="watch_countdown_none">Нет обратного отсчёта</string>
+    <string name="prayer_adjust_title">Поправка в минутах</string>
+    <string name="prayer_adjust_note">Если расписание вашей мечети отличается на несколько минут, сдвиньте время здесь. Уведомления, будильники, виджеты и календарь Рамадана тоже учитывают это.</string>
+    <string name="prayer_adjust_reset">Сбросить</string>
+    <string name="prayer_adjust_min">%1$s мин</string>
+    <string name="prayer_asrShafi">Аср (шафиитский)</string>
+    <string name="prayer_asrHanafiAlt">Аср (ханафитский)</string>
+    <string name="prayer_highLat_title">Правило для высоких широт</string>
+    <string name="prayer_highLat_auto">Автоматически (седьмая часть ночи только при необходимости)</string>
+    <string name="prayer_highLat_seventh">Седьмая часть ночи</string>
+    <string name="prayer_highLat_midnight">Середина ночи</string>
+    <string name="prayer_highLat_angle">Доля по углу</string>
+    <string name="prayer_highLat_note">Летом, когда ночи короткие, фаджр может наступать очень рано, а иша очень поздно. Выбранное правило удерживает фаджр и иша в этой доле ночи от восхода и заката. Уточните в местной мечети или организации, какое правило там используется.</string>
+    <string name="prayer_tawafAlt">Люди совершают таваф вокруг Каабы</string>
     <string name="app_name">Время и дата</string>
 </resources>

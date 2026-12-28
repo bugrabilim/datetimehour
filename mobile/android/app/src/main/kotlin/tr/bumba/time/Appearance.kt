@@ -207,6 +207,8 @@ fun PhotoBackground(img: ImageBitmap, modifier: Modifier = Modifier) {
 /** Ayarlar › Saat görünümü: yazı tipi (canlı örnek) ve tam ekran fotoğrafı */
 @Composable
 fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
+    // İzinler sayfaya ilk girişte (24 Aralık 2026, patronun kararı, soru 114)
+    PageGate("look", listOf("overlay"))
     val context = LocalContext.current
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null && FullscreenPhoto.save(context, uri)) Prefs.saveFsBg(FullscreenBackground.PHOTO.id)
@@ -216,9 +218,28 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
     }
     val now = rememberNow()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        // Kadran koleksiyonu (2. analiz #1)
+        // Saat tipi (28 Aralık 2026, patronun kararı, soru 19): 21 model yerine üç tip ve iki anahtar
+        AppCard {
+            SectionTitle(L("clock.type"))
+            val style = ClockModel.style
+            ClockModelView(style, now, AppPlace.current(), Modifier.fillMaxWidth().height(200.dp))
+            SoftSegmentedRow(Modifier.fillMaxWidth()) {
+                for (m in ClockModel.STYLES) SoftSegment(m == style, { Prefs.saveClockModel(m.ordinal) }) { Text(m.title, maxLines = 1) }
+            }
+            val secOn = if (style == ClockModel.CLASSIC) Prefs.secA else Prefs.secD
+            Row(Modifier.fillMaxWidth().clickable { Prefs.saveSecA(!secOn); Prefs.saveSecD(!secOn) }.padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Text(L("look.seconds"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
+                SoftSwitch(secOn, { Prefs.saveSecA(it); Prefs.saveSecD(it) })
+            }
+            SoftSegmentedRow(Modifier.fillMaxWidth()) {
+                SoftSegment(!Prefs.h12, { Prefs.saveH12(false) }) { Text(L("client.format24")) }
+                SoftSegment(Prefs.h12, { Prefs.saveH12(true) }) { Text(L("client.format12")) }
+            }
+        }
+        // Kadran koleksiyonu (2. analiz #1); yalnız analog saatte
         AppCard(padding = 4) {
-            Row(Modifier.fillMaxWidth().clickable { onRoute("dials") }.padding(horizontal = 12.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (ClockModel.style == ClockModel.CLASSIC) Row(Modifier.fillMaxWidth().clickable { onRoute("dials") }.padding(horizontal = 12.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.Schedule, null, tint = Theme.c.accent)
                 Spacer(Modifier.width(14.dp))
                 Text(L("dial.title"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
@@ -232,11 +253,13 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
                 Text("›", color = Theme.c.muted, fontSize = 18.sp)
             }
         }
+        // Bildirim alanında ve kilit ekranında hava (iOS'ta aynı yerde Dynamic Island anahtarı); varsayılan açık
+        LiveWeatherSetting()
         AppCard {
             SectionTitle(L("look.font"))
             val f = ClockFont.current
             Ltr {
-                Text(Fmt.time(now.atZone(java.time.ZoneId.systemDefault()), true), Modifier.fillMaxWidth(), color = Theme.c.ink,
+                Text(Fmt.bare(now.atZone(java.time.ZoneId.systemDefault()), true), Modifier.fillMaxWidth(), color = Theme.c.ink,
                     fontSize = 52.sp, fontFamily = f.family, fontWeight = f.weight, style = Tnum, maxLines = 1,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
@@ -246,38 +269,6 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
                     Text(c.title, color = Theme.c.text, fontSize = 16.sp, fontFamily = c.family, fontWeight = c.weight)
                 }
             }
-            // Rakam rengi ve dış hatlı rakamlar (2. analiz #24): dijital saatlerde
-            Text(L("look.digitColor"), color = Theme.c.muted, fontSize = 13.sp)
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Swatch(ClockLook.digitColor == "theme", Theme.c.ink, L("wall.none")) { ClockLook.saveDigitColor("theme") }
-                for ((id, rgb) in ClockLook.DIGIT_COLORS) Swatch(ClockLook.digitColor == id, androidx.compose.ui.graphics.Color(0xFF000000 or rgb), L("color.$id")) {
-                    ClockLook.saveDigitColor(id)
-                }
-            }
-            LookSwitch(L("look.outline"), ClockLook.outline) { ClockLook.saveOutline(it) }
-        }
-        // Dijital rakam görünümü (2. analiz #9): LED, LCD, nokta matris, silindir, dikey
-        AppCard {
-            SectionTitle(L("digital.style"))
-            var style by remember { mutableStateOf(DigitalStyle.current) }
-            val t = now.atZone(java.time.ZoneId.systemDefault())
-            androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                Ltr {
-                    if (style == "vertical") VerticalDigits(Fmt.time(t).substringBefore(':'), "%02d".format(t.minute), "%02d".format(t.second), 150.dp, ClockLook.digitInk(Theme.c), ClockFont.current.family)
-                    else if (style == "plain") Text(Fmt.time(t, true), color = ClockLook.digitInk(Theme.c), fontSize = 48.sp, style = Tnum)
-                    else StyledDigits(Fmt.time(t, true).filter { it.isDigit() || it == ':' }, style, 64.dp, 320.dp, ClockLook.digitInk(Theme.c))
-                }
-            }
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (id in DigitalStyle.ALL) {
-                    val on = id == style
-                    Text(L("digital.style.$id"),
-                        Modifier.background(if (on) Theme.c.accent else Theme.c.surface2, RoundedCornerShape(50)).clickable { style = id; DigitalStyle.save(id) }
-                            .padding(horizontal = 14.dp, vertical = 8.dp),
-                        color = if (on) androidx.compose.ui.graphics.Color.White else Theme.c.text, fontSize = 14.sp)
-                }
-            }
-            Text(L("digital.styleNote"), color = Theme.c.muted, fontSize = 12.sp)
         }
         // Yatayda saatin yanında (2. analiz #169)
         AppCard {
@@ -325,7 +316,7 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
                     if (photo != null) PhotoBackground(photo, Modifier.fillMaxSize())
                     else if (bg.animated) AnimatedBackground(bg, Modifier.fillMaxSize())
                     Ltr {
-                        Text(Fmt.time(now.atZone(java.time.ZoneId.systemDefault())), color = Theme.c.ink, fontSize = 44.sp,
+                        Text(Fmt.bare(now.atZone(java.time.ZoneId.systemDefault())), color = Theme.c.ink, fontSize = 44.sp,
                             fontFamily = ClockFont.current.family, fontWeight = ClockFont.current.weight, style = Tnum)
                     }
                 }
@@ -365,22 +356,6 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
             LookSwitch(L("look.secSmall"), ClockLook.secSmall) { ClockLook.saveSecSmall(it) }
             LookSwitch(L("look.tickSound"), ClockLook.tickSound) { ClockLook.saveTickSound(it) }
             Text(L("look.secondsNote"), color = Theme.c.muted, fontSize = 12.sp)
-        }
-        // İkili saat dilimi (21. model) için ikinci şehir (2. analiz #12)
-        AppCard {
-            SectionTitle(L("dual.model"))
-            var open by remember { mutableStateOf(false) }
-            Box {
-                TextButton(onClick = { open = true }) {
-                    Text(L("dual.city") + ": " + (ClockLook.dual()?.displayName ?: ""), color = Theme.c.accent)
-                }
-                androidx.compose.material3.DropdownMenu(open, { open = false }) {
-                    for (c in City.all) androidx.compose.material3.DropdownMenuItem(text = { Text(c.displayName) }, onClick = {
-                        ClockLook.saveDualCity(c.key); open = false
-                    })
-                }
-            }
-            Text(L("dual.note"), color = Theme.c.muted, fontSize = 12.sp)
         }
         // Fotoğraf slaytı: ana fotoğrafa ek en çok 10 fotoğraf sırayla
         AppCard {
@@ -428,16 +403,13 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
         AppCard {
             SectionTitle(L("look.weatherAnim"))
             var clockWx by remember { mutableStateOf(Prefs.store.getBoolean(WeatherScene.CLOCK_KEY, false)) }
-            var tabWx by remember { mutableStateOf(Prefs.store.getBoolean(WeatherScene.TAB_KEY, true)) }
             LookSwitch(L("look.weatherClock"), clockWx) { clockWx = it; Prefs.store.edit().putBoolean(WeatherScene.CLOCK_KEY, it).apply() }
-            LookSwitch(L("look.weatherTab"), tabWx) { tabWx = it; Prefs.store.edit().putBoolean(WeatherScene.TAB_KEY, it).apply() }
             Text(L("look.weatherAnimNote"), color = Theme.c.muted, fontSize = 12.sp)
         }
         // Gece / yatak başı modu (tam ekran saat)
         AppCard {
             SectionTitle(L("night.title"))
-            val ctx = androidx.compose.ui.platform.LocalContext.current
-            for (m in NightMode.choices(remember { hasLightSensor(ctx) })) {
+            for (m in NightMode.CHOICES_MODE) {
                 Row(Modifier.fillMaxWidth().clickable { Prefs.saveNightMode(m) }.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                     RadioButton(Prefs.nightMode == m, { Prefs.saveNightMode(m) }, colors = RadioButtonDefaults.colors(selectedColor = Theme.c.accent))
                     Text(L("night.$m"), color = Theme.c.text, fontSize = 15.sp)
@@ -482,5 +454,25 @@ private fun LookSwitch(title: String, on: Boolean, onChange: (Boolean) -> Unit) 
     Row(Modifier.fillMaxWidth().clickable { onChange(!on) }.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
         SoftSwitch(on, onChange, colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+    }
+}
+
+/** Bildirim alanında ve kilit ekranında hava (4 Kasım 2026; iOS'taki Dynamic Island karşılığı). 27 Aralık 2026'dan beri
+ *  varsayılan açık (hava sayfasına ilk girişte açılır) ve anahtarı yalnız burada (hava sayfasından kalktı) */
+@Composable
+fun LiveWeatherSetting() {
+    val ctx = LocalContext.current
+    var liveWeather by remember { mutableStateOf(Prefs.store.getBoolean(LiveNotifications.WEATHER_KEY, false)) }
+    AppCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(L("live.weather.toggleAndroid"), color = Theme.c.text, fontSize = 15.sp)
+                Text(L("live.weather.noteAndroid"), color = Theme.c.muted, fontSize = 12.sp)
+            }
+            SoftSwitch(liveWeather, {
+                liveWeather = it
+                LiveNotifications.setWeather(ctx, it)
+            })
+        }
     }
 }

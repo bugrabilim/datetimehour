@@ -10,7 +10,7 @@ struct PrayerTab: View {
     /// İbadet bölümünün altındaki satırlardan açılan sayfalar
     @State private var route: PrayerRoute?
 
-    enum PrayerRoute: Hashable { case monthly, method, imsakiye, worship }
+    enum PrayerRoute: Hashable { case imsakiye, more }
 
     var body: some View {
         NavigationStack {
@@ -19,15 +19,15 @@ struct PrayerTab: View {
                 ScrollView {
                     VStack(spacing: 24) {
                         // Bugünün vakitleri Yatsı'ya kadar kaydırmadan görünsün (16 Kasım 2026, sahibin isteği): panel sıkı
-                        PrayerPanel(now: context.date, place: place)
-                        PrayerVisual(now: context.date, place: place)
+                        PrayerPanel(now: context.date, place: place) { route = .imsakiye }
                             // Yer değişince ya da vakit girince kilit ekranındaki sayaç ileri taşınır
                             .onChange(of: place.name) { LiveActivities.sync() }
                             .onChange(of: place.schedule.next(after: context.date)?.at) { LiveActivities.sync() }
-                        // İbadet satırı (2. analiz #199): dört kare, hepsi "İbadet" sayfasında
-                        WorshipRow { route = .worship }
-                        // Eski "…" menüsü (sahibin isteği, 15 Kasım 2026: üstteki üç nokta kalktı, içindekiler İbadet'in altında)
-                        PrayerToolRows(place: place, sharing: $sharing, route: $route)
+                        // En altta iki düğme: Bildirimler ve Daha fazla (27 Aralık 2026, patronun isteği; "Daha fazla" kendi sayfasında)
+                        HStack(spacing: 10) {
+                            bottomButton(notifyOn ? "bell.fill" : "bell", L("settings.notifications")) { showNotify = true }
+                            bottomButton("square.grid.2x2.fill", L("common.more")) { route = .more }
+                        }
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 6).padding(.bottom, 20)
@@ -36,26 +36,16 @@ struct PrayerTab: View {
                 }
                 .background(AppBackdrop().ignoresSafeArea())
             }
-            .navigationTitle(L("tab.prayer"))
-            .navigationBarTitleDisplayMode(.large)
+            // Başlık yok (27 Aralık 2026, patronun isteği); hava sayfası gibi
+            .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(item: $route) { r in
                 let place = PlaceModel.shared.place
                 switch r {
-                case .monthly: MonthlyPrayerView(place: place)
-                case .method: PrayerMethodView()
-                case .worship: WorshipLinks().navigationTitle(L("worship.title"))
+                case .more: PrayerMoreView(place: place, sharing: $sharing)
                 case .imsakiye:
                     if let ramadan = CalendarData.shared.nextRamadan(from: CalendarDay(Date())) {
                         ImsakiyeView(place: place, ramadan: ramadan)
                     }
-                }
-            }
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { showNotify = true } label: {
-                        Image(systemName: notifyOn ? "bell.fill" : "bell")
-                    }
-                    .accessibilityLabel(L("notify.heading"))
                 }
             }
             .sheet(isPresented: $showNotify) { NotificationSettingsView() }
@@ -67,10 +57,28 @@ struct PrayerTab: View {
     }
 }
 
+extension PrayerTab {
+    /// Vakitler'in altındaki iki düğmeden biri (çerçeveli, yarım genişlik)
+    func bottomButton(_ icon: String, _ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Image(systemName: icon)
+                Text(title).font(.system(size: 16, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+            }
+            .foregroundStyle(Theme.accent)
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.accent, lineWidth: 1))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
 /// Konum seçimi, sıradaki vakte kalan süre ve bugünün vakitleri
 struct PrayerPanel: View {
     let now: Date
     let place: AppPlace
+    var openImsakiye: () -> Void = {}
     @State private var trackVersion = 0
     @AppStorage(TrackX.inlineKey) private var inline = true
 
@@ -78,20 +86,27 @@ struct PrayerPanel: View {
         let schedule = place.schedule
         let next = schedule.next(after: now)
         VStack(alignment: .leading, spacing: 12) {
-            PlacePicker()
+            // Konum hava sayfasındaki gibi sağ üstte, köşeden içeride (27 Aralık 2026, patronun isteği; Android'de de aynı)
+            HStack { Spacer(minLength: 40); PlacePicker(font: .headline).lineLimit(1).frame(minHeight: 44) }
+                .padding(.trailing, 6).padding(.top, 4)
             SavedPlaceChips()
             VStack(alignment: .leading, spacing: 4) {
-                // Bugünün miladi ve hicri tarihi (Diyanet takvimi)
+                // Bugünün miladi ve hicri tarihi büyük (Diyanet takvimi)
+                Text(Fmt.longDate(now, tz: place.zone))
+                    .font(AppFonts.serif ? .custom("Literata-SemiBold", size: 24, relativeTo: .title2) : .system(size: 24, weight: .semibold))
+                    .foregroundStyle(Theme.text)
                 if let h = Hijri.date(now, timeZone: place.zone) {
-                    Text(Fmt.longDate(now, tz: place.zone) + " · " + h.text)
-                        .font(.footnote)
-                        .foregroundStyle(Theme.muted)
+                    Text(h.text).font(.system(size: 19)).foregroundStyle(Theme.text)
                 }
-                UpcomingReligiousLine(today: CalendarDay(now, timeZone: place.zone))
+                UpcomingReligiousLine(today: CalendarDay(now, timeZone: place.zone), big: true)
             }
             if let next {
                 SkyCountdown(entries: schedule.entries(on: now), next: next, now: now)
             }
+            // Kâbe ve tavaf (27 Aralık 2026, patronun isteği); Android'de de aynı
+            TawafView()
+            // Ramazan kartı (26 Aralık 2026): yalnız Şaban'ın son haftası, Ramazan ve bayramın ilk günü
+            RamadanCard(place: place, now: now, openImsakiye: openImsakiye)
 
             VStack(spacing: 0) {
                 SectionTitle(text: String(localized: "prayer.today"))
@@ -120,6 +135,9 @@ struct PrayerPanel: View {
                     .padding(.horizontal, 14)
                     .background(isNext ? Theme.accentSoft : .clear, in: RoundedRectangle(cornerRadius: 10))
                     if entry.prayer == .sunrise, let at = extra?.duha { PrayerSubRow(label: L("prayer.method.rowDuha"), time: place.hm(at)) }
+                    if entry.prayer == .asr, let alt = place.altAsr(on: now) {
+                        PrayerSubRow(label: L(alt.hanafi ? "prayer.asrHanafiAlt" : "prayer.asrShafi"), time: place.hm(alt.at))
+                    }
                 }
                 if inline {
                     PrayedSummary(day: CalendarDay(now, timeZone: place.zone), entries: schedule.entries(on: now), now: now, version: $trackVersion)
@@ -129,10 +147,6 @@ struct PrayerPanel: View {
             // Bayram namazı (Diyanet: güneş + 38 dk), ezani saat ve Türkiye Takvimi ek vakitleri yalnız Diyanet yönteminde
             let diyanet = PrayerMethod.isDiyanet(place)
             if diyanet { BayramRow(place: place, now: now) }
-            if diyanet { EzaniRow(place: place, now: now) }
-            RamadanCountdown(place: place)
-            KerahatBox(entries: schedule.entries(on: now), place: place)
-            if diyanet { ExtraTimesBox(place: place, day: place.today) }
         }
     }
 }
@@ -395,6 +409,7 @@ struct MonthlyPrayerView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("prayer.monthly"))
+        // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, soru 13)
         .navigationBarTitleDisplayMode(.large)
     }
 }
@@ -432,7 +447,7 @@ struct ImsakiyeView: View {
     }
 }
 
-/// İmsakiye görseli: başlık, il, gün gün imsak ve iftar, imza
+/// İmsakiye görseli: başlık, il, hesap yöntemi, gün gün altı vakit, imza
 struct ImsakiyeCard: View {
     let place: AppPlace
     let ramadan: CalendarData.Ramadan
@@ -449,27 +464,42 @@ struct ImsakiyeCard: View {
             Text(place.name)
                 .font(.headline)
                 .foregroundStyle(Theme.accent)
-            Grid(horizontalSpacing: 10, verticalSpacing: 0) {
+            // Hesap yöntemi (26 Aralık 2026: paylaşılan görselde hangi takvimle hesaplandığı yazar; Android ve siteyle aynı)
+            Text(PrayerMethod.label(place))
+                .font(.caption)
+                .foregroundStyle(Theme.muted)
+            // Altı vakit (Android ve sitedeki imsakiyeyle aynı sütunlar; akşam sütunu "İftar")
+            Grid(horizontalSpacing: 6, verticalSpacing: 0) {
                 GridRow {
                     Text(L("prayer.colDay")).gridColumnAlignment(.leading)
                     Text("").gridColumnAlignment(.leading)
                     Text(place.extraRows(on: Date()) != nil ? L("prayer.method.rowImsak") : Prayer.fajr.localizedName)
+                    Text(Prayer.sunrise.localizedName)
+                    Text(Prayer.dhuhr.localizedName)
+                    Text(Prayer.asr.localizedName)
                     Text(L("imsakiye.iftar"))
+                    Text(Prayer.isha.localizedName)
                 }
-                .font(.caption.weight(.semibold))
+                .font(.caption2.weight(.semibold))
                 .foregroundStyle(Theme.muted)
+                .lineLimit(1).minimumScaleFactor(0.7)
                 .padding(.vertical, 6)
                 ForEach(Array(ramadan.days.enumerated()), id: \.offset) { i, d in
                     let entries = schedule.entries(on: d.noon(in: place.zone))
+                    let t: (Prayer) -> String = { p in entries.first { $0.prayer == p }.map { place.hm($0.at) } ?? "–" }
                     GridRow {
                         Text(T("imsakiye.day", i + 1))
                         Text(Fmt.dayMonth(d.noon(in: place.zone), tz: place.zone) + " " + L("calendar.weekdaysShort.\(d.weekday)"))
-                        Text(place.extraRows(on: d.noon(in: place.zone))?.imsak.map { place.hm($0) }
-                             ?? entries.first { $0.prayer == .fajr }.map { place.hm($0.at) } ?? "–")
-                        Text(entries.first { $0.prayer == .maghrib }.map { place.hm($0.at) } ?? "–")
+                        Text(place.extraRows(on: d.noon(in: place.zone))?.imsak.map { place.hm($0) } ?? t(.fajr))
+                        Text(t(.sunrise))
+                        Text(t(.dhuhr))
+                        Text(t(.asr))
+                        Text(t(.maghrib)).fontWeight(.semibold)
+                        Text(t(.isha))
                     }
-                    .font(.footnote.weight(d == today ? .bold : .regular).monospacedDigit())
-                    .padding(.vertical, 4)
+                    .font(.caption2.weight(d == today ? .bold : .regular).monospacedDigit())
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                    .padding(.vertical, 3)
                     .background(d == today ? Theme.accentSoft : (i % 2 == 0 ? Theme.surface2.opacity(0.6) : .clear))
                 }
             }
@@ -484,39 +514,62 @@ struct ImsakiyeCard: View {
     }
 }
 
-/// Vakitler'de İbadet'in altındaki satırlar: paylaş, aylık çizelge, hesap yöntemi, imsakiye
-private struct PrayerToolRows: View {
+/// Vakitler › Daha fazla (27 Aralık 2026, patronun isteği: ayrı sayfa): ibadet bölümleri ve vakit araçları
+private struct PrayerMoreView: View {
     let place: AppPlace
     @Binding var sharing: Bool
-    @Binding var route: PrayerTab.PrayerRoute?
 
     var body: some View {
+        ScrollView {
+            rows.padding(.horizontal, 20).padding(.vertical, 12)
+                .frame(maxWidth: 560).frame(maxWidth: .infinity)
+        }
+        .background(AppBackdrop().ignoresSafeArea())
+        .navigationTitle(L("common.more"))
+    }
+
+    private var rows: some View {
         VStack(spacing: 4) {
-            row("share", L("share.prayer")) { sharing = true }
-            row("calendar", L("prayer.monthly")) { route = .monthly }
-            row("sliders", L("prayer.method.app"),
-                PrayerMethod.id(for: place) != "diyanet" || PrayerMethod.hanafi(for: place) ? PrayerMethod.name(PrayerMethod.id(for: place)) : nil) {
-                route = .method
+            // Bu sayfadan açılanlar yığına eklenir; geri dönünce yine "Daha fazla"
+            link("compass", L("qibla.title")) { QiblaView() }
+            link("book", L("quran.title")) { QuranView() }
+            link("beads", L("zikir.title")) { ZikirView() }
+            link("checklist", L("track.title")) { TrackerView() }
+            link("hands", L("readings.title")) { ReadingsView(start: "duas") }
+            link("guide", L("guide.title")) { PrayerGuideView() }
+            link("kaaba", L("kaaba.h1")) { KaabaView() }
+            link("coin", L("zakat.title")) { ZakatView() }
+            // Tebrik kartları Tümü'den buraya (28 Aralık 2026, patronun isteği)
+            link("love_letter", L("greet.title")) { GreetingView() }
+            // Ayrıntılar, Vakitleri paylaş ve Diğer ibadet bölümleri (Miras, Elifba) kalktı (28 Aralık 2026, patronun kararı, soru 16)
+            link("calendar", L("prayer.monthly")) { MonthlyPrayerView(place: place) }
+            // "Vakit hesaplama: Diyanet" (soru 14)
+            link("sliders", L("prayer.method.app"), PrayerMethod.name(PrayerMethod.id(for: place))) {
+                PrayerMethodView()
             }
             if let ramadan = CalendarData.shared.nextRamadan(from: CalendarDay(Date())) {
-                row("night", T("imsakiye.title", ramadan.from.year)) { route = .imsakiye }
+                link("night", T("imsakiye.title", ramadan.from.year)) { ImsakiyeView(place: place, ramadan: ramadan) }
             }
         }
         .card(padding: 12)
     }
 
-    private func row(_ icon: String, _ title: String, _ value: String? = nil, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack(spacing: 12) {
-                DuoChip(name: icon, color: Theme.gold, box: 32, glyph: 19)
+    private func link<D: View>(_ icon: String, _ title: String, _ value: String? = nil, @ViewBuilder _ dest: @escaping () -> D) -> some View {
+        NavigationLink { dest() } label: { label(icon, title, value) }.buttonStyle(.plain)
+    }
+
+    private func label(_ icon: String, _ title: String, _ value: String? = nil) -> some View {
+        HStack(spacing: 12) {
+            DuoChip(name: icon, color: Theme.gold, box: 32, glyph: 19)
+            // Değer başlığın altında (uzun kurum adı başlığı bölmesin)
+            VStack(alignment: .leading, spacing: 2) {
                 Text(title).foregroundStyle(Theme.text)
-                Spacer(minLength: 8)
                 if let value { Text(value).font(.footnote).foregroundStyle(Theme.muted).lineLimit(1) }
-                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
             }
-            .frame(minHeight: 44)
-            .contentShape(Rectangle())
+            Spacer(minLength: 8)
+            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
         }
-        .buttonStyle(.plain)
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
     }
 }

@@ -30,6 +30,9 @@ jobs:
           fi
       - uses: actions/checkout@v4
         if: steps.keys.outputs.ok == '1'
+      - name: En yeni Xcode
+        if: steps.keys.outputs.ok == '1'
+        run: mobile/ios/scripts/select-xcode.sh
       - name: Xcode projesi
         if: steps.keys.outputs.ok == '1'
         run: |

@@ -37,82 +37,54 @@ struct City: Decodable, Identifiable, Hashable {
         .flatMap { try? JSONDecoder().decode([City].self, from: $0) } ?? []
 
     /// Sitedeki varsayılan liste (Ankara ve İzmir İstanbul'la aynı dilimde olduğu için yok)
-    static let defaultKeys = "istanbul,london,berlin,cairo,moscow,dubai,mumbai,beijing,tokyo,sydney,new-york,los-angeles"
+    static let defaultKeys = "london,istanbul,riyadh,dubai,singapore,beijing,tokyo,los-angeles,new-york"
 }
 
 struct WorldClockView: View {
     /// Gök simgesi + saat (+ ÖÖ/ÖS); tür denetimi için parçalı
     static func clockText(light: String, date: Date, zone: TimeZone) -> String {
         let ampm: String = Fmt.ampm(date, tz: zone)
-        return Fmt.time(date, tz: zone) + (ampm.isEmpty ? "" : " " + ampm)
+        return Fmt.bare(date, tz: zone) + (ampm.isEmpty ? "" : " " + ampm)
     }
 
     @AppStorage("world") private var keysRaw = City.defaultKeys
     @State private var adding = false
-    @State private var shift = false
-    @State private var when = Date()
-    @State private var editMode = EditMode.inactive
-    /// iPad ve geniş pencerede şehirler iki sütunda (2. analiz #145; düzenlerken tek sütun)
-    @Environment(\.horizontalSizeClass) private var hsc
     /// Şehre dokununca ayrıntı (2. analiz #129); arama metni (#128)
     @State private var detail: WorldEntry?
     @State private var query = ""
     @AppStorage(WorldLabels.key) private var labelsRaw = ""
     /// Küre / harita / 24 saat kadranı (2. analiz #129, #131) ve şehir başına hava
-    @AppStorage("world.view") private var view = "globe"
     @ObservedObject private var weather = WorldWeather.shared
 
     private var cities: [WorldEntry] { WorldEntry.list(keysRaw) }
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
-            let at = shift ? when : context.date
+            let at = context.date
             List {
+                // 28 Aralık 2026, patronun isteği: başlık, konum seçimi, "Daha fazla", "Düzenle", "Şehir ekle" ve "başka bir
+                // zamana bak" yok; dönen dünyanın altında sağda +; sola kaydırınca silinir, basılı tutup sürükleyince yer değişir
                 Section {
-                    WorldViewPicker(view: $view)
-                    switch view {
-                    case "map":
-                        WorldMapCard(entries: cities, date: at)
-                    case "dial":
-                        WorldDial(entries: cities, date: at) { d in
-                            shift = true
-                            when = d
+                    GlobeView()
+                        .frame(height: 280)
+                        .clipShape(RoundedRectangle(cornerRadius: 22))
+                        .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 0, trailing: 16))
+                        .listRowBackground(Color.clear).listRowSeparator(.hidden)
+                    HStack {
+                        Spacer()
+                        Button { adding = true } label: {
+                            Image(systemName: "plus").font(.system(size: 24, weight: .semibold))
+                                .frame(width: 48, height: 48)
                         }
-                        .frame(maxWidth: .infinity)
-                    default:
-                        GlobeView()
-                            .frame(height: 340)
-                            .listRowInsets(EdgeInsets())
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel(L("world.addCity"))
                     }
+                    .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 6))
+                    .listRowBackground(Color.clear).listRowSeparator(.hidden)
                 }
                 Section {
-                    LabeledContent(L("settings.location")) { PlacePicker(font: .body) }
-                    Toggle(L("world.changeTime"), isOn: $shift)
-                    if shift {
-                        DatePicker(L("converter.whenLabel"), selection: $when)
-                            .onChange(of: when) { BadgeStore.shared.hit(.cevirici) }
-                    }
-                }
-                Section {
-                    if hsc == .regular && !editMode.isEditing {
-                        ForEach(Array(stride(from: 0, to: cities.count, by: 2)), id: \.self) { i in
-                            HStack(alignment: .center, spacing: 16) {
-                                Button { detail = cities[i] } label: { row(cities[i], at: at) }
-                                    .buttonStyle(.plain)
-                                    .frame(maxWidth: .infinity)
-                                Divider()
-                                if i + 1 < cities.count {
-                                    Button { detail = cities[i + 1] } label: { row(cities[i + 1], at: at) }
-                                        .buttonStyle(.plain)
-                                        .frame(maxWidth: .infinity)
-                                } else {
-                                    Color.clear.frame(maxWidth: .infinity)
-                                }
-                            }
-                        }
-                    } else {
                     ForEach(cities) { city in
-                        Button { detail = city } label: { row(city, at: at) }
+                        Button { detail = city; BadgeStore.shared.hit(.cevirici) } label: { row(city, at: at) }
                             .buttonStyle(.plain)
                     }
                     .onDelete { offsets in
@@ -125,39 +97,18 @@ struct WorldClockView: View {
                         list.move(fromOffsets: from, toOffset: to)
                         keysRaw = list.joined(separator: ",")
                     }
-                    }
-                } header: {
-                    // Düzenle ve + şehir listesinin başında (18 Ekim 2026, sahibin isteği)
-                    HStack(spacing: 18) {
-                        Text(L("world.h1")).foregroundStyle(Theme.muted)
-                        Spacer()
-                        Button(editMode.isEditing ? L("world.done") : L("home.edit")) {
-                            withAnimation { editMode = editMode.isEditing ? .inactive : .active }
-                        }
-                        Button { adding = true } label: { Image(systemName: "plus").font(.body.weight(.semibold)) }
-                            .accessibilityLabel(L("world.addCity"))
-                    }
-                    .font(.subheadline.weight(.semibold))
-                    .textCase(nil)
-                    .foregroundStyle(Theme.accent)
-                    .buttonStyle(.borderless)
-                } footer: {
-                    VStack(alignment: .leading, spacing: 8) {
-                        if weather.hasAny {
-                            Text(L("world.wxNote")).font(.footnote).foregroundStyle(Theme.muted)
-                            // WeatherKit gösterimi: Apple Hava Durumu işareti ve yasal bağlantı (App Review 5.2.5)
-                            AppleWeatherMark(compact: true)
-                        }
-                        Button(L("world.reset")) { keysRaw = City.defaultKeys }
-                            .font(.footnote)
+                }
+                Section {
+                    // WeatherKit gösterimi: Apple Hava Durumu işareti ve yasal bağlantı (App Review 5.2.5)
+                    if weather.hasAny {
+                        AppleWeatherMark(compact: true)
+                            .listRowBackground(Color.clear).listRowSeparator(.hidden)
                     }
                 }
             }
             .themedBackground()
-            .environment(\.editMode, $editMode)
         }
-        .navigationTitle(L("world.h1"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $detail) { WorldDetailView(entry: $0) }
         .task(id: keysRaw) { weather.refresh(cities) }
         .sheet(isPresented: $adding) {
@@ -172,7 +123,7 @@ struct WorldClockView: View {
                     } label: {
                         HStack {
                             VStack(alignment: .leading) {
-                                Text((c.flag.isEmpty ? "" : c.flag + " ") + c.name).foregroundStyle(Theme.text)
+                                Text(c.name).foregroundStyle(Theme.text)
                                 if !c.country.isEmpty { Text(c.country).font(.caption).foregroundStyle(Theme.muted) }
                             }
                             Spacer()
@@ -200,7 +151,7 @@ struct WorldClockView: View {
         return HStack {
             VStack(alignment: .leading, spacing: 2) {
                 if let label = city.label { Text(label).font(.caption.weight(.semibold)).foregroundStyle(Theme.accent).lineLimit(1) }
-                Text((city.flag.isEmpty ? "" : city.flag + " ") + city.name).font(.headline).lineLimit(1)
+                Text(city.name).font(.headline).lineLimit(1)
                 Text((diff == 0 ? L("client.diffSame") : T(diff > 0 ? "client.diffAhead" : "client.diffBehind", Fmt.hm(seconds: diff))) + " · " + city.abbr(date))
                     .font(.caption)
                     .foregroundStyle(Theme.muted)
@@ -236,9 +187,11 @@ struct WorldClockView: View {
 /// en altta bugünün Güneşi, Ay ve mevsim başlangıçları.
 struct SeasonsView: View {
     @AppStorage(LiveActivities.sunKey) private var liveSun = false
+    @State private var skyRoute: String?
 
     static let seasonKeys = ["spring", "summer", "autumn", "winter"]
-    static let seasonEmoji = ["🌸", "☀️", "🍂", "⛄"]
+    /// Mevsim simgeleri (iki tonlu; 27 Aralık 2026'dan beri emoji yok): ilkbahar, yaz, sonbahar, kış
+    static let seasonIcon = ["flower", "sun", "leaf", "snowman"]
     static let seasonColor: [Color] = [Color(red: 0.30, green: 0.69, blue: 0.31), Color(red: 0.98, green: 0.62, blue: 0.11),
                                        Color(red: 0.80, green: 0.42, blue: 0.16), Color(red: 0.25, green: 0.53, blue: 0.85)]
 
@@ -253,63 +206,94 @@ struct SeasonsView: View {
         let next = marks.first { $0.1 > now } ?? (0, now)
         ScrollView {
             VStack(spacing: 16) {
+                // Ekran düzeni (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md): konum sağ üstte; gök sayfaları ve kilit
+                // ekranı sayacı en alttaki iki düğmede (Gece gökyüzü, Daha fazla)
+                HStack { Spacer(); PlacePicker(font: .body).frame(minHeight: 44) }.padding(.leading, 40)
                 hero(current: current, next: next, now: now, tz: tr)
-                card(L("kids.why.title"), emoji: "globe") {
-                    OrbitDiagram().frame(height: 230)
-                    Text(L("kids.why.text"))
-                    Text(L("kids.why.myth"))
-                        .font(.callout)
-                        .padding(12)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Theme.accentSoft, in: RoundedRectangle(cornerRadius: 12))
-                }
-                card(L("kids.light.title"), emoji: "flashlight") {
-                    LightAngleDiagram().frame(height: 170)
-                    Text(L("kids.light.text"))
-                }
-                card(L("kids.dates.title"), emoji: "calendar") {
-                    SeasonYearBars(year: year)
-                    Text(L("kids.dates.text"))
-                }
-                card(L("kids.south.title"), emoji: "beach") {
-                    HemispheresDiagram(north: current.0).frame(height: 150)
-                    Text(L("kids.south.text"))
-                }
-                card(L("kids.facts.title"), emoji: "idea") {
-                    // Madde imleri emoji yerine iki tonlu simge (8 Kasım 2026): en uzun gün, ekinoks, kutup, ekvator, yörünge
-                    ForEach(1...5, id: \.self) { i in
-                        HStack(alignment: .top, spacing: 10) {
-                            DuoIcon(name: ["sun", "halfmoon", "snowman", "umbrella", "telescope"][i - 1], size: 20, color: Theme.sky)
-                            Text(L("kids.fact\(i)")).fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
-                }
                 sunAndMoon(place: place, now: now)
-                // Kilit ekranında Güneş sayacı (2. analiz #150): sıradaki gün doğumu ya da batımına kalan süre
-                Toggle(isOn: $liveSun) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(L("live.sun.toggle"))
-                        Text(L("live.sun.note")).font(.caption).foregroundStyle(Theme.muted)
-                    }
-                }
-                .tint(Theme.accent)
-                .padding(14)
-                .background(Theme.surface, in: RoundedRectangle(cornerRadius: 16))
-                .onChange(of: liveSun) { LiveActivities.sync() }
+                startsTable(year: year, tz: tr)
                 lightHours(place: place, now: now)
                 FolkCalendarCard(day: CalendarDay(now, timeZone: place.zone))
-                startsTable(year: year, tz: tr)
+                // Çocuklar için anlatım sayfanın sonunda, kapalı (25 Aralık 2026 sadeleştirmesi)
+                DisclosureGroup {
+                    VStack(spacing: 16) {
+                    card(L("kids.why.title"), emoji: "globe") {
+                        OrbitDiagram().frame(height: 230)
+                        Text(L("kids.why.text"))
+                        Text(L("kids.why.myth"))
+                            .font(.callout)
+                            .padding(12)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Theme.accentSoft, in: RoundedRectangle(cornerRadius: 12))
+                    }
+                    card(L("kids.light.title"), emoji: "flashlight") {
+                        LightAngleDiagram().frame(height: 170)
+                        Text(L("kids.light.text"))
+                    }
+                    card(L("kids.dates.title"), emoji: "calendar") {
+                        SeasonYearBars(year: year)
+                        Text(L("kids.dates.text"))
+                    }
+                    card(L("kids.south.title"), emoji: "beach") {
+                        HemispheresDiagram(north: current.0).frame(height: 150)
+                        Text(L("kids.south.text"))
+                    }
+                    card(L("kids.facts.title"), emoji: "idea") {
+                        // Madde imleri emoji yerine iki tonlu simge (8 Kasım 2026): en uzun gün, ekinoks, kutup, ekvator, yörünge
+                        ForEach(1...5, id: \.self) { i in
+                            HStack(alignment: .top, spacing: 10) {
+                                DuoIcon(name: ["sun", "halfmoon", "snowman", "umbrella", "telescope"][i - 1], size: 20, color: Theme.sky)
+                                Text(L("kids.fact\(i)")).fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
+                    }
+                    .padding(.top, 8)
+                } label: {
+                    Text(L("kids.why.title")).font(.headline).foregroundStyle(Theme.text)
+                }
+                .tint(Theme.accent)
+                .card(padding: 14)
+                HStack(spacing: 10) {
+                    PageButton(title: L("sky.h1")) { skyRoute = "sky" }
+                    MoreButton(items: [
+                        (L("moon.calendarLink"), { skyRoute = "moon" }),
+                        (L("sunpath.title"), { skyRoute = "sunpath" }),
+                        (L("photoApp.title"), { skyRoute = "photo" }),
+                        ((liveSun ? "✓ " : "") + L("live.sun.toggle"), { liveSun.toggle(); LiveActivities.sync() }),
+                    ])
+                }
             }
             .padding(16)
             .frame(maxWidth: 640)
             .frame(maxWidth: .infinity)
         }
         .background(AppBackdrop().ignoresSafeArea())
+        .navigationDestination(item: $skyRoute) { r in
+            switch r {
+            case "moon": MoonView()
+            case "sunpath": SunPathView()
+            case "photo": PhotoLightView()
+            default: SkyView()
+            }
+        }
         .navigationTitle(L("nature.h1"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
     }
 
     // MARK: Bölümler
+
+    private func skyRow(_ icon: String, _ title: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon).foregroundStyle(Theme.sky).frame(width: 28)
+            Text(title).foregroundStyle(Theme.text)
+            Spacer(minLength: 8)
+            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
+        }
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
+    }
 
     /// Şu anki mevsim: büyük simge, ad, ilerleme çubuğu ve sıradaki mevsime kalan gün
     private func hero(current: (Int, Date), next: (Int, Date), now: Date, tz: TimeZone) -> some View {
@@ -394,7 +378,7 @@ struct SeasonsView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(L("nature.moonHeading")).font(.headline)
                     HStack(spacing: 8) {
-                        Text(moonPhaseEmoji[moon.phaseIndex]).font(.system(size: 36))
+                        MoonPhaseIcon(index: moon.phaseIndex, size: 36)
                         Text(L("nature.phases.\(moonPhaseKeys[moon.phaseIndex])")).font(.subheadline)
                     }
                     Text(T("nature.illumination", Int((moon.illumination * 100).rounded())))
@@ -558,7 +542,7 @@ private struct OrbitDiagram: View {
                 ctx.stroke(axis, with: .color(Theme.text), lineWidth: 1.5)
                 ctx.fill(Path(ellipseIn: CGRect(x: p.x - dx - 2.5, y: p.y - dy - 2.5, width: 5, height: 5)), with: .color(.red))
                 // ay adı ve mevsim (kuzey yarımküre)
-                let label = Text(SeasonsView.seasonEmoji[season] + " " + L("calendar.months.\(month)"))
+                let label = Text(L("calendar.months.\(month)"))
                     .font(.caption2.weight(.semibold))
                 ctx.draw(label, at: CGPoint(x: p.x, y: p.y + er + 12))
             }
@@ -666,7 +650,7 @@ private struct SeasonYearBars: View {
                         .fill(SeasonsView.seasonColor[s.0].opacity(0.85))
                         .frame(width: max(0, s.2 - s.1), height: 22)
                         .overlay {
-                            if s.2 - s.1 > 30 { Text(SeasonsView.seasonEmoji[s.0]).font(.system(size: 12)) }
+                            if s.2 - s.1 > 30 { DuoIcon(name: SeasonsView.seasonIcon[s.0], size: 12, color: .white) }
                         }
                         .offset(x: s.1)
                 }
@@ -699,8 +683,8 @@ private struct HemispheresDiagram: View {
                                              startPoint: .top, endPoint: .bottom))
                 Rectangle().fill(.white.opacity(0.8)).frame(height: 2)
                 VStack(spacing: 0) {
-                    Text(SeasonsView.seasonEmoji[north]).font(.system(size: 34)).frame(maxHeight: .infinity)
-                    Text(south == 1 ? "🏖️" : SeasonsView.seasonEmoji[south]).font(.system(size: 34)).frame(maxHeight: .infinity)
+                    DuoIcon(name: SeasonsView.seasonIcon[north], size: 34, color: Theme.accent).frame(maxHeight: .infinity)
+                    DuoIcon(name: south == 1 ? "beach" : SeasonsView.seasonIcon[south], size: 34, color: Theme.accent).frame(maxHeight: .infinity)
                 }
                 .padding(.vertical, 8)
             }

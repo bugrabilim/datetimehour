@@ -1,4 +1,4 @@
-/* Web'deki giriş, kayıt ve hesap sayfaları (standart madde 7): 19 dil, sağdan sola diller, noindex, CSP, yönlendirmeler,
+/* Web'deki giriş, kayıt ve hesap sayfaları (standart madde 7): bütün diller, sağdan sola diller, noindex, CSP, yönlendirmeler,
    onay cümlesindeki hukuk bağlantıları (sahibin kararı 12 Kasım 2026: Türkçeden Türkçe metin, öbür dillerden ?dil=en),
    e-posta doğrulama sonucu, kutlama e-postasını girişsiz kapatma ve kapalı üyelik. */
 import { test, before, after } from "node:test";
@@ -17,9 +17,9 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const has = (html, s) => html.includes(esc(s));
 const cookieOf = (res) => res.headers.getSetCookie().map((c) => c.split(";")[0]).join("; ");
 
-test("metinler: 19 dilde aynı anahtarlar, yer tutucular ve hukuk bağlantıları", () => {
+test("metinler: bütün dillerde aynı anahtarlar, yer tutucular ve hukuk bağlantıları", () => {
   const keys = Object.keys(UI.tr).sort();
-  assert.equal(Object.keys(UI).length, 19);
+  assert.equal(Object.keys(UI).length, LANGS.length);
   for (const l of LANGS) {
     assert.deepEqual(Object.keys(UI[l]).sort(), keys, l);
     for (const k of keys) {
@@ -34,7 +34,7 @@ test("metinler: 19 dilde aynı anahtarlar, yer tutucular ve hukuk bağlantılar�
   assert.equal(linkify("a [b](https://x.y/z?q=1) <c>"), 'a <a href="https://x.y/z?q=1" target="_blank" rel="noopener">b</a> &lt;c&gt;');
 });
 
-test("sayfalar: 19 dil, yön, noindex, CSP, satır içi betik yok", async () => {
+test("sayfalar: bütün diller, yön, noindex, CSP, satır içi betik yok", async () => {
   for (const l of LANGS) {
     const r = await t.req(`/kayit?dil=${l}`);
     assert.equal(r.status, 200, l);

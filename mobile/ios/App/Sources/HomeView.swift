@@ -7,7 +7,6 @@ struct ClockTab: View {
     @AppStorage("keepAwake") private var keepAwake = true
     @AppStorage("homeItems") private var homeItems = HomeItem.defaultRaw
     @AppStorage(Features.key) private var features = ""
-    @AppStorage(Onboarding.resumeKey) private var resume = false
     @AppStorage("fs.text") private var personalText = ""
     @AppStorage(WeatherScene.clockKey) private var weatherBg = false
     @Environment(\.colorScheme) private var colorScheme
@@ -19,9 +18,10 @@ struct ClockTab: View {
     /// Dönen dünyanın yüksekliği: varsayılan düzende sayfa ekrana tam otursun diye kalan boşluğu doldurur
     @State private var globeHeight: CGFloat = 260
     /// Alttaki düğme satırının yüksekliği (2. analiz #202)
-    static let actionBar: CGFloat = 52
+    static let actionBar: CGFloat = 64
     /// Hava zemini açıkken Apple Hava Durumu işaretinin satırı (saatin üstüne binmesin diye akışta; 4 Kasım 2026)
     static let markRow: CGFloat = 34
+    /// Saat araçları satırı (28 Aralık 2026, patronun isteği): alarm, geri sayım, kronometre, uyku
 
     var body: some View {
         GeometryReader { geo in
@@ -34,7 +34,9 @@ struct ClockTab: View {
                 // Saat ekranında yalnız saat varsa (30 Ekim kararı) saat ve denetim satırı dikeyde ortalanır, saat genişliğe
                 // büyür (2. analiz #94)
                 let onlyClock = items.isEmpty && personalText.isEmpty
-                let stage = onlyClock ? max(280, min(viewport - 150, min(geo.size.width, 640) * 0.95)) : Self.stageHeight(viewport)
+                // Dijital ve çevirmeli saat yatay olduğu için altında eklenti varken daha az yer kaplar (28 Aralık 2026)
+                let stage = onlyClock ? max(280, min(viewport - 150, min(geo.size.width, 640) * 0.95))
+                    : ClockModel.current == .classic ? Self.stageHeight(viewport) : max(170, Self.stageHeight(viewport) * 0.55)
                 VStack(spacing: 0) {
                 ScrollView {
                     VStack(spacing: 16) {
@@ -47,24 +49,7 @@ struct ClockTab: View {
                         }
                         // Yenilikler: yeni kadranlar bir kez tanıtılır (2. analiz #1)
                         DialNewsCard()
-                        // Hiçbir özellik açık değilse (ilk açılış) özellikleri açmaya çağıran tek satır; kurulum geçildiyse
-                        // telefonda alt çubuktaki "Kuruluma devam et" aynı işi görür, iPad'de (alt çubuk yok) burada
-                        if resume && UIDevice.current.userInterfaceIdiom == .pad {
-                            Button { Onboarding.resumeSetup() } label: {
-                                Label(L("onboard.resume"), systemImage: "arrow.forward.circle")
-                                    .font(.subheadline.weight(.semibold))
-                            }
-                            .foregroundStyle(Theme.accent)
-                        } else if Features.parse(features).isEmpty && !resume {
-                            Button {
-                                Router.shared.sheet = .features
-                            } label: {
-                                Label(L("features.hint"), systemImage: "square.grid.2x2")
-                                    .font(.subheadline)
-                                    .multilineTextAlignment(.center)
-                            }
-                            .foregroundStyle(Theme.muted)
-                        }
+                        // "Özellikleri aç" satırı kalktı (25 Aralık 2026 sadeleştirmesi)
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 10)
@@ -84,16 +69,15 @@ struct ClockTab: View {
                     AppleWeatherMark(compact: true, onDark: true)
                         .frame(height: Self.markRow)
                 }
-                HStack(spacing: 28) {
-                    Button {
+                // En altta Tam ekran ve Daha fazla; Daha fazla kare düğmeli pencere açar (28 Aralık 2026, patronun isteği)
+                HStack(spacing: 10) {
+                    PageButton(title: L("clock.fullscreen"), icon: "arrow.up.left.and.arrow.down.right") {
                         fullscreen = true
                         BadgeStore.shared.hit(.tamEkran)
-                    } label: {
-                        Label(L("clock.fullscreen"), systemImage: "arrow.up.left.and.arrow.down.right")
                     }
+                    MoreTilesButton(tiles: ClockMore.tiles)
                 }
-                .font(.headline)
-                .foregroundStyle(weatherBg ? Color.white : Theme.accent)
+                .padding(.horizontal, 16)
                 .shadow(color: .black.opacity(weatherBg ? 0.35 : 0), radius: 3, y: 1)
                 .frame(height: Self.actionBar)
                 .frame(maxWidth: .infinity)
@@ -133,6 +117,8 @@ struct ClockTab: View {
             Router.shared.wantsFullscreen = false
             fullscreen = true
         }
+        // Rozet bildirimine dokununca tam ekran kapanır, Rozetler açılır
+        .onReceive(NotificationCenter.default.publisher(for: .closeFullscreen)) { _ in fullscreen = false }
         .fullScreenCover(isPresented: $fullscreen, onDismiss: { autoFull = false }) {
             FullscreenClock(closeOnPortrait: autoFull)
         }
@@ -163,42 +149,24 @@ extension ClockTab {
     }
 }
 
-/// Saat sahnesi: modeller parmakla yatay kaydırılır (altında ad ve ok yok; 4 Kasım 2026, sahibin isteği).
-/// Yükseklik sabit: model değişince alttaki alanlar oynamaz. Saate dokununca saniye açılır/kapanır
-/// (dijitalde varsayılan açık, analogda kapalı).
+/// Saat sahnesi: seçili saat tipi (28 Aralık 2026, soru 19: Analog, Dijital, Çevirmeli; kaydırma yok, tip Ayarlar ›
+/// Saat görünümü'nde). Saate dokununca saniye açılır/kapanır.
 struct ClockStage: View {
     let now: Date
     let place: AppPlace
     var height: CGFloat = 380
     @AppStorage("clockModel") private var modelID = ClockModel.classic.rawValue
 
-    private var model: ClockModel { ClockModel(rawValue: modelID) ?? .classic }
-
     var body: some View {
-        VStack(spacing: 8) {
-            TabView(selection: $modelID) {
-                ForEach(ClockModel.allCases) { m in
-                    ClockModelView(model: m, now: now, place: place)
-                        .padding(.horizontal, 2)
-                        .tag(m.rawValue)
-                }
-            }
-            .tabViewStyle(.page(indexDisplayMode: .never))
+        let style = ClockModel.style(of: ClockModel(rawValue: modelID) ?? .classic)
+        ClockModelView(model: style, now: now, place: place)
+            .padding(.horizontal, 2)
             .frame(height: height)
-            // Model adı ve oklar yok (4 Kasım 2026, sahibin isteği): model parmakla sağa sola kaydırılarak değişir
-            // (VoiceOver'da üç parmakla kaydırma)
-        }
-        .onChange(of: modelID, initial: true) { old, new in
-            // Rozetler: görülen modeller (açılıştaki dahil) ve ilk model değişimi
-            if let i = ClockModel.allCases.firstIndex(where: { $0.rawValue == new }) {
-                BadgeStore.shared.sawModel(i, of: ClockModel.allCases.count)
-            }
-            if old != new { BadgeStore.shared.hit(.ilkModel) }
-        }
+            .accessibilityLabel(style.styleName)
     }
 }
 
-/// Tam ekran saat: 20 model yatay kaydırılır, altında saat ekranındaki alanlar (Ayarlar › Saat ekranı);
+/// Tam ekran saat: seçili saat tipi (sola kaydırınca kronometre), altında saat ekranındaki alanlar (Ayarlar › Saat ekranı);
 /// ekran kapanmaz, çift dokununca ya da düğmeyle çıkılır. Bir alana dokununca tam ekran kapanır, sayfası açılır.
 struct FullscreenClock: View {
     /// Yan çevirince açıldıysa telefon dik tutulunca kapanır
@@ -226,7 +194,7 @@ struct FullscreenClock: View {
     @AppStorage("fs.banner") private var banner = false
     /// Gösterilen sayfa: saat modeli ya da iki yandaki araç sayfası (2. analiz #26: ilk saatten geriye pomodoro,
     /// son saatten sonra kronometre). Saat modeline geçilince seçim kaydedilir.
-    @State private var page = ClockModel.fullscreenStart.rawValue
+    @State private var page = "clock"
     /// Düğmeler dokununca belirir, 4 sn sonra kaybolur (sitedeki tam ekran gibi; 2. analiz #204)
     @State private var controlsShown = true
     @State private var hideTask: Task<Void, Never>?
@@ -275,13 +243,10 @@ struct FullscreenClock: View {
                         let duoOn = duo != "off" && geo.size.width > geo.size.height && !showBanner
                         HStack(spacing: 16) {
                             TabView(selection: $page) {
-                                FullscreenToolPage(tool: .pomodoro).tag(FullscreenTool.pomodoro.rawValue)
-                                ForEach(ClockModel.allCases) { m in
-                                    ClockModelView(model: m, now: now, place: place)
-                                        .scaleEffect(scale)
-                                        .padding(.horizontal, 8)
-                                        .tag(m.rawValue)
-                                }
+                                ClockModelView(model: ClockModel.current, now: now, place: place)
+                                    .scaleEffect(scale)
+                                    .padding(.horizontal, 8)
+                                    .tag("clock")
                                 FullscreenToolPage(tool: .stopwatch).tag(FullscreenTool.stopwatch.rawValue)
                             }
                             .tabViewStyle(.page(indexDisplayMode: .never))
@@ -421,14 +386,6 @@ struct FullscreenClock: View {
             if v == .regular, closeOnPortrait { dismiss() }
         }
         .overlay(alignment: .top) { BadgeToast() }
-        .onChange(of: page) { old, new in
-            guard ClockModel(rawValue: new) != nil else { return }
-            UserDefaults.standard.set(new, forKey: ClockModel.fullscreenKey)
-            if let i = ClockModel.allCases.firstIndex(where: { $0.rawValue == new }) {
-                BadgeStore.shared.sawModel(i, of: ClockModel.allCases.count)
-            }
-            if ClockModel(rawValue: old) != nil { BadgeStore.shared.hit(.ilkModel) }
-        }
         .statusBarHidden()
         .persistentSystemOverlays(.hidden)
         .onAppear {
@@ -501,5 +458,63 @@ extension EnvironmentValues {
     var onScene: Bool {
         get { self[OnSceneKey.self] }
         set { self[OnSceneKey.self] = newValue }
+    }
+}
+
+/// Saat ekranının "Daha fazla" penceresindeki kareler (28 Aralık 2026)
+@MainActor
+enum ClockMore {
+    static var tiles: [MoreTile] {
+        // Araçlar da burada (28 Aralık 2026, patron: "daha fazlaya basınca tüm kutular gözüksün")
+        Features.clockTools.map { id in
+            MoreTile(icon: ClockToolsRow.icon(id), title: ClockToolsRow.title(id)) {
+                let r = Router.shared
+                r.clockTool = true
+                r.toolsPath = [Features.toolRoute(id)]
+                r.tab = .tools
+            }
+        } + [MoreTile(icon: "palette", title: L("look.title")) { Router.shared.sheet = .appearance },
+        ] + (ClockModel.current == .classic ? [MoreTile(icon: "dial", title: L("dial.title")) { Router.shared.sheet = .dials }] : []) + [
+         MoreTile(icon: "homeitems", title: L("home.edit")) { Router.shared.sheet = .homeItems },
+         MoreTile(icon: "widgets", title: L("widgets.gallery")) { Router.shared.sheet = .widgets }]
+    }
+}
+
+/// Saat ekranındaki dört araç (28 Aralık 2026, patronun isteği; Tümü'den çıktılar): açılan sayfada geri, Saat'e döner
+struct ClockToolsRow: View {
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(Features.clockTools, id: \.self) { id in
+                Button {
+                    let r = Router.shared
+                    r.clockTool = true
+                    r.toolsPath = [Features.toolRoute(id)]
+                    r.tab = .tools
+                } label: {
+                    VStack(spacing: 4) {
+                        DuoChip(name: Self.icon(id), color: Theme.accent, box: 40, glyph: 23)
+                        Text(Self.title(id)).font(.system(size: 12)).lineLimit(1).minimumScaleFactor(0.7).foregroundStyle(Theme.text)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 12)
+    }
+
+    static func icon(_ id: String) -> String {
+        switch id { case "alarm": "alarm"; case "countdowns": "hourglass"; case "stopwatch": "stopwatch"; case "chess": "knight"; default: "bed" }
+    }
+
+    static func title(_ id: String) -> String {
+        switch id {
+        case "alarm": L("tools.hub.cards.alarm.name")
+        case "countdowns": L("tools.hub.cards.countdown.name")
+        case "stopwatch": L("tools.hub.cards.stopwatch.name")
+        case "chess": L("chess.h1")
+        default: L("sleep.title")
+        }
     }
 }

@@ -49,6 +49,8 @@ jobs:
             echo "::error::ASC_KEY_ID, ASC_ISSUER_ID ve ASC_KEY_P8 gizli değişkenleri gerekli"; exit 1
           fi
       - uses: actions/checkout@v4
+      - name: En yeni Xcode
+        run: mobile/ios/scripts/select-xcode.sh
       - name: Araçlar
         run: brew install xcodegen fastlane ffmpeg
       - name: Xcode projesi

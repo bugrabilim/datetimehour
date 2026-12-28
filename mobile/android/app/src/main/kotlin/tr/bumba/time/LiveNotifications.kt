@@ -34,6 +34,19 @@ object LiveNotifications {
     /** Bildirim alanında ve kilit ekranında hava (varsayılan kapalı) */
     const val WEATHER_KEY = "live.weather"
     private const val WEATHER_SNAP = "live.weather.snap"
+    /** Uygulamanın en son açıldığı an (hava açıkken). iPhone'daki canlı etkinlik gibi en çok 8 saat sürer, uygulama
+     *  açılınca yeniden başlar (27 Aralık 2026, iOS ile eşitleme) */
+    const val WEATHER_SINCE = "live.weather.since"
+    const val WEATHER_MAX_MS = 8 * 3_600_000L
+
+    /** Hava bildirimi açık ve süresi dolmadı mı */
+    fun weatherLive(now: Long = System.currentTimeMillis()): Boolean =
+        Prefs.store.getBoolean(WEATHER_KEY, false) && now - Prefs.store.getLong(WEATHER_SINCE, 0L) < WEATHER_MAX_MS
+
+    /** Uygulama öne gelince: 8 saatlik süre yeniden başlar */
+    fun weatherTouch(now: Long = System.currentTimeMillis()) {
+        if (Prefs.store.getBoolean(WEATHER_KEY, false)) Prefs.store.edit().putLong(WEATHER_SINCE, now).apply()
+    }
     private const val WEATHER_EVERY = 60 * 60_000L
     private const val IDS_KEY = "live.ids"
 
@@ -50,28 +63,19 @@ object LiveNotifications {
         runCatching { TimeWidgets.refresh(app) }
         val nm = NotificationManagerCompat.from(app)
         val items = ArrayList<Item>()
-        for (t in TimerItem.load()) if (t.running && t.end > now) {
-            items += Item("timer-${t.id}", t.name.ifBlank { L("tools.timer") }, Fmt.duration(t.total / 1000), t.end, true,
-                Tab.TOOLS, "timer", R.drawable.ic_stat_alarm)
-        }
+        // Zamanlayıcı kalktı (28 Aralık 2026, patronun isteği)
         val sp = Prefs.store
         val swStart = sp.getLong("sw.start", 0L)
         if (swStart > 0) {
             items += Item("stopwatch", L("tools.hub.cards.stopwatch.name"), "", swStart - sp.getLong("sw.acc", 0L), false,
                 Tab.TOOLS, "stopwatch", R.drawable.ic_stat_alarm)
         }
-        val pomoEnd = sp.getLong("pomo.end", 0L)
-        // Arka plan sesi çalarken pomodoro bildirimini ses hizmeti çizer (tek bildirim)
-        if (pomoEnd > now && SoundService.source != "pomo") {
-            val phase = sp.getString("pomo.phase", "work")!!
-            items += Item("pomodoro", L("tools.pomodoro.$phase"), T("tools.pomodoro.round", sp.getInt("pomo.round", 1), sp.getInt("pomo.rounds", 4)),
-                pomoEnd, true, Tab.TOOLS, "pomodoro", R.drawable.ic_stat_alarm)
-        }
-        val prayer = if (sp.getBoolean(PRAYER_KEY, false)) prayerItem(now) else null
+        val prayer = if (sp.getBoolean(PRAYER_KEY, true)) prayerItem(now) else null
         prayer?.let { items += it.first }
-        val sun = if (sp.getBoolean(SUN_KEY, false)) sunItem(now) else null
+        // Güneş sayacı Mevsimler'le birlikte kalktı (28 Aralık 2026)
+        val sun: Pair<Item, Long>? = null
         sun?.let { items += it.first }
-        val weather = if (sp.getBoolean(WEATHER_KEY, false)) weatherItem(now) else null
+        val weather = if (weatherLive(now)) weatherItem(now) else null
         weather?.let { items += it }
 
         val wanted = items.map { nid(it.key) }.toSet()
@@ -84,7 +88,8 @@ object LiveNotifications {
 
         // Bir sonraki değişim: en yakın bitiş ya da vakit (geçenler kalksın, vakit ileri taşınsın)
         // Hava açıksa en geç saatte bir yenilenir (alıcı Open-Meteo'dan yeni veri alır)
-        val weatherNext = if (sp.getBoolean(WEATHER_KEY, false)) maxOf(now + 60_000, weatherBase() + WEATHER_EVERY) else null
+        val weatherNext = if (weatherLive(now)) minOf(maxOf(now + 60_000, weatherBase() + WEATHER_EVERY),
+            sp.getLong(WEATHER_SINCE, 0L) + WEATHER_MAX_MS) else null
         val next = (items.filter { it.countDown }.map { it.whenMs } + listOfNotNull(prayer?.second, sun?.second, weatherNext)).filter { it > now }.minOrNull()
         schedule(app, next)
     }
@@ -96,7 +101,7 @@ object LiveNotifications {
 
     /** Hava özeti eskidi mi (yenileme zamanı geldi mi) */
     fun weatherDue(now: Long = System.currentTimeMillis()): Boolean =
-        Prefs.store.getBoolean(WEATHER_KEY, false) && now - weatherBase() >= WEATHER_EVERY - 5 * 60_000
+        weatherLive(now) && now - weatherBase() >= WEATHER_EVERY - 5 * 60_000
 
     /** Seçili yerin güncel havası alınır ve son özet olarak saklanır (sayılar °C; yazı çizerken dile ve birime göre) */
     suspend fun refreshWeather(@Suppress("UNUSED_PARAMETER") c: Context) {
@@ -110,9 +115,14 @@ object LiveNotifications {
     }
 
     /** Aç/kapa (Hava ekranı, bildirimdeki Kapat, Hızlı Ayarlar kutucuğu): açınca güncel hava alınıp bildirim çizilir */
+    /** Varsayılan açık (27 Aralık 2026, patronun isteği): kişi hiç seçmediyse hava sayfasına ilk girişte açılır */
+    fun enableByDefault(c: Context) {
+        if (!Prefs.store.contains(WEATHER_KEY)) setWeather(c, true)
+    }
+
     fun setWeather(c: Context, on: Boolean) {
         val app = c.applicationContext
-        Prefs.store.edit().putBoolean(WEATHER_KEY, on).apply()
+        Prefs.store.edit().putBoolean(WEATHER_KEY, on).putLong(WEATHER_SINCE, System.currentTimeMillis()).apply()
         sync(app)
         if (on) CoroutineScope(Dispatchers.Default).launch {
             withTimeoutOrNull(15_000) { refreshWeather(app) }

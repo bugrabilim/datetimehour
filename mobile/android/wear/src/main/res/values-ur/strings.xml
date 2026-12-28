@@ -82,6 +82,8 @@
     <string name="prayer_method_kemenagNote">کیمیناگ کا طریقہ نشیبی علاقوں کے لیے ہے: پہاڑی علاقوں میں (تقریباً 600 میٹر سے اوپر) کیمیناگ طلوع اور مغرب کے اوقات 4–5 منٹ مختلف شائع کرتا ہے۔ احتیاطاً امساک فجر سے 10 منٹ پہلے ہے۔</string>
     <string name="prayer_method_rowImsak">امساک</string>
     <string name="prayer_method_rowDuha">چاشت</string>
+    <string name="prayer_method_highLatLabel">بلند عرض البلد کا اصول</string>
+    <string name="prayer_method_highLatNote">گرمیوں میں جب راتیں چھوٹی ہوں تو فجر بہت جلد اور عشاء بہت دیر سے آ سکتی ہے۔ منتخب اصول فجر اور عشاء کو طلوع و غروب سے رات کے اس حصے کے اندر رکھتا ہے۔ اپنی مقامی مسجد یا ادارے سے پوچھیں کہ وہ کون سا اصول اپناتے ہیں۔</string>
     <string name="prayer_method_names_diyanet">دیانت (ترکی)</string>
     <string name="prayer_method_names_mwl">رابطہ عالمِ اسلامی</string>
     <string name="prayer_method_names_isna">اسلامک سوسائٹی آف نارتھ امریکہ (ISNA)</string>
@@ -127,7 +129,7 @@
     <string name="wear_noLocation">مقام دستیاب نہیں؛ استنبول دکھایا جا رہا ہے۔</string>
     <string name="wear_phonePlace">آئی فون کا مقام</string>
     <string name="wear_today">آج</string>
-    <string name="prayer_method_app">حساب کا طریقہ</string>
+    <string name="prayer_method_app">اوقاتِ نماز کا حساب</string>
     <string name="prayer_method_appNote">ترکی میں سرکاری اوقات دیانت کے ہیں۔ آپ کا انتخاب اوقات، اطلاعات، الارم اور ماہانہ جدول بدلتا ہے؛ ہوم اسکرین ویجیٹس اور گھڑی دیانت کا طریقہ برقرار رکھتے ہیں۔</string>
     <string name="prayer_arc_title">سورج اور چاند</string>
     <string name="prayer_arc_day">غروب میں %1$s باقی</string>
@@ -181,5 +183,18 @@
     <string name="watch_countdown_name">الٹی گنتی</string>
     <string name="watch_countdown_desc">فون پر آپ کی سب سے قریبی الٹی گنتی۔</string>
     <string name="watch_countdown_none">کوئی الٹی گنتی نہیں</string>
+    <string name="prayer_adjust_title">منٹوں کی درستی</string>
+    <string name="prayer_adjust_note">اگر آپ کی مسجد کا نظام الاوقات چند منٹ مختلف ہے تو یہاں اوقات آگے پیچھے کریں۔ اطلاعات، الارم، وجٹ اور رمضان کا نظام الاوقات بھی یہی قدر استعمال کرتے ہیں۔</string>
+    <string name="prayer_adjust_reset">دوبارہ ترتیب دیں</string>
+    <string name="prayer_adjust_min">%1$s منٹ</string>
+    <string name="prayer_asrShafi">عصر (شافعی)</string>
+    <string name="prayer_asrHanafiAlt">عصر (حنفی)</string>
+    <string name="prayer_highLat_title">بلند عرض البلد کا اصول</string>
+    <string name="prayer_highLat_auto">خودکار (ضرورت پر رات کا ساتواں حصہ)</string>
+    <string name="prayer_highLat_seventh">رات کا ساتواں حصہ</string>
+    <string name="prayer_highLat_midnight">آدھی رات</string>
+    <string name="prayer_highLat_angle">زاویے کے مطابق حصہ</string>
+    <string name="prayer_highLat_note">گرمیوں میں جب راتیں چھوٹی ہوں تو فجر بہت جلد اور عشاء بہت دیر سے آ سکتی ہے۔ منتخب اصول فجر اور عشاء کو طلوع و غروب سے رات کے اس حصے کے اندر رکھتا ہے۔ اپنی مقامی مسجد یا ادارے سے پوچھیں کہ وہ کون سا اصول اپناتے ہیں۔</string>
+    <string name="prayer_tawafAlt">کعبہ کے گرد طواف کرتے لوگ</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

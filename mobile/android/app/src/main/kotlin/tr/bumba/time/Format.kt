@@ -16,10 +16,17 @@ object Fmt {
     private val h12m = DateTimeFormatter.ofPattern("h:mm", Locale.ROOT)
     private val h12ms = DateTimeFormatter.ofPattern("h:mm:ss", Locale.ROOT)
 
+    /** Saat; 12 saat biçiminde ÖÖ/ÖS (AM/PM) ekiyle (25 Aralık 2026: ekin olmadığı yerlerde 23:00 "11:00" görünüyordu) */
     fun time(t: ZonedDateTime, seconds: Boolean = false): String =
-        t.format(if (Prefs.h12) (if (seconds) h12ms else h12m) else (if (seconds) hms else hm))
+        bare(t, seconds) + ampm(t).let { if (it.isEmpty()) "" else " $it" }
 
     fun time(i: Instant, zone: ZoneId, seconds: Boolean = false): String = time(i.atZone(zone), seconds)
+
+    /** Eksiz saat: ÖÖ/ÖS'yi ayrıca (küçük) yazan büyük saatler için */
+    fun bare(t: ZonedDateTime, seconds: Boolean = false): String =
+        t.format(if (Prefs.h12) (if (seconds) h12ms else h12m) else (if (seconds) hms else hm))
+
+    fun bare(i: Instant, zone: ZoneId, seconds: Boolean = false): String = bare(i.atZone(zone), seconds)
 
     /** 24 saat, her zaman (vakit listeleri) */
     fun hm(i: Instant, zone: ZoneId): String = i.atZone(zone).format(hm)

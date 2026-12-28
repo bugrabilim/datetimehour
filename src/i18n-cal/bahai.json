@@ -416,5 +416,71 @@
     },
     "month": ["বাহা", "জালাল", "জামাল", "আজমত", "নূর", "রহমত", "কালিমাত", "কামাল", "আসমা", "ইজ্জত", "মাশিয়্যত", "ইলম", "কুদরত", "কওল", "মাসায়েল", "শরফ", "সুলতান", "মুলক", "আলা", "আইয়াম-ই-হা"],
     "fmt": "{d} {m} {y} বাহাই সাল"
+  },
+  "ms": {
+    "name": "Kalendar Bahá’í",
+    "desc": "Hari-hari suci Bahá’í dan tarikh Badí‘: Naw-Rúz, Riḍván, Hari Kelahiran Kembar dan Puasa.",
+    "note": "Hari Bahá’í bermula ketika matahari terbenam pada malam sebelumnya; hari-hari di sini dipaparkan dengan tarikh siangnya. Naw-Rúz (hari ekuinoks Mac di Tehran) dan Hari Kelahiran Kembar (dua hari selepas anak bulan kelapan sesudah Naw-Rúz) dikira untuk Tehran dan telah disemak dengan jadual Pusat Dunia Bahá’í.",
+    "ev": {
+      "nawRuz": "Naw-Rúz (Tahun Baharu Bahá’í)",
+      "ridvan1": "Hari Pertama Riḍván",
+      "ridvan9": "Hari Kesembilan Riḍván",
+      "ridvan12": "Hari Kedua Belas Riḍván",
+      "declarationBab": "Hari Pengisytiharan Báb",
+      "ascensionBahaullah": "Hari Kenaikan Bahá’u’lláh",
+      "martyrdomBab": "Hari Kesyahidan Báb",
+      "birthBab": "Hari Kelahiran Báb",
+      "birthBahaullah": "Hari Kelahiran Bahá’u’lláh",
+      "covenant": "Hari Perjanjian",
+      "ascensionAbdulBaha": "Hari Kenaikan ‘Abdu’l-Bahá",
+      "ayyamIHa": "Ayyám-i-Há (hari sisipan)",
+      "fast": "Puasa Bahá’í"
+    },
+    "month": ["Bahá", "Jalál", "Jamál", "‘Aẓamat", "Núr", "Raḥmat", "Kalimát", "Kamál", "Asmá’", "‘Izzat", "Mashíyyat", "‘Ilm", "Qudrat", "Qawl", "Masá’il", "Sharaf", "Sulṭán", "Mulk", "‘Alá’", "Ayyám-i-Há"],
+    "fmt": "{d} {m} {y}"
+  },
+  "uz": {
+    "name": "Bahoiy taqvimi",
+    "desc": "Bahoiy muqaddas kunlari va Badiʼ sanasi: Navroʻz, Rizvon, Egizak muqaddas tavalludlar va Roʻza.",
+    "note": "Bahoiy kuni oldingi kechqurun quyosh botishi bilan boshlanadi; bu yerda kunlar kunduzgi sanasi bilan koʻrsatiladi. Navroʻz (Tehronda mart tengkunligi kuni) va Egizak muqaddas tavalludlar (Navroʻzdan keyingi sakkizinchi yangi oydan keyingi ikki kun) Tehron uchun hisoblangan va Bahoiy Jahon Markazi jadvali bilan tekshirilgan.",
+    "ev": {
+      "nawRuz": "Navroʻz (Bahoiy yangi yili)",
+      "ridvan1": "Rizvonning birinchi kuni",
+      "ridvan9": "Rizvonning toʻqqizinchi kuni",
+      "ridvan12": "Rizvonning oʻn ikkinchi kuni",
+      "declarationBab": "Bobning daʼvati",
+      "ascensionBahaullah": "Bahoullohning vafoti",
+      "martyrdomBab": "Bobning shahidligi",
+      "birthBab": "Bobning tavalludi",
+      "birthBahaullah": "Bahoullohning tavalludi",
+      "covenant": "Ahd kuni",
+      "ascensionAbdulBaha": "Abdulbahoning vafoti",
+      "ayyamIHa": "Ayyomi Ho (qoʻshimcha kunlar)",
+      "fast": "Bahoiy roʻzasi"
+    },
+    "month": ["Baho", "Jalol", "Jamol", "Azamat", "Nur", "Rahmat", "Kalimot", "Kamol", "Asmo", "Izzat", "Mashiyyat", "Ilm", "Qudrat", "Qavl", "Masoil", "Sharaf", "Sulton", "Mulk", "Alo", "Ayyomi Ho"],
+    "fmt": "{d} {m} {y} B.E."
+  },
+  "kk": {
+    "name": "Бахаи күнтізбесі",
+    "desc": "Бахаи қасиетті күндері және Бади күні: Наурыз, Ризван, Егіз қасиетті туған күндер және Ораза.",
+    "note": "Бахаи күні алдыңғы кеште күн батқанда басталады; мұнда күндер күндізгі күнімен көрсетіледі. Наурыз (Тегерандағы наурыз күн мен түннің теңелуі) және Егіз қасиетті туған күндер (Наурыздан кейінгі сегізінші жаңа айдан кейінгі екі күн) Тегеран үшін есептелген және Бахаи Дүниежүзілік орталығының кестесімен тексерілген.",
+    "ev": {
+      "nawRuz": "Наурыз (Бахаи жаңа жылы)",
+      "ridvan1": "Ризванның бірінші күні",
+      "ridvan9": "Ризванның тоғызыншы күні",
+      "ridvan12": "Ризванның он екінші күні",
+      "declarationBab": "Бабтың жариялауы",
+      "ascensionBahaullah": "Бахауллаһтың қайтыс болуы",
+      "martyrdomBab": "Бабтың шейіт болуы",
+      "birthBab": "Бабтың туған күні",
+      "birthBahaullah": "Бахауллаһтың туған күні",
+      "covenant": "Келісім күні",
+      "ascensionAbdulBaha": "Абдул-Баһаның қайтыс болуы",
+      "ayyamIHa": "Айям-и-Ха (қосымша күндер)",
+      "fast": "Бахаи оразасы"
+    },
+    "month": ["Баһа", "Джалал", "Джамал", "Азамат", "Нұр", "Рахмат", "Калимат", "Камал", "Асма", "Иззат", "Машиййат", "Ильм", "Кудрат", "Кауль", "Масаиль", "Шараф", "Сұлтан", "Мульк", "Ала", "Айям-и-Ха"],
+    "fmt": "{d} {m} {y} B.E."
   }
 }

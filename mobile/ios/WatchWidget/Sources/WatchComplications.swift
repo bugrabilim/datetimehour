@@ -71,7 +71,7 @@ private struct WatchMoonView: View {
                 VStack(alignment: .leading) {
                     Text(name).font(.headline).lineLimit(1).minimumScaleFactor(0.7)
                     Text("\(pct)%").font(.caption)
-                    Text((full ? "🌕 " : "🌑 ") + next.formatted(.dateTime.day().month(.abbreviated))).font(.caption2)
+                    Text((full ? "● " : "○ ") + next.formatted(.dateTime.day().month(.abbreviated))).font(.caption2)
                 }
             }
         case .accessoryInline:

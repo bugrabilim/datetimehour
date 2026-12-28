@@ -76,46 +76,34 @@ class MoreScreensTest {
         java.io.FileOutputStream("$dir/tr-paylas-geri-sayim.png").use { ShareCards.countdown(cd, now).compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    /** İstanbul için örnek hava durumu (Open-Meteo yanıtı biçiminde) */
-    private fun seedWeather(current: Int = 2, wind: Double = 14.0, precip: Double = 0.0, cloud: Int = 60) {
-        val now = LocalDateTime.now().truncatedTo(ChronoUnit.HOURS)
-        val hours = (0 until 48).map { now.plusHours(it.toLong()) }
-        val days = (0 until 7).map { LocalDate.now().plusDays(it.toLong()) }
-        val codes = listOf(0, 1, 2, 3, 61, 80, 95)
-        val o = JSONObject()
-            .put("timezone", "Europe/Istanbul")
-            .put("current", JSONObject().put("temperature_2m", 18.4).put("apparent_temperature", 17.2)
-                .put("relative_humidity_2m", 64).put("wind_speed_10m", wind).put("wind_direction_10m", 40).put("cloud_cover", cloud)
-                .put("pressure_msl", 1016.0).put("uv_index", 3.1).put("weather_code", current).put("is_day", 1).put("precipitation", precip)
-                .put("wind_gusts_10m", wind * 1.8).put("visibility", 24000).put("dew_point_2m", 11.2))
-            .put("hourly", JSONObject()
-                .put("time", hours.map { it.toString() }.let { org.json.JSONArray(it) })
-                .put("temperature_2m", org.json.JSONArray(hours.indices.map { 14 + 5 * kotlin.math.sin(it / 4.0) }))
-                .put("weather_code", org.json.JSONArray(hours.indices.map { codes[it % codes.size] }))
-                .put("precipitation_probability", org.json.JSONArray(hours.indices.map { (it * 7) % 60 }))
-                .put("is_day", org.json.JSONArray(hours.map { if (it.hour in 7..18) 1 else 0 }))
-                .put("wind_speed_10m", org.json.JSONArray(hours.indices.map { wind + (it % 5) * 2 }))
-                .put("apparent_temperature", org.json.JSONArray(hours.indices.map { 13 + 5 * kotlin.math.sin(it / 4.0) }))
-                .put("precipitation", org.json.JSONArray(hours.indices.map { if (it % 7 == 4) 1.4 else 0.0 }))
-                .put("wind_gusts_10m", org.json.JSONArray(hours.indices.map { wind * 1.8 + it % 4 }))
-                .put("wind_direction_10m", org.json.JSONArray(hours.indices.map { (it * 25) % 360 }))
-                .put("relative_humidity_2m", org.json.JSONArray(hours.indices.map { 55 + (it % 6) * 5 }))
-                .put("uv_index", org.json.JSONArray(hours.map { if (it.hour in 10..15) 5 else 0 })))
-            .put("daily", JSONObject()
-                .put("time", org.json.JSONArray(days.map { it.toString() }))
-                .put("weather_code", org.json.JSONArray(codes))
-                .put("temperature_2m_max", org.json.JSONArray(listOf(20, 21, 19, 17, 15, 18, 22)))
-                .put("temperature_2m_min", org.json.JSONArray(listOf(12, 13, 12, 10, 9, 11, 13)))
-                .put("precipitation_probability_max", org.json.JSONArray(listOf(5, 10, 20, 40, 80, 60, 10)))
-                .put("precipitation_sum", org.json.JSONArray(listOf(0, 0.4, 1.2, 3.5, 12.0, 6.1, 0))))
-        val place = AppPlace.current()
-        WeatherCache.seed(place.lat, place.lon, WeatherCache.parse(o))
-    }
+    private fun seedWeather(current: Int = 2, wind: Double = 14.0, precip: Double = 0.0, cloud: Int = 60) =
+        seedTestWeather(current, wind, precip, cloud)
 
     @Test fun weather() {
         Prefs.saveProvince("istanbul")
         seedWeather()
         shot("tr-hava") { WeatherScreen() }
+        // Bütün sayfa (27 Aralık 2026): Şimdi ve "Daha fazla" yok; Ay en altta, Ayrıntılar ile Güneş ve Ay kapalı
+        org.junit.Assert.assertEquals(listOf("hourly", "daily", "air", "humid", "moon"),
+            WeatherCards.order("").filter { it in WeatherCards.on() })
+        shot("tr-hava-tam", qualifiers = "tr-h3400dp") { WeatherScreen() }
+        // Yeni tek konulu kartlar (varsayılan kapalı): hepsi açıkken
+        WeatherCards.saveOn(WeatherCards.on() + WeatherTiles.IDS)
+        org.junit.Assert.assertEquals("wxc.pFalling", WeatherTiles.pressureTrend(WeatherCache.cached(AppPlace.current().lat, AppPlace.current().lon)!!))
+        shot("tr-hava-kartlar", qualifiers = "tr-h5200dp") { WeatherScreen() }
+    }
+
+    /** Eski kayıtta saatlik kart kapalı ve aşağıdaysa bir kez açılıp 10 günlüğün üstüne gelir (27 Aralık 2026) */
+    @Test fun weatherHourlyMigration() {
+        Prefs.saveProvince("istanbul")
+        Prefs.store.edit().putString(WeatherCards.KEY, "moon,daily,now,hourly").putString(WeatherCards.ON_KEY, "daily,now").remove("weather.order.v2").commit()
+        WeatherCards.migrate()
+        val o = WeatherCards.order(Prefs.store.getString(WeatherCards.KEY, "")!!)
+        org.junit.Assert.assertEquals(listOf("hourly", "daily"), o.take(2))
+        org.junit.Assert.assertEquals(listOf("sun", "moon"), o.takeLast(2))
+        org.junit.Assert.assertEquals(setOf("hourly", "daily", "humid", "moon"), WeatherCards.on())
+        seedWeather(precip = 1.2, cloud = 95)
+        shot("tr-hava-yagmur") { WeatherScreen() }
     }
 
     /** 2. analiz #107, #111, #113, #114: saatlik eğri, etkinlik uygunluğu, hava kalitesi ve polen, meteogram, modeller */
@@ -124,25 +112,11 @@ class MoreScreensTest {
         seedWeather()
         val place = AppPlace.current()
         AirCache.seed(place.lat, place.lon, AirData(34.0, 12.4, 21.0, 61.0, 18.0, mapOf("grass" to 32.0, "olive" to 8.0, "birch" to 0.0)))
-        val days = (0 until 7).map { LocalDate.now().plusDays(it.toLong()) }
-        ModelCache.seed(place.lat, place.lon, mapOf(
-            "ECMWF" to days.mapIndexed { i, d -> ModelDay(d, 20.0 + i % 3, 12.0, if (i == 3) 4.2 else 0.0) },
-            "GFS" to days.mapIndexed { i, d -> ModelDay(d, 21.0 + i % 2, 11.0, if (i == 3) 7.5 else 0.2) },
-            "ICON" to days.mapIndexed { i, d -> ModelDay(d, 19.0 + i % 4, 12.0, 0.0) },
-        ))
         shot("tr-hava-grafik-uygunluk") {
             androidx.compose.foundation.layout.Column(Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
                 val d = WeatherCache.cached(place.lat, place.lon)!!
                 HourlyChart(d)
-                ActivitiesCard(d)
                 AirCard(place)
-            }
-        }
-        shot("tr-hava-meteogram") {
-            androidx.compose.foundation.layout.Column(Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
-                val d = WeatherCache.cached(place.lat, place.lon)!!
-                ModelsCard(place)
-                MeteogramCard(d)
             }
         }
     }
@@ -166,7 +140,13 @@ class MoreScreensTest {
         Prefs.saveUnits("metric")
     }
 
-    @Test fun settings() = page("tr-ayarlar", "Ayarlar") { SettingsScreen {} }
+    @Test fun settings() = page("tr-ayarlar", "Ayarlar") { SettingsScreen({}) }
+    @Test fun settingsGroup() = page("tr-ayarlar-genel", "Genel") { SettingsScreen({}, group = "general") }
+    /** Ayarlar sekmesindeki grup sayfaları tam boy (28 Aralık 2026, patronla gözden geçirme) */
+    @Test fun settingsGroupsFull() {
+        val tr = mapOf("general" to "Genel", "look" to "Renk ve görünüm", "support" to "Destek ve paylaşım")
+        for (g in SETTINGS_GROUP_TITLES.keys) page("tr-ayarlar-$g-tam", tr.getValue(g), qualifiers = "tr-h2600dp") { SettingsScreen({}, group = g) }
+    }
     @Test fun colors() = page("tr-renk", "Uygulama rengi") { ColorScreen() }
     @Test fun about() = page("tr-hakkinda", "Hakkında") { AboutScreen() }
     @Test fun aboutDark() = page("tr-hakkinda-koyu", "Hakkında", dark = true) { AboutScreen() }
@@ -231,20 +211,11 @@ class MoreScreensTest {
                 WakeTaskPanel(AlarmItem(id = "s", hour = 7, minute = 0, task = "shake")) {}
             }
         }
-        // Yeni görevler (2. analiz #36, #37): squat, nesne (bardak), sesli okuma
+        // Yeni görevler (2. analiz #37): squat, sesli okuma (nesne görevi 24 Aralık 2026'da kalktı)
         shot("tr-alarm-gorevi-yeni") {
             androidx.compose.foundation.layout.Column(Modifier.padding(24.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(28.dp)) {
                 WakeTaskPanel(AlarmItem(id = "q", hour = 7, minute = 0, task = "squat")) {}
-                WakeTaskPanel(AlarmItem(id = "o", hour = 7, minute = 0, task = "object", code = "obj:cup")) {}
                 WakeTaskPanel(AlarmItem(id = "v", hour = 7, minute = 0, task = "speak")) {}
-            }
-        }
-        // Alarm duvar kâğıdı (2. analiz #2): gün batımı zemini, yazılar koyu temanın açık renkleri
-        shot("tr-alarm-gorevi-duvar") {
-            AlarmWallScreen("sunset") {
-                androidx.compose.foundation.layout.Column(Modifier.padding(24.dp)) {
-                    WakeTaskPanel(AlarmItem(id = "w", hour = 7, minute = 0, task = "math", wall = "sunset")) {}
-                }
             }
         }
     }
@@ -325,15 +296,12 @@ class MoreScreensTest {
         val now = java.time.Instant.parse("2026-11-04T09:30:00Z")
         val list = WorldEntry.list()
         WorldWeather.seed(list.associate { it.key to WorldWeather.Entry(18.0, 2, true) })
-        page("tr-dunya-kadran", "24 saat kadranı") { WorldDial(list, now, onShift = {}) }
-        page("tr-dunya-harita", "Harita") { WorldMapCard(list, now) }
         val c = RuntimeEnvironment.getApplication()
         widget("widget-dunya-8", 340, 300, World8Widget().views(c, 21))
         widget("widget-saat-cakismasi", 360, 220, OverlapWidget().views(c, 22))
         widget("widget-dunya-haritasi", 360, 190, WorldMapWidget().views(c, 23))
         TimerItem.save(listOf(TimerItem(name = "Çay", total = 300_000L, end = System.currentTimeMillis() + 240_000L)))
         widget("widget-zamanlayicilar", 340, 170, TimersWidget().views(c, 24))
-        widget("widget-odak", 170, 170, FocusWidget().views(c, 25))
         TimerItem.save(emptyList())
     }
 
@@ -385,32 +353,12 @@ class MoreScreensTest {
         assertTrue(!Kaaba.allowed)
     }
 
-    @Test fun panchang() {
-        val mumbai = WorldPlace.search("Mumbai").first()
-        assertEquals("Asia/Kolkata", mumbai.zone.id)
-        Prefs.saveProvince(mumbai.id)
-        assertEquals("Asia/Kolkata", AppPlace.current().zone.id)
-        shot("hi-panchang", "hi-h2000dp") { SubBar(L("panchang.h1"), onBack = {}); PanchangScreen() }
-        shot("en-panchang-nasil", "en") { HowItWorksContent(panchangHowSections()) }
-        // Delhi 8 Kasım 2026: Rahu Kaal Drik Panchang'la aynı (16:10–17:31)
-        val d = PanchangDay(java.time.LocalDate.of(2026, 11, 8), AppPlace("w:28.61:77.21", "Delhi", 28.61, 77.21, java.time.ZoneId.of("Asia/Kolkata")))
-        val fmt = java.time.format.DateTimeFormatter.ofPattern("HH:mm").withZone(d.place.zone)
-        assertEquals("16:10", fmt.format(d.at(d.kaal!!.rahu.first)))
-        assertEquals("17:31", fmt.format(d.at(d.kaal.rahu.second)))
-        Prefs.saveProvince("istanbul")
-    }
-
     /** Kıble (Robolectric'te pusula sensörü yok: kuzey yukarıda sabit kadran) ve örnek verili yakındaki camiler */
     /** Android TV (#95): televizyon ekranı (yatay, 1080p oranı) */
     @Test fun tv() {
         Prefs.saveProvince("istanbul")
         shot("tr-tv", "tr-w960dp-h540dp-land", dark = true) { TvClock() }
         RuntimeEnvironment.setQualifiers("w412dp-h915dp-port")
-        // Odakta engelleme kartı (#98) pomodoro sayfasında
-        Prefs.store.edit().putBoolean(FocusBlock.ON, true).apply()
-        FocusBlock.saveApps(setOf("com.example.video"))
-        shot("tr-odak-engeli") { FocusBlockCard() }
-        Prefs.store.edit().putBoolean(FocusBlock.ON, false).apply()
     }
 
     @Test fun qibla() {
@@ -427,8 +375,6 @@ class MoreScreensTest {
         QiblaPrefs.toggle(Mosque("Süleymaniye Camii", 41.0162, 28.9640, 0.0))
         shot("tr-yakindaki-camiler") { NearbyMosquesScreen {} }
         QiblaPrefs.saveStyle("gold")
-        shot("tr-kible-altin", dark = true) { QiblaScreen {} }
-        shot("tr-kible-harita") { androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(16.dp)) { QiblaRouteMap(41.0, 29.0, "İstanbul"); QiblaRouteMap(40.7, -74.0, "New York") } }
         QiblaPrefs.saveStyle("classic")
         // Büyük daire: İstanbul'dan Kâbe'ye çizgi başta İstanbul'da, sonda Kâbe'de; kesit 2:1
         val route = QiblaPrefs.route(41.0, 29.0)
@@ -498,7 +444,6 @@ class MoreScreensTest {
         Prefs.store.edit().putString("quran.theme", "sepia").putInt("quran.goal", 20)
             .putString("quran.hatim", org.json.JSONObject().put("s", today.minusDays(40).toString()).put("i", 0).put("n", 2).toString()).commit()
         shot("tr-kuran-hatim") { QuranScreen {} }
-        shot("tr-kuran-sepya") { SuraScreen(36, 1) {} }
         Quran.bookmark = null
         Prefs.store.edit().remove("quran.theme").remove("quran.goal").remove("quran.hatim").commit()
         Prefs.store.edit().putString("prayer.visual", "dial").putBoolean("prayer.words", true).commit()
@@ -509,19 +454,24 @@ class MoreScreensTest {
     @Test fun worshipTiles() {
         shot("tr-vakitler-ibadet", "tr-h2400dp") { PrayerScreen() }
         shot("tr-vakitler-ibadet-koyu", "tr-h2400dp", dark = true) { PrayerScreen() }
+        shot("tr-vakitler-daha-fazla") { PrayerMore(AppPlace.current(), null, {}) {} }
     }
     @Test fun prayerExtras() {
         Prefs.store.edit().putString(PrayerMethod.METHOD, "mwl").putBoolean(PrayerMethod.HANAFI, true)
-            .putInt(PrayerSilent.MINUTES, 30).putString(PrayerAlarms.KEY, "fajr,maghrib").commit()
+            .putInt(PrayerSilent.MINUTES, 30).commit()
         shot("tr-hesap-yontemi") { PrayerMethodScreen {} }
-        shot("tr-vakit-alarmi") { NotificationSettingsScreen {} }
-        Prefs.store.edit().remove(PrayerMethod.METHOD).remove(PrayerMethod.HANAFI).remove(PrayerSilent.MINUTES).remove(PrayerAlarms.KEY).commit()
+        shot("tr-vakit-bildirimleri") { NotificationSettingsScreen({}) }
+        shot("tr-vakit-bildirimleri-tam", "tr-h2600dp") { NotificationSettingsScreen({}) }
+        Prefs.store.edit().remove(PrayerMethod.METHOD).remove(PrayerMethod.HANAFI).remove(PrayerSilent.MINUTES).commit()
         shot("tr-vakitler-yay") { PrayerScreen() }
     }
     @Test fun content() {
         shot("tr-esma") { EsmaScreen {} }
         shot("ar-esma", "ar") { EsmaScreen {} }
         shot("ur-esma", "ur") { EsmaScreen {} }
+        // Urduca koyu temada okunurluk (26 Aralık 2026, Ramazan rakip analizi: rakiplerde koyu temada okunmayan Urduca şikâyeti)
+        shot("ur-dualar-koyu", "ur", dark = true) { DuasScreen {} }
+        shot("ur-esma-koyu", "ur", dark = true) { EsmaScreen {} }
         shot("id-esma", "in") { EsmaScreen {} }
         shot("ru-hadis", "ru") { HadithScreen {} }
         shot("fa-namaz-rehberi", "fa") { PrayerGuideScreen({}) {} }
@@ -533,11 +483,16 @@ class MoreScreensTest {
         shot("hi-esma", "hi") { EsmaScreen {} }
         shot("bn-esma", "bn") { EsmaScreen {} }
         shot("bn-dualar", "bn") { DuasScreen {} }
+        shot("ms-esma", "ms") { EsmaScreen {} }
+        shot("uz-esma", "uz") { EsmaScreen {} }
+        shot("kk-esma", "kk") { EsmaScreen {} }
+        shot("kk-dualar", "kk") { DuasScreen {} }
         shot("es-hadis", "es") { HadithScreen {} }
         shot("pt-namaz-rehberi", "pt") { PrayerGuideScreen({}) {} }
         shot("tr-hadis") { HadithScreen {} }
         shot("en-hadis-koyu", "en", dark = true) { HadithScreen {} }
         shot("tr-namaz-rehberi") { PrayerGuideScreen({}) {} }
+        shot("tr-namaz-rehberi-tam", "tr-h4200dp") { PrayerGuideScreen({}) {} }
         // Resimli rehber (2. analiz #68): bütün duruşlar, erkek ve kadın
         shot("tr-namaz-rehberi-cizimler") {
             androidx.compose.foundation.layout.Column(Modifier.padding(8.dp)) {
@@ -552,19 +507,9 @@ class MoreScreensTest {
     }
     @Test fun morning() {
         seedWeather()
-        Prefs.store.edit().remove(Journal.KEY).commit()
         shot("tr-gunaydin") { MorningCard {} }
     }
     @Test fun journalAndPlanner() {
-        // Bugün ve önceki günler (ruh hâli, uyku, niyet, not)
-        val d = java.time.LocalDate.now()
-        Journal.save(listOf(
-            JournalEntry(d.toString(), 4, 3, "Yürüyüşe çıkmak"),
-            JournalEntry(d.minusDays(1).toString(), 5, 5, "Kitap okumak", "Güzel bir gündü."),
-            JournalEntry(d.minusDays(3).toString(), 2, 2, "", "Az uyudum."),
-        ))
-        shot("tr-sabah-gunlugu") { JournalScreen() }
-        Prefs.store.edit().remove(Journal.KEY).commit()
         // Toplantı planlayıcı: Londra, New York, Tokyo
         Prefs.store.edit().putString("meet.cities", "london,new-york,tokyo").putBoolean("meet.exchanges", true).putString("meet.h12", "new-york").commit()
         shot("tr-toplanti-planlayici") { MeetingPlannerScreen() }
@@ -572,40 +517,11 @@ class MoreScreensTest {
     }
     /** Sahibin ekran görüntülerinden (2. analiz #6, #77, #78, #81) */
     /** Ders çalışma sayacı (2. analiz #84): LED süre ve soru sayacı, istatistik */
-    @Test fun study() {
-        val today = LocalDate.now()
-        var log = Study.record(emptyList(), today.minusDays(2), "Fizik", 50 * 60_000L, 24, "Optik")!!
-        log = Study.record(log, today, "Matematik", 40 * 60_000L, 35, "Türev tekrarı")!!
-        log = Study.record(log, today, "", 25 * 60_000L, 12, "")!!
-        Study.save(log)
-        Study.saveSubjects(listOf("Matematik", "Fizik", "Kimya"))
-        Prefs.store.edit().putString(Study.SUBJECT, "Matematik").putString("study.mode", "timer")
-            .putLong("study.start", 0).putLong("study.acc", (1 * 3600 + 12 * 60 + 5) * 1000L).putInt("study.q", 27).commit()
-        page("tr-ders-sayaci", "Ders çalışma") { StudyScreen() }
-        page("tr-ders-sayaci-koyu", "Ders çalışma", dark = true) { StudyScreen() }
-        Study.clear(); Study.saveSubjects(emptyList())
-        Prefs.store.edit().remove("study.acc").remove("study.q").remove(Study.SUBJECT).commit()
-    }
-
-    /** Uyanma oyunu (2. analiz #7): civciv uyuyor / uyandı, rapor */
-    @Test fun wakeGame() {
-        val today = LocalDate.now()
-        val log = (12 downTo 1).map { WakeGame.Event(today.minusDays(it.toLong()).toString(), 7 * 60 + it % 4 * 5, 7 * 60, if (it % 5 == 0) 1 else 0, it % 3 == 0) }
-        WakeGame.save(log)
-        page("tr-uyanma-oyunu-uyuyor", "Uyanma oyunu") { WakeGameScreen() }
-        WakeGame.save(log + WakeGame.Event(today.toString(), 6 * 60 + 58, 7 * 60, 0, true))
-        page("tr-uyanma-oyunu", "Uyanma oyunu", dark = true) { WakeGameScreen() }
-        page("tr-uyanma-raporu", "Uyanma oyunu") { WakeGameScreen("report") }
-        page("tr-uyanma-puanlar", "Uyanma oyunu") { WakeGameScreen("points") }
-        shot("tr-gunaydin-civciv") { Column(Modifier.padding(16.dp)) { WakeGameMorningCard() } }
-        WakeGame.clear()
-    }
-
-    /** Kadran koleksiyonu (2. analiz #1): galeri ve kadranlar büyük */
     @Test fun dials() {
         Prefs.store.edit().putBoolean(DialFace.SEEN_KEY, false).commit()
         val t = java.time.ZonedDateTime.of(2026, 11, 3, 10, 9, 36, 0, java.time.ZoneId.of("Europe/Istanbul"))
-        shot("tr-kadranlar") { DialGalleryScreen() }
+        shot("tr-kadranlar", "tr-h2400dp") { DialGalleryScreen() }
+        shot("tr-widget-galerisi", "tr-h2400dp") { WidgetGalleryScreen() }
         shot("tr-kadranlar-koyu", dark = true) { DialGalleryScreen() }
         listOf(DialFace.CHRONO to DialColor.AUTO, DialFace.RADAR to DialColor.AUTO, DialFace.MARBLE to DialColor.BLUE, DialFace.ROMAN to DialColor.GOLD)
             .forEach { (f, c) -> shot("kadran-${f.id}") { AnalogClock(t, Modifier.padding(24.dp), face = f, dialColor = c, tap = false) } }
@@ -620,15 +536,10 @@ class MoreScreensTest {
         }
     }
 
-    /** Sitedeki dokuz araç uygulamada (4 Kasım 2026) */
+    /** Satranç saati (sitedeki araçlardan uygulamada kalan tek araç) */
     @Test fun siteTools() {
         RuntimeEnvironment.setQualifiers("+tr")
-        Prefs.store.edit().putString(Classroom.KEY, """{"tab":"picker","names":"Ayşe\nMehmet\nZeynep\nAli","picked":"Zeynep","remove":true}""")
-            .putString("exam", """{"name":"Matematik 1. yazılı","room":"9-A","read":10,"dur":40,"start":0}""").commit()
-        for ((r, name) in listOf("chess" to "satranc", "metronome" to "metronom", "talking" to "konusan-saat", "zodiac" to "burc",
-            "timecalc" to "saat-hesaplama", "bridge" to "kopru-tatil", "retire" to "emeklilik", "exam" to "sinav", "classroom" to "sinif"))
-            page("tr-$name", L(SITE_TOOL_TITLES.getValue(r))) { SiteToolScreen(r) }
-        Prefs.store.edit().remove(Classroom.KEY).remove("exam").commit()
+        page("tr-satranc", L("chess.h1")) { ChessClockScreen() }
     }
 
     @Test fun ownerScreens() {
@@ -638,47 +549,28 @@ class MoreScreensTest {
         shot("tr-qr-paylas") { ShareQrScreen() }
         shot("tr-hata-bildir") { FeedbackScreen() }
         shot("tr-atmosfer", atmo = "lavender") { ColorScreen() }
-        shot("tr-atmosfer-koyu", atmo = "ocean", dark = true) { SettingsScreen {} }
-        shot("tr-yazi-boyutu-130", fontScale = 130) { SettingsScreen {} }
+        shot("tr-atmosfer-koyu", atmo = "ocean", dark = true) { SettingsScreen({}) }
+        shot("tr-yazi-boyutu-130", fontScale = 130) { SettingsScreen({}) }
         shot("ar-atmosfer-gun-batimi", qualifiers = "ar", atmo = "sunset") { PrayerScreen() }
         page("tr-dil", "Dil") { LanguageScreen() }
-        // Söz sayfası (4 Aralık 2026): tanıtımın ilk sayfası
+        // Tanıtım (24 Aralık 2026, patronun isteği): 0 söz, 1 bilgi (bildirim + konum), 2 hava, 3 vakitler (yalnız Vakitler'i
+        // başta soran dillerde); tek düğme
         shot("tr-kurulum-soz") { OnboardingScreen(0) {} }
         shot("en-kurulum-soz", qualifiers = "en") { OnboardingScreen(0) {} }
         shot("ar-kurulum-soz", qualifiers = "ar", dark = true) { OnboardingScreen(0) {} }
-        shot("tr-kurulum-soz-kisa", qualifiers = "tr-w360dp-h640dp") { OnboardingScreen(0) {} }
-        shot("tr-kurulum") { OnboardingScreen(1) {} }
-        shot("de-kurulum", qualifiers = "de") { OnboardingScreen(1) {} }
-        shot("ar-kurulum", qualifiers = "ar") { OnboardingScreen(1) {} }
-        // Kısa telefonda sıkı düzen tek ekrana sığar (sahibin bildirimi, 16 Kasım 2026)
-        shot("tr-kurulum-kisa", qualifiers = "tr-w360dp-h640dp") { OnboardingScreen(1) {} }
-        // Sorulu akış: 0 söz sayfası, 1 hoş geldiniz, 2 güven + konum ve bildirim, 3–7 sorular, 8 özet, 9–10 ipuçları,
-        // 11–16 özellik turu, 17 "Diğer her şey Tümü'nde"
-        shot("tr-kurulum-guven") { OnboardingScreen(2) {} }
         val before = Features.enabled
-        // Vakitler'i sormayan dillerde (9 Kasım 2026): 4 soru, 5 tur, namaz geçmez (3–6 sorular, 7 özet, 10–14 tur, 15 son)
         Features.save(setOf(Tab.TOOLS))
-        shot("en-kurulum", qualifiers = "en") { OnboardingScreen(1) {} }
-        shot("ja-kurulum-guven", qualifiers = "ja") { OnboardingScreen(2) {} }
-        shot("en-kurulum-soru-hava", qualifiers = "en") { OnboardingScreen(3) {} }
-        shot("en-kurulum-tur-widget", qualifiers = "en") { OnboardingScreen(14) {} }
-        Features.save(setOf(Tab.PRAYER, Tab.WEATHER, Tab.CALENDAR, Tab.TOOLS))
-        shot("tr-kurulum-soru") { OnboardingScreen(3) {} }
-        shot("ar-kurulum-soru", qualifiers = "ar") { OnboardingScreen(7) {} }
-        shot("tr-kurulum-ozet") { OnboardingScreen(8) {} }
-        shot("tr-kurulum-kaydir") { OnboardingScreen(9) {} }
-        shot("tr-kurulum-tam-ekran", dark = true) { OnboardingScreen(10) {} }
-        shot("tr-kurulum-tur-alarm") { OnboardingScreen(11) {} }
-        shot("tr-kurulum-tur-vakit") { OnboardingScreen(12) {} }
-        shot("en-kurulum-tur-hava", qualifiers = "en") { OnboardingScreen(11) {} }
-        shot("tr-kurulum-tur-araclar") { OnboardingScreen(14) {} }
-        shot("tr-kurulum-tur-gorunum") { OnboardingScreen(15) {} }
-        shot("ar-kurulum-tur-widget", qualifiers = "ar") { OnboardingScreen(16) {} }
-        shot("tr-kurulum-tumu") { OnboardingScreen(17) {} }
-        shot("ar-kurulum-tumu", qualifiers = "ar") { OnboardingScreen(17) {} }
+        shot("tr-kurulum-bilgi") { OnboardingScreen(1) {} }
+        shot("tr-kurulum-hava") { OnboardingScreen(2) {} }
+        shot("tr-kurulum-vakit") { OnboardingScreen(3) {} }
+        shot("ar-kurulum-vakit", qualifiers = "ar") { OnboardingScreen(3) {} }
+        shot("en-kurulum-bilgi", qualifiers = "en") { OnboardingScreen(1) {} }
+        shot("en-kurulum-hava", qualifiers = "en") { OnboardingScreen(2) {} }
         // Ayarlar › İzinler
         page("tr-izinler", "İzinler") { PermissionsScreen() }
         page("hi-izinler", "अनुमतियाँ", qualifiers = "hi") { PermissionsScreen() }
+        // Kısa telefon (en sonda: ekran niteleyicisi sonraki görüntülere geçmesin)
+        shot("tr-kurulum-soz-kisa", qualifiers = "tr-w360dp-h640dp") { OnboardingScreen(0) {} }
         Features.save(before)
         Onboarding.finish()
     }
@@ -707,7 +599,7 @@ class MoreScreensTest {
         }
         kotlinx.coroutines.runBlocking { Account.signIn("ayse@example.com", "guclu-sifre-1") }
         page("tr-hesap-girisli", "Hesap") { AccountScreen {} }
-        page("tr-ayarlar-hesap", "Ayarlar") { SettingsScreen {} }
+        page("tr-ayarlar-hesap", "Ayarlar") { SettingsScreen({}) }
         // Ayrı hesaplar birleşti: şifre seçimi yapılana kadar yalnız seçim ve çıkış
         choice = true
         page("tr-hesap-sifre-secimi", "Hesap") { AccountScreen {} }
@@ -796,10 +688,9 @@ class MoreScreensTest {
     }
 
     @Test fun badges() {
-        // Örnek ilerleme: birkaç rozet kazanılmış, 6 model görülmüş, 2 gün seri
+        // Örnek ilerleme: birkaç rozet kazanılmış, 2 gün seri
         BadgeStore.deleteAll()
         listOf(Badge.RENK, Badge.SANIYE, Badge.TAKVIM, Badge.KRONOMETRE).forEach { BadgeStore.hit(it) }
-        (0 until 6).forEach { BadgeStore.sawModel(it, ClockModel.count) }
         BadgeStore.appOpened(LocalDate.now().minusDays(1)); BadgeStore.appOpened()
         page("tr-rozetler", "Rozetler") { BadgesScreen() }
         page("tr-rozetler-koyu", "Rozetler", dark = true) { BadgesScreen() }

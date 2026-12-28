@@ -75,7 +75,7 @@ data class City(
     companion object {
         val all: List<City> get() = AppData.cities
         /** Sitedeki varsayılan liste (Ankara ve İzmir İstanbul'la aynı dilimde olduğu için yok) */
-        const val DEFAULT_KEYS = "istanbul,london,berlin,cairo,moscow,dubai,mumbai,beijing,tokyo,sydney,new-york,los-angeles"
+        const val DEFAULT_KEYS = "london,istanbul,riyadh,dubai,singapore,beijing,tokyo,los-angeles,new-york"
     }
 }
 
@@ -153,7 +153,7 @@ object AppData {
         val p = JSONArray(read("provinces.json"))
         provinces = (0 until p.length()).map { i ->
             val o = p.getJSONObject(i)
-            Province(o.getString("slug"), o.getString("name"), o.getDouble("lat"), o.getDouble("lon"), o.getString("ar"), listOf("ru", "fa", "ja", "ko", "zh", "th", "hi", "bn").associateWith { o.optString(it) })
+            Province(o.getString("slug"), o.getString("name"), o.getDouble("lat"), o.getDouble("lon"), o.getString("ar"), listOf("ru", "fa", "ja", "ko", "zh", "th", "hi", "bn", "kk").associateWith { o.optString(it) })
         }
 
         val dj = JSONObject(read("districts.json"))

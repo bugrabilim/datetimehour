@@ -64,39 +64,6 @@ import java.time.ZoneId
 /* Pomodoro istatistikleri ve arka plan sesi (30 Ekim 2026, rakip analizi #16; sitedeki pomodoroyla aynı tasarım) ve
    uyku sesleri (#17) için ortak ses hizmeti. Kayıt "pomo.log" (JSON, sitedeki sth-pomo-log biçimi), yalnız telefonda. */
 
-object PomoLog {
-    const val KEY = "pomo.log"
-
-    fun load(): List<FocusLog.Entry> = runCatching {
-        val a = JSONArray(Prefs.store.getString(KEY, "[]"))
-        (0 until a.length()).map { i -> a.getJSONObject(i).let { FocusLog.Entry(it.getString("d"), it.getInt("m"), it.optString("t"), it.optString("g")) } }
-    }.getOrDefault(emptyList())
-
-    fun save(log: List<FocusLog.Entry>) {
-        val a = JSONArray()
-        for (e in log) a.put(JSONObject().put("d", e.d).put("m", e.m).put("t", e.t).apply { if (e.g.isNotEmpty()) put("g", e.g) })
-        Prefs.store.edit().putString(KEY, a.toString()).apply()
-    }
-
-    /** Tamamlanan çalışma turu (çalışmanın bittiği yerel güne yazılır) */
-    fun record(minutes: Int, task: String, atMs: Long, tag: String = "none") {
-        val day = Instant.ofEpochMilli(atMs).atZone(ZoneId.systemDefault()).toLocalDate().toString()
-        save(FocusLog.add(load(), FocusLog.Entry(day, minutes, task, if (tag == "none") "" else tag)))
-    }
-
-    /** Etiketler (sitedeki pomodoroyla aynı) */
-    val TAGS = listOf("none", "work", "study", "personal", "other")
-
-    /** Geçmişi CSV olarak paylaş (rakip analizi #28; sitedeki CSV ile aynı sütunlar) */
-    fun shareCsv(context: android.content.Context, log: List<FocusLog.Entry>) {
-        Share.csv(context, "pomodoro-${LocalDate.now()}.csv",
-            listOf(listOf("date", "minutes", "task", "tag")) + log.map { listOf(it.d, it.m.toString(), it.t, it.g) }, L("csv.pomo"))
-    }
-
-    /** Son 7 günün anahtarları, eskiden yeniye */
-    fun lastDays(today: LocalDate = LocalDate.now()) = (6 downTo 0).map { today.minusDays(it.toLong()).toString() }
-}
-
 /** Gürültü türünün adı */
 fun noiseName(kind: String) = when (kind) {
     "white" -> L("tools.pomodoro.noiseWhite")
@@ -110,8 +77,7 @@ fun noiseName(kind: String) = when (kind) {
 
 /**
  * Telefonda üretilen gürültüyü döngüde çalan ön plan hizmeti (tür mediaPlayback; ekran kapalıyken de sürer). `until`
- * gelince durur, uyku seslerinde son 30 sn'de kısılarak. Aynı anda tek kaynak: pomodoro ("pomo") ya da uyku ("sleep").
- * Pomodoroda bildirim süren pomodoro bildiriminin yerini alır (LiveNotifications o sırada kendi bildirimini çizmez).
+ * gelince durur, uyku seslerinde son 30 sn'de kısılarak. Aynı anda tek kaynak: uyku ("sleep") ya da sakin ön alarm ("prealarm").
  */
 class SoundService : Service() {
     private val handler = Handler(Looper.getMainLooper())
@@ -129,7 +95,7 @@ class SoundService : Service() {
             return START_NOT_STICKY
         }
         val k = intent.getStringExtra(EXTRA_KIND) ?: ""
-        val src = intent.getStringExtra(EXTRA_SOURCE) ?: "pomo"
+        val src = intent.getStringExtra(EXTRA_SOURCE) ?: "sleep"
         until = intent.getLongExtra(EXTRA_UNTIL, 0L)
         fade = intent.getBooleanExtra(EXTRA_FADE, false)
         gain = NoiseGen.gain(intent.getIntExtra(EXTRA_VOLUME, 40))
@@ -143,7 +109,6 @@ class SoundService : Service() {
             if (Build.VERSION.SDK_INT >= 29) startForeground(NID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
             else startForeground(NID, n)
         }.onFailure { finish(); return START_NOT_STICKY }
-        if (src == "pomo") LiveNotifications.sync(this) // pomodoronun ayrı bildirimi kalksın
         if (k != kind || track == null) play(k) else applyVolume()
         handler.removeCallbacks(tick)
         handler.post(tick)
@@ -208,11 +173,9 @@ class SoundService : Service() {
     private fun finish() {
         handler.removeCallbacksAndMessages(null)
         release()
-        val wasPomo = source == "pomo"
         source = ""
         if (Build.VERSION.SDK_INT >= 24) stopForeground(STOP_FOREGROUND_REMOVE) else @Suppress("DEPRECATION") stopForeground(true)
         stopSelf()
-        if (wasPomo) LiveNotifications.sync(this)
     }
 
     override fun onDestroy() {
@@ -231,7 +194,7 @@ class SoundService : Service() {
         const val EXTRA_VOLUME = "volume"
         private const val NID = 7301
 
-        /** Çalan kaynak: "pomo", "sleep" ya da "" */
+        /** Çalan kaynak: "sleep", "prealarm" ya da "" */
         @Volatile var source = ""
             private set
 
@@ -249,11 +212,9 @@ class SoundService : Service() {
 
         private fun notification(c: Context, source: String, kind: String, until: Long): android.app.Notification {
             channel(c)
-            val sp = Prefs.store
-            val title = if (source == "pomo") L("tools.pomodoro.${sp.getString("pomo.phase", "work")}") + " · " + noiseName(kind)
-            else if (source == "prealarm") L("alarm.preAlarm") else L("sleep.sounds") + " · " + noiseName(kind)
-            val text = if (source == "pomo") T("tools.pomodoro.round", sp.getInt("pomo.round", 1), sp.getInt("pomo.rounds", 4)) else ""
-            val tool = if (source == "pomo") "pomodoro" else "sleep"
+            val title = if (source == "prealarm") L("alarm.preAlarm") else L("sleep.sounds") + " · " + noiseName(kind)
+            val text = ""
+            val tool = "sleep"
             val stop = PendingIntent.getService(c, NID, Intent(c, SoundService::class.java).setAction(ACTION_STOP),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             return NotificationCompat.Builder(c, LiveNotifications.CHANNEL)
@@ -279,20 +240,6 @@ class SoundService : Service() {
             if (nm.getNotificationChannel(LiveNotifications.CHANNEL) != null) return
             nm.createNotificationChannel(android.app.NotificationChannel(LiveNotifications.CHANNEL, L("live.channel"),
                 NotificationManager.IMPORTANCE_LOW).apply { setShowBadge(false); setSound(null, null) })
-        }
-    }
-}
-
-/** Pomodoro gürültüsü: çalışma süresi işlerken ve tür seçiliyse çalar, süre bitince durur */
-object PomoNoise {
-    fun sync(c: Context, now: Long = System.currentTimeMillis()) {
-        val sp = Prefs.store
-        val end = sp.getLong("pomo.end", 0L)
-        val kind = sp.getString("pomo.noise", "off") ?: "off"
-        if (end > now && sp.getString("pomo.phase", "work") == "work" && kind != "off") {
-            SoundService.play(c, kind, sp.getInt("pomo.vol", 40), end, "pomo")
-        } else {
-            SoundService.stop(c, "pomo")
         }
     }
 }
@@ -324,133 +271,3 @@ fun NoiseControls(kind: String, volume: Int, allowOff: Boolean = true, onKind: (
     }
 }
 
-/** Pomodoro istatistikleri: bugün, son 7 gün, toplam; 7 günlük çubuk grafik; en çok çalışılan 5 görev; geçmişi sil */
-@Composable
-fun FocusStatsCard(log: List<FocusLog.Entry>, onClear: () -> Unit) {
-    var confirm by remember { mutableStateOf(false) }
-    val days = PomoLog.lastDays()
-    val s = FocusLog.stats(log, days, L("tools.pomodoro.noTask"))
-    val streak = FocusLog.streak(log, LocalDate.now())
-    val tags = FocusLog.tags(log, days.first())
-    val context = androidx.compose.ui.platform.LocalContext.current
-    AppCard {
-        SectionTitle(L("tools.pomodoro.statsHeading"))
-        // Odak serisi (rakip analizi #27): bugün ya da dün biten üst üste gün
-        if (streak >= 2) Text(T("tools.pomodoro.streak", streak), color = Theme.c.accent, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-        if (log.isEmpty()) {
-            Text(L("tools.pomodoro.empty"), color = Theme.c.muted, fontSize = 14.sp)
-        } else {
-            Row2(L("tools.pomodoro.today"), T("tools.pomodoro.statLine", s.today.n, s.today.m))
-            // Bugünün odak kartı (2. analiz #105)
-            if (s.today.m > 0) androidx.compose.material3.TextButton(onClick = {
-                Share.image(context, ShareCards.focus(s.today.m, s.today.n, streak, s.top.firstOrNull()?.first), "odak.png", L("share.card"))
-            }) { DuoIcon("share", 18.dp, Theme.c.accent); androidx.compose.foundation.layout.Spacer(Modifier.width(6.dp)); Text(L("share.card"), color = Theme.c.accent) }
-            Row2(L("tools.pomodoro.week"), T("tools.pomodoro.statLine", s.week.n, s.week.m))
-            Row2(L("tools.pomodoro.total"), T("tools.pomodoro.statLine", s.total.n, s.total.m))
-            // 7 gün / 30 gün / 12 ay (2. analiz #31)
-            FocusRangeChart(log)
-            if (s.top.isNotEmpty()) {
-                Text(L("tools.pomodoro.topTasks"), color = Theme.c.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                for ((name, m) in s.top) Row2(name, "$m ${L("tools.pomodoro.minUnit")}")
-            }
-            // Etiketlere göre son 7 gün (yalnız etiket kullanıldıysa)
-            if (tags.size > 1 || (tags.size == 1 && tags[0].first != "none")) {
-                Text(L("tools.pomodoro.byTag"), color = Theme.c.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                for ((tag, m) in tags) Row2(L("tools.pomodoro.tags.$tag"), "$m ${L("tools.pomodoro.minUnit")}")
-            }
-            Row {
-                TextButton(onClick = { PomoLog.shareCsv(context, log) }) { Text(L("csv.pomo"), color = Theme.c.accent) }
-                Spacer(Modifier.weight(1f))
-                TextButton(onClick = { confirm = true }) { Text(L("tools.pomodoro.clear"), color = DangerRed) }
-            }
-        }
-    }
-    if (confirm) {
-        AlertDialog(
-            onDismissRequest = { confirm = false },
-            text = { Text(L("tools.pomodoro.clearConfirm")) },
-            confirmButton = { TextButton(onClick = { confirm = false; onClear() }) { Text(L("tools.pomodoro.clear"), color = DangerRed) } },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text(L("badges.deleteNo")) } },
-        )
-    }
-}
-
-/**
- * Pomodoro yapılacaklar listesi (rakip analizi #16'nın kalanı): görev ekle, şu anki görev yap (dokununca), bitti
- * işaretle, sil; her tamamlanan çalışma turu şu anki görevin sayacını artırır. Kayıt "pomo.todo" (JSON
- * [{id, t, d, n}], en çok 50), yalnız telefonda; iOS'taki PomoTodo ile aynı biçim.
- */
-object PomoTodo {
-    const val KEY = "pomo.todo"
-    const val MAX = 50
-
-    data class Item(val id: String, val t: String, val d: Boolean = false, val n: Int = 0)
-
-    fun load(): List<Item> = runCatching {
-        val a = JSONArray(Prefs.store.getString(KEY, "[]"))
-        (0 until a.length()).map { i -> a.getJSONObject(i).let { Item(it.getString("id"), it.getString("t"), it.optBoolean("d"), it.optInt("n")) } }
-    }.getOrDefault(emptyList())
-
-    fun save(items: List<Item>) {
-        val a = JSONArray()
-        for (e in items) a.put(JSONObject().put("id", e.id).put("t", e.t).put("d", e.d).put("n", e.n))
-        Prefs.store.edit().putString(KEY, a.toString()).apply()
-    }
-
-    fun add(items: List<Item>, title: String): List<Item> {
-        val t = title.trim().take(60)
-        if (t.isEmpty() || items.any { it.t == t && !it.d }) return items
-        return (items + Item(java.util.UUID.randomUUID().toString(), t)).takeLast(MAX)
-    }
-
-    fun toggle(items: List<Item>, id: String) = items.map { if (it.id == id) it.copy(d = !it.d) else it }
-    fun remove(items: List<Item>, id: String) = items.filter { it.id != id }
-    fun clearDone(items: List<Item>) = items.filter { !it.d }
-
-    /** Tamamlanan çalışma turu: adı şu anki görevle aynı olan (bitmemiş) görevin sayacı artar */
-    fun credit(items: List<Item>, task: String): List<Item> {
-        val i = items.indexOfFirst { it.t == task.trim() && !it.d }
-        return if (i < 0) items else items.toMutableList().also { it[i] = it[i].copy(n = it[i].n + 1) }
-    }
-}
-
-/** Yapılacaklar kartı: satıra dokununca şu anki görev olur */
-@Composable
-fun PomoTodoCard(current: String, onPick: (String) -> Unit) {
-    var items by remember { mutableStateOf(PomoTodo.load()) }
-    var input by remember { mutableStateOf("") }
-    fun update(l: List<PomoTodo.Item>) { items = l; PomoTodo.save(l) }
-    AppCard {
-        SectionTitle(L("pomo.todo"))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            androidx.compose.material3.OutlinedTextField(input, { input = it.take(60) }, Modifier.weight(1f), singleLine = true,
-                placeholder = { Text(L("pomo.todoPlaceholder")) })
-            TextButton(onClick = { update(PomoTodo.add(items, input)); input = "" }, enabled = input.isNotBlank()) {
-                Text(L("pomo.todoAdd"), color = Theme.c.accent)
-            }
-        }
-        if (items.isEmpty()) Text(L("pomo.todoEmpty"), color = Theme.c.muted, fontSize = 13.sp)
-        for (it in items) {
-            val selected = it.t == current.trim() && !it.d
-            Row(
-                Modifier.fillMaxWidth()
-                    .background(if (selected) Theme.c.accent.copy(alpha = 0.12f) else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(10.dp))
-                    .clickable(enabled = !it.d) { onPick(it.t) }
-                    .semantics { this.selected = selected }
-                    .padding(horizontal = 6.dp, vertical = 2.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                androidx.compose.material3.Checkbox(it.d, { _ -> update(PomoTodo.toggle(items, it.id)) },
-                    colors = androidx.compose.material3.CheckboxDefaults.colors(checkedColor = Theme.c.accent))
-                Text(it.t, Modifier.weight(1f), color = if (it.d) Theme.c.muted else Theme.c.text, fontSize = 15.sp,
-                    textDecoration = if (it.d) androidx.compose.ui.text.style.TextDecoration.LineThrough else null,
-                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal)
-                if (it.n > 0) Text(T("pomo.todoPomos", it.n), color = Theme.c.muted, fontSize = 12.sp)
-                androidx.compose.material3.IconButton(onClick = { update(PomoTodo.remove(items, it.id)) }) {
-                    Icon(androidx.compose.material.icons.Icons.Filled.Close, L("tools.alarm.delete"), tint = Theme.c.muted)
-                }
-            }
-        }
-        if (items.any { it.d }) TextButton(onClick = { update(PomoTodo.clearDone(items)) }) { Text(L("pomo.todoClear"), color = Theme.c.accent) }
-    }
-}

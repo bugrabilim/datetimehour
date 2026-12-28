@@ -31,8 +31,9 @@ struct NotificationsView: View {
 
     var body: some View {
         Form {
+            // Kısa giriş ve başlıklar altında kategoriler (25 Aralık 2026 sadeleştirmesi)
             Section {
-                Text(L("notify.all.note")).font(.footnote)
+                Text(L("notify.all.short")).font(.footnote)
             }
             if denied {
                 Section {
@@ -42,39 +43,14 @@ struct NotificationsView: View {
                     }
                 }
             }
-            Section {
+            Section(L("tab.prayer")) {
                 row(L("notify.cat.prayer"), L("notify.cat.prayer.note"), "mosque", Theme.gold, $prayer)
                 if prayer {
                     Button(L("notify.heading")) { showPrayer = true }
                 }
             }
-            // Vakitler'e bağlı bildirimler (10 Kasım 2026): yalnız Vakitler açıkken görünür ve gelir
-            if Features.isOn(.prayer) {
-                Section {
-                    row(.friday, $friday)
-                    row(.qibla, $qibla)
-                    row(.fasting, $fasting)
-                    if fasting { FastingOptionsView { reschedule() } }
-                }
-            }
-            Section {
-                row(.calendar, $calendar)
-                row(.bedtime, $bedtime)
-                row(.habits, $habits)
-            }
-            Section {
-                row(.seasons, $seasons)
-                row(.moon, $moon)
-                // Olay seçimi ve önceden haber verme (2. analiz #152)
-                if moon { SunMoonOptionsView(moon: true) { reschedule() } }
-                row(.sun, $sun)
-                if sun { SunMoonOptionsView(moon: false) { reschedule() } }
-                row(.sky, $sky)
-                // Fotoğraf ışığı (9 Kasım 2026): yalnız ekran bir kez açıldıysa kurulur (notta yazar)
-                row(.photo, $photo)
-                if photo { PhotoOptionsView { reschedule() } }
-            }
-            Section {
+            // Cuma, Rashdul Qiblat ve sünnet oruç 27 Aralık 2026'dan beri Vakit bildirimleri sayfasında (patronun isteği)
+            Section(L("tab.weather")) {
                 row(.weather, $weather)
                 if weather {
                     DatePicker(L("notify.cat.weather.time"), selection: minutes($weatherTime), displayedComponents: .hourAndMinute)
@@ -87,6 +63,11 @@ struct NotificationsView: View {
                     }
                     .tint(Theme.accent)
                 }
+            }
+            Section(L("tab.calendar")) {
+                row(.calendar, $calendar)
+                row(.bedtime, $bedtime)
+                row(.habits, $habits)
             }
             Section {
                 row(.hourly, $hourly)
@@ -129,9 +110,12 @@ struct NotificationsView: View {
                     }
                 }
                 row(.dst, $dst)
+            } header: {
+                Text(L("tab.clock"))
             } footer: {
                 Text(L("notify.all.limit"))
             }
+            // Gök ve dünya bildirimleri kalktı (28 Aralık 2026, patronun isteği: Mevsimler sayfasıyla birlikte)
         }
         .themedBackground()
         .tint(Theme.accent)
@@ -166,7 +150,7 @@ struct NotificationsView: View {
         Picker(title, selection: value) {
             ForEach(0..<24, id: \.self) { h in
                 let at = Calendar.current.date(bySettingHour: h, minute: 0, second: 0, of: Date()) ?? Date()
-                Text([Fmt.time(at), Fmt.ampm(at)].filter { !$0.isEmpty }.joined(separator: " ")).tag(h)
+                Text([Fmt.bare(at), Fmt.ampm(at)].filter { !$0.isEmpty }.joined(separator: " ")).tag(h)
             }
         }
     }

@@ -216,6 +216,7 @@ struct CirclesView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("circle.title"))
+        .hiddenPageTitle()
         .navigationDestination(isPresented: $joining) { CircleJoinView(hasConsent: consent) }
         .task(id: Account.shared.active) { await reload() }
         .onAppear {

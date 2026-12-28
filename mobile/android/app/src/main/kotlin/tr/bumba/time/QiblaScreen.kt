@@ -205,7 +205,6 @@ fun QiblaScreen(onBack: () -> Unit) {
                 Text(L("qibla.atKaaba"), Modifier.padding(vertical = 40.dp), color = Theme.c.accent, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
             } else {
                 QiblaDial(q.bearing, heading ?: 0.0, aligned)
-                QiblaStylePicker()
                 if (!compass.available) {
                     Note(L("qibla.noCompass"))
                 } else {
@@ -222,7 +221,7 @@ fun QiblaScreen(onBack: () -> Unit) {
                 val tz = place.zone.rules.getOffset(today.atTime(12, 0).atZone(place.zone).toInstant()).totalSeconds / 3600.0
                 val t = Qibla.time(today.year, today.monthValue, today.dayOfMonth, place.lat, place.lon, tz)
                 if (!atKaaba) {
-                    Fact(L("qibla.angle"), degrees(q.bearing), L("qibla.angleNote"))
+                    Fact(L("qibla.angle"), degrees(q.bearing))
                     HorizontalDivider(color = Theme.c.border.copy(alpha = 0.5f))
                 }
                 Fact(L("qibla.distance"), distanceText(q.km))
@@ -231,7 +230,7 @@ fun QiblaScreen(onBack: () -> Unit) {
                     if (t != null) {
                         // Namaz vakitleri gibi dakikaya yuvarlanır (Diyanet'in kıble saatiyle aynı)
                         val at = today.atStartOfDay(place.zone).toInstant().plusSeconds((t * 60).roundToInt() * 60L)
-                        Fact(L("qibla.time"), Fmt.hm(at, place.zone), L("qibla.timeNote"))
+                        Fact(L("qibla.time"), Fmt.hm(at, place.zone))
                     } else {
                         Fact(L("qibla.time"), "–", L("qibla.noTime"))
                     }
@@ -244,16 +243,13 @@ fun QiblaScreen(onBack: () -> Unit) {
                     val up = Qibla.sun(u.year, u.monthValue, u.dayOfMonth, u.hour + u.minute / 60.0, place.lat, place.lon).alt > 0
                     HorizontalDivider(color = Theme.c.border.copy(alpha = 0.5f))
                     Fact(L("qibla.rashdul"), Fmt.shortDateTime(rq, place.zone),
-                        L(if (up) "qibla.rashdulNote" else "qibla.rashdulNight"))
+                        if (up) null else L("qibla.rashdulNight"))
                 }
             }
-            if (!atKaaba) {
-                AppCard {
-                    SectionTitle(L("qibla.map"))
-                    QiblaRouteMap(place.lat, place.lon, place.name)
-                    Text(L("qibla.mapNote"), color = Theme.c.muted, fontSize = 13.sp)
-                }
-            }
+            // Kâbe'ye uzanan yol haritası kalktı (28 Aralık 2026, patronun kararı, soru 17)
+            // Açıklamalar "Nasıl çalışır?"ta (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4)
+            if (!atKaaba) HowItWorks(listOf(L("qibla.angle") to L("qibla.angleNote"), L("qibla.time") to L("qibla.timeNote"),
+                L("qibla.rashdul") to L("qibla.rashdulNote")))
             AppCard(Modifier.clickable { page = "mosques" }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.Mosque, null, tint = Theme.c.accent)
@@ -340,7 +336,7 @@ private fun QiblaDial(bearing: Double, heading: Double, aligned: Boolean) {
                     }
                 }
                 Box(Modifier.fillMaxSize().rotate(bearing.toFloat()), contentAlignment = Alignment.TopCenter) {
-                    Text("🕋", Modifier.rotate(-dial - bearing.toFloat()), fontSize = 26.sp)
+                    Box(Modifier.rotate(-dial - bearing.toFloat())) { DuoIcon("kaaba", 28.dp, Theme.c.gold) }
                 }
             }
             // Kıble iğnesi: uç kıbleyi, soluk kuyruk ters yönü gösterir

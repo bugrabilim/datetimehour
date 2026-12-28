@@ -8,7 +8,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
 const ORIGIN = (process.env.SITE_ORIGIN || cfg.origin).replace(/\/+$/, "");
-const ALL = ["tr", "en", "de", "az", "ar", "id", "ur", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn"];
+const ALL = ["tr", "en", "de", "az", "ar", "id", "ur", "fa", "fr", "ru", "ja", "ko", "zh", "fil", "th", "es", "pt", "hi", "bn", "ms", "uz", "kk"];
 const RTL = ["ar", "ur", "fa"];
 const LANGS = ALL.filter((l) => fs.existsSync(path.join(ROOT, "src/i18n", `${l}.json`)));
 const LG = LANGS.join("|");
@@ -32,7 +32,7 @@ for (const f of htmlFiles) {
   const h = fs.readFileSync(f, "utf8");
   const name = rel(f);
   // Kâbe canlı: uygulamaların açtığı yalın oynatıcı sayfası (site iskeleti yok, betiksiz, noindex)
-  if (name === "/kabe-canli/oynatici/index.html") {
+  if (name === "/kabe-canli/oynatici/index.html" || name === "/kabe-canli/oynatici-medine/index.html") {
     check(/<meta name="robots" content="noindex">/.test(h) && /<iframe src="https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?/.test(h) && !/<script/.test(h) && !/\sstyle="/.test(h), "kâbe canlı: oynatıcı sayfası hatalı");
     continue;
   }
@@ -134,7 +134,7 @@ for (const f of htmlFiles) {
   if (/^\/((en|de|az|ar)\/qibla|kible)\/index\.html$/.test(name)) check(/data-qibla\b/.test(h) && /data-qb-rose/.test(h) && /data-qb-needle/.test(h) && /qibla\.js/.test(h) && /prayer-calc\.js/.test(h) && /data-qb-mq-show/.test(h) && /data-needs-place/.test(h), `${name}: kıble sayfası yapısı eksik`);
   if (/\/(mevsimler|seasons)\/index\.html$/.test(name)) {
     // Tutulma namazı notu yalnız Vakitler'i başta soran dillerde (10 Kasım 2026)
-    check(/class="meta">[^<]*(küsûf|kusuf|الكسوف|کسوف|কুসুফ)/.test(h) === /^\/((ar|id|ur|fa|bn)\/seasons|mevsimler)\//.test(name), `${name}: tutulma namazı notu yalnız Vakitler'i başta soran dillerde`);
+    check(/class="meta">[^<]*(küsûf|kusuf|الكسوف|کسوف|কুসুফ|кусуф)/.test(h) === /^\/((ar|id|ur|fa|bn|ms|uz|kk)\/seasons|mevsimler)\//.test(name), `${name}: tutulma namazı notu yalnız Vakitler'i başta soran dillerde`);
     check(/data-wheel/.test(h) && /data-n-chart/.test(h) && /data-moon/.test(h) && (h.match(/class="season-card /g) || []).length === 4 && /nature\.js/.test(h) && /nature-calc\.js/.test(h) && /data-n-turns/.test(h) && /data-n-moon="rise"/.test(h) && /data-n-mooncal/.test(h) && /data-n-eclipses/.test(h) && !/data-place-city="/.test(h.replace(/<dialog[\s\S]*?<\/dialog>/g, "")) && !/faq-more/.test(h) && !/"FAQPage"/.test(h), `${name}: doğa sayfası yapısı eksik`);
     check(h.indexOf("<h1") < h.indexOf("data-nature"), `${name}: başlık çarkın üstünde olmalı`);
   }
@@ -321,10 +321,24 @@ check(sm.split("<url>").slice(1).every((u) => (/\/namaz-vakitleri\/[a-z-]+\/[a-z
       const [hh, mm] = v.split(":").map(Number);
       check(mn[k] === hh * 60 + mm, `Kemenag Jakarta 10.11.2026 ${k}: ${mn[k]} ≠ ${v}`);
     }
-    const dm = (tz, lat, lon) => { const d = P.defaultMethod(tz, lat, lon); return d.m + (d.h ? "+h" : ""); };
+    const dm = (tz, lat, lon, lang) => { const d = P.defaultMethod(tz, lat, lon, lang); return d.m + (d.h ? "+h" : ""); };
     check(dm("Asia/Jakarta", -6.2, 106.8) === "kemenag" && dm("Asia/Makassar", -5.1, 119.4) === "kemenag" && dm("Asia/Kolkata", 28.6, 77.2) === "karachi+h"
       && dm("Asia/Kolkata", 9.9, 76.3) === "karachi" && dm("Asia/Karachi", 24.9, 67) === "karachi+h" && dm("Asia/Singapore", 1.3, 103.8) === "singapore"
-      && dm("Europe/Istanbul", 41, 29) === "diyanet" && dm("Europe/Berlin", 52.5, 13.4) === "diyanet", "bölgeye göre varsayılan yöntem");
+      && dm("Europe/Istanbul", 41, 29) === "diyanet" && dm("Europe/Berlin", 52.5, 13.4, "tr") === "diyanet" && dm("Europe/Berlin", 52.5, 13.4, "de") === "mwl"
+      && dm("Europe/London", 51.5, -0.1) === "mwl" && dm("Asia/Riyadh", 24.7, 46.7) === "makkah" && dm("Asia/Dubai", 25.2, 55.3) === "gulf"
+      && dm("Africa/Cairo", 30, 31.2) === "egypt" && dm("America/New_York", 40.7, -74, "tr") === "isna" && dm("Asia/Baku", 40.4, 49.9, "en") === "diyanet"
+      && dm("Europe/Moscow", 55.8, 37.6) === "russia" && dm("Asia/Tehran", 35.7, 51.4) === "tehran", "bölgeye göre varsayılan yöntem");
+    // Ümmü'l-Kura'da Ramazan'da yatsı akşamdan 120 dk sonra; kullanıcı düzeltmesi yöntemin düzeltmesine eklenir
+    const mk = P.methodParams("makkah", false), mkR = P.dayParams(mk, true), rr = P.times(2027, 2, 20, 21.42, 39.83, 3, mkR);
+    check(Math.round((rr.isha - rr.maghrib) * 60) === 120 && P.dayParams(mk, false) === mk && P.dayParams(P.PARAMS, true) === P.PARAMS, "Ümmü'l-Kura Ramazan yatsısı");
+    // Yüksek enlem kuralı (26 Aralık 2026): Oslo yaz gündönümünde gece yarısı kuralıyla imsak güneşten, yatsı akşamdan gecenin yarısı kadar uzak
+    { const mw = P.methodParams("mwl", false), hm = P.times(2027, 6, 21, 59.91, 10.75, 2, P.dayParams(mw, false, null, "midnight")), h0 = P.times(2027, 6, 21, 59.91, 10.75, 2, mw);
+      const night = 24 - (hm.maghrib - hm.sunrise);
+      check(Math.abs((hm.sunrise - hm.fajr) - night / 2) < 1e-9 && Math.abs((hm.isha - hm.maghrib) - night / 2) < 1e-9 && P.dayParams(mw, false, null, "x") === mw && h0.fajr !== hm.fajr, "yüksek enlem kuralı");
+      const html = fs.readFileSync(path.join(DIST, "en/prayer-times/index.html"), "utf8");
+      check(html.includes("data-pr-highlat") && html.includes("High-latitude rule"), "namaz sayfasında yüksek enlem seçimi"); }
+    const ua = P.dayParams(P.PARAMS, false, { maghrib: 3, fajr: -2 });
+    check(ua.adj.maghrib === P.PARAMS.adj.maghrib + 3 && ua.adj.fajr === -2 && P.PARAMS.adj.fajr === 0, "kullanıcı dakika düzeltmesi");
   }
   const hl = m.exports.times(2027, 6, 21, 64.1, -21.9, 0); // Reykjavik: imsak/yatsı açısı oluşmaz, yedide bir kuralı
   check(Object.values(hl).every((x) => Number.isFinite(x)), "namaz hesabı: yüksek enlemde NaN");
@@ -783,6 +797,7 @@ for (const l of LANGS) {
       check(/data-kb-ph>[^<]*youtube-nocookie\.com[^<]*<button[^>]*data-consent-allow-ext/.test(h), `kâbe canlı: yer tutucu ya da izin düğmesi yok (/${f}/)`);
       check(new RegExp(`class="btn" href="https://dinhizmetleri\\.diyanet\\.gov\\.tr/kategoriler/yayinlarimiz/hutbeler/${main.replace(/[()]/g, "\\$&")}"`).test(h) && /hutbe-ar%C5%9Fivi/.test(h), `kâbe canlı: ${l} için hutbe bağlantısı yanlış (/${f}/)`);
       check(/data-live="time" data-tz="Asia\/Riyadh"/.test(h), `kâbe canlı: Mekke saati yok (/${f}/)`);
+      check(/data-kb-src-medina="https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?/.test(h) && /data-kb-pick="medina"/.test(h) && /data-kb-for="medina" hidden/.test(h), `kâbe canlı: Medine seçimi yok (/${f}/)`);
     }
     check(/href="\/kabe-canli\/"/.test(fs.readFileSync(path.join(DIST, "araclar/index.html"), "utf8")) && /id="kaaba"/.test(fs.readFileSync(path.join(DIST, "sss/index.html"), "utf8")), "kâbe canlı: araçlar kartı ya da SSS grubu yok");
     check(/href="\/panchang\/"/.test(fs.readFileSync(path.join(DIST, "araclar/index.html"), "utf8")) && /id="panchang"/.test(fs.readFileSync(path.join(DIST, "sss/index.html"), "utf8")), "panchang: araçlar kartı ya da SSS grubu yok");

@@ -1,1 +1,1 @@
-despertador,cronômetro,temporizador,mundial,sono,lua,feriados,pomodoro,oração,qibla,ramadã
+despertador,cronômetro,temporizador,mundial,sono,lua,feriados,xadrez,oração,qibla,ramadã

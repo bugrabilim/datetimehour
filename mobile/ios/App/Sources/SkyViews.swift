@@ -212,6 +212,7 @@ struct SkyView: View {
         .themedBackground()
         .tint(Theme.accent)
         .navigationTitle(L("sky.h1"))
+        .hiddenPageTitle()
         .onReceive(timer) { _ in
             guard playing else { return }
             if slot >= 96 { playing = false } else { slot += 1 }
@@ -500,6 +501,7 @@ struct SunPathView: View {
         }
         .themedBackground()
         .navigationTitle(L("sunpath.title"))
+        .hiddenPageTitle()
         .onAppear { compass.start() }
         .onDisappear { compass.stop() }
     }

@@ -14,6 +14,11 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.layout.offset
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.input.pointer.pointerInput
+import kotlin.math.roundToInt
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -82,7 +87,6 @@ import java.time.LocalDate
 enum class Badge(val id: String, val icon: ImageVector) {
     RENK("renk", Icons.Filled.Palette),
     SANIYE("saniye", Icons.Filled.TouchApp),
-    ILK_MODEL("ilk-model", Icons.Filled.Autorenew),
     TAM_EKRAN("tam-ekran", Icons.Filled.Fullscreen),
     DUZENLE("duzenle", Icons.Filled.Tune),
     TAKVIM("takvim", Icons.Filled.CalendarMonth),
@@ -91,14 +95,11 @@ enum class Badge(val id: String, val icon: ImageVector) {
     ALARM("alarm", Icons.Filled.Alarm),
     UYANIK("uyanik", Icons.Filled.WbSunny),
     CEVIRICI("cevirici", Icons.Filled.SwapHoriz),
-    TARIH_HESAP("tarih-hesap", Icons.Filled.Calculate),
     DUNYA("dunya", Icons.Filled.Public),
     KURE("kure", Icons.Filled.TravelExplore),
-    POMODORO("pomodoro", Icons.Filled.Spa),
     SERI3("seri-3", Icons.Filled.LocalFireDepartment),
-    MODEL10("model-10", Icons.Filled.GridView),
-    SERI7("seri-7", Icons.Filled.EmojiEvents),
-    MODEL_HEPSI("model-hepsi", Icons.Filled.WorkspacePremium);
+    SERI7("seri-7", Icons.Filled.EmojiEvents);
+    // ilk-model, model-10, model-hepsi 28 Aralık 2026'da kalktı (soru 19: saat modelleri üç tipe indi)
 
     val title: String get() = L("badges.items.$id.name")
     val how: String get() = L("badges.items.$id.how")
@@ -110,7 +111,6 @@ enum class Badge(val id: String, val icon: ImageVector) {
  * g/n: son açılış günü ve üst üste gün sayısı). Eylem günlüğü yok; hiçbir yere gönderilmez.
  */
 object BadgeStore {
-    const val MODEL_GOAL = 10
     private const val KEY = "badges"
 
     data class Saved(val r: Map<String, String> = emptyMap(), val m: Long = 0, val g: String = "", val n: Int = 0)
@@ -145,7 +145,6 @@ object BadgeStore {
 
     fun earned(b: Badge): String? = saved.r[b.id]
     val earnedCount: Int get() = Badge.entries.count { saved.r[it.id] != null }
-    val modelsSeen: Int get() = java.lang.Long.bitCount(saved.m)
 
     fun hit(b: Badge) {
         if (saved.r[b.id] != null) return
@@ -172,7 +171,7 @@ object BadgeStore {
 
     private val hide = Runnable { dismissToast() }
 
-    /** Bildirimi kapatır (dokununca ya da süre dolunca; sahibin isteği 15 Kasım 2026: dokununca sayfa açılmaz) */
+    /** Bildirimi kapatır (süre dolunca, yukarı kaydırınca ya da dokunup Rozetler açılınca) */
     fun dismissToast() {
         if (toast == null) return
         main.removeCallbacks(hide)
@@ -190,20 +189,9 @@ object BadgeStore {
             .setUsage(android.media.AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
             .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
         val mp = android.media.MediaPlayer.create(ctx, R.raw.badge_win, attrs, am.generateAudioSessionId()) ?: return@runCatching
+        mp.setVolume(0.5f, 0.5f)
         mp.setOnCompletionListener { it.release() }
         mp.start()
-    }
-
-    /** Saat sahnesinde bir model göründü (açılıştaki model dahil) */
-    fun sawModel(index: Int, total: Int) {
-        if (index !in 0..61) return
-        val m = saved.m or (1L shl index)
-        if (m != saved.m) {
-            saved = saved.copy(m = m)
-            persist()
-        }
-        if (modelsSeen >= MODEL_GOAL) hit(Badge.MODEL10)
-        if (modelsSeen >= total) hit(Badge.MODEL_HEPSI)
     }
 
     /** Uygulama öne geldi: üst üste gün serisi (yalnız son gün ve gün sayısı tutulur) */
@@ -233,22 +221,38 @@ object BadgeStore {
     }
 }
 
-/** Rozet kazanılınca üstte beliren kısa bildirim; dokununca Rozetler açılır */
+/** Rozet kazanılınca üstte beliren kısa bildirim; dokununca Rozetler açılır, yukarı kaydırınca kapanır */
 @Composable
-fun BadgeToast(modifier: Modifier = Modifier) {
+fun BadgeToast(modifier: Modifier = Modifier, onOpen: () -> Unit = {}) {
     val b = BadgeStore.toast
     val view = LocalView.current
     LaunchedEffect(b) { if (b != null) view.announceForAccessibility(T("badges.toast", b.title)) }
     AnimatedVisibility(b != null, modifier, enter = slideInVertically() + fadeIn(), exit = slideOutVertically() + fadeOut()) {
         val shown = b ?: return@AnimatedVisibility
+        var drag by remember(shown) { mutableFloatStateOf(0f) }
         Column(
             Modifier
                 .padding(horizontal = 16.dp, vertical = 8.dp)
                 .widthIn(max = 440.dp)
                 .fillMaxWidth()
+                .offset { androidx.compose.ui.unit.IntOffset(0, drag.roundToInt()) }
                 .background(Theme.c.surface, RoundedCornerShape(14.dp))
                 .border(BorderStroke(1.dp, Theme.c.accent.copy(alpha = 0.6f)), RoundedCornerShape(14.dp))
-                .clickable { BadgeStore.dismissToast() }
+                // Yukarı kaydırınca kapanır (28 Aralık 2026, patron: "yukarı yollanmıyor")
+                .pointerInput(shown) {
+                    detectVerticalDragGestures(
+                        onDragEnd = { if (drag < -24.dp.toPx()) BadgeStore.dismissToast(); drag = 0f },
+                        onDragCancel = { drag = 0f },
+                    ) { change, dy -> change.consume(); drag = (drag + dy).coerceAtMost(0f) }
+                }
+                // Dokununca Rozetler sayfası açılır (28 Aralık 2026, patron: "bildirime dokununca ilgili sayfaya gitsin")
+                .clickable(role = androidx.compose.ui.semantics.Role.Button) {
+                    BadgeStore.dismissToast()
+                    Nav.overlay = null
+                    Nav.tab = Tab.TOOLS
+                    Nav.toolsRoute = "badges"
+                    onOpen()
+                }
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -330,8 +334,6 @@ private fun badgeStatus(b: Badge, day: LocalDate?): String {
     if (day != null) return T("badges.earnedOn", Fmt.longDate(day))
     val s = BadgeStore.saved
     val progress = when (b) {
-        Badge.MODEL10 -> minOf(BadgeStore.modelsSeen, BadgeStore.MODEL_GOAL) to BadgeStore.MODEL_GOAL
-        Badge.MODEL_HEPSI -> BadgeStore.modelsSeen to ClockModel.count
         Badge.SERI3 -> minOf(s.n, 3) to 3
         Badge.SERI7 -> minOf(s.n, 7) to 7
         else -> null

@@ -197,15 +197,6 @@ fun SleepScreen() {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        // Uzun açıklamalar ekranda değil "Nasıl çalışır?" alt sayfasında (doğal tasarım madde 13)
-        HowItWorks(listOf(
-            L("sleep.plan") to L("sleep.plan.note"),
-            L("sleep.cycles") to L("sleep.cycles.note"),
-            L("alarm.smart") to L("smart.how"),
-            L("sleep.sounds") to (L("sleep.sounds.note") + " " + L("sleep.mixNote")),
-            L("alarm.sunrise") to L("sleep.sunriseInfo"),
-            L("settings.privacy") to L("sleep.privacy"),
-        ))
         SectionTitle(L("sleep.plan"))
         AppCard {
             SwitchRow(L("sleep.plan.use"), on) { on = it; SleepPlan.on = it; if (it) ask(); changed() }
@@ -273,7 +264,9 @@ fun SleepScreen() {
         if (on) EnergyBlocksCard()
         ChronotypeCard()
 
-        // Akıllı alarm (SmartSleep): pencereli sıradaki alarm için uyku oturumu
+        // Akıllı alarm (SmartSleep): pencereli sıradaki alarm için uyku oturumu; oturum açılınca ekran kararır (iOS'taki gibi)
+        var smartDim by remember { mutableStateOf(false) }
+        if (smartDim && SmartSleep.session != null) SmartSleepDim { smartDim = false }
         SectionTitle(L("alarm.smart"))
         AppCard {
             fun hm(ms: Long) = Fmt.time(java.time.Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault()))
@@ -285,7 +278,7 @@ fun SleepScreen() {
                 RoundButton(L("smart.stop"), false, Modifier.fillMaxWidth()) { SmartSleep.stop(context) }
             } else if (next != null) {
                 Text(T("smart.next", hm(next.second - next.first.smart * 60_000L), hm(next.second)), color = Theme.c.text, fontSize = 15.sp)
-                RoundButton(L("smart.start"), true, Modifier.fillMaxWidth()) { ask(); SmartSleep.start(context) }
+                RoundButton(L("smart.start"), true, Modifier.fillMaxWidth()) { ask(); if (SmartSleep.start(context)) smartDim = true }
             } else {
                 Text(L("smart.none"), color = Theme.c.text, fontSize = 14.sp)
             }
@@ -341,6 +334,15 @@ fun SleepScreen() {
         }
 
         Spacer(Modifier.height(8.dp))
+        // Uzun açıklamalar ekranda değil "Nasıl çalışır?" alt sayfasında (doğal tasarım madde 13); sayfanın sonunda (27 Aralık 2026)
+        HowItWorks(listOf(
+            L("sleep.plan") to L("sleep.plan.note"),
+            L("sleep.cycles") to L("sleep.cycles.note"),
+            L("alarm.smart") to (L("smart.how") + " " + L("smart.howAll")),
+            L("sleep.sounds") to (L("sleep.sounds.note") + " " + L("sleep.mixNote")),
+            L("alarm.sunrise") to L("sleep.sunriseInfo"),
+            L("settings.privacy") to L("sleep.privacy"),
+        ))
     }
 
     if (picking) {
@@ -376,5 +378,36 @@ private fun CycleRow(time: String, cycles: Int) {
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(time, Modifier.weight(1f), color = Theme.c.text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, style = Tnum)
         Text(T("sleep.cycleRow", cycles, SleepPlan.hours(cycles * Sleep.CYCLE)), color = Theme.c.muted, fontSize = 14.sp)
+    }
+}
+
+/** Akıllı alarm oturumu açıkken karartılmış ekran (iOS'taki SmartSleepView): kısık kırmızı saat, parlaklık en düşük,
+ *  ekran açık kalır; uygulamadan çıkılırsa uyku sesi yoksa oturum kapanır (SmartSleep.onAppHidden) */
+@Composable
+fun SmartSleepDim(onClose: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    androidx.compose.ui.window.Dialog(onDismissRequest = onClose,
+        properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        val window = (androidx.compose.ui.platform.LocalView.current.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window
+        androidx.compose.runtime.DisposableEffect(window) {
+            window?.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            window?.attributes = window?.attributes?.apply { screenBrightness = 0.02f }
+            onDispose { }
+        }
+        val now = rememberNow()
+        val tint = NightMode.TINT
+        Column(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color.Black).padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+            Ltr { Text(Fmt.bare(now.atZone(ZoneId.systemDefault())), color = tint, fontSize = 84.sp, fontWeight = FontWeight.Light, style = Tnum) }
+            val s = SmartSleep.session
+            if (s != null) {
+                fun hm(ms: Long) = Fmt.time(java.time.Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault()))
+                Text(T("smart.running", hm(s.windowStart), hm(s.at)), color = tint, fontSize = 14.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                Text(if (SmartSleep.watching) T("smart.moving", SmartSleep.movingMinutes) else L("smart.waiting"), color = tint, fontSize = 12.sp)
+            }
+            Spacer(Modifier.height(40.dp))
+            androidx.compose.material3.TextButton(onClick = { SmartSleep.stop(context); onClose() }) { Text(L("smart.stop"), color = tint, fontSize = 17.sp) }
+            Text(L("smart.howAll"), color = tint, fontSize = 11.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        }
     }
 }

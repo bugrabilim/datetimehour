@@ -21,15 +21,53 @@ enum ClockModel: String, CaseIterable, Identifiable {
     /// Hava durumu gösteren model (WeatherKit ve Apple Hava Durumu işareti)
     var showsWeather: Bool { rawValue.contains("wx") }
 
-    /// Tam ekranın kendi model seçimi (16 Kasım 2026, sahibin isteği: "tam ekranda varsayılan olarak hava durumlu model
-    /// gelmesin"): tam ekranda kaydırılan model `fs.model`'e yazılır, saat ekranının seçimini değiştirmez. Kayıt yoksa
-    /// saat ekranındaki model, o hava durumluysa klasik saat.
-    static let fullscreenKey = "fs.model"
-    static var fullscreenStart: ClockModel {
+    /// Saat tipi (28 Aralık 2026, patronun kararı, soru 19): 21 model yerine üç tip (Analog, Dijital, Çevirmeli);
+    /// tarih, hava, takvim gibi eklentiler saatin altında Düzenle'den. Kayıt yine `clockModel` (kimlik; iCloud ve hesap
+    /// eşitlemesi bozulmasın); başka bir modelin kimliği gelirse en yakın tipe çevrilir. Android'deki ClockModel ile aynı.
+    static let styles: [ClockModel] = [.classic, .digital, .flip]
+    static func style(of m: ClockModel) -> ClockModel {
+        if m == .flip { return .flip }
+        if m == .dual || m.rawValue.contains("digital") { return .digital }
+        return .classic
+    }
+    static var current: ClockModel {
+        style(of: ClockModel(rawValue: UserDefaults.standard.string(forKey: "clockModel") ?? "") ?? .classic)
+    }
+    var styleName: String {
+        switch self {
+        case .classic: L("clock.type.analog")
+        case .digital: L("clock.type.digital")
+        case .flip: L("clock.type.flip")
+        default: name
+        }
+    }
+
+    /// Eski modelin saatin altına taşıdığı eklentiler (göçte Düzenle'de açılır)
+    static func extras(of m: ClockModel) -> [HomeItem] {
+        let id = m.rawValue
+        var out: [HomeItem] = []
+        if id.contains("date") || id.contains("full") || id.hasPrefix("wx-digital") || m == .flip { out.append(.date) }
+        if m == .wxDigitalCalWeek { out.append(.weekWeather) } else if id.contains("wx") { out.append(.weather) }
+        if id.contains("cal") { out.append(.month) }
+        if m == .dual { out.append(.world) }
+        return out
+    }
+
+    /// Bir kez: eski model tipe çevrilir, eklentileri Düzenle'de açılır, tam ekranın ayrı model seçimi silinir
+    static func migrate() {
         let d = UserDefaults.standard
-        if let raw = d.string(forKey: fullscreenKey), let m = ClockModel(rawValue: raw) { return m }
-        let home = ClockModel(rawValue: d.string(forKey: "clockModel") ?? "") ?? .classic
-        return home.showsWeather ? .classic : home
+        guard !d.bool(forKey: "clock.simple") else { return }
+        if let raw = d.string(forKey: "clockModel"), let old = ClockModel(rawValue: raw) {
+            let extras = extras(of: old)
+            if !extras.isEmpty {
+                var l = HomeLayout(raw: d.string(forKey: "homeItems") ?? HomeItem.defaultRaw)
+                l.enabled.formUnion(extras)
+                d.set(l.raw, forKey: "homeItems")
+            }
+            d.set(style(of: old).rawValue, forKey: "clockModel")
+        }
+        d.removeObject(forKey: "fs.model")
+        d.set(true, forKey: "clock.simple")
     }
 }
 
@@ -110,10 +148,8 @@ struct ClockModelView: View {
                         MonthPart(now: now, width: w * 0.54)
                     }
                 case .flip:
-                    VStack(spacing: s * 0.05) {
-                        FlipPart(now: now, width: w * 0.92, height: h * 0.55)
-                        DatePart(now: now, size: s * 0.065)
-                    }
+                    // Tarih artık Düzenle'den saatin altına eklenir (28 Aralık 2026)
+                    FlipPart(now: now, width: w * 0.92, height: h * 0.62)
                 case .wxDigitalCalWeek:
                     VStack(spacing: s * 0.03) {
                         DigitalPart(now: now, size: min(w * 0.19, h * 0.2))
@@ -216,11 +252,11 @@ private struct DigitalPart: View {
 
     /// Saniye küçük ve tabana hizalı (2. analiz #21)
     @AppStorage("secSmall") private var small = false
-    /// Rakam rengi ve dış hatlı rakamlar (2. analiz #24)
-    @AppStorage(ClockDigits.colorKey) private var digitColor = "theme"
-    @AppStorage(ClockDigits.outlineKey) private var outline = false
-    /// Dijital rakam görünümü (2. analiz #9)
-    @AppStorage(DigitalStyle.key) private var style = "plain"
+    /// Rakam rengi, dış hatlı rakam ve dijital rakam görünümü seçimleri 25 Aralık 2026 sadeleştirmesinde kalktı:
+    /// her zaman tema rengi, dolu ve sade rakam
+    private let digitColor = "theme"
+    private let outline = false
+    private let style = "plain"
 
     var body: some View {
         if style != "plain" {
@@ -232,7 +268,7 @@ private struct DigitalPart: View {
 
     private var styled: some View {
         let ink = ClockDigits.color(digitColor)
-        let t = Fmt.time(now, seconds: seconds)
+        let t = Fmt.bare(now, seconds: seconds)
         return HStack(alignment: .center, spacing: size * 0.08) {
             if style == "vertical" {
                 VerticalDigits(lines: t.split(separator: ":").map(String.init), height: size * 1.6, ink: ink,
@@ -256,13 +292,13 @@ private struct DigitalPart: View {
         return HStack(alignment: .firstTextBaseline, spacing: size * 0.08) {
             if seconds && small {
                 HStack(alignment: .firstTextBaseline, spacing: 0) {
-                    ClockDigits.text(Fmt.time(now), font: font.font(size), color: ink, outline: outline, width: size * 0.012)
+                    ClockDigits.text(Fmt.bare(now), font: font.font(size), color: ink, outline: outline, width: size * 0.012)
                     ClockDigits.text(String(format: ":%02d", Calendar.current.component(.second, from: now)), font: font.font(size * 0.45),
                                      color: ink, outline: outline, width: size * 0.008)
                 }
                 .monospacedDigit()
             } else {
-                ClockDigits.text(Fmt.time(now, seconds: seconds), font: font.font(size), color: ink, outline: outline, width: size * 0.012)
+                ClockDigits.text(Fmt.bare(now, seconds: seconds), font: font.font(size), color: ink, outline: outline, width: size * 0.012)
                     .monospacedDigit()
             }
             if h12 {
@@ -380,7 +416,7 @@ private struct FlipPart: View {
             BadgeStore.shared.hit(.saniye)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Fmt.time(now, seconds: seconds))
+        .accessibilityLabel(Fmt.bare(now, seconds: seconds))
     }
 }
 
@@ -444,7 +480,7 @@ private struct DatePart: View {
 
 /// Hava bloğu: line (simge, sıcaklık, durum · yer), card (+ hissedilen, en yüksek/düşük, nem, rüzgâr),
 /// week (+ önümüzdeki 6 gün). Apple Hava Durumu işareti altta (WeatherKit şartı).
-private struct WeatherPart: View {
+struct WeatherPart: View {
     enum Kind { case line, card, week }
     let kind: Kind
     let place: AppPlace

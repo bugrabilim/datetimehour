@@ -245,7 +245,7 @@ class MoonWidget : BaseWidget() {
         v.setTextViewText(R.id.illum, T("nature.illumination", Math.round(m.illumination * 100)))
         val full = m.nextFullMoon < m.nextNewMoon
         val at = Instant.ofEpochMilli(if (full) m.nextFullMoon else m.nextNewMoon).atZone(ZoneId.systemDefault()).toLocalDate()
-        v.setTextViewText(R.id.next, (if (full) "🌕 " else "🌑 ") + Fmt.shortDate(at))
+        v.setTextViewText(R.id.next, L(if (full) "nature.phases.full" else "nature.phases.new") + " · " + Fmt.shortDate(at))
         v.setOnClickPendingIntent(R.id.root, WidgetUpdater.openApp(c, Tab.SEASONS, id))
         return v
     }
@@ -320,7 +320,7 @@ object WidgetUpdater {
         SecondsClockWidget::class.java, WorldClockWidget::class.java, CountdownWidget::class.java, HijriWidget::class.java,
         DualClockWidget::class.java, YearWidget::class.java, WordsWidget::class.java, SunWidget::class.java,
         DailyWidget::class.java, PhotoWidget::class.java, EventsWidget::class.java, WeatherWidget::class.java,
-        World8Widget::class.java, OverlapWidget::class.java, WorldMapWidget::class.java, SunArcWidget::class.java, TimersWidget::class.java, FocusWidget::class.java,
+        World8Widget::class.java, OverlapWidget::class.java, WorldMapWidget::class.java, SunArcWidget::class.java, TimersWidget::class.java,
     )
 
     fun placeKey(id: Int) = "widget.place.$id"

@@ -225,7 +225,7 @@ struct WatchAlarmView: View {
 /// Şu an, sonraki 7 gece yarısı ve hedef anı (kalan gün kendiliğinden azalır)
 struct WatchCountdownProvider: TimelineProvider {
     func placeholder(in context: Context) -> WatchPhoneEntry {
-        WatchPhoneEntry(date: Date(), item: PhoneShared.Item(label: "🎂 " + L("watch.countdown.name"), at: Date().addingTimeInterval(12 * 86400)))
+        WatchPhoneEntry(date: Date(), item: PhoneShared.Item(label: L("watch.countdown.name"), at: Date().addingTimeInterval(12 * 86400)))
     }
 
     func getSnapshot(in context: Context, completion: @escaping (WatchPhoneEntry) -> Void) {

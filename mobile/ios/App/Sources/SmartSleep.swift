@@ -129,7 +129,7 @@ struct SmartSleepView: View {
                 Button(L("smart.stop")) { smart.stop(); dismiss() }
                     .font(.headline).padding(.horizontal, 28).padding(.vertical, 12)
                     .overlay(Capsule().stroke(NightMode.tint.opacity(0.7)))
-                Text(L("smart.howIOS")).font(.caption2).multilineTextAlignment(.center).padding(.horizontal, 24)
+                Text(L("smart.howAll")).font(.caption2).multilineTextAlignment(.center).padding(.horizontal, 24)
             }
             .padding(.bottom, 24)
             .offset(NightMode.shift(ctx.date))

@@ -80,8 +80,36 @@ for (const pl of [{ id: "jakarta", lat: -6.17, lon: 106.83, tz: 7 }, { id: "maka
 const regionCases = [["Asia/Jakarta", -6.17, 106.83], ["Asia/Makassar", -5.14, 119.42], ["Asia/Jayapura", -2.53, 140.72], ["Asia/Pontianak", -0.03, 109.33],
   ["Asia/Kuala_Lumpur", 3.14, 101.69], ["Asia/Singapore", 1.29, 103.85], ["Asia/Brunei", 4.89, 114.94], ["Asia/Karachi", 24.86, 67.0],
   ["Asia/Kolkata", 28.61, 77.21], ["Asia/Calcutta", 9.93, 76.27], ["Asia/Kolkata", 10.57, 72.64], ["Asia/Kolkata", 8.08, 77.55], ["Asia/Dhaka", 23.81, 90.41],
-  ["Asia/Kabul", 34.53, 69.17], ["Europe/Istanbul", 41.01, 28.98], ["Europe/Berlin", 52.52, 13.4], ["America/New_York", 40.71, -74.0]]
-  .map(([tz, lat, lon]) => { const d = P.defaultMethod(tz, lat, lon); return { tz, lat, lon, method: d.m, hanafi: !!d.h }; });
+  ["Asia/Kabul", 34.53, 69.17], ["Europe/Istanbul", 41.01, 28.98], ["Europe/Berlin", 52.52, 13.4], ["Europe/Berlin", 52.52, 13.4, "tr"],
+  ["Europe/Berlin", 52.52, 13.4, "az"], ["America/New_York", 40.71, -74.0], ["America/Toronto", 43.65, -79.38, "tr"], ["Europe/London", 51.51, -0.13],
+  ["Asia/Riyadh", 24.71, 46.68], ["Asia/Aden", 12.79, 45.03], ["Asia/Dubai", 25.2, 55.27], ["Asia/Kuwait", 29.38, 47.99], ["Asia/Qatar", 25.29, 51.53],
+  ["Africa/Cairo", 30.04, 31.24], ["Asia/Amman", 31.95, 35.93], ["Asia/Tehran", 35.69, 51.39], ["Africa/Casablanca", 33.57, -7.59],
+  ["Europe/Moscow", 55.76, 37.62], ["Asia/Baku", 40.41, 49.87, "en"], ["Asia/Tashkent", 41.3, 69.24], ["Asia/Famagusta", 35.12, 33.94],
+  ["Europe/Paris", 48.86, 2.35, "fr"], ["Africa/Lagos", 6.52, 3.38]]
+  .map(([tz, lat, lon, lang]) => { const d = P.defaultMethod(tz, lat, lon, lang || ""); return { tz, lat, lon, lang: lang || "", method: d.m, hanafi: !!d.h }; });
+/* Ümmü'l-Kura Ramazan yatsısı ve kullanıcı düzeltmesi (P.dayParams): Mekke ve İstanbul, ham saatler */
+const dayParamCases = [
+  { method: "makkah", ramadan: true, user: [0, 0, 0, 0, 0, 0], lat: 21.42, lon: 39.83, tz: 3 },
+  { method: "makkah", ramadan: false, user: [0, 0, 0, 0, 0, 0], lat: 21.42, lon: 39.83, tz: 3 },
+  { method: "diyanet", ramadan: true, user: [-5, 0, 1, 0, 3, 2], lat: 41.01, lon: 28.98, tz: 3 },
+  { method: "kemenag", ramadan: true, user: [2, -1, 0, 0, -2, 0], lat: -6.17, lon: 106.83, tz: 7 },
+].map((c) => {
+  const keys = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"], u = {};
+  keys.forEach((k, i) => { u[k] = c.user[i]; });
+  const r = P.times(2027, 2, 20, c.lat, c.lon, c.tz, P.dayParams(P.methodParams(c.method, false), c.ramadan, u));
+  return { ...c, times: keys.map((k) => num(r[k])) };
+});
+
+/* Yüksek enlem kuralı (P.dayParams highLat): Oslo, Reykjavik ve Londra, Haziran ve Aralık, ham saatler */
+const highLatCases = [];
+for (const [lat, lon, tz, m] of [[59.91, 10.75, 2, "mwl"], [64.15, -21.94, 0, "isna"], [51.51, -0.13, 1, "makkah"], [59.91, 10.75, 1, "diyanet"]]) {
+  for (const [y, mo, d] of [[2027, 6, 21], [2027, 12, 21], [2027, 3, 20]]) {
+    for (const rule of ["", "seventh", "midnight", "angle"]) {
+      const r = P.times(y, mo, d, lat, lon, tz, P.dayParams(P.methodParams(m, false), false, null, rule));
+      highLatCases.push({ method: m, rule, lat, lon, tz, date: [y, mo, d], times: KEYS.map((k) => num(r[k])) });
+    }
+  }
+}
 
 /* Kıble: yön (derece) ve uzaklık (km) her yer için; kıble saati (yerel ondalık saat) dört tarihte */
 const qiblaCases = [];
@@ -184,7 +212,9 @@ const files = {
   "note": "min: gece yarısından dakika, sırasıyla ${KEM_KEYS.join(", ")}; imsak ve duha yalnız Kemenag'da (diğerlerinde null). Kemenag'da başlangıçlar yukarı, güneş aşağı yuvarlanır (1e-6 dk payla), diğerlerinde en yakın dakika. tz sabit UTC farkı. region: kullanıcı seçmediyse yerin saat dilimine göre varsayılan yöntem.",
   "keys": ${JSON.stringify(KEM_KEYS)},
   "cases": ${lines(kemenagCases)},
-  "region": ${lines(regionCases)}
+  "region": ${lines(regionCases)},
+  "dayParams": ${lines(dayParamCases)},
+  "highLat": ${lines(highLatCases)}
 }
 `,
   "qibla.json": `{

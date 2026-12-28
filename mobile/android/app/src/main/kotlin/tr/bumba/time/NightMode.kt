@@ -24,8 +24,9 @@ object NightMode {
     const val COLOR_KEY = "night.color"
     const val FROM_KEY = "night.from"
     const val TO_KEY = "night.to"
-    /** Seçenekler: kapalı, açık, Güneş batınca, belirli saatlerde (2. analiz #11); ışık sensörü varsa ortam karanlıkken (#189) */
-    fun choices(hasLight: Boolean) = listOf("off", "on", "auto", "schedule") + if (hasLight) listOf("light") else emptyList()
+    /** Seçenekler: kapalı, açık, Güneş batınca, belirli saatlerde (2. analiz #11). Işık sensörüyle seçenek (#189) 27 Aralık
+     *  2026'da iOS ile eşitlemede kalktı (iPhone sensörü vermez); eski "light" kaydı "Güneş batınca" sayılır. */
+    val CHOICES_MODE = listOf("off", "on", "auto", "schedule")
 
     /**
      * Gece yazı rengi (2. analiz #189): çarpım rengi, beyaz → kısık renk, siyah → siyah (zemin tam siyah kalsın diye
@@ -44,12 +45,11 @@ object NightMode {
     fun inSchedule(minute: Int, from: Int, to: Int): Boolean =
         if (from == to) false else if (from < to) minute in from until to else minute >= from || minute < to
 
-    /** Gün doğumu/batımı eşiği (kırılma + Güneş yarıçapı); "light" modunda ortam ışığı (dark) belirler */
-    fun active(raw: String, lat: Double, lon: Double, ms: Long, dark: Boolean = false): Boolean = when (raw) {
+    /** Gün doğumu/batımı eşiği (kırılma + Güneş yarıçapı) */
+    fun active(raw: String, lat: Double, lon: Double, ms: Long): Boolean = when (raw) {
         "on" -> true
-        "auto" -> SkyMath.sunAltitude(lat, lon, ms) < -0.833
+        "auto", "light" -> SkyMath.sunAltitude(lat, lon, ms) < -0.833
         "schedule" -> java.time.Instant.ofEpochMilli(ms).atZone(java.time.ZoneId.systemDefault()).let { inSchedule(it.hour * 60 + it.minute, from, to) }
-        "light" -> dark
         else -> false
     }
 
@@ -94,30 +94,3 @@ object SleepTimer {
     const val KEY = "night.sleepUntil"
     val CHOICES = listOf(0, 15, 30, 60, 90)
 }
-
-/**
- * Ortam ışığı (2. analiz #189): ışık sensörü 5 lux'un altına inince karanlık, 15 lux'u geçince aydınlık sayılır
- * (gidip gelmesin diye iki eşik). Yalnız "light" seçiliyken ve tam ekran açıkken dinlenir.
- */
-@Composable
-fun rememberAmbientDark(enabled: Boolean): Boolean {
-    val ctx = androidx.compose.ui.platform.LocalContext.current
-    var dark by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-    DisposableEffect(enabled) {
-        val sm = ctx.getSystemService(android.hardware.SensorManager::class.java)
-        val sensor = sm?.getDefaultSensor(android.hardware.Sensor.TYPE_LIGHT)
-        val listener = object : android.hardware.SensorEventListener {
-            override fun onSensorChanged(e: android.hardware.SensorEvent) {
-                val lux = e.values.firstOrNull() ?: return
-                dark = if (dark) lux < 15f else lux < 5f
-            }
-            override fun onAccuracyChanged(s: android.hardware.Sensor?, a: Int) {}
-        }
-        if (enabled && sensor != null) sm.registerListener(listener, sensor, android.hardware.SensorManager.SENSOR_DELAY_NORMAL)
-        onDispose { sm?.unregisterListener(listener) }
-    }
-    return dark
-}
-
-fun hasLightSensor(ctx: android.content.Context): Boolean =
-    ctx.getSystemService(android.hardware.SensorManager::class.java)?.getDefaultSensor(android.hardware.Sensor.TYPE_LIGHT) != null

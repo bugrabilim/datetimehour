@@ -122,7 +122,7 @@ struct PhotoDay {
     /// Saat (kullanıcının 24/12 seçimiyle)
     func clock(_ d: Date?) -> String {
         guard let d else { return "—" }
-        return [Fmt.time(d, tz: place.zone), Fmt.ampm(d, tz: place.zone)].filter { !$0.isEmpty }.joined(separator: " ")
+        return [Fmt.bare(d, tz: place.zone), Fmt.ampm(d, tz: place.zone)].filter { !$0.isEmpty }.joined(separator: " ")
     }
 
     /// "06:41–07:28" (12 saatte "6:41–7:28 AM"; öğleden önce ve sonra ayrıysa ikisi de)
@@ -134,7 +134,7 @@ struct PhotoDay {
             return [a, b].map { d in d.map { Fmt.time($0, tz: place.zone) } ?? "—" }.joined(separator: sep)
         }
         let pa = Fmt.ampm(a, tz: place.zone), pb = Fmt.ampm(b, tz: place.zone)
-        return Fmt.time(a, tz: place.zone) + (!pa.isEmpty && pa != pb ? " \(pa)" : "") + "–" + clock(b)
+        return Fmt.bare(a, tz: place.zone) + (!pa.isEmpty && pa != pb ? " \(pa)" : "") + "–" + clock(b)
     }
 
     /// "108° Doğu" (kuzeyden saat yönünde; 8 yönün adı)
@@ -193,6 +193,7 @@ struct PhotoLightView: View {
         }
         .themedBackground()
         .navigationTitle(L("photoApp.title"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
         .task(id: "\(place.key)-\(attempt)") { await load(place) }
         .onAppear {
@@ -416,7 +417,7 @@ private struct PhotoMoonCard: View {
         VStack(alignment: .leading, spacing: 8) {
             SectionTitle(text: L("nature.moonHeading"))
             HStack(spacing: 10) {
-                Text(moonPhaseEmoji[m.phaseIndex]).font(.system(size: 30))
+                MoonPhaseIcon(index: m.phaseIndex, size: 30)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(L("nature.phases.\(moonPhaseKeys[m.phaseIndex])")).font(.headline).foregroundStyle(Theme.text)
                     Text(T("photoApp.lit", Fmt.percent(Int((m.illumination * 100).rounded())))).font(.caption).foregroundStyle(Theme.muted)

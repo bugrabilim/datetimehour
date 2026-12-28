@@ -26,7 +26,6 @@ class ScreenshotTest {
     private fun shot(
         name: String, tab: Tab, qualifiers: String = "tr", dark: Boolean = false, accent: String = "amber",
         model: Int = 0, items: String = HomeItem.DEFAULT_RAW, weather: Boolean = false, features: Set<Tab> = Features.OPTIONAL.toSet(),
-        resume: Boolean = false,
     ) {
         RuntimeEnvironment.setQualifiers("+$qualifiers")
         Prefs.store.edit().putBoolean("notify.asked", true).putBoolean(DialFace.SEEN_KEY, true).commit()
@@ -43,8 +42,6 @@ class ScreenshotTest {
         Prefs.saveUnits("metric")
         HomeItems.raw = items
         weatherOverride = if (weather) sampleWeather() else null
-        // Geçilen kurulum: alt çubuğun ortasında "Kuruluma devam et" (ayarlar yazıldıktan sonra, yoksa kendisi kalkar)
-        if (resume) { Onboarding.load(fresh = true); Onboarding.skip() }
         captureRoboImage("$dir/$name.png") {
             AppTheme { Root(tab.ordinal) }
         }
@@ -112,6 +109,7 @@ class ScreenshotTest {
     // İlk dalga yeni diller (31 Ekim 2026): Endonezce (Android kaynak kodu "in"), Urduca ve Farsça (sağdan sola), Fransızca, Rusça
     @Test fun indonesian() = shot("id-vakitler", Tab.PRAYER, "in")
     @Test fun urdu() = shot("ur-saat", Tab.CLOCK, "ur")
+    @Test fun urduPrayerDark() = shot("ur-vakitler-koyu", Tab.PRAYER, "ur", dark = true)
     @Test fun persian() = shot("fa-vakitler", Tab.PRAYER, "fa")
     @Test fun french() = shot("fr-araclar", Tab.TOOLS, "fr")
     @Test fun russian() = shot("ru-takvim", Tab.CALENDAR, "ru")
@@ -126,6 +124,10 @@ class ScreenshotTest {
     @Test fun hindi() = shot("hi-takvim", Tab.CALENDAR, "hi")
     // Dördüncü dalga (10 Kasım 2026): Bengalce
     @Test fun bengali() = shot("bn-vakitler", Tab.PRAYER, "bn")
+    @Test fun malay() = shot("ms-vakitler", Tab.PRAYER, "ms")
+    // Özbekçe ve Kazakça (26 Aralık 2026)
+    @Test fun uzbek() = shot("uz-vakitler", Tab.PRAYER, "uz")
+    @Test fun kazakh() = shot("kk-vakitler", Tab.PRAYER, "kk")
     // Araçlar alt sayfaları
     private fun tool(name: String, route: String) {
         RuntimeEnvironment.setQualifiers("+tr")
@@ -206,25 +208,6 @@ class ScreenshotTest {
         Routines.select(null)
         captureRoboImage("$dir/tr-rutinler.png") { AppTheme { Box(Modifier.background(Theme.c.bg)) { RoutinePicker(onPick = {}) } } }
     }
-    @Test fun pomodoro() = tool("tr-pomodoro", "pomodoro")
-    /** Pomodoro istatistikleri (son 7 gün, görevler) ve arka plan sesi seçimi */
-    @Test fun pomodoroStats() {
-        val today = java.time.LocalDate.now()
-        val log = listOf(6 to 2, 5 to 4, 3 to 1, 2 to 6, 1 to 3, 0 to 2).flatMap { (ago, n) ->
-            (0 until n).map { i -> tr.bumba.time.core.FocusLog.Entry(today.minusDays(ago.toLong()).toString(), 25, listOf("Rapor", "Kod", "")[i % 3]) }
-        }
-        capture("tr-pomodoro-istatistik") {
-            androidx.compose.foundation.layout.Column(Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
-                AppCard {
-                    SectionTitle(L("tools.pomodoro.noise"))
-                    NoiseControls("rain", 40, onKind = {}, onVolume = {})
-                }
-                FocusStatsCard(log) {}
-            }
-        }
-    }
-    @Test fun dateCalc() = tool("tr-tarih-hesaplama", "datecalc")
-    @Test fun breath() = tool("tr-nefes", "breath") // 2. analiz #28
     /** Vakit bildirimleri ayarı (açık hâlde: vakitler, zaman, ses) */
     @Test fun notifySettings() {
         RuntimeEnvironment.setQualifiers("+tr")
@@ -260,12 +243,11 @@ class ScreenshotTest {
         shot("tr-saat-canli-hava", Tab.CLOCK)
         Prefs.store.edit().remove(WeatherScene.CLOCK_KEY).commit()
     }
-    @Test fun clockClassic() = shot("tr-saat-analog", Tab.CLOCK, model = 1)
-    @Test fun clockHorizontal() = shot("tr-saat-yatay", Tab.CLOCK, model = 14, weather = true, dark = true)
-    @Test fun clockWxCard() = shot("tr-saat-hava-kart", Tab.CLOCK, model = 5, weather = true)
+    // Üç saat tipi (28 Aralık 2026, soru 19)
+    @Test fun clockDigital() = shot("tr-saat-dijital", Tab.CLOCK, model = ClockModel.DIGITAL.ordinal)
     @Test fun clockFlip() = shot("tr-saat-cevirmeli", Tab.CLOCK, model = ClockModel.FLIP.ordinal, dark = true)
-    @Test fun clockAllItems() = shot("tr-saat-alanlar", Tab.CLOCK, model = 18, weather = true,
-        items = "date,week,hijri,next,prayers,upcoming,world,weather,sun,-globe")
+    @Test fun clockAllItems() = shot("tr-saat-alanlar", Tab.CLOCK, model = ClockModel.DIGITAL.ordinal, weather = true,
+        items = "date,next,week-wx,month,prayers,upcoming,world,weather")
     @Test fun clockArabic() = shot("ar-saat", Tab.CLOCK, "ar", weather = true)
     // Yan çevrilmiş: saat sekmesi tam ekran açılır; diğer sekmelerde alt bar ve sistem çubukları gizli
     @Test fun landscapeClock() = shot("tr-yatay-saat", Tab.CLOCK, "tr-land")
@@ -275,7 +257,8 @@ class ScreenshotTest {
     @Test fun firstLaunch() = shot("tr-ilk-acilis", Tab.CLOCK, features = emptySet())
 
     /** Kurulumu geçen yeni kullanıcı: Saat, ortada "Kuruluma devam et", sağda Tümü */
-    @Test fun skippedSetup() = shot("tr-kuruluma-devam", Tab.CLOCK, features = emptySet(), resume = true)
+    /** Yeni kurulumdaki alt çubuk: Saat, Hava, Takvim, "Ekle", Tümü (24 Aralık 2026, patronun isteği) */
+    @Test fun barAdd() = shot("tr-alt-cubuk-ekle", Tab.CLOCK, features = setOf(Tab.WEATHER, Tab.CALENDAR, Tab.TOOLS))
     @Test fun twoFeatures() = shot("tr-iki-ozellik", Tab.PRAYER, features = setOf(Tab.PRAYER, Tab.WEATHER))
     @Test fun featuresPage() = tool("tr-ozellikler", "features")
     @Test fun homeItemsEditor() = capture("tr-saat-duzenle") { HomeItemsEditor() }
@@ -286,7 +269,6 @@ class ScreenshotTest {
         try { capture("tr-yatay-duo", "tr-land") { FullscreenClock {} } } finally { FsDuo.save("off") }
     }
     // 2. analiz #12, #21, #22: ikili saat dilimi, küçük saniye, tabela
-    @Test fun clockDual() = shot("tr-saat-ikili", Tab.CLOCK, model = ClockModel.DUAL.ordinal)
     @Test fun clockSmallSeconds() {
         ClockLook.saveSecSmall(true)
         try { shot("tr-saat-kucuk-saniye", Tab.CLOCK, model = ClockModel.DIGITAL.ordinal) } finally { ClockLook.saveSecSmall(false) }

@@ -1,4 +1,5 @@
 import SwiftUI
+import SaatCore
 
 /*
  * Ortak gruplar (üyelik aşama 2d, 15 Kasım 2026; sahibin onayı "tüm önerilerin uygun"; docs/uyelik-ortak-ozellikler-2026-11.md):
@@ -96,6 +97,21 @@ enum Groups {
 
     static func daysOf(_ mask: Int) -> [Int] { (0...6).filter { mask & (1 << $0) != 0 }.map { $0 + 1 } }
 
+    /// Önümüzdeki Ramazan günlerinin akşam (iftar) vakitleri; Vakitler kapalıysa ya da Ramazan değilse boş
+    @MainActor static func iftarSlots(now: Date = Date()) -> [Date] {
+        guard Features.isOn(.prayer) else { return [] }
+        let place = PlaceModel.shared.place
+        let today = CalendarDay(now, timeZone: place.zone)
+        var out: [Date] = []
+        for i in 0...40 where out.count < 7 {
+            let d = today.adding(days: i)
+            guard Hijri.date(year: d.year, month: d.month, day: d.day)?.month == 9,
+                  let m = place.schedule.entries(on: d.noon(in: place.zone)).first(where: { $0.prayer == .maghrib })?.at, m > now else { continue }
+            out.append(Date(timeIntervalSince1970: (m.timeIntervalSince1970 / 60).rounded(.down) * 60))
+        }
+        return out
+    }
+
     static func dateTime(_ d: Date, tz: TimeZone = .current) -> String { Fmt.longDate(d, tz: tz) + " · " + Fmt.time(d, tz: tz) }
 }
 
@@ -144,6 +160,7 @@ struct GroupsView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("group.title"))
+        .hiddenPageTitle()
         .navigationDestination(isPresented: $joining) { GroupJoinView() }
         .task(id: Account.shared.active) { await reload() }
         .onAppear {
@@ -196,7 +213,7 @@ private struct GroupCard: View {
         case "geri-sayim":
             let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: now),
                                                        to: Calendar.current.startOfDay(for: Groups.target(g, now: now))).day ?? 0
-            return (g["simge"] as? String ?? "") + " " + (days <= 0 ? L("group.cd.today") : T("group.cd.days", days))
+            return (days <= 0 ? L("group.cd.today") : T("group.cd.days", days))
         case "odak":
             guard let s = g["oturum"] as? Groups.Obj else { return nil }
             let left = (Double(Groups.int64(s["bas"])) / 1000 + Double(Groups.int(s["dk"]) * 60)) - now.timeIntervalSince1970
@@ -250,7 +267,7 @@ struct GroupCreateView: View {
                         HStack(spacing: 4) {
                             ForEach(Groups.icons, id: \.self) { e in
                                 Button { icon = e } label: {
-                                    Text(e).font(.title2).padding(6)
+                                    EventIcon(code: e, size: 24).padding(6)
                                         .background(RoundedRectangle(cornerRadius: 10).fill(e == icon ? Theme.accentSoft : .clear))
                                 }
                                 .buttonStyle(.plain)
@@ -273,6 +290,12 @@ struct GroupCreateView: View {
                             if !slots.contains(s) { slots = (slots + [s]).sorted() }
                         }
                         .tint(Theme.accent)
+                    }
+                    // Birlikte iftar (26 Aralık 2026, Ramazan rakip analizi #22): önümüzdeki (en çok 7) iftar vakti tek dokunuşla
+                    let iftars = Groups.iftarSlots()
+                    if !iftars.isEmpty && slots.count < 12 {
+                        Button(L("group.p.iftar")) { slots = Array(Set(slots + iftars)).sorted().prefix(12).map { $0 } }
+                            .tint(Theme.accent)
                     }
                 }
             }
@@ -514,7 +537,7 @@ private struct GroupCountdownSection: View {
             let t = Groups.target(g, now: ctx.date)
             let left = max(0, Int(t.timeIntervalSince(ctx.date)))
             VStack(alignment: .leading, spacing: 8) {
-                Text(g["simge"] as? String ?? "🎉").font(.system(size: 34))
+                EventIcon(code: g["simge"] as? String ?? "🎉", size: 34)
                 Text(left == 0 ? L("group.cd.today") : T("group.cd.days", left / 86_400)).font(.system(size: 28, weight: .light)).monospacedDigit()
                 if left > 0 { Text(groupHms(left % 86_400)).monospacedDigit().foregroundStyle(Theme.muted) }
                 Text(Groups.dateTime(t)).font(.subheadline).foregroundStyle(Theme.muted)

@@ -15,10 +15,11 @@ struct Province: Decodable, Identifiable, Hashable {
     let th: String?
     let hi: String?
     let bn: String?
+    let kk: String?
 
     var id: String { slug }
 
-    /// Arapça, Rusça, Farsça, Japonca, Korece, Çince, Tayca, Hintçe ve Bengalce arayüzde o dildeki ad, diğer dillerde Türkçe ad.
+    /// Arapça, Rusça, Farsça, Japonca, Korece, Çince, Tayca, Hintçe, Bengalce ve Kazakça arayüzde o dildeki ad, diğer dillerde Türkçe ad.
     var displayName: String {
         switch Locale.current.language.languageCode?.identifier {
         case "ar": ar
@@ -30,6 +31,7 @@ struct Province: Decodable, Identifiable, Hashable {
         case "th": th ?? name
         case "hi": hi ?? name
         case "bn": bn ?? name
+        case "kk": kk ?? name
         default: name
         }
     }

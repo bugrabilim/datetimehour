@@ -117,6 +117,24 @@
             "state": "translated",
             "value": "আপনি যেখানে আছেন সেখানকার নামাজের সময়, কিবলার দিক, কাছের মসজিদ ও আবহাওয়া দেখাতে। নামাজের সময় ও কিবলা আপনার ফোনেই হিসাব করা হয়; আবহাওয়া ও মসজিদ খোঁজার জন্য শুধু আনুমানিক অবস্থান Apple-এর সেবায় পাঠানো হয়। অবস্থানের রিমাইন্ডারের জন্য iPhone নিজেই বোঝে আপনি কখন কোনো জায়গায় পৌঁছান বা চলে যান।"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk memaparkan waktu solat, arah kiblat, masjid berhampiran dan cuaca di tempat anda. Waktu solat dan kiblat dikira dalam telefon anda; untuk cuaca dan carian masjid hanya lokasi anggaran dihantar ke perkhidmatan Apple. Untuk peringatan lokasi, iPhone sendiri mengesan apabila anda tiba di atau meninggalkan sesuatu tempat."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turgan joyingiz uchun namoz vaqtlari, qibla yoʻnalishi, yaqin masjidlar va ob-havoni koʻrsatish uchun. Namoz vaqtlari va qibla telefoningizda hisoblanadi; ob-havo va masjid qidiruvi uchun Apple xizmatlariga faqat taxminiy joylashuv yuboriladi. Joylashuv eslatmalari uchun joyga kelganingiz yoki undan ketganingizni iPhone oʻzi aniqlaydi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тұрған жеріңіз үшін намаз уақыттарын, құбыла бағытын, жақын мешіттерді және ауа райын көрсету үшін. Намаз уақыттары мен құбыла телефоныңызда есептеледі; ауа райы мен мешіт іздеу үшін Apple қызметтеріне тек шамамен алынған орын жіберіледі. Орынға байланысты еске салғыштар үшін бір жерге келгеніңізді не кеткеніңізді iPhone өзі анықтайды."
+          }
         }
       }
     },
@@ -235,6 +253,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "সময় ও তারিখ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masa & Tarikh"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaqt va sana"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уақыт және дата"
           }
         }
       }
@@ -355,6 +391,24 @@
             "state": "translated",
             "value": "যাতে আপনার দেওয়া অ্যালার্ম ও টাইমার ফোন নীরব থাকলেও বাজে।"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supaya penggera dan pemasa yang anda tetapkan terus berbunyi walaupun telefon dalam mod senyap."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oʻrnatgan budilnik va taymerlaringiz telefon ovozsiz rejimda boʻlganda ham jiringlashi uchun."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Орнатқан оятқыштар мен таймерлеріңіз телефон дыбыссыз режимде болса да шырылдауы үшін."
+          }
         }
       }
     },
@@ -474,124 +528,23 @@
             "state": "translated",
             "value": "আপনার ক্যালেন্ডারের ইভেন্ট অ্যাপের ক্যালেন্ডারে দেখাতে এবং সেগুলো মুছতে দিতে। ইভেন্ট শুধু আপনার ফোনেই ব্যবহৃত হয়।"
           }
-        }
-      }
-    },
-    "NSCameraUsageDescription": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
+        },
+        "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alarm kapatma görevleri (QR kod, fotoğraf, nesne bulma) ve kıble kamera görünümü için. Görüntü telefonda işlenir, kaydedilmez ve hiçbir yere gönderilmez."
+            "value": "Untuk memaparkan acara dalam kalendar anda pada kalendar aplikasi dan membolehkan anda memadamnya. Acara hanya digunakan dalam telefon anda."
           }
         },
-        "en": {
+        "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "For alarm dismiss tasks (QR code, photo, finding an object) and the qibla camera view. The image is processed on your phone, not stored and not sent anywhere."
+            "value": "Taqvimlaringizdagi tadbirlarni ilova taqvimida koʻrsatish va ularni oʻchirish imkonini berish uchun. Tadbirlar faqat telefoningizda ishlatiladi."
           }
         },
-        "de": {
+        "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Für Alarm-Aufgaben (QR-Code, Foto, Gegenstand finden) und die Qibla-Kameraansicht. Das Bild wird auf dem Telefon verarbeitet, nicht gespeichert und nirgendwohin gesendet."
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zəngli saatı söndürmə tapşırıqları (QR kod, şəkil, əşya tapma) və qiblə kamera görünüşü üçün. Görüntü telefonda işlənir, saxlanmır və heç yerə göndərilmir."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لمهام إيقاف المنبه (رمز QR، صورة، العثور على شيء) ولعرض القبلة بالكاميرا. تُعالَج الصورة على هاتفك ولا تُحفظ ولا تُرسل إلى أي مكان."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Untuk tugas mematikan alarm (kode QR, foto, menemukan benda) dan tampilan kamera kiblat. Gambar diproses di ponsel, tidak disimpan dan tidak dikirim ke mana pun."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الارم بند کرنے کے کاموں (QR کوڈ، تصویر، چیز تلاش کرنا) اور قبلہ کیمرا منظر کے لیے۔ تصویر فون پر پروسیس ہوتی ہے، محفوظ نہیں ہوتی اور کہیں نہیں بھیجی جاتی۔"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "برای کارهای خاموش کردن هشدار (کد QR، عکس، پیدا کردن شیء) و نمای دوربین قبله. تصویر روی گوشی پردازش می‌شود، ذخیره نمی‌شود و به جایی فرستاده نمی‌شود."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pour les tâches d'arrêt d'alarme (code QR, photo, trouver un objet) et la vue caméra de la qibla. L'image est traitée sur le téléphone, ni enregistrée ni envoyée."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Для заданий отключения будильника (QR-код, фото, поиск предмета) и вида киблы с камеры. Изображение обрабатывается на телефоне, не сохраняется и никуда не отправляется."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アラーム停止タスク（QRコード、写真、物を探す）とキブラのカメラ表示のため。映像は端末内で処理され、保存も送信もされません。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "알람 끄기 과제(QR 코드, 사진, 물건 찾기)와 키블라 카메라 보기에 사용합니다. 영상은 휴대폰에서 처리되며 저장되거나 전송되지 않습니다."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用于关闭闹钟的任务（二维码、照片、找到物品）和朝向相机视图。图像在手机上处理，不会保存或发送。"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para sa mga gawain sa pagpatay ng alarma (QR code, larawan, paghahanap ng bagay) at qibla camera view. Pinoproseso ang larawan sa telepono, hindi sine-save at hindi ipinapadala."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "สำหรับงานปิดนาฬิกาปลุก (คิวอาร์โค้ด รูปถ่าย หาสิ่งของ) และมุมมองกล้องกิบลัต ภาพถูกประมวลผลในโทรศัพท์ ไม่ถูกบันทึกและไม่ถูกส่งไปที่ใด"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para las tareas que apagan la alarma (código QR, foto, buscar un objeto) y la vista de cámara de la alquibla. La imagen se procesa en su teléfono, no se guarda ni se envía a ninguna parte."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para as tarefas que desligam o alarme (código QR, foto, encontrar um objeto) e a visão de câmera da qibla. A imagem é processada no seu celular, não é guardada nem enviada a lugar nenhum."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अलार्म बंद करने वाले कार्यों (QR कोड, फ़ोटो, चीज़ ढूँढना) और क़िबला कैमरा दृश्य के लिए। तस्वीर आपके फ़ोन पर संसाधित होती है, न सहेजी जाती है न कहीं भेजी जाती है।"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "অ্যালার্ম বন্ধের কাজ (QR কোড, ছবি, বস্তু খোঁজা) ও কিবলা ক্যামেরা দৃশ্যের জন্য। ছবি আপনার ফোনেই প্রক্রিয়া হয়, সংরক্ষণ বা কোথাও পাঠানো হয় না।"
+            "value": "Күнтізбелеріңіздегі оқиғаларды қолданба күнтізбесінде көрсету және оларды жоюға мүмкіндік беру үшін. Оқиғалар тек телефоныңызда қолданылады."
           }
         }
       }
@@ -712,6 +665,24 @@
             "state": "translated",
             "value": "আপনি চালু করলে শেষ হওয়া ইন্টারভাল ব্যায়াম ও রুটিন Health অ্যাপে ওয়ার্কআউট হিসেবে লেখার জন্য। অ্যাপটি আপনার স্বাস্থ্য তথ্য পড়ে না।"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk menulis senaman selang dan rutin yang selesai ke app Kesihatan sebagai senaman, jika anda menghidupkannya. Aplikasi tidak membaca data kesihatan anda."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yoqsangiz, tugagan intervalli mashqlar va tartiblarni Salomatlik ilovasiga mashq sifatida yozish uchun. Ilova sogʻliq maʼlumotlaringizni oʻqimaydi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Қоссаңыз, аяқталған интервалды жаттығулар мен кешендерді Денсаулық қолданбасына жаттығу ретінде жазу үшін. Қолданба денсаулық деректеріңізді оқымайды."
+          }
         }
       }
     },
@@ -830,6 +801,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "আপনি চালু করলে শেষ হওয়া ইন্টারভাল ব্যায়াম ও রুটিন Health অ্যাপে ওয়ার্কআউট হিসেবে লেখার জন্য। অ্যাপটি আপনার স্বাস্থ্য তথ্য পড়ে না।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk menulis senaman selang dan rutin yang selesai ke app Kesihatan sebagai senaman, jika anda menghidupkannya. Aplikasi tidak membaca data kesihatan anda."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yoqsangiz, tugagan intervalli mashqlar va tartiblarni Salomatlik ilovasiga mashq sifatida yozish uchun. Ilova sogʻliq maʼlumotlaringizni oʻqimaydi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Қоссаңыз, аяқталған интервалды жаттығулар мен кешендерді Денсаулық қолданбасына жаттығу ретінде жазу үшін. Қолданба денсаулық деректеріңізді оқымайды."
           }
         }
       }
@@ -950,6 +939,24 @@
             "state": "translated",
             "value": "যাতে আপনার সংগীত লাইব্রেরি থেকে একটি গান অ্যালার্মের শব্দ হিসেবে বাছতে পারেন। গান থেকে নেওয়া ছোট অংশটি আপনার ফোনেই থাকে এবং কোথাও পাঠানো হয় না।"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supaya anda boleh memilih lagu daripada pustaka muzik sebagai bunyi penggera. Potongan ringkas daripada lagu kekal dalam telefon anda dan tidak dihantar ke mana-mana."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musiqa kutubxonangizdan budilnik ovozi uchun qoʻshiq tanlay olishingiz uchun. Qoʻshiqdan olingan qisqa qism telefoningizda qoladi va hech qayerga yuborilmaydi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Музыка кітапханаңыздан оятқыш дыбысына ән таңдай алуыңыз үшін. Әннен алынған қысқа бөлік телефоныңызда қалады және ешқайда жіберілмейді."
+          }
         }
       }
     },
@@ -1069,6 +1076,24 @@
             "state": "translated",
             "value": "অ্যালার্ম বন্ধ করার কাজে আপনি বাণীটি জোরে পড়ছেন তা শুনতে। কথা শুধু আপনার ফোনেই চেনা হয়, রেকর্ড বা কোথাও পাঠানো হয় না।"
           }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk mendengar anda membaca ayat dalam tugas mematikan penggera. Suara hanya dikenal pasti dalam telefon, tidak dirakam dan tidak dihantar."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budilnikni oʻchirish vazifasida hikmatli soʻzni ovoz chiqarib oʻqiganingizni eshitish uchun. Nutq faqat telefoningizda taniladi, yozib olinmaydi va hech qayerga yuborilmaydi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оятқышты өшіру тапсырмасында нақыл сөзді дауыстап оқығаныңызды есту үшін. Сөйлеу тек телефоныңызда танылады, жазылмайды және ешқайда жіберілмейді."
+          }
         }
       }
     },
@@ -1187,6 +1212,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "অ্যালার্ম বন্ধ করার কাজে আপনি বাণীটি জোরে পড়ছেন তা শুনতে। কথা শুধু আপনার ফোনেই চেনা হয়, রেকর্ড বা কোথাও পাঠানো হয় না।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk mendengar anda membaca ayat dalam tugas mematikan penggera. Suara hanya dikenal pasti dalam telefon, tidak dirakam dan tidak dihantar."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budilnikni oʻchirish vazifasida hikmatli soʻzni ovoz chiqarib oʻqiganingizni eshitish uchun. Nutq faqat telefoningizda taniladi, yozib olinmaydi va hech qayerga yuborilmaydi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оятқышты өшіру тапсырмасында нақыл сөзді дауыстап оқығаныңызды есту үшін. Сөйлеу тек телефоныңызда танылады, жазылмайды және ешқайда жіберілмейді."
           }
         }
       }

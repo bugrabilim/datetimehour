@@ -54,13 +54,15 @@ object Prefs {
             if (sp.contains("clockModel") && clockModel in 0..1) clockModel = 1 - clockModel
             sp.edit().putInt("clockModel", clockModel).putInt("clockModelOrder", 2).apply()
         }
+        ClockModel.migrate(sp) // 28 Aralık 2026: üç saat tipi
+        clockModel = sp.getInt("clockModel", ClockModel.CLASSIC.ordinal)
         province = sp.getString("province", "istanbul")!!
         provinceChosen = sp.contains("province")
         savedPlaces = sp.getString("places.saved", "")!!.split("|").filter { it.isNotEmpty() }
         clockFont = sp.getString("clockFont", "rounded")!!
         fsPhoto = sp.getLong("fsPhoto", 0L)
         fsBg = sp.getString(FullscreenBackground.KEY, null)
-        nightMode = sp.getString(NightMode.KEY, "off")!!
+        nightMode = sp.getString(NightMode.KEY, "off")!!.let { if (it == "light") "auto" else it }
         FsLook.load()
         ClockLook.load()
         world = sp.getString("world", City.DEFAULT_KEYS)!!

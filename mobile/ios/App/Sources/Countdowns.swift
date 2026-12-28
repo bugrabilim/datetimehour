@@ -32,7 +32,8 @@ struct CountdownItem: Codable, Identifiable, Equatable {
         get { Date(timeIntervalSince1970: Double(target) / 1000) }
         set { target = Int64(newValue.timeIntervalSince1970 * 1000) }
     }
-    var label: String { "\(emoji) \(title)".trimmingCharacters(in: .whitespaces) }
+    /// Bildirim ve paylaşımdaki ad (27 Aralık 2026'dan beri emoji yok)
+    var label: String { title.trimmingCharacters(in: .whitespaces) }
     var photoName: String { "cd-\(id).jpg" }
     var image: UIImage? { photo.flatMap { PhotoFile.image(photoName, version: $0) } }
 
@@ -92,9 +93,13 @@ func countdownText(_ at: Date, now: Date) -> String {
     return T("client.daysLeft", days)
 }
 
-/// Yeni yıl, Ramazan, bayramlar, 23 Nisan, 19 Mayıs, 30 Ağustos, 29 Ekim: her birinin sıradaki tarihi
-func quickTargets(_ today: CalendarDay) -> [(String, CalendarDay)] {
-    let keys = ["newYear", "ramadanStart", "rb1", "kb1", "apr23", "may19", "aug30", "oct29"]
+/// Yeni yıl, Ramazan, bayramlar, 23 Nisan, 19 Mayıs, 30 Ağustos, 29 Ekim: her birinin sıradaki tarihi. 26 Aralık 2026
+/// (Ramazan rakip analizi, Türkiye'ye özel görünenler): Ramazan ve bayramlar yalnız Vakitler gösterilirken, Türkiye'nin milli
+/// günleri yalnız Türkçe arayüzde ya da yer Türkiye'deyken (Android'deki quickTargets ile aynı).
+@MainActor func quickTargets(_ today: CalendarDay) -> [(String, CalendarDay)] {
+    let religious = Onboarding.prayerShown
+    let turkey = AppLocale.code == "tr" || PrayerTimes.region(timeZone: PlaceModel.shared.place.zone.identifier) == "TR"
+    let keys = ["newYear"] + (religious ? ["ramadanStart", "rb1", "kb1"] : []) + (turkey ? ["apr23", "may19", "aug30", "oct29"] : [])
     let events = CalendarData.shared.allEvents
     var out: [(String, CalendarDay)] = []
     for key in keys {
@@ -166,7 +171,7 @@ struct CountdownsView: View {
                         let at = c.effective(now: context.date)
                         let photo = c.image
                         HStack(spacing: 12) {
-                            Text(c.emoji).font(.system(size: 34))
+                            EventIcon(code: c.emoji, size: 34, color: c.tint ?? Theme.accent)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(c.title.isEmpty ? L("tools.hub.cards.countdown.name") : c.title).font(.headline).lineLimit(1)
                                 Text(countdownDisplay(c, at: at, now: context.date))
@@ -258,6 +263,8 @@ struct CountdownsView: View {
     private func update(_ list: [CountdownItem]) {
         // Silinen ya da fotoğrafı kaldırılan geri sayımların dosyaları silinir
         for old in items where !list.contains(where: { $0.id == old.id && $0.photo != nil }) { PhotoFile.remove(old.photoName) }
+        // "Geri sayım" rozeti (28 Aralık 2026: zamanlayıcı kalktı, rozet geri sayım eklemeye bağlandı)
+        if list.count > items.count { BadgeStore.shared.hit(.zamanlayici) }
         items = list
         CountdownItem.save(list)
         Task { await PrayerNotifier.reschedule() } // hatırlatmalar özellik bildirimleriyle birlikte kurulur
@@ -281,7 +288,7 @@ private struct CountdownEditor: View {
                         HStack(spacing: 6) {
                             ForEach(CountdownItem.emojis, id: \.self) { e in
                                 Button { item.emoji = e } label: {
-                                    Text(e).font(.title2)
+                                    EventIcon(code: e, size: 22)
                                         .frame(width: 42, height: 42)
                                         .background(e == item.emoji ? Theme.accentSoft : Theme.surface2, in: Circle())
                                         .overlay(Circle().stroke(e == item.emoji ? Theme.accent : .clear, lineWidth: 2))

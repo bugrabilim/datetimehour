@@ -8,12 +8,14 @@ enum Features {
     static let key = "features"
     /// Alt çubuktaki özellikler (en çok 3, sırayla; Seçenek B, 2. analiz #194; Android ile aynı)
     static let barKey = "features.bar"
-    static let barMax = 3
+    /// 25 Aralık 2026'dan beri 4 (patronun isteği: Saat · Hava · Takvim · Vakitler · Ekle · Tümü)
+    static let barMax = 4
     static let optional: [AppTab] = [.weather, .calendar, .world, .seasons, .prayer, .tools]
     /// Alt çubuğa girebilenler (Araçlar her zaman "Tümü"nde)
-    static let barOptions: [AppTab] = [.weather, .calendar, .world, .seasons, .prayer]
+    /// 28 Aralık 2026 (patronun isteği): Mevsimler kalktı; Dünya Hava ve Takvim gibi seçmeli
+    static let barOptions: [AppTab] = [.weather, .calendar, .world, .prayer]
     /// Birden çok özellik aynı anda açılınca (ilk kurulum, göç) çubuğa giriş sırası
-    static let barDefault: [AppTab] = [.prayer, .weather, .calendar, .world, .seasons]
+    static let barDefault: [AppTab] = [.prayer, .weather, .calendar, .world]
 
     static func parse(_ raw: String) -> Set<AppTab> {
         Set(raw.split(separator: ",").compactMap { k in optional.first { $0.key == k } })
@@ -35,14 +37,16 @@ enum Features {
     /// özellik. Hiçbir özellik açık değilse çubuk yok. Çubukta olmayan bir özellik bildirimden, widget'tan ya da Tümü'nden
     /// açılırsa çubuk değişmez; sayfa üstte geri düğmesiyle açılır (2. analiz #203)
     static func barTabs(raw: String, bar: String) -> [AppTab] {
-        let on = parse(raw)
-        // Tümü her zaman çubukta (4 Kasım 2026: Ayarlar saat ekranındaki dişliden Tümü'ye taşındı)
-        if on.isEmpty { return [.clock, .tools] }
-        return [.clock] + parseBar(bar).filter(on.contains) + [.tools]
+        // Tümü her zaman çubukta. Özellikler ekranı kalktığı için (soru 124) süzgeç `isOn`: yalnız Vakitler açılmayı bekler;
+        // önceden `features` kaydına bakılıyordu ve "Ekle"den eklenen Dünya saatleri çubukta görünmüyordu (25 Aralık 2026)
+        _ = raw
+        return [.clock] + parseBar(bar).filter(isOn) + [.tools]
     }
 
+    /// Özellikler ekranı 25 Aralık 2026'da kalktı (patronun kararı, soru 124): Vakitler dışındaki özellikler hep açık;
+    /// Vakitler ilk kurulumda ya da alt çubuktaki "Ekle" menüsünden açılır
     static func isOn(_ tab: AppTab) -> Bool {
-        tab == .clock || parse(UserDefaults.standard.string(forKey: key) ?? "").contains(tab)
+        tab != .prayer || parse(UserDefaults.standard.string(forKey: key) ?? "").contains(tab)
     }
 
     /// Açık özellikleri yazar; yeni açılan özellik çubukta yer varsa kendiliğinden girer, kapanan çıkar
@@ -50,9 +54,11 @@ enum Features {
         let d = UserDefaults.standard
         let old = parse(d.string(forKey: key) ?? "")
         d.set(raw(set), forKey: key)
-        var bar = parseBar(d.string(forKey: barKey) ?? "").filter(set.contains)
-        for t in barDefault where set.contains(t) && !old.contains(t) && !bar.contains(t) && bar.count < barMax { bar.append(t) }
-        d.set(bar.map(\.key).joined(separator: ","), forKey: barKey)
+        // Yalnız Vakitler kapanabilir (öbürleri hep açık; 28 Aralık 2026)
+        var bar = parseBar(d.string(forKey: barKey) ?? "").filter { $0 != .prayer || set.contains(.prayer) }
+        let room = barMax - barTools.count
+        for t in barDefault where set.contains(t) && !old.contains(t) && !bar.contains(t) && bar.count < room { bar.append(t) }
+        saveBar(bar)
     }
 
     static func set(_ tab: AppTab, on: Bool) {
@@ -62,14 +68,62 @@ enum Features {
     }
 
     static func saveBar(_ list: [AppTab]) {
-        UserDefaults.standard.set(list.filter(barOptions.contains).prefix(barMax).map(\.key).joined(separator: ","), forKey: barKey)
+        var l: [AppTab] = []
+        for t in list where barOptions.contains(t) && !l.contains(t) { l.append(t) }
+        UserDefaults.standard.set(l.prefix(barMax).map(\.key).joined(separator: ","), forKey: barKey)
     }
+
+    /// Sürükleyerek sıralama (28 Aralık 2026): `tab` bir yer sağa (+1) ya da sola (−1)
+    static func moveBar(_ tab: AppTab, _ delta: Int) {
+        var b = parseBar(UserDefaults.standard.string(forKey: barKey) ?? "")
+        guard let i = b.firstIndex(of: tab), b.indices.contains(i + delta) else { return }
+        b.swapAt(i, i + delta)
+        saveBar(b)
+    }
+
+    /// Alt çubuğa eklenen araçlar (24 Aralık 2026, patronun isteği: "Ekle" menüsünden Uyku ve Tebrik/Kutlama kartları); çubukta
+    /// özelliklerden sonra, "Ekle" ve Tümü'nden önce. Özelliklerle birlikte en çok `barMax`. Android ile aynı anahtar ve adlar.
+    static let toolsKey = "features.barTools"
+    /// 28 Aralık 2026 (patronun isteği): uyku ve tebrik kartları çubuktan kalktı; eski kayıt okunmaz
+    static let toolOptions: [String] = []
+    static var barTools: [String] { parseTools(UserDefaults.standard.string(forKey: toolsKey) ?? "") }
+    static func parseTools(_ raw: String) -> [String] {
+        var out: [String] = []
+        for k in raw.split(separator: ",").map(String.init) where toolOptions.contains(k) && !out.contains(k) { out.append(k) }
+        return Array(out.prefix(barMax))
+    }
+    /// Çubukta boş yer (varsa "Ekle" düğmesi görünür)
+    static func barRoom(bar: String, tools: String) -> Int { max(0, barMax - parseBar(bar).count - parseTools(tools).count) }
+    static func addBarTool(_ id: String) {
+        var t = barTools
+        guard toolOptions.contains(id), !t.contains(id), t.count + parseBar(UserDefaults.standard.string(forKey: barKey) ?? "").count < barMax else { return }
+        t.append(id)
+        UserDefaults.standard.set(t.joined(separator: ","), forKey: toolsKey)
+    }
+    static func removeBarTool(_ id: String) {
+        UserDefaults.standard.set(barTools.filter { $0 != id }.joined(separator: ","), forKey: toolsKey)
+    }
+    static func toolRoute(_ id: String) -> ToolRoute {
+        switch id {
+        case "sleep": .sleep
+        case "alarm": .alarm
+        case "countdowns": .countdowns
+        case "stopwatch": .stopwatch
+        case "chess": .chess
+        case "greetN": .greetN
+        default: .greet
+        }
+    }
+    /// Saat ekranındaki dört düğmenin açtığı araçlar (28 Aralık 2026, patronun isteği; Tümü'den çıktılar)
+    static let clockTools = ["alarm", "countdowns", "stopwatch", "sleep", "chess"]
+    static func toolTitle(_ id: String) -> String { id == "sleep" ? L("sleep.title") : id == "greetN" ? L("greet.titleN") : L("greet.title") }
+    static func toolIcon(_ id: String) -> String { id == "sleep" ? "bed" : id == "greetN" ? "party" : "love_letter" }
 
     /// "Alt çubukta" işareti; çubuk doluysa false
     @discardableResult static func toggleBar(_ tab: AppTab) -> Bool {
         var bar = parseBar(UserDefaults.standard.string(forKey: barKey) ?? "")
         if let i = bar.firstIndex(of: tab) { bar.remove(at: i); saveBar(bar); return true }
-        guard bar.count < barMax, barOptions.contains(tab), isOn(tab) else { return false }
+        guard bar.count + barTools.count < barMax, barOptions.contains(tab), isOn(tab) else { return false }
         bar.append(tab)
         saveBar(bar)
         return true
@@ -87,6 +141,8 @@ enum Features {
             // Yeni kurulum: ilk açılışta kurulum sihirbazı (Onboarding; 2. analiz #4); sorular boş başlar
             if !existing {
                 defaults.set(true, forKey: Onboarding.key); defaults.set(true, forKey: Onboarding.freshKey)
+                // Yeni kurulumda "kıldım" işaretleri kapalı başlar (26 Aralık 2026; Android'le aynı)
+                defaults.set(false, forKey: TrackX.inlineKey)
                 // Yeni kurulumda her şey yeni: "Yeni kadranlar" kartı çıkmaz (sahibin bildirimi, 16 Kasım 2026)
                 defaults.set(true, forKey: DialFace.seenKey)
             }
@@ -98,69 +154,95 @@ enum Features {
             let on = parse(defaults.string(forKey: key) ?? "")
             defaults.set(barDefault.filter(on.contains).prefix(barMax).map(\.key).joined(separator: ","), forKey: barKey)
         }
+        // Çubuk 4 yere çıkınca (25 Aralık 2026) Vakitler açıksa ve çubukta değilse bir kez eklenir
+        if !defaults.bool(forKey: "features.bar.v2") {
+            defaults.set(true, forKey: "features.bar.v2")
+            var b = parseBar(defaults.string(forKey: barKey) ?? "")
+            if isOn(.prayer), !b.contains(.prayer), b.count + barTools.count < barMax { b.append(.prayer); saveBar(b) }
+        }
+        // Mevsimler ve çubuktaki araçlar kalktı; Dünya çubukta yer varsa bir kez eklenir (28 Aralık 2026, patronun isteği)
+        var b3 = parseBar(defaults.string(forKey: barKey) ?? "").filter(isOn)
+        if !defaults.bool(forKey: "features.bar.v3") {
+            defaults.set(true, forKey: "features.bar.v3")
+            if !b3.contains(.world), b3.count < barMax { b3.append(.world) }
+        }
+        saveBar(b3)
+        defaults.removeObject(forKey: toolsKey)
         // Tanıtımın yeni sürümü (sorulu akış, 1.1) önceki kullanıcıya da bir kez açılır
         Onboarding.checkVersion()
     }
 }
 
-/// Ayarlar › Özellikler: Saat her zaman açık, diğerleri anahtarla; açık özelliklerde "Alt çubukta" işareti ve sıra (#194)
+/// Ayarlar › Alt çubuk (25 Aralık 2026, patronun isteği: "ayarlardan bu butonu değiştirebileceğim yeri kolayca bulamadım"):
+/// önizleme, çubuktakiler (sıra ve Kaldır), eklenebilecekler (alt çubuktaki "Ekle" menüsüyle aynı seçenekler)
 struct FeaturesView: View {
     @AppStorage(Features.key) private var raw = ""
     @AppStorage(Features.barKey) private var bar = ""
-    @State private var full = false
+    @AppStorage(Features.toolsKey) private var barTools = ""
 
     var body: some View {
+        let list = Features.parseBar(bar)
+        let tools = Features.parseTools(barTools)
+        let room = Features.barRoom(bar: bar, tools: barTools)
+        let tabChoices = [AppTab.weather, .calendar, .prayer, .world].filter { !list.contains($0) }
+        let toolChoices: [String] = []
         Form {
             Section {
                 BarPreview()
-                let list = Features.parseBar(bar)
-                ForEach(list, id: \.self) { tab in
-                    barRow(tab, list)
+                ForEach(list, id: \.self) { tab in barRow(tab, list) }
+                ForEach(tools, id: \.self) { id in
+                    HStack {
+                        Label { Text(Features.toolTitle(id)) } icon: { DuoChip(name: Features.toolIcon(id), color: id == "sleep" ? Theme.dusk : Theme.terra) }
+                        Spacer()
+                        removeButton { Features.removeBarTool(id) }
+                    }
                 }
             } header: {
                 Text(L("features.barTitle"))
             } footer: {
-                Text(L("features.barNote"))
+                Text(L("bar.hint"))
             }
             Section {
-                row(.clock, isOn: .constant(true))
-                    .disabled(true)
-                ForEach(Features.optional, id: \.self) { tab in
-                    VStack(alignment: .leading, spacing: 6) {
-                        row(tab, isOn: Binding(
-                            get: { Features.parse(raw).contains(tab) },
-                            set: { on in Features.set(tab, on: on) }
-                        ))
-                        if Features.barOptions.contains(tab) && Features.parse(raw).contains(tab) {
-                            let inBar = Features.parseBar(bar).contains(tab)
-                            Button {
-                                if !Features.toggleBar(tab) { full = true }
-                            } label: {
-                                Label(L("features.bar"), systemImage: inBar ? "checkmark.circle.fill" : "circle")
-                                    .font(.footnote)
-                            }
-                            .buttonStyle(.bordered)
-                            .tint(inBar ? Theme.accent : Theme.muted)
-                            .padding(.leading, 40)
-                        }
+                ForEach(tabChoices, id: \.self) { tab in
+                    addRow(title: tab == .world ? L("world.h1") : tab.title, icon: LineIconMap.tab(tab), color: LineIconMap.tabColor(tab), enabled: room > 0) {
+                        if !Features.isOn(tab) { Features.set(tab, on: true) }
+                        if !Features.parseBar(UserDefaults.standard.string(forKey: Features.barKey) ?? "").contains(tab) { Features.toggleBar(tab) }
                     }
                 }
-            } footer: {
-                VStack(alignment: .leading, spacing: 6) {
-                    if full { Text(L("features.barFull")).foregroundStyle(Theme.err) }
-                    Text(L("features.note"))
+                ForEach(toolChoices, id: \.self) { id in
+                    addRow(title: Features.toolTitle(id), icon: Features.toolIcon(id), color: id == "sleep" ? Theme.dusk : Theme.terra, enabled: room > 0) {
+                        Features.addBarTool(id)
+                    }
                 }
+            } header: {
+                Text(L("bar.addTitle"))
+            } footer: {
+                if room == 0 { Text(L("features.barFull")).foregroundStyle(Theme.err) }
             }
         }
         .themedBackground()
         .tint(Theme.accent)
-        .navigationTitle(L("features.title"))
+        .navigationTitle(L("features.barTitle"))
         .navigationBarTitleDisplayMode(.large)
-        .task(id: full) {
-            guard full else { return }
-            try? await Task.sleep(for: .seconds(3))
-            full = false
+    }
+
+    private func removeButton(_ action: @escaping () -> Void) -> some View {
+        Button(role: .destructive, action: action) { Image(systemName: "minus.circle.fill").font(.title3) }
+            .buttonStyle(.borderless)
+            .foregroundStyle(Theme.err)
+            .accessibilityLabel(L("bar.remove"))
+    }
+
+    private func addRow(title: String, icon: String, color: Color, enabled: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                Label { Text(title).foregroundStyle(Theme.text) } icon: { DuoChip(name: icon, color: color) }
+                Spacer()
+                Image(systemName: "plus.circle.fill").font(.title3).foregroundStyle(enabled ? Theme.accent : Theme.muted)
+            }
         }
+        .disabled(!enabled)
+        .accessibilityLabel(L("bar.addTitle") + ": " + title)
     }
 
     /// Çubuktaki sıra: yukarı/aşağı düğmeleri (Android ile aynı)
@@ -175,6 +257,7 @@ struct FeaturesView: View {
             Button { move(list, i, 1) } label: { Image(systemName: "chevron.down") }
                 .disabled(i == list.count - 1)
                 .accessibilityLabel(L("features.moveDown"))
+            removeButton { Features.toggleBar(tab) }
         }
         .buttonStyle(.borderless)
     }
@@ -185,19 +268,6 @@ struct FeaturesView: View {
         var m = list
         m.swapAt(i, j)
         Features.saveBar(m)
-    }
-
-    private func row(_ tab: AppTab, isOn: Binding<Bool>) -> some View {
-        Toggle(isOn: isOn) {
-            Label {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(tab.title)
-                    Text(L("features.\(tab.key).note")).font(.caption).foregroundStyle(Theme.muted)
-                }
-            } icon: {
-                DuoChip(name: LineIconMap.tab(tab), color: LineIconMap.tabColor(tab))
-            }
-        }
     }
 }
 
@@ -225,12 +295,18 @@ struct BarPreview: View {
 /// Saat ekranındaki dişliden açılan sayfa (alt bar ve Araçlar'dan bağımsız)
 enum SettingsSheet: String, Identifiable {
     case settings, features
+    // Saat ekranının "Daha fazla" düğmesi (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md)
+    case appearance, dials, homeItems, widgets
     var id: String { rawValue }
 
     @MainActor @ViewBuilder var view: some View {
         switch self {
         case .settings: SettingsView()
         case .features: FeaturesView()
+        case .appearance: AppearanceView()
+        case .dials: DialGalleryView()
+        case .homeItems: HomeItemsView()
+        case .widgets: WidgetGalleryView()
         }
     }
 }

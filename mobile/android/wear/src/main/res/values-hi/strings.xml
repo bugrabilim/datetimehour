@@ -82,6 +82,8 @@
     <string name="prayer_method_kemenagNote">केमेनाग विधि निचले इलाक़ों के लिए है: ऊँचे इलाक़ों (लगभग 600 मीटर से ऊपर) में केमेनाग सूर्योदय और मग़रिब के समय 4–5 मिनट अलग प्रकाशित करता है। एहतियात के तौर पर इमसाक फ़ज्र से 10 मिनट पहले है।</string>
     <string name="prayer_method_rowImsak">इमसाक</string>
     <string name="prayer_method_rowDuha">चाश्त (ज़ुहा)</string>
+    <string name="prayer_method_highLatLabel">उच्च अक्षांश नियम</string>
+    <string name="prayer_method_highLatNote">गर्मियों में जब रातें छोटी होती हैं, फ़ज्र बहुत जल्दी और इशा बहुत देर से आ सकती है। चुना गया नियम फ़ज्र और इशा को सूर्योदय और सूर्यास्त से रात के इस भाग के भीतर रखता है। अपनी स्थानीय मस्जिद या संस्था से पूछें कि वे कौन सा नियम अपनाते हैं।</string>
     <string name="prayer_method_names_diyanet">दियानत (तुर्किये)</string>
     <string name="prayer_method_names_mwl">मुस्लिम वर्ल्ड लीग</string>
     <string name="prayer_method_names_isna">इस्लामिक सोसाइटी ऑफ़ नॉर्थ अमेरिका (ISNA)</string>
@@ -127,7 +129,7 @@
     <string name="wear_noLocation">स्थान उपलब्ध नहीं; इस्तांबुल दिखाया जा रहा है।</string>
     <string name="wear_phonePlace">iPhone वाला स्थान</string>
     <string name="wear_today">आज</string>
-    <string name="prayer_method_app">गणना विधि</string>
+    <string name="prayer_method_app">नमाज़ समय की गणना</string>
     <string name="prayer_method_appNote">तुर्किये में आधिकारिक समय दियानत के हैं। आपकी पसंद समय, सूचनाएँ, अलार्म और मासिक तालिका बदलती है; होम स्क्रीन विजेट और स्मार्टवॉच दियानत विधि ही रखते हैं।</string>
     <string name="prayer_arc_title">सूरज और चंद्रमा</string>
     <string name="prayer_arc_day">सूर्यास्त तक %1$s</string>
@@ -181,5 +183,18 @@
     <string name="watch_countdown_name">उलटी गिनती</string>
     <string name="watch_countdown_desc">फ़ोन से आपकी सबसे नज़दीकी उलटी गिनती।</string>
     <string name="watch_countdown_none">कोई उलटी गिनती नहीं</string>
+    <string name="prayer_adjust_title">मिनट का समायोजन</string>
+    <string name="prayer_adjust_note">अगर आपकी मस्जिद की समय-सारिणी कुछ मिनट अलग है, तो यहाँ समय आगे-पीछे करें। सूचनाएँ, अलार्म, विजेट और रमज़ान की समय-सारिणी भी यही मान इस्तेमाल करते हैं।</string>
+    <string name="prayer_adjust_reset">रीसेट करें</string>
+    <string name="prayer_adjust_min">%1$s मिनट</string>
+    <string name="prayer_asrShafi">अस्र (शाफ़ई)</string>
+    <string name="prayer_asrHanafiAlt">अस्र (हनफ़ी)</string>
+    <string name="prayer_highLat_title">उच्च अक्षांश नियम</string>
+    <string name="prayer_highLat_auto">स्वचालित (ज़रूरत पड़ने पर ही रात का सातवाँ भाग)</string>
+    <string name="prayer_highLat_seventh">रात का सातवाँ भाग</string>
+    <string name="prayer_highLat_midnight">आधी रात</string>
+    <string name="prayer_highLat_angle">कोण के अनुसार भाग</string>
+    <string name="prayer_highLat_note">गर्मियों में जब रातें छोटी होती हैं, फ़ज्र बहुत जल्दी और इशा बहुत देर से आ सकती है। चुना गया नियम फ़ज्र और इशा को सूर्योदय और सूर्यास्त से रात के इस भाग के भीतर रखता है। अपनी स्थानीय मस्जिद या संस्था से पूछें कि वे कौन सा नियम अपनाते हैं।</string>
+    <string name="prayer_tawafAlt">काबा के चारों ओर तवाफ़ करते लोग</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

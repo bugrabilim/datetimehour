@@ -63,7 +63,6 @@ object NotifyPrefs {
     const val LEAD = "notify.lead"
     const val SOUND = "notify.sound"
     const val ADHAN_VOICE = "notify.adhanVoice"
-
     private val sp get() = Prefs.store
     private var loaded = false
 
@@ -93,7 +92,7 @@ object NotifyPrefs {
     }
 
     val SOUNDS = listOf("voice", "chime", "adhan", "system")
-    val ADHAN_VOICES = listOf("medina", "azeez")
+    val ADHAN_VOICES = listOf("medina", "azeez", "full")
 
     val prayers: Set<Prayer> get() { load(); return decode(prayersRaw) }
 

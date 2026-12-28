@@ -446,6 +446,7 @@ struct ChessClockView: View {
         .onChange(of: m.running) { _, r in UIApplication.shared.isIdleTimerDisabled = r }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .navigationTitle(L("chess.h1"))
+        .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.inline)
     }
 }
