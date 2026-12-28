@@ -95,6 +95,8 @@ enum AllPrefs {
         AllEntry(id: "set:clock", titleKey: "tab.clock", icon: "clock", cat: .settings, feature: nil, route: .settingsGroup("clock")),
         AllEntry(id: "set:backup", titleKey: "settings.group.backup", icon: "icloud", cat: .settings, feature: nil, route: .settingsGroup("backup")),
         AllEntry(id: "set:support", titleKey: "support.title", icon: "info.circle", cat: .settings, feature: nil, route: .settingsGroup("support")),
+        // Rozetler kendi karesiyle (28 Aralık 2026, patron: "Rozetler butonu nerede göremiyorum")
+        AllEntry(id: "set:badges", titleKey: "badges.h1", icon: "rosette", cat: .settings, feature: nil, route: .badges),
     ]
 
     /// Tebrik kartları: Vakitler gösterilmeyen dillerde kutlama kartları (nötr vesileler)

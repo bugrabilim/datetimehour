@@ -14,6 +14,11 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.layout.offset
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.input.pointer.pointerInput
+import kotlin.math.roundToInt
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -188,6 +193,7 @@ object BadgeStore {
             .setUsage(android.media.AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
             .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
         val mp = android.media.MediaPlayer.create(ctx, R.raw.badge_win, attrs, am.generateAudioSessionId()) ?: return@runCatching
+        mp.setVolume(0.5f, 0.5f)
         mp.setOnCompletionListener { it.release() }
         mp.start()
     }
@@ -231,7 +237,7 @@ object BadgeStore {
     }
 }
 
-/** Rozet kazanılınca üstte beliren kısa bildirim; dokununca Rozetler açılır */
+/** Rozet kazanılınca üstte beliren kısa bildirim; dokununca ya da yukarı kaydırınca kapanır */
 @Composable
 fun BadgeToast(modifier: Modifier = Modifier) {
     val b = BadgeStore.toast
@@ -239,14 +245,23 @@ fun BadgeToast(modifier: Modifier = Modifier) {
     LaunchedEffect(b) { if (b != null) view.announceForAccessibility(T("badges.toast", b.title)) }
     AnimatedVisibility(b != null, modifier, enter = slideInVertically() + fadeIn(), exit = slideOutVertically() + fadeOut()) {
         val shown = b ?: return@AnimatedVisibility
+        var drag by remember(shown) { mutableFloatStateOf(0f) }
         Column(
             Modifier
                 .padding(horizontal = 16.dp, vertical = 8.dp)
                 .widthIn(max = 440.dp)
                 .fillMaxWidth()
+                .offset { androidx.compose.ui.unit.IntOffset(0, drag.roundToInt()) }
                 .background(Theme.c.surface, RoundedCornerShape(14.dp))
                 .border(BorderStroke(1.dp, Theme.c.accent.copy(alpha = 0.6f)), RoundedCornerShape(14.dp))
-                .clickable { BadgeStore.dismissToast() }
+                // Yukarı kaydırınca kapanır (28 Aralık 2026, patron: "yukarı yollanmıyor")
+                .pointerInput(shown) {
+                    detectVerticalDragGestures(
+                        onDragEnd = { if (drag < -24.dp.toPx()) BadgeStore.dismissToast(); drag = 0f },
+                        onDragCancel = { drag = 0f },
+                    ) { change, dy -> change.consume(); drag = (drag + dy).coerceAtMost(0f) }
+                }
+                .clickable(role = androidx.compose.ui.semantics.Role.Button) { BadgeStore.dismissToast() }
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {

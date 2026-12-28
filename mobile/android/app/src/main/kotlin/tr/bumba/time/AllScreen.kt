@@ -181,6 +181,8 @@ object AllPrefs {
         AllEntry("set:clock", "tab.clock", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:clock"),
         AllEntry("set:backup", "settings.group.backup", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:backup"),
         AllEntry("set:support", "support.title", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:support"),
+        // Rozetler kendi karesiyle (28 Aralık 2026, patron: "Rozetler butonu nerede göremiyorum")
+        AllEntry("set:badges", "badges.h1", Icons.Filled.MilitaryTech, AllCat.SETTINGS, null, route = "badges"),
     )
 
     /**
@@ -201,7 +203,7 @@ object AllPrefs {
         "appearance" to "clock", "color" to "palette", "dials" to "dial", "widgets" to "widgets", "homeItems" to "homeitems",
         "features" to "features", "notifications" to "bell", "language" to "language", "about" to "info", "shareQr" to "qr",
         "account" to "account", "reportProblem" to "mail", "countdowns" to "hourglass",
-        "set:account" to "account", "set:general" to "gear", "set:look" to "palette", "set:clock" to "clock", "set:backup" to "backup", "set:support" to "info",
+        "set:account" to "account", "set:general" to "gear", "set:look" to "palette", "set:clock" to "clock", "set:backup" to "backup", "set:support" to "info", "set:badges" to "medal",
     )[id.removePrefix("s:")]?.takeIf { DuoIcons.has(it) || Meteocons.has(it) || LineIcons.get(it).isNotEmpty() }
 
     /** Aramada ayar sayfaları da çıkar (Ayarlar'ın alt sayfaları) */

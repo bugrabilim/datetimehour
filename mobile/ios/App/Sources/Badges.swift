@@ -165,7 +165,6 @@ final class BadgeStore {
     }
 }
 
-/// Rozet kazanılınca üstte beliren kısa bildirim; dokununca Rozetler açılır
 /// Rozet kazanınca kısa başarım sesi (`badge-win.caf`, sentez; mobile/shared/sounds/gen-badge.mjs). Sistem sesi olarak
 /// çalar: telefon sessizdeyse çalmaz, müziği kesmez, ses oturumuna dokunmaz.
 enum BadgeSound {
@@ -177,8 +176,11 @@ enum BadgeSound {
     static func play() { if let id { AudioServicesPlaySystemSound(id) } }
 }
 
+/// Rozet kazanılınca üstte beliren kısa bildirim; dokununca ya da yukarı kaydırınca kapanır
 struct BadgeToast: View {
     @State private var store = BadgeStore.shared
+    /// Yukarı kaydırırken bildirimin izlediği yol (yalnız yukarı)
+    @State private var drag: CGFloat = 0
 
     var body: some View {
         if let b = store.toast {
@@ -196,10 +198,25 @@ struct BadgeToast: View {
             .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.accent.opacity(0.6)))
             .padding(.horizontal, 16)
             .padding(.top, 6)
+            .contentShape(Rectangle())
+            .offset(y: drag)
             .transition(.move(edge: .top).combined(with: .opacity))
-            // Dokununca yalnız kapanır (sahibin isteği, 15 Kasım 2026); rozetler Tümü'nde
-            .onTapGesture { store.dismissToast() }
+            // Dokununca ya da yukarı kaydırınca kapanır (15 Kasım 2026 kararı; 28 Aralık 2026 patron: "tıklanmıyor,
+            // yukarı yollanmıyor"); hareketler alttaki sayfanın hareketlerinden önce gelir
+            .highPriorityGesture(
+                DragGesture(minimumDistance: 4)
+                    .onChanged { drag = min(0, $0.translation.height) }
+                    .onEnded { v in
+                        if v.translation.height < -24 || v.predictedEndTranslation.height < -60 {
+                            store.dismissToast()
+                        }
+                        withAnimation(.easeOut(duration: 0.2)) { drag = 0 }
+                    }
+            )
+            .highPriorityGesture(TapGesture().onEnded { store.dismissToast() })
             .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { store.dismissToast() }
         }
     }
 }
