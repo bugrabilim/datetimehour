@@ -2213,7 +2213,7 @@
     <string name="badges_items_alarm_name">Lève-tôt</string>
     <string name="badges_items_alarm_how">Réglez une alarme.</string>
     <string name="badges_items_cevirici_name">Traducteur d’heures</string>
-    <string name="badges_items_cevirici_how">Regardez une autre heure dans les horloges mondiales.</string>
+    <string name="badges_items_cevirici_how">Touchez une ville dans l\'horloge mondiale.</string>
     <string name="badges_items_tarih_hesap_name">As des dates</string>
     <string name="badges_items_tarih_hesap_how">Utilisez l’outil de calcul de dates.</string>
     <string name="badges_items_dunya_name">Citoyen du monde</string>

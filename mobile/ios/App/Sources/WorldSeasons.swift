@@ -37,7 +37,7 @@ struct City: Decodable, Identifiable, Hashable {
         .flatMap { try? JSONDecoder().decode([City].self, from: $0) } ?? []
 
     /// Sitedeki varsayılan liste (Ankara ve İzmir İstanbul'la aynı dilimde olduğu için yok)
-    static let defaultKeys = "istanbul,london,berlin,cairo,moscow,dubai,mumbai,beijing,tokyo,sydney,new-york,los-angeles"
+    static let defaultKeys = "london,istanbul,riyadh,dubai,singapore,beijing,tokyo,los-angeles,new-york"
 }
 
 struct WorldClockView: View {
@@ -49,11 +49,6 @@ struct WorldClockView: View {
 
     @AppStorage("world") private var keysRaw = City.defaultKeys
     @State private var adding = false
-    @State private var shift = false
-    @State private var when = Date()
-    @State private var editMode = EditMode.inactive
-    /// iPad ve geniş pencerede şehirler iki sütunda (2. analiz #145; düzenlerken tek sütun)
-    @Environment(\.horizontalSizeClass) private var hsc
     /// Şehre dokununca ayrıntı (2. analiz #129); arama metni (#128)
     @State private var detail: WorldEntry?
     @State private var query = ""
@@ -65,47 +60,31 @@ struct WorldClockView: View {
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
-            let at = shift ? when : context.date
+            let at = context.date
             List {
-                // Ekran düzeni (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md): başlık yok; konum sağ üstte, dönen dünya
-                // en üstte; şehir ekle, düzenle ve başka zamana bak en alttaki iki düğmede; bayrak yok
+                // 28 Aralık 2026, patronun isteği: başlık, konum seçimi, "Daha fazla", "Düzenle", "Şehir ekle" ve "başka bir
+                // zamana bak" yok; dönen dünyanın altında sağda +; sola kaydırınca silinir, basılı tutup sürükleyince yer değişir
                 Section {
-                    HStack { Spacer(); PlacePicker(font: .body).frame(minHeight: 44) }
-                        .padding(.leading, 40).padding(.trailing, 6)
-                        .listRowBackground(Color.clear).listRowSeparator(.hidden)
                     GlobeView()
                         .frame(height: 280)
                         .clipShape(RoundedRectangle(cornerRadius: 22))
-                        .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 8, trailing: 16))
+                        .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 0, trailing: 16))
                         .listRowBackground(Color.clear).listRowSeparator(.hidden)
-                    if shift {
-                        HStack {
-                            DatePicker(L("converter.whenLabel"), selection: $when)
-                                .onChange(of: when) { BadgeStore.shared.hit(.cevirici) }
-                            Button(L("world.done")) { shift = false }.buttonStyle(.borderless)
+                    HStack {
+                        Spacer()
+                        Button { adding = true } label: {
+                            Image(systemName: "plus").font(.system(size: 24, weight: .semibold))
+                                .frame(width: 48, height: 48)
                         }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel(L("world.addCity"))
                     }
+                    .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 6))
+                    .listRowBackground(Color.clear).listRowSeparator(.hidden)
                 }
                 Section {
-                    if hsc == .regular && !editMode.isEditing {
-                        ForEach(Array(stride(from: 0, to: cities.count, by: 2)), id: \.self) { i in
-                            HStack(alignment: .center, spacing: 16) {
-                                Button { detail = cities[i] } label: { row(cities[i], at: at) }
-                                    .buttonStyle(.plain)
-                                    .frame(maxWidth: .infinity)
-                                Divider()
-                                if i + 1 < cities.count {
-                                    Button { detail = cities[i + 1] } label: { row(cities[i + 1], at: at) }
-                                        .buttonStyle(.plain)
-                                        .frame(maxWidth: .infinity)
-                                } else {
-                                    Color.clear.frame(maxWidth: .infinity)
-                                }
-                            }
-                        }
-                    } else {
                     ForEach(cities) { city in
-                        Button { detail = city } label: { row(city, at: at) }
+                        Button { detail = city; BadgeStore.shared.hit(.cevirici) } label: { row(city, at: at) }
                             .buttonStyle(.plain)
                     }
                     .onDelete { offsets in
@@ -118,23 +97,8 @@ struct WorldClockView: View {
                         list.move(fromOffsets: from, toOffset: to)
                         keysRaw = list.joined(separator: ",")
                     }
-                    }
                 }
                 Section {
-                    HStack(spacing: 10) {
-                        if editMode.isEditing {
-                            PageButton(title: L("world.done"), icon: "checkmark") { withAnimation { editMode = .inactive } }
-                        } else {
-                            PageButton(title: L("world.addCity"), icon: "plus") { adding = true }
-                        }
-                        MoreButton(items: [
-                            (L("home.edit"), { withAnimation { editMode = .active } }),
-                            (L("world.changeTime"), { when = Date(); shift = true }),
-                            (L("world.reset"), { keysRaw = City.defaultKeys }),
-                        ])
-                    }
-                    .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
-                    .listRowBackground(Color.clear).listRowSeparator(.hidden)
                     // WeatherKit gösterimi: Apple Hava Durumu işareti ve yasal bağlantı (App Review 5.2.5)
                     if weather.hasAny {
                         AppleWeatherMark(compact: true)
@@ -143,7 +107,6 @@ struct WorldClockView: View {
                 }
             }
             .themedBackground()
-            .environment(\.editMode, $editMode)
         }
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $detail) { WorldDetailView(entry: $0) }

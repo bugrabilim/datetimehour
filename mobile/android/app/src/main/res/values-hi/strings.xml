@@ -2213,7 +2213,7 @@
     <string name="badges_items_alarm_name">जल्दी उठने वाला</string>
     <string name="badges_items_alarm_how">अलार्म लगाएँ।</string>
     <string name="badges_items_cevirici_name">समय अनुवादक</string>
-    <string name="badges_items_cevirici_how">विश्व घड़ी में कोई दूसरा समय देखें।</string>
+    <string name="badges_items_cevirici_how">विश्व घड़ी में किसी शहर पर टैप करें।</string>
     <string name="badges_items_tarih_hesap_name">तारीखों का जादूगर</string>
     <string name="badges_items_tarih_hesap_how">तारीख कैलकुलेटर में कोई गणना करें।</string>
     <string name="badges_items_dunya_name">विश्व नागरिक</string>

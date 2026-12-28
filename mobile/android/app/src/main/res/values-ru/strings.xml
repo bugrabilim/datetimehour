@@ -2213,7 +2213,7 @@
     <string name="badges_items_alarm_name">Ранняя пташка</string>
     <string name="badges_items_alarm_how">Поставьте будильник.</string>
     <string name="badges_items_cevirici_name">Переводчик времени</string>
-    <string name="badges_items_cevirici_how">Посмотрите другое время в мировых часах.</string>
+    <string name="badges_items_cevirici_how">Нажмите на город в мировых часах.</string>
     <string name="badges_items_tarih_hesap_name">Мастер дат</string>
     <string name="badges_items_tarih_hesap_how">Сделайте расчёт в калькуляторе дат.</string>
     <string name="badges_items_dunya_name">Гражданин мира</string>

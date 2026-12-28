@@ -2213,7 +2213,7 @@
     <string name="badges_items_alarm_name">ভোরের পাখি</string>
     <string name="badges_items_alarm_how">একটি অ্যালার্ম দিন।</string>
     <string name="badges_items_cevirici_name">সময়ের অনুবাদক</string>
-    <string name="badges_items_cevirici_how">বিশ্ব ঘড়িতে অন্য একটি সময় দেখুন।</string>
+    <string name="badges_items_cevirici_how">বিশ্ব ঘড়িতে একটি শহরে ট্যাপ করুন।</string>
     <string name="badges_items_tarih_hesap_name">তারিখের জাদুকর</string>
     <string name="badges_items_tarih_hesap_how">তারিখ ক্যালকুলেটরে একটি হিসাব করুন।</string>
     <string name="badges_items_dunya_name">বিশ্ব নাগরিক</string>

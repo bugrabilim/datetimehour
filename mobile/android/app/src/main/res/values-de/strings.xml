@@ -2213,7 +2213,7 @@
     <string name="badges_items_alarm_name">Frühaufsteher</string>
     <string name="badges_items_alarm_how">Stellen Sie einen Wecker.</string>
     <string name="badges_items_cevirici_name">Zeitübersetzer</string>
-    <string name="badges_items_cevirici_how">Sehen Sie sich in der Weltuhr eine andere Uhrzeit an.</string>
+    <string name="badges_items_cevirici_how">Tippen Sie in der Weltuhr auf eine Stadt.</string>
     <string name="badges_items_tarih_hesap_name">Datumsprofi</string>
     <string name="badges_items_tarih_hesap_how">Führen Sie eine Berechnung im Datumsrechner durch.</string>
     <string name="badges_items_dunya_name">Weltbürger</string>

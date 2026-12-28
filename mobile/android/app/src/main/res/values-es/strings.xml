@@ -2213,7 +2213,7 @@
     <string name="badges_items_alarm_name">Madrugador</string>
     <string name="badges_items_alarm_how">Ponga una alarma.</string>
     <string name="badges_items_cevirici_name">Traductor de horas</string>
-    <string name="badges_items_cevirici_how">Consulte otra hora en el reloj mundial.</string>
+    <string name="badges_items_cevirici_how">Toque una ciudad en el reloj mundial.</string>
     <string name="badges_items_tarih_hesap_name">Mago de las fechas</string>
     <string name="badges_items_tarih_hesap_how">Haga un cálculo en la calculadora de fechas.</string>
     <string name="badges_items_dunya_name">Ciudadano del mundo</string>

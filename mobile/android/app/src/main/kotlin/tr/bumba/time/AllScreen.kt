@@ -336,7 +336,10 @@ fun AllScreen(onRoute: (String?) -> Unit) {
                 return@Column
             }
             for (cat in AllCat.entries) {
+                // İbadet kareleri Vakitler › Daha fazla'da (28 Aralık 2026, patronun isteği); Vakitler alt çubukta değilse
+                // yalnız Vakitler karesi kalır. Aramada hepsi çıkar.
                 val list = AllPrefs.entries.filter { it.cat == cat && AllPrefs.visible(it) }
+                    .filter { cat != AllCat.FAITH || (it.id == "prayer" && Tab.PRAYER !in Features.barTabs()) }
                 if (list.isEmpty()) continue
                 Spacer(Modifier.height(10.dp))
                 if (SectionTitle(L(cat.key), cat.name)) {

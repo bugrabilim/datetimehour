@@ -236,7 +236,7 @@ private fun WeatherCardContent(id: String, d: WeatherData, place: AppPlace, open
 /** Kartları basılı tutup sürükleyerek sıralayan sütun. Sürüklenen kartın görünür ortası başka bir kartın üstüne gelince
  *  sıra değişir; kart parmağın altında kalsın diye kaydırma, kartın yeni yerine göre hesaplanır. */
 @Composable
-fun ReorderColumn(items: List<String>, onOrder: (List<String>) -> Unit, content: @Composable (String) -> Unit) {
+fun ReorderColumn(items: List<String>, onOrder: (List<String>) -> Unit, spacing: androidx.compose.ui.unit.Dp = 16.dp, content: @Composable (String) -> Unit) {
     var list by remember(items) { mutableStateOf(items) }
     val tops = remember { androidx.compose.runtime.mutableStateMapOf<String, Float>() }
     val heights = remember { androidx.compose.runtime.mutableStateMapOf<String, Int>() }
@@ -244,7 +244,7 @@ fun ReorderColumn(items: List<String>, onOrder: (List<String>) -> Unit, content:
     var startTop by remember { mutableStateOf(0f) }
     var moved by remember { mutableStateOf(0f) }
     val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing)) {
         list.forEach { id ->
             androidx.compose.runtime.key(id) {
                 val isDragged = dragging == id

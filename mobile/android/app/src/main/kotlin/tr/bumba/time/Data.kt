@@ -75,7 +75,7 @@ data class City(
     companion object {
         val all: List<City> get() = AppData.cities
         /** Sitedeki varsayılan liste (Ankara ve İzmir İstanbul'la aynı dilimde olduğu için yok) */
-        const val DEFAULT_KEYS = "istanbul,london,berlin,cairo,moscow,dubai,mumbai,beijing,tokyo,sydney,new-york,los-angeles"
+        const val DEFAULT_KEYS = "london,istanbul,riyadh,dubai,singapore,beijing,tokyo,los-angeles,new-york"
     }
 }
 

@@ -563,6 +563,10 @@ private struct PrayerMoreView: View {
             link("book", L("quran.title")) { QuranView() }
             link("beads", L("zikir.title")) { ZikirView() }
             link("checklist", L("track.title")) { TrackerView() }
+            link("hands", L("readings.title")) { ReadingsView(start: "duas") }
+            link("guide", L("guide.title")) { PrayerGuideView() }
+            link("kaaba", L("kaaba.h1")) { KaabaView() }
+            link("coin", L("zakat.title")) { ZakatView() }
             link("star_crescent", L("worship.others")) { WorshipLinks().navigationTitle(L("worship.title")) }
             link("sun", L("settings.details")) { PrayerDetailsView() }
             Button { sharing = true } label: { label("share", L("share.prayer")) }.buttonStyle(.plain)

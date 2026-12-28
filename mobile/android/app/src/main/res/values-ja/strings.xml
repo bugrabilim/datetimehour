@@ -2213,7 +2213,7 @@
     <string name="badges_items_alarm_name">早起き</string>
     <string name="badges_items_alarm_how">アラームを設定する。</string>
     <string name="badges_items_cevirici_name">時間の通訳</string>
-    <string name="badges_items_cevirici_how">世界時計で別の時刻を見る。</string>
+    <string name="badges_items_cevirici_how">世界時計で都市をタップします。</string>
     <string name="badges_items_tarih_hesap_name">日付の魔法使い</string>
     <string name="badges_items_tarih_hesap_how">日付計算ツールで計算する。</string>
     <string name="badges_items_dunya_name">世界市民</string>

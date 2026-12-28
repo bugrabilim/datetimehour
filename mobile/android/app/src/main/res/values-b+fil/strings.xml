@@ -2213,7 +2213,7 @@
     <string name="badges_items_alarm_name">Maagang gising</string>
     <string name="badges_items_alarm_how">Magtakda ng alarma.</string>
     <string name="badges_items_cevirici_name">Tagasalin ng oras</string>
-    <string name="badges_items_cevirici_how">Tumingin sa ibang oras sa world clock.</string>
+    <string name="badges_items_cevirici_how">I-tap ang isang lungsod sa world clock.</string>
     <string name="badges_items_tarih_hesap_name">Wizard ng petsa</string>
     <string name="badges_items_tarih_hesap_how">Magkuwenta sa date calculator.</string>
     <string name="badges_items_dunya_name">Mamamayan ng mundo</string>

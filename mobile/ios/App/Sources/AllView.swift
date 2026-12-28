@@ -210,7 +210,10 @@ struct AllView: View {
     @ViewBuilder private var home: some View {
         // Sık kullanılanlar ve "Diğer" bölümü kalktı (25 Aralık 2026 sadeleştirmesi); kategoriler açılır kapanır
         ForEach(AllCat.allCases, id: \.self) { cat in
+            // İbadet kareleri Vakitler › Daha fazla'da (28 Aralık 2026, patronun isteği); Vakitler alt çubukta değilse yalnız
+            // Vakitler karesi kalır. Aramada hepsi çıkar.
             let list = AllPrefs.entries.filter { $0.cat == cat && AllPrefs.visible($0) }
+                .filter { cat != .faith || ($0.id == "prayer" && !Features.barTabs(raw: "", bar: UserDefaults.standard.string(forKey: Features.barKey) ?? "").contains(.prayer)) }
             if !list.isEmpty {
                 sectionTitle(cat.title, key: "\(cat)").padding(.top, 8)
                 if isOpen("\(cat)") { grid(list, fav: false) }

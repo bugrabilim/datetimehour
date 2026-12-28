@@ -2213,7 +2213,7 @@
     <string name="badges_items_alarm_name">Ерте тұратын</string>
     <string name="badges_items_alarm_how">Оятқыш орнатыңыз.</string>
     <string name="badges_items_cevirici_name">Уақыт аудармашысы</string>
-    <string name="badges_items_cevirici_how">Әлем уақытында басқа уақытқа қараңыз.</string>
+    <string name="badges_items_cevirici_how">Әлем сағатында бір қалаға түртіңіз.</string>
     <string name="badges_items_tarih_hesap_name">Күн сиқыршысы</string>
     <string name="badges_items_tarih_hesap_how">Күн калькуляторында есептеу жасаңыз.</string>
     <string name="badges_items_dunya_name">Әлем азаматы</string>

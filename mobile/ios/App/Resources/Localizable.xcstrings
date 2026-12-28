@@ -303051,133 +303051,133 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dünya saatlerinde başka bir zamana bakın."
+            "value": "Dünya saatlerinde bir şehre dokunun."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Look at another time in the world clock."
+            "value": "Tap a city in the world clock."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sehen Sie sich in der Weltuhr eine andere Uhrzeit an."
+            "value": "Tippen Sie in der Weltuhr auf eine Stadt."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dünya saatlarında başqa bir vaxta baxın."
+            "value": "Dünya saatlarında bir şəhərə toxunun."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اعرض وقتًا آخر في الساعة العالمية."
+            "value": "اضغط على مدينة في الساعة العالمية."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lihat waktu lain di jam dunia."
+            "value": "Ketuk sebuah kota di jam dunia."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "عالمی گھڑی میں کوئی اور وقت دیکھیں۔"
+            "value": "عالمی گھڑی میں کسی شہر پر ٹیپ کریں۔"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "در ساعت جهانی زمان دیگری را ببینید."
+            "value": "در ساعت جهانی روی یک شهر بزنید."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regardez une autre heure dans les horloges mondiales."
+            "value": "Touchez une ville dans l'horloge mondiale."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Посмотрите другое время в мировых часах."
+            "value": "Нажмите на город в мировых часах."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "世界時計で別の時刻を見る。"
+            "value": "世界時計で都市をタップします。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "세계 시계에서 다른 시간을 보세요."
+            "value": "세계 시계에서 도시를 탭하세요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在世界时钟中查看另一个时间。"
+            "value": "在世界时钟中轻点一个城市。"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tumingin sa ibang oras sa world clock."
+            "value": "I-tap ang isang lungsod sa world clock."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ดูเวลาอื่นในนาฬิกาโลก"
+            "value": "แตะเมืองในนาฬิกาโลก"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consulte otra hora en el reloj mundial."
+            "value": "Toque una ciudad en el reloj mundial."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Veja outro horário no relógio mundial."
+            "value": "Toque em uma cidade no relógio mundial."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "विश्व घड़ी में कोई दूसरा समय देखें।"
+            "value": "विश्व घड़ी में किसी शहर पर टैप करें।"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "বিশ্ব ঘড়িতে অন্য একটি সময় দেখুন।"
+            "value": "বিশ্ব ঘড়িতে একটি শহরে ট্যাপ করুন।"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lihat waktu lain dalam jam dunia."
+            "value": "Ketik sebuah bandar dalam jam dunia."
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dunyo vaqtida boshqa vaqtga qarang."
+            "value": "Dunyo soatida biror shaharga bosing."
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Әлем уақытында басқа уақытқа қараңыз."
+            "value": "Әлем сағатында бір қалаға түртіңіз."
           }
         }
       }

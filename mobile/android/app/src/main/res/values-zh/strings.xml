@@ -2213,7 +2213,7 @@
     <string name="badges_items_alarm_name">早起的鸟</string>
     <string name="badges_items_alarm_how">设一个闹钟。</string>
     <string name="badges_items_cevirici_name">时间翻译官</string>
-    <string name="badges_items_cevirici_how">在世界时钟中查看另一个时间。</string>
+    <string name="badges_items_cevirici_how">在世界时钟中轻点一个城市。</string>
     <string name="badges_items_tarih_hesap_name">日期魔法师</string>
     <string name="badges_items_tarih_hesap_how">在日期计算器中算一次。</string>
     <string name="badges_items_dunya_name">世界公民</string>

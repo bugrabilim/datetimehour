@@ -196,6 +196,10 @@ internal fun PrayerMore(place: AppPlace, ramadan: ClosedRange<java.time.LocalDat
                 ToolRow("book", L("quran.title")) { open("quran") }
                 ToolRow("beads", L("zikir.title")) { open("zikir") }
                 ToolRow("checklist", L("track.title")) { open("track") }
+                ToolRow("hands", L("readings.title")) { open("duas") }
+                ToolRow("guide", L("guide.title")) { open("guide") }
+                ToolRow("kaaba", L("kaaba.h1")) { open("kaaba") }
+                ToolRow("coin", L("zakat.title")) { open("zakat") }
                 ToolRow("star_crescent", L("worship.others")) { open("worship") }
                 ToolRow("sun", L("settings.details")) { open("details") }
                 ToolRow("share", L("share.prayer")) {

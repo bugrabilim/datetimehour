@@ -2213,7 +2213,7 @@
     <string name="badges_items_alarm_name">아침형 인간</string>
     <string name="badges_items_alarm_how">알람을 맞추세요.</string>
     <string name="badges_items_cevirici_name">시간 통역사</string>
-    <string name="badges_items_cevirici_how">세계 시계에서 다른 시간을 보세요.</string>
+    <string name="badges_items_cevirici_how">세계 시계에서 도시를 탭하세요.</string>
     <string name="badges_items_tarih_hesap_name">날짜 마법사</string>
     <string name="badges_items_tarih_hesap_how">날짜 계산기로 계산해 보세요.</string>
     <string name="badges_items_dunya_name">세계 시민</string>
