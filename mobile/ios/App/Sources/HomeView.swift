@@ -462,6 +462,7 @@ extension EnvironmentValues {
 }
 
 /// Saat ekranının "Daha fazla" penceresindeki kareler (28 Aralık 2026)
+@MainActor
 enum ClockMore {
     static var tiles: [MoreTile] {
         // Araçlar da burada (28 Aralık 2026, patron: "daha fazlaya basınca tüm kutular gözüksün")

@@ -166,7 +166,7 @@ struct MoreItem: Identifiable {
     let title: String
     let icon: String
     var destructive = false
-    let action: () -> Void
+    let action: @MainActor () -> Void
 }
 
 /// "…" menüsü: paylaş, dışa aktar, sıfırla, ayarlar gibi ikincil işler
@@ -269,7 +269,7 @@ struct HowItWorksSheet: View {
 struct MoreLinkRow: View {
     let icon: String
     let title: String
-    let action: () -> Void
+    let action: @MainActor () -> Void
 
     var body: some View {
         Button(action: action) {
@@ -293,7 +293,7 @@ struct MoreLinkRow: View {
 struct PageButton: View {
     let title: String
     var icon: String? = nil
-    let action: () -> Void
+    let action: @MainActor () -> Void
 
     var body: some View {
         Button(action: action) { PageButtonLabel(title: title, icon: icon) }
@@ -324,7 +324,7 @@ struct PageButtonLabel: View {
 struct MoreTile {
     let icon: String
     let title: String
-    let action: () -> Void
+    let action: @MainActor () -> Void
 }
 
 /// "Daha fazla" düğmesi; dokununca kare düğmeli alt pencere açılır (28 Aralık 2026, patronun isteği: saat ekranı)
