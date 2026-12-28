@@ -259,7 +259,8 @@ enum LineIconMap {
             "sky": "telescope", "sunpath": "sunset", "photo": "aperture", "panchang": "sunrise", "greetN": "party", "zodiac": "milkyway", "prayer": "mosque", "qibla": "compass",
             "quran": "book", "zikir": "beads", "circles": "people", "groups": "people", "track": "checklist", "duas": "hands", "esma": "sparkles", "kaaba": "kaaba",
             "hadith": "scroll", "guide": "guide", "reldays": "star_crescent", "greet": "love_letter", "zakat": "coin",
-            "settings": "gear", "badges": "medal",
+            "settings": "gear", "badges": "medal", "countdowns": "hourglass",
+            "set:account": "account", "set:general": "gear", "set:look": "palette", "set:clock": "clock", "set:backup": "backup", "set:support": "info",
             // Ayar arama girdileri (`s:` öneki atılır)
             "appearance": "clock", "color": "palette", "dials": "dial", "widgets": "widgets", "homeItems": "homeitems",
             "features": "features", "notifications": "bell", "language": "language", "about": "info", "shareQr": "qr",

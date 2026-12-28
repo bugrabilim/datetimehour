@@ -17,6 +17,10 @@ struct ToolsTab: View {
                         .navigationBarBackButtonHidden(router.barTool.map(Features.toolRoute) == route && router.toolsPath.first == route)
                 }
         }
+        // Saat ekranındaki düğmeden açılan araçtan geri gelince Saat sekmesine dönülür (28 Aralık 2026)
+        .onChange(of: router.toolsPath) { _, path in
+            if path.isEmpty && router.clockTool { router.clockTool = false; router.tab = .clock }
+        }
     }
 }
 

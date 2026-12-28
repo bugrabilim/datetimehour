@@ -4,6 +4,8 @@ import AppIntents
 // MARK: Ayarlar
 
 struct SettingsView: View {
+    /// Tümü'deki Ayarlar grubunun düğmesinden açılınca yalnız o grup (28 Aralık 2026): general, look, clock, backup, support
+    var group: String? = nil
     @AppStorage("h12") private var h12 = false
     @AppStorage("keepAwake") private var keepAwake = true
     @AppStorage("appearance") private var appearance = "system"
@@ -16,6 +18,12 @@ struct SettingsView: View {
 
     /// Ayarlarda arama (2. analiz #198): satır başlıklarında geçen sözcükler
     @State private var query = ""
+
+    private func inGroup(_ g: String) -> Bool { group == nil || group == g }
+
+    /// Grupların adları (Tümü'deki düğmeler ve sayfa başlıkları; Android SETTINGS_GROUP_TITLES ile aynı)
+    static let groupTitles = ["general": "settings.color.general", "look": "settings.group.look", "clock": "tab.clock",
+                              "backup": "settings.group.backup", "support": "support.title"]
 
     private func shows(_ keys: String...) -> Bool {
         let q = query.trimmingCharacters(in: .whitespaces)
@@ -34,10 +42,10 @@ struct SettingsView: View {
                        "support.version", "badges.h1", "settings.about", "onboard.replay"]
         Form {
             // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı; satırda e-posta ya da "Giriş yapılmadı"
-            if shows("account.title", "account.signIn", "account.signUp", "account.delete", "account.download") {
+            if group == nil, shows("account.title", "account.signIn", "account.signUp", "account.delete", "account.download") {
                 Section { AccountRow() }
             }
-            if general.contains(where: { shows($0) }) {
+            if inGroup("general"), general.contains(where: { shows($0) }) {
                 Section(L("settings.color.general")) {
                     if shows("settings.location") {
                         LabeledContent { PlacePicker(font: .body) } label: { BoxLabel(L("settings.location"), duo: "pin", tint: Theme.sage) }
@@ -78,7 +86,7 @@ struct SettingsView: View {
                     }
                 }
             }
-            if look.contains(where: { shows($0) }) {
+            if inGroup("look"), look.contains(where: { shows($0) }) {
                 Section(L("settings.group.look")) {
                     if shows("settings.color") {
                         NavigationLink { AccentPickerView() } label: {
@@ -100,7 +108,7 @@ struct SettingsView: View {
                     if shows("fontScale.title") { FontScaleRow() }
                 }
             }
-            if clock.contains(where: { shows($0) }) {
+            if inGroup("clock"), clock.contains(where: { shows($0) }) {
                 Section(L("tab.clock")) {
                     if shows("look.title", "dial.title", "night.title") {
                         NavigationLink { AppearanceView() } label: { BoxLabel(L("look.title"), duo: "clock", tint: Theme.terra) }
@@ -111,7 +119,7 @@ struct SettingsView: View {
                     }
                 }
             }
-            if backup.contains(where: { shows($0) }) {
+            if inGroup("backup"), backup.contains(where: { shows($0) }) {
                 Section(L("settings.group.backup")) {
                     // Sunucusuz eşitleme (CloudSync.swift): aynı Apple hesabındaki cihazlar arasında, iCloud anahtar-değer deposu
                     if shows("sync.title") {
@@ -133,7 +141,7 @@ struct SettingsView: View {
                 }
             }
             // Puanla, paylaş, QR kod, geri bildirim, Bumba'nın diğer ürünleri, sürüm (2. analiz #6, #81)
-            if support.contains(where: { shows($0) }) {
+            if inGroup("support"), support.contains(where: { shows($0) }) {
                 SupportSection()
                 // Hakkında Ayarlar'dadır (Seçenek B); rozetler Tümü'nde, Tümü yokken (hiçbir özellik açık değil) burada
                 Section {
@@ -145,15 +153,28 @@ struct SettingsView: View {
                         .foregroundStyle(Theme.text)
                 }
             }
-            if ![general, look, clock, backup, support].joined().contains(where: { shows($0) }) {
+            if group == nil, ![general, look, clock, backup, support].joined().contains(where: { shows($0) }) {
                 ContentUnavailableView.search(text: query)
             }
         }
-        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: L("settings.search"))
+        .modifier(SettingsSearch(on: group == nil, query: $query))
         .themedBackground()
         .tint(Theme.accent)
-        .navigationTitle(L("settings.title"))
+        .navigationTitle(group.map { L(SettingsView.groupTitles[$0] ?? "settings.title") } ?? L("settings.title"))
         .navigationBarTitleDisplayMode(.large)
+    }
+}
+
+/// Arama yalnız bütün ayarlar sayfasında (grup sayfasında yok)
+private struct SettingsSearch: ViewModifier {
+    let on: Bool
+    @Binding var query: String
+    func body(content: Content) -> some View {
+        if on {
+            content.searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: L("settings.search"))
+        } else {
+            content
+        }
     }
 }
 

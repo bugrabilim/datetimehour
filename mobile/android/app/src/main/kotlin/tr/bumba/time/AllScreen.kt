@@ -113,12 +113,12 @@ import androidx.compose.ui.unit.sp
  * Yalnız açık özelliklerin girişleri görünür. Kayıt: `all.favs`, `all.recent` (virgülle kimlik).
  */
 enum class AllCat(val key: String) {
-    TIME("all.cat.time"), PLAN("all.cat.plan"), SKY("all.cat.sky"), FAITH("worship.title"), MORE("tab.more");
+    TIME("all.cat.time"), PLAN("all.cat.plan"), SKY("all.cat.sky"), FAITH("worship.title"), MORE("tab.more"), SETTINGS("settings.title");
 
     /** Kategori rengi (doğal tasarım madde 4): zaman kiremit, plan adaçayı, gök mavi, ibadet altın, diğer akşam moru */
     @Composable
     fun color(): Color = when (this) {
-        TIME -> Theme.c.terra; PLAN -> Theme.c.sage; SKY -> Theme.c.sky; FAITH -> Theme.c.gold; MORE -> Theme.c.dusk
+        TIME -> Theme.c.terra; PLAN -> Theme.c.sage; SKY -> Theme.c.sky; FAITH -> Theme.c.gold; MORE -> Theme.c.dusk; SETTINGS -> Theme.c.sage
     }
 }
 
@@ -129,6 +129,8 @@ enum class AllCat(val key: String) {
 data class AllEntry(
     val id: String, val titleKey: String, val icon: ImageVector, val cat: AllCat,
     val feature: Tab?, val tab: Tab? = null, val route: String? = null, val words: String = "",
+    /** false: Tümü'nün ızgarasında yok, yalnız aramada (28 Aralık 2026, patronun isteği) */
+    val grid: Boolean = true,
 ) {
     val title: String get() = L(titleKey)
 }
@@ -144,22 +146,21 @@ object AllPrefs {
      * geri sayımlar Zamanlayıcı'da. Ayarlar sağ üstteki dişliden, Rozetler Ayarlar'da.
      */
     val entries: List<AllEntry> = listOf(
-        AllEntry("alarm", "tools.hub.cards.alarm.name", Icons.Filled.Alarm, AllCat.TIME, Tab.TOOLS, route = "alarm"),
-        AllEntry("timer", "tools.timer", Icons.Filled.HourglassBottom, AllCat.TIME, Tab.TOOLS, route = "timer", words = "countdowns.heading hiit.tab"),
-        AllEntry("stopwatch", "tools.hub.cards.stopwatch.name", Icons.Filled.Timer, AllCat.TIME, Tab.TOOLS, route = "stopwatch"),
-        AllEntry("sleep", "sleep.title", Icons.Filled.Bedtime, AllCat.TIME, Tab.TOOLS, route = "sleep"),
+        // 28 Aralık 2026 (patronun isteği): alarm, geri sayım, kronometre ve uyku saat ekranında; zamanlayıcı, toplantı
+        // planlayıcı ve Mevsimler kalktı; Hava, Dünya, Takvim alt çubukta, tebrik kartları Vakitler › Daha fazla'da
+        AllEntry("alarm", "tools.hub.cards.alarm.name", Icons.Filled.Alarm, AllCat.TIME, Tab.TOOLS, route = "alarm", grid = false),
+        AllEntry("countdowns", "tools.hub.cards.countdown.name", Icons.Filled.HourglassBottom, AllCat.TIME, Tab.TOOLS, route = "countdowns", words = "countdowns.heading", grid = false),
+        AllEntry("stopwatch", "tools.hub.cards.stopwatch.name", Icons.Filled.Timer, AllCat.TIME, Tab.TOOLS, route = "stopwatch", grid = false),
+        AllEntry("sleep", "sleep.title", Icons.Filled.Bedtime, AllCat.TIME, Tab.TOOLS, route = "sleep", grid = false),
         AllEntry("chess", "chess.h1", Icons.Filled.Games, AllCat.TIME, Tab.TOOLS, route = "chess"),
         AllEntry("calendar", "tab.calendar", Icons.Filled.CalendarMonth, AllCat.PLAN, Tab.CALENDAR, tab = Tab.CALENDAR,
-            words = "leaf.title relday.title"),
-        AllEntry("planner", "planner.h1", Icons.Filled.Groups, AllCat.PLAN, Tab.TOOLS, route = "planner"),
+            words = "leaf.title relday.title", grid = false),
         AllEntry("groups", "group.title", Icons.Filled.Groups, AllCat.PLAN, Tab.TOOLS, route = "groups",
             words = "circle.title circle.kindZikir circle.kindHatim group.k.geri-sayim group.k.dunya group.k.oylama group.k.alarm group.k.gozlem"),
         AllEntry("greet", "greet.title", Icons.Filled.Celebration, AllCat.PLAN, Tab.TOOLS, route = "greet",
-            words = "greet.titleN greet.birthday greet.newyear greet.anniversary greet.graduation greet.newjob"),
-        AllEntry("weather", "tab.weather", Icons.Filled.WbSunny, AllCat.SKY, Tab.WEATHER, tab = Tab.WEATHER),
-        AllEntry("world", "tab.world", Icons.Filled.Public, AllCat.SKY, Tab.WORLD, tab = Tab.WORLD),
-        AllEntry("seasons", "tab.seasons", Icons.Filled.Eco, AllCat.SKY, Tab.SEASONS, tab = Tab.SEASONS,
-            words = "moon.calendarLink sky.h1 sunpath.title photoApp.title nature.goldenAm"),
+            words = "greet.titleN greet.birthday greet.newyear greet.anniversary greet.graduation greet.newjob", grid = false),
+        AllEntry("weather", "tab.weather", Icons.Filled.WbSunny, AllCat.SKY, Tab.WEATHER, tab = Tab.WEATHER, grid = false),
+        AllEntry("world", "tab.world", Icons.Filled.Public, AllCat.SKY, Tab.WORLD, tab = Tab.WORLD, grid = false),
         // Ramazan sözcükleri (26 Aralık 2026): imsakiye, iftar, sahur, hatim, son on gece Vakitler'deki Ramazan kartında
         AllEntry("prayer", "tab.prayer", Icons.Filled.DarkMode, AllCat.FAITH, Tab.PRAYER, tab = Tab.PRAYER,
             words = "ramadan.imsakiye live.iftar live.sahur ramadan.sahurAlarm ramadan.lastTen ramadan.hatim ramadan.tarawih prayer.adjust.title prayer.method.app"),
@@ -172,6 +173,13 @@ object AllPrefs {
         AllEntry("guide", "guide.title", Icons.Filled.SelfImprovement, AllCat.FAITH, Tab.PRAYER, route = "guide"),
         AllEntry("kaaba", "kaaba.h1", Icons.Filled.LiveTv, AllCat.FAITH, Tab.PRAYER, route = "kaaba", words = "kaaba.fridayHeading kaaba.liveHeading kaaba.medina kaaba.liveHeadingMedina"),
         AllEntry("zakat", "zakat.title", Icons.Filled.Calculate, AllCat.FAITH, Tab.PRAYER, route = "zakat"),
+        // Ayarlar grubu (28 Aralık 2026, patronun isteği: "başlıkları buton yap, ayarlar menüsü çok karışık")
+        AllEntry("set:account", "account.title", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "account"),
+        AllEntry("set:general", "settings.color.general", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:general"),
+        AllEntry("set:look", "settings.group.look", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:look"),
+        AllEntry("set:clock", "tab.clock", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:clock"),
+        AllEntry("set:backup", "settings.group.backup", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:backup"),
+        AllEntry("set:support", "support.title", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:support"),
     )
 
     /**
@@ -191,7 +199,8 @@ object AllPrefs {
         "settings" to "gear", "badges" to "medal",
         "appearance" to "clock", "color" to "palette", "dials" to "dial", "widgets" to "widgets", "homeItems" to "homeitems",
         "features" to "features", "notifications" to "bell", "language" to "language", "about" to "info", "shareQr" to "qr",
-        "account" to "account", "reportProblem" to "mail",
+        "account" to "account", "reportProblem" to "mail", "countdowns" to "hourglass",
+        "set:account" to "account", "set:general" to "gear", "set:look" to "palette", "set:clock" to "clock", "set:backup" to "backup", "set:support" to "info",
     )[id.removePrefix("s:")]?.takeIf { DuoIcons.has(it) || Meteocons.has(it) || LineIcons.get(it).isNotEmpty() }
 
     /** Aramada ayar sayfaları da çıkar (Ayarlar'ın alt sayfaları) */
@@ -289,12 +298,8 @@ fun AllScreen(onRoute: (String?) -> Unit) {
     }
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
-            // Ayarlar sağ üstteki dişliden (25 Aralık 2026 sadeleştirmesi)
-            // Başlık yok (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 1); dişli sağ üstte, köşeden içeride
-            Row(Modifier.padding(top = 4.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Spacer(Modifier.weight(1f))
-                IconButton(onClick = { onRoute("settings") }) { Icon(Icons.Filled.Settings, L("settings.title"), tint = Theme.c.text) }
-            }
+            // Ayarlar 28 Aralık 2026'dan beri Tümü'nün sonundaki "Ayarlar" grubunda (dişli kalktı)
+            Spacer(Modifier.height(8.dp))
             OutlinedTextField(
                 query, { query = it }, Modifier.fillMaxWidth().padding(vertical = 8.dp), singleLine = true,
                 placeholder = { Text(L("all.search"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
@@ -338,7 +343,7 @@ fun AllScreen(onRoute: (String?) -> Unit) {
             for (cat in AllCat.entries) {
                 // İbadet kareleri Vakitler › Daha fazla'da (28 Aralık 2026, patronun isteği); Vakitler alt çubukta değilse
                 // yalnız Vakitler karesi kalır. Aramada hepsi çıkar.
-                val list = AllPrefs.entries.filter { it.cat == cat && AllPrefs.visible(it) }
+                val list = AllPrefs.entries.filter { it.cat == cat && it.grid && AllPrefs.visible(it) }
                     .filter { cat != AllCat.FAITH || (it.id == "prayer" && Tab.PRAYER !in Features.barTabs()) }
                 if (list.isEmpty()) continue
                 Spacer(Modifier.height(10.dp))

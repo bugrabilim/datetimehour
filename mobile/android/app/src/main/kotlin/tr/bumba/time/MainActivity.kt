@@ -68,6 +68,11 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.ui.zIndex
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
@@ -165,6 +170,8 @@ object Nav {
     var calendarDay by mutableStateOf<LocalDate?>(null)
     /** Saat ekranındaki dişliden açılan ayarlar (alt bar ve Araçlar'dan bağımsız; "settings", "features"…) */
     var overlay by mutableStateOf<String?>(null)
+    /** Ayar alt sayfasının geri döneceği grup sayfası ("settings:general"…; 28 Aralık 2026) */
+    var settingsBack by mutableStateOf<String?>("settings")
     /** Simge kısayolu "Tam ekran saat": saat sekmesi tam ekran açılır */
     var openFullscreen by mutableStateOf(false)
 
@@ -258,7 +265,9 @@ fun Root(start: Int) {
     var backTab by remember { mutableStateOf(Tab.CLOCK) }
     LaunchedEffect(tab) { if (!offBar) backTab = tab }
     // Alt çubuktaki araç kısayolu (uyku, tebrik) bir sekme gibi: geri tuşu Saat'e döner
-    val barTool = tab == Tab.TOOLS && toolsRoute != null && toolsRoute in Features.barTools
+    val barTool = tab == Tab.TOOLS && toolsRoute != null && (toolsRoute in Features.barTools || toolsRoute in CLOCK_TOOLS)
+    // Mevsimler sayfası kalktı (28 Aralık 2026, patronun isteği): bildirim ve widget'lardan gelen Ay sayfasını açar
+    LaunchedEffect(tab) { if (tab == Tab.SEASONS) { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "moon" } }
     BackHandler(enabled = tab == Tab.TOOLS && toolsRoute != null && !barTool) { Nav.toolsRoute = null }
     BackHandler(enabled = tab != Tab.CLOCK && !(tab == Tab.TOOLS && toolsRoute != null && !barTool)) {
         Nav.tab = if (offBar) backTab else Tab.CLOCK
@@ -291,7 +300,11 @@ fun Root(start: Int) {
                 Tab.WORLD -> WorldScreen()
                 Tab.SEASONS -> SeasonsScreen()
                 Tab.PRAYER -> PrayerScreen()
-                Tab.TOOLS -> ToolsScreen(toolsRoute) { Nav.toolsRoute = it }
+                Tab.TOOLS -> ToolsScreen(toolsRoute) { r ->
+                    // Saat ekranından açılan araçta geri Saat'e döner
+                    if (r == null && toolsRoute in CLOCK_TOOLS) Nav.tab = Tab.CLOCK
+                    Nav.toolsRoute = r
+                }
             }
         }
         }
@@ -314,34 +327,74 @@ private fun barToolIcon(r: String) = when (r) { "sleep" -> "bed"; "greet" -> "lo
 
 @Composable
 private fun TabBar(tabs: List<Tab>, selected: Tab, route: String?, onTool: (String) -> Unit, onSelect: (Tab) -> Unit) {
+    // Saat ekranından açılan araçlar (alarm, geri sayım, kronometre, uyku) Saat sekmesinde sayılır (28 Aralık 2026)
+    val clockTool = selected == Tab.TOOLS && route in CLOCK_TOOLS
+    // Basılı tutup sağa sola sürükleyerek sıralama (28 Aralık 2026, patronun isteği): yalnız Saat ile Tümü arasındakiler
+    var slotW by remember { mutableStateOf(0f) }
+    var dragging by remember { mutableStateOf<Tab?>(null) }
+    var dx by remember { mutableStateOf(0f) }
     Column(Modifier.fillMaxWidth().background(Theme.c.surface).navigationBarsPadding()) {
         HorizontalDivider(color = Theme.c.border.copy(alpha = 0.6f))
         Row(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically) {
             for (t in tabs) {
-                if (t == Tab.TOOLS) {
-                    // Araç kısayolları sekmelerden sonra; boş yer varsa "Tümü"nün önünde "Ekle" (24 Aralık 2026, patronun isteği)
-                    for (r in Features.barTools) BarItem(barToolIcon(r), barToolLabel(r), selected == Tab.TOOLS && route == r,
-                        onRemove = { Features.removeBarTool(r) }) { onTool(r) }
-                    if (Features.barRoom > 0) BarAddSlot(onSelect, onTool)
+                if (t == Tab.TOOLS && Features.barRoom > 0) BarAddSlot(onSelect, onTool)
+                androidx.compose.runtime.key(t) {
+                    val on = if (t == Tab.CLOCK) selected == Tab.CLOCK || clockTool else t == selected && !clockTool
+                    val movable = t != Tab.CLOCK && t != Tab.TOOLS
+                    // Dünya çubuğa sabit: kaldırılamaz, yeri değişebilir
+                    val removable = movable && t != Tab.WORLD
+                    BarItem(
+                        LineIconMap.tab(t), Features.label(t), on,
+                        onRemove = if (removable) ({ Features.toggleBar(t) }) else null,
+                        modifier = Modifier
+                            .onGloballyPositioned { slotW = it.size.width.toFloat() }
+                            .zIndex(if (dragging == t) 1f else 0f)
+                            .graphicsLayer { if (dragging == t) { translationX = dx; scaleX = 1.1f; scaleY = 1.1f } },
+                        drag = if (!movable) null else BarDrag(
+                            onStart = { dragging = t; dx = 0f },
+                            onDrag = { d ->
+                                dx += d
+                                val i = Features.bar.indexOf(t)
+                                if (slotW > 0 && dx > slotW / 2 && i < Features.bar.size - 1) { Features.moveBar(t, 1); dx -= slotW }
+                                else if (slotW > 0 && dx < -slotW / 2 && i > 0) { Features.moveBar(t, -1); dx += slotW }
+                            },
+                            onEnd = { dragging = null; dx = 0f },
+                        ),
+                    ) { onSelect(t) }
                 }
-                val on = t == selected && !(t == Tab.TOOLS && route in Features.barTools)
-                val removable = t != Tab.CLOCK && t != Tab.TOOLS
-                BarItem(LineIconMap.tab(t), Features.label(t), on, onRemove = if (removable) ({ Features.toggleBar(t) }) else null) { onSelect(t) }
             }
         }
     }
 }
 
-/** Çubuktaki tek öğe; uzun basınca (Saat ve Tümü dışında) "Alt çubuktan kaldır" */
-@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+/** Saat ekranındaki dört düğmenin açtığı araçlar (28 Aralık 2026, patronun isteği; Tümü'den çıktılar) */
+val CLOCK_TOOLS = setOf("alarm", "countdowns", "stopwatch", "sleep")
+
+/** Çubuk öğesinin sürükleme olayları */
+private class BarDrag(val onStart: () -> Unit, val onDrag: (Float) -> Unit, val onEnd: () -> Unit)
+
+/** Çubuktaki tek öğe; basılı tutup sürükleyince yer değişir, sürüklemeden bırakınca (Saat, Dünya ve Tümü dışında)
+ *  "Alt çubuktan kaldır" */
 @Composable
-private fun RowScope.BarItem(icon: String, label: String, on: Boolean, onRemove: (() -> Unit)?, onClick: () -> Unit) {
+private fun RowScope.BarItem(icon: String, label: String, on: Boolean, onRemove: (() -> Unit)?, modifier: Modifier = Modifier,
+                             drag: BarDrag? = null, onClick: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
     val color = if (on) Theme.c.accent else Theme.c.muted
-    Box(Modifier.weight(1f)) {
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    Box(modifier.weight(1f)) {
+        var moved by remember { mutableStateOf(0f) }
         Column(
-            Modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onRemove?.let { { menu = true } })
+            Modifier.fillMaxWidth()
+                .then(if (drag == null) Modifier else Modifier.pointerInput(Unit) {
+                    detectDragGesturesAfterLongPress(
+                        onDragStart = { moved = 0f; haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress); drag.onStart() },
+                        onDrag = { change, amount -> change.consume(); moved += kotlin.math.abs(amount.x); drag.onDrag(amount.x) },
+                        onDragEnd = { drag.onEnd(); if (moved < 12f && onRemove != null) menu = true },
+                        onDragCancel = { drag.onEnd() },
+                    )
+                })
+                .clickable(onClick = onClick)
                 .padding(vertical = 2.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -351,7 +404,6 @@ private fun RowScope.BarItem(icon: String, label: String, on: Boolean, onRemove:
                     .background(if (on) Theme.c.accentSoft else Color.Transparent),
                 contentAlignment = Alignment.Center,
             ) {
-                // İki tonlu simgeler (8 Kasım 2026, sahibin seçimi "B Karma"); seçili sekme ana renk, diğerleri soluk renk
                 DuoIcon(icon, 24.dp, color)
             }
             Text(
@@ -385,7 +437,7 @@ private fun RowScope.BarAddSlot(onSelect: (Tab) -> Unit, onTool: (String) -> Uni
         DropdownMenu(open, onDismissRequest = { open = false }) {
             Text(L("bar.addTitle"), color = Theme.c.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
-            val tabs = listOf(Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.WORLD).filter { it !in Features.bar }
+            val tabs = listOf(Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER).filter { it !in Features.bar }
             for (t in tabs) DropdownMenuItem(
                 // Dünya menüde "Dünya saatleri" (anlaşılsın diye; patronun isteği)
                 text = { Text(L(if (t == Tab.WORLD) "world.h1" else t.key), color = Theme.c.text, fontSize = 16.sp) },
@@ -394,16 +446,6 @@ private fun RowScope.BarAddSlot(onSelect: (Tab) -> Unit, onTool: (String) -> Uni
                     open = false
                     if (Features.isOn(t)) Features.toggleBar(t) else Features.set(t, true)
                     onSelect(t)
-                },
-            )
-            val greet = if (Onboarding.prayerShown) "greet" else "greetN"
-            for (r in listOf("sleep", greet).filter { it !in Features.barTools }) DropdownMenuItem(
-                text = { Text(barToolLabel(r), color = Theme.c.text, fontSize = 16.sp) },
-                leadingIcon = { DuoChip(barToolIcon(r), if (r == "sleep") Theme.c.dusk else Theme.c.terra) },
-                onClick = {
-                    open = false
-                    Features.addBarTool(r)
-                    onTool(r)
                 },
             )
         }

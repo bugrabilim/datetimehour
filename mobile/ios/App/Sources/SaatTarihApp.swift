@@ -142,6 +142,8 @@ enum AppTab: Int, CaseIterable {
 /// Araçlar sekmesindeki sayfalar
 enum ToolRoute: Hashable {
     case alarm, timer, stopwatch, pomodoro, study, wakeGame, sleep, journal, breath, planner, datecalc, settings, about, badges
+    // Geri sayımlar (28 Aralık 2026: zamanlayıcı kalktı, saat ekranındaki düğmeden) ve Tümü'deki Ayarlar grubunun sayfaları
+    case countdowns, settingsGroup(String)
     // Tümü'nden açılan sayfalar (Seçenek B, 2. analiz #195): ibadet, Ay, takvim yaprağı ve ayar sayfaları
     case qibla, quran, duas, zikir, track, zakat, reldays, greet, esma, hadith, guide, leaf, moon, sky, sunpath, photo
     // Panchang ve Rahu Kaal (10 Kasım 2026, Hindistan araştırması #9); kutlama kartları (nötr vesileler)
@@ -166,6 +168,8 @@ final class Router {
     var toolsPath: [ToolRoute] = []
     /// Alt çubuktan açılan araç (Features.barTools): sayfasında geri düğmesi yok, çubukta onun düğmesi seçili
     var barTool: String?
+    /// Saat ekranındaki düğmeden açılan araç (28 Aralık 2026): geri gelince Saat sekmesine dönülür
+    var clockTool = false
     /// Takvim sekmesi bu günü açar (saat ekranından)
     var calendarDay: CalendarDay?
     /// Saat ekranındaki dişliden açılan ayarlar (Araçlar kapalıyken de ulaşılsın)
@@ -339,8 +343,11 @@ struct RootView: View {
                 }
             }
         }
-        .onChange(of: router.tab) { old, _ in
+        .onChange(of: router.tab) { old, new in
             if Features.barTabs(raw: features, bar: bar).contains(old) { backTab = old }
+            if new != .tools { router.clockTool = false }
+            // Mevsimler sayfası kalktı (28 Aralık 2026, patronun isteği): bildirim ve widget'lardan gelen Ay sayfasını açar
+            if new == .seasons { router.toolsPath = [.moon]; router.tab = .tools }
         }
         .statusBarHidden(landscape)
         .persistentSystemOverlays(landscape ? .hidden : .automatic)
@@ -516,6 +523,12 @@ private struct TabBar: View {
     @AppStorage(Features.key) private var features = ""
     @AppStorage(Features.barKey) private var bar = ""
     @AppStorage(Features.toolsKey) private var barTools = ""
+    /// Basılı tutup sağa sola sürükleyerek sıralama (28 Aralık 2026, patronun isteği)
+    @State private var dragging: AppTab?
+    @State private var dx: CGFloat = 0
+    @State private var dragShift: CGFloat = 0
+    @State private var slotW: CGFloat = 0
+    @State private var removeAsk: AppTab?
 
     private var tools: [String] { Features.parseTools(barTools) }
     /// Çubuktan açılan araç gösteriliyorsa onun düğmesi seçili (Tümü değil)
@@ -523,40 +536,73 @@ private struct TabBar: View {
         guard selection == .tools, let t = router.barTool, router.toolsPath.first == Features.toolRoute(t) else { return nil }
         return t
     }
+    /// Saat ekranındaki düğmeden açılan araç: Saat seçili görünür
+    private var clockTool: Bool { selection == .tools && router.clockTool }
 
     var body: some View {
+        let room = Features.barRoom(bar: bar, tools: barTools)
+        let middle = tabs.filter { $0 != .tools }
         HStack(spacing: 0) {
-            ForEach(tabs.filter { $0 != .tools }, id: \.self) { tab in
-                item(DuoIcon(name: LineIconMap.tab(tab), size: 24, color: tab == selection && activeTool == nil ? Theme.accent : Theme.muted),
-                     title: tab.barTitle, on: tab == selection && activeTool == nil, removable: tab != .clock) {
+            ForEach(middle, id: \.self) { tab in
+                let on = tab == .clock ? (selection == .clock || clockTool) : (tab == selection && activeTool == nil && !clockTool)
+                let movable = tab != .clock
+                item(DuoIcon(name: LineIconMap.tab(tab), size: 24, color: on ? Theme.accent : Theme.muted),
+                     title: tab.barTitle, on: on) {
                     selection = tab
                     router.barTool = nil
-                } remove: {
-                    Features.toggleBar(tab)
-                    if selection == tab { selection = .clock }
+                    router.clockTool = false
                 }
+                .offset(x: dragging == tab ? dx - dragShift : 0)
+                .scaleEffect(dragging == tab ? 1.1 : 1)
+                .zIndex(dragging == tab ? 1 : 0)
+                .simultaneousGesture(dragGesture(tab), including: movable ? .all : .subviews)
             }
-            ForEach(tools, id: \.self) { t in
-                item(DuoIcon(name: Features.toolIcon(t), size: 24, color: activeTool == t ? Theme.accent : Theme.muted),
-                     title: Features.toolTitle(t), on: activeTool == t, removable: true) {
-                    open(t)
-                } remove: {
-                    Features.removeBarTool(t)
-                    if activeTool == t { selection = .clock; router.toolsPath = []; router.barTool = nil }
-                }
-            }
-            if Features.barRoom(bar: bar, tools: barTools) > 0 { addMenu }
-            item(DuoIcon(name: LineIconMap.tab(.tools), size: 24, color: selection == .tools && activeTool == nil ? Theme.accent : Theme.muted),
-                 title: AppTab.tools.barTitle, on: selection == .tools && activeTool == nil, removable: false) {
-                // Seçili sekmeye yeniden dokununca (ya da çubuktaki araçtan gelince) Tümü'nün listesine dönülür
+            if room > 0 { addMenu }
+            item(DuoIcon(name: LineIconMap.tab(.tools), size: 24, color: selection == .tools && activeTool == nil && !clockTool ? Theme.accent : Theme.muted),
+                 title: AppTab.tools.barTitle, on: selection == .tools && activeTool == nil && !clockTool) {
+                // Seçili sekmeye yeniden dokununca Tümü'nün listesine dönülür
                 if selection == .tools { router.toolsPath = [] }
                 router.barTool = nil
+                router.clockTool = false
                 selection = .tools
-            } remove: {}
+            }
         }
         .padding(.horizontal, 2)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { w in
+            slotW = w / CGFloat(max(1, middle.count + (room > 0 ? 1 : 0) + 1))
+        }
         .background(.bar)
         .overlay(alignment: .top) { Divider() }
+        // Sürüklemeden bırakılınca (Saat, Dünya ve Tümü dışında) "Alt çubuktan kaldır"
+        .confirmationDialog(removeAsk?.barTitle ?? "", isPresented: Binding(get: { removeAsk != nil }, set: { if !$0 { removeAsk = nil } }),
+                            titleVisibility: .visible) {
+            Button(L("bar.remove"), role: .destructive) {
+                if let t = removeAsk {
+                    Features.toggleBar(t)
+                    if selection == t { selection = .clock }
+                }
+                removeAsk = nil
+            }
+        }
+    }
+
+    private func dragGesture(_ tab: AppTab) -> some Gesture {
+        LongPressGesture(minimumDuration: 0.4)
+            .sequenced(before: DragGesture(minimumDistance: 0))
+            .onChanged { v in
+                guard case .second(true, let d) = v else { return }
+                if dragging != tab { dragging = tab; dragShift = 0; UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
+                dx = d?.translation.width ?? 0
+                let shown = dx - dragShift
+                let list = Features.parseBar(bar)
+                guard slotW > 0, let i = list.firstIndex(of: tab) else { return }
+                if shown > slotW / 2, i < list.count - 1 { Features.moveBar(tab, 1); dragShift += slotW }
+                else if shown < -slotW / 2, i > 0 { Features.moveBar(tab, -1); dragShift -= slotW }
+            }
+            .onEnded { v in
+                if case .second(true, let d) = v, abs(d?.translation.width ?? 0) < 12, tab != .world { removeAsk = tab }
+                dragging = nil; dx = 0; dragShift = 0
+            }
     }
 
     private func open(_ t: String) {
@@ -568,8 +614,8 @@ private struct TabBar: View {
     /// "Ekle": menü "Alt çubuğa ekle"
     private var addMenu: some View {
         let inBar = Features.parseBar(bar)
-        let tabChoices = [AppTab.weather, .calendar, .prayer, .world].filter { !inBar.contains($0) }
-        let toolChoices = ["sleep", Onboarding.prayerShown ? "greet" : "greetN"].filter { !tools.contains($0) }
+        let tabChoices = [AppTab.weather, .calendar, .prayer].filter { !inBar.contains($0) }
+        let toolChoices: [String] = []
         return Menu {
             Section(L("bar.addTitle")) {
                 ForEach(tabChoices, id: \.self) { t in
@@ -605,8 +651,7 @@ private struct TabBar: View {
         .accessibilityLabel(L("bar.addTitle"))
     }
 
-    private func item(_ icon: some View, title: String, on: Bool, removable: Bool,
-                      action: @escaping () -> Void, remove: @escaping () -> Void) -> some View {
+    private func item(_ icon: some View, title: String, on: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(spacing: 3) {
                 // Seçili sekmede simgenin arkasında ana rengin açık tonunda hap (sitedeki .nav gibi; 2. analiz #95)
@@ -627,11 +672,6 @@ private struct TabBar: View {
         .buttonStyle(.plain)
         .accessibilityLabel(title)
         .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
-        .contextMenu {
-            if removable {
-                Button(role: .destructive, action: remove) { Label(L("bar.remove"), systemImage: "minus.circle") }
-            }
-        }
     }
 }
 

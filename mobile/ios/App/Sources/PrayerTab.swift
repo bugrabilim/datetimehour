@@ -567,6 +567,8 @@ private struct PrayerMoreView: View {
             link("guide", L("guide.title")) { PrayerGuideView() }
             link("kaaba", L("kaaba.h1")) { KaabaView() }
             link("coin", L("zakat.title")) { ZakatView() }
+            // Tebrik kartları Tümü'den buraya (28 Aralık 2026, patronun isteği)
+            link("love_letter", L("greet.title")) { GreetingView() }
             link("star_crescent", L("worship.others")) { WorshipLinks().navigationTitle(L("worship.title")) }
             link("sun", L("settings.details")) { PrayerDetailsView() }
             Button { sharing = true } label: { label("share", L("share.prayer")) }.buttonStyle(.plain)

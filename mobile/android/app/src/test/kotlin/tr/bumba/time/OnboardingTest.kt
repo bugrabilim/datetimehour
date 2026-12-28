@@ -22,10 +22,10 @@ class OnboardingTest {
         Onboarding.finish()
         assertFalse(Onboarding.pending)
         assertEquals(Onboarding.VERSION, Prefs.store.getInt(Onboarding.SEEN_KEY, 0))
-        // Çubukta Hava, Takvim ve Vakitler (Türkçe Vakitler'i başta soran dillerde); dördüncü yer "Ekle" düğmesine kalır
+        // Çubukta Hava, Takvim ve Vakitler (Türkçe Vakitler'i başta soran dillerde) ve sabit Dünya (28 Aralık 2026)
         assertTrue(Features.isOn(Tab.PRAYER))
-        assertEquals(1, Features.barRoom)
-        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.TOOLS), Features.barTabs())
+        assertEquals(0, Features.barRoom)
+        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.WORLD, Tab.TOOLS), Features.barTabs())
         // Standart düzenin dışındakiler kapalı ve bildirimi kapalı; Vakitler açık: saatin altında sıradaki vakit
         assertFalse(Tab.SEASONS in Features.enabled) // kayıtta kapalı; Özellikler ekranı kalktığı için ekranda yine görünür
         assertFalse(Prefs.store.getBoolean("notify.moon", true))

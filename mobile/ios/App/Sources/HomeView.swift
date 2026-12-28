@@ -21,6 +21,8 @@ struct ClockTab: View {
     static let actionBar: CGFloat = 64
     /// Hava zemini açıkken Apple Hava Durumu işaretinin satırı (saatin üstüne binmesin diye akışta; 4 Kasım 2026)
     static let markRow: CGFloat = 34
+    /// Saat araçları satırı (28 Aralık 2026, patronun isteği): alarm, geri sayım, kronometre, uyku
+    static let toolsRow: CGFloat = 72
 
     var body: some View {
         GeometryReader { geo in
@@ -29,7 +31,7 @@ struct ClockTab: View {
                 let place = PlaceModel.shared.place
                 let items = HomeLayout(raw: homeItems).visible
                 // Düğme satırı alt çubuğun hemen üstünde, başparmak bölgesinde (2. analiz #202)
-                let viewport = geo.size.height - Self.actionBar - (weatherBg ? Self.markRow : 0)
+                let viewport = geo.size.height - Self.actionBar - Self.toolsRow - (weatherBg ? Self.markRow : 0)
                 // Saat ekranında yalnız saat varsa (30 Ekim kararı) saat ve denetim satırı dikeyde ortalanır, saat genişliğe
                 // büyür (2. analiz #94)
                 let onlyClock = items.isEmpty && personalText.isEmpty
@@ -66,6 +68,9 @@ struct ClockTab: View {
                     AppleWeatherMark(compact: true, onDark: true)
                         .frame(height: Self.markRow)
                 }
+                ClockToolsRow()
+                    .frame(height: Self.toolsRow)
+                    .shadow(color: .black.opacity(weatherBg ? 0.35 : 0), radius: 3, y: 1)
                 // En altta iki düğme: Tam ekran ve Daha fazla (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 5)
                 HStack(spacing: 10) {
                     PageButton(title: L("clock.fullscreen"), icon: "arrow.up.left.and.arrow.down.right") {
@@ -486,5 +491,43 @@ extension EnvironmentValues {
     var onScene: Bool {
         get { self[OnSceneKey.self] }
         set { self[OnSceneKey.self] = newValue }
+    }
+}
+
+/// Saat ekranındaki dört araç (28 Aralık 2026, patronun isteği; Tümü'den çıktılar): açılan sayfada geri, Saat'e döner
+struct ClockToolsRow: View {
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(Features.clockTools, id: \.self) { id in
+                Button {
+                    let r = Router.shared
+                    r.clockTool = true
+                    r.toolsPath = [Features.toolRoute(id)]
+                    r.tab = .tools
+                } label: {
+                    VStack(spacing: 4) {
+                        DuoChip(name: Self.icon(id), color: Theme.accent, box: 40, glyph: 23)
+                        Text(Self.title(id)).font(.system(size: 12)).lineLimit(1).minimumScaleFactor(0.7).foregroundStyle(Theme.text)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 12)
+    }
+
+    static func icon(_ id: String) -> String {
+        switch id { case "alarm": "alarm"; case "countdowns": "hourglass"; case "stopwatch": "stopwatch"; default: "bed" }
+    }
+
+    static func title(_ id: String) -> String {
+        switch id {
+        case "alarm": L("tools.hub.cards.alarm.name")
+        case "countdowns": L("tools.hub.cards.countdown.name")
+        case "stopwatch": L("tools.hub.cards.stopwatch.name")
+        default: L("sleep.title")
+        }
     }
 }

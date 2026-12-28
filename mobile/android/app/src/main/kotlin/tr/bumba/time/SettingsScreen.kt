@@ -79,11 +79,13 @@ import java.net.URLEncoder
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(onRoute: (String) -> Unit) {
+fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
     // Beş başlık (2. analiz #198): Genel, Renk ve görünüm, Saat, Yedek ve kısayollar, Destek; satırda şimdiki değer,
     // uzun açıklamalar alt sayfada (penceresinde), en üstte arama
     var query by rememberSaveable { mutableStateOf("") }
     var note by remember { mutableStateOf<Pair<String, String>?>(null) }
+    // Tümü'deki grup düğmesinden açılınca yalnız o grup (28 Aralık 2026)
+    fun inGroup(g: String) = group == null || group == g
     fun shows(vararg keys: String): Boolean {
         val q = District.fold(query.trim())
         return q.isEmpty() || keys.any { District.fold(L(it)).contains(q) }
@@ -96,7 +98,7 @@ fun SettingsScreen(onRoute: (String) -> Unit) {
     val support = arrayOf("support.title", "support.rate", "support.share", "support.qr", "account.fbTitle", "support.moreApps",
         "support.version", "badges.h1", "settings.about", "onboard.replay")
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        OutlinedTextField(
+        if (group == null) OutlinedTextField(
             query, { query = it }, Modifier.fillMaxWidth(), singleLine = true,
             placeholder = { Text(L("settings.search")) },
             leadingIcon = { Icon(Icons.Filled.Search, null, tint = Theme.c.muted) },
@@ -104,10 +106,10 @@ fun SettingsScreen(onRoute: (String) -> Unit) {
             shape = RoundedCornerShape(14.dp),
         )
         // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı; satırda e-posta ya da "Giriş yapılmadı"
-        if (shows("account.title", "account.signIn", "account.signUp", "account.delete", "account.download")) AccountSettingsRow { onRoute("account") }
+        if (group == null && shows("account.title", "account.signIn", "account.signUp", "account.delete", "account.download")) AccountSettingsRow { onRoute("account") }
         // Genel
-        if (shows(*general)) {
-            SectionTitle(L("settings.color.general"), Modifier.padding(top = 6.dp))
+        if (inGroup("general") && shows(*general)) {
+            if (group == null) SectionTitle(L("settings.color.general"), Modifier.padding(top = 6.dp))
             AppCard(padding = 4) {
                 if (shows("settings.location")) Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     DuoChip("pin", Theme.c.sage)
@@ -164,8 +166,8 @@ fun SettingsScreen(onRoute: (String) -> Unit) {
             }
         }
         // Renk ve görünüm
-        if (shows(*look)) {
-            SectionTitle(L("settings.group.look"), Modifier.padding(top = 6.dp))
+        if (inGroup("look") && shows(*look)) {
+            if (group == null) SectionTitle(L("settings.group.look"), Modifier.padding(top = 6.dp))
             if (shows("settings.color")) AppCard(padding = 4) {
                 Row(
                     Modifier.fillMaxWidth().clickable { onRoute("color") }.padding(horizontal = 12.dp, vertical = 10.dp),
@@ -193,16 +195,16 @@ fun SettingsScreen(onRoute: (String) -> Unit) {
             if (shows("fontScale.title")) FontScaleCard()
         }
         // Saat
-        if (shows(*clock)) {
-            SectionTitle(L("tab.clock"), Modifier.padding(top = 6.dp))
+        if (inGroup("clock") && shows(*clock)) {
+            if (group == null) SectionTitle(L("tab.clock"), Modifier.padding(top = 6.dp))
             AppCard(padding = 4) {
                 if (shows("look.title", "dial.title", "night.title")) SettingsRow("clock", Theme.c.terra, L("look.title")) { onRoute("appearance") }
                 if (shows("home.customize", "home.editScreen")) SettingsRow("homeitems", Theme.c.terra, L("home.editScreen")) { onRoute("homeItems") }
             }
         }
         // Yedek ve kısayollar: açıklamalar pencerede
-        if (shows(*backup)) {
-            SectionTitle(L("settings.group.backup"), Modifier.padding(top = 6.dp))
+        if (inGroup("backup") && shows(*backup)) {
+            if (group == null) SectionTitle(L("settings.group.backup"), Modifier.padding(top = 6.dp))
             AppCard(padding = 4) {
                 // Sunucusuz yedek: telefonun Google yedeği (res/xml/data_extraction_rules.xml); hesap ve sunucu yok
                 if (shows("sync.androidTitle")) SettingsRow("backup", Theme.c.sky, L("sync.androidTitle")) { note = L("sync.androidTitle") to L("sync.androidNote") }
@@ -211,7 +213,7 @@ fun SettingsScreen(onRoute: (String) -> Unit) {
             }
         }
         // Destek: puanla, paylaş, QR kod, geri bildirim, Bumba'nın diğer ürünleri, sürüm (2. analiz #6, #81)
-        if (shows(*support)) {
+        if (inGroup("support") && shows(*support)) {
             SupportCard(onRoute)
             // Hakkında Ayarlar'dadır (Seçenek B); rozetler Tümü'nde, Tümü yokken (hiçbir özellik açık değil) burada
             AppCard(padding = 4) {
@@ -222,7 +224,7 @@ fun SettingsScreen(onRoute: (String) -> Unit) {
                 SettingsRow("cap", Theme.c.gold, L("onboard.replay")) { Onboarding.replay() }
             }
         }
-        if (!shows(*general, *look, *clock, *backup, *support)) {
+        if (group == null && !shows(*general, *look, *clock, *backup, *support)) {
             EmptyState(Icons.Filled.Search, L("settings.noResult"), null)
         }
     }
@@ -236,6 +238,10 @@ fun SettingsScreen(onRoute: (String) -> Unit) {
         )
     }
 }
+
+/** Ayarlar gruplarının adları (Tümü'deki düğmeler ve sayfa başlıkları) */
+val SETTINGS_GROUP_TITLES = mapOf("general" to "settings.color.general", "look" to "settings.group.look", "clock" to "tab.clock",
+    "backup" to "settings.group.backup", "support" to "support.title")
 
 @Composable
 private fun SettingsRow(icon: String, tint: Color, title: String, onClick: () -> Unit) {

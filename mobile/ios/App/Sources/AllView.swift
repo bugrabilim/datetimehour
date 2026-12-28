@@ -5,7 +5,7 @@ import SwiftUI
 /// kullanılanlar), sonra kategoriler (Süre ve alarm, Gün ve plan, Gök ve dünya, İbadet), sonda Ayarlar ve Rozetler
 /// (Ayarlar "Diğer"de; 15 Kasım 2026 sahibin isteğiyle sağ üstteki dişli kalktı; 4 Kasım 2026'dan beri saat ekranında dişli yok, Tümü her zaman çubukta). Yalnız açık özelliklerin girişleri görünür. Kayıt: `all.favs`, `all.recent` (virgülle kimlik).
 enum AllCat: CaseIterable {
-    case time, plan, sky, faith, more
+    case time, plan, sky, faith, more, settings
 
     /// Kategori rengi (doğal tasarım madde 4): zaman kiremit, plan adaçayı, gök mavi, ibadet altın, diğer akşam moru
     var color: Color {
@@ -15,6 +15,7 @@ enum AllCat: CaseIterable {
         case .sky: Theme.sky
         case .faith: Theme.gold
         case .more: Theme.dusk
+        case .settings: Theme.sage
         }
     }
 
@@ -25,6 +26,7 @@ enum AllCat: CaseIterable {
         case .sky: L("all.cat.sky")
         case .faith: L("worship.title")
         case .more: L("tab.more")
+        case .settings: L("settings.title")
         }
     }
 }
@@ -39,6 +41,8 @@ struct AllEntry: Identifiable, Hashable {
     var tab: AppTab?
     var route: ToolRoute?
     var words: [String] = []
+    /// false: Tümü'nün ızgarasında yok, yalnız aramada (28 Aralık 2026, patronun isteği)
+    var grid = true
 
     var title: String { L(titleKey) }
 }
@@ -53,23 +57,22 @@ enum AllPrefs {
     /// fotoğraf ışığı Mevsimler'in içinde; takvim yaprağı ve dini günler Takvim'de; Esma ve hadis "Okumalar"da (dualarla);
     /// halkalar Gruplar'da; Ayarlar başlıktaki dişlide, Rozetler Ayarlar'da.
     static let entries: [AllEntry] = [
-        AllEntry(id: "alarm", titleKey: "tools.hub.cards.alarm.name", icon: "alarm", cat: .time, feature: .tools, route: .alarm),
-        AllEntry(id: "timer", titleKey: "tools.timer", icon: "timer", cat: .time, feature: .tools, route: .timer,
-                 words: ["countdowns.heading", "hiit.tab"]),
-        AllEntry(id: "stopwatch", titleKey: "tools.hub.cards.stopwatch.name", icon: "stopwatch", cat: .time, feature: .tools, route: .stopwatch),
-        AllEntry(id: "sleep", titleKey: "sleep.title", icon: "bed.double", cat: .time, feature: .tools, route: .sleep),
+        // 28 Aralık 2026 (patronun isteği): alarm, geri sayım, kronometre ve uyku saat ekranında; zamanlayıcı, toplantı
+        // planlayıcı ve Mevsimler kalktı; Hava, Dünya, Takvim alt çubukta, tebrik kartları Vakitler › Daha fazla'da
+        AllEntry(id: "alarm", titleKey: "tools.hub.cards.alarm.name", icon: "alarm", cat: .time, feature: .tools, route: .alarm, grid: false),
+        AllEntry(id: "countdowns", titleKey: "tools.hub.cards.countdown.name", icon: "hourglass", cat: .time, feature: .tools, route: .countdowns,
+                 words: ["countdowns.heading"], grid: false),
+        AllEntry(id: "stopwatch", titleKey: "tools.hub.cards.stopwatch.name", icon: "stopwatch", cat: .time, feature: .tools, route: .stopwatch, grid: false),
+        AllEntry(id: "sleep", titleKey: "sleep.title", icon: "bed.double", cat: .time, feature: .tools, route: .sleep, grid: false),
         AllEntry(id: "chess", titleKey: "chess.h1", icon: "checkerboard.rectangle", cat: .time, feature: .tools, route: .chess),
         AllEntry(id: "calendar", titleKey: "tab.calendar", icon: "calendar", cat: .plan, feature: .calendar, tab: .calendar,
-                 words: ["leaf.title", "relday.title"]),
-        AllEntry(id: "planner", titleKey: "planner.h1", icon: "person.2.wave.2", cat: .plan, feature: .tools, route: .planner),
+                 words: ["leaf.title", "relday.title"], grid: false),
         AllEntry(id: "groups", titleKey: "group.title", icon: "person.3", cat: .plan, feature: .tools, route: .groups,
                  words: ["circle.title"]),
         AllEntry(id: "greet", titleKey: "greet.title", icon: "gift", cat: .plan, feature: .tools, route: .greet,
-                 words: ["greet.titleN"]),
-        AllEntry(id: "weather", titleKey: "tab.weather", icon: "cloud.sun", cat: .sky, feature: .weather, tab: .weather),
-        AllEntry(id: "world", titleKey: "tab.world", icon: "globe.europe.africa", cat: .sky, feature: .world, tab: .world),
-        AllEntry(id: "seasons", titleKey: "tab.seasons", icon: "leaf", cat: .sky, feature: .seasons, tab: .seasons,
-                 words: ["moon.calendarLink", "sky.h1", "sunpath.title", "photoApp.title"]),
+                 words: ["greet.titleN"], grid: false),
+        AllEntry(id: "weather", titleKey: "tab.weather", icon: "cloud.sun", cat: .sky, feature: .weather, tab: .weather, grid: false),
+        AllEntry(id: "world", titleKey: "tab.world", icon: "globe.europe.africa", cat: .sky, feature: .world, tab: .world, grid: false),
         // Ramazan sözcükleri (26 Aralık 2026): imsakiye, iftar, sahur, hatim, son on gece Vakitler'deki Ramazan kartında
         AllEntry(id: "prayer", titleKey: "tab.prayer", icon: "moon.stars", cat: .faith, feature: .prayer, tab: .prayer,
                  words: ["ramadan.imsakiye", "live.iftar", "live.sahur", "ramadan.sahurAlarm", "ramadan.lastTen", "ramadan.hatim",
@@ -84,6 +87,13 @@ enum AllPrefs {
         AllEntry(id: "kaaba", titleKey: "kaaba.h1", icon: "play.rectangle", cat: .faith, feature: .prayer, route: .kaaba,
                  words: ["kaaba.fridayHeading", "kaaba.liveHeading", "kaaba.medina", "kaaba.liveHeadingMedina"]),
         AllEntry(id: "zakat", titleKey: "zakat.title", icon: "percent", cat: .faith, feature: .prayer, route: .zakat),
+        // Ayarlar grubu (28 Aralık 2026, patronun isteği: "başlıkları buton yap, ayarlar menüsü çok karışık")
+        AllEntry(id: "set:account", titleKey: "account.title", icon: "person.crop.circle", cat: .settings, feature: nil, route: .account),
+        AllEntry(id: "set:general", titleKey: "settings.color.general", icon: "gearshape", cat: .settings, feature: nil, route: .settingsGroup("general")),
+        AllEntry(id: "set:look", titleKey: "settings.group.look", icon: "paintpalette", cat: .settings, feature: nil, route: .settingsGroup("look")),
+        AllEntry(id: "set:clock", titleKey: "tab.clock", icon: "clock", cat: .settings, feature: nil, route: .settingsGroup("clock")),
+        AllEntry(id: "set:backup", titleKey: "settings.group.backup", icon: "icloud", cat: .settings, feature: nil, route: .settingsGroup("backup")),
+        AllEntry(id: "set:support", titleKey: "support.title", icon: "info.circle", cat: .settings, feature: nil, route: .settingsGroup("support")),
     ]
 
     /// Tebrik kartları: Vakitler gösterilmeyen dillerde kutlama kartları (nötr vesileler)
@@ -183,11 +193,7 @@ struct AllView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1).accessibilityHidden(true) }
-            // Ayarlar başlığın yanındaki dişlide (25 Aralık 2026)
-            ToolbarItem(placement: .topBarTrailing) {
-                Button { router.toolsPath.append(.settings) } label: { Image(systemName: "gearshape") }
-                    .accessibilityLabel(L("settings.title"))
-            }
+            // Dişli kalktı: Ayarlar 28 Aralık 2026'dan beri Tümü'nün sonundaki "Ayarlar" grubunda
         }
         .overlay(alignment: .bottom) {
             if let t = toast {
@@ -212,7 +218,7 @@ struct AllView: View {
         ForEach(AllCat.allCases, id: \.self) { cat in
             // İbadet kareleri Vakitler › Daha fazla'da (28 Aralık 2026, patronun isteği); Vakitler alt çubukta değilse yalnız
             // Vakitler karesi kalır. Aramada hepsi çıkar.
-            let list = AllPrefs.entries.filter { $0.cat == cat && AllPrefs.visible($0) }
+            let list = AllPrefs.entries.filter { $0.cat == cat && $0.grid && AllPrefs.visible($0) }
                 .filter { cat != .faith || ($0.id == "prayer" && !Features.barTabs(raw: "", bar: UserDefaults.standard.string(forKey: Features.barKey) ?? "").contains(.prayer)) }
             if !list.isEmpty {
                 sectionTitle(cat.title, key: "\(cat)").padding(.top, 8)
@@ -342,7 +348,9 @@ extension ToolRoute {
     @MainActor @ViewBuilder var view: some View {
         switch self {
         case .alarm: AlarmsView().pageGate("alarm", ["alarm", "mic", "speech"])
-        case .timer: TimerView().pageGate("timer", ["health"])
+        // Zamanlayıcı kalktı (28 Aralık 2026, patronun isteği); eski bağlantılar geri sayımları açar
+        case .timer, .countdowns: CountdownsView()
+        case .settingsGroup(let g): SettingsView(group: g)
         case .stopwatch: StopwatchView()
         case .pomodoro: PomodoroView().pageGate("pomodoro", ["screenTime"])
         case .study: StudyView()

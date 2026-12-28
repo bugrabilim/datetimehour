@@ -71,26 +71,33 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
     when (route) {
         "alarm" -> Page(L("tools.hub.cards.alarm.name"), onRoute, showTitle = false) { AlarmScreen { onRoute("geo") } }
         "geo" -> Page(L("geo.title"), { onRoute("alarm") }) { GeoAlarmsScreen() }
-        "timer" -> Page(L("tools.timer"), onRoute, showTitle = false) { TimerScreen() }
+        // Zamanlayıcı kalktı (28 Aralık 2026, patronun isteği); eski bağlantılar geri sayımları açar
+        "timer", "countdowns" -> Page(L("tools.hub.cards.countdown.name"), onRoute, showTitle = false) { CountdownsScreen() }
         "stopwatch" -> Page(L("tools.hub.cards.stopwatch.name"), onRoute, showTitle = false) { Stopwatch() }
         "sleep" -> Page(L("sleep.title"), onRoute, back = !fromBar, showTitle = false) { SleepScreen() }
         "planner" -> Page(L("planner.h1"), onRoute, showTitle = false) { MeetingPlannerScreen() }
         "settings" -> Page(L("settings.title"), onRoute) { SettingsScreen(onRoute) }
-        "color" -> Page(L("settings.color"), { onRoute("settings") }) { ColorScreen() }
-        "appearance" -> Page(L("look.title"), { onRoute("settings") }) { AppearanceScreen { onRoute(it) } }
+        // Tümü'deki Ayarlar grubunun düğmeleri (28 Aralık 2026): her başlık kendi sayfası
+        "settings:general", "settings:look", "settings:clock", "settings:backup", "settings:support" -> {
+            Nav.settingsBack = route
+            val g = route.removePrefix("settings:")
+            Page(L(SETTINGS_GROUP_TITLES.getValue(g)), onRoute) { SettingsScreen(onRoute, group = g) }
+        }
+        "color" -> Page(L("settings.color"), { onRoute(Nav.settingsBack) }) { ColorScreen() }
+        "appearance" -> Page(L("look.title"), { onRoute(Nav.settingsBack) }) { AppearanceScreen { onRoute(it) } }
         "dials" -> Page(L("dial.title"), { onRoute("appearance") }) { DialGalleryScreen() }
         "widgets" -> Page(L("widgets.gallery"), { onRoute("appearance") }) { WidgetGalleryScreen() }
-        "homeItems" -> Page(L("home.customize"), { onRoute("settings") }) { HomeItemsEditor() }
-        "features" -> Page(L("features.barTitle"), { onRoute("settings") }) { FeaturesScreen() }
-        "permissions" -> Page(L("perms.title"), { onRoute("settings") }) { PermissionsScreen() }
+        "homeItems" -> Page(L("home.customize"), { onRoute(Nav.settingsBack) }) { HomeItemsEditor() }
+        "features" -> Page(L("features.barTitle"), { onRoute(Nav.settingsBack) }) { FeaturesScreen() }
+        "permissions" -> Page(L("perms.title"), { onRoute(Nav.settingsBack) }) { PermissionsScreen() }
         // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı, e-posta + şifre
-        "account" -> Page(L("account.title"), { onRoute("settings") }) { AccountScreen { onRoute(it) } }
+        "account" -> Page(L("account.title"), { onRoute(null) }) { AccountScreen { onRoute(it) } }
         "about" -> Page(L("settings.about"), onRoute) { AboutScreen() }
-        "shareQr" -> Page(L("support.qr"), { onRoute("settings") }) { ShareQrScreen() }
-        "reportProblem" -> Page(L("account.fbTitle"), { onRoute("settings") }) { FeedbackScreen() }
-        "language" -> Page(L("lang.title"), { onRoute("settings") }) { LanguageScreen() }
-        "badges" -> Page(L("badges.h1"), { onRoute("settings") }) { BadgesScreen() }
-        "notifications" -> Page(L("settings.notifications"), { onRoute("settings") }) { NotificationsScreen(onRoute) }
+        "shareQr" -> Page(L("support.qr"), { onRoute(Nav.settingsBack) }) { ShareQrScreen() }
+        "reportProblem" -> Page(L("account.fbTitle"), { onRoute(Nav.settingsBack) }) { FeedbackScreen() }
+        "language" -> Page(L("lang.title"), { onRoute(Nav.settingsBack) }) { LanguageScreen() }
+        "badges" -> Page(L("badges.h1"), { onRoute(Nav.settingsBack) }) { BadgesScreen() }
+        "notifications" -> Page(L("settings.notifications"), { onRoute(Nav.settingsBack) }) { NotificationsScreen(onRoute) }
         "prayerNotify" -> {
             BackHandler { onRoute("notifications") }
             NotificationSettingsScreen { onRoute("notifications") }

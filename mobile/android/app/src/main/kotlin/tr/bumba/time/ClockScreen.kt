@@ -7,6 +7,8 @@ import android.app.Activity
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateZoom
@@ -113,7 +115,9 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
         // Düğme satırı alt çubuğun hemen üstünde, başparmak bölgesinde (2. analiz #202)
         val actionBar = 56.dp
         val markRow = if (onScene) 30.dp else 0.dp
-        val viewport = maxHeight - actionBar - markRow
+        // Saat araçları satırı (28 Aralık 2026, patronun isteği): alarm, geri sayım, kronometre, uyku
+        val toolsRow = 72.dp
+        val viewport = maxHeight - actionBar - markRow - toolsRow
         val globeHeight = rememberGlobeHeight()
         // Saat ekranında yalnız saat varsa (30 Ekim kararı) saat ve denetim satırı dikeyde ortalanır, saat genişliğe büyür
         // (2. analiz #94)
@@ -150,6 +154,20 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
             }
         }
         if (onScene) WeatherAttribution(Modifier.fillMaxWidth().height(markRow).wrapContentHeight())
+        Row(Modifier.fillMaxWidth().height(toolsRow).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            for ((r, icon, title) in listOf(
+                Triple("alarm", "alarm", L("tools.hub.cards.alarm.name")),
+                Triple("countdowns", "hourglass", L("tools.hub.cards.countdown.name")),
+                Triple("stopwatch", "stopwatch", L("tools.hub.cards.stopwatch.name")),
+                Triple("sleep", "bed", L("sleep.title")),
+            )) {
+                Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).clickable { Nav.tab = Tab.TOOLS; Nav.toolsRoute = r }
+                    .padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    DuoChip(icon, Theme.c.accent, box = 40.dp, glyph = 23.dp)
+                    Text(title, color = Theme.c.text, fontSize = 12.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                }
+            }
+        }
         // En altta iki düğme: Tam ekran ve Daha fazla (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 5;
         // Vakitler'deki gibi). Daha fazla: saat görünümü, kadranlar, saat ekranını düzenle, widget'lar
         Row(Modifier.fillMaxWidth().height(actionBar + 8.dp).padding(horizontal = 16.dp),

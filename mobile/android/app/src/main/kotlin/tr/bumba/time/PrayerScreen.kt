@@ -200,6 +200,8 @@ internal fun PrayerMore(place: AppPlace, ramadan: ClosedRange<java.time.LocalDat
                 ToolRow("guide", L("guide.title")) { open("guide") }
                 ToolRow("kaaba", L("kaaba.h1")) { open("kaaba") }
                 ToolRow("coin", L("zakat.title")) { open("zakat") }
+                // Tebrik kartları Tümü'den buraya (28 Aralık 2026, patronun isteği)
+                ToolRow("love_letter", L("greet.title")) { open("greet") }
                 ToolRow("star_crescent", L("worship.others")) { open("worship") }
                 ToolRow("sun", L("settings.details")) { open("details") }
                 ToolRow("share", L("share.prayer")) {

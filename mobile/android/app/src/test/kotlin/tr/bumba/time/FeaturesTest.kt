@@ -37,31 +37,36 @@ class FeaturesTest {
     }
 
     @Test fun saveKeepsOrder() {
+        Features.saveBar(emptyList())
         Features.save(setOf(Tab.TOOLS, Tab.WEATHER))
         assertEquals("weather,tools", Prefs.store.getString(Features.KEY, null))
         assertEquals(setOf(Tab.WEATHER, Tab.TOOLS), Features.parse("tools,weather,nope"))
-        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.TOOLS), Features.barTabs())
+        // Dünya çubuğa sabit (28 Aralık 2026)
+        assertEquals(listOf(Tab.CLOCK, Tab.WORLD, Tab.WEATHER, Tab.TOOLS), Features.barTabs())
         Features.set(Tab.WEATHER, false)
         assertEquals("tools", Prefs.store.getString(Features.KEY, null))
-        // Yalnız Araçlar açık: Saat ve Tümü
-        assertEquals(listOf(Tab.CLOCK, Tab.TOOLS), Features.barTabs())
+        // Hava hep açık (yalnız Vakitler kapanır), çubukta kalır
+        assertEquals(listOf(Tab.CLOCK, Tab.WORLD, Tab.WEATHER, Tab.TOOLS), Features.barTabs())
     }
 
     @Test fun barChoice() {
         Features.save(emptySet())
-        for (t in listOf(Tab.WORLD, Tab.SEASONS, Tab.PRAYER, Tab.CALENDAR, Tab.WEATHER)) Features.set(t, true)
-        // İlk açılan 4 özellik kendiliğinden çubuğa girer (25 Aralık 2026'dan beri en çok 4), beşincisi Tümü'nde kalır
-        assertEquals(listOf(Tab.WORLD, Tab.SEASONS, Tab.PRAYER, Tab.CALENDAR), Features.bar)
+        Features.saveBar(emptyList())
+        for (t in listOf(Tab.PRAYER, Tab.CALENDAR, Tab.WEATHER)) Features.set(t, true)
+        // 28 Aralık 2026: Dünya sabit, Mevsimler çubuğa giremez; çubuk dolunca ekleme olmaz
+        assertEquals(listOf(Tab.WORLD, Tab.PRAYER, Tab.CALENDAR, Tab.WEATHER), Features.bar)
         assertEquals(0, Features.barRoom)
-        assertEquals(false, Features.toggleBar(Tab.WEATHER))
-        assertEquals(true, Features.toggleBar(Tab.SEASONS))
-        assertEquals(true, Features.toggleBar(Tab.WEATHER))
-        Features.moveBar(Tab.WEATHER, -1)
-        assertEquals(listOf(Tab.WORLD, Tab.PRAYER, Tab.WEATHER, Tab.CALENDAR), Features.bar)
-        assertEquals("world,prayer,weather,calendar", Prefs.store.getString(Features.BAR_KEY, null))
-        // Kapanan özellik çubuktan çıkar
-        Features.set(Tab.WORLD, false)
-        assertEquals(listOf(Tab.CLOCK, Tab.PRAYER, Tab.WEATHER, Tab.CALENDAR, Tab.TOOLS), Features.barTabs())
+        assertEquals(false, Features.toggleBar(Tab.WORLD))
+        assertEquals(false, Features.toggleBar(Tab.SEASONS))
+        assertEquals(true, Features.toggleBar(Tab.CALENDAR))
+        assertEquals(1, Features.barRoom)
+        assertEquals(true, Features.toggleBar(Tab.CALENDAR))
+        Features.moveBar(Tab.WORLD, 1)
+        assertEquals(listOf(Tab.PRAYER, Tab.WORLD, Tab.WEATHER, Tab.CALENDAR), Features.bar)
+        assertEquals("prayer,world,weather,calendar", Prefs.store.getString(Features.BAR_KEY, null))
+        // Kapanan özellik çubuktan çıkar, Dünya kalır
+        Features.set(Tab.PRAYER, false)
+        assertEquals(listOf(Tab.CLOCK, Tab.WORLD, Tab.WEATHER, Tab.CALENDAR, Tab.TOOLS), Features.barTabs())
         // Araçlar çubuğa giremez (her zaman Tümü)
         Features.set(Tab.TOOLS, true)
         assertEquals(false, Features.toggleBar(Tab.TOOLS))

@@ -140,7 +140,8 @@ class MoreScreensTest {
         Prefs.saveUnits("metric")
     }
 
-    @Test fun settings() = page("tr-ayarlar", "Ayarlar") { SettingsScreen {} }
+    @Test fun settings() = page("tr-ayarlar", "Ayarlar") { SettingsScreen({}) }
+    @Test fun settingsGroup() = page("tr-ayarlar-genel", "Genel") { SettingsScreen({}, group = "general") }
     @Test fun colors() = page("tr-renk", "Uygulama rengi") { ColorScreen() }
     @Test fun about() = page("tr-hakkinda", "Hakkında") { AboutScreen() }
     @Test fun aboutDark() = page("tr-hakkinda-koyu", "Hakkında", dark = true) { AboutScreen() }
@@ -461,8 +462,8 @@ class MoreScreensTest {
         Prefs.store.edit().putString(PrayerMethod.METHOD, "mwl").putBoolean(PrayerMethod.HANAFI, true)
             .putInt(PrayerSilent.MINUTES, 30).commit()
         shot("tr-hesap-yontemi") { PrayerMethodScreen {} }
-        shot("tr-vakit-bildirimleri") { NotificationSettingsScreen {} }
-        shot("tr-vakit-bildirimleri-tam", "tr-h2600dp") { NotificationSettingsScreen {} }
+        shot("tr-vakit-bildirimleri") { NotificationSettingsScreen({}) }
+        shot("tr-vakit-bildirimleri-tam", "tr-h2600dp") { NotificationSettingsScreen({}) }
         Prefs.store.edit().remove(PrayerMethod.METHOD).remove(PrayerMethod.HANAFI).remove(PrayerSilent.MINUTES).commit()
         shot("tr-vakitler-yay") { PrayerScreen() }
     }
@@ -553,8 +554,8 @@ class MoreScreensTest {
         shot("tr-qr-paylas") { ShareQrScreen() }
         shot("tr-hata-bildir") { FeedbackScreen() }
         shot("tr-atmosfer", atmo = "lavender") { ColorScreen() }
-        shot("tr-atmosfer-koyu", atmo = "ocean", dark = true) { SettingsScreen {} }
-        shot("tr-yazi-boyutu-130", fontScale = 130) { SettingsScreen {} }
+        shot("tr-atmosfer-koyu", atmo = "ocean", dark = true) { SettingsScreen({}) }
+        shot("tr-yazi-boyutu-130", fontScale = 130) { SettingsScreen({}) }
         shot("ar-atmosfer-gun-batimi", qualifiers = "ar", atmo = "sunset") { PrayerScreen() }
         page("tr-dil", "Dil") { LanguageScreen() }
         // Tanıtım (24 Aralık 2026, patronun isteği): 0 söz, 1 bilgi (bildirim + konum), 2 hava, 3 vakitler (yalnız Vakitler'i
@@ -603,7 +604,7 @@ class MoreScreensTest {
         }
         kotlinx.coroutines.runBlocking { Account.signIn("ayse@example.com", "guclu-sifre-1") }
         page("tr-hesap-girisli", "Hesap") { AccountScreen {} }
-        page("tr-ayarlar-hesap", "Ayarlar") { SettingsScreen {} }
+        page("tr-ayarlar-hesap", "Ayarlar") { SettingsScreen({}) }
         // Ayrı hesaplar birleşti: şifre seçimi yapılana kadar yalnız seçim ve çıkış
         choice = true
         page("tr-hesap-sifre-secimi", "Hesap") { AccountScreen {} }

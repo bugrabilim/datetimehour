@@ -24,6 +24,8 @@ class BarAddTest {
     @get:Rule val rule = createComposeRule()
     private val dir = System.getProperty("screens.dir") ?: "build/screens"
 
+    /** 28 Aralık 2026 (patronun isteği): Dünya çubuğa sabit; bir yer boşalınca "Ekle" görünür; Ekle menüsünde uyku ve
+     *  tebrik kartları yok */
     @Test fun addMenu() {
         RuntimeEnvironment.setQualifiers("+tr")
         Prefs.store.edit().putBoolean("notify.asked", true).putBoolean(DialFace.SEEN_KEY, true).commit()
@@ -35,28 +37,26 @@ class BarAddTest {
         Prefs.saveAppearance("light")
         Prefs.saveAccent("amber")
         Prefs.saveUnits("metric")
+        Nav.tab = Tab.CLOCK; Nav.toolsRoute = null
         rule.setContent { AppTheme { Root(Tab.CLOCK.ordinal) } }
+        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.CALENDAR, Tab.WORLD, Tab.TOOLS), Features.barTabs())
         rule.onNodeWithText(L("bar.add")).performClick()
         rule.waitForIdle()
         captureScreenRoboImage("$dir/tr-alt-cubuk-ekle-menu.png")
         rule.onNodeWithText(L("tab.prayer")).performClick()
         rule.waitForIdle()
-        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.TOOLS), Features.barTabs())
-        // Vakitler çubuktan çıkar, yerine Uyku (araç kısayolu) eklenir
-        Features.toggleBar(Tab.PRAYER)
+        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.CALENDAR, Tab.WORLD, Tab.PRAYER, Tab.TOOLS), Features.barTabs())
+        rule.onAllNodesWithText(L("bar.add")).assertCountEquals(0)
+        // Dünya kaldırılamaz; Takvim çıkınca "Ekle" yeniden görünür
+        assertEquals(false, Features.toggleBar(Tab.WORLD))
+        Features.toggleBar(Tab.CALENDAR)
         rule.waitForIdle()
-        rule.onNodeWithText(L("bar.add")).performClick()
-        rule.onNodeWithText(L("sleep.title")).performClick()
+        rule.onAllNodesWithText(L("bar.add")).assertCountEquals(1)
+        Nav.tab = Tab.CLOCK
         rule.waitForIdle()
-        assertEquals(listOf("sleep"), Features.barTools)
-        assertEquals(Tab.TOOLS, Nav.tab)
-        assertEquals("sleep", Nav.toolsRoute)
-        captureScreenRoboImage("$dir/tr-alt-cubuk-uyku.png")
-        Features.saveBarTools(emptyList())
+        captureScreenRoboImage("$dir/tr-alt-cubuk-bos-yer.png")
     }
 
-    /** 25 Aralık 2026 (patronun TestFlight 36 bildirimi): varsayılan Saat · Hava · Takvim · Vakitler · Ekle · Tümü; "Ekle"den
-     *  Dünya saatleri çubuğa sabitlenir (geri düğmesi yok), çubuk dolunca "Ekle" kalkar; Ayarlar › Alt çubuk */
     @Test fun worldPinsAndSettings() {
         RuntimeEnvironment.setQualifiers("+tr")
         Prefs.store.edit().putBoolean("notify.asked", true).putBoolean(DialFace.SEEN_KEY, true).commit()
@@ -64,25 +64,24 @@ class BarAddTest {
         android.provider.Settings.Global.putFloat(RuntimeEnvironment.getApplication().contentResolver,
             android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
         Features.save(setOf(Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.TOOLS))
-        Features.saveBarTools(emptyList())
         Features.saveBar(Onboarding.QUICK)
         Prefs.saveAppearance("light"); Prefs.saveAccent("amber"); Prefs.saveUnits("metric")
         Nav.tab = Tab.CALENDAR; Nav.toolsRoute = null
         rule.setContent { AppTheme { Root(Tab.CALENDAR.ordinal) } }
         rule.waitForIdle()
-        assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.TOOLS), Features.barTabs())
-        captureScreenRoboImage("$dir/tr-alt-cubuk-varsayilan.png")
-        rule.onNodeWithText(L("bar.add")).performClick()
-        rule.onNodeWithText(L("world.h1")).performClick()
-        rule.waitForIdle()
         assertEquals(listOf(Tab.CLOCK, Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.WORLD, Tab.TOOLS), Features.barTabs())
-        assertEquals(Tab.WORLD, Nav.tab)
         assertEquals(0, Features.barRoom)
         rule.onAllNodesWithText(L("bar.add")).assertCountEquals(0)
-        captureScreenRoboImage("$dir/tr-alt-cubuk-dunya.png")
+        captureScreenRoboImage("$dir/tr-alt-cubuk-varsayilan.png")
         Nav.tab = Tab.TOOLS; Nav.toolsRoute = "features"
         rule.waitForIdle()
         captureScreenRoboImage("$dir/tr-ayarlar-alt-cubuk.png")
+        Nav.toolsRoute = null
+        rule.waitForIdle()
+        captureScreenRoboImage("$dir/tr-tumu.png")
+        Nav.tab = Tab.CLOCK
+        rule.waitForIdle()
+        captureScreenRoboImage("$dir/tr-saat-araclar.png")
         Features.saveBar(listOf(Tab.WEATHER, Tab.CALENDAR))
     }
 
