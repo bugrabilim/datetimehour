@@ -4,9 +4,8 @@ import AppIntents
 // MARK: Ayarlar
 
 struct SettingsView: View {
-    /// Tümü'deki Ayarlar grubunun düğmesinden açılınca yalnız o grup (28 Aralık 2026): general, look, clock, backup, support
+    /// Tümü'deki Ayarlar grubunun düğmesinden açılınca yalnız o grup (28 Aralık 2026): general, look, support
     var group: String? = nil
-    @AppStorage("h12") private var h12 = false
     @AppStorage("keepAwake") private var keepAwake = true
     @AppStorage("appearance") private var appearance = "system"
     @AppStorage("units") private var units = Units.systemDefault
@@ -22,8 +21,7 @@ struct SettingsView: View {
     private func inGroup(_ g: String) -> Bool { group == nil || group == g }
 
     /// Grupların adları (Tümü'deki düğmeler ve sayfa başlıkları; Android SETTINGS_GROUP_TITLES ile aynı)
-    static let groupTitles = ["general": "settings.color.general", "look": "settings.group.look", "clock": "tab.clock",
-                              "backup": "settings.group.backup", "support": "support.title"]
+    static let groupTitles = ["general": "settings.color.general", "look": "settings.group.look", "support": "support.title"]
 
     private func shows(_ keys: String...) -> Bool {
         let q = query.trimmingCharacters(in: .whitespaces)
@@ -31,15 +29,15 @@ struct SettingsView: View {
     }
 
     var body: some View {
-        // Beş başlık (2. analiz #198): Genel, Renk ve görünüm, Saat, Yedek ve kısayollar, Destek; satırda şimdiki değer,
+        // Üç başlık (28 Aralık 2026, soru 20): Genel, Renk ve görünüm, Destek; satırda şimdiki değer,
         // uzun açıklamalar alt sayfada, en üstte arama
-        let general = ["features.barTitle", "bar.add", "settings.location", "settings.notifications", "perms.title", "lang.title", "settings.units",
-                       "settings.pressureUnit", "client.formatLabel", "settings.keepAwake"]
+        // Başka sayfada da duranlar ayarlardan kalktı (28 Aralık 2026, patronun kararı, soru 20): konum (Vakitler ve Hava'nın
+        // sağ üstü), 24/12 (Saat görünümü), Saat grubu (saat ekranı › Daha fazla); arama onları yine bulur (AllPrefs.settings)
+        let general = ["features.barTitle", "bar.add", "settings.notifications", "perms.title", "lang.title", "settings.units",
+                       "settings.pressureUnit", "settings.keepAwake", "sync.title", "siri.title"]
         let look = ["settings.color", "settings.appearance", "fontScale.title"]
-        let clock = ["look.title", "home.customize", "home.editScreen", "dial.title", "night.title"]
-        let backup = ["sync.title", "siri.title"]
         let support = ["support.title", "support.rate", "support.share", "support.qr", "account.fbTitle", "support.moreApps",
-                       "support.version", "badges.h1", "settings.about", "onboard.replay"]
+                       "support.version", "settings.about", "onboard.replay"]
         Form {
             // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı; satırda e-posta ya da "Giriş yapılmadı"
             if group == nil, shows("account.title", "account.signIn", "account.signUp", "account.delete", "account.download") {
@@ -47,9 +45,6 @@ struct SettingsView: View {
             }
             if inGroup("general"), general.contains(where: { shows($0) }) {
                 Section(L("settings.color.general")) {
-                    if shows("settings.location") {
-                        LabeledContent { PlacePicker(font: .body) } label: { BoxLabel(L("settings.location"), duo: "pin", tint: Theme.sage) }
-                    }
                     // Alt çubuk (25 Aralık 2026, patronun isteği: kolay bulunsun diye Genel'in başında)
                     if shows("features.barTitle", "bar.add") {
                         NavigationLink { FeaturesView() } label: { BoxLabel(L("features.barTitle"), duo: "grid", tint: Theme.sage) }
@@ -74,12 +69,6 @@ struct SettingsView: View {
                             Text(L("countdowns.unit.auto")).tag("auto")
                             ForEach(["hPa", "mmHg", "inHg"], id: \.self) { Text($0).tag($0) }
                         } label: { BoxLabel(L("settings.pressureUnit"), duo: "gauge", tint: Theme.sage) }
-                    }
-                    if shows("client.formatLabel") {
-                        Picker(selection: $h12) {
-                            Text(L("client.format24")).tag(false)
-                            Text(L("client.format12")).tag(true)
-                        } label: { BoxLabel(L("client.formatLabel"), duo: "clock", tint: Theme.sage) }
                     }
                     if shows("settings.keepAwake") {
                         Toggle(isOn: $keepAwake) { BoxLabel(L("settings.keepAwake"), duo: "sun", tint: Theme.sage) }
@@ -108,19 +97,9 @@ struct SettingsView: View {
                     if shows("fontScale.title") { FontScaleRow() }
                 }
             }
-            if inGroup("clock"), clock.contains(where: { shows($0) }) {
-                Section(L("tab.clock")) {
-                    if shows("look.title", "dial.title", "night.title") {
-                        NavigationLink { AppearanceView() } label: { BoxLabel(L("look.title"), duo: "clock", tint: Theme.terra) }
-                    }
-                    // Saat ekranındaki "Düzenle" düğmesinin yerine (4 Kasım 2026, sahibin isteği)
-                    if shows("home.customize", "home.editScreen") {
-                        NavigationLink { HomeItemsView() } label: { BoxLabel(L("home.editScreen"), duo: "homeitems", tint: Theme.terra) }
-                    }
-                }
-            }
-            if inGroup("backup"), backup.contains(where: { shows($0) }) {
-                Section(L("settings.group.backup")) {
+            // Yedek ve kısayollar (28 Aralık 2026: ayrı kutu kalktı, Genel'in sonunda)
+            if inGroup("general"), shows("sync.title", "siri.title") {
+                Section {
                     // Sunucusuz eşitleme (CloudSync.swift): aynı Apple hesabındaki cihazlar arasında, iCloud anahtar-değer deposu
                     if shows("sync.title") {
                         Toggle(isOn: Binding(get: { syncOn }, set: { syncOn = $0; CloudSync.setEnabled($0) })) {
@@ -145,15 +124,14 @@ struct SettingsView: View {
                 SupportSection()
                 // Hakkında Ayarlar'dadır (Seçenek B); rozetler Tümü'nde, Tümü yokken (hiçbir özellik açık değil) burada
                 Section {
-                    // Rozetler 25 Aralık 2026'dan beri yalnız burada (Tümü'nden çıktı)
-                    NavigationLink { BadgesView() } label: { BoxLabel(L("badges.h1"), duo: "medal", tint: Theme.gold) }
+                    // Rozetler yalnız ayarlar ızgarasındaki kendi karesinde (28 Aralık 2026, soru 20)
                     NavigationLink { AboutView() } label: { BoxLabel(L("settings.about"), duo: "info", tint: Theme.gold) }
                     // İlk kurulumdaki altı adımlık tanıtım (4 Kasım 2026, sahibin isteği)
                     Button { Onboarding.replay() } label: { BoxLabel(L("onboard.replay"), duo: "cap", tint: Theme.gold) }
                         .foregroundStyle(Theme.text)
                 }
             }
-            if group == nil, ![general, look, clock, backup, support].joined().contains(where: { shows($0) }) {
+            if group == nil, ![general, look, support].joined().contains(where: { shows($0) }) {
                 ContentUnavailableView.search(text: query)
             }
         }

@@ -20,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.AccountCircle
@@ -178,8 +179,6 @@ object AllPrefs {
         AllEntry("set:account", "account.title", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "account"),
         AllEntry("set:general", "settings.color.general", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:general"),
         AllEntry("set:look", "settings.group.look", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:look"),
-        AllEntry("set:clock", "tab.clock", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:clock"),
-        AllEntry("set:backup", "settings.group.backup", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:backup"),
         AllEntry("set:support", "support.title", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:support"),
         // Rozetler kendi karesiyle (28 Aralık 2026, patron: "Rozetler butonu nerede göremiyorum")
         AllEntry("set:badges", "badges.h1", Icons.Filled.MilitaryTech, AllCat.SETTINGS, null, route = "badges"),
@@ -199,22 +198,25 @@ object AllPrefs {
         "sunpath" to "sunset", "photo" to "aperture", "panchang" to "sunrise", "zodiac" to "milkyway", "prayer" to "mosque", "qibla" to "compass", "quran" to "book",
         "zikir" to "beads", "track" to "checklist", "circles" to "people", "groups" to "people", "duas" to "hands", "esma" to "sparkles", "kaaba" to "kaaba", "hadith" to "scroll",
         "guide" to "guide", "reldays" to "star_crescent", "greet" to "love_letter", "greetN" to "party", "zakat" to "coin",
-        "settings" to "gear", "badges" to "medal",
+        "settings" to "gear", "badges" to "medal", "location" to "pin",
         "appearance" to "clock", "color" to "palette", "dials" to "dial", "widgets" to "widgets", "homeItems" to "homeitems",
         "features" to "features", "notifications" to "bell", "language" to "language", "about" to "info", "shareQr" to "qr",
         "account" to "account", "reportProblem" to "mail", "countdowns" to "hourglass",
-        "set:account" to "account", "set:general" to "gear", "set:look" to "palette", "set:clock" to "clock", "set:backup" to "backup", "set:support" to "info", "set:badges" to "medal",
+        "set:account" to "account", "set:general" to "gear", "set:look" to "palette", "set:support" to "info", "set:badges" to "medal",
     )[id.removePrefix("s:")]?.takeIf { DuoIcons.has(it) || Meteocons.has(it) || LineIcons.get(it).isNotEmpty() }
 
     /** Aramada ayar sayfaları da çıkar (Ayarlar'ın alt sayfaları) */
     val settings: List<AllEntry> = listOf(
         AllEntry("s:settings", "settings.title", Icons.Filled.Settings, AllCat.MORE, null, route = "settings"),
-        AllEntry("s:appearance", "look.title", Icons.Filled.Watch, AllCat.MORE, null, route = "appearance"),
+        AllEntry("s:appearance", "look.title", Icons.Filled.Watch, AllCat.MORE, null, route = "appearance",
+            words = "clock.type client.formatLabel client.format24 client.format12 look.seconds"),
+        // Konum ayarlardan kalktı (28 Aralık 2026, soru 20): aramada Hava sayfasını açar, konum sağ üstte
+        AllEntry("s:location", "settings.location", Icons.Filled.Place, AllCat.MORE, null, tab = Tab.WEATHER),
         AllEntry("s:color", "settings.color", Icons.Filled.Palette, AllCat.MORE, null, route = "color"),
         AllEntry("s:dials", "dial.title", Icons.Filled.ColorLens, AllCat.MORE, null, route = "dials"),
         AllEntry("s:widgets", "widgets.gallery", Icons.Filled.Widgets, AllCat.MORE, null, route = "widgets"),
         AllEntry("s:badges", "badges.h1", Icons.Filled.MilitaryTech, AllCat.MORE, null, route = "badges"),
-        AllEntry("s:homeItems", "home.customize", Icons.Filled.Apps, AllCat.MORE, null, route = "homeItems"),
+        AllEntry("s:homeItems", "home.customize", Icons.Filled.Apps, AllCat.MORE, null, route = "homeItems", words = "home.editScreen home.edit"),
         AllEntry("s:notifications", "settings.notifications", Icons.Filled.Notifications, AllCat.MORE, null, route = "notifications"),
         AllEntry("s:language", "lang.title", Icons.Filled.Language, AllCat.MORE, null, route = "language"),
         AllEntry("s:account", "account.title", Icons.Filled.AccountCircle, AllCat.MORE, null, route = "account", words = "account.signIn"),

@@ -41,9 +41,8 @@ struct SupportSection: View {
             NavigationLink { FeedbackView() } label: { BoxLabel(L("account.fbTitle"), duo: "mail", tint: Theme.gold) }
             Link(destination: Support.bumba) { BoxLabel(L("support.moreApps"), duo: "grid", tint: Theme.gold) }
             LabeledContent(L("support.version"), value: Support.version)
-        } header: {
-            Text(L("support.title"))
         }
+        // Başlık sayfanın kendisinde (28 Aralık 2026: tekrar eden başlık kalktı)
     }
 }
 

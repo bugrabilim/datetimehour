@@ -92,8 +92,6 @@ enum AllPrefs {
         AllEntry(id: "set:account", titleKey: "account.title", icon: "person.crop.circle", cat: .settings, feature: nil, route: .account),
         AllEntry(id: "set:general", titleKey: "settings.color.general", icon: "gearshape", cat: .settings, feature: nil, route: .settingsGroup("general")),
         AllEntry(id: "set:look", titleKey: "settings.group.look", icon: "paintpalette", cat: .settings, feature: nil, route: .settingsGroup("look")),
-        AllEntry(id: "set:clock", titleKey: "tab.clock", icon: "clock", cat: .settings, feature: nil, route: .settingsGroup("clock")),
-        AllEntry(id: "set:backup", titleKey: "settings.group.backup", icon: "icloud", cat: .settings, feature: nil, route: .settingsGroup("backup")),
         AllEntry(id: "set:support", titleKey: "support.title", icon: "info.circle", cat: .settings, feature: nil, route: .settingsGroup("support")),
         // Rozetler kendi karesiyle (28 Aralık 2026, patron: "Rozetler butonu nerede göremiyorum")
         AllEntry(id: "set:badges", titleKey: "badges.h1", icon: "rosette", cat: .settings, feature: nil, route: .badges),
@@ -106,11 +104,15 @@ enum AllPrefs {
     /// Aramada ayar sayfaları da çıkar
     static let settings: [AllEntry] = [
         AllEntry(id: "s:settings", titleKey: "settings.title", icon: "gearshape", cat: .more, feature: nil, route: .settings),
-        AllEntry(id: "s:appearance", titleKey: "look.title", icon: "clock", cat: .more, feature: nil, route: .appearance),
+        AllEntry(id: "s:appearance", titleKey: "look.title", icon: "clock", cat: .more, feature: nil, route: .appearance,
+                 words: ["clock.type", "client.formatLabel", "client.format24", "client.format12", "look.seconds"]),
+        // Konum ayarlardan kalktı (28 Aralık 2026, soru 20): aramada Hava sayfasını açar, konum sağ üstte
+        AllEntry(id: "s:location", titleKey: "settings.location", icon: "mappin", cat: .more, feature: nil, tab: .weather),
         AllEntry(id: "s:color", titleKey: "settings.color", icon: "paintpalette", cat: .more, feature: nil, route: .color),
         AllEntry(id: "s:dials", titleKey: "dial.title", icon: "circle.dashed", cat: .more, feature: nil, route: .dials),
         AllEntry(id: "s:widgets", titleKey: "widgets.gallery", icon: "square.grid.2x2", cat: .more, feature: nil, route: .widgets),
-        AllEntry(id: "s:homeItems", titleKey: "home.customize", icon: "list.bullet", cat: .more, feature: nil, route: .homeItems),
+        AllEntry(id: "s:homeItems", titleKey: "home.customize", icon: "list.bullet", cat: .more, feature: nil, route: .homeItems,
+                 words: ["home.editScreen", "home.edit"]),
         AllEntry(id: "s:notifications", titleKey: "settings.notifications", icon: "bell", cat: .more, feature: nil, route: .notifications),
         AllEntry(id: "s:language", titleKey: "lang.title", icon: "globe", cat: .more, feature: nil, route: .language),
         AllEntry(id: "s:about", titleKey: "settings.about", icon: "info.circle", cat: .more, feature: nil, route: .about),
