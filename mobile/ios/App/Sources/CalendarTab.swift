@@ -103,7 +103,8 @@ struct CalendarTab: View {
             }
             .themedBackground()
             .listStyle(.plain)
-            .navigationBarTitleDisplayMode(.large)
+            // Başlık yok: büyük başlık düzeni + ile takvim arasında boş alan bırakıyordu (28 Aralık 2026, patronun isteği)
+            .navigationBarTitleDisplayMode(.inline)
             .onAppear { if !CalPrefs.modes.contains(mode) { mode = "month" } }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
