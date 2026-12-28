@@ -295,8 +295,6 @@ private fun QuranCredits() {
         Text(L("quran.credit"), color = Theme.c.muted, fontSize = 12.sp)
         Text("tanzil.net", Modifier.clickable { openUrl(context, "https://tanzil.net") }, color = Theme.c.accent, fontSize = 12.sp)
         Text("kuran.diyanet.gov.tr", Modifier.clickable { openUrl(context, "https://kuran.diyanet.gov.tr") }, color = Theme.c.accent, fontSize = 12.sp)
-        Text(L("quran.tjCredit"), color = Theme.c.muted, fontSize = 12.sp)
-        Text("github.com/cpfair/quran-tajweed", Modifier.clickable { openUrl(context, "https://github.com/cpfair/quran-tajweed") }, color = Theme.c.accent, fontSize = 12.sp)
         if (Quran.mealSite == "kemenag") {
             Text(L("quran.creditKemenag"), color = Theme.c.muted, fontSize = 12.sp)
             Text("quran.kemenag.go.id", Modifier.clickable { openUrl(context, "https://quran.kemenag.go.id") }, color = Theme.c.accent, fontSize = 12.sp)
@@ -316,8 +314,8 @@ fun SuraScreen(sura: Int, startAya: Int, onBack: () -> Unit) {
     var size by remember { mutableIntStateOf(Prefs.store.getInt("quran.size", 24)) }
     var showEn by remember { mutableStateOf(Prefs.store.getBoolean("quran.en", Strings.lang == "en" || Strings.lang == "de")) }
     var showTl by remember { mutableStateOf(Prefs.store.getBoolean("quran.tl", false)) }
-    var showTj by remember { mutableStateOf(Prefs.store.getBoolean("quran.tajweed", false)) }
-    if (showTj) remember { Quran.loadTajweed(context) }
+    // Tecvit renkleri kalktı (28 Aralık 2026, patronun kararı, soru 17)
+    val showTj = false
     var mark by remember { mutableStateOf(Quran.bookmark) }
     var themeId by remember { mutableStateOf(QuranPlan.theme) }
     val pal = QuranPlan.palette(themeId)
@@ -350,12 +348,6 @@ fun SuraScreen(sura: Int, startAya: Int, onBack: () -> Unit) {
                     Text(" " + L("quran.listen"), color = Theme.c.accent)
                     Icon(Icons.AutoMirrored.Filled.OpenInNew, null, tint = Theme.c.accent, modifier = Modifier.padding(start = 4.dp).size(16.dp))
                 }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(L("quran.tajweed"), Modifier.weight(1f), color = pal.ink, fontSize = 14.sp)
-                    SoftSwitch(showTj, { showTj = it; Prefs.store.edit().putBoolean("quran.tajweed", it).apply() },
-                        colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-                }
-                if (showTj) TajweedLegend(pal.bg.luminance() < 0.4f, pal.ink)
                 if (Quran.mealSite != null) {
                     TextButton(onClick = { openUrl(context, Quran.mealUrl(sura, 1, s.ayas)) }) {
                         Text(L("quran.${Quran.mealKey}"), color = Theme.c.accent)
@@ -802,13 +794,14 @@ fun TrackerScreen(onBack: () -> Unit) {
                         }
                     }
                     Text(T("track.week", Tracker.weekCount(today)), color = Theme.c.muted, fontSize = 13.sp)
-                    PauseRow { version++ }
+                    // Hayız/nifas duraklatması ve istatistik kartı kalktı (28 Aralık 2026, patronun kararı, soru 15);
+                    // açık kalmış eski duraklatma bir kez kapanır
+                    LaunchedEffect(Unit) { if (TrackX.pausedFrom != null) { TrackX.pausedFrom = null; version++ } }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(L("track.inline"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
                         SoftSwitch(TrackX.inline, { TrackX.inline = it; version++ }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
                     }
                 }
-                TrackerStatsCard(today, version)
                 AppCard {
                     SectionTitle(L("track.kaza"))
                     for (k in Tracker.KAZA) Row(verticalAlignment = Alignment.CenterVertically) {

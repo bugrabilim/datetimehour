@@ -2690,7 +2690,7 @@
     <string name="leaf_kasim">Kasım-Tage: Tag %1$s</string>
     <string name="leaf_prev">Vorheriger Tag</string>
     <string name="leaf_next">Nächster Tag</string>
-    <string name="prayer_method_app">Berechnungsmethode</string>
+    <string name="prayer_method_app">Gebetszeitberechnung</string>
     <string name="prayer_method_appNote">In der Türkei sind die Zeiten des Diyanet offiziell maßgeblich. Ihre Auswahl ändert Zeiten, Benachrichtigungen, Wecker und Monatstabelle; Widgets auf dem Startbildschirm und die Smartwatch bleiben bei der Diyanet-Methode.</string>
     <string name="prayer_arc_title">Sonne und Mond</string>
     <string name="prayer_arc_day">Noch %1$s bis Sonnenuntergang</string>

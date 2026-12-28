@@ -118,6 +118,8 @@ struct NotificationSettingsView: View {
             }
             .themedBackground()
             .tint(Theme.accent)
+            // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, patronun kararı, soru 13)
+            .navigationTitle(L("settings.notifications"))
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(item: $openPrayer) { PerPrayerSettings(prayer: $0) }
             .toolbar {

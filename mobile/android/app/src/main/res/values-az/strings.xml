@@ -2690,7 +2690,7 @@
     <string name="leaf_kasim">Qasım günləri: %1$s. gün</string>
     <string name="leaf_prev">Əvvəlki gün</string>
     <string name="leaf_next">Növbəti gün</string>
-    <string name="prayer_method_app">Hesablama üsulu</string>
+    <string name="prayer_method_app">Vaxt hesablaması</string>
     <string name="prayer_method_appNote">Türkiyədə rəsmi vaxtlar Diyanətindir. Seçiminiz vaxtları, bildirişləri, siqnalları və aylıq cədvəli dəyişir; ana ekran vidcetləri və qol saatı Diyanət üsulunu saxlayır.</string>
     <string name="prayer_arc_title">Günəş və Ay</string>
     <string name="prayer_arc_day">Günəşin batmasına %1$s</string>

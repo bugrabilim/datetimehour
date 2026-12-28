@@ -129,7 +129,7 @@
     <string name="wear_noLocation">Lokasi tidak tersedia; memaparkan Istanbul.</string>
     <string name="wear_phonePlace">Tempat daripada iPhone</string>
     <string name="wear_today">Hari ini</string>
-    <string name="prayer_method_app">Kaedah pengiraan</string>
+    <string name="prayer_method_app">Pengiraan waktu solat</string>
     <string name="prayer_method_appNote">Di Turki, jadual rasmi ialah jadual Diyanet. Pilihan anda mengubah waktu, pemberitahuan, penggera dan jadual bulanan; widget skrin utama dan jam tangan tetap menggunakan kaedah Diyanet.</string>
     <string name="prayer_arc_title">Matahari dan Bulan</string>
     <string name="prayer_arc_day">%1$s lagi ke matahari terbenam</string>

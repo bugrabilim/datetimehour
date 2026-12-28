@@ -112,7 +112,7 @@ struct KaabaView: View {
         }
         .themedBackground()
         .navigationTitle(L("kaaba.h1"))
-        .hiddenPageTitle()
+        // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, soru 13)
         .navigationBarTitleDisplayMode(.large)
     }
 }

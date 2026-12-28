@@ -110,8 +110,6 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         // Halkalar ve gruplar tek sayfa (25 Aralık 2026)
         "circles", "groups" -> GroupsHub(route) { onRoute(null) }
         "track" -> TrackerScreen { onRoute(null) }
-        "elifba" -> ElifbaScreen { onRoute(null) }
-        "inherit" -> InheritScreen { onRoute(null) }
         "zakat" -> ZakatScreen { onRoute(null) }
         "reldays" -> ReligiousDaysScreen { onRoute(null) }
         "greet" -> GreetingScreen(onBack = if (fromBar) null else ({ onRoute(null) }))

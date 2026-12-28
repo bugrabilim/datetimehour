@@ -2690,7 +2690,7 @@
     <string name="leaf_kasim">카슴 기간: %1$s일째</string>
     <string name="leaf_prev">전날</string>
     <string name="leaf_next">다음 날</string>
-    <string name="prayer_method_app">계산 방법</string>
+    <string name="prayer_method_app">기도 시간 계산</string>
     <string name="prayer_method_appNote">튀르키예에서 공식 시간은 디야넷의 것입니다. 선택한 방법에 따라 시간, 알림, 알람, 월간 표가 바뀝니다. 홈 화면 위젯과 워치는 디야넷 방법을 유지합니다.</string>
     <string name="prayer_arc_title">태양과 달</string>
     <string name="prayer_arc_day">일몰까지 %1$s</string>

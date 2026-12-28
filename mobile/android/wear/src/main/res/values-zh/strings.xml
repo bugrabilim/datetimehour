@@ -129,7 +129,7 @@
     <string name="wear_noLocation">无法获取位置；显示伊斯坦布尔。</string>
     <string name="wear_phonePlace">iPhone上的地点</string>
     <string name="wear_today">今天</string>
-    <string name="prayer_method_app">计算方法</string>
+    <string name="prayer_method_app">礼拜时间计算</string>
     <string name="prayer_method_appNote">在土耳其，官方时间以迪亚内特为准。您的选择会改变时间、通知、闹钟和每月时间表；主屏幕小组件和手表仍使用迪亚内特方法。</string>
     <string name="prayer_arc_title">太阳和月亮</string>
     <string name="prayer_arc_day">距日落%1$s</string>

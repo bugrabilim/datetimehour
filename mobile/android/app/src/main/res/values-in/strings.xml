@@ -2690,7 +2690,7 @@
     <string name="leaf_kasim">Hari Kasım: hari ke-%1$s</string>
     <string name="leaf_prev">Hari sebelumnya</string>
     <string name="leaf_next">Hari berikutnya</string>
-    <string name="prayer_method_app">Metode perhitungan</string>
+    <string name="prayer_method_app">Perhitungan waktu salat</string>
     <string name="prayer_method_appNote">Di Turki, jadwal resmi adalah jadwal Diyanet. Pilihan Anda mengubah waktu, notifikasi, alarm, dan tabel bulanan; widget layar utama dan jam tangan tetap memakai metode Diyanet.</string>
     <string name="prayer_arc_title">Matahari dan Bulan</string>
     <string name="prayer_arc_day">%1$s lagi menuju matahari terbenam</string>

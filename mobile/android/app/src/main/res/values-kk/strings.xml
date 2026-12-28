@@ -2690,7 +2690,7 @@
     <string name="leaf_kasim">Қасым күндері: %1$s-күн</string>
     <string name="leaf_prev">Алдыңғы күн</string>
     <string name="leaf_next">Келесі күн</string>
-    <string name="prayer_method_app">Есептеу әдісі</string>
+    <string name="prayer_method_app">Намаз уақытын есептеу</string>
     <string name="prayer_method_appNote">Түркияда ресми уақыттар — Diyanet уақыттары. Таңдауыңыз уақыттарды, хабарландыруларды, оятқыштарды және айлық кестені өзгертеді; басты экран виджеттері мен сағат Diyanet әдісінде қалады.</string>
     <string name="prayer_arc_title">Күн және Ай</string>
     <string name="prayer_arc_day">Күн батқанға дейін %1$s</string>

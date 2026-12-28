@@ -2690,7 +2690,7 @@
     <string name="leaf_kasim">Kasım günleri: %1$s. gün</string>
     <string name="leaf_prev">Önceki gün</string>
     <string name="leaf_next">Sonraki gün</string>
-    <string name="prayer_method_app">Hesap yöntemi</string>
+    <string name="prayer_method_app">Vakit hesaplama</string>
     <string name="prayer_method_appNote">Türkiye\'de resmî vakitler Diyanet\'indir. Seçim vakitleri, bildirimleri, alarmları ve aylık çizelgeyi değiştirir; ana ekran widget\'ları ve saat Diyanet yöntemiyle kalır.</string>
     <string name="prayer_arc_title">Güneş ve Ay</string>
     <string name="prayer_arc_day">Gün batımına %1$s</string>

@@ -129,7 +129,7 @@
     <string name="wear_noLocation">تعذّر تحديد الموقع؛ يتم عرض إسطنبول.</string>
     <string name="wear_phonePlace">المكان من iPhone</string>
     <string name="wear_today">اليوم</string>
-    <string name="prayer_method_app">طريقة الحساب</string>
+    <string name="prayer_method_app">حساب أوقات الصلاة</string>
     <string name="prayer_method_appNote">المواقيت الرسمية في تركيا هي مواقيت رئاسة الشؤون الدينية. يغيّر اختيارك المواقيت والإشعارات والمنبهات والجدول الشهري؛ أما أدوات الشاشة الرئيسية والساعة الذكية فتبقى على طريقة ديانت.</string>
     <string name="prayer_arc_title">الشمس والقمر</string>
     <string name="prayer_arc_day">%1$s حتى الغروب</string>

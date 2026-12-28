@@ -368400,133 +368400,133 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hesap yöntemi"
+            "value": "Vakit hesaplama"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Calculation method"
+            "value": "Prayer time calculation"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Berechnungsmethode"
+            "value": "Gebetszeitberechnung"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hesablama üsulu"
+            "value": "Vaxt hesablaması"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "طريقة الحساب"
+            "value": "حساب أوقات الصلاة"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Metode perhitungan"
+            "value": "Perhitungan waktu salat"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "حساب کا طریقہ"
+            "value": "اوقاتِ نماز کا حساب"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "روش محاسبه"
+            "value": "محاسبه اوقات نماز"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Méthode de calcul"
+            "value": "Calcul des horaires"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Метод расчёта"
+            "value": "Расчёт времени намаза"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "計算方法"
+            "value": "礼拝時刻の計算"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "계산 방법"
+            "value": "기도 시간 계산"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "计算方法"
+            "value": "礼拜时间计算"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paraan ng pagkuwenta"
+            "value": "Pagkuwenta ng oras ng dasal"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "วิธีคำนวณ"
+            "value": "การคำนวณเวลาละหมาด"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Método de cálculo"
+            "value": "Cálculo de horarios"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Método de cálculo"
+            "value": "Cálculo dos horários"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "गणना विधि"
+            "value": "नमाज़ समय की गणना"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "হিসাবের পদ্ধতি"
+            "value": "নামাজের সময় গণনা"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaedah pengiraan"
+            "value": "Pengiraan waktu solat"
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hisoblash usuli"
+            "value": "Namoz vaqtini hisoblash"
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Есептеу әдісі"
+            "value": "Намаз уақытын есептеу"
           }
         }
       }

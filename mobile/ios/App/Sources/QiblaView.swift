@@ -90,14 +90,10 @@ struct QiblaView: View {
                 }
                 facts(place: place, q: q, atKaaba: atKaaba)
                 if !atKaaba {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(L("qibla.map")).font(.headline).foregroundStyle(Theme.text)
-                        QiblaRouteMap(place: place)
-                    }
-                    .card()
+                    // Kâbe'ye uzanan yol haritası kalktı (28 Aralık 2026, patronun kararı, soru 17)
                     // Açıklamalar "Nasıl çalışır?"ta (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4)
                     HowItWorks(sections: [(L("qibla.angle"), L("qibla.angleNote")), (L("qibla.time"), L("qibla.timeNote")),
-                                          (L("qibla.rashdul"), L("qibla.rashdulNote")), (L("qibla.map"), L("qibla.mapNoteIos"))])
+                                          (L("qibla.rashdul"), L("qibla.rashdulNote"))])
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 NavigationLink {
@@ -124,7 +120,7 @@ struct QiblaView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("qibla.title"))
-        .hiddenPageTitle()
+        // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, soru 13)
         .navigationBarTitleDisplayMode(.large)
         .onAppear { compass.start() }
         .onDisappear { compass.stop() }
@@ -397,7 +393,7 @@ struct NearbyMosquesView: View {
         }
         .themedBackground()
         .navigationTitle(L("qibla.mosques"))
-        .hiddenPageTitle()
+        // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, soru 13)
         .navigationBarTitleDisplayMode(.large)
         .task { await load() }
         .fullScreenCover(isPresented: $bigMap) {

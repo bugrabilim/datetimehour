@@ -2690,7 +2690,7 @@
     <string name="leaf_kasim">Kasım days: day %1$s</string>
     <string name="leaf_prev">Previous day</string>
     <string name="leaf_next">Next day</string>
-    <string name="prayer_method_app">Calculation method</string>
+    <string name="prayer_method_app">Prayer time calculation</string>
     <string name="prayer_method_appNote">In Türkiye the official times are Diyanet\'s. Your choice changes the times, notifications, alarms and monthly table; home screen widgets and the watch keep the Diyanet method.</string>
     <string name="prayer_arc_title">Sun and Moon</string>
     <string name="prayer_arc_day">%1$s until sunset</string>

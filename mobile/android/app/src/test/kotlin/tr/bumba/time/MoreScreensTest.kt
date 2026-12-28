@@ -370,8 +370,6 @@ class MoreScreensTest {
         QiblaPrefs.toggle(Mosque("Süleymaniye Camii", 41.0162, 28.9640, 0.0))
         shot("tr-yakindaki-camiler") { NearbyMosquesScreen {} }
         QiblaPrefs.saveStyle("gold")
-        shot("tr-kible-altin", dark = true) { QiblaScreen {} }
-        shot("tr-kible-harita") { androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(16.dp)) { QiblaRouteMap(41.0, 29.0, "İstanbul"); QiblaRouteMap(40.7, -74.0, "New York") } }
         QiblaPrefs.saveStyle("classic")
         // Büyük daire: İstanbul'dan Kâbe'ye çizgi başta İstanbul'da, sonda Kâbe'de; kesit 2:1
         val route = QiblaPrefs.route(41.0, 29.0)
@@ -390,10 +388,6 @@ class MoreScreensTest {
         shot("tr-kuran-fatiha") { SuraScreen(1, 1) {} }
         shot("en-kuran-yasin", "en") { SuraScreen(36, 1) {} }
         shot("ar-kuran-koyu", "ar", dark = true) { SuraScreen(112, 1) {} }
-        Prefs.store.edit().putBoolean("quran.tajweed", true).apply()
-        shot("tr-kuran-tecvit", "tr-h1400dp") { SuraScreen(2, 1) {} }
-        shot("tr-kuran-tecvit-koyu", dark = true) { SuraScreen(112, 1) {} }
-        Prefs.store.edit().putBoolean("quran.tajweed", false).apply()
         Quran.bookmark = null
         shot("tr-dualar") { DuasScreen {} }
         Prefs.store.edit().putString("zikir.kind", "subhanallah").putInt("zikir.target", 33).putBoolean("zikir.tesbihat", true)
@@ -445,7 +439,6 @@ class MoreScreensTest {
         Prefs.store.edit().putString("quran.theme", "sepia").putInt("quran.goal", 20)
             .putString("quran.hatim", org.json.JSONObject().put("s", today.minusDays(40).toString()).put("i", 0).put("n", 2).toString()).commit()
         shot("tr-kuran-hatim") { QuranScreen {} }
-        shot("tr-kuran-sepya") { SuraScreen(36, 1) {} }
         Quran.bookmark = null
         Prefs.store.edit().remove("quran.theme").remove("quran.goal").remove("quran.hatim").commit()
         Prefs.store.edit().putString("prayer.visual", "dial").putBoolean("prayer.words", true).commit()
@@ -469,10 +462,6 @@ class MoreScreensTest {
     }
     @Test fun content() {
         shot("tr-esma") { EsmaScreen {} }
-        shot("tr-elifba") { ElifbaScreen {} }
-        shot("tr-miras", "tr-h1600dp") { InheritScreen {} }
-        shot("ar-elifba-koyu", "ar", dark = true) { ElifbaScreen {} }
-        shot("en-elifba", "en") { ElifbaScreen {} }
         shot("ar-esma", "ar") { EsmaScreen {} }
         shot("ur-esma", "ur") { EsmaScreen {} }
         // Urduca koyu temada okunurluk (26 Aralık 2026, Ramazan rakip analizi: rakiplerde koyu temada okunmayan Urduca şikâyeti)
@@ -526,7 +515,8 @@ class MoreScreensTest {
     @Test fun dials() {
         Prefs.store.edit().putBoolean(DialFace.SEEN_KEY, false).commit()
         val t = java.time.ZonedDateTime.of(2026, 11, 3, 10, 9, 36, 0, java.time.ZoneId.of("Europe/Istanbul"))
-        shot("tr-kadranlar") { DialGalleryScreen() }
+        shot("tr-kadranlar", "tr-h2400dp") { DialGalleryScreen() }
+        shot("tr-widget-galerisi", "tr-h2400dp") { WidgetGalleryScreen() }
         shot("tr-kadranlar-koyu", dark = true) { DialGalleryScreen() }
         listOf(DialFace.CHRONO to DialColor.AUTO, DialFace.RADAR to DialColor.AUTO, DialFace.MARBLE to DialColor.BLUE, DialFace.ROMAN to DialColor.GOLD)
             .forEach { (f, c) -> shot("kadran-${f.id}") { AnalogClock(t, Modifier.padding(24.dp), face = f, dialColor = c, tap = false) } }

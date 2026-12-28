@@ -2690,7 +2690,7 @@
     <string name="leaf_kasim">Días de Kasım: día %1$s</string>
     <string name="leaf_prev">Día anterior</string>
     <string name="leaf_next">Día siguiente</string>
-    <string name="prayer_method_app">Método de cálculo</string>
+    <string name="prayer_method_app">Cálculo de horarios</string>
     <string name="prayer_method_appNote">En Turquía los horarios oficiales son los de Diyanet. Su elección cambia los horarios, las notificaciones, las alarmas y la tabla mensual; los widgets de la pantalla de inicio y el reloj mantienen el método de Diyanet.</string>
     <string name="prayer_arc_title">Sol y Luna</string>
     <string name="prayer_arc_day">%1$s hasta la puesta del sol</string>

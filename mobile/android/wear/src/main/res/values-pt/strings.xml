@@ -129,7 +129,7 @@
     <string name="wear_noLocation">Localização indisponível; mostrando Istambul.</string>
     <string name="wear_phonePlace">Local do iPhone</string>
     <string name="wear_today">Hoje</string>
-    <string name="prayer_method_app">Método de cálculo</string>
+    <string name="prayer_method_app">Cálculo dos horários</string>
     <string name="prayer_method_appNote">Na Turquia os horários oficiais são os da Diyanet. Sua escolha muda os horários, as notificações, os alarmes e a tabela mensal; os widgets da tela inicial e o relógio mantêm o método da Diyanet.</string>
     <string name="prayer_arc_title">Sol e Lua</string>
     <string name="prayer_arc_day">%1$s até o pôr do sol</string>

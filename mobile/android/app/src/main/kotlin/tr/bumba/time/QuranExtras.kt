@@ -108,9 +108,10 @@ object QuranPlan {
     // Okuma zemini
     data class Palette(val bg: Color, val card: Color, val ink: Color, val muted: Color, val accentSoft: Color)
     val THEMES = listOf("app", "paper", "sepia", "green", "rose", "night", "dark")
+    /** Okuma zemini seçimi kalktı (28 Aralık 2026, patronun kararı, soru 17): her zaman uygulamanın zemini */
     var theme: String
-        get() = sp.getString("quran.theme", "app") ?: "app"
-        set(v) = sp.edit().putString("quran.theme", v).apply()
+        get() = "app"
+        set(_) {}
 
     @Composable
     fun palette(id: String = theme): Palette = when (id) {
@@ -174,18 +175,6 @@ fun QuranReadingOptions(onTheme: (String) -> Unit) {
     var goal by remember { mutableStateOf(QuranPlan.goal) }
     var theme by remember { mutableStateOf(QuranPlan.theme) }
     val pal = QuranPlan.palette(theme)
-    Text(L("quran.theme"), color = pal.muted, fontSize = 13.sp)
-    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        for (t in QuranPlan.THEMES) {
-            val p = QuranPlan.palette(t)
-            val on = t == theme
-            Row(Modifier.background(p.card, RoundedCornerShape(50)).clickable { theme = t; QuranPlan.theme = t; onTheme(t) }
-                .padding(horizontal = 12.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(12.dp).background(if (on) Theme.c.accent else p.bg, RoundedCornerShape(50)))
-                Text(" " + L("quran.theme.$t"), color = p.ink, fontSize = 13.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Normal)
-            }
-        }
-    }
     ChoiceRow(L("quran.goal"), if (goal == 0) L("quran.goalOff") else T("quran.goalAyas", goal),
         QuranPlan.GOALS.map { it to if (it == 0) L("quran.goalOff") else T("quran.goalAyas", it) }) { goal = it; QuranPlan.goal = it }
     if (goal > 0) {

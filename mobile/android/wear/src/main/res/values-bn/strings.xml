@@ -129,7 +129,7 @@
     <string name="wear_noLocation">অবস্থান পাওয়া যাচ্ছে না; ইস্তাম্বুল দেখানো হচ্ছে।</string>
     <string name="wear_phonePlace">iPhone-এর জায়গা</string>
     <string name="wear_today">আজ</string>
-    <string name="prayer_method_app">হিসাবের পদ্ধতি</string>
+    <string name="prayer_method_app">নামাজের সময় গণনা</string>
     <string name="prayer_method_appNote">তুরস্কে সরকারি সময় দিয়ানেতের। আপনার পছন্দ সময়, নোটিফিকেশন, অ্যালার্ম ও মাসিক তালিকা বদলায়; হোম স্ক্রিন উইজেট ও ঘড়ি দিয়ানেত পদ্ধতিতেই থাকে।</string>
     <string name="prayer_arc_title">সূর্য ও চাঁদ</string>
     <string name="prayer_arc_day">সূর্যাস্তের %1$s বাকি</string>

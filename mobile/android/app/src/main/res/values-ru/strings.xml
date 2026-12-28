@@ -2690,7 +2690,7 @@
     <string name="leaf_kasim">Дни Касыма: день %1$s</string>
     <string name="leaf_prev">Предыдущий день</string>
     <string name="leaf_next">Следующий день</string>
-    <string name="prayer_method_app">Метод расчёта</string>
+    <string name="prayer_method_app">Расчёт времени намаза</string>
     <string name="prayer_method_appNote">В Турции официальное время — по Diyanet. Ваш выбор меняет время, уведомления, будильники и месячную таблицу; виджеты на главном экране и смарт-часы по-прежнему используют метод Diyanet.</string>
     <string name="prayer_arc_title">Солнце и Луна</string>
     <string name="prayer_arc_day">До заката %1$s</string>

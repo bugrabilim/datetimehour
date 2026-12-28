@@ -129,7 +129,7 @@
     <string name="wear_noLocation">Орын қолжетімсіз; Стамбұл көрсетілуде.</string>
     <string name="wear_phonePlace">iPhone-дағы орын</string>
     <string name="wear_today">Бүгін</string>
-    <string name="prayer_method_app">Есептеу әдісі</string>
+    <string name="prayer_method_app">Намаз уақытын есептеу</string>
     <string name="prayer_method_appNote">Түркияда ресми уақыттар — Diyanet уақыттары. Таңдауыңыз уақыттарды, хабарландыруларды, оятқыштарды және айлық кестені өзгертеді; басты экран виджеттері мен сағат Diyanet әдісінде қалады.</string>
     <string name="prayer_arc_title">Күн және Ай</string>
     <string name="prayer_arc_day">Күн батқанға дейін %1$s</string>

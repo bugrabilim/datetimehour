@@ -129,7 +129,7 @@
     <string name="wear_noLocation">Konum alınamadı; İstanbul gösteriliyor.</string>
     <string name="wear_phonePlace">iPhone\'daki yer</string>
     <string name="wear_today">Bugün</string>
-    <string name="prayer_method_app">Hesap yöntemi</string>
+    <string name="prayer_method_app">Vakit hesaplama</string>
     <string name="prayer_method_appNote">Türkiye\'de resmî vakitler Diyanet\'indir. Seçim vakitleri, bildirimleri, alarmları ve aylık çizelgeyi değiştirir; ana ekran widget\'ları ve saat Diyanet yöntemiyle kalır.</string>
     <string name="prayer_arc_title">Güneş ve Ay</string>
     <string name="prayer_arc_day">Gün batımına %1$s</string>

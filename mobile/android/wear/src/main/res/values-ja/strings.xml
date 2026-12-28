@@ -129,7 +129,7 @@
     <string name="wear_noLocation">現在地を取得できないため、イスタンブールを表示しています。</string>
     <string name="wear_phonePlace">iPhoneで選んだ場所</string>
     <string name="wear_today">今日</string>
-    <string name="prayer_method_app">計算方法</string>
+    <string name="prayer_method_app">礼拝時刻の計算</string>
     <string name="prayer_method_appNote">トルコでは公式の時刻はディヤーネットのものです。選んだ方法で時刻、通知、アラーム、月間表が変わります。ホーム画面のウィジェットとウォッチはディヤーネットの方法のままです。</string>
     <string name="prayer_arc_title">太陽と月</string>
     <string name="prayer_arc_day">日の入りまで%1$s</string>

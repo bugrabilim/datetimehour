@@ -112,16 +112,13 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
     )
 
     Column(Modifier.fillMaxSize()) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-        androidx.compose.material3.IconButton(onClick = onBack) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = L("onboard.back"), tint = Theme.c.accent)
-        }
-    }
+    // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, patronun kararı, soru 13)
+    SubBar(L("settings.notifications"), onBack)
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        // Başlık yok, geri tuşu sistemden (27 Aralık 2026, patronun isteği). Düzen: izin satırı (yalnız izin yoksa),
+        // Düzen: izin satırı (yalnız izin yoksa),
         // vakitler (sık satırlar, vaktin adına dokununca o vaktin süre, ses, günleri), genel bildirim zamanı ve ses,
         // en altta kilit ekranında sıradaki vakit ve (Android) sessize alma. iOS'taki NotificationSettingsView ile aynı.
         // Tek izin satırı (27 Aralık 2026, patronun isteği): önce bildirim izni, o varsa Android 12+'da

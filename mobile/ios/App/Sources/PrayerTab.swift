@@ -147,35 +147,7 @@ struct PrayerPanel: View {
             // Bayram namazı (Diyanet: güneş + 38 dk), ezani saat ve Türkiye Takvimi ek vakitleri yalnız Diyanet yönteminde
             let diyanet = PrayerMethod.isDiyanet(place)
             if diyanet { BayramRow(place: place, now: now) }
-            // Gökyüzü kadranı, Ramazan sayacı, kerahat, ezani saat ve ek vakitler alttaki "Daha fazla › Ayrıntılar"da
-            // (25 Aralık 2026 sadeleştirmesi)
         }
-    }
-}
-
-/// Vakitler › Daha fazla › Ayrıntılar: gökyüzü kadranı, Ramazan sayacı, kerahat, ezani saat ve ek vakitler (Diyanet)
-struct PrayerDetailsView: View {
-    var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { context in
-            let place = PlaceModel.shared.place
-            let now = context.date
-            let diyanet = PrayerMethod.isDiyanet(place)
-            ScrollView {
-                VStack(spacing: 16) {
-                    PrayerVisual(now: now, place: place)
-                    RamadanCountdown(place: place)
-                    KerahatBox(entries: place.schedule.entries(on: now), place: place)
-                    if diyanet { EzaniRow(place: place, now: now) }
-                    if diyanet { ExtraTimesBox(place: place, day: place.today) }
-                }
-                .padding(20)
-                .frame(maxWidth: 560)
-                .frame(maxWidth: .infinity)
-            }
-            .background(AppBackdrop().ignoresSafeArea())
-        }
-        .navigationTitle(L("settings.details"))
-        .hiddenPageTitle()
     }
 }
 
@@ -437,7 +409,7 @@ struct MonthlyPrayerView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("prayer.monthly"))
-        .hiddenPageTitle()
+        // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, soru 13)
         .navigationBarTitleDisplayMode(.large)
     }
 }
@@ -569,12 +541,10 @@ private struct PrayerMoreView: View {
             link("coin", L("zakat.title")) { ZakatView() }
             // Tebrik kartları Tümü'den buraya (28 Aralık 2026, patronun isteği)
             link("love_letter", L("greet.title")) { GreetingView() }
-            link("star_crescent", L("worship.others")) { WorshipLinks().navigationTitle(L("worship.title")) }
-            link("sun", L("settings.details")) { PrayerDetailsView() }
-            Button { sharing = true } label: { label("share", L("share.prayer")) }.buttonStyle(.plain)
+            // Ayrıntılar, Vakitleri paylaş ve Diğer ibadet bölümleri (Miras, Elifba) kalktı (28 Aralık 2026, patronun kararı, soru 16)
             link("calendar", L("prayer.monthly")) { MonthlyPrayerView(place: place) }
-            link("sliders", L("prayer.method.app"),
-                PrayerMethod.id(for: place) != "diyanet" || PrayerMethod.hanafi(for: place) ? PrayerMethod.name(PrayerMethod.id(for: place)) : nil) {
+            // "Vakit hesaplama: Diyanet" (soru 14)
+            link("sliders", L("prayer.method.app"), PrayerMethod.name(PrayerMethod.id(for: place))) {
                 PrayerMethodView()
             }
             if let ramadan = CalendarData.shared.nextRamadan(from: CalendarDay(Date())) {
@@ -591,9 +561,12 @@ private struct PrayerMoreView: View {
     private func label(_ icon: String, _ title: String, _ value: String? = nil) -> some View {
         HStack(spacing: 12) {
             DuoChip(name: icon, color: Theme.gold, box: 32, glyph: 19)
-            Text(title).foregroundStyle(Theme.text)
+            // Değer başlığın altında (uzun kurum adı başlığı bölmesin)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).foregroundStyle(Theme.text)
+                if let value { Text(value).font(.footnote).foregroundStyle(Theme.muted).lineLimit(1) }
+            }
             Spacer(minLength: 8)
-            if let value { Text(value).font(.footnote).foregroundStyle(Theme.muted).lineLimit(1) }
             Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
         }
         .frame(minHeight: 44)

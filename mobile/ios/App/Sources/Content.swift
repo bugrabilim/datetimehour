@@ -79,7 +79,7 @@ struct EsmaView: View {
         .searchable(text: $query, prompt: L("esma.search"))
         .themedBackground()
         .navigationTitle(L("esma.title"))
-        .hiddenPageTitle()
+        // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, soru 13)
         .navigationBarTitleDisplayMode(.large)
     }
 }
@@ -135,7 +135,7 @@ struct HadithView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("hadith.title"))
-        .hiddenPageTitle()
+        // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, soru 13)
         .navigationBarTitleDisplayMode(.large)
     }
 }
@@ -206,7 +206,7 @@ struct PrayerGuideView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("guide.title"))
-        .hiddenPageTitle()
+        // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, soru 13)
         .navigationBarTitleDisplayMode(.large)
     }
 }

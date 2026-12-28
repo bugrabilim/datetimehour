@@ -249,8 +249,6 @@ private struct QuranCredits: View {
             Text(L("quran.credit")).font(.caption).foregroundStyle(Theme.muted)
             Link("tanzil.net", destination: URL(string: "https://tanzil.net")!).font(.caption)
             Link("kuran.diyanet.gov.tr", destination: URL(string: "https://kuran.diyanet.gov.tr")!).font(.caption)
-            Text(L("quran.tjCredit")).font(.caption).foregroundStyle(Theme.muted)
-            Link("github.com/cpfair/quran-tajweed", destination: URL(string: "https://github.com/cpfair/quran-tajweed")!).font(.caption)
             if Quran.mealSite == "kemenag" {
                 Text(L("quran.creditKemenag")).font(.caption).foregroundStyle(Theme.muted)
                 Link("quran.kemenag.go.id", destination: URL(string: "https://quran.kemenag.go.id")!).font(.caption)
@@ -336,7 +334,7 @@ struct QuranView: View {
         .searchable(text: $query, prompt: L("quran.search"))
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("quran.title"))
-        .hiddenPageTitle()
+        // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, soru 13)
         .navigationBarTitleDisplayMode(.large)
     }
 }
@@ -349,9 +347,10 @@ struct SuraView: View {
     @AppStorage("quran.size") private var size = 24
     @AppStorage("quran.en") private var showEn = AppLocale.code == "en" || AppLocale.code == "de"
     @AppStorage("quran.tl") private var showTl = false
-    @AppStorage("quran.tajweed") private var showTj = false
+    // Tecvit renkleri kalktı (28 Aralık 2026, patronun kararı, soru 17)
+    private let showTj = false
     @Environment(\.colorScheme) private var scheme
-    @AppStorage(QuranPlan.themeKey) private var theme = "app"
+    private let theme = "app"
 
     var body: some View {
         let s = Quran.data.suras[max(0, min(sura, Quran.data.suras.count) - 1)]
@@ -362,8 +361,6 @@ struct SuraView: View {
                     QuranReadingOptions()
                     Toggle(L("quran.showEn"), isOn: $showEn).tint(Theme.accent).font(.subheadline).foregroundStyle(pal.ink)
                     Toggle(L("quran.showTl"), isOn: $showTl).tint(Theme.accent).font(.subheadline).foregroundStyle(pal.ink)
-                    Toggle(L("quran.tajweed"), isOn: $showTj).tint(Theme.accent).font(.subheadline).foregroundStyle(pal.ink)
-                    if showTj { TajweedLegend(dark: theme == "night" || theme == "dark" || (theme == "app" && scheme == .dark), ink: pal.ink) }
                     Link(destination: Quran.listenURL(sura)) {
                         Label(L("quran.listen"), systemImage: "play.fill")
                     }
@@ -616,7 +613,7 @@ struct DuasView: View {
         .searchable(text: $query, prompt: L("dua.search"))
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("dua.title"))
-        .hiddenPageTitle()
+        // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, soru 13)
         .navigationBarTitleDisplayMode(.large)
     }
 
@@ -827,7 +824,7 @@ struct ZikirView: View {
         }
         .background(AppBackdrop().ignoresSafeArea())
         .navigationTitle(L("zikir.title"))
-        .hiddenPageTitle()
+        // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, soru 13)
         .navigationBarTitleDisplayMode(.large)
         // Tesbih görünümü ve sallayınca geri alma "Daha fazla"da (25 Aralık 2026)
         .toolbar {
@@ -1001,11 +998,11 @@ struct TrackerView: View {
                         .accessibilityAddTraits(on ? .isSelected : [])
                     }
                     Text(T("track.week", Tracker.weekCount(today))).font(.footnote).foregroundStyle(Theme.muted)
-                    PauseRow(version: $version).padding(.top, 6)
                     Toggle(L("track.inline"), isOn: $inline).tint(Theme.accent)
                 }
                 .card()
-                TrackerStatsCard(today: today, version: version)
+                // Hayız/nifas duraklatması ve istatistik kartı kalktı (soru 15); açık kalmış eski duraklatma bir kez kapanır
+                .onAppear { if TrackX.pausedFrom != nil { TrackX.pausedFrom = nil; version += 1 } }
                 VStack(alignment: .leading, spacing: 8) {
                     Text(L("track.kaza")).font(.headline).foregroundStyle(Theme.text)
                     ForEach(Tracker.kaza, id: \.self) { k in
@@ -1056,7 +1053,7 @@ struct TrackerView: View {
         .background(AppBackdrop().ignoresSafeArea())
         .onAppear { TrackX.migrate(); version += 1 }
         .navigationTitle(L("track.title"))
-        .hiddenPageTitle()
+        // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, soru 13)
         .navigationBarTitleDisplayMode(.large)
         .confirmationDialog(L("track.clearConfirm"), isPresented: $confirm, titleVisibility: .visible) {
             Button(L("track.clear"), role: .destructive) { Tracker.clear(); version += 1 }
@@ -1276,7 +1273,7 @@ struct ZakatView: View {
         .themedBackground()
         .onChange(of: std) { UserDefaults.standard.set(std, forKey: Zakat.stdKey) }
         .navigationTitle(L("zakat.title"))
-        .hiddenPageTitle()
+        // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, soru 13)
         .navigationBarTitleDisplayMode(.large)
     }
 
@@ -1291,46 +1288,3 @@ struct ZakatView: View {
     }
 }
 
-/// İbadet sayfası: bütün ibadet bölümleri (Vakitler › İbadet › Tümü)
-struct WorshipLinks: View {
-    var body: some View {
-        ScrollView {
-        VStack(alignment: .leading, spacing: 10) {
-            // İki tonlu simgeler (8 Kasım 2026, DUOTONE.md): Tümü'ndeki adlarla aynı, altın
-            link(L("qibla.link"), "compass") { QiblaView() }
-            link(L("kaaba.h1"), "kaaba") { KaabaView() }
-            link(L("quran.title"), "book") { QuranView() }
-            link(L("dua.title"), "hands") { DuasView() }
-            link(L("esma.title"), "sparkles") { EsmaView() }
-            link(L("hadith.title"), "scroll") { HadithView() }
-            link(L("guide.title"), "guide") { PrayerGuideView() }
-            link(L("elifba.title"), "language") { ElifbaView() }
-            link(L("zikir.title"), "beads") { ZikirView() }
-            link(L("circle.title"), "people") { CirclesView() }
-            link(L("track.title"), "checklist") { TrackerView() }
-            link(L("relday.title"), "star_crescent") { ReligiousDaysView() }
-            link(L("greet.title"), "love_letter") { GreetingView() }
-            link(L("zakat.title"), "coin") { ZakatView() }
-            link(L("inherit.title"), "calc") { InheritView() }
-        }
-        .padding(.vertical, 12)
-        .padding(.horizontal, 20)
-        .frame(maxWidth: 560)
-        .frame(maxWidth: .infinity)
-        }
-        .background(AppBackdrop().ignoresSafeArea())
-    }
-
-    private func link<D: View>(_ title: String, _ icon: String, @ViewBuilder _ dest: @escaping () -> D) -> some View {
-        NavigationLink {
-            dest()
-        } label: {
-            HStack {
-                BoxLabel(title, duo: icon, tint: Theme.gold)
-                Spacer()
-                Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
-            }
-            .card()
-        }
-    }
-}

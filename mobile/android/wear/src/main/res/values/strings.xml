@@ -129,7 +129,7 @@
     <string name="wear_noLocation">Location unavailable; showing Istanbul.</string>
     <string name="wear_phonePlace">Place from iPhone</string>
     <string name="wear_today">Today</string>
-    <string name="prayer_method_app">Calculation method</string>
+    <string name="prayer_method_app">Prayer time calculation</string>
     <string name="prayer_method_appNote">In Türkiye the official times are Diyanet\'s. Your choice changes the times, notifications, alarms and monthly table; home screen widgets and the watch keep the Diyanet method.</string>
     <string name="prayer_arc_title">Sun and Moon</string>
     <string name="prayer_arc_day">%1$s until sunset</string>

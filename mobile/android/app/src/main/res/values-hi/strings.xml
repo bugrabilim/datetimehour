@@ -2690,7 +2690,7 @@
     <string name="leaf_kasim">क़ासिम के दिन: दिन %1$s</string>
     <string name="leaf_prev">पिछला दिन</string>
     <string name="leaf_next">अगला दिन</string>
-    <string name="prayer_method_app">गणना विधि</string>
+    <string name="prayer_method_app">नमाज़ समय की गणना</string>
     <string name="prayer_method_appNote">तुर्किये में आधिकारिक समय दियानत के हैं। आपकी पसंद समय, सूचनाएँ, अलार्म और मासिक तालिका बदलती है; होम स्क्रीन विजेट और स्मार्टवॉच दियानत विधि ही रखते हैं।</string>
     <string name="prayer_arc_title">सूरज और चंद्रमा</string>
     <string name="prayer_arc_day">सूर्यास्त तक %1$s</string>

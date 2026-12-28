@@ -2690,7 +2690,7 @@
     <string name="leaf_kasim">ช่วงวันกาซึม: วันที่ %1$s</string>
     <string name="leaf_prev">วันก่อนหน้า</string>
     <string name="leaf_next">วันถัดไป</string>
-    <string name="prayer_method_app">วิธีคำนวณ</string>
+    <string name="prayer_method_app">การคำนวณเวลาละหมาด</string>
     <string name="prayer_method_appNote">ในตุรกี เวลาทางการเป็นของดียาเนต ตัวเลือกของคุณจะเปลี่ยนเวลา การแจ้งเตือน นาฬิกาปลุก และตารางรายเดือน วิดเจ็ตบนหน้าจอโฮมและนาฬิกาข้อมือยังใช้วิธีของดียาเนต</string>
     <string name="prayer_arc_title">ดวงอาทิตย์และดวงจันทร์</string>
     <string name="prayer_arc_day">อีก %1$s ถึงดวงอาทิตย์ตก</string>

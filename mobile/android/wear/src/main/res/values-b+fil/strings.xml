@@ -129,7 +129,7 @@
     <string name="wear_noLocation">Walang lokasyon; ipinapakita ang Istanbul.</string>
     <string name="wear_phonePlace">Lugar mula sa iPhone</string>
     <string name="wear_today">Ngayon</string>
-    <string name="prayer_method_app">Paraan ng pagkuwenta</string>
+    <string name="prayer_method_app">Pagkuwenta ng oras ng dasal</string>
     <string name="prayer_method_appNote">Sa Türkiye, ang opisyal na oras ay sa Diyanet. Binabago ng pinili mo ang oras, abiso, alarma at buwanang talaan; nananatili sa paraan ng Diyanet ang mga widget sa home screen at ang relo.</string>
     <string name="prayer_arc_title">Araw at Buwan</string>
     <string name="prayer_arc_day">%1$s bago lumubog ang araw</string>

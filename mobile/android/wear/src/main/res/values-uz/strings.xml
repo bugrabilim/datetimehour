@@ -129,7 +129,7 @@
     <string name="wear_noLocation">Joylashuv mavjud emas; Istanbul koʻrsatilmoqda.</string>
     <string name="wear_phonePlace">iPhone dagi joy</string>
     <string name="wear_today">Bugun</string>
-    <string name="prayer_method_app">Hisoblash usuli</string>
+    <string name="prayer_method_app">Namoz vaqtini hisoblash</string>
     <string name="prayer_method_appNote">Turkiyada rasmiy vaqtlar Diyanet niki. Tanlovingiz vaqtlar, bildirishnomalar, budilniklar va oylik jadvalni oʻzgartiradi; bosh ekran vidjetlari va soat Diyanet usulida qoladi.</string>
     <string name="prayer_arc_title">Quyosh va Oy</string>
     <string name="prayer_arc_day">Quyosh botishigacha %1$s</string>

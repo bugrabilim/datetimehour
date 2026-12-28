@@ -246,15 +246,10 @@ fun QiblaScreen(onBack: () -> Unit) {
                         if (up) null else L("qibla.rashdulNight"))
                 }
             }
-            if (!atKaaba) {
-                AppCard {
-                    SectionTitle(L("qibla.map"))
-                    QiblaRouteMap(place.lat, place.lon, place.name)
-                }
-            }
+            // Kâbe'ye uzanan yol haritası kalktı (28 Aralık 2026, patronun kararı, soru 17)
             // Açıklamalar "Nasıl çalışır?"ta (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4)
             if (!atKaaba) HowItWorks(listOf(L("qibla.angle") to L("qibla.angleNote"), L("qibla.time") to L("qibla.timeNote"),
-                L("qibla.rashdul") to L("qibla.rashdulNote"), L("qibla.map") to L("qibla.mapNote")))
+                L("qibla.rashdul") to L("qibla.rashdulNote")))
             AppCard(Modifier.clickable { page = "mosques" }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.Mosque, null, tint = Theme.c.accent)
