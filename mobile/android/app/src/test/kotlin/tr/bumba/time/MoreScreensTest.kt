@@ -542,6 +542,11 @@ class MoreScreensTest {
         page("tr-satranc", L("chess.h1")) { ChessClockScreen() }
     }
 
+    @Test fun tawaf() {
+        shot("tr-tavaf") { Column(Modifier.padding(16.dp)) { TawafView() } }
+        shot("tr-tavaf-koyu", dark = true) { Column(Modifier.padding(16.dp)) { TawafView() } }
+    }
+
     @Test fun ownerScreens() {
         shot("tr-destek") {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) { FontScaleCard(); SupportCard {} }
