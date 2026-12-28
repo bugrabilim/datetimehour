@@ -20,6 +20,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -356,7 +357,7 @@ fun SavedPlaceChips(modifier: Modifier = Modifier) {
     if (saved.isEmpty()) return
     // Hiç yer seçilmediyse "istanbul" kaydı yoktur; seçili yer saat diliminden gelir (DefaultPlace)
     val current = if (Prefs.provinceChosen) Prefs.province else AppPlace.current().id
-    Row(modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         for (id in saved) {
             val on = id == current
             val sp = AppPlace.byId(id)

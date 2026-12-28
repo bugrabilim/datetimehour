@@ -484,8 +484,7 @@ struct SavedPlaceChips: View {
     var body: some View {
         let ids = raw.split(separator: "|").map(String.init)
         if !ids.isEmpty {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
+            FlowLayout(spacing: 8) {
                     ForEach(ids, id: \.self) { id in
                         let on = model.place.id == id
                         Button { model.select(id) } label: {
@@ -498,7 +497,6 @@ struct SavedPlaceChips: View {
                         .buttonStyle(.plain)
                     }
                 }
-            }
         }
     }
 }

@@ -17,6 +17,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -217,7 +218,7 @@ fun CountdownsScreen() {
             editing = CountdownItem(title = "", target = d)
         }
         // Etiketle süzme (2. analiz #139)
-        if (tags.isNotEmpty()) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (tags.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             RoundButton(L("countdowns.all"), tagFilter.isEmpty()) { tagFilter = "" }
             for (t in tags) RoundButton("#$t", tagFilter == t) { tagFilter = t }
         }
@@ -321,7 +322,7 @@ private fun CountdownEditor(item: CountdownItem, isNew: Boolean, onDismiss: () -
                 OutlinedTextField(title, { title = it.take(40) }, Modifier.fillMaxWidth(), singleLine = true,
                     label = { Text(L("countdowns.title")) }, placeholder = { Text(L("countdowns.titlePlaceholder")) })
                 Text(L("countdowns.emoji"), color = Theme.c.muted, fontSize = 13.sp)
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     for (e in CountdownItem.EMOJIS) {
                         Box(
                             Modifier.size(40.dp).clip(CircleShape)
@@ -357,7 +358,7 @@ private fun CountdownEditor(item: CountdownItem, isNew: Boolean, onDismiss: () -
                 }
                 OutlinedTextField(tag, { tag = it.take(20) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(L("countdowns.tag")) })
                 Text(L("countdowns.look"), color = Theme.c.muted, fontSize = 13.sp)
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     for (i in CountdownItem.PALETTE.indices) {
                         Box(Modifier.size(32.dp).clip(CircleShape).background(if (i == 0) Theme.c.surface2 else CountdownItem.PALETTE[i])
                             .then(if (i == color) Modifier.border(2.dp, Theme.c.ink, CircleShape) else Modifier).clickable { color = i },

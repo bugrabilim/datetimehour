@@ -2006,6 +2006,8 @@
     <string name="account_demoExit">Demodan çıx</string>
     <string name="account_demoReadOnly">Demoda dəyişiklik saxlanmır.</string>
     <string name="account_demoNote">Hesab səhifəsini nümunə məlumatlarla gəzirsiniz. Hesab lazım deyil, heç nə yadda saxlanmır.</string>
+    <string name="account_myProfile">Profilim</string>
+    <string name="account_editProfile">Profili redaktə et</string>
     <string name="common_done">Hazır</string>
     <string name="notify_heading">Vaxt bildirişləri</string>
     <string name="notify_enable">Namaz vaxtlarında bildiriş al</string>

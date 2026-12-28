@@ -2006,6 +2006,8 @@
     <string name="account_demoExit">Salir de la demo</string>
     <string name="account_demoReadOnly">Los cambios no se guardan en la demo.</string>
     <string name="account_demoNote">Recorra la página de la cuenta con datos de ejemplo. No necesita cuenta; no se guarda nada.</string>
+    <string name="account_myProfile">Mi perfil</string>
+    <string name="account_editProfile">Editar perfil</string>
     <string name="common_done">Listo</string>
     <string name="notify_heading">Notificaciones de horarios de oración</string>
     <string name="notify_enable">Avisarme a la hora de la oración</string>

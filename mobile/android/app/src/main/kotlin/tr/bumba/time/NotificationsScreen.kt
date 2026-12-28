@@ -96,7 +96,7 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
             if (NotifyPrefs.enabled) {
                 RowDivider()
                 Row(
-                    Modifier.fillMaxWidth().clickable { onRoute("prayerNotify") }.padding(horizontal = 12.dp, vertical = 14.dp),
+                    Modifier.fillMaxWidth().clickable { onRoute("prayerNotify") }.padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(L("notify.heading"), Modifier.weight(1f), color = Theme.c.accent, fontSize = 15.sp)
@@ -199,7 +199,7 @@ internal fun FeatureToggle(f: NotifyFeature, icon: String, tint: Color, changed:
 @Composable
 private fun ToggleRow(icon: String, tint: Color, title: String, note: String, on: Boolean, onChange: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable { onChange(!on) }.padding(horizontal = 12.dp, vertical = 12.dp),
+        Modifier.fillMaxWidth().clickable { onChange(!on) }.padding(horizontal = 12.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         DuoChip(icon, tint)
@@ -216,7 +216,7 @@ private fun TimeChoice(title: String, value: Int, options: List<Int>, label: (In
     var open by remember { mutableStateOf(false) }
     var current by remember { mutableIntStateOf(value) }
     Row(
-        Modifier.fillMaxWidth().clickable { open = true }.padding(horizontal = 12.dp, vertical = 14.dp),
+        Modifier.fillMaxWidth().clickable { open = true }.padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)

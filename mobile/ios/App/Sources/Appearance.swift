@@ -483,15 +483,13 @@ struct AppIconSection: View {
     var body: some View {
         if UIApplication.shared.supportsAlternateIcons {
             Section {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 14) {
+                FlowLayout(spacing: 14) {
                         option(nil, title: L("icon.default"), preview: "AppIconPreview")
                         ForEach(Self.names, id: \.self) { n in
                             option("AppIcon-\(n)", title: L("icon.\(n)"), preview: "AppIconPreview-\(n)")
                         }
                     }
                     .padding(.vertical, 6)
-                }
             } header: {
                 Text(L("icon.title"))
             } footer: {

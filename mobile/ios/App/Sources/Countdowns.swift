@@ -159,12 +159,10 @@ struct CountdownsView: View {
                     // Etiketle süzme (2. analiz #139)
                     let tags = Array(Set(items.compactMap { $0.tag?.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty })).sorted()
                     if !tags.isEmpty {
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 6) {
+                        FlowLayout(spacing: 6) {
                                 CountdownChip(title: L("countdowns.all"), on: tagFilter.isEmpty) { tagFilter = "" }
                                 ForEach(tags, id: \.self) { t in CountdownChip(title: "#" + t, on: tagFilter == t) { tagFilter = t } }
                             }
-                        }
                     }
                     let visible = items.filter { ($0.archived ?? false) == showArchive && (tagFilter.isEmpty || $0.tag == tagFilter) }
                     ForEach(visible.sorted { $0.effective(now: context.date) < $1.effective(now: context.date) }) { c in
@@ -284,8 +282,7 @@ private struct CountdownEditor: View {
             Form {
                 TextField(L("countdowns.titlePlaceholder"), text: $item.title)
                 Section(L("countdowns.emoji")) {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 6) {
+                    FlowLayout(spacing: 6) {
                             ForEach(CountdownItem.emojis, id: \.self) { e in
                                 Button { item.emoji = e } label: {
                                     EventIcon(code: e, size: 22)
@@ -296,7 +293,6 @@ private struct CountdownEditor: View {
                                 .buttonStyle(.plain)
                             }
                         }
-                    }
                 }
                 DatePicker(L("tools.countdown.targetLabel"), selection: $item.date)
                 Button { showCalendar = true } label: { Label { Text(L("countdowns.fromCalendar")) } icon: { DuoIcon(name: "calendar", size: 20, color: Theme.accent) } }
@@ -309,8 +305,7 @@ private struct CountdownEditor: View {
                     }
                     Toggle(L("countdowns.workdays"), isOn: Binding(get: { item.workdays ?? false }, set: { item.workdays = $0 }))
                     TextField(L("countdowns.tag"), text: Binding(get: { item.tag ?? "" }, set: { item.tag = String($0.prefix(20)) }))
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
+                    FlowLayout(spacing: 8) {
                             ForEach(0..<CountdownItem.palette.count, id: \.self) { i in
                                 let on = (item.color ?? 0) == i
                                 Button { item.color = i } label: {
@@ -324,7 +319,6 @@ private struct CountdownEditor: View {
                                 .accessibilityAddTraits(on ? .isSelected : [])
                             }
                         }
-                    }
                 } header: {
                     Text(L("countdowns.look"))
                 }

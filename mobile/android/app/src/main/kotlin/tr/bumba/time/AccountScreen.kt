@@ -43,6 +43,7 @@ import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SelectableDates
@@ -784,4 +785,60 @@ private fun SignedIn(onRoute: (String) -> Unit, open: String, setOpen: (String) 
         text = { Text(T("account.badgesAsk", AccountSync.askBadges)) },
         confirmButton = { TextButton({ scope.launch { AccountSync.addBadges() } }) { Text(A("yes")) } },
         dismissButton = { TextButton({ AccountSync.declineBadges() }) { Text(A("no")) } })
+}
+
+/** Profilim (28 Aralık 2026, patronun isteği "üye profil sayfası da olsun"): girişliyken ayarlar ızgarasındaki karede;
+ *  fotoğraf, ad, e-posta, üye numarası, üyelik tarihi, şehir ve ülke, hakkımda; düzenleme hesap sayfasında. iOS ile aynı. */
+@Composable
+fun ProfileScreen(preload: String? = null, onRoute: (String) -> Unit) {
+    val context = LocalContext.current
+    val u = Account.user
+    if (u == null) { LaunchedEffect(Unit) { onRoute("account") }; return }
+    var data by remember { mutableStateOf(preload?.let { JSONObject(it) }) }
+    var err by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(u.id) { if (preload != null) return@LaunchedEffect; val r = Account.load(); if (r.ok) data = JSONObject(r.data!!) else err = r.err }
+    val dateFmt = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(Strings.locale) }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        val d = data
+        if (d == null) { AppCard { Text(err?.let { L(it) } ?: "…", color = Theme.c.muted) }; return@Column }
+        val p = d.optJSONObject("profil") ?: JSONObject()
+        fun ps(k: String) = if (p.isNull(k)) "" else p.optString(k).trim()
+        val name = listOf(ps("ad"), ps("soyad")).filter { it.isNotEmpty() }.joinToString(" ").ifEmpty { ps("takmaAd") }.ifEmpty { u.email.substringBefore('@') }
+        AppCard {
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                val foto = if (p.isNull("foto")) null else p.optString("foto").ifEmpty { null }
+                val bmp = remember(foto) { photoBitmap(foto) }
+                if (bmp != null) Image(bmp, A("photo"), Modifier.size(96.dp).clip(CircleShape), contentScale = ContentScale.Crop)
+                else Box(Modifier.size(96.dp).clip(CircleShape).background(Theme.c.surface2), contentAlignment = Alignment.Center) {
+                    Text(name.take(1).uppercase(), color = Theme.c.text, fontSize = 38.sp, fontWeight = FontWeight.SemiBold)
+                }
+                Text(name, color = Theme.c.text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+                if (ps("takmaAd").isNotEmpty() && ps("takmaAd") != name) Text("@" + ps("takmaAd"), color = Theme.c.muted, fontSize = 15.sp)
+                Text(u.email, color = Theme.c.muted, fontSize = 14.sp)
+            }
+        }
+        AppCard(padding = 4) {
+            val countries = remember { Countries.list(context) }
+            val place = listOf(ps("sehir"), countries.firstOrNull { it.first == ps("ulke") }?.third ?: "").filter { it.isNotEmpty() }.joinToString(", ")
+            val since = runCatching { Instant.parse(d.optString("uyelikTarihi")).atZone(java.time.ZoneId.systemDefault()).toLocalDate().format(dateFmt) }.getOrDefault("")
+            val rows = listOf(
+                A("memberNo") to (if (d.isNull("uyeNo")) "" else d.optLong("uyeNo").toString()),
+                A("memberSince") to since,
+                A("city") to place,
+                A("job") to ps("meslek"),
+            ).filter { it.second.isNotEmpty() }
+            rows.forEachIndexed { i, (k, v) ->
+                if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 12.dp), color = Theme.c.border.copy(alpha = 0.5f))
+                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp)) {
+                    Text(k, Modifier.weight(1f), color = Theme.c.muted, fontSize = 15.sp)
+                    Text(v, color = Theme.c.text, fontSize = 15.sp, textAlign = TextAlign.End)
+                }
+            }
+        }
+        if (ps("hakkimda").isNotEmpty()) AppCard {
+            Text(A("about"), color = Theme.c.muted, fontSize = 13.sp)
+            Text(ps("hakkimda"), color = Theme.c.text, fontSize = 15.sp)
+        }
+        PageButton(L("account.editProfile"), Modifier.fillMaxWidth()) { onRoute("account") }
+    }
 }

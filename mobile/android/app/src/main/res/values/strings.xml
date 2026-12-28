@@ -2006,6 +2006,8 @@
     <string name="account_demoExit">Leave the demo</string>
     <string name="account_demoReadOnly">Changes aren’t saved in the demo.</string>
     <string name="account_demoNote">Browse the account page with sample details. No account needed; nothing is saved.</string>
+    <string name="account_myProfile">My profile</string>
+    <string name="account_editProfile">Edit profile</string>
     <string name="common_done">Done</string>
     <string name="notify_heading">Prayer time notifications</string>
     <string name="notify_enable">Notify me at prayer times</string>

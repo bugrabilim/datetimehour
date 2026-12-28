@@ -2006,6 +2006,8 @@
     <string name="account_demoExit">Keluar dari demo</string>
     <string name="account_demoReadOnly">Perubahan tidak disimpan di demo.</string>
     <string name="account_demoNote">Jelajahi halaman akun dengan data contoh. Tanpa akun; tidak ada yang disimpan.</string>
+    <string name="account_myProfile">Profil saya</string>
+    <string name="account_editProfile">Ubah profil</string>
     <string name="common_done">Selesai</string>
     <string name="notify_heading">Notifikasi waktu salat</string>
     <string name="notify_enable">Beri tahu saya saat waktu salat</string>

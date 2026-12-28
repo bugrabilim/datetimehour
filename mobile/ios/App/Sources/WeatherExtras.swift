@@ -426,11 +426,9 @@ struct AirCard: View {
             if pol.isEmpty {
                 Text(L("pollen.none")).font(.caption).foregroundStyle(Theme.muted)
             } else {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                FlowLayout(spacing: 8) {
                         ForEach(pol.indices, id: \.self) { i in pollenChip(pol[i].0, pol[i].1) }
                     }
-                }
             }
             Text(L("aqi.source")).font(.caption2).foregroundStyle(Theme.muted)
         }

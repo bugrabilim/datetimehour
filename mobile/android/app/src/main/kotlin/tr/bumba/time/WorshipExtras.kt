@@ -9,6 +9,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -164,7 +165,7 @@ fun ReligiousDaysScreen(onBack: () -> Unit) {
                 three?.let { Text(T("relday.threeMonthsIn", ChronoUnit.DAYS.between(today, it.date)), color = Theme.c.text, fontSize = 15.sp) }
                 ramadan?.let { Text(T("relday.ramadanIn", ChronoUnit.DAYS.between(today, it.date)), color = Theme.c.text, fontSize = 15.sp) }
             }
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (y in years) {
                     val on = y == year
                     Text("$y", Modifier.background(if (on) Theme.c.accent else Theme.c.surface2, RoundedCornerShape(50))
@@ -546,7 +547,7 @@ fun FastKazaRows(onChange: () -> Unit) {
     }
     if (pick) {
         Text(L("track.fastReason"), color = Theme.c.muted, fontSize = 12.sp)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             for (r in TrackX.FAST_REASONS) Text(L("track.reason.$r"),
                 Modifier.background(Theme.c.surface2, RoundedCornerShape(50)).clickable {
                     Tracker.setKaza("fast.$r", Tracker.kaza("fast.$r") + 1); pick = false; onChange()

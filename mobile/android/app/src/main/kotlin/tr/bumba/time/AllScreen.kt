@@ -176,6 +176,7 @@ object AllPrefs {
         AllEntry("kaaba", "kaaba.h1", Icons.Filled.LiveTv, AllCat.FAITH, Tab.PRAYER, route = "kaaba", words = "kaaba.fridayHeading kaaba.liveHeading kaaba.medina kaaba.liveHeadingMedina"),
         AllEntry("zakat", "zakat.title", Icons.Filled.Calculate, AllCat.FAITH, Tab.PRAYER, route = "zakat"),
         // Ayarlar grubu (28 Aralık 2026, patronun isteği: "başlıkları buton yap, ayarlar menüsü çok karışık")
+        AllEntry("set:profile", "account.myProfile", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "profile", words = "account.editProfile account.profile"),
         AllEntry("set:account", "account.title", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "account"),
         AllEntry("set:general", "settings.color.general", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:general"),
         // Rozetler kendi karesiyle (28 Aralık 2026, patron: "Rozetler butonu nerede göremiyorum")
@@ -200,7 +201,7 @@ object AllPrefs {
         "appearance" to "clock", "color" to "palette", "dials" to "dial", "widgets" to "widgets", "homeItems" to "homeitems",
         "features" to "features", "notifications" to "bell", "language" to "language", "about" to "info", "shareQr" to "qr",
         "account" to "account", "reportProblem" to "mail", "countdowns" to "hourglass",
-        "set:account" to "account", "set:general" to "gear", "set:look" to "palette", "set:support" to "info", "set:badges" to "medal",
+        "set:account" to "privacy", "set:profile" to "account", "set:general" to "gear", "set:look" to "palette", "set:support" to "info", "set:badges" to "medal",
     )[id.removePrefix("s:")]?.takeIf { DuoIcons.has(it) || Meteocons.has(it) || LineIcons.get(it).isNotEmpty() }
 
     /** Aramada ayar sayfaları da çıkar (Ayarlar'ın alt sayfaları) */
@@ -222,6 +223,8 @@ object AllPrefs {
     )
 
     /** Tebrik kartları: Vakitler gösterilmeyen dillerde "Kutlama kartları" (yalnız nötr vesileler) */
+    /** Gruplar ve Profilim kareleri yalnız girişliyken (28 Aralık 2026, patronun isteği) */
+    fun memberOk(e: AllEntry) = e.id !in setOf("groups", "set:profile") || Account.signedIn
     fun visible(e: AllEntry) = e.feature == null || Features.isOn(e.feature)
     fun title(e: AllEntry) = if (e.id == "greet" && !Onboarding.prayerShown) L("greet.titleN") else e.title
     fun route(e: AllEntry) = if (e.id == "greet" && !Onboarding.prayerShown) "greetN" else e.route
@@ -344,7 +347,7 @@ fun AllScreen(onRoute: (String?) -> Unit) {
             for (cat in AllCat.entries) {
                 // İbadet kareleri Vakitler › Daha fazla'da (28 Aralık 2026, patronun isteği); Vakitler alt çubukta değilse
                 // yalnız Vakitler karesi kalır. Aramada hepsi çıkar.
-                val list = AllPrefs.entries.filter { it.cat == cat && it.grid && AllPrefs.visible(it) }
+                val list = AllPrefs.entries.filter { it.cat == cat && it.grid && AllPrefs.visible(it) && AllPrefs.memberOk(it) }
                     // 28 Aralık 2026: bu sayfa artık "Ayarlar"; ibadet kareleri Vakitler › Daha fazla'da
                     .filter { cat != AllCat.FAITH }
                 if (list.isEmpty()) continue

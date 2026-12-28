@@ -17,6 +17,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -354,14 +355,14 @@ fun GreetingScreen(neutral: Boolean = false, onBack: (() -> Unit)?) {
         SubBar(L(if (neutral) "greet.titleN" else "greet.title"), onBack = onBack)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Image(bmp.asImageBitmap(), L("greet.$occasion"), Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(20.dp)))
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (o in occasions) Chip(L("greet.$o"), o == occasion) { occasion = o; pattern = "" }
             }
             Chip("↻ " + L("greet.shuffle"), false) { seed = kotlin.random.Random.nextLong(); own = "" }
             androidx.compose.material3.OutlinedTextField(own, { own = it.take(300) }, Modifier.fillMaxWidth(),
                 placeholder = { Text(L("greet.own"), fontSize = 14.sp) }, maxLines = 4)
             Text(L("greet.style"), color = Theme.c.muted, fontSize = 13.sp)
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (p in Greetings.PATTERNS[occasion] ?: listOf("geo")) Chip(L("greet.pat.$p"), p == pat) { pattern = p }
             }
             Text(L("greet.palette"), color = Theme.c.muted, fontSize = 13.sp)

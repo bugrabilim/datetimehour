@@ -539,8 +539,7 @@ struct DuasView: View {
             VStack(spacing: 12) {
                 // Mihrap kemeri ve hatem şeridi (doğal tasarım madde 15)
                 ArchBanner().frame(height: 50)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                FlowLayout(spacing: 8) {
                         ForEach(["all", "fav"] + Duas.cats, id: \.self) { c in
                             Button { cat = c } label: {
                                 Text(L("dua.cat.\(c)")).font(.subheadline)
@@ -552,7 +551,6 @@ struct DuasView: View {
                             .accessibilityAddTraits(c == cat ? .isSelected : [])
                         }
                     }
-                }
                 if let n = ramadanDay, !quranDuas.isEmpty, q.isEmpty, cat == "all" {
                     let d = quranDuas[(n - 1) % quranDuas.count]
                     VStack(alignment: .leading, spacing: 8) {
@@ -726,8 +724,7 @@ struct ZikirView: View {
                 Toggle(L("zikir.tesbihat"), isOn: $tesbihat).tint(Theme.accent)
                     .onChange(of: tesbihat) { count = 0 }
                 if !tesbihat {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
+                    FlowLayout(spacing: 8) {
                             ForEach(kinds) { k in
                                 Button { kind = k.id; count = 0 } label: {
                                     Text(nameOf(k.id))
@@ -748,7 +745,6 @@ struct ZikirView: View {
                                     .background(Theme.surface2, in: Capsule())
                             }
                         }
-                    }
                     Picker(L("zikir.target"), selection: $target) {
                         ForEach(Zikir.targets, id: \.self) { t in
                             Text(t == 0 ? L("zikir.noTarget") : "\(t)").tag(t)
@@ -1020,8 +1016,7 @@ struct TrackerView: View {
                             Text(T("track.fastUpcoming", Fmt.day(ramadan.from))).font(.subheadline).foregroundStyle(Theme.muted)
                         } else {
                             Text(T("track.fastCount", days.filter(Tracker.fasted).count, days.count)).foregroundStyle(Theme.text)
-                            ScrollView(.horizontal, showsIndicators: false) {
-                                HStack(spacing: 4) {
+                            FlowLayout(spacing: 4) {
                                     ForEach(Array(days.enumerated()), id: \.offset) { i, d in
                                         let on = Tracker.fasted(d)
                                         Button { Tracker.setFasted(d, !on); version += 1 } label: {
@@ -1035,7 +1030,6 @@ struct TrackerView: View {
                                         .accessibilityAddTraits(on ? .isSelected : [])
                                     }
                                 }
-                            }
                             .environment(\.layoutDirection, .leftToRight)
                         }
                     }

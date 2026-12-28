@@ -9,6 +9,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -199,7 +200,7 @@ fun AirCard(place: AppPlace) {
         val pol = a.pollen.filterValues { Outdoor.pollenLevel(it) > 0 }
         Text(L("aqi.pollen"), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp, fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium)
         if (pol.isEmpty()) Text(L("pollen.none"), color = Theme.c.muted, fontSize = 12.sp)
-        else Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        else FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((k, v) in pol) {
                 val pl = Outdoor.pollenLevel(v)
                 Text(L("pollen.$k") + " · " + L("pollen.lvl.$pl"),

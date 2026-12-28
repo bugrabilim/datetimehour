@@ -2006,6 +2006,8 @@
     <string name="account_demoExit">Demo beenden</string>
     <string name="account_demoReadOnly">In der Demo werden Änderungen nicht gespeichert.</string>
     <string name="account_demoNote">Sehen Sie sich die Kontoseite mit Beispieldaten an. Kein Konto nötig, nichts wird gespeichert.</string>
+    <string name="account_myProfile">Mein Profil</string>
+    <string name="account_editProfile">Profil bearbeiten</string>
     <string name="common_done">Fertig</string>
     <string name="notify_heading">Benachrichtigungen zu Gebetszeiten</string>
     <string name="notify_enable">Bei Gebetszeiten benachrichtigen</string>

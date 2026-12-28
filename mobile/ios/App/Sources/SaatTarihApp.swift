@@ -156,9 +156,9 @@ enum ToolRoute: Hashable {
     case panchang, greetN
     // Kâbe canlı ve Cuma hutbesi (28 Kasım 2026)
     case kaaba
-    case appearance, color, dials, widgets, homeItems, features, notifications, language
+    case appearance, color, dials, widgets, homeItems, notifications, language
     // Hesap (üyelik aşama 1, 10 Kasım 2026) ve halkalar (aşama 2b, 15 Kasım 2026)
-    case account, circles, groups
+    case account, profile, circles, groups
     // Sitedeki dokuz araç (4 Kasım 2026)
     case chess, metronome, talking, zodiac, timecalc, bridge, retire, exam, classroom
     case sura(Int)
@@ -731,6 +731,7 @@ enum DebugScreen: String, Identifiable {
         case .classroom: ClassroomView()
         case .permissions: NotificationsView() // İzinler sayfası kalktı (28 Aralık 2026)
         case .account: AccountView()
+        case .profile: ProfileView()
         case .photo: PhotoLightView()
         // Özel ürün sayfası görselleri (15 Kasım 2026)
         case .widgets: WidgetGalleryView()
@@ -751,7 +752,6 @@ enum DebugScreen: String, Identifiable {
         case .morning: MorningCard()
         case .moon: MoonView()
         case .look: AppearanceView()
-        case .features: FeaturesView()
         case .qibla: QiblaView()
         case .quran: QuranView()
         case .sura: SuraView(sura: 36, start: 1)

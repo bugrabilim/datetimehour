@@ -187,77 +187,10 @@ object Features {
     fun label(t: Tab) = if (t == Tab.TOOLS) L("settings.title") else L(t.key)
 }
 
-/** Ayarlar › Alt çubuk (25 Aralık 2026, patronun isteği: "ayarlardan bu butonu değiştirebileceğim yeri kolayca bulamadım"):
- *  önizleme, çubuktakiler (sıra ve Kaldır), eklenebilecekler (alt çubuktaki "Ekle" menüsüyle aynı seçenekler). iOS ile aynı. */
-@Composable
-fun FeaturesScreen() {
-    val room = Features.barRoom
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        AppCard {
-            BarPreview()
-            for ((i, t) in Features.bar.withIndex()) {
-                HorizontalDivider(Modifier.padding(vertical = 4.dp), color = Theme.c.border.copy(alpha = 0.5f))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    DuoChip(LineIconMap.tab(t), LineIconMap.tabColor(t))
-                    Spacer(Modifier.width(12.dp))
-                    Text(L(if (t == Tab.WORLD) "world.h1" else t.key), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-                    IconButton(onClick = { Features.moveBar(t, -1) }, enabled = i > 0) {
-                        Icon(Icons.Filled.KeyboardArrowUp, L("features.moveUp"), tint = if (i > 0) Theme.c.accent else Theme.c.border)
-                    }
-                    IconButton(onClick = { Features.moveBar(t, 1) }, enabled = i < Features.bar.size - 1) {
-                        Icon(Icons.Filled.KeyboardArrowDown, L("features.moveDown"), tint = if (i < Features.bar.size - 1) Theme.c.accent else Theme.c.border)
-                    }
-                    BarRemoveButton { Features.toggleBar(t) }
-                }
-            }
-            for (r in Features.barTools) {
-                HorizontalDivider(Modifier.padding(vertical = 4.dp), color = Theme.c.border.copy(alpha = 0.5f))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    DuoChip(barToolIconOf(r), if (r == "sleep") Theme.c.dusk else Theme.c.terra)
-                    Spacer(Modifier.width(12.dp))
-                    Text(barToolLabelOf(r), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-                    BarRemoveButton { Features.removeBarTool(r) }
-                }
-            }
-        }
-        Text(L("bar.hint"), color = Theme.c.muted, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 4.dp))
-        Text(L("bar.addTitle"), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp, fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 4.dp))
-        val tabs = listOf(Tab.WEATHER, Tab.CALENDAR, Tab.PRAYER, Tab.WORLD).filter { it !in Features.bar }
-        val tools = emptyList<String>()
-        AppCard(padding = 4) {
-            for ((i, t) in tabs.withIndex()) {
-                if (i > 0) HorizontalDivider(Modifier.padding(start = 58.dp), color = Theme.c.border.copy(alpha = 0.5f))
-                BarAddRow(LineIconMap.tab(t), LineIconMap.tabColor(t), L(if (t == Tab.WORLD) "world.h1" else t.key), room > 0) {
-                    if (Features.isOn(t)) Features.toggleBar(t) else Features.set(t, true)
-                }
-            }
-            for (r in tools) {
-                if (tabs.isNotEmpty() || r != tools.first()) HorizontalDivider(Modifier.padding(start = 58.dp), color = Theme.c.border.copy(alpha = 0.5f))
-                BarAddRow(barToolIconOf(r), if (r == "sleep") Theme.c.dusk else Theme.c.terra, barToolLabelOf(r), room > 0) { Features.addBarTool(r) }
-            }
-        }
-        if (room <= 0) Text(L("features.barFull"), color = Theme.c.err, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 4.dp))
-    }
-}
+// Ayarlar › Alt çubuk sayfası kalktı (28 Aralık 2026, patronun isteği): çubuk basılı tutup sürükleyerek ve "Ekle"den düzenlenir
 
 fun barToolLabelOf(r: String) = L(when (r) { "sleep" -> "sleep.title"; "greet" -> "greet.title"; else -> "greet.titleN" })
 fun barToolIconOf(r: String) = when (r) { "sleep" -> "bed"; "greet" -> "love_letter"; else -> "party" }
-
-@Composable
-private fun BarRemoveButton(onClick: () -> Unit) {
-    IconButton(onClick = onClick) { Icon(Icons.Filled.RemoveCircle, L("bar.remove"), tint = Theme.c.err) }
-}
-
-@Composable
-private fun BarAddRow(icon: String, color: Color, title: String, enabled: Boolean, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().clickable(enabled = enabled, onClickLabel = L("bar.addTitle")) { onClick() }.padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        DuoChip(icon, color)
-        Spacer(Modifier.width(14.dp))
-        Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
-        Icon(Icons.Filled.AddCircle, null, tint = if (enabled) Theme.c.accent else Theme.c.border)
-    }
-}
 
 /** Canlı alt çubuk önizlemesi (Özellikler ve ilk kurulum; yalnız Saat açıksa tek simge) */
 @Composable

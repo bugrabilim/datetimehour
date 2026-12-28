@@ -173,103 +173,7 @@ enum Features {
     }
 }
 
-/// Ayarlar › Alt çubuk (25 Aralık 2026, patronun isteği: "ayarlardan bu butonu değiştirebileceğim yeri kolayca bulamadım"):
-/// önizleme, çubuktakiler (sıra ve Kaldır), eklenebilecekler (alt çubuktaki "Ekle" menüsüyle aynı seçenekler)
-struct FeaturesView: View {
-    @AppStorage(Features.key) private var raw = ""
-    @AppStorage(Features.barKey) private var bar = ""
-    @AppStorage(Features.toolsKey) private var barTools = ""
-
-    var body: some View {
-        let list = Features.parseBar(bar)
-        let tools = Features.parseTools(barTools)
-        let room = Features.barRoom(bar: bar, tools: barTools)
-        let tabChoices = [AppTab.weather, .calendar, .prayer, .world].filter { !list.contains($0) }
-        let toolChoices: [String] = []
-        Form {
-            Section {
-                BarPreview()
-                ForEach(list, id: \.self) { tab in barRow(tab, list) }
-                ForEach(tools, id: \.self) { id in
-                    HStack {
-                        Label { Text(Features.toolTitle(id)) } icon: { DuoChip(name: Features.toolIcon(id), color: id == "sleep" ? Theme.dusk : Theme.terra) }
-                        Spacer()
-                        removeButton { Features.removeBarTool(id) }
-                    }
-                }
-            } header: {
-                Text(L("features.barTitle"))
-            } footer: {
-                Text(L("bar.hint"))
-            }
-            Section {
-                ForEach(tabChoices, id: \.self) { tab in
-                    addRow(title: tab == .world ? L("world.h1") : tab.title, icon: LineIconMap.tab(tab), color: LineIconMap.tabColor(tab), enabled: room > 0) {
-                        if !Features.isOn(tab) { Features.set(tab, on: true) }
-                        if !Features.parseBar(UserDefaults.standard.string(forKey: Features.barKey) ?? "").contains(tab) { Features.toggleBar(tab) }
-                    }
-                }
-                ForEach(toolChoices, id: \.self) { id in
-                    addRow(title: Features.toolTitle(id), icon: Features.toolIcon(id), color: id == "sleep" ? Theme.dusk : Theme.terra, enabled: room > 0) {
-                        Features.addBarTool(id)
-                    }
-                }
-            } header: {
-                Text(L("bar.addTitle"))
-            } footer: {
-                if room == 0 { Text(L("features.barFull")).foregroundStyle(Theme.err) }
-            }
-        }
-        .themedBackground()
-        .tint(Theme.accent)
-        .navigationTitle(L("features.barTitle"))
-        .navigationBarTitleDisplayMode(.large)
-    }
-
-    private func removeButton(_ action: @escaping () -> Void) -> some View {
-        Button(role: .destructive, action: action) { Image(systemName: "minus.circle.fill").font(.title3) }
-            .buttonStyle(.borderless)
-            .foregroundStyle(Theme.err)
-            .accessibilityLabel(L("bar.remove"))
-    }
-
-    private func addRow(title: String, icon: String, color: Color, enabled: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack {
-                Label { Text(title).foregroundStyle(Theme.text) } icon: { DuoChip(name: icon, color: color) }
-                Spacer()
-                Image(systemName: "plus.circle.fill").font(.title3).foregroundStyle(enabled ? Theme.accent : Theme.muted)
-            }
-        }
-        .disabled(!enabled)
-        .accessibilityLabel(L("bar.addTitle") + ": " + title)
-    }
-
-    /// Çubuktaki sıra: yukarı/aşağı düğmeleri (Android ile aynı)
-    private func barRow(_ tab: AppTab, _ list: [AppTab]) -> some View {
-        let i = list.firstIndex(of: tab) ?? 0
-        return HStack {
-            Label { Text(tab.title) } icon: { DuoChip(name: LineIconMap.tab(tab), color: LineIconMap.tabColor(tab)) }
-            Spacer()
-            Button { move(list, i, -1) } label: { Image(systemName: "chevron.up") }
-                .disabled(i == 0)
-                .accessibilityLabel(L("features.moveUp"))
-            Button { move(list, i, 1) } label: { Image(systemName: "chevron.down") }
-                .disabled(i == list.count - 1)
-                .accessibilityLabel(L("features.moveDown"))
-            removeButton { Features.toggleBar(tab) }
-        }
-        .buttonStyle(.borderless)
-    }
-
-    private func move(_ list: [AppTab], _ i: Int, _ d: Int) {
-        let j = i + d
-        guard list.indices.contains(j) else { return }
-        var m = list
-        m.swapAt(i, j)
-        Features.saveBar(m)
-    }
-}
+// Ayarlar › Alt çubuk sayfası kalktı (28 Aralık 2026, patronun isteği): çubuk basılı tutup sürükleyerek ve "Ekle"den düzenlenir
 
 /// Canlı alt çubuk önizlemesi (Özellikler ve ilk kurulum)
 struct BarPreview: View {
@@ -294,7 +198,7 @@ struct BarPreview: View {
 
 /// Saat ekranındaki dişliden açılan sayfa (alt bar ve Araçlar'dan bağımsız)
 enum SettingsSheet: String, Identifiable {
-    case settings, features
+    case settings
     // Saat ekranının "Daha fazla" düğmesi (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md)
     case appearance, dials, homeItems, widgets
     var id: String { rawValue }
@@ -302,7 +206,6 @@ enum SettingsSheet: String, Identifiable {
     @MainActor @ViewBuilder var view: some View {
         switch self {
         case .settings: SettingsView()
-        case .features: FeaturesView()
         case .appearance: AppearanceView()
         case .dials: DialGalleryView()
         case .homeItems: HomeItemsView()

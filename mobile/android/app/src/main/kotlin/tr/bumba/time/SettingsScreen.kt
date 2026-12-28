@@ -15,6 +15,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -95,7 +97,7 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
     }
     // Başka sayfada da duranlar ayarlardan kalktı (28 Aralık 2026, patronun kararı, soru 20): konum (Vakitler ve Hava'nın
     // sağ üstü), 24/12 (Saat görünümü), Saat grubu (saat ekranı › Daha fazla); arama onları yine bulur (AllPrefs.settings)
-    val general = arrayOf("features.barTitle", "bar.add", "settings.notifications", "lang.title", "settings.units",
+    val general = arrayOf("settings.notifications", "lang.title", "settings.units",
         "settings.pressureUnit", "sync.androidTitle", "android.shortcuts.title")
     val look = arrayOf("settings.color", "settings.appearance", "fontScale.title")
     val clock = arrayOf("look.title", "home.customize", "home.editScreen", "dial.title", "night.title")
@@ -114,10 +116,9 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
         // Genel
         if (inGroup("general") && shows(*general, *look)) {
             if (group == null) SectionTitle(L("settings.color.general"), Modifier.padding(top = 6.dp))
-            if (shows("features.barTitle", "bar.add", "settings.notifications")) AppCard(padding = 4) {
-                // Alt çubuk (25 Aralık 2026, patronun isteği: kolay bulunsun diye Genel'in başında)
-                if (shows("features.barTitle", "bar.add")) SettingsRow("grid", Theme.c.sage, L("features.barTitle")) { onRoute("features") }
-                if (shows("settings.notifications")) SettingsRow("bell", Theme.c.sage, L("settings.notifications")) { onRoute("notifications") }
+            // Alt çubuk sayfası kalktı (28 Aralık 2026, patronun isteği): çubuk basılı tutup sürükleyerek ve "Ekle"den düzenlenir
+            if (shows("settings.notifications")) AppCard(padding = 4) {
+                SettingsRow("bell", Theme.c.sage, L("settings.notifications")) { onRoute("notifications") }
             }
             // Görünüm, dil, birimler, basınç birimi tek kutuda, açılır seçimle (28 Aralık 2026, patronun isteği)
             if (shows("settings.appearance", "lang.title", "settings.units", "settings.pressureUnit")) AppCard(padding = 4) {
@@ -225,28 +226,31 @@ internal fun SettingsRow(icon: String, tint: Color, title: String, onClick: () -
 @Composable
 fun ColorScreen() {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        // Adlı atmosferler (2. analiz #78): yana kaydırmalı büyük kartlar; seçili kart ışır, köşesinde onay
+        // Adlı atmosferler (2. analiz #78): üç sütunlu ızgara; seçili kart ışır, köşesinde onay
+        // (28 Aralık 2026, patronun isteği: yana kaydırma ve açıklama kalktı)
         AppCard {
-            SectionTitle(L("atmo.title"))
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                AtmosphereCard(null)
-                AtmosphereCard(Atmosphere.find(Atmosphere.DAYLIGHT))
-                Atmosphere.ALL.forEach { AtmosphereCard(it) }
+            val items = listOf<Atmosphere?>(null, Atmosphere.find(Atmosphere.DAYLIGHT)) + Atmosphere.ALL
+            Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                items.chunked(3).forEach { row ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        row.forEach { AtmosphereCard(it, Modifier.weight(1f)) }
+                        repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                    }
+                }
             }
-            Text(L("atmo.daylightNote"), color = Theme.c.muted, fontSize = 12.sp)
         }
         // Renk seçenekleri, örnek ve sıfırlama kalktı; yalnız atmosfer (28 Aralık 2026, patronun isteği)
     }
 }
 
 @Composable
-private fun AtmosphereCard(a: Atmosphere?) {
+private fun AtmosphereCard(a: Atmosphere?, modifier: Modifier = Modifier) {
     val c = Theme.c
     val on = (a?.id ?: "") == Atmosphere.selected
     val name = a?.let { L("atmo.${it.id}") } ?: L("atmo.none")
     val shape = RoundedCornerShape(16.dp)
     Box(
-        Modifier.size(112.dp, 150.dp)
+        modifier.aspectRatio(0.75f)
             .shadow(if (on) 10.dp else 0.dp, shape, ambientColor = c.accent, spotColor = c.accent)
             .clip(shape)
             .then(if (a != null) Modifier.background(Brush.verticalGradient(listOf(a.top(c.dark), a.bottom(c.dark)))) else Modifier.background(AccentPalette.find(Prefs.accent).colors(c.dark).bg))
@@ -256,7 +260,7 @@ private fun AtmosphereCard(a: Atmosphere?) {
             .padding(10.dp),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Box(Modifier.size(70.dp, 26.dp).background(c.surface, RoundedCornerShape(6.dp)))
+            Box(Modifier.fillMaxWidth(0.8f).height(26.dp).background(c.surface, RoundedCornerShape(6.dp)))
             Box(Modifier.size(40.dp, 8.dp).background(c.accent, RoundedCornerShape(50)))
         }
         Text(name, Modifier.align(Alignment.BottomStart), color = c.text, fontSize = 13.sp,

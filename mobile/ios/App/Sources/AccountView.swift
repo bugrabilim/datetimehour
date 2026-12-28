@@ -850,3 +850,91 @@ private struct AccountShareSheet: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIActivityViewController { UIActivityViewController(activityItems: items, applicationActivities: nil) }
     func updateUIViewController(_ vc: UIActivityViewController, context: Context) {}
 }
+
+/// Profilim (28 Aralık 2026, patronun isteği "üye profil sayfası da olsun"): girişliyken ayarlar ızgarasındaki karede;
+/// fotoğraf, ad, e-posta, üye numarası, üyelik tarihi, şehir ve ülke, hakkımda; düzenleme hesap sayfasında. Android ile aynı.
+struct ProfileView: View {
+    @State private var data: [String: Any]?
+    @State private var err: String?
+
+    var body: some View {
+        List {
+            if let u = Account.shared.user {
+                if let d = data {
+                    let p = d["profil"] as? [String: Any] ?? [:]
+                    let name = Self.name(p, email: u.email)
+                    Section {
+                        VStack(spacing: 6) {
+                            if let img = (p["foto"] as? String).flatMap(Self.photo) {
+                                Image(uiImage: img).resizable().scaledToFill().frame(width: 96, height: 96).clipShape(Circle())
+                            } else {
+                                Circle().fill(Theme.surface2).frame(width: 96, height: 96)
+                                    .overlay(Text(String(name.prefix(1)).uppercased()).font(.system(size: 38, weight: .semibold)).foregroundStyle(Theme.text))
+                            }
+                            Text(name).font(.title2.weight(.semibold)).foregroundStyle(Theme.text).multilineTextAlignment(.center)
+                            if let nick = Self.s(p, "takmaAd"), nick != name { Text("@" + nick).foregroundStyle(Theme.muted) }
+                            Text(u.email).font(.subheadline).foregroundStyle(Theme.muted)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
+                    }
+                    let rows = Self.rows(d, p).filter { !$0.1.isEmpty }
+                    if !rows.isEmpty {
+                        Section {
+                            ForEach(rows, id: \.0) { r in LabeledContent(r.0, value: r.1) }
+                        }
+                    }
+                    if let about = Self.s(p, "hakkimda") {
+                        Section(A("about")) { Text(about).foregroundStyle(Theme.text) }
+                    }
+                    Section {
+                        NavigationLink { AccountView() } label: { PageButtonLabel(title: L("account.editProfile")) }
+                    }
+                    .listRowBackground(Color.clear)
+                } else {
+                    Text(err.map { L($0) } ?? "…").foregroundStyle(Theme.muted)
+                }
+            } else {
+                NavigationLink { AccountView() } label: { Text(A("signIn")) }
+            }
+        }
+        .themedBackground()
+        .tint(Theme.accent)
+        .navigationTitle(L("account.myProfile"))
+        .task {
+            guard Account.shared.signedIn else { return }
+            let r = await Account.shared.load()
+            if r.ok, let o = Account.json(r.data) { data = o } else { err = r.err }
+        }
+    }
+
+    private static func s(_ p: [String: Any], _ k: String) -> String? {
+        guard let v = (p[k] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines), !v.isEmpty else { return nil }
+        return v
+    }
+
+    private static func name(_ p: [String: Any], email: String) -> String {
+        let full = [s(p, "ad"), s(p, "soyad")].compactMap { $0 }.joined(separator: " ")
+        return full.isEmpty ? (s(p, "takmaAd") ?? String(email.split(separator: "@").first ?? "")) : full
+    }
+
+    private static func rows(_ d: [String: Any], _ p: [String: Any]) -> [(String, String)] {
+        let no = (d["uyeNo"] as? NSNumber).map { String($0.int64Value) } ?? ""
+        var since = ""
+        if let iso = d["uyelikTarihi"] as? String {
+            let f = ISO8601DateFormatter(); f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+            if let dt = f.date(from: iso) ?? ISO8601DateFormatter().date(from: iso) {
+                let o = DateFormatter(); o.locale = AppLocale.locale; o.calendar = AppLocale.gregorian; o.dateStyle = .long
+                since = o.string(from: dt)
+            }
+        }
+        let country = s(p, "ulke").flatMap { cc in Countries.list.first { $0.code == cc }?.name } ?? ""
+        let place = [s(p, "sehir") ?? "", country].filter { !$0.isEmpty }.joined(separator: ", ")
+        return [(A("memberNo"), no), (A("memberSince"), since), (A("city"), place), (A("job"), s(p, "meslek") ?? "")]
+    }
+
+    private static func photo(_ dataUrl: String) -> UIImage? {
+        guard let comma = dataUrl.firstIndex(of: ","), let d = Data(base64Encoded: String(dataUrl[dataUrl.index(after: comma)...])) else { return nil }
+        return UIImage(data: d)
+    }
+}

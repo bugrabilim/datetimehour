@@ -220,7 +220,9 @@
   "demoOn": "Demodasınız",
   "demoExit": "Demodan çık",
   "demoReadOnly": "Demoda değişiklik kaydedilmez.",
-  "demoNote": "Hesap sayfasını örnek bilgilerle gezersiniz. Hesap gerekmez, hiçbir şey kaydedilmez."
+  "demoNote": "Hesap sayfasını örnek bilgilerle gezersiniz. Hesap gerekmez, hiçbir şey kaydedilmez.",
+  "myProfile": "Profilim",
+  "editProfile": "Profili düzenle"
  },
  "en": {
   "title": "Account",
@@ -443,7 +445,9 @@
   "demoOn": "You’re in the demo",
   "demoExit": "Leave the demo",
   "demoReadOnly": "Changes aren’t saved in the demo.",
-  "demoNote": "Browse the account page with sample details. No account needed; nothing is saved."
+  "demoNote": "Browse the account page with sample details. No account needed; nothing is saved.",
+  "myProfile": "My profile",
+  "editProfile": "Edit profile"
  },
  "de": {
   "title": "Konto",
@@ -666,7 +670,9 @@
   "demoOn": "Sie sind in der Demo",
   "demoExit": "Demo beenden",
   "demoReadOnly": "In der Demo werden Änderungen nicht gespeichert.",
-  "demoNote": "Sehen Sie sich die Kontoseite mit Beispieldaten an. Kein Konto nötig, nichts wird gespeichert."
+  "demoNote": "Sehen Sie sich die Kontoseite mit Beispieldaten an. Kein Konto nötig, nichts wird gespeichert.",
+  "myProfile": "Mein Profil",
+  "editProfile": "Profil bearbeiten"
  },
  "az": {
   "title": "Hesab",
@@ -889,7 +895,9 @@
   "demoOn": "Demodasınız",
   "demoExit": "Demodan çıx",
   "demoReadOnly": "Demoda dəyişiklik saxlanmır.",
-  "demoNote": "Hesab səhifəsini nümunə məlumatlarla gəzirsiniz. Hesab lazım deyil, heç nə yadda saxlanmır."
+  "demoNote": "Hesab səhifəsini nümunə məlumatlarla gəzirsiniz. Hesab lazım deyil, heç nə yadda saxlanmır.",
+  "myProfile": "Profilim",
+  "editProfile": "Profili redaktə et"
  },
  "ar": {
   "title": "الحساب",
@@ -1112,7 +1120,9 @@
   "demoOn": "أنت في العرض التجريبي",
   "demoExit": "الخروج من العرض التجريبي",
   "demoReadOnly": "لا تُحفظ التغييرات في العرض التجريبي.",
-  "demoNote": "تصفّح صفحة الحساب ببيانات تجريبية. لا حاجة إلى حساب، ولا يُحفظ شيء."
+  "demoNote": "تصفّح صفحة الحساب ببيانات تجريبية. لا حاجة إلى حساب، ولا يُحفظ شيء.",
+  "myProfile": "ملفي الشخصي",
+  "editProfile": "تعديل الملف الشخصي"
  },
  "id": {
   "title": "Akun",
@@ -1335,7 +1345,9 @@
   "demoOn": "Anda sedang di demo",
   "demoExit": "Keluar dari demo",
   "demoReadOnly": "Perubahan tidak disimpan di demo.",
-  "demoNote": "Jelajahi halaman akun dengan data contoh. Tanpa akun; tidak ada yang disimpan."
+  "demoNote": "Jelajahi halaman akun dengan data contoh. Tanpa akun; tidak ada yang disimpan.",
+  "myProfile": "Profil saya",
+  "editProfile": "Ubah profil"
  },
  "ur": {
   "title": "اکاؤنٹ",
@@ -1558,7 +1570,9 @@
   "demoOn": "آپ ڈیمو میں ہیں",
   "demoExit": "ڈیمو سے نکلیں",
   "demoReadOnly": "ڈیمو میں تبدیلیاں محفوظ نہیں ہوتیں۔",
-  "demoNote": "اکاؤنٹ کا صفحہ نمونہ معلومات کے ساتھ دیکھیں۔ اکاؤنٹ کی ضرورت نہیں، کچھ محفوظ نہیں ہوتا۔"
+  "demoNote": "اکاؤنٹ کا صفحہ نمونہ معلومات کے ساتھ دیکھیں۔ اکاؤنٹ کی ضرورت نہیں، کچھ محفوظ نہیں ہوتا۔",
+  "myProfile": "میری پروفائل",
+  "editProfile": "پروفائل میں ترمیم کریں"
  },
  "fa": {
   "title": "حساب",
@@ -1781,7 +1795,9 @@
   "demoOn": "در نسخهٔ نمایشی هستید",
   "demoExit": "خروج از نسخهٔ نمایشی",
   "demoReadOnly": "در نسخهٔ نمایشی تغییرات ذخیره نمی‌شود.",
-  "demoNote": "صفحهٔ حساب را با اطلاعات نمونه ببینید. به حساب نیازی نیست و چیزی ذخیره نمی‌شود."
+  "demoNote": "صفحهٔ حساب را با اطلاعات نمونه ببینید. به حساب نیازی نیست و چیزی ذخیره نمی‌شود.",
+  "myProfile": "نمایه من",
+  "editProfile": "ویرایش نمایه"
  },
  "fr": {
   "title": "Compte",
@@ -2004,7 +2020,9 @@
   "demoOn": "Vous êtes dans la démo",
   "demoExit": "Quitter la démo",
   "demoReadOnly": "Les modifications ne sont pas enregistrées dans la démo.",
-  "demoNote": "Parcourez la page du compte avec des données d’exemple. Aucun compte requis, rien n’est enregistré."
+  "demoNote": "Parcourez la page du compte avec des données d’exemple. Aucun compte requis, rien n’est enregistré.",
+  "myProfile": "Mon profil",
+  "editProfile": "Modifier le profil"
  },
  "ru": {
   "title": "Аккаунт",
@@ -2227,7 +2245,9 @@
   "demoOn": "Вы в демо-режиме",
   "demoExit": "Выйти из демо",
   "demoReadOnly": "В демо изменения не сохраняются.",
-  "demoNote": "Посмотрите страницу аккаунта с примерными данными. Аккаунт не нужен, ничего не сохраняется."
+  "demoNote": "Посмотрите страницу аккаунта с примерными данными. Аккаунт не нужен, ничего не сохраняется.",
+  "myProfile": "Мой профиль",
+  "editProfile": "Изменить профиль"
  },
  "ja": {
   "title": "アカウント",
@@ -2450,7 +2470,9 @@
   "demoOn": "デモ表示中",
   "demoExit": "デモを終了",
   "demoReadOnly": "デモでは変更は保存されません。",
-  "demoNote": "サンプルデータでアカウントページを見られます。アカウントは不要で、何も保存されません。"
+  "demoNote": "サンプルデータでアカウントページを見られます。アカウントは不要で、何も保存されません。",
+  "myProfile": "マイプロフィール",
+  "editProfile": "プロフィールを編集"
  },
  "ko": {
   "title": "계정",
@@ -2673,7 +2695,9 @@
   "demoOn": "데모 사용 중",
   "demoExit": "데모 나가기",
   "demoReadOnly": "데모에서는 변경 사항이 저장되지 않습니다.",
-  "demoNote": "예시 정보로 계정 페이지를 둘러봅니다. 계정이 필요 없으며 아무것도 저장되지 않습니다."
+  "demoNote": "예시 정보로 계정 페이지를 둘러봅니다. 계정이 필요 없으며 아무것도 저장되지 않습니다.",
+  "myProfile": "내 프로필",
+  "editProfile": "프로필 편집"
  },
  "zh": {
   "title": "账户",
@@ -2896,7 +2920,9 @@
   "demoOn": "正在浏览演示",
   "demoExit": "退出演示",
   "demoReadOnly": "演示中不会保存更改。",
-  "demoNote": "用示例数据浏览账户页面。无需账户，不会保存任何内容。"
+  "demoNote": "用示例数据浏览账户页面。无需账户，不会保存任何内容。",
+  "myProfile": "我的资料",
+  "editProfile": "编辑资料"
  },
  "fil": {
   "title": "Account",
@@ -3119,7 +3145,9 @@
   "demoOn": "Nasa demo ka",
   "demoExit": "Umalis sa demo",
   "demoReadOnly": "Hindi nase-save ang mga pagbabago sa demo.",
-  "demoNote": "Tingnan ang pahina ng account gamit ang halimbawang datos. Hindi kailangan ng account; walang nase-save."
+  "demoNote": "Tingnan ang pahina ng account gamit ang halimbawang datos. Hindi kailangan ng account; walang nase-save.",
+  "myProfile": "Aking profile",
+  "editProfile": "I-edit ang profile"
  },
  "th": {
   "title": "บัญชี",
@@ -3342,7 +3370,9 @@
   "demoOn": "คุณอยู่ในโหมดตัวอย่าง",
   "demoExit": "ออกจากโหมดตัวอย่าง",
   "demoReadOnly": "การเปลี่ยนแปลงในโหมดตัวอย่างจะไม่ถูกบันทึก",
-  "demoNote": "ดูหน้าบัญชีด้วยข้อมูลตัวอย่าง ไม่ต้องมีบัญชี และไม่มีการบันทึกใด ๆ"
+  "demoNote": "ดูหน้าบัญชีด้วยข้อมูลตัวอย่าง ไม่ต้องมีบัญชี และไม่มีการบันทึกใด ๆ",
+  "myProfile": "โปรไฟล์ของฉัน",
+  "editProfile": "แก้ไขโปรไฟล์"
  },
  "es": {
   "title": "Cuenta",
@@ -3565,7 +3595,9 @@
   "demoOn": "Estás en la demo",
   "demoExit": "Salir de la demo",
   "demoReadOnly": "Los cambios no se guardan en la demo.",
-  "demoNote": "Recorra la página de la cuenta con datos de ejemplo. No necesita cuenta; no se guarda nada."
+  "demoNote": "Recorra la página de la cuenta con datos de ejemplo. No necesita cuenta; no se guarda nada.",
+  "myProfile": "Mi perfil",
+  "editProfile": "Editar perfil"
  },
  "pt": {
   "title": "Conta",
@@ -3788,7 +3820,9 @@
   "demoOn": "Você está na demonstração",
   "demoExit": "Sair da demonstração",
   "demoReadOnly": "As alterações não são salvas na demonstração.",
-  "demoNote": "Explore a página da conta com dados de exemplo. Não precisa de conta; nada é salvo."
+  "demoNote": "Explore a página da conta com dados de exemplo. Não precisa de conta; nada é salvo.",
+  "myProfile": "Meu perfil",
+  "editProfile": "Editar perfil"
  },
  "hi": {
   "title": "खाता",
@@ -4011,7 +4045,9 @@
   "demoOn": "आप डेमो में हैं",
   "demoExit": "डेमो से बाहर निकलें",
   "demoReadOnly": "डेमो में बदलाव सहेजे नहीं जाते।",
-  "demoNote": "नमूना जानकारी के साथ खाता पेज देखें। खाते की ज़रूरत नहीं, कुछ भी सहेजा नहीं जाता।"
+  "demoNote": "नमूना जानकारी के साथ खाता पेज देखें। खाते की ज़रूरत नहीं, कुछ भी सहेजा नहीं जाता।",
+  "myProfile": "मेरी प्रोफ़ाइल",
+  "editProfile": "प्रोफ़ाइल बदलें"
  },
  "bn": {
   "title": "অ্যাকাউন্ট",
@@ -4234,7 +4270,9 @@
   "demoOn": "আপনি ডেমোতে আছেন",
   "demoExit": "ডেমো থেকে বের হন",
   "demoReadOnly": "ডেমোতে পরিবর্তন সংরক্ষিত হয় না।",
-  "demoNote": "নমুনা তথ্য দিয়ে অ্যাকাউন্ট পাতাটি ঘুরে দেখুন। অ্যাকাউন্ট লাগবে না, কিছুই সংরক্ষিত হয় না।"
+  "demoNote": "নমুনা তথ্য দিয়ে অ্যাকাউন্ট পাতাটি ঘুরে দেখুন। অ্যাকাউন্ট লাগবে না, কিছুই সংরক্ষিত হয় না।",
+  "myProfile": "আমার প্রোফাইল",
+  "editProfile": "প্রোফাইল সম্পাদনা"
  },
  "ms": {
   "title": "Akaun",
@@ -4457,7 +4495,9 @@
   "demoOn": "Anda sedang dalam demo",
   "demoExit": "Keluar dari demo",
   "demoReadOnly": "Perubahan tidak disimpan dalam demo.",
-  "demoNote": "Teroka halaman akaun dengan data contoh. Tanpa akaun; tiada apa-apa disimpan."
+  "demoNote": "Teroka halaman akaun dengan data contoh. Tanpa akaun; tiada apa-apa disimpan.",
+  "myProfile": "Profil saya",
+  "editProfile": "Sunting profil"
  },
  "uz": {
   "title": "Hisob",
@@ -4680,7 +4720,9 @@
   "demoOn": "Siz demodasiz",
   "demoExit": "Demodan chiqish",
   "demoReadOnly": "Demoda oʻzgarishlar saqlanmaydi.",
-  "demoNote": "Hisob sahifasini namunaviy maʼlumotlar bilan koʻzdan kechiring. Hisob shart emas; hech narsa saqlanmaydi."
+  "demoNote": "Hisob sahifasini namunaviy maʼlumotlar bilan koʻzdan kechiring. Hisob shart emas; hech narsa saqlanmaydi.",
+  "myProfile": "Mening profilim",
+  "editProfile": "Profilni tahrirlash"
  },
  "kk": {
   "title": "Тіркелгі",
@@ -4903,6 +4945,8 @@
   "demoOn": "Сіз демодасыз",
   "demoExit": "Демодан шығу",
   "demoReadOnly": "Демода өзгерістер сақталмайды.",
-  "demoNote": "Тіркелгі бетін үлгі деректермен қараңыз. Тіркелгі қажет емес; ештеңе сақталмайды."
+  "demoNote": "Тіркелгі бетін үлгі деректермен қараңыз. Тіркелгі қажет емес; ештеңе сақталмайды.",
+  "myProfile": "Менің профилім",
+  "editProfile": "Профильді өңдеу"
  }
 }

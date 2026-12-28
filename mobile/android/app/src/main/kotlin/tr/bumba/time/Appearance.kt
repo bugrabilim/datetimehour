@@ -16,6 +16,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -274,7 +275,7 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
         AppCard {
             SectionTitle(L("fs.duo"))
             var duo by remember { mutableStateOf(FsDuo.current) }
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (id in FsDuo.ALL) {
                     val on = id == duo
                     Text(L("fs.duo.$id"),
@@ -366,7 +367,7 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
             if (FsLook.slides > 0) {
                 Text(T("look.slideCount", FsLook.slides), color = Theme.c.muted, fontSize = 14.sp)
                 Text(L("look.slideEvery"), color = Theme.c.text, fontSize = 14.sp)
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     for (s in FsLook.INTERVALS) {
                         val on = s == FsLook.slideEvery
                         Box(

@@ -2006,6 +2006,8 @@
     <string name="account_demoExit">خروج از نسخهٔ نمایشی</string>
     <string name="account_demoReadOnly">در نسخهٔ نمایشی تغییرات ذخیره نمی‌شود.</string>
     <string name="account_demoNote">صفحهٔ حساب را با اطلاعات نمونه ببینید. به حساب نیازی نیست و چیزی ذخیره نمی‌شود.</string>
+    <string name="account_myProfile">نمایه من</string>
+    <string name="account_editProfile">ویرایش نمایه</string>
     <string name="common_done">تمام</string>
     <string name="notify_heading">اعلان‌های اوقات شرعی</string>
     <string name="notify_enable">اعلان در وقت نماز</string>

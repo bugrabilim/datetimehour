@@ -223,8 +223,7 @@ struct NoiseControls: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
+            FlowLayout(spacing: 8) {
                     ForEach((allowOff ? ["off"] : []) + NoiseGen.kinds, id: \.self) { k in
                         Button { kind = k } label: {
                             Text(noiseName(k))
@@ -238,7 +237,6 @@ struct NoiseControls: View {
                         .accessibilityAddTraits(kind == k ? .isSelected : [])
                     }
                 }
-            }
             HStack {
                 Image(systemName: "speaker.wave.1").foregroundStyle(Theme.muted)
                 Slider(value: Binding(get: { Double(volume) }, set: { volume = Int($0.rounded()) }), in: 0...100)

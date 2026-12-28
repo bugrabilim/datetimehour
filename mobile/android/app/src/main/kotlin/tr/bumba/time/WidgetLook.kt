@@ -21,6 +21,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -319,8 +320,8 @@ class WidgetStyleActivity : ComponentActivity() {
                                 SoftSwitch(alarm, { alarm = it }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
                             }
                             Text(L("widget.tap"), Modifier.padding(start = 16.dp, top = 8.dp), color = Theme.c.muted, fontSize = 14.sp)
-                            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).horizontalScroll(rememberScrollState()),
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            FlowRow(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 for (t in WidgetLook.TAPS) RoundButton(WidgetLook.tapTitle(t), t == tap) { tap = t }
                             }
                             HorizontalDivider(color = Theme.c.border.copy(alpha = 0.4f))

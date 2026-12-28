@@ -381,13 +381,11 @@ struct GreetingView: View {
                 GreetingArt(occasion: occasion, style: style, pattern: currentPattern, message: message, today: today)
                     .clipShape(RoundedRectangle(cornerRadius: 20))
                     .accessibilityElement(children: .combine)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                FlowLayout(spacing: 8) {
                         ForEach(neutral ? Greetings.neutral : Greetings.occasions, id: \.self) { o in
                             chip(L("greet.\(o)"), o == occasion) { picked = o; pattern = "" }
                         }
                     }
-                }
                 HStack {
                     Button { seed = UInt64.random(in: 0..<UInt64(UInt32.max)); own = "" } label: {
                         Label(L("greet.shuffle"), systemImage: "shuffle")

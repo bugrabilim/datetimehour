@@ -381,15 +381,13 @@ struct AlarmsView: View {
             }
             // Hızlı alarm (rakip analizi #17): şu andan X dakika sonrasına bir kezlik alarm
             Section(L("alarm.quick")) {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                FlowLayout(spacing: 8) {
                         ForEach([5, 10, 15, 20, 30, 45, 60], id: \.self) { m in
                             Button(T("alarm.quickIn", m)) { quick(m) }
                                 .buttonStyle(.bordered)
                                 .tint(Theme.accent)
                         }
                     }
-                }
                 if !quickMsg.isEmpty { Text(quickMsg).font(.footnote).foregroundStyle(Theme.text) }
             }
             if denied { Section { Text(L("alarm.denied")).foregroundStyle(Theme.err) } }

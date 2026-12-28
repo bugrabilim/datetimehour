@@ -173,8 +173,7 @@ struct DigitalStylePicker: View {
             .frame(maxWidth: .infinity)
             .environment(\.layoutDirection, .leftToRight)
         }
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+        FlowLayout(spacing: 8) {
                 ForEach(DigitalStyle.all, id: \.self) { id in
                     Button { style = id } label: {
                         Text(L("digital.style.\(id)"))
@@ -187,7 +186,6 @@ struct DigitalStylePicker: View {
                 }
             }
             .padding(4)
-        }
         Text(L("digital.styleNote")).font(.footnote).foregroundStyle(Theme.muted)
     }
 }

@@ -260,7 +260,6 @@ class ScreenshotTest {
     /** Yeni kurulumdaki alt çubuk: Saat, Hava, Takvim, "Ekle", Tümü (24 Aralık 2026, patronun isteği) */
     @Test fun barAdd() = shot("tr-alt-cubuk-ekle", Tab.CLOCK, features = setOf(Tab.WEATHER, Tab.CALENDAR, Tab.TOOLS))
     @Test fun twoFeatures() = shot("tr-iki-ozellik", Tab.PRAYER, features = setOf(Tab.PRAYER, Tab.WEATHER))
-    @Test fun featuresPage() = tool("tr-ozellikler", "features")
     @Test fun homeItemsEditor() = capture("tr-saat-duzenle") { HomeItemsEditor() }
     @Test fun fullscreen() = capture("tr-saat-tam-ekran") { FullscreenClock {} }
     // 2. analiz #169: yatayda saatin yanında takvim

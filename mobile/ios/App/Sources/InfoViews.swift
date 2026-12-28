@@ -43,12 +43,9 @@ struct SettingsView: View {
             if group == nil, shows("account.title", "account.signIn", "account.signUp", "account.delete", "account.download") {
                 Section { AccountRow() }
             }
-            if inGroup("general"), shows("features.barTitle", "bar.add", "settings.notifications") {
+            if inGroup("general"), shows("settings.notifications") {
                 Section(L("settings.color.general")) {
-                    // Alt çubuk (25 Aralık 2026, patronun isteği: kolay bulunsun diye Genel'in başında)
-                    if shows("features.barTitle", "bar.add") {
-                        NavigationLink { FeaturesView() } label: { BoxLabel(L("features.barTitle"), duo: "grid", tint: Theme.sage) }
-                    }
+                    // Alt çubuk sayfası kalktı (28 Aralık 2026, patronun isteği): çubuk basılı tutup sürükleyerek ve "Ekle"den düzenlenir
                     if shows("settings.notifications") {
                         NavigationLink { NotificationsView() } label: { BoxLabel(L("settings.notifications"), duo: "bell", tint: Theme.sage) }
                     }
@@ -109,9 +106,6 @@ struct SettingsView: View {
                     if shows("sync.title") {
                         Toggle(isOn: Binding(get: { syncOn }, set: { syncOn = $0; CloudSync.setEnabled($0) })) {
                             BoxLabel(L("sync.title"), duo: "backup", tint: Theme.sky)
-                        }
-                        NavigationLink { SettingsNoteView(title: L("sync.title"), text: L("sync.note")) } label: {
-                            Text(L("settings.details")).foregroundStyle(Theme.muted)
                         }
                     }
                     // Siri ve Kısayollar (AppIntents.swift): Kısayollar uygulamasındaki eylemlere bağlantı ve şarj otomasyonu notu
@@ -190,22 +184,16 @@ struct AccentPickerView: View {
 
     var body: some View {
         List {
-            // Adlı atmosferler (2. analiz #78): yana kaydırmalı büyük kartlar; seçili kart ışır, köşesinde onay
+            // Adlı atmosferler (2. analiz #78): üç sütunlu ızgara; seçili kart ışır, köşesinde onay
+            // (28 Aralık 2026, patronun isteği: yana kaydırma ve açıklama kalktı)
             Section {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 12) {
-                        atmoCard(nil)
-                        atmoCard(Atmosphere.daylight())
-                        ForEach(Atmosphere.all) { atmoCard($0) }
-                    }
-                    .padding(.vertical, 10)
-                    .padding(.horizontal, 4)
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 12) {
+                    atmoCard(nil)
+                    atmoCard(Atmosphere.daylight())
+                    ForEach(Atmosphere.all) { atmoCard($0) }
                 }
+                .padding(.vertical, 10)
                 .listRowInsets(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12))
-            } header: {
-                Text(L("atmo.title"))
-            } footer: {
-                Text(L("atmo.daylightNote"))
             }
             // Renk seçenekleri, örnek ve sıfırlama kalktı; yalnız atmosfer (28 Aralık 2026, patronun isteği)
         }
@@ -225,7 +213,7 @@ struct AccentPickerView: View {
                           ?? LinearGradient(colors: [Theme.bg, Theme.bg], startPoint: .top, endPoint: .bottom))
                 // Örnek kart ve vurgu rengi: zeminin üstünde nasıl görüneceği
                 VStack(alignment: .leading, spacing: 6) {
-                    RoundedRectangle(cornerRadius: 6).fill(Theme.surface).frame(width: 70, height: 26)
+                    RoundedRectangle(cornerRadius: 6).fill(Theme.surface).frame(maxWidth: .infinity).frame(height: 26).padding(.trailing, 14)
                     Capsule().fill(Theme.accent).frame(width: 40, height: 8)
                     Spacer()
                     Text(name).font(.footnote.weight(on ? .bold : .semibold)).foregroundStyle(Theme.text).lineLimit(2)
@@ -239,7 +227,7 @@ struct AccentPickerView: View {
                         .padding(8)
                 }
             }
-            .frame(width: 112, height: 150)
+            .aspectRatio(0.75, contentMode: .fit)
             .overlay(RoundedRectangle(cornerRadius: 16).stroke(on ? Theme.accent : Theme.border, lineWidth: on ? 2 : 1))
             .shadow(color: on ? Theme.accent.opacity(0.45) : .clear, radius: 10)
         }

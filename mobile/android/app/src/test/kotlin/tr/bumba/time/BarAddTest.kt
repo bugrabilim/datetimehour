@@ -75,10 +75,7 @@ class BarAddTest {
         assertEquals(0, Features.barRoom)
         rule.onAllNodesWithText(L("bar.add")).assertCountEquals(0)
         captureScreenRoboImage("$dir/tr-alt-cubuk-varsayilan.png")
-        Nav.tab = Tab.TOOLS; Nav.toolsRoute = "features"
-        rule.waitForIdle()
-        captureScreenRoboImage("$dir/tr-ayarlar-alt-cubuk.png")
-        Nav.toolsRoute = null
+        Nav.tab = Tab.TOOLS; Nav.toolsRoute = null
         rule.waitForIdle()
         captureScreenRoboImage("$dir/tr-tumu.png")
         Nav.tab = Tab.CLOCK

@@ -263,8 +263,7 @@ struct GroupCreateView: View {
                 Section {
                     DatePicker(L("group.cd.target"), selection: $target)
                     Toggle(L("group.cd.yearly"), isOn: $yearly).tint(Theme.accent)
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 4) {
+                    FlowLayout(spacing: 4) {
                             ForEach(Groups.icons, id: \.self) { e in
                                 Button { icon = e } label: {
                                     EventIcon(code: e, size: 24).padding(6)
@@ -273,7 +272,6 @@ struct GroupCreateView: View {
                                 .buttonStyle(.plain)
                             }
                         }
-                    }
                 } header: { Text(L("group.cd.icon")) }
             }
             if kind == "oylama" {

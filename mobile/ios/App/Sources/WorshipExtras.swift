@@ -107,8 +107,7 @@ struct ReligiousDaysView: View {
                     .foregroundStyle(Theme.text)
                     .card()
                 }
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                FlowLayout(spacing: 8) {
                         ForEach(RelDays.years, id: \.self) { y in
                             Button { year = y } label: {
                                 Text(verbatim: String(y)).monospacedDigit()
@@ -119,7 +118,6 @@ struct ReligiousDaysView: View {
                             .buttonStyle(.plain)
                         }
                     }
-                }
                 .environment(\.layoutDirection, .leftToRight)
                 VStack(alignment: .leading, spacing: 10) {
                     ForEach(RelDays.all.filter { $0.day.year == year }) { e in
@@ -620,8 +618,7 @@ struct TrackerStatsCard: View {
             Text(L("track.heatmap")).font(.caption).foregroundStyle(Theme.muted).padding(.top, 4)
             let monday = today.adding(days: -today.weekday - 52 * 7)
             ScrollViewReader { proxy in
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 2) {
+                FlowLayout(spacing: 2) {
                         ForEach(0...52, id: \.self) { w in
                             VStack(spacing: 2) {
                                 ForEach(0..<7, id: \.self) { dow in
@@ -635,7 +632,6 @@ struct TrackerStatsCard: View {
                             .id(w)
                         }
                     }
-                }
                 .onAppear { proxy.scrollTo(52, anchor: .trailing) }
             }
             .environment(\.layoutDirection, .leftToRight)

@@ -2006,6 +2006,8 @@
     <string name="account_demoExit">ออกจากโหมดตัวอย่าง</string>
     <string name="account_demoReadOnly">การเปลี่ยนแปลงในโหมดตัวอย่างจะไม่ถูกบันทึก</string>
     <string name="account_demoNote">ดูหน้าบัญชีด้วยข้อมูลตัวอย่าง ไม่ต้องมีบัญชี และไม่มีการบันทึกใด ๆ</string>
+    <string name="account_myProfile">โปรไฟล์ของฉัน</string>
+    <string name="account_editProfile">แก้ไขโปรไฟล์</string>
     <string name="common_done">เสร็จ</string>
     <string name="notify_heading">การแจ้งเตือนเวลาละหมาด</string>
     <string name="notify_enable">แจ้งเตือนเมื่อถึงเวลาละหมาด</string>

@@ -2006,6 +2006,8 @@
     <string name="account_demoExit">Demodan chiqish</string>
     <string name="account_demoReadOnly">Demoda oʻzgarishlar saqlanmaydi.</string>
     <string name="account_demoNote">Hisob sahifasini namunaviy maʼlumotlar bilan koʻzdan kechiring. Hisob shart emas; hech narsa saqlanmaydi.</string>
+    <string name="account_myProfile">Mening profilim</string>
+    <string name="account_editProfile">Profilni tahrirlash</string>
     <string name="common_done">Tayyor</string>
     <string name="notify_heading">Namoz vaqti bildirishnomalari</string>
     <string name="notify_enable">Namoz vaqtlarida xabar bering</string>

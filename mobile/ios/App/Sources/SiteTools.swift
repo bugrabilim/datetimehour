@@ -417,15 +417,13 @@ struct ChessClockView: View {
         VStack(spacing: 10) {
             // Karşıdaki oyuncu için siyahın saati ters döner
             side(1).rotationEffect(.degrees(180))
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
+            FlowLayout(spacing: 8) {
                     ForEach(0..<presets.count, id: \.self) { i in
                         let p = presets[i]
                         Pill(title: "\(p.0) + \(p.1)", on: !custom && m.mins == p.0 && m.inc == p.1) { custom = false; m.mins = p.0; m.inc = p.1; m.setup() }
                     }
                     Pill(title: L("chess.custom"), on: custom) { custom = true }
                 }
-            }
             if custom {
                 HStack {
                     Stepper("\(L("chess.minutes")): \(m.mins)", value: Binding(get: { m.mins }, set: { m.mins = $0; m.setup() }), in: 1...180)
@@ -506,13 +504,9 @@ struct MetronomeView: View {
                 }
                 VStack(alignment: .leading, spacing: 10) {
                     Text(L("metronome.beats")).font(.footnote).foregroundStyle(Theme.muted)
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 6) { ForEach(1...12, id: \.self) { n in Pill(title: "\(n)", on: beats == n) { beats = n; persist() } } }
-                    }
+                    FlowLayout(spacing: 6) { ForEach(1...12, id: \.self) { n in Pill(title: "\(n)", on: beats == n) { beats = n; persist() } } }
                     Text(L("metronome.sub")).font(.footnote).foregroundStyle(Theme.muted)
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 6) { ForEach(1...4, id: \.self) { k in Pill(title: L("metronome.subs.\(k)"), on: sub == k) { sub = k; persist() } } }
-                    }
+                    FlowLayout(spacing: 6) { ForEach(1...4, id: \.self) { k in Pill(title: L("metronome.subs.\(k)"), on: sub == k) { sub = k; persist() } } }
                     Toggle(L("metronome.accent"), isOn: Binding(get: { accent }, set: { accent = $0; persist() })).tint(Theme.accent)
                     Text(L("metronome.volume")).font(.footnote).foregroundStyle(Theme.muted)
                     Slider(value: $vol, in: 0...100, onEditingChanged: { editing in if !editing { persist() } }).tint(Theme.accent)
@@ -581,11 +575,9 @@ struct TalkingClockView: View {
                 .padding(.top, 20)
                 VStack(alignment: .leading, spacing: 10) {
                     Text(L("talking.auto")).font(.footnote).foregroundStyle(Theme.muted)
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 6) {
+                    FlowLayout(spacing: 6) {
                             ForEach(["off", "1", "5", "15", "30", "60"], id: \.self) { k in Pill(title: L("talking.every.\(k)"), on: every == k) { every = k } }
                         }
-                    }
                     Toggle(L("talking.chime"), isOn: $chime).tint(Theme.accent)
                 }
                 .card()
@@ -725,16 +717,12 @@ struct BridgeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 Text(L("bridge.yearLabel")).font(.footnote).foregroundStyle(Theme.muted)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 6) { ForEach(years, id: \.self) { v in Pill(title: String(v), on: v == y) { year = v } } }
-                }
+                FlowLayout(spacing: 6) { ForEach(years, id: \.self) { v in Pill(title: String(v), on: v == y) { year = v } } }
                 Text(L("bridge.maxLabel")).font(.footnote).foregroundStyle(Theme.muted)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 6) {
+                FlowLayout(spacing: 6) {
                         Pill(title: L("bridge.maxAll"), on: maxLeave == 9) { maxLeave = 9 }
                         ForEach(1...4, id: \.self) { n in Pill(title: T("bridge.maxN", n), on: maxLeave == Double(n)) { maxLeave = Double(n) } }
                     }
-                }
                 if Bridges.years[y]?.projected == true { Note(L("bridge.projected")) }
                 ForEach(Bridges.years[y]?.list.filter { $0.leave <= maxLeave } ?? [], id: \.self) { b in
                     VStack(alignment: .leading, spacing: 6) {

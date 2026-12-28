@@ -89,6 +89,7 @@ enum AllPrefs {
                  words: ["kaaba.fridayHeading", "kaaba.liveHeading", "kaaba.medina", "kaaba.liveHeadingMedina"]),
         AllEntry(id: "zakat", titleKey: "zakat.title", icon: "percent", cat: .faith, feature: .prayer, route: .zakat),
         // Ayarlar grubu (28 Aralık 2026, patronun isteği: "başlıkları buton yap, ayarlar menüsü çok karışık")
+        AllEntry(id: "set:profile", titleKey: "account.myProfile", icon: "person.crop.circle", cat: .settings, feature: nil, route: .profile),
         AllEntry(id: "set:account", titleKey: "account.title", icon: "person.crop.circle", cat: .settings, feature: nil, route: .account),
         AllEntry(id: "set:general", titleKey: "settings.color.general", icon: "gearshape", cat: .settings, feature: nil, route: .settingsGroup("general")),
         // Rozetler kendi karesiyle (28 Aralık 2026, patron: "Rozetler butonu nerede göremiyorum")
@@ -120,6 +121,8 @@ enum AllPrefs {
     ]
 
     /// Emeklilik hesabı yalnız Türkçe arayüzde (Türkiye mevzuatı, metni Türkçe)
+    /// Gruplar ve Profilim kareleri yalnız girişliyken (28 Aralık 2026, patronun isteği)
+    static func memberOK(_ e: AllEntry) -> Bool { !["groups", "set:profile"].contains(e.id) || Account.shared.signedIn }
     static func visible(_ e: AllEntry) -> Bool { e.feature.map(Features.isOn) ?? true }
 
     static func byID(_ id: String) -> AllEntry? { (entries + settings).first { $0.id == id } }
@@ -171,6 +174,8 @@ struct AllView: View {
     @Environment(\.colorScheme) private var scheme
     @State private var query = ""
     @State private var toast: String?
+    /// Girişli mi: Gruplar ve Profilim kareleri (sayfa her göründüğünde yenilenir)
+    @State private var member = Account.shared.signedIn
 
     private var columns: [GridItem] {
         Array(repeating: GridItem(.flexible(), spacing: 8), count: hsc == .regular ? 6 : 4)
@@ -189,6 +194,7 @@ struct AllView: View {
             .padding(.bottom, 24)
         }
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: L("all.search"))
+        .onAppear { member = Account.shared.signedIn }
         .themedBackground()
         .navigationTitle(L("settings.title"))
         // Başlık yok (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 1); geri düğmesi için ad durur
@@ -220,7 +226,7 @@ struct AllView: View {
         ForEach(AllCat.allCases, id: \.self) { cat in
             // İbadet kareleri Vakitler › Daha fazla'da (28 Aralık 2026, patronun isteği); Vakitler alt çubukta değilse yalnız
             // Vakitler karesi kalır. Aramada hepsi çıkar.
-            let list = AllPrefs.entries.filter { $0.cat == cat && $0.grid && AllPrefs.visible($0) }
+            let list = AllPrefs.entries.filter { $0.cat == cat && $0.grid && AllPrefs.visible($0) && (member || AllPrefs.memberOK($0)) }
                 // 28 Aralık 2026: bu sayfa artık "Ayarlar"; ibadet kareleri Vakitler › Daha fazla'da
                 .filter { _ in cat != .faith }
             if !list.isEmpty {
@@ -405,10 +411,10 @@ extension ToolRoute {
         case .dials: DialGalleryView()
         case .widgets: WidgetGalleryView()
         case .homeItems: HomeItemsView()
-        case .features: FeaturesView()
         case .notifications: NotificationsView()
         case .language: LanguageView()
         case .account: AccountView()
+        case .profile: ProfileView()
         case .circles: GroupsHub(start: "circles")
         case .groups: GroupsHub(start: "groups")
         }

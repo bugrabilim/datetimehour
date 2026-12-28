@@ -124,11 +124,9 @@ struct CalModeBar: View {
     @AppStorage(CalPrefs.modeKey) private var mode = "month"
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 6) {
+        FlowLayout(spacing: 6) {
                 ForEach(CalPrefs.modes, id: \.self) { m in chip(m) }
             }
-        }
     }
 
     private func chip(_ m: String) -> some View {

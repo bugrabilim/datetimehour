@@ -81,8 +81,7 @@ struct QiblaStylePicker: View {
     @AppStorage(QiblaStyle.key) private var style = QiblaStyle.classic.rawValue
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 12) {
+        FlowLayout(spacing: 12) {
                 ForEach(QiblaStyle.allCases, id: \.rawValue) { s in
                     let on = style == s.rawValue
                     Button { style = s.rawValue } label: {
@@ -102,7 +101,6 @@ struct QiblaStylePicker: View {
                 }
             }
             .padding(.horizontal, 2)
-        }
     }
 }
 

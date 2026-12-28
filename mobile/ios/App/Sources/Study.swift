@@ -199,8 +199,7 @@ struct StudyView: View {
                     Text(L("study.modePomo")).tag("pomo")
                 }
                 .pickerStyle(.segmented)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                FlowLayout(spacing: 8) {
                         ForEach([""] + subjects, id: \.self) { s in chip(s) }
                         Button { newName = ""; adding = true } label: {
                             Image(systemName: "plus").font(.body.weight(.semibold)).foregroundStyle(Theme.accent)
@@ -209,7 +208,6 @@ struct StudyView: View {
                         }
                         .accessibilityLabel(L("study.addSubject"))
                     }
-                }
                 if mode == "pomo" {
                     Text(L("study.pomoNote")).font(.caption).foregroundStyle(Theme.muted)
                         .frame(maxWidth: .infinity, alignment: .leading)

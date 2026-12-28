@@ -472,15 +472,13 @@ struct TimersView: View {
                             Text(L("timers.history.heading")).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.muted)
                             Spacer()
                         }
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack {
+                        FlowLayout(spacing: 8) {
                                 ForEach(history, id: \.self) { e in
                                     Button(e.n.isEmpty ? clock(Int(e.t / 1000)) : e.n + " · " + clock(Int(e.t / 1000))) { add(e.t, name: e.n) }
                                         .buttonStyle(.bordered)
                                         .tint(Theme.accent)
                                 }
                             }
-                        }
                     }
                     Text(L(AlarmCenter.hasRealAlarms ? "alarm.realNote" : "alarm.fallbackNote")).font(.footnote).foregroundStyle(Theme.muted)
                 }
@@ -542,15 +540,13 @@ struct TimersView: View {
                     .frame(height: 150)
                     .environment(\.layoutDirection, .leftToRight)
                 }
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack {
+                FlowLayout(spacing: 8) {
                         ForEach([1, 3, 5, 10, 15, 25, 30, 45, 60], id: \.self) { n in
                             Button(T("tools.countdown.presetMin", n)) { add(Int64(n) * 60_000); newSheet = false }
                                 .buttonStyle(.bordered)
                                 .tint(Theme.accent)
                         }
                     }
-                }
                 RoundButton(title: L("tools.countdown.start"), prominent: true) { add(Int64(h * 3600 + m * 60 + s) * 1000); newSheet = false }
                     .disabled(h + m + s == 0)
                 VoiceToggle()

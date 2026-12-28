@@ -117,12 +117,10 @@ struct JournalView: View {
                 let counts = Dictionary(list.filter { $0.d >= since }.flatMap { JournalTags.parse($0.n) }.map { ($0, 1) }, uniquingKeysWith: +)
                     .sorted { $0.value > $1.value }.prefix(12)
                 if !counts.isEmpty {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
+                    FlowLayout(spacing: 8) {
                             tagChip(nil, L("journal.allTags"))
                             ForEach(Array(counts), id: \.key) { k, v in tagChip(k, "#\(k) (\(v))") }
                         }
-                    }
                 }
             } header: {
                 Text(L("journal.tags"))

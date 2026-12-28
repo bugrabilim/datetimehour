@@ -16,6 +16,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -460,7 +461,7 @@ fun DuasScreen(showBar: Boolean = true, onBack: () -> Unit) {
             // Mihrap kemeri ve hatem şeridi (doğal tasarım madde 15)
             ArchBanner(Modifier.fillMaxWidth().height(50.dp), Theme.c.gold, 0.22f)
             OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(L("dua.search")) })
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (c in listOf("all", "fav") + Duas.CATS) {
                     val on = c == cat
                     Text(L("dua.cat.$c"), Modifier.background(if (on) Theme.c.accent else Theme.c.surface2, RoundedCornerShape(50))
@@ -619,7 +620,7 @@ fun ZikirScreen(onBack: () -> Unit) {
                 SoftSwitch(tesbihat, { tesbihat = it; count = 0; save() }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
             }
             if (!tesbihat) {
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     for ((id, _) in kinds) {
                         val on = id == kind
                         Text(nameOf(id),
@@ -821,7 +822,7 @@ fun TrackerScreen(onBack: () -> Unit) {
                         else {
                             Text(T("track.fastCount", days.count { Tracker.fasted(it) }, days.size), color = Theme.c.text, fontSize = 15.sp)
                             Ltr {
-                                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     for ((i, d) in days.withIndex()) {
                                         val on = Tracker.fasted(d)
                                         Box(Modifier.size(34.dp).background(if (on) Theme.c.accent else Theme.c.surface2, CircleShape)
