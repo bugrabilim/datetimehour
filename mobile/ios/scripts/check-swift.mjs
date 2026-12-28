@@ -115,6 +115,11 @@ for (const [target, dirs] of Object.entries(TARGETS)) {
     const raw = readFileSync(f, "utf8");
     const bal = braces(raw);
     if (bal) problems.push(`${relative(ROOT, f)}: süslü parantez dengesiz (${bal})`);
+    // Bozuk düzenleme (28 Aralık 2026: bir dosyaya satır başına harf + tekrar eden blok yazılmıştı)
+    const lines = raw.split("\n");
+    if (lines.length > 5000) problems.push(`${relative(ROOT, f)}: ${lines.length} satır; dosya bozulmuş olabilir`);
+    const odd = lines.findIndex((l) => /^\S\s+(case|default)\b/.test(l));
+    if (odd >= 0) problems.push(`${relative(ROOT, f)}:${odd + 1}: satır başında harf, sonra girintili 'case' (bozuk düzenleme)`);
     const dangling = danglingModifier(raw);
     if (dangling) problems.push(`${relative(ROOT, f)}:${dangling}: 'if/else/for/switch' bloğundan sonra başıboş '.modifier' (görünüme değil bloğa bağlanmış)`);
     if (/^\s*(@\w+\s+)?import\s+SaatCore\b/m.test(s)) continue;
