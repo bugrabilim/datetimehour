@@ -4,7 +4,6 @@ import SaatCore
 /// Saat sekmesi: sitedeki saat modelleri (parmakla kaydırarak seçilir), altında kullanıcının seçtiği
 /// alanlar (Ayarlar › Saat ekranı; dokununca ilgili sayfa açılır) ve tam ekran.
 struct ClockTab: View {
-    @AppStorage("keepAwake") private var keepAwake = true
     @AppStorage("homeItems") private var homeItems = HomeItem.defaultRaw
     @AppStorage(Features.key) private var features = ""
     @AppStorage("fs.text") private var personalText = ""
@@ -100,12 +99,12 @@ struct ClockTab: View {
                 .onChange(of: Int(now.timeIntervalSince1970)) { _, s in TickSound.shared.tick(s) }
             }
         }
-        .onAppear { UIApplication.shared.isIdleTimerDisabled = keepAwake }
+        // Ekran yalnız tam ekran saatte açık kalır; "ekranı açık tut" ayarı kalktı (28 Aralık 2026, patronun isteği)
+        .onAppear { UIApplication.shared.isIdleTimerDisabled = false }
         .onDisappear {
             UIApplication.shared.isIdleTimerDisabled = false
             TickSound.shared.stop()
         }
-        .onChange(of: keepAwake) { UIApplication.shared.isIdleTimerDisabled = keepAwake }
         .onChange(of: vsc, initial: true) { _, v in
             if v == .compact, !fullscreen {
                 autoFull = true
@@ -393,7 +392,7 @@ struct FullscreenClock: View {
             if locked { OrientationLock.lockCurrent() }
         }
         .onDisappear {
-            UIApplication.shared.isIdleTimerDisabled = UserDefaults.standard.object(forKey: "keepAwake") as? Bool ?? true
+            UIApplication.shared.isIdleTimerDisabled = false
             sleepUntil = 0
             if locked { OrientationLock.unlock() }
         }

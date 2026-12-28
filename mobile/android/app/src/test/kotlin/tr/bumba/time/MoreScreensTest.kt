@@ -152,6 +152,7 @@ class MoreScreensTest {
     @Test fun aboutDark() = page("tr-hakkinda-koyu", "Hakkında", dark = true) { AboutScreen() }
     @Test fun google() = page("tr-google-takvim", "Google Takvimi") { GoogleCalendarGuide() }
     @Test fun notifications() = shot("tr-bildirimler") { NotificationsScreen {} }
+    @Test fun notificationsFull() = page("tr-bildirimler-tam", "Bildirimler", qualifiers = "tr-h2600dp") { NotificationsScreen {} }
     @Test fun countdowns() {
         val z = java.time.ZoneId.systemDefault()
         fun at(d: LocalDate, h: Int = 0) = d.atTime(h, 0).atZone(z).toInstant().toEpochMilli()

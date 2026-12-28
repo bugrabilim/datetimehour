@@ -6,7 +6,8 @@ import AppIntents
 struct SettingsView: View {
     /// Tümü'deki Ayarlar grubunun düğmesinden açılınca yalnız o grup (28 Aralık 2026): general, look, support
     var group: String? = nil
-    @AppStorage("keepAwake") private var keepAwake = true
+    @AppStorage(AppLanguage.key) private var language = ""
+    @State private var languageChanged = false
     @AppStorage("appearance") private var appearance = "system"
     @AppStorage("units") private var units = Units.systemDefault
     @AppStorage("units.pressure") private var pressureUnit = "auto"
@@ -34,7 +35,7 @@ struct SettingsView: View {
         // Başka sayfada da duranlar ayarlardan kalktı (28 Aralık 2026, patronun kararı, soru 20): konum (Vakitler ve Hava'nın
         // sağ üstü), 24/12 (Saat görünümü), Saat grubu (saat ekranı › Daha fazla); arama onları yine bulur (AllPrefs.settings)
         let general = ["features.barTitle", "bar.add", "settings.notifications", "perms.title", "lang.title", "settings.units",
-                       "settings.pressureUnit", "settings.keepAwake", "sync.title", "siri.title"]
+                       "settings.pressureUnit", "sync.title", "siri.title"]
         let look = ["settings.color", "settings.appearance", "fontScale.title"]
         let support = ["support.title", "support.rate", "support.share", "settings.about"]
         Form {
@@ -42,25 +43,45 @@ struct SettingsView: View {
             if group == nil, shows("account.title", "account.signIn", "account.signUp", "account.delete", "account.download") {
                 Section { AccountRow() }
             }
-            if inGroup("general"), general.contains(where: { shows($0) }) {
+            if inGroup("general"), shows("features.barTitle", "bar.add", "settings.notifications", "perms.title") {
                 Section(L("settings.color.general")) {
                     // Alt çubuk (25 Aralık 2026, patronun isteği: kolay bulunsun diye Genel'in başında)
                     if shows("features.barTitle", "bar.add") {
                         NavigationLink { FeaturesView() } label: { BoxLabel(L("features.barTitle"), duo: "grid", tint: Theme.sage) }
                     }
-                    if shows("settings.notifications") {
+                    if shows("settings.notifications", "perms.title") {
                         NavigationLink { NotificationsView() } label: { BoxLabel(L("settings.notifications"), duo: "bell", tint: Theme.sage) }
                     }
-                    // İzinler (5 Kasım 2026): her iznin durumu, ne için, nereden kapatılır
-                    if shows("perms.title") {
-                        NavigationLink { PermissionsView() } label: { BoxLabel(L("perms.title"), duo: "privacy", tint: Theme.sage) }
+                    // İzinler Bildirimler sayfasının en altında (28 Aralık 2026, patronun isteği)
+                }
+            }
+            // Görünüm, dil, birimler, basınç birimi tek kutuda, açılır seçimle (28 Aralık 2026, patronun isteği)
+            if inGroup("general"), shows("settings.appearance", "lang.title", "settings.units", "settings.pressureUnit") {
+                Section {
+                    if shows("settings.appearance") {
+                        Picker(selection: $appearance) {
+                            Text(L("settings.system")).tag("system")
+                            Text(L("settings.light")).tag("light")
+                            Text(L("settings.dark")).tag("dark")
+                        } label: { BoxLabel(L("settings.appearance"), duo: "halfmoon", tint: Theme.sage) }
+                        .pickerStyle(.menu)
                     }
-                    if shows("lang.title") { LanguageRow() }
+                    if shows("lang.title") {
+                        Picker(selection: Binding(get: { language }, set: { c in
+                            guard c != language else { return }
+                            AppLanguage.set(c); languageChanged = true
+                        })) {
+                            Text(L("lang.system")).tag("")
+                            ForEach(AppLanguage.all) { Text($0.native).tag($0.code) }
+                        } label: { BoxLabel(L("lang.title"), duo: "language", tint: Theme.sage) }
+                        .pickerStyle(.menu)
+                    }
                     if shows("settings.units") {
                         Picker(selection: $units) {
                             Text(L("settings.units.metric")).tag("metric")
                             Text(L("settings.units.imperial")).tag("imperial")
                         } label: { BoxLabel(L("settings.units"), duo: "ruler", tint: Theme.sage) }
+                        .pickerStyle(.menu)
                     }
                     // Basınç birimi (2. analiz #106)
                     if shows("settings.pressureUnit") {
@@ -68,29 +89,15 @@ struct SettingsView: View {
                             Text(L("countdowns.unit.auto")).tag("auto")
                             ForEach(["hPa", "mmHg", "inHg"], id: \.self) { Text($0).tag($0) }
                         } label: { BoxLabel(L("settings.pressureUnit"), duo: "gauge", tint: Theme.sage) }
-                    }
-                    if shows("settings.keepAwake") {
-                        Toggle(isOn: $keepAwake) { BoxLabel(L("settings.keepAwake"), duo: "sun", tint: Theme.sage) }
+                        .pickerStyle(.menu)
                     }
                 }
             }
-            // Uygulama rengi (yalnız atmosfer), tema ve yazı boyutu Genel'in altında; ayrı "Renk ve görünüm" kutusu kalktı
-            // (28 Aralık 2026, patronun isteği)
-            if inGroup("general"), look.contains(where: { shows($0) }) {
+            // Uygulama rengi (yalnız atmosfer) ve yazı boyutu; ayrı "Renk ve görünüm" kutusu kalktı (28 Aralık 2026)
+            if inGroup("general"), shows("settings.color", "fontScale.title") {
                 Section {
                     if shows("settings.color") {
-                        NavigationLink { AccentPickerView() } label: {
-                            HStack {
-                                BoxLabel(L("settings.color"), duo: "palette", tint: Theme.dusk)
-                            }
-                        }
-                    }
-                    if shows("settings.appearance") {
-                        Picker(selection: $appearance) {
-                            Text(L("settings.system")).tag("system")
-                            Text(L("settings.light")).tag("light")
-                            Text(L("settings.dark")).tag("dark")
-                        } label: { BoxLabel(L("settings.appearance"), duo: "halfmoon", tint: Theme.dusk) }
+                        NavigationLink { AccentPickerView() } label: { BoxLabel(L("settings.color"), duo: "palette", tint: Theme.dusk) }
                     }
                     // Yazı boyutu (2. analiz #77): uygulamanın bütün yazıları, %100 telefonun ayarı
                     if shows("fontScale.title") { FontScaleRow() }
@@ -134,6 +141,8 @@ struct SettingsView: View {
             }
         }
         .modifier(SettingsSearch(on: group == nil, query: $query))
+        // Dil değişince uygulama yeniden açılınca geçer (iOS)
+        .alert(L("lang.restart"), isPresented: $languageChanged) { Button(L("common.done")) {} }
         .themedBackground()
         .tint(Theme.accent)
         .navigationTitle(group.map { L(SettingsView.groupTitles[$0] ?? "settings.title") } ?? L("settings.title"))

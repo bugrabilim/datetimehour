@@ -57,7 +57,7 @@ final class SmartSleep: ObservableObject {
         if motion.isAccelerometerActive { motion.stopAccelerometerUpdates() }
         watching = false
         session = nil
-        UIApplication.shared.isIdleTimerDisabled = UserDefaults.standard.bool(forKey: "keepAwake")
+        UIApplication.shared.isIdleTimerDisabled = false
     }
 
     private func tick() {

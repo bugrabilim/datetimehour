@@ -240,7 +240,8 @@ fun Root(start: Int) {
     }
 
     // Saat ekranında ekran kapanmaz (Ayarlar'dan kapatılabilir); tam ekranda her zaman açık
-    LocalView.current.keepScreenOn = fullscreen || (tab == Tab.CLOCK && Prefs.keepAwake)
+    // Tam ekran saatte ekran kapanmaz; ayrı "ekranı açık tut" ayarı kalktı (28 Aralık 2026, patronun isteği)
+    LocalView.current.keepScreenOn = fullscreen
 
     if (fullscreen) {
         BackHandler { fullscreen = false; autoFull = false }

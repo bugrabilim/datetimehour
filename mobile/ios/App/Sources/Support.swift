@@ -109,7 +109,6 @@ struct FontScaleRow: View {
                 .padding(10)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(Theme.surface2, in: RoundedRectangle(cornerRadius: 10))
-            Text(L("fontScale.note")).font(.caption).foregroundStyle(Theme.muted)
         }
         .padding(.vertical, 4)
     }

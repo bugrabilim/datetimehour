@@ -116,6 +116,10 @@ struct NotificationsView: View {
                 Text(L("notify.all.limit"))
             }
             // Gök ve dünya bildirimleri kalktı (28 Aralık 2026, patronun isteği: Mevsimler sayfasıyla birlikte)
+            // İzinler Genel'den buraya, en alta (28 Aralık 2026, patronun isteği)
+            Section {
+                NavigationLink { PermissionsView() } label: { BoxLabel(L("perms.title"), duo: "privacy", tint: Theme.sage) }
+            }
         }
         .themedBackground()
         .tint(Theme.accent)

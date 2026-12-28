@@ -176,7 +176,6 @@ fun FontScaleCard() {
             Modifier.fillMaxWidth().background(Theme.c.surface2, RoundedCornerShape(10.dp)).padding(10.dp),
             color = Theme.c.text, fontSize = 16.sp,
         )
-        Text(L("fontScale.note"), color = Theme.c.muted, fontSize = 12.sp)
     }
 }
 

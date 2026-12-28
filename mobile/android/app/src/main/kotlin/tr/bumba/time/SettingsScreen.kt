@@ -1,5 +1,8 @@
 package tr.bumba.time
 
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material.icons.filled.Close
@@ -93,7 +96,7 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
     // Başka sayfada da duranlar ayarlardan kalktı (28 Aralık 2026, patronun kararı, soru 20): konum (Vakitler ve Hava'nın
     // sağ üstü), 24/12 (Saat görünümü), Saat grubu (saat ekranı › Daha fazla); arama onları yine bulur (AllPrefs.settings)
     val general = arrayOf("features.barTitle", "bar.add", "settings.notifications", "perms.title", "lang.title", "settings.units",
-        "settings.pressureUnit", "settings.keepAwake", "sync.androidTitle", "android.shortcuts.title")
+        "settings.pressureUnit", "sync.androidTitle", "android.shortcuts.title")
     val look = arrayOf("settings.color", "settings.appearance", "fontScale.title")
     val clock = arrayOf("look.title", "home.customize", "home.editScreen", "dial.title", "night.title")
     val backup = arrayOf("sync.androidTitle", "android.shortcuts.title")
@@ -109,46 +112,34 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
         // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı; satırda e-posta ya da "Giriş yapılmadı"
         if (group == null && shows("account.title", "account.signIn", "account.signUp", "account.delete", "account.download")) AccountSettingsRow { onRoute("account") }
         // Genel
-        if (inGroup("general") && shows(*general)) {
+        if (inGroup("general") && shows(*general, *look)) {
             if (group == null) SectionTitle(L("settings.color.general"), Modifier.padding(top = 6.dp))
-            AppCard(padding = 4) {
+            if (shows("features.barTitle", "bar.add", "settings.notifications")) AppCard(padding = 4) {
                 // Alt çubuk (25 Aralık 2026, patronun isteği: kolay bulunsun diye Genel'in başında)
                 if (shows("features.barTitle", "bar.add")) SettingsRow("grid", Theme.c.sage, L("features.barTitle")) { onRoute("features") }
-                if (shows("settings.notifications")) SettingsRow("bell", Theme.c.sage, L("settings.notifications")) { onRoute("notifications") }
-                // İzinler (5 Kasım 2026): ne istiyoruz, ne için, durumu; kapatmak için telefonun ayarı
-                if (shows("perms.title")) SettingsRow("privacy", Theme.c.sage, L("perms.title")) { onRoute("permissions") }
-                if (shows("settings.keepAwake")) Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    DuoChip("sun", Theme.c.sage)
-                    Spacer(Modifier.width(14.dp))
-                    Text(L("settings.keepAwake"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
-                    SoftSwitch(Prefs.keepAwake, Prefs::saveKeepAwake, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-                }
+                // İzinler Bildirimler sayfasının en altında (28 Aralık 2026, patronun isteği)
+                if (shows("settings.notifications", "perms.title")) SettingsRow("bell", Theme.c.sage, L("settings.notifications")) { onRoute("notifications") }
             }
-            // Dil (2. analiz #5): telefonun ayarlarına gitmeden
-            if (shows("lang.title")) LanguageSettingsRow { onRoute("language") }
-            if (shows("settings.units", "settings.pressureUnit")) AppCard {
-                if (shows("settings.units")) {
-                    SectionTitle(L("settings.units"))
-                    val opts = listOf("metric", "imperial")
-                    SoftSegmentedRow(Modifier.fillMaxWidth()) {
-                        opts.forEachIndexed { i, o ->
-                            SoftSegment(Prefs.units == o, { Prefs.saveUnits(o) }) {
-                                Text(L("settings.units.$o"), fontSize = 13.sp, maxLines = 1)
-                            }
-                        }
+            // Görünüm, dil, birimler, basınç birimi tek kutuda, açılır seçimle (28 Aralık 2026, patronun isteği)
+            if (shows("settings.appearance", "lang.title", "settings.units", "settings.pressureUnit")) AppCard(padding = 4) {
+                if (shows("settings.appearance")) DropdownSettingRow("halfmoon", L("settings.appearance"), Prefs.appearance,
+                    listOf("system", "light", "dark").map { it to L("settings.$it") }) { Prefs.saveAppearance(it) }
+                if (shows("lang.title")) {
+                    val context = LocalContext.current
+                    val code = AppLanguage.current(context)
+                    DropdownSettingRow("language", L("lang.title"), code,
+                        listOf("" to L("lang.system")) + AppLanguage.ALL.map { it.code to it.native }) { c ->
+                        (context as? android.app.Activity)?.let { AppLanguage.set(it, c) }
                     }
                 }
+                if (shows("settings.units")) DropdownSettingRow("ruler", L("settings.units"), Prefs.units,
+                    listOf("metric", "imperial").map { it to L("settings.units.$it") }) { Prefs.saveUnits(it) }
                 // Basınç birimi (2. analiz #106)
                 if (shows("settings.pressureUnit")) {
-                    SectionTitle(L("settings.pressureUnit"))
                     var pu by remember { mutableStateOf(Units.pressureUnit) }
-                    val popts = listOf("auto", "hPa", "mmHg", "inHg")
-                    SoftSegmentedRow(Modifier.fillMaxWidth()) {
-                        popts.forEachIndexed { i, o ->
-                            SoftSegment(pu == o, { pu = o; Prefs.store.edit().putString("units.pressure", o).apply() }) {
-                                Text(if (o == "auto") L("countdowns.unit.auto") else o, fontSize = 12.sp, maxLines = 1)
-                            }
-                        }
+                    DropdownSettingRow("gauge", L("settings.pressureUnit"), pu,
+                        listOf("auto" to L("countdowns.unit.auto"), "hPa" to "hPa", "mmHg" to "mmHg", "inHg" to "inHg")) {
+                        pu = it; Prefs.store.edit().putString("units.pressure", it).apply()
                     }
                 }
             }
@@ -159,36 +150,11 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
                 // Simge kısayolları, asistan/uygulamalardan alarm, şarjda ekran koruyucu (rakip analizi #7)
                 if (shows("android.shortcuts.title")) SettingsRow("shortcut", Theme.c.sky, L("android.shortcuts.title")) { note = L("android.shortcuts.title") to L("android.shortcuts.note") }
             }
-        }
-        // Uygulama rengi (yalnız atmosfer), tema ve yazı boyutu Genel'in altında; ayrı "Renk ve görünüm" kutusu kalktı
-        // (28 Aralık 2026, patronun isteği)
-        if (inGroup("general") && shows(*look)) {
-            if (shows("settings.color")) AppCard(padding = 4) {
-                Row(
-                    Modifier.fillMaxWidth().clickable { onRoute("color") }.padding(horizontal = 12.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    DuoChip("palette", Theme.c.dusk)
-                    Spacer(Modifier.width(14.dp))
-                    Text(L("settings.color"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Theme.c.muted)
-                }
-            }
-            if (shows("settings.appearance")) AppCard {
-                SectionTitle(L("settings.appearance"))
-                val opts = listOf("system", "light", "dark")
-                SoftSegmentedRow(Modifier.fillMaxWidth()) {
-                    opts.forEachIndexed { i, o ->
-                        SoftSegment(Prefs.appearance == o, { Prefs.saveAppearance(o) }) {
-                            Text(L("settings.$o"))
-                        }
-                    }
-                }
-            }
+            // Uygulama rengi (yalnız atmosfer; "Renk ve görünüm" kutusu kalktı, 28 Aralık 2026)
+            if (shows("settings.color")) AppCard(padding = 4) { SettingsRow("palette", Theme.c.dusk, L("settings.color")) { onRoute("color") } }
             // Yazı boyutu (2. analiz #77): uygulamanın bütün yazıları, %100 telefonun ayarı
             if (shows("fontScale.title")) FontScaleCard()
         }
-        // Destek: puanla ve paylaş (28 Aralık 2026: QR kod, hata bildir, diğer ürünler, sürüm ve tanıtım satırları kalktı)
         // Destek ve paylaşım ayrı kutu değil, Genel'in sonunda (28 Aralık 2026, patronun isteği)
         if (inGroup("general") && shows(*support)) {
             SupportCard(onRoute)
@@ -218,7 +184,33 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
 val SETTINGS_GROUP_TITLES = mapOf("general" to "settings.color.general")
 
 @Composable
-private fun SettingsRow(icon: String, tint: Color, title: String, onClick: () -> Unit) {
+internal fun DropdownSettingRow(icon: String, title: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Row(
+        Modifier.fillMaxWidth().clickable { open = true }.padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        DuoChip(icon, Theme.c.sage)
+        Spacer(Modifier.width(14.dp))
+        Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
+        Box {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(options.firstOrNull { it.first == value }?.second ?: value, color = Theme.c.muted, fontSize = 15.sp, maxLines = 1)
+                Icon(Icons.Filled.ArrowDropDown, null, tint = Theme.c.muted)
+            }
+            DropdownMenu(open, { open = false }) {
+                for ((k, label) in options) DropdownMenuItem(
+                    text = { Text(label, fontWeight = if (k == value) FontWeight.SemiBold else FontWeight.Normal) },
+                    trailingIcon = { if (k == value) Icon(Icons.Filled.Check, null, tint = Theme.c.accent) },
+                    onClick = { open = false; onPick(k) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun SettingsRow(icon: String, tint: Color, title: String, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,

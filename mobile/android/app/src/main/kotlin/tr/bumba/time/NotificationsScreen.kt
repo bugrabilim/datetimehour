@@ -189,6 +189,8 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
             FeatureToggle(NotifyFeature.DST, "dst", Theme.c.terra, ::changed)
         }
         // Gök ve dünya bildirimleri kalktı (28 Aralık 2026, patronun isteği: Mevsimler sayfasıyla birlikte)
+        // İzinler Genel'den buraya, en alta (28 Aralık 2026, patronun isteği)
+        AppCard(padding = 4) { SettingsRow("privacy", Theme.c.sage, L("perms.title")) { onRoute("permissions") } }
     }
 }
 
