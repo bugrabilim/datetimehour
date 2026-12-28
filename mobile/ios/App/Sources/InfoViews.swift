@@ -40,9 +40,7 @@ struct SettingsView: View {
         let support = ["support.title", "support.rate", "support.share", "settings.about"]
         Form {
             // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı; satırda e-posta ya da "Giriş yapılmadı"
-            if group == nil, shows("account.title", "account.signIn", "account.signUp", "account.delete", "account.download") {
-                Section { AccountRow() }
-            }
+            // Hesap satırı kalktı: hesap alt çubuğun Profil sekmesinde (28 Aralık 2026)
             if inGroup("general"), shows("settings.notifications") {
                 Section(L("settings.color.general")) {
                     // Alt çubuk sayfası kalktı (28 Aralık 2026, patronun isteği): çubuk basılı tutup sürükleyerek ve "Ekle"den düzenlenir
@@ -129,8 +127,31 @@ struct SettingsView: View {
                     // "Tanıtımı yeniden göster" kalktı (28 Aralık 2026, patronun isteği)
                 }
             }
-            if group == nil, ![general, look, support].joined().contains(where: { shows($0) }) {
+            // Aramada araçlar ve sayfalar da çıkar (önceki Tümü araması; 28 Aralık 2026)
+            let more = group == nil ? AllPrefs.search(query).filter { !$0.0.id.hasPrefix("s:") } : []
+            if !more.isEmpty {
+                Section {
+                    ForEach(Array(more.prefix(40).enumerated()), id: \.offset) { _, pair in
+                        Button { AllPrefs.open(pair.0) } label: {
+                            HStack {
+                                BoxLabel(AllPrefs.title(pair.0), icon: pair.0.icon, tint: pair.0.cat.color)
+                                Spacer()
+                                Text(pair.1).font(.caption).foregroundStyle(Theme.muted)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            if group == nil, more.isEmpty, ![general, look, support].joined().contains(where: { shows($0) }) {
                 ContentUnavailableView.search(text: query)
+            }
+            // Vakitler kapalıyken görünür giriş (26 Aralık 2026, Ramazan rakip analizi #20); kimsenin inancı tahmin edilmez
+            if group == nil, query.trimmingCharacters(in: .whitespaces).isEmpty, !Features.isOn(.prayer) {
+                Section {
+                    Text(L("all.faithOff")).font(.subheadline).foregroundStyle(Theme.muted)
+                    Button(L("all.faithOn")) { Features.set(.prayer, on: true) }
+                }
             }
         }
         .modifier(SettingsSearch(on: group == nil, query: $query))

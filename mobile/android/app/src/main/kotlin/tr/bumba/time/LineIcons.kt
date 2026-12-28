@@ -192,7 +192,7 @@ object LineIconMap {
     /** Alt çubuktaki sekmeler */
     fun tab(t: Tab): String = when (t) {
         Tab.CLOCK -> "clock"; Tab.WEATHER -> "sun_cloud"; Tab.CALENDAR -> "calendar"; Tab.WORLD -> "globe"
-        Tab.SEASONS -> "leaf"; Tab.PRAYER -> "mosque"; Tab.TOOLS -> "gear"
+        Tab.SEASONS -> "leaf"; Tab.PRAYER -> "mosque"; Tab.TOOLS -> "account"
     }
 
     /** Sekmenin konu rengi (Özellikler satırları, ilk kurulum özeti; Tümü kategorileriyle aynı) */

@@ -84,6 +84,7 @@ fun rememberNow(): Instant {
 @Composable
 fun AppCard(
     modifier: Modifier = Modifier, padding: Int = 20, background: androidx.compose.ui.graphics.Color = Theme.c.surface,
+    spacing: Int = 8,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
@@ -91,7 +92,7 @@ fun AppCard(
             .fillMaxWidth()
             .paper(background)
             .padding(padding.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing.dp),
         content = content,
     )
 }

@@ -101,7 +101,8 @@ class BarAddTest {
         Features.saveBar(listOf(Tab.WEATHER, Tab.CALENDAR))
         Prefs.saveAppearance("light"); Prefs.saveAccent("amber"); Prefs.saveUnits("metric")
         org.junit.Assert.assertTrue(AllPrefs.search(L("qibla.title")).any { it.first.id == "qibla" })
-        Nav.toolsRoute = null
+        // 28 Aralık 2026: giriş Profil sekmesindeki Ayarlar sayfasında
+        Nav.toolsRoute = "settings"
         rule.setContent { AppTheme { Root(Tab.TOOLS.ordinal) } }
         rule.waitForIdle()
         rule.onNodeWithText(L("all.faithOn")).performScrollTo()

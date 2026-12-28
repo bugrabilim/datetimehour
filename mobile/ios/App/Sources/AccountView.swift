@@ -115,6 +115,9 @@ private struct Numbered: View {
 /// Ayarlar › Hesap (standart 5.15, madde 7): girişsizken giriş, kayıt (yalnız e-posta ve şifre, Bumba üyeliği sorusu),
 /// şifremi unuttum; girişliyken web'deki hesap sayfasının 10 bölümü, aynı sırayla. Android'deki AccountScreen ile aynı
 /// akış ve metinler (`account.*`).
+/// Profil sekmesindeki "Üye ol" düğmesi kayıt sekmesiyle açtırır (28 Aralık 2026)
+@MainActor var accountStartMode = "in"
+
 struct AccountView: View {
     @State private var notice: String?
 
@@ -137,7 +140,7 @@ struct AccountView: View {
 private struct AccountSignedOut: View {
     let notice: String?
     /// in, up, forgot, link (Bumba üyeliğiyle giriş), done (kayıt bitti)
-    @State private var mode = "in"
+    @State private var mode: String = { let m = accountStartMode; accountStartMode = "in"; return m }()
     @State private var email = ""
     @State private var password = ""
     /// Kayıtta e-posta başka bir Bumba ürününde kayıtlı
@@ -853,13 +856,16 @@ private struct AccountShareSheet: UIViewControllerRepresentable {
 
 /// Profilim (28 Aralık 2026, patronun isteği "üye profil sayfası da olsun"): girişliyken ayarlar ızgarasındaki karede;
 /// fotoğraf, ad, e-posta, üye numarası, üyelik tarihi, şehir ve ülke, hakkımda; düzenleme hesap sayfasında. Android ile aynı.
+/// Alt çubuğun son sekmesi Profil (28 Aralık 2026, patronun isteği; dişli kalktı): girişsizken giriş/üye ol, girişliyken
+/// profil bilgileri, "Profili düzenle", Gruplar ve Çıkış; rozetler ve ayarlar her iki durumda (ayarlar rozetlerin altında)
 struct ProfileView: View {
     @State private var data: [String: Any]?
     @State private var err: String?
+    @State private var user = Account.shared.user
 
     var body: some View {
         List {
-            if let u = Account.shared.user {
+            if let u = user {
                 if let d = data {
                     let p = d["profil"] as? [String: Any] ?? [:]
                     let name = Self.name(p, email: u.email)
@@ -895,13 +901,43 @@ struct ProfileView: View {
                     Text(err.map { L($0) } ?? "…").foregroundStyle(Theme.muted)
                 }
             } else {
-                NavigationLink { AccountView() } label: { Text(A("signIn")) }
+                Section {
+                    VStack(spacing: 8) {
+                        DuoChip(name: "account", color: Theme.sage, box: 72, glyph: 40)
+                        Text(A("intro")).font(.subheadline).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 8)
+                    Button { accountStartMode = "in"; Router.shared.toolsPath.append(.account) } label: {
+                        PageButtonLabel(title: A("signIn"))
+                    }
+                    .buttonStyle(.plain)
+                    Button { accountStartMode = "up"; Router.shared.toolsPath.append(.account) } label: {
+                        Text(A("signUp")).frame(maxWidth: .infinity).foregroundStyle(Theme.accent)
+                    }
+                }
+            }
+            Section {
+                if user != nil {
+                    NavigationLink(value: ToolRoute.groups) { BoxLabel(L("group.title"), duo: "people", tint: Theme.sky) }
+                }
+                NavigationLink(value: ToolRoute.badges) { BoxLabel(L("badges.h1"), duo: "medal", tint: Theme.gold) }
+                NavigationLink(value: ToolRoute.settings) { BoxLabel(L("settings.title"), duo: "gear", tint: Theme.sage) }
+            }
+            if user != nil {
+                Section {
+                    Button(A("signOut"), role: .destructive) {
+                        Task { await Account.shared.signOut(); user = nil; data = nil }
+                    }
+                }
             }
         }
         .themedBackground()
         .tint(Theme.accent)
-        .navigationTitle(L("account.myProfile"))
-        .task {
+        .navigationTitle(L("account.profile"))
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear { user = Account.shared.user }
+        .task(id: user?.email) {
             guard Account.shared.signedIn else { return }
             let r = await Account.shared.load()
             if r.ok, let o = Account.json(r.data) { data = o } else { err = r.err }

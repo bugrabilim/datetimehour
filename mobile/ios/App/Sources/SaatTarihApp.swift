@@ -136,13 +136,14 @@ enum AppTab: Int, CaseIterable {
         case .world: "globe.europe.africa"
         case .seasons: "leaf"
         case .prayer: "moon.stars"
-        case .tools: "square.grid.2x2"
+        case .tools: "person.crop.circle"
         }
     }
 
     /// Alt çubuktaki ad: Araçlar sekmesi "Tümü" olarak görünür (Seçenek B)
     /// 28 Aralık 2026 (patronun isteği): "Tümü" sekmesinin adı "Ayarlar"
-    var barTitle: String { self == .tools ? L("settings.title") : title }
+    /// 28 Aralık 2026 (ikinci istek): dişli kalktı, son sekme "Profil"
+    var barTitle: String { self == .tools ? L("account.profile") : title }
 }
 
 /// Araçlar sekmesindeki sayfalar
@@ -497,6 +498,9 @@ private struct Sidebar: View {
                 }
             }
             Section {
+                row(L("account.profile"), "person.crop.circle", Theme.sage, selected: router.tab == .tools && router.toolsPath.isEmpty) {
+                    router.tab = .tools; router.toolsPath = []
+                }
                 row(L("settings.title"), "gear", Theme.dusk, selected: router.tab == .tools && router.toolsPath.first == .settings) {
                     router.tab = .tools; router.toolsPath = [.settings]
                 }

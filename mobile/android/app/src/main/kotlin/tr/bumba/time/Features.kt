@@ -184,7 +184,7 @@ object Features {
 
     /** Çubuktaki ad: Araçlar sekmesi "Tümü" olarak görünür */
     /** 28 Aralık 2026 (patronun isteği): "Tümü" sekmesinin adı "Ayarlar" (içinde yalnız ayarlar kaldı) */
-    fun label(t: Tab) = if (t == Tab.TOOLS) L("settings.title") else L(t.key)
+    fun label(t: Tab) = if (t == Tab.TOOLS) L("account.profile") else L(t.key)
 }
 
 // Ayarlar › Alt çubuk sayfası kalktı (28 Aralık 2026, patronun isteği): çubuk basılı tutup sürükleyerek ve "Ekle"den düzenlenir

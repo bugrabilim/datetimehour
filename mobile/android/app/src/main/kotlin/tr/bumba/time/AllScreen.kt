@@ -176,11 +176,7 @@ object AllPrefs {
         AllEntry("kaaba", "kaaba.h1", Icons.Filled.LiveTv, AllCat.FAITH, Tab.PRAYER, route = "kaaba", words = "kaaba.fridayHeading kaaba.liveHeading kaaba.medina kaaba.liveHeadingMedina"),
         AllEntry("zakat", "zakat.title", Icons.Filled.Calculate, AllCat.FAITH, Tab.PRAYER, route = "zakat"),
         // Ayarlar grubu (28 Aralık 2026, patronun isteği: "başlıkları buton yap, ayarlar menüsü çok karışık")
-        AllEntry("set:profile", "account.myProfile", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "profile", words = "account.editProfile account.profile"),
-        AllEntry("set:account", "account.title", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "account"),
-        AllEntry("set:general", "settings.color.general", Icons.Filled.Settings, AllCat.SETTINGS, null, route = "settings:general"),
         // Rozetler kendi karesiyle (28 Aralık 2026, patron: "Rozetler butonu nerede göremiyorum")
-        AllEntry("set:badges", "badges.h1", Icons.Filled.MilitaryTech, AllCat.SETTINGS, null, route = "badges"),
     )
 
     /**
@@ -224,7 +220,7 @@ object AllPrefs {
 
     /** Tebrik kartları: Vakitler gösterilmeyen dillerde "Kutlama kartları" (yalnız nötr vesileler) */
     /** Gruplar ve Profilim kareleri yalnız girişliyken (28 Aralık 2026, patronun isteği) */
-    fun memberOk(e: AllEntry) = e.id !in setOf("groups", "set:profile") || Account.signedIn
+    fun memberOk(e: AllEntry) = e.id != "groups" || Account.signedIn
     fun visible(e: AllEntry) = e.feature == null || Features.isOn(e.feature)
     fun title(e: AllEntry) = if (e.id == "greet" && !Onboarding.prayerShown) L("greet.titleN") else e.title
     fun route(e: AllEntry) = if (e.id == "greet" && !Onboarding.prayerShown) "greetN" else e.route
@@ -270,6 +266,7 @@ object AllPrefs {
         val out = mutableListOf<Pair<AllEntry, String>>()
         // Vakitler kapalıyken de ibadet araçları aramada çıkar (26 Aralık 2026, Ramazan rakip analizi #20); açınca Vakitler açılır
         for (e in entries + settings) {
+            if (!memberOk(e)) continue
             val hay = e.title + " " + L(e.cat.key) + " " + e.words.split(" ").filter { it.isNotEmpty() }.joinToString(" ") { L(it) }
             if (hit(hay)) out += e to L(e.cat.key)
         }
@@ -291,90 +288,45 @@ object AllPrefs {
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun AllScreen(onRoute: (String?) -> Unit) {
+    // 28 Aralık 2026 (patronun isteği): alt çubuğun son sekmesi Profil; giriş, profil, gruplar, rozetler ve ayarlar burada
+    androidx.compose.runtime.SideEffect { Nav.settingsBack = null }
+    ProfileTab(onRoute = onRoute)
+}
+
+/** Ayarlar aramasının araç ve sayfa sonuçları (sure adları dahil); ayar satırları SettingsScreen'de ayrıca süzülür */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+internal fun AllSearchResults(query: String, onRoute: (String?) -> Unit, skipSettings: Boolean = true): Boolean {
     val context = LocalContext.current
-    val haptic = LocalHapticFeedback.current
-    var query by remember { mutableStateOf("") }
-    var toast by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(toast) { if (toast != null) { kotlinx.coroutines.delay(2200); toast = null } }
-    fun longPress(e: AllEntry) {
-        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-        toast = when (AllPrefs.toggleFav(e.id)) { true -> L("all.favAdded"); false -> L("all.favRemoved"); null -> L("all.favFull") }
+    val extra = remember(query) {
+        if (!Features.isOn(Tab.PRAYER)) emptyList() else runCatching {
+            Quran.load(context)
+            val q = AllPrefs.byId("quran")!!
+            Quran.suras.mapIndexed { i, s -> q.copy(id = "quran", route = "quran:${i + 1}") to "${i + 1}. ${s.title}" }
+        }.getOrDefault(emptyList())
     }
-    Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
-            // Ayarlar 28 Aralık 2026'dan beri Tümü'nün sonundaki "Ayarlar" grubunda (dişli kalktı)
-            Spacer(Modifier.height(8.dp))
-            OutlinedTextField(
-                query, { query = it }, Modifier.fillMaxWidth().padding(vertical = 8.dp), singleLine = true,
-                placeholder = { Text(L("all.search"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                leadingIcon = { Icon(Icons.Filled.Search, null, tint = Theme.c.muted) },
-                trailingIcon = if (query.isNotEmpty()) { { IconButton(onClick = { query = "" }) { Icon(Icons.Filled.Close, L("all.clear"), tint = Theme.c.muted) } } } else null,
-                shape = RoundedCornerShape(14.dp),
-                colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Theme.c.accent, unfocusedBorderColor = Theme.c.border),
-            )
-            if (query.isNotBlank()) {
-                // İçerik: sure adları (Kur'an açılınca o sure)
-                val extra = remember(query) {
-                    if (!Features.isOn(Tab.PRAYER)) emptyList() else runCatching {
-                        Quran.load(context)
-                        val q = AllPrefs.byId("quran")!!
-                        Quran.suras.mapIndexed { i, s -> q.copy(id = "quran", route = "quran:${i + 1}") to "${i + 1}. ${s.title}" }
-                    }.getOrDefault(emptyList())
+    val results = AllPrefs.search(query, extra).filter { !skipSettings || !it.first.id.startsWith("s:") }
+    if (results.isEmpty()) return false
+    AppCard(padding = 4) {
+        for ((i, r) in results.take(40).withIndex()) {
+            val (e, sub) = r
+            Row(
+                Modifier.fillMaxWidth().combinedClickable(onClick = { AllPrefs.open(e, onRoute, e.route) }, onLongClick = null)
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                IconBox(e.icon, tint = e.cat.color(), line = AllPrefs.line(e.id))
+                Spacer(Modifier.width(14.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(if (e.route?.startsWith("quran:") == true) sub else e.title, color = Theme.c.text, fontSize = 16.sp)
+                    Text(if (e.route?.startsWith("quran:") == true) e.title else sub, color = Theme.c.muted, fontSize = 12.sp)
                 }
-                val results = AllPrefs.search(query, extra)
-                if (results.isEmpty()) EmptyState(Icons.Filled.Search, L("settings.noResult"), null)
-                AppCard(padding = 4) {
-                    for ((i, r) in results.take(40).withIndex()) {
-                        val (e, sub) = r
-                        Row(
-                            Modifier.fillMaxWidth().combinedClickable(onClick = { AllPrefs.open(e, onRoute, e.route) }, onLongClick = null)
-                                .padding(horizontal = 12.dp, vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            IconBox(e.icon, tint = e.cat.color(), line = AllPrefs.line(e.id))
-                            Spacer(Modifier.width(14.dp))
-                            Column(Modifier.weight(1f)) {
-                                Text(if (e.route?.startsWith("quran:") == true) sub else e.title, color = Theme.c.text, fontSize = 16.sp)
-                                Text(if (e.route?.startsWith("quran:") == true) e.title else sub, color = Theme.c.muted, fontSize = 12.sp)
-                            }
-                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Theme.c.muted)
-                        }
-                        if (i < results.size - 1) androidx.compose.material3.HorizontalDivider(Modifier.padding(start = 58.dp), color = Theme.c.border.copy(alpha = 0.5f))
-                    }
-                }
-                return@Column
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Theme.c.muted)
             }
-            for (cat in AllCat.entries) {
-                // İbadet kareleri Vakitler › Daha fazla'da (28 Aralık 2026, patronun isteği); Vakitler alt çubukta değilse
-                // yalnız Vakitler karesi kalır. Aramada hepsi çıkar.
-                val list = AllPrefs.entries.filter { it.cat == cat && it.grid && AllPrefs.visible(it) && AllPrefs.memberOk(it) }
-                    // 28 Aralık 2026: bu sayfa artık "Ayarlar"; ibadet kareleri Vakitler › Daha fazla'da
-                    .filter { cat != AllCat.FAITH }
-                if (list.isEmpty()) continue
-                Spacer(Modifier.height(10.dp))
-                // Sayfanın kendisi Ayarlar: o grubun başlığı yok
-                if (cat == AllCat.SETTINGS || SectionTitle(L(cat.key), cat.name)) {
-                    TileGrid(list, columns = 4, fav = false, onOpen = { AllPrefs.open(it, onRoute) }, onLong = {})
-                }
-            }
-            // Vakitler kapalıyken görünür giriş (26 Aralık 2026, Ramazan rakip analizi #20): tanıtımda sorulmayan dillerde de
-            // namaz vakitleri ve ibadet araçları tek dokunuşla açılır; kimsenin inancı tahmin edilmez, yalnız kapı görünür.
-            if (!Features.isOn(Tab.PRAYER)) {
-                Spacer(Modifier.height(10.dp))
-                if (SectionTitle(L(AllCat.FAITH.key), AllCat.FAITH.name)) AppCard {
-                    Text(L("all.faithOff"), color = Theme.c.muted, fontSize = 14.sp)
-                    RoundButton(L("all.faithOn"), prominent = true, modifier = Modifier.fillMaxWidth()) { Features.set(Tab.PRAYER, true) }
-                }
-            }
-        }
-        toast?.let {
-            Text(
-                it, color = Theme.c.bg, fontSize = 14.sp,
-                modifier = Modifier.align(Alignment.BottomCenter).padding(16.dp).background(Theme.c.text.copy(alpha = 0.9f), RoundedCornerShape(20.dp))
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-            )
+            if (i < results.size - 1) androidx.compose.material3.HorizontalDivider(Modifier.padding(start = 58.dp), color = Theme.c.border.copy(alpha = 0.5f))
         }
     }
+    return true
 }
 
 /** Açılır kapanır başlık; açıksa true döner. Kapalı başlıklar `all.closed`ta (virgülle) kalır */

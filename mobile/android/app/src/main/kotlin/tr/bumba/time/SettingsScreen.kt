@@ -112,7 +112,7 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
             shape = RoundedCornerShape(14.dp),
         )
         // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı; satırda e-posta ya da "Giriş yapılmadı"
-        if (group == null && shows("account.title", "account.signIn", "account.signUp", "account.delete", "account.download")) AccountSettingsRow { onRoute("account") }
+        // Hesap satırı kalktı: hesap alt çubuğun Profil sekmesinde (28 Aralık 2026)
         // Genel
         if (inGroup("general") && shows(*general, *look)) {
             if (group == null) SectionTitle(L("settings.color.general"), Modifier.padding(top = 6.dp))
@@ -165,8 +165,15 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
                 // "Tanıtımı yeniden göster" kalktı (28 Aralık 2026, patronun isteği)
             }
         }
-        if (group == null && !shows(*general, *look, *support)) {
+        // Aramada araçlar ve sayfalar da çıkar (önceki Tümü araması; 28 Aralık 2026)
+        val more = group == null && query.isNotBlank() && AllSearchResults(query, { r -> if (r != null) onRoute(r) })
+        if (group == null && !more && !shows(*general, *look, *support)) {
             EmptyState(Icons.Filled.Search, L("settings.noResult"), null)
+        }
+        // Vakitler kapalıyken görünür giriş (26 Aralık 2026, Ramazan rakip analizi #20); kimsenin inancı tahmin edilmez
+        if (group == null && query.isBlank() && !Features.isOn(Tab.PRAYER)) AppCard {
+            Text(L("all.faithOff"), color = Theme.c.muted, fontSize = 14.sp)
+            RoundButton(L("all.faithOn"), prominent = true, modifier = Modifier.fillMaxWidth()) { Features.set(Tab.PRAYER, true) }
         }
     }
     note?.let { (title, text) ->

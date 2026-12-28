@@ -89,11 +89,7 @@ enum AllPrefs {
                  words: ["kaaba.fridayHeading", "kaaba.liveHeading", "kaaba.medina", "kaaba.liveHeadingMedina"]),
         AllEntry(id: "zakat", titleKey: "zakat.title", icon: "percent", cat: .faith, feature: .prayer, route: .zakat),
         // Ayarlar grubu (28 Aralık 2026, patronun isteği: "başlıkları buton yap, ayarlar menüsü çok karışık")
-        AllEntry(id: "set:profile", titleKey: "account.myProfile", icon: "person.crop.circle", cat: .settings, feature: nil, route: .profile),
-        AllEntry(id: "set:account", titleKey: "account.title", icon: "person.crop.circle", cat: .settings, feature: nil, route: .account),
-        AllEntry(id: "set:general", titleKey: "settings.color.general", icon: "gearshape", cat: .settings, feature: nil, route: .settingsGroup("general")),
         // Rozetler kendi karesiyle (28 Aralık 2026, patron: "Rozetler butonu nerede göremiyorum")
-        AllEntry(id: "set:badges", titleKey: "badges.h1", icon: "rosette", cat: .settings, feature: nil, route: .badges),
     ]
 
     /// Tebrik kartları: Vakitler gösterilmeyen dillerde kutlama kartları (nötr vesileler)
@@ -122,7 +118,7 @@ enum AllPrefs {
 
     /// Emeklilik hesabı yalnız Türkçe arayüzde (Türkiye mevzuatı, metni Türkçe)
     /// Gruplar ve Profilim kareleri yalnız girişliyken (28 Aralık 2026, patronun isteği)
-    static func memberOK(_ e: AllEntry) -> Bool { !["groups", "set:profile"].contains(e.id) || Account.shared.signedIn }
+    static func memberOK(_ e: AllEntry) -> Bool { e.id != "groups" || Account.shared.signedIn }
     static func visible(_ e: AllEntry) -> Bool { e.feature.map(Features.isOn) ?? true }
 
     static func byID(_ id: String) -> AllEntry? { (entries + settings).first { $0.id == id } }
@@ -143,13 +139,25 @@ enum AllPrefs {
     }
 
     /// Arama: ad, kategori ve ek sözcükler; aksan ve büyük harf duyarsız (District.fold)
+    /// Arama sonucunu açar (Ayarlar sayfasındaki arama da kullanır; 28 Aralık 2026)
+    @MainActor static func open(_ e: AllEntry) {
+        let router = Router.shared
+        if !e.id.hasPrefix("s:") { used(e.id) }
+        if let f = e.feature, !Features.isOn(f) { Features.set(f, on: true) }
+        if let t = e.tab {
+            router.tab = t
+        } else if let r = route(e) {
+            router.toolsPath.append(r)
+        }
+    }
+
     static func search(_ q: String) -> [(AllEntry, String)] {
         let words = District.fold(q.trimmingCharacters(in: .whitespaces)).split(separator: " ").map(String.init)
         guard !words.isEmpty else { return [] }
         func hit(_ text: String) -> Bool { let t = District.fold(text); return words.allSatisfy { t.contains($0) } }
         var out: [(AllEntry, String)] = []
         // Vakitler kapalıyken de ibadet araçları aramada çıkar (26 Aralık 2026, Ramazan rakip analizi #20); açınca Vakitler açılır
-        for e in entries + settings {
+        for e in entries + settings where memberOK(e) {
             let hay = ([title(e), e.cat.title] + e.words.map { L($0) }).joined(separator: " ")
             if hit(hay) { out.append((e, e.cat.title)) }
         }
@@ -346,15 +354,7 @@ struct AllView: View {
         }
     }
 
-    private func open(_ e: AllEntry) {
-        if !e.id.hasPrefix("s:") { AllPrefs.used(e.id) }
-        if let f = e.feature, !Features.isOn(f) { Features.set(f, on: true) }
-        if let t = e.tab {
-            router.tab = t
-        } else if let r = AllPrefs.route(e) {
-            router.toolsPath.append(r)
-        }
-    }
+    private func open(_ e: AllEntry) { AllPrefs.open(e) }
 }
 
 extension ToolRoute {

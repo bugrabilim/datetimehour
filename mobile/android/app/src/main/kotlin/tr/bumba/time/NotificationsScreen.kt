@@ -46,7 +46,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -88,7 +91,8 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
                 }) { Text(L("notify.openSettings"), color = Theme.c.accent) }
             }
         }
-        AppCard(padding = 4) {
+        // Satırlar arası boşluk yok, sık liste (28 Aralık 2026, patronun isteği)
+        AppCard(padding = 4, spacing = 0) {
             ToggleRow("mosque", Theme.c.gold, L("notify.cat.prayer"), L("notify.cat.prayer.note"), NotifyPrefs.enabled) {
                 NotifyPrefs.saveEnabled(it)
                 changed()
@@ -96,7 +100,7 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
             if (NotifyPrefs.enabled) {
                 RowDivider()
                 Row(
-                    Modifier.fillMaxWidth().clickable { onRoute("prayerNotify") }.padding(horizontal = 12.dp, vertical = 10.dp),
+                    Modifier.fillMaxWidth().clickable { onRoute("prayerNotify") }.padding(horizontal = 12.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(L("notify.heading"), Modifier.weight(1f), color = Theme.c.accent, fontSize = 15.sp)
@@ -199,14 +203,19 @@ internal fun FeatureToggle(f: NotifyFeature, icon: String, tint: Color, changed:
 @Composable
 private fun ToggleRow(icon: String, tint: Color, title: String, note: String, on: Boolean, onChange: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable { onChange(!on) }.padding(horizontal = 12.dp, vertical = 2.dp),
+        Modifier.fillMaxWidth().clickable { onChange(!on) }.padding(horizontal = 12.dp, vertical = 4.dp).heightIn(min = 36.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         DuoChip(icon, tint)
         Spacer(Modifier.width(14.dp))
         Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
         Spacer(Modifier.width(8.dp))
-        SoftSwitch(on, onChange, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+        // Satırın tamamı dokunulur: anahtarın 48 dp en küçük dokunma alanı satırı uzatmasın (28 Aralık 2026, patronun isteği)
+        androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalMinimumInteractiveComponentSize provides 0.dp) {
+            Box(Modifier.height(28.dp), contentAlignment = Alignment.Center) {
+                SoftSwitch(on, null, Modifier.wrapContentHeight(unbounded = true).scale(0.8f), colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+            }
+        }
     }
 }
 
@@ -216,7 +225,7 @@ private fun TimeChoice(title: String, value: Int, options: List<Int>, label: (In
     var open by remember { mutableStateOf(false) }
     var current by remember { mutableIntStateOf(value) }
     Row(
-        Modifier.fillMaxWidth().clickable { open = true }.padding(horizontal = 12.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().clickable { open = true }.padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)

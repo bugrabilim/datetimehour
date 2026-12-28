@@ -585,7 +585,8 @@ class MoreScreensTest {
         Account.init(RuntimeEnvironment.getApplication())
         kotlinx.coroutines.runBlocking { Account.signOut() }
         page("tr-hesap", "Hesap") { AccountScreen {} }
-        shot("tr-ayarlar-izgara-girissiz") { AllScreen {} }
+        shot("tr-profil-girissiz") { AllScreen {} }
+        page("tr-ayarlar-sayfasi", "Ayarlar") { SettingsScreen({}) }
         page("ar-hesap", "الحساب", qualifiers = "ar") { AccountScreen {} }
         // Giriş ve oturum yenileme aynı kullanıcıyı döner (ekran açılınca refresh çağrılır)
         val user = org.json.JSONObject().put("id", "u1").put("email", "ayse@example.com").put("name", "").put("lang", "tr")
@@ -607,8 +608,7 @@ class MoreScreensTest {
         page("tr-ayarlar-hesap", "Ayarlar") { SettingsScreen({}) }
         // Profilim ve ayarlar ızgarası girişliyken (Gruplar ve Profilim kareleri yalnız girişliyken görünür)
         val hesap = kotlinx.coroutines.runBlocking { Account.load() }.data
-        page("tr-profilim", "Profilim") { ProfileScreen(hesap) {} }
-        shot("tr-ayarlar-izgara-girisli") { AllScreen {} }
+        shot("tr-profil-girisli") { ProfileTab(hesap) {} }
         // Ayrı hesaplar birleşti: şifre seçimi yapılana kadar yalnız seçim ve çıkış
         choice = true
         page("tr-hesap-sifre-secimi", "Hesap") { AccountScreen {} }

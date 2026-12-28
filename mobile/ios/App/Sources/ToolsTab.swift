@@ -10,7 +10,8 @@ struct ToolsTab: View {
     /// Araçlar sekmesi "Tümü" sayfasıdır (Seçenek B, 2. analiz #195): kategorili ızgara, arama, sık kullanılanlar
     var body: some View {
         NavigationStack(path: $router.toolsPath) {
-            AllView()
+            // Son sekme Profil (28 Aralık 2026, patronun isteği): giriş, profil, gruplar, rozetler, ayarlar
+            ProfileView()
                 .navigationDestination(for: ToolRoute.self) { route in
                     // Alt çubuktan açılan araçta geri düğmesi yok (24 Aralık 2026, patronun isteği): sekme gibi davranır
                     route.view

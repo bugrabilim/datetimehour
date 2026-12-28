@@ -40,6 +40,7 @@ struct NotificationsView: View {
                     }
                 }
             }
+            // Sık satırlar (28 Aralık 2026, patronun isteği: aralar geniş)
             Section {
                 row(L("notify.cat.prayer"), L("notify.cat.prayer.note"), "mosque", Theme.gold, $prayer)
                 if prayer {
@@ -96,6 +97,9 @@ struct NotificationsView: View {
             // Gök ve dünya bildirimleri kalktı (28 Aralık 2026, patronun isteği: Mevsimler sayfasıyla birlikte)
             // İzinler sayfası kalktı (28 Aralık 2026, patronun isteği: iOS ve Android zorunlu kılmıyor)
         }
+        // Sık satırlar (28 Aralık 2026, patronun isteği): en küçük satır yüksekliği ve dikey boşluk azaldı
+        .environment(\.defaultMinListRowHeight, 34)
+        .listSectionSpacing(.compact)
         .themedBackground()
         .tint(Theme.accent)
         .navigationTitle(L("settings.notifications"))
@@ -118,6 +122,7 @@ struct NotificationsView: View {
     /// Satır: iki tonlu simge (ad ve konu rengi açıkça; DUOTONE.md), başlık ve not
     private func row(_ title: String, _ note: String, _ duo: String, _ tint: Color, _ on: Binding<Bool>) -> some View {
         Toggle(isOn: on) { BoxLabel(title, duo: duo, tint: tint) }
+            .listRowInsets(EdgeInsets(top: 3, leading: 16, bottom: 3, trailing: 16))
     }
 
     private func hourPicker(_ title: String, _ value: Binding<Int>) -> some View {

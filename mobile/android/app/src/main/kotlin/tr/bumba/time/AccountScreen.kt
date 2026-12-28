@@ -253,7 +253,7 @@ fun AccountSettingsRow(onClick: () -> Unit) {
 @Composable
 private fun SignedOut(initialNotice: String?, onRoute: (String) -> Unit) {
     val scope = rememberCoroutineScope()
-    var mode by rememberSaveable { mutableStateOf("in") } // in, up, forgot, link (Bumba üyeliğiyle giriş), done (kayıt bitti)
+    var mode by rememberSaveable { mutableStateOf(accountStartMode.also { accountStartMode = "in" }) } // in, up, forgot, link (Bumba üyeliğiyle giriş), done (kayıt bitti)
     var email by rememberSaveable { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var bumba by rememberSaveable { mutableStateOf(false) } // kayıtta e-posta başka bir Bumba ürününde kayıtlı
@@ -789,18 +789,45 @@ private fun SignedIn(onRoute: (String) -> Unit, open: String, setOpen: (String) 
 
 /** Profilim (28 Aralık 2026, patronun isteği "üye profil sayfası da olsun"): girişliyken ayarlar ızgarasındaki karede;
  *  fotoğraf, ad, e-posta, üye numarası, üyelik tarihi, şehir ve ülke, hakkımda; düzenleme hesap sayfasında. iOS ile aynı. */
+/** Açılınca hangi sekme (giriş/kayıt) seçili gelsin: Profil sekmesindeki "Üye ol" düğmesi "up" yazar */
+internal var accountStartMode = "in"
+
+/**
+ * Alt çubuğun son sekmesi Profil (28 Aralık 2026, patronun isteği; dişli kalktı): girişsizken giriş/üye ol, girişliyken
+ * profil bilgileri, "Profili düzenle", Gruplar ve Çıkış; rozetler ve ayarlar her iki durumda da (ayarlar rozetlerin altında)
+ */
 @Composable
-fun ProfileScreen(preload: String? = null, onRoute: (String) -> Unit) {
-    val context = LocalContext.current
+fun ProfileTab(preload: String? = null, onRoute: (String?) -> Unit) {
+    val scope = rememberCoroutineScope()
     val u = Account.user
-    if (u == null) { LaunchedEffect(Unit) { onRoute("account") }; return }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (u == null) AppCard {
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DuoChip("account", Theme.c.sage, box = 72.dp, glyph = 40.dp)
+                Text(A("intro"), color = Theme.c.muted, fontSize = 14.sp, textAlign = TextAlign.Center)
+            }
+            PageButton(A("signIn"), Modifier.fillMaxWidth()) { accountStartMode = "in"; onRoute("account") }
+            RoundButton(A("signUp"), false, Modifier.fillMaxWidth()) { accountStartMode = "up"; onRoute("account") }
+        } else ProfileInfo(u, preload, onRoute)
+        AppCard(padding = 4, spacing = 0) {
+            if (u != null) SettingsRow("people", Theme.c.sky, L("group.title")) { onRoute("groups") }
+            SettingsRow("medal", Theme.c.gold, L("badges.h1")) { onRoute("badges") }
+            SettingsRow("gear", Theme.c.sage, L("settings.title")) { onRoute("settings") }
+        }
+        if (u != null) RoundButton(A("signOut"), false, Modifier.fillMaxWidth()) { scope.launch { Account.signOut() } }
+    }
+}
+
+@Composable
+private fun ColumnScope.ProfileInfo(u: Account.User, preload: String?, onRoute: (String?) -> Unit) {
+    val context = LocalContext.current
     var data by remember { mutableStateOf(preload?.let { JSONObject(it) }) }
     var err by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(u.id) { if (preload != null) return@LaunchedEffect; val r = Account.load(); if (r.ok) data = JSONObject(r.data!!) else err = r.err }
     val dateFmt = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(Strings.locale) }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    run {
         val d = data
-        if (d == null) { AppCard { Text(err?.let { L(it) } ?: "…", color = Theme.c.muted) }; return@Column }
+        if (d == null) { AppCard { Text(err?.let { L(it) } ?: "…", color = Theme.c.muted) }; return@run }
         val p = d.optJSONObject("profil") ?: JSONObject()
         fun ps(k: String) = if (p.isNull(k)) "" else p.optString(k).trim()
         val name = listOf(ps("ad"), ps("soyad")).filter { it.isNotEmpty() }.joinToString(" ").ifEmpty { ps("takmaAd") }.ifEmpty { u.email.substringBefore('@') }

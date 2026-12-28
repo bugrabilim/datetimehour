@@ -75,7 +75,8 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         "timer", "countdowns" -> Page(L("tools.hub.cards.countdown.name"), onRoute, showTitle = false) { CountdownsScreen() }
         "stopwatch" -> Page(L("tools.hub.cards.stopwatch.name"), onRoute, showTitle = false) { Stopwatch() }
         "sleep" -> Page(L("sleep.title"), onRoute, back = !fromBar, showTitle = false) { SleepScreen() }
-        "settings" -> Page(L("settings.title"), onRoute) { SettingsScreen(onRoute) }
+        // Profil sekmesindeki "Ayarlar" satırı (28 Aralık 2026): aramalı tam ayarlar
+        "settings" -> { Nav.settingsBack = route; Page(L("settings.title"), onRoute) { SettingsScreen(onRoute) } }
         // Tümü'deki Ayarlar grubunun düğmeleri (28 Aralık 2026): her başlık kendi sayfası
         "settings:general" -> {
             Nav.settingsBack = route
@@ -88,7 +89,6 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         "widgets" -> Page(L("widgets.gallery"), { onRoute("appearance") }) { WidgetGalleryScreen() }
         "homeItems" -> Page(L("home.customize"), { onRoute(Nav.settingsBack) }) { HomeItemsEditor() }
         // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı, e-posta + şifre
-        "profile" -> Page(L("account.myProfile"), { onRoute(null) }) { ProfileScreen { onRoute(it) } }
         "account" -> Page(L("account.title"), { onRoute(null) }) { AccountScreen { onRoute(it) } }
         "about" -> Page(L("settings.about"), onRoute) { AboutScreen() }
         "reportProblem" -> Page(L("account.fbTitle"), { onRoute(Nav.settingsBack) }) { FeedbackScreen() }
