@@ -546,7 +546,7 @@ class MoreScreensTest {
         shot("tr-destek") {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) { FontScaleCard(); SupportCard {} }
         }
-        shot("tr-qr-paylas") { ShareQrScreen() }
+        shot("tr-uye-ol-lisanslar") { Column(Modifier.padding(16.dp)) { LegalLinks() } }
         shot("tr-hata-bildir") { FeedbackScreen() }
         shot("tr-atmosfer", atmo = "lavender") { ColorScreen() }
         shot("tr-atmosfer-koyu", atmo = "ocean", dark = true) { SettingsScreen({}) }

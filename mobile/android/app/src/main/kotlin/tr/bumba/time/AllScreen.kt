@@ -221,8 +221,6 @@ object AllPrefs {
         AllEntry("s:language", "lang.title", Icons.Filled.Language, AllCat.MORE, null, route = "language"),
         AllEntry("s:account", "account.title", Icons.Filled.AccountCircle, AllCat.MORE, null, route = "account", words = "account.signIn"),
         AllEntry("s:about", "settings.about", Icons.Filled.Info, AllCat.MORE, null, route = "about"),
-        AllEntry("s:shareQr", "support.qr", Icons.Filled.QrCode2, AllCat.MORE, null, route = "shareQr"),
-        AllEntry("s:reportProblem", "account.fbTitle", Icons.Filled.Email, AllCat.MORE, null, route = "reportProblem"),
     )
 
     /** Tebrik kartları: Vakitler gösterilmeyen dillerde "Kutlama kartları" (yalnız nötr vesileler) */

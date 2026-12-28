@@ -54,10 +54,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.google.zxing.BarcodeFormat
-import com.google.zxing.EncodeHintType
-import com.google.zxing.qrcode.QRCodeWriter
-import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 
 /*
  * Destek ve paylaşım, yazı boyutu ve izin öncesi açıklama (3 Kasım 2026, 2. analiz #6, #77, #80, #81; sahibin ekran
@@ -75,7 +71,10 @@ object Support {
         "${i.versionName} (${androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(i)})"
     }.getOrDefault("")
 
-    fun shareText(): String = T("support.shareText", L("app.displayName")) + " " + SITE
+    /** Paylaşılan bağlantı Google Play sayfası (28 Aralık 2026, patronun isteği; iPhone'da App Store) */
+    const val STORE = "https://play.google.com/store/apps/details?id=tr.bumba.time"
+
+    fun shareText(): String = T("support.shareText", L("app.displayName")) + " " + STORE
 
     fun open(context: Context, url: String) =
         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
@@ -96,19 +95,10 @@ object Support {
             .putExtra(Intent.EXTRA_TEXT, shareText())
         context.startActivity(Intent.createChooser(send, L("support.share")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
-
-    fun moreApps(context: Context) = open(context, BUMBA)
-
-    /** QR kod (ZXing, telefonda üretilir): siyah kareler beyaz zemin üstünde */
-    fun qr(text: String, size: Int = 720): Bitmap {
-        val m = QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, size, size,
-            mapOf(EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.M, EncodeHintType.MARGIN to 1))
-        val px = IntArray(m.width * m.height) { i -> if (m.get(i % m.width, i / m.width)) 0xFF000000.toInt() else 0xFFFFFFFF.toInt() }
-        return Bitmap.createBitmap(px, m.width, m.height, Bitmap.Config.ARGB_8888)
-    }
 }
 
-/** Ayarlar'daki kart: puanla, paylaş, QR kod, hata bildir, Bumba'nın diğer ürünleri, sürüm */
+/** Ayarlar'daki kart: puanla ve paylaş (28 Aralık 2026, patronun isteği: QR kod, hata bildir, Bumba'nın diğer ürünleri ve
+ *  sürüm satırı kalktı; sürüm Hakkında'da) */
 @Composable
 fun SupportCard(onRoute: (String) -> Unit) {
     val context = LocalContext.current
@@ -116,14 +106,6 @@ fun SupportCard(onRoute: (String) -> Unit) {
         // Başlık sayfanın kendisinde (28 Aralık 2026: kartın içindeki tekrar kalktı)
         SupportRow("star", L("support.rate")) { Support.rate(context) }
         SupportRow("share", L("support.share")) { Support.share(context) }
-        SupportRow("qr", L("support.qr")) { onRoute("shareQr") }
-        SupportRow("mail", L("account.fbTitle")) { onRoute("reportProblem") }
-        SupportRow("grid", L("support.moreApps")) { Support.moreApps(context) }
-        HorizontalDivider(Modifier.padding(start = 12.dp), color = Theme.c.border.copy(alpha = 0.5f))
-        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 14.dp)) {
-            Text(L("support.version"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
-            Text(Support.version(context), color = Theme.c.muted, fontSize = 15.sp)
-        }
     }
 }
 
@@ -136,30 +118,6 @@ private fun SupportRow(icon: String, title: String, onClick: () -> Unit) {
         DuoChip(icon, Theme.c.gold)
         Spacer(Modifier.width(14.dp))
         Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
-    }
-}
-
-/** QR kodla paylaşma: kamerayla okutulunca site açılır; altında paylaş ve puanla */
-@Composable
-fun ShareQrScreen() {
-    val context = LocalContext.current
-    val bmp = remember { Support.qr(Support.SITE).asImageBitmap() }
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(18.dp),
-    ) {
-        Text(L("app.displayName"), color = Theme.c.text, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-        Box(Modifier.background(Color.White, RoundedCornerShape(22.dp)).padding(18.dp)) {
-            Image(bmp, L("support.qr"), Modifier.size(240.dp), filterQuality = FilterQuality.None)
-        }
-        Text("time.bumba.tr", color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace)
-        Text(L("support.qrNote"), color = Theme.c.muted, fontSize = 13.sp, textAlign = TextAlign.Center)
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            RoundButton(L("support.share"), true, Modifier.weight(1f).heightIn(min = 48.dp)) { Support.share(context) }
-            RoundButton(L("support.rate"), false, Modifier.weight(1f).heightIn(min = 48.dp)) { Support.rate(context) }
-        }
-        TextButton(onClick = { Support.moreApps(context) }) { Text(L("support.moreApps"), color = Theme.c.accent) }
     }
 }
 

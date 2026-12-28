@@ -156,7 +156,7 @@ enum ToolRoute: Hashable {
     case panchang, greetN
     // Kâbe canlı ve Cuma hutbesi (28 Kasım 2026)
     case kaaba
-    case appearance, color, dials, widgets, homeItems, features, notifications, language, shareQr
+    case appearance, color, dials, widgets, homeItems, features, notifications, language
     // Hesap (üyelik aşama 1, 10 Kasım 2026) ve halkalar (aşama 2b, 15 Kasım 2026)
     case account, circles, groups
     // Sitedeki dokuz araç (4 Kasım 2026)
@@ -766,7 +766,7 @@ enum DebugScreen: String, Identifiable {
         case .zakat: ZakatView()
         case .reldays: ReligiousDaysView()
         case .greet: GreetingView()
-        case .qr: ShareQRView()
+        case .qr: AboutView() // QR kodla paylaşma kalktı (28 Aralık 2026)
         case .colors: AccentPickerView()
         case .mosques: NearbyMosquesView(place: place)
         case .night: FullscreenClock() // -nightMode on ile gece modu

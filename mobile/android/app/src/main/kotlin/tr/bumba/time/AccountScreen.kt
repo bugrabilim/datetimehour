@@ -349,6 +349,8 @@ private fun SignedOut(initialNotice: String?, onRoute: (String) -> Unit) {
             Text(A("resend"), color = Theme.c.accent)
         }
     }
+    // Gizlilik ve lisanslar üye ol ekranında (28 Aralık 2026, patronun isteği)
+    if (mode == "up") LegalLinks()
 }
 
 @Composable
@@ -661,7 +663,7 @@ private fun SignedIn(onRoute: (String) -> Unit, open: String, setOpen: (String) 
             CardMessage("emails")
             Text(A("list"), color = Theme.c.text, fontSize = 15.sp, fontWeight = FontWeight.Medium)
             Text(A("listNote"), color = Theme.c.muted, fontSize = 13.sp)
-            TextButton({ onRoute("about") }) { Text(A("listJoin"), color = Theme.c.accent) }
+            TextButton({ onRoute("listSignup") }) { Text(A("listJoin"), color = Theme.c.accent) }
         }
     }
     Group(A("tabMembership"), open == "uyelikler", { toggle("uyelikler") }) {

@@ -97,8 +97,7 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
     val look = arrayOf("settings.color", "settings.appearance", "fontScale.title")
     val clock = arrayOf("look.title", "home.customize", "home.editScreen", "dial.title", "night.title")
     val backup = arrayOf("sync.androidTitle", "android.shortcuts.title")
-    val support = arrayOf("support.title", "support.rate", "support.share", "support.qr", "account.fbTitle", "support.moreApps",
-        "support.version", "settings.about", "onboard.replay")
+    val support = arrayOf("support.title", "support.rate", "support.share", "settings.about")
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (group == null) OutlinedTextField(
             query, { query = it }, Modifier.fillMaxWidth(), singleLine = true,
@@ -190,15 +189,14 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
             // Yazı boyutu (2. analiz #77): uygulamanın bütün yazıları, %100 telefonun ayarı
             if (shows("fontScale.title")) FontScaleCard()
         }
-        // Destek: puanla, paylaş, QR kod, geri bildirim, Bumba'nın diğer ürünleri, sürüm (2. analiz #6, #81)
+        // Destek: puanla ve paylaş (28 Aralık 2026: QR kod, hata bildir, diğer ürünler, sürüm ve tanıtım satırları kalktı)
         if (inGroup("support") && shows(*support)) {
             SupportCard(onRoute)
             // Hakkında Ayarlar'dadır (Seçenek B); rozetler Tümü'nde, Tümü yokken (hiçbir özellik açık değil) burada
             AppCard(padding = 4) {
                 // Rozetler yalnız ayarlar ızgarasındaki kendi karesinde (28 Aralık 2026, soru 20)
                 SettingsRow("info", Theme.c.gold, L("settings.about")) { onRoute("about") }
-                // İlk kurulumdaki altı adımlık tanıtım (4 Kasım 2026, sahibin isteği)
-                SettingsRow("cap", Theme.c.gold, L("onboard.replay")) { Onboarding.replay() }
+                // "Tanıtımı yeniden göster" kalktı (28 Aralık 2026, patronun isteği)
             }
         }
         if (group == null && !shows(*general, *look, *support)) {
@@ -332,7 +330,7 @@ private fun Swatch(p: AccentPalette, label: String) {
     }
 }
 
-/** Hakkında: ad, sürüm, web sitesi, iletişim; iletişimin altında sağda Bumba Life rozeti; e-posta listesi ve gizlilik */
+/** Hakkında: ad, sürüm, web sitesi, iletişim; iletişimin altında sağda Bumba Life rozeti */
 @Composable
 fun AboutScreen() {
     val context = LocalContext.current
@@ -362,10 +360,18 @@ fun AboutScreen() {
                 modifier = Modifier.size(164.dp, 28.dp).clickable { open("https://bumbagroup.com/life") },
             )
         }
-        ListSignup()
-        // Gizlilik metni uygulamadan kalktı (25 Aralık 2026, patronun kararı): tek düğme sitenin gizlilik sayfasını açar
+        // E-posta listesi, gizlilik bağlantısı ve lisanslar Hakkında'dan kalktı (28 Aralık 2026, patronun isteği):
+        // gizlilik ve lisanslar üye ol ekranında (LegalLinks), liste formu hesap sayfasının 6. bölümünde (ListSignupScreen)
+    }
+}
+
+/** Gizlilik bağlantısı ve açık lisanslı parçalar: üye ol ekranında (28 Aralık 2026, patronun isteği; önceden Hakkında'daydı) */
+@Composable
+fun LegalLinks() {
+    val context = LocalContext.current
+    fun open(url: String) = runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         RoundButton(L("settings.privacy"), false, Modifier.fillMaxWidth()) { open(privacyUrl()) }
-        // Açık lisanslı parçalar (3D simgeler MIT, yazı tipleri OFL; 4 Kasım 2026; iki tonlu simgeler Phosphor MIT, 8 Kasım 2026)
         Text(L("about.credits"), color = Theme.c.muted, fontSize = 12.sp)
         Text(L("notify.sound.adhanCredit"), color = Theme.c.muted, fontSize = 12.sp)
         Text(L("notify.adhan.credit.medina"), color = Theme.c.muted, fontSize = 12.sp)
@@ -373,10 +379,15 @@ fun AboutScreen() {
             color = Theme.c.accent, fontSize = 12.sp)
         Text(L("about.licensePhosphor"), Modifier.clickable { open("https://github.com/phosphor-icons/core/blob/main/LICENSE") },
             color = Theme.c.accent, fontSize = 12.sp)
-        // Yazı tipi lisansı bağlantısı (24 Kasım 2026, MARKA §4 başlık yazı tipi kuralı)
         Text(L("about.licenseFonts"), Modifier.clickable { open("https://openfontlicense.org/open-font-license-official-text/") },
             color = Theme.c.accent, fontSize = 12.sp)
     }
+}
+
+/** Hesap sayfasının 6. bölümünden açılan e-posta listesi sayfası */
+@Composable
+fun ListSignupScreen() {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) { ListSignup() }
 }
 
 internal fun privacyUrl(): String {

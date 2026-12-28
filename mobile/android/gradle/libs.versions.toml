@@ -18,7 +18,6 @@ playLocation = "21.3.0"
 playReview = "2.0.2"
 playWearable = "19.0.0"
 healthConnect = "1.1.0"
-zxing = "3.5.3"
 
 [libraries]
 json = { module = "org.json:json", version.ref = "json" }
@@ -48,7 +47,6 @@ concurrent-futures = { module = "androidx.concurrent:concurrent-futures-ktx", ve
 play-location = { module = "com.google.android.gms:play-services-location", version.ref = "playLocation" }
 play-review = { module = "com.google.android.play:review-ktx", version.ref = "playReview" }
 play-wearable = { module = "com.google.android.gms:play-services-wearable", version.ref = "playWearable" }
-zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 # Biten aralık antrenmanını Health Connect'e yazma (yalnız WRITE_EXERCISE; okuma yok)
 health-connect = { module = "androidx.health.connect:connect-client", version.ref = "healthConnect" }
 

@@ -236,6 +236,8 @@ private struct AccountSignedOut: View {
             if mode == "forgot" { Text(A("forgot")) } else if mode == "link" { Text(A("bumbaSignIn")) }
         }
         .tint(Theme.accent)
+        // Gizlilik ve lisanslar üye ol ekranında (28 Aralık 2026, patronun isteği)
+        if mode == "up" { LegalLinksSection() }
         // Demo vitrini (Demo.swift): hesapsız, salt okunur örnek halka ve gruplar
         if mode == "in" {
             Section {
@@ -660,7 +662,7 @@ private struct AccountSignedIn: View {
                 Text(A("list")).font(.subheadline.weight(.medium))
                 Text(A("listNote")).font(.footnote).foregroundStyle(Theme.muted)
             }
-            NavigationLink(A("listJoin")) { AboutView() }
+            NavigationLink(A("listJoin")) { ListSignupView() }
         } header: { Numbered(n: 6, title: A("emails")) }
     }
 

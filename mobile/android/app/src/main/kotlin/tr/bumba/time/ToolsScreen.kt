@@ -92,7 +92,7 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı, e-posta + şifre
         "account" -> Page(L("account.title"), { onRoute(null) }) { AccountScreen { onRoute(it) } }
         "about" -> Page(L("settings.about"), onRoute) { AboutScreen() }
-        "shareQr" -> Page(L("support.qr"), { onRoute(Nav.settingsBack) }) { ShareQrScreen() }
+        "listSignup" -> Page(L("list.label"), onRoute) { ListSignupScreen() }
         "reportProblem" -> Page(L("account.fbTitle"), { onRoute(Nav.settingsBack) }) { FeedbackScreen() }
         "language" -> Page(L("lang.title"), { onRoute(Nav.settingsBack) }) { LanguageScreen() }
         "badges" -> Page(L("badges.h1"), { onRoute(Nav.settingsBack) }) { BadgesScreen() }

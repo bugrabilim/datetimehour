@@ -2,7 +2,6 @@ import SwiftUI
 import UIKit
 import StoreKit
 import CoreLocation
-import CoreImage.CIFilterBuiltins
 
 /*
  * Destek ve paylaşım, yazı boyutu ve izin öncesi açıklama (3 Kasım 2026, 2. analiz #6, #77, #80, #81; sahibin ekran
@@ -26,7 +25,8 @@ enum Support {
     static var shareText: String { T("support.shareText", L("app.displayName")) }
 }
 
-/// Ayarlar'daki bölüm: puanla, paylaş, QR kod, hata bildir, Bumba'nın diğer ürünleri, sürüm
+/// Ayarlar'daki bölüm: puanla ve paylaş (28 Aralık 2026, patronun isteği: QR kod, hata bildir, Bumba'nın diğer ürünleri ve
+/// sürüm satırı kalktı; sürüm Hakkında'da). Paylaşılan bağlantı App Store sayfası (Android'de Google Play)
 struct SupportSection: View {
     @Environment(\.requestReview) private var requestReview
 
@@ -34,75 +34,11 @@ struct SupportSection: View {
         // İki tonlu simgeler (8 Kasım 2026, DUOTONE.md): Destek ve paylaşım altın
         Section {
             Button { requestReview() } label: { BoxLabel(L("support.rate"), duo: "star", tint: Theme.gold) }
-            ShareLink(item: Support.site, subject: Text(L("app.displayName")), message: Text(Support.shareText)) {
+            ShareLink(item: Support.appStore, subject: Text(L("app.displayName")), message: Text(Support.shareText)) {
                 BoxLabel(L("support.share"), duo: "share", tint: Theme.gold)
             }
-            NavigationLink { ShareQRView() } label: { BoxLabel(L("support.qr"), duo: "qr", tint: Theme.gold) }
-            NavigationLink { FeedbackView() } label: { BoxLabel(L("account.fbTitle"), duo: "mail", tint: Theme.gold) }
-            Link(destination: Support.bumba) { BoxLabel(L("support.moreApps"), duo: "grid", tint: Theme.gold) }
-            LabeledContent(L("support.version"), value: Support.version)
         }
         // Başlık sayfanın kendisinde (28 Aralık 2026: tekrar eden başlık kalktı)
-    }
-}
-
-/// QR kodla paylaşma: kamerayla okutulunca site açılır; altında paylaş ve puanla
-struct ShareQRView: View {
-    @Environment(\.requestReview) private var requestReview
-
-    var body: some View {
-        ScrollView {
-            VStack(spacing: 18) {
-                Text(L("app.displayName")).font(.title2.weight(.bold)).foregroundStyle(Theme.text)
-                if let img = QRCode.image(Support.site.absoluteString) {
-                    Image(uiImage: img)
-                        .interpolation(.none)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 240, height: 240)
-                        .padding(18)
-                        .background(Color.white, in: RoundedRectangle(cornerRadius: 22))
-                        .accessibilityLabel(L("support.qr"))
-                }
-                Text(verbatim: "time.bumba.tr").font(.headline.monospaced()).foregroundStyle(Theme.text)
-                Text(L("support.qrNote")).font(.footnote).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
-                HStack(spacing: 12) {
-                    ShareLink(item: Support.site, subject: Text(L("app.displayName")), message: Text(Support.shareText)) {
-                        Label(L("support.share"), systemImage: "square.and.arrow.up")
-                            .font(.subheadline.weight(.semibold))
-                            .frame(maxWidth: .infinity).padding(.vertical, 10)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    Button { requestReview() } label: {
-                        Label(L("support.rate"), systemImage: "star")
-                            .font(.subheadline.weight(.semibold))
-                            .frame(maxWidth: .infinity).padding(.vertical, 10)
-                    }
-                    .buttonStyle(.bordered)
-                }
-                .tint(Theme.accent)
-                Link(destination: Support.bumba) { Label(L("support.moreApps"), systemImage: "square.grid.2x2") }
-                    .font(.subheadline)
-                    .tint(Theme.accent)
-            }
-            .padding(24)
-            .frame(maxWidth: .infinity)
-        }
-        .background(AppBackdrop().ignoresSafeArea())
-        .navigationTitle(L("support.qr"))
-        .navigationBarTitleDisplayMode(.large)
-    }
-}
-
-enum QRCode {
-    /// Telefonda üretilir (CoreImage); siyah kareler beyaz zemin üstünde
-    static func image(_ text: String) -> UIImage? {
-        let f = CIFilter.qrCodeGenerator()
-        f.message = Data(text.utf8)
-        f.correctionLevel = "M"
-        guard let out = f.outputImage?.transformed(by: CGAffineTransform(scaleX: 12, y: 12)),
-              let cg = CIContext().createCGImage(out, from: out.extent) else { return nil }
-        return UIImage(cgImage: cg)
     }
 }
 

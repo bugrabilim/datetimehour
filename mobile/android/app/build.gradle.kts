@@ -93,7 +93,6 @@ dependencies {
     implementation(libs.play.review)
     implementation(libs.play.wearable)
     implementation(libs.health.connect)
-    implementation(libs.zxing.core)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
     testImplementation(platform(libs.compose.bom))

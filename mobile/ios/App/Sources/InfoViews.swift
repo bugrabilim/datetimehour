@@ -36,8 +36,7 @@ struct SettingsView: View {
         let general = ["features.barTitle", "bar.add", "settings.notifications", "perms.title", "lang.title", "settings.units",
                        "settings.pressureUnit", "settings.keepAwake", "sync.title", "siri.title"]
         let look = ["settings.color", "settings.appearance", "fontScale.title"]
-        let support = ["support.title", "support.rate", "support.share", "support.qr", "account.fbTitle", "support.moreApps",
-                       "support.version", "settings.about", "onboard.replay"]
+        let support = ["support.title", "support.rate", "support.share", "settings.about"]
         Form {
             // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı; satırda e-posta ya da "Giriş yapılmadı"
             if group == nil, shows("account.title", "account.signIn", "account.signUp", "account.delete", "account.download") {
@@ -119,16 +118,14 @@ struct SettingsView: View {
                     }
                 }
             }
-            // Puanla, paylaş, QR kod, geri bildirim, Bumba'nın diğer ürünleri, sürüm (2. analiz #6, #81)
+            // Puanla ve paylaş (28 Aralık 2026: QR kod, hata bildir, diğer ürünler, sürüm ve tanıtım satırları kalktı)
             if inGroup("support"), support.contains(where: { shows($0) }) {
                 SupportSection()
                 // Hakkında Ayarlar'dadır (Seçenek B); rozetler Tümü'nde, Tümü yokken (hiçbir özellik açık değil) burada
                 Section {
                     // Rozetler yalnız ayarlar ızgarasındaki kendi karesinde (28 Aralık 2026, soru 20)
                     NavigationLink { AboutView() } label: { BoxLabel(L("settings.about"), duo: "info", tint: Theme.gold) }
-                    // İlk kurulumdaki altı adımlık tanıtım (4 Kasım 2026, sahibin isteği)
-                    Button { Onboarding.replay() } label: { BoxLabel(L("onboard.replay"), duo: "cap", tint: Theme.gold) }
-                        .foregroundStyle(Theme.text)
+                    // "Tanıtımı yeniden göster" kalktı (28 Aralık 2026, patronun isteği)
                 }
             }
             if group == nil, ![general, look, support].joined().contains(where: { shows($0) }) {
@@ -320,8 +317,7 @@ struct PrivacyView: View {
 
 // MARK: Hakkında
 
-/// Uygulama adı, sürüm, web sitesi ve iletişim; iletişimin altında sağda sitedeki Bumba Life rozeti (açık/koyu);
-/// altında e-posta listesi formu ve gizlilik notu
+/// Uygulama adı, sürüm, web sitesi ve iletişim; iletişimin altında sağda sitedeki Bumba Life rozeti (açık/koyu)
 struct AboutView: View {
     var body: some View {
         Form {
@@ -358,27 +354,8 @@ struct AboutView: View {
                 .padding(.top, 12)
             }
             .tint(Theme.text)
-            // E-posta listesi doğrudan burada (düğme değil, yazma alanı; 18 Ekim 2026, sahibin isteği)
-            ListSignupSection()
-            // Gizlilik metni uygulamadan kalktı (25 Aralık 2026, patronun kararı): tek düğme sitenin gizlilik sayfasını açar
-            Section {
-                Link(L("settings.privacy"), destination: SiteLinks.privacy)
-                    .tint(Theme.accent)
-            }
-            // Açık lisanslı parçalar (3D simgeler MIT, yazı tipleri OFL; 4 Kasım 2026; iki tonlu simgeler Phosphor MIT, 8 Kasım 2026)
-            Section {
-                Text(L("about.credits")).font(.footnote).foregroundStyle(Theme.muted)
-                ForEach(AdhanVoice.allCases, id: \.rawValue) { Text($0.credit).font(.footnote).foregroundStyle(Theme.muted) }
-                Link(L("about.license"), destination: URL(string: "https://github.com/basmilius/meteocons/blob/main/LICENSE")!)
-                    .font(.footnote)
-                    .tint(Theme.accent)
-                Link(L("about.licensePhosphor"), destination: URL(string: "https://github.com/phosphor-icons/core/blob/main/LICENSE")!)
-                    .font(.footnote)
-                    .tint(Theme.accent)
-                Link(L("about.licenseFonts"), destination: URL(string: "https://openfontlicense.org/open-font-license-official-text/")!)
-                    .font(.footnote)
-                    .tint(Theme.accent)
-            }
+            // E-posta listesi, gizlilik bağlantısı ve lisanslar Hakkında'dan kalktı (28 Aralık 2026, patronun isteği):
+            // gizlilik ve lisanslar üye ol ekranında (LegalLinksSection), liste formu hesap sayfasının 6. bölümünde
         }
         .themedBackground()
         .navigationTitle(L("settings.about"))
@@ -389,6 +366,28 @@ struct AboutView: View {
         let v = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
         let b = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""
         return "\(v) (\(b))"
+    }
+}
+
+/// Gizlilik bağlantısı ve açık lisanslı parçalar (Meteocons, Phosphor MIT; yazı tipleri OFL; ezan kayıtları): üye ol
+/// ekranında (28 Aralık 2026, patronun isteği; önceden Hakkında'daydı)
+struct LegalLinksSection: View {
+    var body: some View {
+        Section {
+            Link(L("settings.privacy"), destination: SiteLinks.privacy)
+                .tint(Theme.accent)
+            Text(L("about.credits")).font(.footnote).foregroundStyle(Theme.muted)
+            ForEach(AdhanVoice.allCases, id: \.rawValue) { Text($0.credit).font(.footnote).foregroundStyle(Theme.muted) }
+            Link(L("about.license"), destination: URL(string: "https://github.com/basmilius/meteocons/blob/main/LICENSE")!)
+                .font(.footnote)
+                .tint(Theme.accent)
+            Link(L("about.licensePhosphor"), destination: URL(string: "https://github.com/phosphor-icons/core/blob/main/LICENSE")!)
+                .font(.footnote)
+                .tint(Theme.accent)
+            Link(L("about.licenseFonts"), destination: URL(string: "https://openfontlicense.org/open-font-license-official-text/")!)
+                .font(.footnote)
+                .tint(Theme.accent)
+        }
     }
 }
 

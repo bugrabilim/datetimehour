@@ -116,7 +116,6 @@ enum AllPrefs {
         AllEntry(id: "s:notifications", titleKey: "settings.notifications", icon: "bell", cat: .more, feature: nil, route: .notifications),
         AllEntry(id: "s:language", titleKey: "lang.title", icon: "globe", cat: .more, feature: nil, route: .language),
         AllEntry(id: "s:about", titleKey: "settings.about", icon: "info.circle", cat: .more, feature: nil, route: .about),
-        AllEntry(id: "s:shareQr", titleKey: "support.qr", icon: "qrcode", cat: .more, feature: nil, route: .shareQr),
         AllEntry(id: "s:badges", titleKey: "badges.h1", icon: "rosette", cat: .more, feature: nil, route: .badges),
         AllEntry(id: "s:account", titleKey: "account.title", icon: "person.crop.circle", cat: .more, feature: nil, route: .account,
                  words: ["account.signIn"]),
@@ -411,7 +410,6 @@ extension ToolRoute {
         case .features: FeaturesView()
         case .notifications: NotificationsView()
         case .language: LanguageView()
-        case .shareQr: ShareQRView()
         case .account: AccountView()
         case .circles: GroupsHub(start: "circles")
         case .groups: GroupsHub(start: "groups")
