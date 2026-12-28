@@ -116,8 +116,7 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
         val actionBar = 56.dp
         val markRow = if (onScene) 30.dp else 0.dp
         // Saat araçları satırı (28 Aralık 2026, patronun isteği): alarm, geri sayım, kronometre, uyku
-        val toolsRow = 72.dp
-        val viewport = maxHeight - actionBar - markRow - toolsRow
+        val viewport = maxHeight - actionBar - markRow
         val globeHeight = rememberGlobeHeight()
         // Saat ekranında yalnız saat varsa (30 Ekim kararı) saat ve denetim satırı dikeyde ortalanır, saat genişliğe büyür
         // (2. analiz #94)
@@ -154,27 +153,6 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
             }
         }
         if (onScene) WeatherAttribution(Modifier.fillMaxWidth().height(markRow).wrapContentHeight())
-        @Composable
-        fun chipRow(entries: List<Triple<String, String, () -> Unit>>) {
-            Row(Modifier.fillMaxWidth().height(toolsRow).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                for ((icon, title, click) in entries) {
-                    Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).clickable { click() }
-                        .padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        DuoChip(icon, Theme.c.accent, box = 40.dp, glyph = 23.dp)
-                        Text(title, color = Theme.c.text, fontSize = 12.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                    }
-                }
-            }
-        }
-        fun tool(r: String): () -> Unit = { Nav.tab = Tab.TOOLS; Nav.toolsRoute = r }
-        chipRow(listOf(
-            Triple("alarm", L("tools.hub.cards.alarm.name"), tool("alarm")),
-            Triple("hourglass", L("tools.hub.cards.countdown.name"), tool("countdowns")),
-            Triple("stopwatch", L("tools.hub.cards.stopwatch.name"), tool("stopwatch")),
-            Triple("bed", L("sleep.title"), tool("sleep")),
-            // Satranç saati (28 Aralık 2026, patronun isteği; Tümü'den)
-            Triple("knight", L("chess.h1"), tool("chess")),
-        ))
         // En altta Tam ekran ve Daha fazla; Daha fazla kare düğmeli pencere açar (28 Aralık 2026, patronun isteği)
         Row(Modifier.fillMaxWidth().height(actionBar + 8.dp).padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -522,8 +500,14 @@ fun FsDuoPanel(kind: String, now: java.time.Instant, place: AppPlace, height: an
 
 /** Saat ekranının "Daha fazla" penceresindeki kareler */
 fun clockMoreTiles(onSettings: (String) -> Unit): List<Triple<String, String, () -> Unit>> = listOf(
+    // Araçlar da burada (28 Aralık 2026, patron: "daha fazlaya basınca tüm kutular gözüksün")
+    Triple("alarm", L("tools.hub.cards.alarm.name"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "alarm" }),
+    Triple("hourglass", L("tools.hub.cards.countdown.name"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "countdowns" }),
+    Triple("stopwatch", L("tools.hub.cards.stopwatch.name"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "stopwatch" }),
+    Triple("bed", L("sleep.title"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "sleep" }),
+    Triple("knight", L("chess.h1"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "chess" }),
     Triple("palette", L("look.title"), { onSettings("appearance") }),
     Triple("dial", L("dial.title"), { onSettings("dials") }),
-    Triple("homeitems", L("home.editScreen"), { onSettings("homeItems") }),
+    Triple("homeitems", L("home.edit"), { onSettings("homeItems") }),
     Triple("widgets", L("widgets.gallery"), { onSettings("widgets") }),
 )

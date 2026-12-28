@@ -407,7 +407,7 @@ fun MonthlyPrayers(onBack: () -> Unit) {
     var ym by rememberSaveable { mutableStateOf(YearMonth.from(today).toString()) }
     val month = YearMonth.parse(ym)
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("prayer.monthly"), onBack, showTitle = false)
+        SubBar(L("prayer.monthly"), onBack)
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { ym = month.minusMonths(1).toString() }) {
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, L("prayer.prevMonth"), tint = Theme.c.accent)

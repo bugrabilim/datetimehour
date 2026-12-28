@@ -22,7 +22,6 @@ struct ClockTab: View {
     /// Hava zemini açıkken Apple Hava Durumu işaretinin satırı (saatin üstüne binmesin diye akışta; 4 Kasım 2026)
     static let markRow: CGFloat = 34
     /// Saat araçları satırı (28 Aralık 2026, patronun isteği): alarm, geri sayım, kronometre, uyku
-    static let toolsRow: CGFloat = 72
 
     var body: some View {
         GeometryReader { geo in
@@ -31,7 +30,7 @@ struct ClockTab: View {
                 let place = PlaceModel.shared.place
                 let items = HomeLayout(raw: homeItems).visible
                 // Düğme satırı alt çubuğun hemen üstünde, başparmak bölgesinde (2. analiz #202)
-                let viewport = geo.size.height - Self.actionBar - Self.toolsRow - (weatherBg ? Self.markRow : 0)
+                let viewport = geo.size.height - Self.actionBar - (weatherBg ? Self.markRow : 0)
                 // Saat ekranında yalnız saat varsa (30 Ekim kararı) saat ve denetim satırı dikeyde ortalanır, saat genişliğe
                 // büyür (2. analiz #94)
                 let onlyClock = items.isEmpty && personalText.isEmpty
@@ -68,16 +67,13 @@ struct ClockTab: View {
                     AppleWeatherMark(compact: true, onDark: true)
                         .frame(height: Self.markRow)
                 }
-                ClockToolsRow()
-                    .frame(height: Self.toolsRow)
-                    .shadow(color: .black.opacity(weatherBg ? 0.35 : 0), radius: 3, y: 1)
                 // En altta Tam ekran ve Daha fazla; Daha fazla kare düğmeli pencere açar (28 Aralık 2026, patronun isteği)
                 HStack(spacing: 10) {
                     PageButton(title: L("clock.fullscreen"), icon: "arrow.up.left.and.arrow.down.right") {
                         fullscreen = true
                         BadgeStore.shared.hit(.tamEkran)
                     }
-                    MoreTilesButton(tiles: ClockSettingsRow.tiles)
+                    MoreTilesButton(tiles: ClockMore.tiles)
                 }
                 .padding(.horizontal, 16)
                 .shadow(color: .black.opacity(weatherBg ? 0.35 : 0), radius: 3, y: 1)
@@ -492,11 +488,19 @@ extension EnvironmentValues {
 }
 
 /// Saat ekranının "Daha fazla" penceresindeki kareler (28 Aralık 2026)
-enum ClockSettingsRow {
+enum ClockMore {
     static var tiles: [MoreTile] {
-        [MoreTile(icon: "palette", title: L("look.title")) { Router.shared.sheet = .appearance },
+        // Araçlar da burada (28 Aralık 2026, patron: "daha fazlaya basınca tüm kutular gözüksün")
+        Features.clockTools.map { id in
+            MoreTile(icon: ClockToolsRow.icon(id), title: ClockToolsRow.title(id)) {
+                let r = Router.shared
+                r.clockTool = true
+                r.toolsPath = [Features.toolRoute(id)]
+                r.tab = .tools
+            }
+        } + [MoreTile(icon: "palette", title: L("look.title")) { Router.shared.sheet = .appearance },
          MoreTile(icon: "dial", title: L("dial.title")) { Router.shared.sheet = .dials },
-         MoreTile(icon: "homeitems", title: L("home.editScreen")) { Router.shared.sheet = .homeItems },
+         MoreTile(icon: "homeitems", title: L("home.edit")) { Router.shared.sheet = .homeItems },
          MoreTile(icon: "widgets", title: L("widgets.gallery")) { Router.shared.sheet = .widgets }]
     }
 }

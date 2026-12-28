@@ -35,7 +35,7 @@ fun ReadingsScreen(start: String = "duas", onBack: () -> Unit) {
     var tab by rememberSaveable { mutableStateOf(start) }
     BackHandler(onBack = onBack)
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("readings.title"), onBack = onBack, showTitle = false)
+        SubBar(L("readings.title"), onBack = onBack)
         Tabs(listOf("duas" to L("dua.title"), "esma" to L("esma.title"), "hadith" to L("hadith.title")), tab) { tab = it }
         Box(Modifier.weight(1f)) {
             when (tab) {

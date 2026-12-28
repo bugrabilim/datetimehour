@@ -337,7 +337,7 @@ struct MoreTilesButton: View {
             .buttonStyle(.plain)
             .sheet(isPresented: $open) {
                 MoreTilesSheet(tiles: tiles) { open = false }
-                    .presentationDetents([.height(300)])
+                    .presentationDetents([.height(CGFloat(110 + ((tiles.count + 2) / 3) * 86))])
                     .presentationDragIndicator(.visible)
             }
     }
@@ -350,7 +350,7 @@ struct MoreTilesSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(L("common.more")).font(AppFonts.section).foregroundStyle(Theme.text).padding(.leading, 4)
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
                 ForEach(Array(tiles.enumerated()), id: \.offset) { _, t in
                     Button {
                         close()

@@ -239,7 +239,7 @@ fun MoreTilesContent(tiles: List<Triple<String, String, () -> Unit>>, close: () 
     Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 28.dp)) {
         Text(L("common.more"), color = Theme.c.text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold,
             fontFamily = AppFonts.heading, modifier = Modifier.padding(start = 4.dp, bottom = 14.dp))
-        for (row in tiles.chunked(2)) {
+        for (row in tiles.chunked(3)) {
             Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 for ((icon, title, action) in row) {
                     Column(Modifier.weight(1f).height(76.dp).clip(RoundedCornerShape(16.dp)).background(Theme.c.surface2)
@@ -252,7 +252,7 @@ fun MoreTilesContent(tiles: List<Triple<String, String, () -> Unit>>, close: () 
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center, overflow = TextOverflow.Ellipsis)
                     }
                 }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
+                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
