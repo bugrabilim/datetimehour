@@ -229,6 +229,17 @@ final class Router {
         URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == name }?.value.flatMap { Int($0) }
     }
 
+    /// Rozet bildirimine dokununca (28 Aralık 2026): tam ekran ve ayar sayfası kapanır, Ayarlar › Rozetler açılır
+    func openBadges() {
+        sheet = nil
+        wantsFullscreen = false
+        clockTool = false
+        barTool = nil
+        tab = .tools
+        toolsPath = [.badges]
+        NotificationCenter.default.post(name: .closeFullscreen, object: nil)
+    }
+
     func openFullscreen() {
         sheet = nil
         tab = .clock
@@ -764,4 +775,9 @@ enum DebugScreen: String, Identifiable {
                 .statusBarHidden()
         }
     }
+}
+
+extension Notification.Name {
+    /// Tam ekran saati kapatır (rozet bildirimine dokununca)
+    static let closeFullscreen = Notification.Name("saattarih.closeFullscreen")
 }

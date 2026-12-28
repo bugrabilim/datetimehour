@@ -176,7 +176,7 @@ enum BadgeSound {
     static func play() { if let id { AudioServicesPlaySystemSound(id) } }
 }
 
-/// Rozet kazanılınca üstte beliren kısa bildirim; dokununca ya da yukarı kaydırınca kapanır
+/// Rozet kazanılınca üstte beliren kısa bildirim; dokununca Rozetler açılır, yukarı kaydırınca kapanır
 struct BadgeToast: View {
     @State private var store = BadgeStore.shared
     /// Yukarı kaydırırken bildirimin izlediği yol (yalnız yukarı)
@@ -201,8 +201,7 @@ struct BadgeToast: View {
             .contentShape(Rectangle())
             .offset(y: drag)
             .transition(.move(edge: .top).combined(with: .opacity))
-            // Dokununca ya da yukarı kaydırınca kapanır (15 Kasım 2026 kararı; 28 Aralık 2026 patron: "tıklanmıyor,
-            // yukarı yollanmıyor"); hareketler alttaki sayfanın hareketlerinden önce gelir
+            // Yukarı kaydırınca kapanır (28 Aralık 2026 patron: "yukarı yollanmıyor"); hareketler alttaki sayfanınkinden önce
             .highPriorityGesture(
                 DragGesture(minimumDistance: 4)
                     .onChanged { drag = min(0, $0.translation.height) }
@@ -213,10 +212,14 @@ struct BadgeToast: View {
                         withAnimation(.easeOut(duration: 0.2)) { drag = 0 }
                     }
             )
-            .highPriorityGesture(TapGesture().onEnded { store.dismissToast() })
+            // Dokununca Rozetler sayfası açılır (28 Aralık 2026, patron: "bildirime dokununca ilgili sayfaya gitsin")
+            .highPriorityGesture(TapGesture().onEnded {
+                store.dismissToast()
+                Router.shared.openBadges()
+            })
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isButton)
-            .accessibilityAction { store.dismissToast() }
+            .accessibilityAction { store.dismissToast(); Router.shared.openBadges() }
         }
     }
 }

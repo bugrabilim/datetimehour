@@ -175,7 +175,7 @@ object BadgeStore {
 
     private val hide = Runnable { dismissToast() }
 
-    /** Bildirimi kapatır (dokununca ya da süre dolunca; sahibin isteği 15 Kasım 2026: dokununca sayfa açılmaz) */
+    /** Bildirimi kapatır (süre dolunca, yukarı kaydırınca ya da dokunup Rozetler açılınca) */
     fun dismissToast() {
         if (toast == null) return
         main.removeCallbacks(hide)
@@ -237,9 +237,9 @@ object BadgeStore {
     }
 }
 
-/** Rozet kazanılınca üstte beliren kısa bildirim; dokununca ya da yukarı kaydırınca kapanır */
+/** Rozet kazanılınca üstte beliren kısa bildirim; dokununca Rozetler açılır, yukarı kaydırınca kapanır */
 @Composable
-fun BadgeToast(modifier: Modifier = Modifier) {
+fun BadgeToast(modifier: Modifier = Modifier, onOpen: () -> Unit = {}) {
     val b = BadgeStore.toast
     val view = LocalView.current
     LaunchedEffect(b) { if (b != null) view.announceForAccessibility(T("badges.toast", b.title)) }
@@ -261,7 +261,14 @@ fun BadgeToast(modifier: Modifier = Modifier) {
                         onDragCancel = { drag = 0f },
                     ) { change, dy -> change.consume(); drag = (drag + dy).coerceAtMost(0f) }
                 }
-                .clickable(role = androidx.compose.ui.semantics.Role.Button) { BadgeStore.dismissToast() }
+                // Dokununca Rozetler sayfası açılır (28 Aralık 2026, patron: "bildirime dokununca ilgili sayfaya gitsin")
+                .clickable(role = androidx.compose.ui.semantics.Role.Button) {
+                    BadgeStore.dismissToast()
+                    Nav.overlay = null
+                    Nav.tab = Tab.TOOLS
+                    Nav.toolsRoute = "badges"
+                    onOpen()
+                }
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {

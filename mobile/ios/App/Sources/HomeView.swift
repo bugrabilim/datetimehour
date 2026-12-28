@@ -31,7 +31,7 @@ struct ClockTab: View {
                 let place = PlaceModel.shared.place
                 let items = HomeLayout(raw: homeItems).visible
                 // Düğme satırı alt çubuğun hemen üstünde, başparmak bölgesinde (2. analiz #202)
-                let viewport = geo.size.height - Self.actionBar - Self.toolsRow - (weatherBg ? Self.markRow : 0)
+                let viewport = geo.size.height - Self.actionBar - Self.toolsRow * 2 - (weatherBg ? Self.markRow : 0)
                 // Saat ekranında yalnız saat varsa (30 Ekim kararı) saat ve denetim satırı dikeyde ortalanır, saat genişliğe
                 // büyür (2. analiz #94)
                 let onlyClock = items.isEmpty && personalText.isEmpty
@@ -71,18 +71,16 @@ struct ClockTab: View {
                 ClockToolsRow()
                     .frame(height: Self.toolsRow)
                     .shadow(color: .black.opacity(weatherBg ? 0.35 : 0), radius: 3, y: 1)
-                // En altta iki düğme: Tam ekran ve Daha fazla (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 5)
-                HStack(spacing: 10) {
+                // Eski "Daha fazla"nın içi açık (28 Aralık 2026, patronun isteği)
+                ClockSettingsRow()
+                    .frame(height: Self.toolsRow)
+                    .shadow(color: .black.opacity(weatherBg ? 0.35 : 0), radius: 3, y: 1)
+                // En altta tek düğme: Tam ekran
+                HStack {
                     PageButton(title: L("clock.fullscreen"), icon: "arrow.up.left.and.arrow.down.right") {
                         fullscreen = true
                         BadgeStore.shared.hit(.tamEkran)
                     }
-                    MoreButton(items: [
-                        (L("look.title"), { Router.shared.sheet = .appearance }),
-                        (L("dial.title"), { Router.shared.sheet = .dials }),
-                        (L("home.editScreen"), { Router.shared.sheet = .homeItems }),
-                        (L("widgets.gallery"), { Router.shared.sheet = .widgets }),
-                    ])
                 }
                 .padding(.horizontal, 16)
                 .shadow(color: .black.opacity(weatherBg ? 0.35 : 0), radius: 3, y: 1)
@@ -124,6 +122,8 @@ struct ClockTab: View {
             Router.shared.wantsFullscreen = false
             fullscreen = true
         }
+        // Rozet bildirimine dokununca tam ekran kapanır, Rozetler açılır
+        .onReceive(NotificationCenter.default.publisher(for: .closeFullscreen)) { _ in fullscreen = false }
         .fullScreenCover(isPresented: $fullscreen, onDismiss: { autoFull = false }) {
             FullscreenClock(closeOnPortrait: autoFull)
         }
@@ -491,6 +491,31 @@ extension EnvironmentValues {
     var onScene: Bool {
         get { self[OnSceneKey.self] }
         set { self[OnSceneKey.self] = newValue }
+    }
+}
+
+/// Saat ekranında saat görünümü, kadranlar, düzenle ve widget'lar (28 Aralık 2026: eski "Daha fazla"nın içi)
+struct ClockSettingsRow: View {
+    private var entries: [(String, String, SettingsSheet)] {
+        [("palette", L("look.title"), .appearance), ("dial", L("dial.title"), .dials),
+         ("homeitems", L("home.edit"), .homeItems), ("widgets", L("widgets.gallery"), .widgets)]
+    }
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(entries, id: \.0) { icon, title, sheet in
+                Button { Router.shared.sheet = sheet } label: {
+                    VStack(spacing: 4) {
+                        DuoChip(name: icon, color: Theme.accent, box: 40, glyph: 23)
+                        Text(title).font(.system(size: 12)).lineLimit(1).minimumScaleFactor(0.7).foregroundStyle(Theme.text)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 12)
     }
 }
 

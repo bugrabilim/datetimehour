@@ -245,7 +245,7 @@ fun Root(start: Int) {
         BackHandler { fullscreen = false; autoFull = false }
         Box(Modifier.fillMaxSize()) {
             FullscreenClock { fullscreen = false; autoFull = false }
-            BadgeToast(Modifier.align(Alignment.TopCenter).statusBarsPadding())
+            BadgeToast(Modifier.align(Alignment.TopCenter).statusBarsPadding()) { fullscreen = false; autoFull = false }
         }
         return
     }

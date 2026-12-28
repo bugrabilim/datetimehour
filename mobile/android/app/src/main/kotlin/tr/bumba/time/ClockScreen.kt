@@ -117,7 +117,7 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
         val markRow = if (onScene) 30.dp else 0.dp
         // Saat araçları satırı (28 Aralık 2026, patronun isteği): alarm, geri sayım, kronometre, uyku
         val toolsRow = 72.dp
-        val viewport = maxHeight - actionBar - markRow - toolsRow
+        val viewport = maxHeight - actionBar - markRow - toolsRow * 2
         val globeHeight = rememberGlobeHeight()
         // Saat ekranında yalnız saat varsa (30 Ekim kararı) saat ve denetim satırı dikeyde ortalanır, saat genişliğe büyür
         // (2. analiz #94)
@@ -154,33 +154,37 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
             }
         }
         if (onScene) WeatherAttribution(Modifier.fillMaxWidth().height(markRow).wrapContentHeight())
-        Row(Modifier.fillMaxWidth().height(toolsRow).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            for ((r, icon, title) in listOf(
-                Triple("alarm", "alarm", L("tools.hub.cards.alarm.name")),
-                Triple("countdowns", "hourglass", L("tools.hub.cards.countdown.name")),
-                Triple("stopwatch", "stopwatch", L("tools.hub.cards.stopwatch.name")),
-                Triple("sleep", "bed", L("sleep.title")),
-                // Satranç saati (28 Aralık 2026, patronun isteği; Tümü'den)
-                Triple("chess", "knight", L("chess.h1")),
-            )) {
-                Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).clickable { Nav.tab = Tab.TOOLS; Nav.toolsRoute = r }
-                    .padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    DuoChip(icon, Theme.c.accent, box = 40.dp, glyph = 23.dp)
-                    Text(title, color = Theme.c.text, fontSize = 12.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+        @Composable
+        fun chipRow(entries: List<Triple<String, String, () -> Unit>>) {
+            Row(Modifier.fillMaxWidth().height(toolsRow).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                for ((icon, title, click) in entries) {
+                    Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).clickable { click() }
+                        .padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        DuoChip(icon, Theme.c.accent, box = 40.dp, glyph = 23.dp)
+                        Text(title, color = Theme.c.text, fontSize = 12.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                    }
                 }
             }
         }
-        // En altta iki düğme: Tam ekran ve Daha fazla (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 5;
-        // Vakitler'deki gibi). Daha fazla: saat görünümü, kadranlar, saat ekranını düzenle, widget'lar
-        Row(Modifier.fillMaxWidth().height(actionBar + 8.dp).padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        fun tool(r: String): () -> Unit = { Nav.tab = Tab.TOOLS; Nav.toolsRoute = r }
+        chipRow(listOf(
+            Triple("alarm", L("tools.hub.cards.alarm.name"), tool("alarm")),
+            Triple("hourglass", L("tools.hub.cards.countdown.name"), tool("countdowns")),
+            Triple("stopwatch", L("tools.hub.cards.stopwatch.name"), tool("stopwatch")),
+            Triple("bed", L("sleep.title"), tool("sleep")),
+            // Satranç saati (28 Aralık 2026, patronun isteği; Tümü'den)
+            Triple("knight", L("chess.h1"), tool("chess")),
+        ))
+        // Eski "Daha fazla"nın içi açık (28 Aralık 2026, patronun isteği): saat görünümü, kadranlar, düzenle, widget'lar
+        chipRow(listOf(
+            Triple("palette", L("look.title"), { onSettings("appearance") }),
+            Triple("dial", L("dial.title"), { onSettings("dials") }),
+            Triple("homeitems", L("home.edit"), { onSettings("homeItems") }),
+            Triple("widgets", L("widgets.gallery"), { onSettings("widgets") }),
+        ))
+        // En altta tek düğme: Tam ekran
+        Row(Modifier.fillMaxWidth().height(actionBar + 8.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             PageButton(L("clock.fullscreen"), Modifier.weight(1f), Icons.Filled.Fullscreen, onClick = onFullscreen)
-            MoreButton(listOf(
-                L("look.title") to { onSettings("appearance") },
-                L("dial.title") to { onSettings("dials") },
-                L("home.editScreen") to { onSettings("homeItems") },
-                L("widgets.gallery") to { onSettings("widgets") },
-            ), Modifier.weight(1f))
         }
         }
     }
