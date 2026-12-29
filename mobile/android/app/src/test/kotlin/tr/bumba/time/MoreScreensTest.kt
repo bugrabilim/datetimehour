@@ -87,6 +87,11 @@ class MoreScreensTest {
         org.junit.Assert.assertEquals(listOf("hourly", "daily", "air", "humid", "moon"),
             WeatherCards.order("").filter { it in WeatherCards.on() })
         shot("tr-hava-tam", qualifiers = "tr-h3400dp") { WeatherScreen() }
+        // Saatlik tahmin 10 günlüğün altına alınınca boşluk değişmez, 10 günlük yukarı kayar (29 Aralık 2026)
+        val saved = Prefs.store.getString(WeatherCards.KEY, "")
+        Prefs.store.edit().putString(WeatherCards.KEY, "daily,hourly,air,humid,moon").commit()
+        shot("tr-hava-gunluk-ustte") { WeatherScreen() }
+        Prefs.store.edit().putString(WeatherCards.KEY, saved).commit()
         // Yeni tek konulu kartlar (varsayılan kapalı): hepsi açıkken
         WeatherCards.saveOn(WeatherCards.on() + WeatherTiles.IDS)
         org.junit.Assert.assertEquals("wxc.pFalling", WeatherTiles.pressureTrend(WeatherCache.cached(AppPlace.current().lat, AppPlace.current().lon)!!))

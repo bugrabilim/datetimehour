@@ -13,6 +13,16 @@ struct WeatherView: View {
     @State private var failed = false
     /// Kartları aşağı itecek boşluk ve ekran yüksekliği (üçüncü günün alt kenarı ekranın altına gelsin)
     @State private var gap: CGFloat = 0
+    @State private var dailyOffset: CGFloat = 0
+    @State private var hourlyH: CGFloat = 0
+    @State private var spacerTop: CGFloat = 0
+
+    private func updateGap() {
+        guard dailyOffset > 0, viewH > 0 else { return }
+        let hourly = hourlyH > 0 ? hourlyH + 18 : 0
+        let want = min(max(0, viewH - (spacerTop + 18 + hourly + dailyOffset) - 6), viewH * 0.6)
+        if abs(want - gap) > 1 { gap = want }
+    }
     @State private var viewH: CGFloat = 0
     /// Paylaşım kartı (2. analiz #105)
     /// Gün ayrıntısı (2. analiz #107)
@@ -41,6 +51,7 @@ struct WeatherView: View {
                     // Kartlar aşağıda (27 Aralık 2026, patronun isteği): kaydırmadan 10 günlük tahminin ilk üç günü ekranın
                     // altında görünür; yukarısı hava sahnesine kalır
                     Color.clear.frame(height: gap)
+                        .background(GeometryReader { g in Color.clear.preference(key: SpacerTopKey.self, value: g.frame(in: .named("wxPage")).minY) })
                     // Kartlar kişinin sırasıyla (16 Kasım 2026, sahibin isteği): saatlik ve 10 günlük tahmin varsayılan olarak
                     // en üstte; bir kartı basılı tutup sürükleyerek ya da "Kartları sırala"dan yeri değişir
                     ForEach(WeatherCards.shown(orderRaw, onRaw), id: \.self) { id in
@@ -79,13 +90,13 @@ struct WeatherView: View {
             .frame(maxWidth: 560)
             .frame(maxWidth: .infinity)
             .coordinateSpace(name: "wxPage")
-            .onPreferenceChange(DailyAnchorKey.self) { bottom in
-                guard bottom > 0, viewH > 0 else { return }
-                let want = min(max(0, viewH - (bottom - gap) - 6), viewH * 0.6)
-                if abs(want - gap) > 1 { gap = want }
-            }
+            // Boşluk kartların sırasından bağımsız (29 Aralık 2026, patronun bildirimi: saatlik tahmin 10 günlüğün altına
+            // alınınca büyük boşluk kalıyordu): saatlik kartın yüksekliği + 10 günlüğün üç günü ekranın altına sığacak kadar
+            .onPreferenceChange(DailyAnchorKey.self) { dailyOffset = $0; updateGap() }
+            .onPreferenceChange(HourlyHeightKey.self) { hourlyH = $0; updateGap() }
+            .onPreferenceChange(SpacerTopKey.self) { spacerTop = $0; updateGap() }
         }
-        .background(GeometryReader { g in Color.clear.onAppear { viewH = g.size.height }.onChange(of: g.size.height) { _, h in viewH = h } })
+        .background(GeometryReader { g in Color.clear.onAppear { viewH = g.size.height }.onChange(of: g.size.height) { _, h in viewH = h; updateGap() } })
         // Hava neyse ekran öyle (4 Kasım 2026, sahibin isteği): canlandırma açıkken yağmur, kar, bulut bütün sayfada;
         // okunurluk için sahnenin üstünde hafif karartma, yazılar koyu temanın açık renkleri
         .background {
@@ -151,7 +162,8 @@ struct WeatherView: View {
     private func card(_ id: String, _ d: Weather, _ place: AppPlace) -> some View {
         switch id {
         case "hourly": HourlyChartCard(weather: d, zone: zone)
-        case "daily": daily(d)
+            .background(GeometryReader { g in Color.clear.preference(key: HourlyHeightKey.self, value: g.size.height) })
+        case "daily": daily(d).coordinateSpace(name: "wxDaily")
         // Resmî uyarılar (2. analiz #112; WeatherKit, kaynak varsa)
         case "details": details(d)
         case _ where WeatherTiles.ids.contains(id): WeatherTile(id: id, weather: d, zone: zone)
@@ -292,7 +304,7 @@ struct WeatherView: View {
                     .frame(width: 40)
                     Text(temp(day.lowTemperature)).foregroundStyle(Theme.muted).frame(width: 40)
                         .background(i == 2 ? GeometryReader { g in
-                            Color.clear.preference(key: DailyAnchorKey.self, value: g.frame(in: .named("wxPage")).maxY)
+                            Color.clear.preference(key: DailyAnchorKey.self, value: g.frame(in: .named("wxDaily")).maxY)
                         } : nil)
                     GeometryReader { g in
                         let w = g.size.width
@@ -603,8 +615,20 @@ enum WeatherSpeech {
     }
 }
 
-/// 10 günlük tahminin üçüncü gününün alt kenarı (sayfadaki boşluk bunu ekranın altına getirir)
+/// 10 günlük kartın üstünden üçüncü gününün alt kenarına uzaklık
 private struct DailyAnchorKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
+}
+
+/// Saatlik kartın yüksekliği (kapalıysa 0)
+private struct HourlyHeightKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
+}
+
+/// Kartların üstündeki boşluğun başladığı yer (sayfa koordinatında)
+private struct SpacerTopKey: PreferenceKey {
     static var defaultValue: CGFloat = 0
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
 }

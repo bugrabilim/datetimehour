@@ -43,6 +43,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.draw.clip
@@ -96,12 +98,17 @@ fun WeatherScreen() {
     val density = androidx.compose.ui.platform.LocalDensity.current
     var viewBottom by remember { mutableStateOf(0f) }
     var gap by remember { mutableStateOf(0f) }
+    var spacerTop by remember { mutableStateOf(0f) }
     val anchor = remember { DailyAnchor() }
-    anchor.report = { bottom ->
+    // Boşluk kartların sırasından bağımsız (29 Aralık 2026, patronun bildirimi: saatlik tahmin 10 günlüğün altına alınınca
+    // büyük boşluk kalıyordu): saatlik kartın yüksekliği + 10 günlüğün üç günü ekranın altına sığacak kadar
+    anchor.report = report@{
+        if (viewBottom <= 0f || anchor.dailyOffset <= 0f || spacerTop <= 0f) return@report
         val margin = with(density) { 6.dp.toPx() }
-        // Yerleşmemiş satır 0 bildirir; boşluk ekran yüksekliğini geçmez
-        val want = (viewBottom - (bottom + scroll.value - gap) - margin).coerceIn(0f, viewBottom * 0.6f)
-        if (viewBottom > 0f && bottom > 0f && kotlin.math.abs(want - gap) > 1f) gap = want
+        val spacing = with(density) { 16.dp.toPx() }
+        val hourly = if (anchor.hourlyH > 0f) anchor.hourlyH + spacing else 0f
+        val want = (viewBottom - (spacerTop + scroll.value + spacing + hourly + anchor.dailyOffset) - margin).coerceIn(0f, viewBottom * 0.6f)
+        if (kotlin.math.abs(want - gap) > 1f) gap = want
     }
     Column(
         Modifier.fillMaxSize().onGloballyPositioned { viewBottom = it.boundsInRoot().bottom }
@@ -118,7 +125,7 @@ fun WeatherScreen() {
         when {
             d != null -> {
                 Current(d)
-                Spacer(Modifier.height(with(density) { gap.toDp() }))
+                Spacer(Modifier.height(with(density) { gap.toDp() }).onGloballyPositioned { spacerTop = it.positionInRoot().y; anchor.report?.invoke() })
                 var editing by remember { mutableStateOf(false) }
                 remember { WeatherCards.migrate() }
                 var onSet by remember { mutableStateOf(WeatherCards.on()) }
@@ -219,8 +226,15 @@ object WeatherCards {
 private fun WeatherCardContent(id: String, d: WeatherData, place: AppPlace, openMoon: () -> Unit) {
     when (id) {
         // Saatlik eğri, çipler ve ayrıntı tek kartta (şerit ve grafik aynı bilgiyi iki kez gösteriyordu)
-        "hourly" -> HourlyChart(d)
-        "daily" -> Daily(d)
+        "hourly" -> {
+            val a = LocalDailyAnchor.current
+            Box(Modifier.onSizeChanged { a?.hourlyH = it.height.toFloat(); a?.report?.invoke() }) { HourlyChart(d) }
+            androidx.compose.runtime.DisposableEffect(Unit) { onDispose { a?.hourlyH = 0f; a?.report?.invoke() } }
+        }
+        "daily" -> {
+            val a = LocalDailyAnchor.current
+            Box(Modifier.onGloballyPositioned { a?.dailyTop = it.positionInRoot().y }) { Daily(d) }
+        }
         "details" -> Details(d)
         in WeatherTiles.IDS -> WeatherTile(id, d)
         // Hava kalitesi ve polen (2. analiz #111)
@@ -500,7 +514,13 @@ private fun Hourly(d: WeatherData) {
 }
 
 /** 10 günlük tahminin üçüncü gününün alt kenarı (sayfa boşluğu bunu ekranın altına getirir) */
-class DailyAnchor { var report: ((Float) -> Unit)? = null }
+class DailyAnchor {
+    var report: (() -> Unit)? = null
+    /** Saatlik kartın yüksekliği (kapalıysa 0) ve 10 günlük kartın üstünden üçüncü günün altına uzaklık */
+    var hourlyH = 0f
+    var dailyOffset = 0f
+    var dailyTop = 0f
+}
 val LocalDailyAnchor = androidx.compose.runtime.staticCompositionLocalOf<DailyAnchor?> { null }
 
 @Composable
@@ -517,7 +537,10 @@ private fun Daily(d: WeatherData) {
         days.forEachIndexed { i, day ->
             Ltr {
                 Row(Modifier.fillMaxWidth().height(48.dp).clickable { open = day }
-                    .then(if (i == 2) Modifier.onGloballyPositioned { anchor?.report?.invoke(it.boundsInRoot().bottom) } else Modifier),
+                    .then(if (i == 2) Modifier.onGloballyPositioned { r ->
+                        val b = r.positionInRoot().y + r.size.height
+                        if (anchor != null && anchor.dailyTop > 0f && b > anchor.dailyTop) { anchor.dailyOffset = b - anchor.dailyTop; anchor.report?.invoke() }
+                    } else Modifier),
                     verticalAlignment = Alignment.CenterVertically) {
                     Text(if (i == 0) L("client.today") else Fmt.weekdayShort(day.date), Modifier.width(56.dp), color = Theme.c.text, fontSize = 17.sp)
                     // Simgenin altında yağış ihtimali (%20 ve üstü; Apple Hava gibi)
