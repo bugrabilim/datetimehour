@@ -120,10 +120,6 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
             if (shows("settings.notifications")) AppCard(padding = 4) {
                 SettingsRow("bell", Theme.c.sage, L("settings.notifications")) { onRoute("notifications") }
             }
-            // Widget'lar saat ekranından buraya (29 Aralık 2026, patronun isteği)
-            if (shows("widgets.gallery")) AppCard(padding = 4) {
-                SettingsRow("widgets", Theme.c.sky, L("widgets.gallery")) { onRoute("widgets") }
-            }
             // Görünüm, dil, birimler, basınç birimi tek kutuda, açılır seçimle (28 Aralık 2026, patronun isteği)
             if (shows("settings.appearance", "lang.title", "settings.units", "settings.pressureUnit")) AppCard(padding = 4) {
                 if (shows("settings.appearance")) DropdownSettingRow("halfmoon", L("settings.appearance"), Prefs.appearance,
@@ -148,11 +144,13 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
                 }
             }
             // Yedek ve kısayollar (28 Aralık 2026: ayrı kutu kalktı, Genel'in sonunda); açıklamalar pencerede
-            if (shows("sync.androidTitle", "android.shortcuts.title")) AppCard(padding = 4) {
+            if (shows("sync.androidTitle", "android.shortcuts.title", "widgets.gallery")) AppCard(padding = 4) {
                 // Sunucusuz yedek: telefonun Google yedeği (res/xml/data_extraction_rules.xml); hesap ve sunucu yok
                 if (shows("sync.androidTitle")) SettingsRow("backup", Theme.c.sky, L("sync.androidTitle")) { note = L("sync.androidTitle") to L("sync.androidNote") }
                 // Simge kısayolları, asistan/uygulamalardan alarm, şarjda ekran koruyucu (rakip analizi #7)
                 if (shows("android.shortcuts.title")) SettingsRow("shortcut", Theme.c.sky, L("android.shortcuts.title")) { note = L("android.shortcuts.title") to L("android.shortcuts.note") }
+                // Widget'lar kısayolların altında (29 Aralık 2026, patronun isteği: Siri'nin altında)
+                if (shows("widgets.gallery")) SettingsRow("widgets", Theme.c.sky, L("widgets.gallery")) { onRoute("widgets") }
             }
             // Uygulama rengi (yalnız atmosfer; "Renk ve görünüm" kutusu kalktı, 28 Aralık 2026)
             if (shows("settings.color")) AppCard(padding = 4) { SettingsRow("palette", Theme.c.dusk, L("settings.color")) { onRoute("color") } }

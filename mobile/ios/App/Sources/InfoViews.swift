@@ -41,15 +41,11 @@ struct SettingsView: View {
         Form {
             // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı; satırda e-posta ya da "Giriş yapılmadı"
             // Hesap satırı kalktı: hesap alt çubuğun Profil sekmesinde (28 Aralık 2026)
-            if inGroup("general"), shows("settings.notifications", "widgets.gallery") {
+            if inGroup("general"), shows("settings.notifications") {
                 Section(L("settings.color.general")) {
                     // Alt çubuk sayfası kalktı (28 Aralık 2026, patronun isteği): çubuk basılı tutup sürükleyerek ve "Ekle"den düzenlenir
                     if shows("settings.notifications") {
                         NavigationLink { NotificationsView() } label: { BoxLabel(L("settings.notifications"), duo: "bell", tint: Theme.sage) }
-                    }
-                    // Widget'lar saat ekranından buraya (29 Aralık 2026, patronun isteği)
-                    if shows("widgets.gallery") {
-                        NavigationLink { WidgetGalleryView() } label: { BoxLabel(L("widgets.gallery"), duo: "widgets", tint: Theme.sky) }
                     }
                 }
             }
@@ -102,7 +98,7 @@ struct SettingsView: View {
                 }
             }
             // Yedek ve kısayollar (28 Aralık 2026: ayrı kutu kalktı, Genel'in sonunda)
-            if inGroup("general"), shows("sync.title", "siri.title") {
+            if inGroup("general"), shows("sync.title", "siri.title", "widgets.gallery") {
                 Section {
                     // Sunucusuz eşitleme (CloudSync.swift): aynı Apple hesabındaki cihazlar arasında, iCloud anahtar-değer deposu
                     if shows("sync.title") {
@@ -117,6 +113,10 @@ struct SettingsView: View {
                                 ShortcutsLink().shortcutsLinkStyle(.automaticOutline)
                             }
                         } label: { BoxLabel(L("siri.title"), duo: "wand", tint: Theme.sky) }
+                    }
+                    // Widget'lar Siri'nin altında (29 Aralık 2026, patronun isteği)
+                    if shows("widgets.gallery") {
+                        NavigationLink { WidgetGalleryView() } label: { BoxLabel(L("widgets.gallery"), duo: "widgets", tint: Theme.sky) }
                     }
                 }
             }
