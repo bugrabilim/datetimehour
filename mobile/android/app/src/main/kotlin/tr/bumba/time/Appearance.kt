@@ -301,17 +301,12 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
                 }
             }
         }
-        // Saat görünümü dışındaki ayarlar "Daha fazla"da (29 Aralık 2026, patronun isteği)
-        PageButton(L("common.more"), Modifier.fillMaxWidth(), androidx.compose.material.icons.Icons.Filled.GridView) { onRoute("lookMore") }
     }
 }
 
-/** Saat görünümünün "Daha fazla" sayfası (29 Aralık 2026, patronun isteği): yatayda saatin yanı, arka planda hava
- *  (tek satır, başlıksız), yüzen saat */
+/** Yatayda saatin yanında (2. analiz #169); 29 Aralık 2026'dan beri Düzenle sayfasında, açıklamasız */
 @Composable
-fun AppearanceMoreScreen() {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        // Yatayda saatin yanında (2. analiz #169)
+fun FsDuoCard() {
         AppCard {
             SectionTitle(L("fs.duo"))
             var duo by remember { mutableStateOf(FsDuo.current) }
@@ -324,17 +319,7 @@ fun AppearanceMoreScreen() {
                         color = if (on) androidx.compose.ui.graphics.Color.White else Theme.c.text, fontSize = 14.sp)
                 }
             }
-            Text(L("fs.duoNote"), color = Theme.c.muted, fontSize = 12.sp)
         }
-        // Tam ekranda arka planda hava durumu: tek satır, başlıksız
-        AppCard(padding = 12) {
-            val wx = FullscreenBackground.current == FullscreenBackground.WEATHER
-            LookSwitch(L("look.bgWeather"), wx) {
-                Prefs.saveFsBg(if (it) FullscreenBackground.WEATHER.id else FullscreenBackground.PLAIN.id)
-            }
-        }
-        FloatingClockCard()
-    }
 }
 
 /** Fotoğraf slaytı (29 Aralık 2026, patronun isteği): Düzenle'deki anahtar açılınca görünür; en çok 10 fotoğraf, tek tek
@@ -403,8 +388,14 @@ private fun LookSwitch(title: String, on: Boolean, onChange: (Boolean) -> Unit) 
 @Composable
 fun LiveWeatherSwitch() {
     val ctx = LocalContext.current
-    LiveSwitchRow("cloud", L("live.weather.control"), Prefs.store.getBoolean(LiveNotifications.WEATHER_KEY, false)) {
-        LiveNotifications.setWeather(ctx, it)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LiveSwitchRow("cloud", L("live.weather.control"), Prefs.store.getBoolean(LiveNotifications.WEATHER_KEY, false)) {
+            LiveNotifications.setWeather(ctx, it)
+        }
+        // Durum çubuğu (iPhone'da Dinamik Ada; 29 Aralık 2026, patronun isteği)
+        LiveSwitchRow("cloud", L("live.weather.bar"), LiveNotifications.bar(LiveNotifications.WEATHER_BAR, LiveNotifications.WEATHER_KEY)) {
+            LiveNotifications.setWeather(ctx, it, LiveNotifications.WEATHER_BAR)
+        }
     }
 }
 
@@ -412,8 +403,13 @@ fun LiveWeatherSwitch() {
 @Composable
 fun LiveClockSwitch() {
     val ctx = LocalContext.current
-    LiveSwitchRow("clock", L("live.clock.control"), Prefs.store.getBoolean(LiveNotifications.CLOCK_KEY, false)) {
-        LiveNotifications.setClock(ctx, it)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LiveSwitchRow("clock", L("live.clock.control"), Prefs.store.getBoolean(LiveNotifications.CLOCK_KEY, false)) {
+            LiveNotifications.setClock(ctx, it)
+        }
+        LiveSwitchRow("clock", L("live.clock.bar"), LiveNotifications.bar(LiveNotifications.CLOCK_BAR, LiveNotifications.CLOCK_KEY)) {
+            LiveNotifications.setClock(ctx, it, LiveNotifications.CLOCK_BAR)
+        }
     }
 }
 

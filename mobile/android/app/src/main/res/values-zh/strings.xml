@@ -4512,5 +4512,9 @@
     <string name="digest_tonight">今晚：%1$s</string>
     <string name="live_clock_control">锁定屏幕时钟</string>
     <string name="look_bgWeather">背景显示天气</string>
+    <string name="live_clock_island">灵动岛显示时钟</string>
+    <string name="live_weather_island">灵动岛显示天气</string>
+    <string name="live_clock_bar">状态栏显示时钟</string>
+    <string name="live_weather_bar">状态栏显示天气</string>
     <string name="app_name">时间与日期</string>
 </resources>

@@ -227,7 +227,19 @@ fun HomeItemsEditor() {
             }
         }
         if (FsLook.slidesOn) PhotoSlidesContent()
-        Text(L("home.customizeNote"), color = Theme.c.muted, fontSize = 13.sp)
+        // Arka planda hava durumu ve yatayda saatin yanı (29 Aralık 2026, patronun isteği: görünümden Düzenle'ye, açıklamasız)
+        AppCard(padding = 4) {
+            var wx by remember { mutableStateOf(FullscreenBackground.current == FullscreenBackground.WEATHER) }
+            val set = { v: Boolean -> wx = v; Prefs.saveFsBg(if (v) FullscreenBackground.WEATHER.id else FullscreenBackground.PLAIN.id) }
+            Row(Modifier.fillMaxWidth().height(rowH).clickable { set(!wx) }.padding(horizontal = 12.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                DuoChip("cloud", Theme.c.accent)
+                Spacer(Modifier.width(14.dp))
+                Text(L("look.bgWeather"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                SoftSwitch(wx, { set(it) }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+            }
+        }
+        FsDuoCard()
         TextButton(onClick = { HomeItems.raw = HomeItem.DEFAULT_RAW }) { Text(L("world.reset"), color = Theme.c.accent) }
     }
 }

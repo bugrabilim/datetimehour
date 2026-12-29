@@ -4512,5 +4512,9 @@
     <string name="digest_tonight">आज रात: %1$s</string>
     <string name="live_clock_control">लॉक स्क्रीन पर घड़ी</string>
     <string name="look_bgWeather">पृष्ठभूमि में मौसम</string>
+    <string name="live_clock_island">Dynamic Island में घड़ी</string>
+    <string name="live_weather_island">Dynamic Island में मौसम</string>
+    <string name="live_clock_bar">स्टेटस बार में घड़ी</string>
+    <string name="live_weather_bar">स्टेटस बार में मौसम</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

@@ -4512,5 +4512,9 @@
     <string name="digest_tonight">Bu gece: %1$s</string>
     <string name="live_clock_control">Kilit ekranında saat</string>
     <string name="look_bgWeather">Arka planda hava durumu</string>
+    <string name="live_clock_island">Dinamik Ada\'da saat</string>
+    <string name="live_weather_island">Dinamik Ada\'da hava</string>
+    <string name="live_clock_bar">Durum çubuğunda saat</string>
+    <string name="live_weather_bar">Durum çubuğunda hava</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

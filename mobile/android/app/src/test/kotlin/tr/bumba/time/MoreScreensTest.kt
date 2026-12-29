@@ -257,12 +257,12 @@ class MoreScreensTest {
         Prefs.saveClockModel(ClockModel.CLASSIC.ordinal)
         Prefs.saveClockFont("rounded")
         // Görünümün Daha fazla sayfası: yatayda saatin yanı, arka planda hava (tek satır), yüzen saat
-        page("tr-saat-gorunumu-daha-fazla", "Daha fazla") { AppearanceMoreScreen() }
+        page("tr-yuzen-saat", "Yüzen saat") { androidx.compose.foundation.layout.Column(Modifier.padding(16.dp)) { FloatingClockCard() } }
         // Saat ekranının Daha fazla penceresi: kareler ve kilit ekranındaki saat anahtarı
         shot("tr-saat-daha-fazla") { MoreTilesContent(clockMoreTiles {}, extra = { LiveClockSwitch() }) }
         // Düzenle: fotoğraf slaytı anahtarı açılınca fotoğraf seçimi
         FsLook.saveSlidesOn(true)
-        page("tr-duzenle-fotograf", "Saat ekranını düzenle", qualifiers = "tr-h1300dp") { HomeItemsEditor() }
+        page("tr-duzenle-fotograf", "Saat ekranını düzenle", qualifiers = "tr-h1500dp") { HomeItemsEditor() }
         FsLook.saveSlidesOn(false)
     }
     @Test fun moon() {

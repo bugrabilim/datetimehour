@@ -4512,5 +4512,9 @@
     <string name="digest_tonight">Ngayong gabi: %1$s</string>
     <string name="live_clock_control">Orasan sa Lock Screen</string>
     <string name="look_bgWeather">Panahon sa background</string>
+    <string name="live_clock_island">Orasan sa Dynamic Island</string>
+    <string name="live_weather_island">Panahon sa Dynamic Island</string>
+    <string name="live_clock_bar">Orasan sa status bar</string>
+    <string name="live_weather_bar">Panahon sa status bar</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

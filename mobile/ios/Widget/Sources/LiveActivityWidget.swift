@@ -97,6 +97,11 @@ private struct LiveFullContent: View {
     let context: ActivityViewContext<SaatActivityAttributes>
 
     var body: some View {
+        if !context.state.showLock {
+            // Kilit ekranı anahtarı kapalı, Dinamik Ada açık (29 Aralık 2026): kilit ekranında boş ve saydam
+            Color.clear.frame(height: 1)
+                .activityBackgroundTint(.clear)
+        } else {
             Group {
                 if context.attributes.isWeather {
                     LiveWeatherLockScreen(state: context.state, stale: context.isStale)
@@ -112,12 +117,19 @@ private struct LiveFullContent: View {
             }
             // Hava kartına dokununca Hava sekmesi; diğerlerinde uygulama kaldığı yerde açılır
             .widgetURL(context.attributes.isWeather ? URL(string: "saattarih://weather") : nil)
+        }
     }
 }
 
 extension SaatLiveActivity {
     static func dynamicIsland(_ context: ActivityViewContext<SaatActivityAttributes>) -> DynamicIsland {
             let a = context.attributes, s = context.state
+            // Dinamik Ada anahtarı kapalı, kilit ekranı açık (29 Aralık 2026): adada boş
+            if !s.showIsland {
+                return DynamicIsland {
+                    DynamicIslandExpandedRegion(.center) { EmptyView() }
+                } compactLeading: { EmptyView() } compactTrailing: { EmptyView() } minimal: { EmptyView() }
+            }
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
                     Label {

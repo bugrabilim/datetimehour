@@ -4512,5 +4512,9 @@
     <string name="digest_tonight">Malam ini: %1$s</string>
     <string name="live_clock_control">Jam di Layar Terkunci</string>
     <string name="look_bgWeather">Cuaca di latar belakang</string>
+    <string name="live_clock_island">Jam di Dynamic Island</string>
+    <string name="live_weather_island">Cuaca di Dynamic Island</string>
+    <string name="live_clock_bar">Jam di bilah status</string>
+    <string name="live_weather_bar">Cuaca di bilah status</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

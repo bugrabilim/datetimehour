@@ -4512,5 +4512,9 @@
     <string name="digest_tonight">Bu kecha: %1$s</string>
     <string name="live_clock_control">Qulflangan ekranda soat</string>
     <string name="look_bgWeather">Fonda ob-havo</string>
+    <string name="live_clock_island">Dynamic Island’da soat</string>
+    <string name="live_weather_island">Dynamic Island’da ob-havo</string>
+    <string name="live_clock_bar">Holat panelida soat</string>
+    <string name="live_weather_bar">Holat panelida ob-havo</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

@@ -174,12 +174,12 @@ class WeatherTileService : TileService() {
     override fun onStartListening() = draw()
 
     override fun onClick() {
-        LiveNotifications.setWeather(this, !Prefs.store.getBoolean(LiveNotifications.WEATHER_KEY, false))
+        LiveNotifications.setWeather(this, !LiveNotifications.weatherLive(), both = true)
         draw()
     }
 
     private fun draw() {
-        val on = Prefs.store.getBoolean(LiveNotifications.WEATHER_KEY, false)
+        val on = LiveNotifications.weatherLive()
         qsTile?.apply {
             label = L("live.weather.control")
             state = if (on) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE

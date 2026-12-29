@@ -264,40 +264,23 @@ struct AppearanceView: View {
                     }
                 }
             }
-            // Saat görünümü dışındaki ayarlar "Daha fazla"da (29 Aralık 2026, patronun isteği)
-            Section {
-                NavigationLink { AppearanceMoreView() } label: {
-                    Label(L("common.more"), systemImage: "square.grid.2x2")
-                }
-            }
         }
         .themedBackground()
         .tint(Theme.accent)
-        .navigationTitle(L("look.title"))
+        .navigationTitle(L("settings.appearance"))
         .navigationBarTitleDisplayMode(.large)
     }
 
 }
 
-/// Saat görünümünün "Daha fazla" sayfası (29 Aralık 2026, patronun isteği): yatayda saatin yanı, arka planda hava
-/// (tek satır, başlıksız), yüzen saat
-struct AppearanceMoreView: View {
-    @AppStorage(FullscreenBackground.key) private var bgRaw = ""
-
+/// Yüzen saat sayfası (29 Aralık 2026, patronun isteği: saat ekranının "Daha fazla" penceresinde)
+struct FloatingClockView: View {
     var body: some View {
-        Form {
-            // Yatayda saatin yanında (2. analiz #169)
-            Section { FsDuoPicker() }
-            Section {
-                Toggle(L("look.bgWeather"), isOn: Binding(get: { FullscreenBackground.of(bgRaw) == .weather },
-                                                          set: { bgRaw = ($0 ? FullscreenBackground.weather : .plain).rawValue }))
-            }
-            FloatingClockSection()
-        }
-        .themedBackground()
-        .tint(Theme.accent)
-        .navigationTitle(L("common.more"))
-        .navigationBarTitleDisplayMode(.large)
+        Form { FloatingClockSection() }
+            .themedBackground()
+            .tint(Theme.accent)
+            .navigationTitle(L("float.title"))
+            .navigationBarTitleDisplayMode(.large)
     }
 }
 

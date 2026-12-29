@@ -4512,5 +4512,9 @@
     <string name="digest_tonight">คืนนี้: %1$s</string>
     <string name="live_clock_control">นาฬิกาบนหน้าจอล็อก</string>
     <string name="look_bgWeather">สภาพอากาศเป็นพื้นหลัง</string>
+    <string name="live_clock_island">นาฬิกาใน Dynamic Island</string>
+    <string name="live_weather_island">สภาพอากาศใน Dynamic Island</string>
+    <string name="live_clock_bar">นาฬิกาในแถบสถานะ</string>
+    <string name="live_weather_bar">สภาพอากาศในแถบสถานะ</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

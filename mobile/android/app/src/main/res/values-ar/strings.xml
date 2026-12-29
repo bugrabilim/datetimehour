@@ -4512,5 +4512,9 @@
     <string name="digest_tonight">الليلة: %1$s</string>
     <string name="live_clock_control">الساعة على شاشة القفل</string>
     <string name="look_bgWeather">الطقس في الخلفية</string>
+    <string name="live_clock_island">الساعة في Dynamic Island</string>
+    <string name="live_weather_island">الطقس في Dynamic Island</string>
+    <string name="live_clock_bar">الساعة في شريط الحالة</string>
+    <string name="live_weather_bar">الطقس في شريط الحالة</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

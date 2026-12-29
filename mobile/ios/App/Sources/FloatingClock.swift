@@ -209,8 +209,6 @@ struct FloatingClockSection: View {
             } else {
                 Text(L("float.unsupported")).foregroundStyle(Theme.muted)
             }
-        } header: {
-            Text(L("float.title"))
         }
         .onAppear { clock.prepare() }
     }

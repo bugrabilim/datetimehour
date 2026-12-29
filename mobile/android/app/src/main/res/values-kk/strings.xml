@@ -4512,5 +4512,9 @@
     <string name="digest_tonight">Бүгін түнде: %1$s</string>
     <string name="live_clock_control">Құлып экранындағы сағат</string>
     <string name="look_bgWeather">Фонда ауа райы</string>
+    <string name="live_clock_island">Dynamic Island-та сағат</string>
+    <string name="live_weather_island">Dynamic Island-та ауа райы</string>
+    <string name="live_clock_bar">Күй жолағында сағат</string>
+    <string name="live_weather_bar">Күй жолағында ауа райы</string>
     <string name="app_name">Уақыт және дата</string>
 </resources>

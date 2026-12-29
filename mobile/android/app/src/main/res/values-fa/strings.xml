@@ -4512,5 +4512,9 @@
     <string name="digest_tonight">امشب: %1$s</string>
     <string name="live_clock_control">ساعت روی صفحهٔ قفل</string>
     <string name="look_bgWeather">آب‌وهوا در پس‌زمینه</string>
+    <string name="live_clock_island">ساعت در Dynamic Island</string>
+    <string name="live_weather_island">آب‌وهوا در Dynamic Island</string>
+    <string name="live_clock_bar">ساعت در نوار وضعیت</string>
+    <string name="live_weather_bar">آب‌وهوا در نوار وضعیت</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

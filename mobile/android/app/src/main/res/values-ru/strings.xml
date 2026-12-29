@@ -4512,5 +4512,9 @@
     <string name="digest_tonight">Этой ночью: %1$s</string>
     <string name="live_clock_control">Часы на экране блокировки</string>
     <string name="look_bgWeather">Погода на фоне</string>
+    <string name="live_clock_island">Часы в Dynamic Island</string>
+    <string name="live_weather_island">Погода в Dynamic Island</string>
+    <string name="live_clock_bar">Часы в строке состояния</string>
+    <string name="live_weather_bar">Погода в строке состояния</string>
     <string name="app_name">Время и дата</string>
 </resources>

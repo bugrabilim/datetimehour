@@ -469,7 +469,9 @@ fun clockMoreTiles(onSettings: (String) -> Unit): List<Triple<String, String, ()
     Triple("stopwatch", L("tools.hub.cards.stopwatch.name"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "stopwatch" }),
     Triple("bed", L("sleep.title"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "sleep" }),
     Triple("knight", L("chess.h1"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "chess" }),
-    Triple("palette", L("look.title"), { onSettings("appearance") }),
+    // Adı "Görünüm" (29 Aralık 2026, patronun isteği); yüzen saat görünümden buraya
+    Triple("palette", L("settings.appearance"), { onSettings("appearance") }),
+    Triple("clock", L("float.title"), { onSettings("float") }),
     // Kadranlar Saat görünümü sayfasında (29 Aralık 2026, patronun isteği)
     Triple("homeitems", L("home.edit"), { onSettings("homeItems") }),
     Triple("widgets", L("widgets.gallery"), { onSettings("widgets") }),

@@ -15,6 +15,12 @@ struct SaatActivityAttributes: ActivityAttributes {
         /// Hava durumunda sağdaki değer ("18°") ve WeatherKit simgesinin adı; diğer türlerde boş
         var value: String? = nil
         var symbol: String? = nil
+        /// Kilit ekranında ve Dinamik Ada'da gösterilsin mi (29 Aralık 2026, patronun isteği: ayrı anahtarlar; nil = evet)
+        var lock: Bool? = nil
+        var island: Bool? = nil
+
+        var showLock: Bool { lock ?? true }
+        var showIsland: Bool { island ?? true }
     }
 
     /// "timer", "pomodoro", "stopwatch", "prayer", "sun", "weather", "clock"

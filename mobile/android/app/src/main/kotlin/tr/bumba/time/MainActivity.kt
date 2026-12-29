@@ -252,7 +252,7 @@ fun Root(start: Int) {
     }
     // Ayarlar katmanı: geri gelince alt sayfadan ayarlara, ayarlardan saat ekranına dönülür
     Nav.overlay?.let { route ->
-        val back: (String?) -> Unit = { r -> Nav.overlay = r ?: if (route in setOf("settings", "features", "appearance", "dials", "lookMore", "homeItems", "widgets")) null else "settings" }
+        val back: (String?) -> Unit = { r -> Nav.overlay = r ?: if (route in setOf("settings", "features", "appearance", "dials", "float", "homeItems", "widgets")) null else "settings" }
         BackHandler { back(null) }
         Box(Modifier.fillMaxSize().appBackdrop(Theme.c).statusBarsPadding().navigationBarsPadding().windowInsetsPadding(WindowInsets.displayCutout)) {
             ToolsScreen(route, back)

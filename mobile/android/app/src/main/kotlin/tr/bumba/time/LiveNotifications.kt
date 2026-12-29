@@ -39,14 +39,22 @@ object LiveNotifications {
     const val WEATHER_SINCE = "live.weather.since"
     const val WEATHER_MAX_MS = 8 * 3_600_000L
 
+    /** Kilit ekranı ve durum çubuğu ayrı anahtarlar (29 Aralık 2026, patronun isteği; iPhone'da kilit ekranı ve Dinamik Ada).
+     *  Durum çubuğu kaydı yoksa kilit ekranının seçimini izler */
+    const val WEATHER_BAR = "live.weather.island"
+    const val CLOCK_BAR = "live.clock.island"
+    fun bar(barKey: String, lockKey: String): Boolean =
+        if (Prefs.store.contains(barKey)) Prefs.store.getBoolean(barKey, false) else Prefs.store.getBoolean(lockKey, false)
+    private fun anyOn(lockKey: String, barKey: String) = Prefs.store.getBoolean(lockKey, false) || bar(barKey, lockKey)
+
     /** Hava bildirimi açık ve süresi dolmadı mı */
     fun weatherLive(now: Long = System.currentTimeMillis()): Boolean =
-        Prefs.store.getBoolean(WEATHER_KEY, false) && now - Prefs.store.getLong(WEATHER_SINCE, 0L) < WEATHER_MAX_MS
+        anyOn(WEATHER_KEY, WEATHER_BAR) && now - Prefs.store.getLong(WEATHER_SINCE, 0L) < WEATHER_MAX_MS
 
     /** Uygulama öne gelince: 8 saatlik süre yeniden başlar */
     fun weatherTouch(now: Long = System.currentTimeMillis()) {
-        if (Prefs.store.getBoolean(WEATHER_KEY, false)) Prefs.store.edit().putLong(WEATHER_SINCE, now).apply()
-        if (Prefs.store.getBoolean(CLOCK_KEY, false)) Prefs.store.edit().putLong(CLOCK_SINCE, now).apply()
+        if (anyOn(WEATHER_KEY, WEATHER_BAR)) Prefs.store.edit().putLong(WEATHER_SINCE, now).apply()
+        if (anyOn(CLOCK_KEY, CLOCK_BAR)) Prefs.store.edit().putLong(CLOCK_SINCE, now).apply()
     }
     /** Bildirim alanında ve kilit ekranında canlı saat (29 Aralık 2026, patronun isteği; varsayılan kapalı). Hava gibi en çok
      *  8 saat sürer, uygulama açılınca yeniden başlar (iPhone'daki canlı etkinlikle aynı) */
@@ -54,10 +62,14 @@ object LiveNotifications {
     const val CLOCK_SINCE = "live.clock.since"
 
     fun clockLive(now: Long = System.currentTimeMillis()): Boolean =
-        Prefs.store.getBoolean(CLOCK_KEY, false) && now - Prefs.store.getLong(CLOCK_SINCE, 0L) < WEATHER_MAX_MS
+        anyOn(CLOCK_KEY, CLOCK_BAR) && now - Prefs.store.getLong(CLOCK_SINCE, 0L) < WEATHER_MAX_MS
 
-    fun setClock(c: Context, on: Boolean) {
-        Prefs.store.edit().putBoolean(CLOCK_KEY, on).putLong(CLOCK_SINCE, System.currentTimeMillis()).apply()
+    /** Kilit ekranında (key = CLOCK_KEY) ya da durum çubuğunda (CLOCK_BAR) saat */
+    fun setClock(c: Context, on: Boolean, key: String = CLOCK_KEY) {
+        val e = Prefs.store.edit()
+        // Öbür anahtarın kaydı yoksa eski değeri yazılır (izlediği değer değişmesin)
+        if (key == CLOCK_KEY && !Prefs.store.contains(CLOCK_BAR)) e.putBoolean(CLOCK_BAR, Prefs.store.getBoolean(CLOCK_KEY, false))
+        e.putBoolean(key, on).putLong(CLOCK_SINCE, System.currentTimeMillis()).apply()
         sync(c.applicationContext)
     }
     private const val WEATHER_EVERY = 60 * 60_000L
@@ -68,7 +80,9 @@ object LiveNotifications {
     private class Item(val key: String, val title: String, val text: String, val whenMs: Long, val countDown: Boolean,
                        val tab: Tab, val tool: String?, val icon: Int,
                        /** Sayaçsız bildirim (hava): durum çubuğu çipinde bu yazı */
-                       val chip: String? = null)
+                       val chip: String? = null,
+                       /** Kilit ekranında görünsün mü, durum çubuğunda çip olsun mu */
+                       val lock: Boolean = true, val bar: Boolean = true)
 
     fun sync(c: Context, now: Long = System.currentTimeMillis()) {
         val app = c.applicationContext
@@ -94,7 +108,8 @@ object LiveNotifications {
         val clockAt = if (clockLive(now)) {
             val day = LocalDate.now()
             val midnight = day.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
-            items += Item("clock", Fmt.longDate(day), "", midnight, false, Tab.CLOCK, null, R.drawable.ic_stat_alarm)
+            items += Item("clock", Fmt.longDate(day), "", midnight, false, Tab.CLOCK, null, R.drawable.ic_stat_alarm,
+                lock = sp.getBoolean(CLOCK_KEY, false), bar = bar(CLOCK_BAR, CLOCK_KEY))
             minOf(day.plusDays(1).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli(),
                 sp.getLong(CLOCK_SINCE, 0L) + WEATHER_MAX_MS)
         } else null
@@ -141,9 +156,13 @@ object LiveNotifications {
         if (!Prefs.store.contains(WEATHER_KEY)) setWeather(c, true)
     }
 
-    fun setWeather(c: Context, on: Boolean) {
+    /** key = WEATHER_KEY kilit ekranı, WEATHER_BAR durum çubuğu; both: ikisi birden (Hızlı Ayarlar kutucuğu) */
+    fun setWeather(c: Context, on: Boolean, key: String = WEATHER_KEY, both: Boolean = false) {
         val app = c.applicationContext
-        Prefs.store.edit().putBoolean(WEATHER_KEY, on).putLong(WEATHER_SINCE, System.currentTimeMillis()).apply()
+        val e = Prefs.store.edit()
+        if (both) e.putBoolean(WEATHER_BAR, on)
+        else if (key == WEATHER_KEY && !Prefs.store.contains(WEATHER_BAR)) e.putBoolean(WEATHER_BAR, Prefs.store.getBoolean(WEATHER_KEY, false))
+        e.putBoolean(if (both) WEATHER_KEY else key, on).putLong(WEATHER_SINCE, System.currentTimeMillis()).apply()
         sync(app)
         if (on) CoroutineScope(Dispatchers.Default).launch {
             withTimeoutOrNull(15_000) { refreshWeather(app) }
@@ -165,7 +184,8 @@ object LiveNotifications {
         val hi = o.optDouble("hi"); val lo = o.optDouble("lo")
         val text = listOfNotNull(o.optString("p").ifBlank { null },
             if (!hi.isNaN() && !lo.isNaN()) "↑${Units.temp(hi)} ↓${Units.temp(lo)}" else null, "Open-Meteo.com").joinToString(" · ")
-        return Item("weather", "$temp · ${code.label}", text, at, false, Tab.WEATHER, null, R.drawable.ic_stat_weather, chip = temp)
+        return Item("weather", "$temp · ${code.label}", text, at, false, Tab.WEATHER, null, R.drawable.ic_stat_weather, chip = temp,
+            lock = Prefs.store.getBoolean(WEATHER_KEY, false), bar = bar(WEATHER_BAR, WEATHER_KEY))
     }
 
     /** Sıradaki vakit ve o vaktin anı */
@@ -221,9 +241,10 @@ object LiveNotifications {
         .setOnlyAlertOnce(true)
         .setSilent(true)
         .setCategory(if (it.key == "prayer") NotificationCompat.CATEGORY_REMINDER else NotificationCompat.CATEGORY_STOPWATCH)
-        .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+        // Kilit ekranı anahtarı kapalıysa kilit ekranında görünmez
+        .setVisibility(if (it.lock) NotificationCompat.VISIBILITY_PUBLIC else NotificationCompat.VISIBILITY_SECRET)
         // Android 16 canlı güncelleme (2. analiz #170): durum çubuğunda çip olarak öne çıkar; vakitte çipte vaktin adı
-        .setRequestPromotedOngoing(true)
+        .setRequestPromotedOngoing(it.bar)
         .apply { if (it.key == "prayer") setShortCriticalText(it.title.take(12)) }
         // Hava: çipte sıcaklık (bildirimdeki "Kapat" 16 Kasım 2026'da sahibin isteğiyle kalktı; kapatmak Hava ekranından ya da kutucuktan)
         .apply { it.chip?.let { chip -> setShortCriticalText(chip) } }

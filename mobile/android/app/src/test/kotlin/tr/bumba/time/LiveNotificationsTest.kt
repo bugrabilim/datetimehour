@@ -57,10 +57,13 @@ class LiveNotificationsTest {
         // 12 saatten eski özet gösterilmez
         LiveNotifications.sync(c, now + 13 * 3_600_000L)
         assertEquals(0, active().size)
-        // Kapatınca kalkar
+        // Kilit ekranı kapalı, durum çubuğu açık: bildirim kalır, kilit ekranında gizli (29 Aralık 2026)
         LiveNotifications.sync(c, now)
         assertEquals(1, active().size)
         LiveNotifications.setWeather(c, false)
+        assertEquals(android.app.Notification.VISIBILITY_SECRET, active().single().visibility)
+        // İkisi de kapanınca kalkar
+        LiveNotifications.setWeather(c, false, LiveNotifications.WEATHER_BAR)
         assertEquals(0, active().size)
     }
 }

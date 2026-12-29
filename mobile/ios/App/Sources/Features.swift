@@ -200,7 +200,7 @@ struct BarPreview: View {
 enum SettingsSheet: String, Identifiable {
     case settings
     // Saat ekranının "Daha fazla" düğmesi (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md)
-    case appearance, dials, homeItems, widgets
+    case appearance, dials, homeItems, widgets, float
     var id: String { rawValue }
 
     @MainActor @ViewBuilder var view: some View {
@@ -210,6 +210,7 @@ enum SettingsSheet: String, Identifiable {
         case .dials: DialGalleryView()
         case .homeItems: HomeItemsView()
         case .widgets: WidgetGalleryView()
+        case .float: FloatingClockView()
         }
     }
 }

@@ -84,9 +84,11 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
             Page(L(SETTINGS_GROUP_TITLES.getValue(g)), onRoute) { SettingsScreen(onRoute, group = g) }
         }
         "color" -> Page(L("settings.color"), { onRoute(Nav.settingsBack) }) { ColorScreen() }
-        "appearance" -> Page(L("look.title"), { onRoute(Nav.settingsBack) }) { AppearanceScreen { onRoute(it) } }
+        "appearance" -> Page(L("settings.appearance"), { onRoute(Nav.settingsBack) }) { AppearanceScreen { onRoute(it) } }
         "dials" -> Page(L("dial.title"), { onRoute("appearance") }) { DialGalleryScreen() }
-        "lookMore" -> Page(L("common.more"), { onRoute("appearance") }) { AppearanceMoreScreen() }
+        "float" -> Page(L("float.title"), { onRoute(Nav.settingsBack) }) {
+            Column(Modifier.fillMaxSize().padding(16.dp)) { FloatingClockCard() }
+        }
         "widgets" -> Page(L("widgets.gallery"), { onRoute("appearance") }) { WidgetGalleryScreen() }
         "homeItems" -> Page(L("home.customize"), { onRoute(Nav.settingsBack) }) { HomeItemsEditor() }
         // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı, e-posta + şifre

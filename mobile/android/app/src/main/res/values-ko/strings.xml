@@ -4512,5 +4512,9 @@
     <string name="digest_tonight">오늘 밤: %1$s</string>
     <string name="live_clock_control">잠금 화면 시계</string>
     <string name="look_bgWeather">배경에 날씨</string>
+    <string name="live_clock_island">Dynamic Island에 시계</string>
+    <string name="live_weather_island">Dynamic Island에 날씨</string>
+    <string name="live_clock_bar">상태 표시줄에 시계</string>
+    <string name="live_weather_bar">상태 표시줄에 날씨</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

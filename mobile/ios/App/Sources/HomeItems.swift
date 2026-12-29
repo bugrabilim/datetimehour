@@ -100,6 +100,7 @@ struct HomeLayout {
 struct HomeItemsView: View {
     @AppStorage("homeItems") private var raw = HomeItem.defaultRaw
     @AppStorage(FullscreenPhoto.onKey) private var slidesOn = false
+    @AppStorage(FullscreenBackground.key) private var bgRaw = ""
 
     var body: some View {
         let layout = HomeLayout(raw: raw)
@@ -124,8 +125,6 @@ struct HomeItemsView: View {
                     l.order.move(fromOffsets: from, toOffset: to)
                     raw = l.raw
                 }
-            } footer: {
-                Text(L("home.customizeNote"))
             }
             // Fotoğraf slaytı (29 Aralık 2026, patronun isteği): anahtar açılınca fotoğraf seçimi görünür; fotoğraflar saatin
             // altındaki boş alanda döner
@@ -134,6 +133,15 @@ struct HomeItemsView: View {
                     .tint(Theme.accent)
             }
             if slidesOn { PhotoSlidesSections() }
+            // Arka planda hava durumu ve yatayda saatin yanı (29 Aralık 2026, patronun isteği: görünümden Düzenle'ye, açıklamasız)
+            Section {
+                Toggle(isOn: Binding(get: { FullscreenBackground.of(bgRaw) == .weather },
+                                     set: { bgRaw = ($0 ? FullscreenBackground.weather : .plain).rawValue })) {
+                    BoxLabel(L("look.bgWeather"), duo: "cloud", tint: Theme.accent)
+                }
+                .tint(Theme.accent)
+            }
+            Section { FsDuoPicker() }
             Section {
                 Button(L("world.reset")) { raw = HomeItem.defaultRaw }
                     .tint(Theme.accent)

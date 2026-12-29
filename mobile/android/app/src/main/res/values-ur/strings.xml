@@ -4512,5 +4512,9 @@
     <string name="digest_tonight">آج رات: %1$s</string>
     <string name="live_clock_control">لاک اسکرین پر گھڑی</string>
     <string name="look_bgWeather">پس منظر میں موسم</string>
+    <string name="live_clock_island">Dynamic Island میں گھڑی</string>
+    <string name="live_weather_island">Dynamic Island میں موسم</string>
+    <string name="live_clock_bar">اسٹیٹس بار میں گھڑی</string>
+    <string name="live_weather_bar">اسٹیٹس بار میں موسم</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

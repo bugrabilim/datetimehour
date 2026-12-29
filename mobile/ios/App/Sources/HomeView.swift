@@ -446,7 +446,6 @@ struct FsDuoPicker: View {
         Picker(L("fs.duo"), selection: $duo) {
             ForEach(FsDuo.all, id: \.self) { Text(L("fs.duo.\($0)")).tag($0) }
         }
-        Text(L("fs.duoNote")).font(.footnote).foregroundStyle(Theme.muted)
     }
 }
 
@@ -472,7 +471,9 @@ enum ClockMore {
                 r.toolsPath = [Features.toolRoute(id)]
                 r.tab = .tools
             }
-        } + [MoreTile(icon: "palette", title: L("look.title")) { Router.shared.sheet = .appearance },
+        } + [MoreTile(icon: "palette", title: L("settings.appearance")) { Router.shared.sheet = .appearance },
+             // Yüzen saat görünümden buraya (29 Aralık 2026, patronun isteği)
+             MoreTile(icon: "clock", title: L("float.title")) { Router.shared.sheet = .float },
         ] + [
          MoreTile(icon: "homeitems", title: L("home.edit")) { Router.shared.sheet = .homeItems },
          MoreTile(icon: "widgets", title: L("widgets.gallery")) { Router.shared.sheet = .widgets }]

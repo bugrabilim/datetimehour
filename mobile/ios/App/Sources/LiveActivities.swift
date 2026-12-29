@@ -19,6 +19,12 @@ enum LiveActivities {
     /// Kilit ekranında ve Dynamic Island'da canlı saat (29 Aralık 2026, patronun isteği; varsayılan kapalı; saat ekranının
     /// "Daha fazla" penceresinde). 4 Kasım 2026'da kaldırılmıştı, isteğe bağlı olarak geri döndü.
     static let clockKey = "live.clock"
+    /// Dinamik Ada'da saat (29 Aralık 2026, patronun isteği); kaydı yoksa kilit ekranının seçimini izler
+    static let clockIslandKey = "live.clock.island"
+    static var clockIsland: Bool {
+        let d = UserDefaults.standard
+        return d.object(forKey: clockIslandKey) != nil ? d.bool(forKey: clockIslandKey) : d.bool(forKey: clockKey)
+    }
 
     private typealias Want = (attributes: SaatActivityAttributes, state: SaatActivityAttributes.ContentState, stale: Date?)
 
@@ -44,10 +50,11 @@ enum LiveActivities {
     /// Canlı saat: gece yarısından geçen süre sistemin sayacıyla akar (saat:dakika:saniye); gece yarısında eskir,
     /// uygulama açılınca yeni gün için yenilenir
     private static func clock(_ now: Date) -> Want? {
-        guard UserDefaults.standard.bool(forKey: clockKey) else { return nil }
+        let lock = UserDefaults.standard.bool(forKey: clockKey), island = clockIsland
+        guard lock || island else { return nil }
         let midnight = Calendar.current.startOfDay(for: now)
         return (SaatActivityAttributes(kind: "clock", id: "clock"),
-                .init(date: midnight, start: midnight, title: Fmt.longDate(now), subtitle: ""),
+                .init(date: midnight, start: midnight, title: Fmt.longDate(now), subtitle: "", lock: lock, island: island),
                 midnight.addingTimeInterval(86_400))
     }
 
@@ -152,44 +159,69 @@ enum LiveActivities {
 /// etkinliğin üstündeki × ve Denetim Merkezi düğmesi). Açınca güncel hava alınıp etkinlik başlar.
 /// Saat ekranının "Daha fazla" penceresinde, açıklamasız (29 Aralık 2026, patronun isteği; Android'deki LiveWeatherSwitch)
 struct LiveWeatherSwitchRow: View {
-    @State private var on = LiveWeather.isOn
-
     var body: some View {
-        Toggle(isOn: $on) {
-            HStack(spacing: 12) {
-                DuoIcon(name: "cloud", size: 24, color: Theme.accent)
-                Text(L("live.weather.control")).foregroundStyle(Theme.text)
-            }
-        }
-        .tint(Theme.accent)
-        .padding(.horizontal, 14).padding(.vertical, 10)
-        .background(Theme.surface2, in: RoundedRectangle(cornerRadius: 16))
-        .onAppear { on = LiveWeather.isOn }
-        .onChange(of: on) { _, value in
-            guard value != LiveWeather.isOn else { return }
-            Task {
-                await LiveWeather.apply(value)
-                if #available(iOS 18.0, *) { ControlCenter.shared.reloadControls(ofKind: LiveWeather.controlKind) }
-            }
+        VStack(spacing: 8) {
+            LiveWeatherKeyRow(key: LiveWeather.key, title: L("live.weather.control"))
+            // Dinamik Ada (29 Aralık 2026, patronun isteği)
+            LiveWeatherKeyRow(key: LiveWeather.islandKey, title: L("live.weather.island"))
         }
     }
 }
 
-/// Kilit ekranında canlı saat anahtarı (29 Aralık 2026, patronun isteği; saat ekranının "Daha fazla" penceresinde)
+private struct LiveWeatherKeyRow: View {
+    let key: String
+    let title: String
+    @State private var on = false
+
+    private var stored: Bool { key == LiveWeather.key ? LiveWeather.lockOn : LiveWeather.islandOn }
+
+    var body: some View {
+        LiveSwitchLabel(icon: "cloud", title: title, on: $on)
+            .onAppear { on = stored }
+            .onChange(of: on) { _, value in
+                guard value != stored else { return }
+                Task {
+                    await LiveWeather.apply(value, key: key)
+                    if #available(iOS 18.0, *) { ControlCenter.shared.reloadControls(ofKind: LiveWeather.controlKind) }
+                }
+            }
+    }
+}
+
+/// Kilit ekranında ve Dinamik Ada'da canlı saat anahtarları (29 Aralık 2026, patronun isteği; saat ekranının "Daha fazla" penceresinde)
 struct LiveClockSwitchRow: View {
-    @AppStorage(LiveActivities.clockKey) private var on = false
+    @AppStorage(LiveActivities.clockKey) private var lock = false
+    @State private var island = LiveActivities.clockIsland
+
+    var body: some View {
+        VStack(spacing: 8) {
+            LiveSwitchLabel(icon: "clock", title: L("live.clock.control"), on: $lock)
+                .onChange(of: lock) { _, _ in LiveActivities.sync() }
+            LiveSwitchLabel(icon: "clock", title: L("live.clock.island"), on: $island)
+                .onAppear { island = LiveActivities.clockIsland }
+                .onChange(of: island) { _, value in
+                    UserDefaults.standard.set(value, forKey: LiveActivities.clockIslandKey)
+                    LiveActivities.sync()
+                }
+        }
+    }
+}
+
+private struct LiveSwitchLabel: View {
+    let icon: String
+    let title: String
+    @Binding var on: Bool
 
     var body: some View {
         Toggle(isOn: $on) {
             HStack(spacing: 12) {
-                DuoIcon(name: "clock", size: 24, color: Theme.accent)
-                Text(L("live.clock.control")).foregroundStyle(Theme.text)
+                DuoIcon(name: icon, size: 24, color: Theme.accent)
+                Text(title).foregroundStyle(Theme.text)
             }
         }
         .tint(Theme.accent)
         .padding(.horizontal, 14).padding(.vertical, 10)
         .background(Theme.surface2, in: RoundedRectangle(cornerRadius: 16))
-        .onChange(of: on) { _, _ in LiveActivities.sync() }
     }
 }
 

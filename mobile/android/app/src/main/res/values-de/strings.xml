@@ -4512,5 +4512,9 @@
     <string name="digest_tonight">Heute Nacht: %1$s</string>
     <string name="live_clock_control">Uhr auf dem Sperrbildschirm</string>
     <string name="look_bgWeather">Wetter im Hintergrund</string>
+    <string name="live_clock_island">Uhr in der Dynamic Island</string>
+    <string name="live_weather_island">Wetter in der Dynamic Island</string>
+    <string name="live_clock_bar">Uhr in der Statusleiste</string>
+    <string name="live_weather_bar">Wetter in der Statusleiste</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

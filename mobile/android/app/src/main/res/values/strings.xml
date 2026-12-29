@@ -4512,5 +4512,9 @@
     <string name="digest_tonight">Tonight: %1$s</string>
     <string name="live_clock_control">Clock on Lock Screen</string>
     <string name="look_bgWeather">Weather in the background</string>
+    <string name="live_clock_island">Clock in Dynamic Island</string>
+    <string name="live_weather_island">Weather in Dynamic Island</string>
+    <string name="live_clock_bar">Clock in status bar</string>
+    <string name="live_weather_bar">Weather in status bar</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

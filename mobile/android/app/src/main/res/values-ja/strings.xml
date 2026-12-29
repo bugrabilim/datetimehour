@@ -4512,5 +4512,9 @@
     <string name="digest_tonight">今夜：%1$s</string>
     <string name="live_clock_control">ロック画面に時計</string>
     <string name="look_bgWeather">背景に天気</string>
+    <string name="live_clock_island">ダイナミックアイランドに時計</string>
+    <string name="live_weather_island">ダイナミックアイランドに天気</string>
+    <string name="live_clock_bar">ステータスバーに時計</string>
+    <string name="live_weather_bar">ステータスバーに天気</string>
     <string name="app_name">時刻と日付</string>
 </resources>

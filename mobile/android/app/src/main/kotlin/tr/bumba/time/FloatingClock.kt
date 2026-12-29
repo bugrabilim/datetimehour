@@ -227,7 +227,6 @@ fun FloatingClockCard() {
     val context = LocalContext.current
     var on by remember { mutableStateOf(Prefs.store.getBoolean(FloatingClockService.KEY, false)) }
     AppCard {
-        SectionTitle(L("float.title"))
         var style by remember { mutableStateOf(FloatStyle.current) }
         SoftSegmentedRow(Modifier.fillMaxWidth()) {
             for (id in FloatStyle.ALL) SoftSegment(id == style, {

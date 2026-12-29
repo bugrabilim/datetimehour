@@ -4512,5 +4512,9 @@
     <string name="digest_tonight">Esta noite: %1$s</string>
     <string name="live_clock_control">Relógio na tela bloqueada</string>
     <string name="look_bgWeather">Clima no fundo</string>
+    <string name="live_clock_island">Relógio na Dynamic Island</string>
+    <string name="live_weather_island">Clima na Dynamic Island</string>
+    <string name="live_clock_bar">Relógio na barra de status</string>
+    <string name="live_weather_bar">Clima na barra de status</string>
     <string name="app_name">Hora e Data</string>
 </resources>

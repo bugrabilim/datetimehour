@@ -12,15 +12,40 @@ enum LiveWeather {
     private static let snapKey = "live.weather.snap"
     private static var group: UserDefaults? { UserDefaults(suiteName: "group.tr.bumba.time") }
 
-    /// Kayıt yoksa kapalı; hava sayfasına ilk girişte açılır (WeatherView)
-    static var isOn: Bool { group?.bool(forKey: key) ?? UserDefaults.standard.bool(forKey: key) }
+    /// Dinamik Ada anahtarı (29 Aralık 2026, patronun isteği); kaydı yoksa kilit ekranının seçimini izler
+    static let islandKey = "live.weather.island"
+
+    /// Kilit ekranı anahtarı. Kayıt yoksa kapalı; hava sayfasına ilk girişte açılır (WeatherView)
+    static var lockOn: Bool { group?.bool(forKey: key) ?? UserDefaults.standard.bool(forKey: key) }
+
+    static var islandOn: Bool {
+        if let g = group, g.object(forKey: islandKey) != nil { return g.bool(forKey: islandKey) }
+        if UserDefaults.standard.object(forKey: islandKey) != nil { return UserDefaults.standard.bool(forKey: islandKey) }
+        return lockOn
+    }
+
+    /// Etkinlik açık mı (kilit ekranı ya da Dinamik Ada)
+    static var isOn: Bool { lockOn || islandOn }
 
     /// Kişi bir kez seçti mi (seçmediyse hava sayfasına ilk girişte açılır)
     static var isSet: Bool { group?.object(forKey: key) != nil || UserDefaults.standard.object(forKey: key) != nil }
 
+    /// İkisi birden (Denetim Merkezi düğmesi, hava sayfasına ilk giriş)
     static func setOn(_ on: Bool) {
-        group?.set(on, forKey: key)
-        UserDefaults.standard.set(on, forKey: key)
+        for k in [key, islandKey] {
+            group?.set(on, forKey: k)
+            UserDefaults.standard.set(on, forKey: k)
+        }
+    }
+
+    /// Tek anahtar (kilit ekranı ya da Dinamik Ada); öbürünün kaydı yoksa eski değeri yazılır
+    static func set(_ on: Bool, key k: String) {
+        let lock = lockOn, island = islandOn
+        for d in [group, UserDefaults.standard].compactMap({ $0 }) {
+            d.set(lock, forKey: key)
+            d.set(island, forKey: islandKey)
+            d.set(on, forKey: k)
+        }
     }
 
     /// Son hava özeti (yazılar uygulamanın dilinde hazırlanır)
@@ -44,7 +69,8 @@ enum LiveWeather {
     static let attributes = SaatActivityAttributes(kind: "weather", id: "weather")
 
     static func state(_ s: Snapshot) -> SaatActivityAttributes.ContentState {
-        .init(date: s.at, start: s.at, title: s.title, subtitle: s.detail, value: s.value, symbol: s.symbol)
+        .init(date: s.at, start: s.at, title: s.title, subtitle: s.detail, value: s.value, symbol: s.symbol,
+              lock: lockOn, island: islandOn)
     }
 
     /// İki saatten eski veri soluk gösterilir
@@ -58,8 +84,9 @@ enum LiveWeather {
     static var refresher: (() async -> Void)?
 
     /// Aç/kapa: kapatınca etkinlik hemen kalkar; açınca güncel hava alınır, alınamazsa son özetle başlar
-    static func apply(_ on: Bool) async {
-        setOn(on)
+    static func apply(_ value: Bool, key k: String? = nil) async {
+        if let k { set(value, key: k) } else { setOn(value) }
+        let on = isOn
         // Etkinliği yalnız uygulama başlatıp kapatabilir (düğmelerin niyetleri LiveActivityIntent olduğu için
         // uygulamanın sürecinde çalışır); widget uzantısında derlenen kopyada bu kısım yok
         #if !WIDGET_EXTENSION
