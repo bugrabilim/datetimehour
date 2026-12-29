@@ -34,18 +34,22 @@ struct SettingsView: View {
         // uzun açıklamalar alt sayfada, en üstte arama
         // Başka sayfada da duranlar ayarlardan kalktı (28 Aralık 2026, patronun kararı, soru 20): konum (Vakitler ve Hava'nın
         // sağ üstü), 24/12 (Saat görünümü), Saat grubu (saat ekranı › Daha fazla); arama onları yine bulur (AllPrefs.settings)
-        let general = ["features.barTitle", "bar.add", "settings.notifications", "lang.title", "settings.units",
+        let general = ["features.barTitle", "bar.add", "settings.notifications", "widgets.gallery", "lang.title", "settings.units",
                        "settings.pressureUnit", "sync.title", "siri.title"]
         let look = ["settings.color", "settings.appearance", "fontScale.title"]
         let support = ["support.title", "support.rate", "support.share", "settings.about"]
         Form {
             // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı; satırda e-posta ya da "Giriş yapılmadı"
             // Hesap satırı kalktı: hesap alt çubuğun Profil sekmesinde (28 Aralık 2026)
-            if inGroup("general"), shows("settings.notifications") {
+            if inGroup("general"), shows("settings.notifications", "widgets.gallery") {
                 Section(L("settings.color.general")) {
                     // Alt çubuk sayfası kalktı (28 Aralık 2026, patronun isteği): çubuk basılı tutup sürükleyerek ve "Ekle"den düzenlenir
                     if shows("settings.notifications") {
                         NavigationLink { NotificationsView() } label: { BoxLabel(L("settings.notifications"), duo: "bell", tint: Theme.sage) }
+                    }
+                    // Widget'lar saat ekranından buraya (29 Aralık 2026, patronun isteği)
+                    if shows("widgets.gallery") {
+                        NavigationLink { WidgetGalleryView() } label: { BoxLabel(L("widgets.gallery"), duo: "widgets", tint: Theme.sky) }
                     }
                 }
             }

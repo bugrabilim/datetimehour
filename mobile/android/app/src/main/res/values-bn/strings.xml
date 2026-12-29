@@ -3736,6 +3736,7 @@
     <string name="fs_duo_calendar">ক্যালেন্ডার</string>
     <string name="fs_duo_prayer">নামাজের সময়</string>
     <string name="fs_duo_weather">আবহাওয়া</string>
+    <string name="fs_duo_photo">ছবি</string>
     <string name="fs_duoNote">ফোন পাশে ঘোরালে আপনার বাছা অংশটি পূর্ণ পর্দার ঘড়ির ডানে থাকে।</string>
     <string name="noise_stream">ঝরনা</string>
     <string name="noise_wind">বাতাস</string>

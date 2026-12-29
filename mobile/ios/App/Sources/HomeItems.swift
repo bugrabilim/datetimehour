@@ -99,7 +99,6 @@ struct HomeLayout {
 /// Ayarlar › Saat ekranı: alanları aç/kapat, sürükleyerek sırala
 struct HomeItemsView: View {
     @AppStorage("homeItems") private var raw = HomeItem.defaultRaw
-    @AppStorage(FullscreenPhoto.onKey) private var slidesOn = false
     @AppStorage(FullscreenBackground.key) private var bgRaw = ""
 
     var body: some View {
@@ -126,13 +125,6 @@ struct HomeItemsView: View {
                     raw = l.raw
                 }
             }
-            // Fotoğraf slaytı (29 Aralık 2026, patronun isteği): anahtar açılınca fotoğraf seçimi görünür; fotoğraflar saatin
-            // altındaki boş alanda döner
-            Section {
-                Toggle(isOn: $slidesOn) { BoxLabel(L("look.slideshow"), duo: "camera", tint: Theme.accent) }
-                    .tint(Theme.accent)
-            }
-            if slidesOn { PhotoSlidesSections() }
             // Arka planda hava durumu ve yatayda saatin yanı (29 Aralık 2026, patronun isteği: görünümden Düzenle'ye, açıklamasız)
             Section {
                 Toggle(isOn: Binding(get: { FullscreenBackground.of(bgRaw) == .weather },
@@ -141,7 +133,6 @@ struct HomeItemsView: View {
                 }
                 .tint(Theme.accent)
             }
-            Section { FsDuoPicker() }
             Section {
                 Button(L("world.reset")) { raw = HomeItem.defaultRaw }
                     .tint(Theme.accent)

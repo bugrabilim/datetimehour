@@ -3736,6 +3736,7 @@
     <string name="fs_duo_calendar">Calendario</string>
     <string name="fs_duo_prayer">Horarios de oración</string>
     <string name="fs_duo_weather">El tiempo</string>
+    <string name="fs_duo_photo">Fotos</string>
     <string name="fs_duoNote">Al girar el teléfono de lado, la zona que elija queda a la derecha del reloj a pantalla completa.</string>
     <string name="noise_stream">Arroyo</string>
     <string name="noise_wind">Viento</string>

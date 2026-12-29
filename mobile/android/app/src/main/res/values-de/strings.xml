@@ -3736,6 +3736,7 @@
     <string name="fs_duo_calendar">Kalender</string>
     <string name="fs_duo_prayer">Gebetszeiten</string>
     <string name="fs_duo_weather">Wetter</string>
+    <string name="fs_duo_photo">Fotos</string>
     <string name="fs_duoNote">Im Querformat steht der gewählte Bereich rechts neben der Vollbilduhr.</string>
     <string name="noise_stream">Bach</string>
     <string name="noise_wind">Wind</string>

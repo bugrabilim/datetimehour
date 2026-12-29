@@ -202,11 +202,10 @@ fun WorldScreen() {
  *  uzunluğu, Ay evresi, sıradaki saat değişimi; kişisel ad ve emoji ("Annem 👵") */
 @Composable
 private fun WorldDetailDialog(c: WorldEntry, now: Instant, onClose: () -> Unit) {
-    var label by remember { mutableStateOf(c.label ?: "") }
     val t = now.atZone(c.zone)
     AlertDialog(
-        onDismissRequest = { WorldLabels.set(c.key, label); onClose() },
-        confirmButton = { TextButton(onClick = { WorldLabels.set(c.key, label); onClose() }) { Text(L("world.done")) } },
+        onDismissRequest = onClose,
+        confirmButton = { TextButton(onClick = onClose) { Text(L("world.done")) } },
         title = { Text((if (c.flag.isNotEmpty()) c.flag + " " else "") + c.name) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -235,8 +234,6 @@ private fun WorldDetailDialog(c: WorldEntry, now: Instant, onClose: () -> Unit) 
                     Text(L("nature.phases.${MOON_PHASE_KEYS[moon.phaseIndex]}"), color = Theme.c.text)
                 }
                 c.dstNote(now, 60)?.let { Text("⟳ $it", color = Theme.c.accent, fontSize = 13.sp) }
-                androidx.compose.material3.OutlinedTextField(label, { label = it.take(30) }, Modifier.fillMaxWidth(), singleLine = true,
-                    label = { Text(L("world.label")) }, placeholder = { Text(L("world.labelHint")) })
             }
         },
     )

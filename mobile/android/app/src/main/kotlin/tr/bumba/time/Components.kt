@@ -242,13 +242,13 @@ fun MoreTilesContent(tiles: List<Triple<String, String, () -> Unit>>, extra: (@C
         for (row in tiles.chunked(3)) {
             Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 for ((icon, title, action) in row) {
-                    Column(Modifier.weight(1f).height(76.dp).clip(RoundedCornerShape(16.dp)).background(Theme.c.surface2)
+                    Column(Modifier.weight(1f).height(88.dp).clip(RoundedCornerShape(16.dp)).background(Theme.c.surface2)
                         .clickable { close(); action() }.padding(10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                         // Kutunun içinde ayrıca daire yok (patron: "buton içinde buton olmasın")
                         DuoIcon(icon, 26.dp, Theme.c.accent)
                         Spacer(Modifier.height(6.dp))
-                        Text(title, color = Theme.c.text, fontSize = 13.sp, maxLines = 1,
+                        Text(title, color = Theme.c.text, fontSize = 13.sp, maxLines = 2, lineHeight = 15.sp,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center, overflow = TextOverflow.Ellipsis)
                     }
                 }

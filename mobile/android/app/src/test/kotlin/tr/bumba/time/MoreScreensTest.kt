@@ -260,10 +260,15 @@ class MoreScreensTest {
         page("tr-yuzen-saat", "Yüzen saat") { androidx.compose.foundation.layout.Column(Modifier.padding(16.dp)) { FloatingClockCard() } }
         // Saat ekranının Daha fazla penceresi: kareler ve kilit ekranındaki saat anahtarı
         shot("tr-saat-daha-fazla") { MoreTilesContent(clockMoreTiles {}, extra = { LiveClockSwitch() }) }
-        // Düzenle: fotoğraf slaytı anahtarı açılınca fotoğraf seçimi
-        FsLook.saveSlidesOn(true)
-        page("tr-duzenle-fotograf", "Saat ekranını düzenle", qualifiers = "tr-h1500dp") { HomeItemsEditor() }
-        FsLook.saveSlidesOn(false)
+        page("tr-duzenle", "Saat ekranını düzenle", qualifiers = "tr-h1300dp") { HomeItemsEditor() }
+        // Yatayda saatin yanında: Fotoğraflar seçilince fotoğraf seçimi
+        FsDuo.save("photo")
+        page("tr-yatayda-yaninda", "Yatayda saatin yanında") {
+            androidx.compose.foundation.layout.Column(Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(14.dp)) {
+                FsDuoCard(); PhotoSlidesContent()
+            }
+        }
+        FsDuo.save("off")
     }
     @Test fun moon() {
         Prefs.saveProvince("istanbul")
@@ -583,7 +588,7 @@ class MoreScreensTest {
         Account.init(RuntimeEnvironment.getApplication())
         kotlinx.coroutines.runBlocking { Account.signOut() }
         page("tr-hesap", "Hesap") { AccountScreen {} }
-        shot("tr-profil-girissiz") { AllScreen {} }
+        shot("tr-profil-girissiz") { ProfileTab {} }
         page("tr-ayarlar-sayfasi", "Ayarlar") { SettingsScreen({}) }
         page("ar-hesap", "الحساب", qualifiers = "ar") { AccountScreen {} }
         // Giriş ve oturum yenileme aynı kullanıcıyı döner (ekran açılınca refresh çağrılır)

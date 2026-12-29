@@ -175,7 +175,6 @@ enum WorldLabels {
 struct WorldDetailView: View {
     @Environment(\.dismiss) private var dismiss
     let entry: WorldEntry
-    @State private var label = ""
 
     var body: some View {
         NavigationStack {
@@ -207,9 +206,6 @@ struct WorldDetailView: View {
                             Label(note, systemImage: "clock.arrow.2.circlepath").foregroundStyle(Theme.accent)
                         }
                     }
-                    Section(L("world.label")) {
-                        TextField(L("world.labelHint"), text: $label)
-                    }
                 }
                 .themedBackground()
             }
@@ -217,11 +213,9 @@ struct WorldDetailView: View {
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(L("world.done")) { WorldLabels.set(entry.key, label); dismiss() }
+                    Button(L("world.done")) { dismiss() }
                 }
             }
-            .onAppear { label = entry.label ?? "" }
-            .onDisappear { WorldLabels.set(entry.key, label) }
         }
     }
 

@@ -3736,6 +3736,7 @@
     <string name="fs_duo_calendar">カレンダー</string>
     <string name="fs_duo_prayer">礼拝時刻</string>
     <string name="fs_duo_weather">天気</string>
+    <string name="fs_duo_photo">写真</string>
     <string name="fs_duoNote">横向きにすると、選んだ項目が全画面時計の右側に表示されます。</string>
     <string name="noise_stream">小川</string>
     <string name="noise_wind">風</string>

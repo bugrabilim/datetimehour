@@ -49,7 +49,7 @@ enum FullscreenPhoto {
     /// Fotoğraf slaytı açık mı (29 Aralık 2026, patronun isteği: Düzenle'de anahtar; açılınca fotoğraf seçimi görünür)
     static let onKey = "fs.slides.on"
     /// Saatin altında fotoğraf gösterilir mi (anahtar açık ve en az bir fotoğraf var)
-    static var showing: Bool { UserDefaults.standard.bool(forKey: onKey) && hasAny }
+    static var showing: Bool { hasAny }
 
     /// Seçilen fotoğrafları slayda ekler; eklenen sayıyı döner
     static func addSlides(_ items: [Data]) -> Int {

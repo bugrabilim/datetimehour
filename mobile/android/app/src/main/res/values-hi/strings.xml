@@ -3736,6 +3736,7 @@
     <string name="fs_duo_calendar">कैलेंडर</string>
     <string name="fs_duo_prayer">नमाज़ के समय</string>
     <string name="fs_duo_weather">मौसम</string>
+    <string name="fs_duo_photo">फ़ोटो</string>
     <string name="fs_duoNote">फ़ोन आड़ा करने पर आपका चुना हिस्सा फ़ुल स्क्रीन घड़ी के दाईं ओर आता है।</string>
     <string name="noise_stream">जलधारा</string>
     <string name="noise_wind">हवा</string>

@@ -97,7 +97,7 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
     }
     // Başka sayfada da duranlar ayarlardan kalktı (28 Aralık 2026, patronun kararı, soru 20): konum (Vakitler ve Hava'nın
     // sağ üstü), 24/12 (Saat görünümü), Saat grubu (saat ekranı › Daha fazla); arama onları yine bulur (AllPrefs.settings)
-    val general = arrayOf("settings.notifications", "lang.title", "settings.units",
+    val general = arrayOf("settings.notifications", "widgets.gallery", "lang.title", "settings.units",
         "settings.pressureUnit", "sync.androidTitle", "android.shortcuts.title")
     val look = arrayOf("settings.color", "settings.appearance", "fontScale.title")
     val clock = arrayOf("look.title", "home.customize", "home.editScreen", "dial.title", "night.title")
@@ -119,6 +119,10 @@ fun SettingsScreen(onRoute: (String) -> Unit, group: String? = null) {
             // Alt çubuk sayfası kalktı (28 Aralık 2026, patronun isteği): çubuk basılı tutup sürükleyerek ve "Ekle"den düzenlenir
             if (shows("settings.notifications")) AppCard(padding = 4) {
                 SettingsRow("bell", Theme.c.sage, L("settings.notifications")) { onRoute("notifications") }
+            }
+            // Widget'lar saat ekranından buraya (29 Aralık 2026, patronun isteği)
+            if (shows("widgets.gallery")) AppCard(padding = 4) {
+                SettingsRow("widgets", Theme.c.sky, L("widgets.gallery")) { onRoute("widgets") }
             }
             // Görünüm, dil, birimler, basınç birimi tek kutuda, açılır seçimle (28 Aralık 2026, patronun isteği)
             if (shows("settings.appearance", "lang.title", "settings.units", "settings.pressureUnit")) AppCard(padding = 4) {

@@ -89,7 +89,14 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         "float" -> Page(L("float.title"), { onRoute(Nav.settingsBack) }) {
             Column(Modifier.fillMaxSize().padding(16.dp)) { FloatingClockCard() }
         }
-        "widgets" -> Page(L("widgets.gallery"), { onRoute("appearance") }) { WidgetGalleryScreen() }
+        "widgets" -> Page(L("widgets.gallery"), { onRoute(Nav.settingsBack) }) { WidgetGalleryScreen() }
+        "duo" -> Page(L("fs.duo"), { onRoute(Nav.settingsBack) }) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                FsDuoCard()
+                // Fotoğraf seçilince fotoğraflar burada seçilir (yalnız yatayda görünür)
+                if (FsDuo.current == "photo") PhotoSlidesContent()
+            }
+        }
         "homeItems" -> Page(L("home.customize"), { onRoute(Nav.settingsBack) }) { HomeItemsEditor() }
         // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı, e-posta + şifre
         "account" -> Page(L("account.title"), { onRoute(null) }) { AccountScreen { onRoute(it) } }

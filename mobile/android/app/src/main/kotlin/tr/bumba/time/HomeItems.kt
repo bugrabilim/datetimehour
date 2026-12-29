@@ -215,18 +215,6 @@ fun HomeItemsEditor() {
                 }
             }
         }
-        // Fotoğraf slaytı (29 Aralık 2026, patronun isteği): anahtar açılınca fotoğraf seçimi görünür; fotoğraflar saatin
-        // altındaki boş alanda döner
-        AppCard(padding = 4) {
-            Row(Modifier.fillMaxWidth().height(rowH).clickable { FsLook.saveSlidesOn(!FsLook.slidesOn) }.padding(horizontal = 12.dp),
-                verticalAlignment = Alignment.CenterVertically) {
-                DuoChip("camera", Theme.c.accent)
-                Spacer(Modifier.width(14.dp))
-                Text(L("look.slideshow"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                SoftSwitch(FsLook.slidesOn, { FsLook.saveSlidesOn(it) }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-            }
-        }
-        if (FsLook.slidesOn) PhotoSlidesContent()
         // Arka planda hava durumu ve yatayda saatin yanı (29 Aralık 2026, patronun isteği: görünümden Düzenle'ye, açıklamasız)
         AppCard(padding = 4) {
             var wx by remember { mutableStateOf(FullscreenBackground.current == FullscreenBackground.WEATHER) }
@@ -239,7 +227,6 @@ fun HomeItemsEditor() {
                 SoftSwitch(wx, { set(it) }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
             }
         }
-        FsDuoCard()
         TextButton(onClick = { HomeItems.raw = HomeItem.DEFAULT_RAW }) { Text(L("world.reset"), color = Theme.c.accent) }
     }
 }

@@ -3736,6 +3736,7 @@
     <string name="fs_duo_calendar">ปฏิทิน</string>
     <string name="fs_duo_prayer">เวลาละหมาด</string>
     <string name="fs_duo_weather">สภาพอากาศ</string>
+    <string name="fs_duo_photo">รูปภาพ</string>
     <string name="fs_duoNote">เมื่อวางโทรศัพท์แนวนอน ส่วนที่เลือกจะอยู่ทางขวาของนาฬิกาเต็มจอ</string>
     <string name="noise_stream">ลำธาร</string>
     <string name="noise_wind">ลม</string>

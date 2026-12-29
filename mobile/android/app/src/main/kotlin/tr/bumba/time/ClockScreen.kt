@@ -121,7 +121,7 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
         val globeHeight = rememberGlobeHeight()
         // Saat ekranında yalnız saat varsa (30 Ekim kararı) saat ve denetim satırı dikeyde ortalanır, saat genişliğe büyür
         // (2. analiz #94)
-        val photo = if (FsLook.showing) FsLook.image(LocalContext.current, now.toEpochMilli()) else null
+        val photo: androidx.compose.ui.graphics.ImageBitmap? = null
         val onlyClock = items.isEmpty() && photo == null
         val stage = if (onlyClock) min((viewport - 150.dp).value, (minOf(maxWidth, 640.dp) * 0.95f).value).dp.coerceAtLeast(280.dp)
             else if (style == ClockModel.CLASSIC) stageHeight(viewport)
@@ -285,7 +285,7 @@ fun FullscreenClock(controls: Boolean = true, onExit: () -> Unit) {
     val bg = if (night || sunrise > 0) FullscreenBackground.PLAIN else FullscreenBackground.current
     // Fotoğraflar arka plan değil (29 Aralık 2026, patronun isteği): saatin altındaki boş alanda sırayla döner
     val photo: androidx.compose.ui.graphics.ImageBitmap? = null
-    val frame = if (FsLook.showing && !asleep) FsLook.image(LocalContext.current, now.toEpochMilli()) else null
+    val frame: androidx.compose.ui.graphics.ImageBitmap? = null
     // Yön kilidi (rakip analizi #22): açıksa tam ekran o anki yöne kilitlenir; çıkınca bırakılır
     val activity = LocalContext.current as? Activity
     DisposableEffect(FsLook.lock) {
@@ -444,9 +444,10 @@ fun HideSystemBars() {
 /** Yatay tam ekranda saatin yanındaki alan (2. analiz #169): kayıt `fs.duo` (off, calendar, prayer, weather) */
 object FsDuo {
     const val KEY = "fs.duo"
-    val ALL = listOf("off", "calendar", "prayer", "weather")
-    val current: String get() = Prefs.store.getString(KEY, "off")?.takeIf { it in ALL } ?: "off"
-    fun save(v: String) = Prefs.store.edit().putString(KEY, v).apply()
+    val ALL = listOf("off", "calendar", "prayer", "weather", "photo")
+    private var state by androidx.compose.runtime.mutableStateOf<String?>(null)
+    val current: String get() = state ?: (Prefs.store.getString(KEY, "off")?.takeIf { it in ALL } ?: "off").also { state = it }
+    fun save(v: String) { state = v; Prefs.store.edit().putString(KEY, v).apply() }
 }
 
 @Composable
@@ -458,6 +459,11 @@ fun FsDuoPanel(kind: String, now: java.time.Instant, place: AppPlace, height: an
             HomeItemView(HomeItem.PRAYERS, now, place, 0.dp) { onOpen(it) }
         }
         "weather" -> Column(Modifier.widthIn(max = 420.dp)) { HomeItemView(HomeItem.WEATHER, now, place, 0.dp) { onOpen(it) } }
+        // Fotoğraf slaytı yalnız yatayda, saatin yanında (29 Aralık 2026, patronun isteği)
+        "photo" -> FsLook.image(LocalContext.current, now.toEpochMilli())?.let {
+            androidx.compose.foundation.Image(it, null, Modifier.fillMaxSize().clip(RoundedCornerShape(16.dp)),
+                contentScale = androidx.compose.ui.layout.ContentScale.Fit)
+        }
     }
 }
 
@@ -470,9 +476,10 @@ fun clockMoreTiles(onSettings: (String) -> Unit): List<Triple<String, String, ()
     Triple("bed", L("sleep.title"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "sleep" }),
     Triple("knight", L("chess.h1"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "chess" }),
     // Adı "Görünüm" (29 Aralık 2026, patronun isteği); yüzen saat görünümden buraya
+    Triple("overlay", L("float.title"), { onSettings("float") }),
     Triple("palette", L("settings.appearance"), { onSettings("appearance") }),
-    Triple("clock", L("float.title"), { onSettings("float") }),
     // Kadranlar Saat görünümü sayfasında (29 Aralık 2026, patronun isteği)
     Triple("homeitems", L("home.edit"), { onSettings("homeItems") }),
-    Triple("widgets", L("widgets.gallery"), { onSettings("widgets") }),
+    // Widget'lar Ayarlar'da; yerine yatayda saatin yanı (29 Aralık 2026, patronun isteği)
+    Triple("fullscreen", L("fs.duo"), { onSettings("duo") }),
 )

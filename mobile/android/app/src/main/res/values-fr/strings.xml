@@ -3736,6 +3736,7 @@
     <string name="fs_duo_calendar">Calendrier</string>
     <string name="fs_duo_prayer">Heures de prière</string>
     <string name="fs_duo_weather">Météo</string>
+    <string name="fs_duo_photo">Photos</string>
     <string name="fs_duoNote">En mode paysage, la zone choisie s\'affiche à droite de l\'horloge plein écran.</string>
     <string name="noise_stream">Ruisseau</string>
     <string name="noise_wind">Vent</string>

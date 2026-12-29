@@ -153,7 +153,7 @@ object FsLook {
 
     val hasAny: Boolean get() = Prefs.fsPhoto > 0 || slides > 0
     /** Saatin altında fotoğraf gösterilir mi (anahtar açık ve en az bir fotoğraf var) */
-    val showing: Boolean get() = slidesOn && hasAny
+    val showing: Boolean get() = hasAny
     val count: Int get() = (if (Prefs.fsPhoto > 0) 1 else 0) + slides
 
     private fun list(): List<Pair<String, Long>> = buildList {
@@ -308,13 +308,12 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
 @Composable
 fun FsDuoCard() {
         AppCard {
-            SectionTitle(L("fs.duo"))
-            var duo by remember { mutableStateOf(FsDuo.current) }
+            val duo = FsDuo.current
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (id in FsDuo.ALL) {
                     val on = id == duo
                     Text(L("fs.duo.$id"),
-                        Modifier.background(if (on) Theme.c.accent else Theme.c.surface2, RoundedCornerShape(50)).clickable { duo = id; FsDuo.save(id) }
+                        Modifier.background(if (on) Theme.c.accent else Theme.c.surface2, RoundedCornerShape(50)).clickable { FsDuo.save(id) }
                             .padding(horizontal = 14.dp, vertical = 8.dp),
                         color = if (on) androidx.compose.ui.graphics.Color.White else Theme.c.text, fontSize = 14.sp)
                 }

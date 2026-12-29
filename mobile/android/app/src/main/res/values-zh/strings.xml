@@ -3736,6 +3736,7 @@
     <string name="fs_duo_calendar">日历</string>
     <string name="fs_duo_prayer">礼拜时间</string>
     <string name="fs_duo_weather">天气</string>
+    <string name="fs_duo_photo">照片</string>
     <string name="fs_duoNote">手机横放时，所选内容显示在全屏时钟右侧。</string>
     <string name="noise_stream">溪流</string>
     <string name="noise_wind">风声</string>

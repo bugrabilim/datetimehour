@@ -3736,6 +3736,7 @@
     <string name="fs_duo_calendar">Calendar</string>
     <string name="fs_duo_prayer">Prayer times</string>
     <string name="fs_duo_weather">Weather</string>
+    <string name="fs_duo_photo">Photos</string>
     <string name="fs_duoNote">When the phone is turned sideways, the area you choose sits to the right of the full-screen clock.</string>
     <string name="noise_stream">Stream</string>
     <string name="noise_wind">Wind</string>

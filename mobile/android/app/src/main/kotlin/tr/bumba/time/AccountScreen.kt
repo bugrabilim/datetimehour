@@ -251,7 +251,7 @@ fun AccountSettingsRow(onClick: () -> Unit) {
 }
 
 @Composable
-private fun SignedOut(initialNotice: String?, onRoute: (String) -> Unit) {
+private fun SignedOut(initialNotice: String?, onRoute: (String) -> Unit, profile: Boolean = false) {
     val scope = rememberCoroutineScope()
     var mode by rememberSaveable { mutableStateOf(accountStartMode.also { accountStartMode = "in" }) } // in, up, forgot, link (Bumba üyeliğiyle giriş), done (kayıt bitti)
     var email by rememberSaveable { mutableStateOf("") }
@@ -276,8 +276,9 @@ private fun SignedOut(initialNotice: String?, onRoute: (String) -> Unit) {
         }
     }
 
-    Text(A("intro"), color = Theme.c.muted, fontSize = 14.sp)
-    if (mode == "in" || mode == "up") SoftSegmentedRow(Modifier.fillMaxWidth()) {
+    // Profil sekmesinde form doğrudan (29 Aralık 2026, patronun isteği): sekme seçici yok, "Üye ol" düğmesi
+    if (!profile) Text(A("intro"), color = Theme.c.muted, fontSize = 14.sp)
+    if (!profile && (mode == "in" || mode == "up")) SoftSegmentedRow(Modifier.fillMaxWidth()) {
         SoftSegment(mode == "in", { mode = "in"; err = null; bumba = false }) { Text(A("signIn")) }
         SoftSegment(mode == "up", { mode = "up"; err = null; info = null }) { Text(A("signUp")) }
     }
@@ -312,6 +313,7 @@ private fun SignedOut(initialNotice: String?, onRoute: (String) -> Unit) {
                     }) { password = ""; mode = "done"; canResend = true }
                 }
                 LinkedText(consent ?: A("consent"))
+                if (profile) TextButton({ mode = "in"; err = null; info = null }) { Text(A("signIn"), color = Theme.c.accent) }
             }
             "link" -> {
                 SectionTitle(A("bumbaSignIn"))
@@ -333,6 +335,7 @@ private fun SignedOut(initialNotice: String?, onRoute: (String) -> Unit) {
                     run({ Account.signIn(email, password) }) { password = "" }
                 }
                 TextButton({ mode = "forgot"; err = null; info = null }) { Text(A("forgot"), color = Theme.c.accent) }
+                if (profile) RoundButton(A("signUp"), false, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { mode = "up"; err = null; info = null }
                 // Demo vitrini (Demo.kt): hesapsız, salt okunur örnek halka ve gruplar
                 if (Demo.on) {
                     Text(L("demo.on"), color = Theme.c.text, fontSize = 15.sp)
@@ -801,14 +804,8 @@ fun ProfileTab(preload: String? = null, onRoute: (String?) -> Unit) {
     val scope = rememberCoroutineScope()
     val u = Account.user
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (u == null) AppCard {
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                DuoChip("account", Theme.c.sage, box = 72.dp, glyph = 40.dp)
-                Text(A("intro"), color = Theme.c.muted, fontSize = 14.sp, textAlign = TextAlign.Center)
-            }
-            PageButton(A("signIn"), Modifier.fillMaxWidth()) { accountStartMode = "in"; onRoute("account") }
-            RoundButton(A("signUp"), false, Modifier.fillMaxWidth()) { accountStartMode = "up"; onRoute("account") }
-        } else ProfileInfo(u, preload, onRoute)
+        // Giriş formu doğrudan burada (29 Aralık 2026, patronun isteği: e-posta, şifre, şifremi unuttum, üye ol, demoyu gez)
+        if (u == null) SignedOut(null, { onRoute(it) }, profile = true) else ProfileInfo(u, preload, onRoute)
         AppCard(padding = 4, spacing = 0) {
             if (u != null) SettingsRow("people", Theme.c.sky, L("group.title")) { onRoute("groups") }
             SettingsRow("medal", Theme.c.gold, L("badges.h1")) { onRoute("badges") }

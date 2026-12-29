@@ -3736,6 +3736,7 @@
     <string name="fs_duo_calendar">Takvim</string>
     <string name="fs_duo_prayer">Vakitler</string>
     <string name="fs_duo_weather">Hava durumu</string>
+    <string name="fs_duo_photo">Fotoğraflar</string>
     <string name="fs_duoNote">Telefon yan çevrilince tam ekran saatin sağında seçtiğiniz alan durur.</string>
     <string name="noise_stream">Dere</string>
     <string name="noise_wind">Rüzgâr</string>

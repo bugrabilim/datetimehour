@@ -32,7 +32,7 @@ struct ClockTab: View {
                 let viewport = geo.size.height - Self.actionBar - (weatherBg ? Self.markRow : 0)
                 // Saat ekranında yalnız saat varsa (30 Ekim kararı) saat ve denetim satırı dikeyde ortalanır, saat genişliğe
                 // büyür (2. analiz #94)
-                let photo = FullscreenPhoto.showing ? FullscreenPhoto.image(at: now) : nil
+                let photo: UIImage? = nil
                 let onlyClock = items.isEmpty && photo == nil
                 // Dijital ve çevirmeli saat yatay olduğu için altında eklenti varken daha az yer kaplar (28 Aralık 2026)
                 let stage = onlyClock ? max(280, min(viewport - 150, min(geo.size.width, 640) * 0.95))
@@ -228,7 +228,7 @@ struct FullscreenClock: View {
                 // Uyku zamanlayıcısı doldu: ekran kararır, telefon kendini kilitleyebilir, uyku sesleri durur
                 let asleep = sleepUntil > 0 && now.timeIntervalSince1970 >= sleepUntil
                 let showBanner = banner && !personalText.isEmpty
-                let frame = FullscreenPhoto.showing ? FullscreenPhoto.image(at: now) : nil
+                let frame: UIImage? = nil
                 let stage = Self.stageHeight(geo.size, hasItems: !items.isEmpty || frame != nil)
                 ScrollView {
                     VStack(spacing: 16) {
@@ -409,7 +409,7 @@ struct FullscreenClock: View {
 /// Android'deki FsDuo ile aynı
 enum FsDuo {
     static let key = "fs.duo"
-    static let all = ["off", "calendar", "prayer", "weather"]
+    static let all = ["off", "calendar", "prayer", "weather", "photo"]
 }
 
 struct FsDuoPanel: View {
@@ -432,6 +432,11 @@ struct FsDuoPanel: View {
         case "weather":
             HomeItemView(item: .weather, now: now, place: place, globeHeight: 0) { onOpen() }
                 .frame(maxWidth: 420)
+        // Fotoğraf slaytı yalnız yatayda, saatin yanında (29 Aralık 2026, patronun isteği)
+        case "photo":
+            if let img = FullscreenPhoto.image(at: now) {
+                Image(uiImage: img).resizable().scaledToFit().clipShape(RoundedRectangle(cornerRadius: 16))
+            }
         default:
             EmptyView()
         }
@@ -446,6 +451,29 @@ struct FsDuoPicker: View {
         Picker(L("fs.duo"), selection: $duo) {
             ForEach(FsDuo.all, id: \.self) { Text(L("fs.duo.\($0)")).tag($0) }
         }
+    }
+}
+
+/// Saat ekranı › Daha fazla › Yatayda saatin yanında (29 Aralık 2026, patronun isteği): Fotoğraflar seçilince fotoğraf
+/// seçimi aynı sayfada; fotoğraflar yalnız yatayda, saatin yanında görünür
+struct FsDuoView: View {
+    @AppStorage(FsDuo.key) private var duo = "off"
+
+    var body: some View {
+        Form {
+            Section {
+                Picker(L("fs.duo"), selection: $duo) {
+                    ForEach(FsDuo.all, id: \.self) { Text(L("fs.duo.\($0)")).tag($0) }
+                }
+                .pickerStyle(.inline)
+                .labelsHidden()
+            }
+            if duo == "photo" { PhotoSlidesSections() }
+        }
+        .themedBackground()
+        .tint(Theme.accent)
+        .navigationTitle(L("fs.duo"))
+        .navigationBarTitleDisplayMode(.large)
     }
 }
 
@@ -471,12 +499,12 @@ enum ClockMore {
                 r.toolsPath = [Features.toolRoute(id)]
                 r.tab = .tools
             }
-        } + [MoreTile(icon: "palette", title: L("settings.appearance")) { Router.shared.sheet = .appearance },
-             // Yüzen saat görünümden buraya (29 Aralık 2026, patronun isteği)
-             MoreTile(icon: "clock", title: L("float.title")) { Router.shared.sheet = .float },
-        ] + [
-         MoreTile(icon: "homeitems", title: L("home.edit")) { Router.shared.sheet = .homeItems },
-         MoreTile(icon: "widgets", title: L("widgets.gallery")) { Router.shared.sheet = .widgets }]
+        } + [// Yüzen saat görünümden buraya, görünümün önünde (29 Aralık 2026, patronun isteği)
+             MoreTile(icon: "overlay", title: L("float.title")) { Router.shared.sheet = .float },
+             MoreTile(icon: "palette", title: L("settings.appearance")) { Router.shared.sheet = .appearance },
+             MoreTile(icon: "homeitems", title: L("home.edit")) { Router.shared.sheet = .homeItems },
+             // Widget'lar Ayarlar'da; yerine yatayda saatin yanı (29 Aralık 2026, patronun isteği)
+             MoreTile(icon: "fullscreen", title: L("fs.duo")) { Router.shared.sheet = .duo }]
     }
 }
 

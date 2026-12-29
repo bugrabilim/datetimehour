@@ -3736,6 +3736,7 @@
     <string name="fs_duo_calendar">달력</string>
     <string name="fs_duo_prayer">기도 시간</string>
     <string name="fs_duo_weather">날씨</string>
+    <string name="fs_duo_photo">사진</string>
     <string name="fs_duoNote">가로로 돌리면 선택한 항목이 전체 화면 시계 오른쪽에 표시됩니다.</string>
     <string name="noise_stream">시냇물</string>
     <string name="noise_wind">바람</string>

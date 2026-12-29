@@ -139,6 +139,8 @@ struct AccountView: View {
 
 private struct AccountSignedOut: View {
     let notice: String?
+    /// Profil sekmesinde form doğrudan (29 Aralık 2026, patronun isteği): sekme seçici yok, "Üye ol" düğmesi
+    var profile = false
     /// in, up, forgot, link (Bumba üyeliğiyle giriş), done (kayıt bitti)
     @State private var mode: String = { let m = accountStartMode; accountStartMode = "in"; return m }()
     @State private var email = ""
@@ -152,8 +154,9 @@ private struct AccountSignedOut: View {
     /// Kayıttaki onay cümlesi merkezden (standart 5.20); gelene kadar ya da gelmezse uygulamadaki kopya
     @State private var consent: String?
 
-    init(notice: String?) {
+    init(notice: String?, profile: Bool = false) {
         self.notice = notice
+        self.profile = profile
         _info = State(initialValue: notice)
     }
 
@@ -168,6 +171,7 @@ private struct AccountSignedOut: View {
     }
 
     var body: some View {
+        if !profile {
         Section {
             if mode == "in" || mode == "up" {
                 Picker("", selection: $mode) {
@@ -179,6 +183,7 @@ private struct AccountSignedOut: View {
             }
         } footer: {
             Text(A("intro"))
+        }
         }
         Section {
             switch mode {
@@ -209,6 +214,7 @@ private struct AccountSignedOut: View {
                     } label: { BusyLabel(A("signUp"), busy: busy) }
                     LinkedText(raw: consent ?? A("consent"))
                         .task(id: mode) { if consent == nil { consent = await Account.shared.consentText() } }
+                    if profile { Button(A("signIn")) { mode = "in"; err = nil; info = nil } }
                 }
             case "link":
                 Text(A("bumbaNote")).font(.subheadline).foregroundStyle(Theme.muted)
@@ -229,6 +235,7 @@ private struct AccountSignedOut: View {
                     BusyLabel(A("signIn"), busy: busy)
                 }
                 Button(A("forgot")) { mode = "forgot"; err = nil; info = nil }
+                if profile { Button(A("signUp")) { mode = "up"; err = nil; info = nil } }
             }
             AccountMessage(key: err)
             AccountMessage(key: info, ok: true)
@@ -861,7 +868,7 @@ private struct AccountShareSheet: UIViewControllerRepresentable {
 struct ProfileView: View {
     @State private var data: [String: Any]?
     @State private var err: String?
-    @State private var user = Account.shared.user
+    private var user: Account.User? { Account.shared.user }
 
     var body: some View {
         List {
@@ -901,21 +908,8 @@ struct ProfileView: View {
                     Text(err.map { L($0) } ?? "…").foregroundStyle(Theme.muted)
                 }
             } else {
-                Section {
-                    VStack(spacing: 8) {
-                        DuoChip(name: "account", color: Theme.sage, box: 72, glyph: 40)
-                        Text(A("intro")).font(.subheadline).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
-                    Button { accountStartMode = "in"; Router.shared.toolsPath.append(.account) } label: {
-                        PageButtonLabel(title: A("signIn"))
-                    }
-                    .buttonStyle(.plain)
-                    Button { accountStartMode = "up"; Router.shared.toolsPath.append(.account) } label: {
-                        Text(A("signUp")).frame(maxWidth: .infinity).foregroundStyle(Theme.accent)
-                    }
-                }
+                // Giriş formu doğrudan burada (29 Aralık 2026, patronun isteği: e-posta, şifre, şifremi unuttum, üye ol, demoyu gez)
+                AccountSignedOut(notice: nil, profile: true)
             }
             Section {
                 if user != nil {
@@ -927,7 +921,7 @@ struct ProfileView: View {
             if user != nil {
                 Section {
                     Button(A("signOut"), role: .destructive) {
-                        Task { await Account.shared.signOut(); user = nil; data = nil }
+                        Task { await Account.shared.signOut(); data = nil }
                     }
                 }
             }
@@ -936,7 +930,6 @@ struct ProfileView: View {
         .tint(Theme.accent)
         .navigationTitle(L("account.profile"))
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { user = Account.shared.user }
         .task(id: user?.email) {
             guard Account.shared.signedIn else { return }
             let r = await Account.shared.load()

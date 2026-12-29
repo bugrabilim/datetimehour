@@ -3736,6 +3736,7 @@
     <string name="fs_duo_calendar">التقويم</string>
     <string name="fs_duo_prayer">أوقات الصلاة</string>
     <string name="fs_duo_weather">الطقس</string>
+    <string name="fs_duo_photo">الصور</string>
     <string name="fs_duoNote">عند تدوير الهاتف أفقيًا يظهر القسم الذي تختاره يمين الساعة بملء الشاشة.</string>
     <string name="noise_stream">جدول ماء</string>
     <string name="noise_wind">الرياح</string>
