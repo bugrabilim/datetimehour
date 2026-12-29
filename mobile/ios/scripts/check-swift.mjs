@@ -136,6 +136,18 @@ for (const [target, dirs] of Object.entries(TARGETS)) {
   const android = lists(readFileSync(join(ROOT, "../android/app/src/main/kotlin/tr/bumba/time/AccountSync.kt"), "utf8"));
   for (const k of ["s", "i", "b"]) if (!ios[k] || ios[k] !== android[k]) problems.push(`AccountSync: '${k}' türündeki anahtarlar iOS ile Android'de farklı`);
 }
+// 6) DebugScreen'in her durumu görünüm switch'inde olmalı (29 Aralık 2026: kaldırılan ekranın kaydı kalınca arşiv düştü)
+{
+  const src = readFileSync(join(ROOT, "App/Sources/SaatTarihApp.swift"), "utf8");
+  const i = src.indexOf("enum DebugScreen"), j = src.indexOf("var id: String", i), k = src.indexOf("switch self", j);
+  if (i >= 0 && j > i && k > j) {
+    const cases = new Set(src.slice(i, j).split(/\bcase\b/).slice(1).join(",").split(/[,\s]+/).filter((w) => /^[a-z]\w*$/.test(w)));
+    const body = src.slice(k, src.indexOf("\n    }\n", k));
+    const handled = new Set([...body.matchAll(/case ((?:\.\w+(?:,\s*)?)+):/g)].flatMap((m) => [...m[1].matchAll(/\.(\w+)/g)].map((x) => x[1])));
+    const missing = [...cases].filter((c) => !handled.has(c));
+    if (missing.length) problems.push(`SaatTarihApp.swift: DebugScreen switch'inde eksik durum: ${missing.join(", ")}`);
+  }
+}
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
