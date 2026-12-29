@@ -103,15 +103,9 @@ struct CalendarTab: View {
             }
             .themedBackground()
             .listStyle(.plain)
-            // Başlık yok: büyük başlık düzeni + ile takvim arasında boş alan bırakıyordu (28 Aralık 2026, patronun isteği)
-            .navigationBarTitleDisplayMode(.inline)
+            // Gezinme çubuğu yok: + başlık satırında, takvim sayfanın en üstünde (28–29 Aralık 2026, patronun isteği)
+            .toolbar(.hidden, for: .navigationBar)
             .onAppear { if !CalPrefs.modes.contains(mode) { mode = "month" } }
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { adding = AddRequest(day: selected) } label: { Image(systemName: "plus") }
-                        .accessibilityLabel(L("calendar.add"))
-                }
-            }
             .navigationDestination(isPresented: $leafOpen) { CalendarLeafView() }
             .sheet(isPresented: $howOpen) {
                 NavigationStack {
@@ -193,6 +187,10 @@ struct CalendarTab: View {
                 .padding(.trailing, 14)
             Button { step(1) } label: { Image(systemName: "chevron.forward") }
                 .accessibilityLabel(L("prayer.nextMonth"))
+                .padding(.trailing, 14)
+            // Etkinlik ekle başlık satırında (Android'deki gibi); üstteki gezinme çubuğu yok (29 Aralık 2026, patronun isteği)
+            Button { adding = AddRequest(day: selected) } label: { Image(systemName: "plus") }
+                .accessibilityLabel(L("calendar.add"))
         }
         .font(.title3.weight(.semibold))
         .foregroundStyle(Theme.accent)
