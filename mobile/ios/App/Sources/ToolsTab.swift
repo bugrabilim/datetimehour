@@ -353,31 +353,29 @@ struct AlarmsView: View {
             // Uyku planının kalkış alarmı ayrı başlıkta (2. analiz #52)
             if items.contains(where: \.sleepPlan) {
                 Section(L("alarm.sleepSection")) {
-                    ForEach($items) { $item in
-                        if item.sleepPlan { alarmRow($item) }
-                    }
-                    .onDelete { items.remove(atOffsets: $0) }
+                    let plan = items.filter(\.sleepPlan)
+                    ForEach(plan) { item in alarmRow(binding(item.id)) }
+                        .onDelete { offsets in delete(offsets.map { plan[$0].id }) }
                 }
             }
             Section {
                 if hsc == .regular {
-                    let idx = items.indices.filter { !items[$0].sleepPlan }
+                    let idx = items.filter { !$0.sleepPlan }.map(\.id)
                     ForEach(Array(stride(from: 0, to: idx.count, by: 2)), id: \.self) { k in
                         HStack(alignment: .top, spacing: 16) {
-                            alarmRow($items[idx[k]]).frame(maxWidth: .infinity)
+                            alarmRow(binding(idx[k])).frame(maxWidth: .infinity)
                             Divider()
                             if k + 1 < idx.count {
-                                alarmRow($items[idx[k + 1]]).frame(maxWidth: .infinity)
+                                alarmRow(binding(idx[k + 1])).frame(maxWidth: .infinity)
                             } else {
                                 Color.clear.frame(maxWidth: .infinity)
                             }
                         }
                     }
                 } else {
-                    ForEach($items) { $item in
-                        if !item.sleepPlan { alarmRow($item) }
-                    }
-                    .onDelete { items.remove(atOffsets: $0) }
+                    let list = items.filter { !$0.sleepPlan }
+                    ForEach(list) { item in alarmRow(binding(item.id)) }
+                        .onDelete { offsets in delete(offsets.map { list[$0].id }) }
                 }
             }
             // Hızlı alarm (rakip analizi #17): şu andan X dakika sonrasına bir kezlik alarm
@@ -444,6 +442,19 @@ struct AlarmsView: View {
         .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
         .modifier(AlarmSheets(items: $items, editing: $editing, pickingEvent: $pickingEvent, quickMsg: $quickMsg, calLead: calLead, denied: $denied))
+    }
+
+    /// Satırlar dizideki yere değil kimliğe bağlı (29 Aralık 2026, patronun bildirimi: alarm silinince uygulama çöküyordu;
+    /// `ForEach($items)` silinen satırın bağını eski sırayla okuyordu)
+    private func binding(_ id: UUID) -> Binding<AlarmItem> {
+        Binding(
+            get: { items.first { $0.id == id } ?? AlarmItem(hour: 0, minute: 0) },
+            set: { new in if let i = items.firstIndex(where: { $0.id == id }) { items[i] = new } }
+        )
+    }
+
+    private func delete(_ ids: [UUID]) {
+        withAnimation { items.removeAll { ids.contains($0.id) } }
     }
 
     @ViewBuilder private func alarmRow(_ binding: Binding<AlarmItem>) -> some View {
