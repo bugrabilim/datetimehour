@@ -17,7 +17,6 @@ import kotlinx.coroutines.withTimeoutOrNull
 import tr.bumba.time.core.Nature
 import tr.bumba.time.core.PrayerTimes
 import tr.bumba.time.core.Qibla
-import java.text.NumberFormat
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -31,6 +30,9 @@ import kotlin.math.abs
  * kurulur, her bildirim geldiğinde plan yeniden kurulur (vakit bildirimlerindeki gibi).
  */
 enum class NotifyFeature(val id: String, val tab: Tab) {
+    /** Sabah ve akşam özetleri (29 Aralık 2026): günde iki genel bildirim; eski sabah hava özeti ve 09.00 takvim bildirimi bunlara katıldı */
+    MORNING("morning", Tab.CLOCK),
+    EVENING("evening", Tab.CLOCK),
     CALENDAR("calendar", Tab.CALENDAR),
     SEASONS("seasons", Tab.SEASONS),
     MOON("moon", Tab.SEASONS),
@@ -79,10 +81,14 @@ object FeaturePrefs {
         get() = sp.getInt("notify.kamet.min", 10)
         set(v) = sp.edit().putInt("notify.kamet.min", v).apply()
 
-    /** Hava özetinin saati (gece yarısından dakika; varsayılan 07.30) */
-    var weatherMinutes: Int
-        get() = sp.getInt("notify.weatherTime", 450)
-        set(v) = sp.edit().putInt("notify.weatherTime", v).apply()
+    /** Sabah özetinin saati (gece yarısından dakika; varsayılan eski hava özetinin saati, o da yoksa 07.30) */
+    var morningMinutes: Int
+        get() = sp.getInt("notify.morning.time", sp.getInt("notify.weatherTime", 450))
+        set(v) = sp.edit().putInt("notify.morning.time", v).apply()
+    /** Akşam özetinin saati (varsayılan 20.00) */
+    var eveningMinutes: Int
+        get() = sp.getInt("notify.evening.time", 1200)
+        set(v) = sp.edit().putInt("notify.evening.time", v).apply()
 
     /** Saat başı bildiriminin ilk ve son saati (varsayılan 09–21) */
     var hourlyFrom: Int
@@ -173,13 +179,19 @@ object FeatureNotifier {
     suspend fun plan(context: Context, now: Instant, days: Int = 14): List<Planned> {
         val place = AppPlace.current()
         val out = ArrayList<Planned>()
-        if (FeaturePrefs.isOn(NotifyFeature.CALENDAR)) out += calendar(now, days)
+        // Günde iki genel bildirim: sabah ve akşam özetleri (hava bir kez sorulur)
+        val morningOn = FeaturePrefs.isOn(NotifyFeature.MORNING)
+        val eveningOn = FeaturePrefs.isOn(NotifyFeature.EVENING)
+        if (morningOn || eveningOn) {
+            val w = withTimeoutOrNull(8000) { WeatherCache.weather(place.lat, place.lon) }
+            if (morningOn) out += Digest.morning(context, place, now, days, w)
+            if (eveningOn) out += Digest.evening(context, place, now, days, w)
+        }
         if (FeaturePrefs.isOn(NotifyFeature.SEASONS)) out += seasons(place, now)
         if (FeaturePrefs.isOn(NotifyFeature.MOON)) out += moon(context, place, now)
         if (FeaturePrefs.isOn(NotifyFeature.SUN)) out += sun(place, now, days)
         if (FeaturePrefs.isOn(NotifyFeature.DST)) out += dst(now) + worldDst(now)
         if (FeaturePrefs.isOn(NotifyFeature.HOURLY)) out += hourly(now, place)
-        if (FeaturePrefs.isOn(NotifyFeature.WEATHER)) out += weather(context, place, now)
         out += CountdownItem.reminders(now) // kişisel geri sayımların hatırlatmaları (her biri kendi ayarıyla)
         if (FeaturePrefs.isOn(NotifyFeature.BEDTIME)) out += SleepPlan.reminders(now, days) // uyku planı kuruluysa
         if (FeaturePrefs.isOn(NotifyFeature.HABITS)) out += SleepPlan.habits(now, days)
@@ -192,8 +204,8 @@ object FeatureNotifier {
             if (FeaturePrefs.isOn(NotifyFeature.FASTING)) out += fasting(place, now, days)
             if (FeaturePrefs.isOn(NotifyFeature.KAMET)) out += kamet(place, now, minOf(days, 3))
             if (FeaturePrefs.isOn(NotifyFeature.PRAYED)) out += prayed(place, now, minOf(days, 3))
-            if (FeaturePrefs.isOn(NotifyFeature.CALENDAR)) out += isbat(place, now, days)
-            if (FeaturePrefs.isOn(NotifyFeature.CALENDAR)) out += ramadanEve(place, now, days)
+            if (FeaturePrefs.isOn(NotifyFeature.EVENING)) out += isbat(place, now, days)
+            if (FeaturePrefs.isOn(NotifyFeature.EVENING)) out += ramadanEve(place, now, days)
         }
         return out.filter { it.at.isAfter(now) }
     }
@@ -258,22 +270,6 @@ object FeatureNotifier {
             val fire = day.atTime(18, 0).atZone(place.zone).toInstant()
             if (!fire.isAfter(now)) return@mapNotNull null
             Planned("ramadan-eve-$day", fire, L("ramadan.tomorrowTitle"), L("ramadan.tomorrowBody"), Tab.PRAYER)
-        }
-    }
-
-    /** Özel günler: o gün sabah 09.00'da (telefonun saatiyle), günün bütün olayları tek bildirimde */
-    private fun calendar(now: Instant, days: Int): List<Planned> {
-        val zone = ZoneId.systemDefault()
-        val today = now.atZone(zone).toLocalDate()
-        return (0 until days).mapNotNull { i ->
-            val day = today.plusDays(i.toLong())
-            // Kapsayıcı takvimlerin çok günlü olayları yalnız ilk gününde (her gün yinelenmesin)
-            val names = calEvents(day).filter { !it.type.startsWith("cal:") || it.date == day }.map { it.name }.distinct()
-            if (names.isEmpty()) return@mapNotNull null
-            // Kandil, bayram gibi tebrik kartı olan günlerde sabah erken (07.00, hava özetinden önce; 10 Aralık 2026, patronun isteği)
-            val hour = if (Greetings.occasionOn(day) != null) 7 else 9
-            Planned("cal-$day", day.atTime(hour, 0).atZone(zone).toInstant(), names.joinToString(" · "),
-                T("notify.n.today", Fmt.longDate(day)), NotifyFeature.CALENDAR.tab)
         }
     }
 
@@ -493,37 +489,6 @@ object FeatureNotifier {
         }
     }
 
-    /** Her sabah günün tahmini (önümüzdeki üç gün; liste her açılışta ve her bildirimde tazelenir) */
-    private suspend fun weather(context: Context, place: AppPlace, now: Instant): List<Planned> {
-        val w = withTimeoutOrNull(8000) { WeatherCache.weather(place.lat, place.lon) } ?: return emptyList()
-        val percent = NumberFormat.getPercentInstance(context.resources.configuration.locales[0])
-        val minutes = FeaturePrefs.weatherMinutes.toLong()
-        return w.daily.take(3).map { day ->
-            val at = day.date.atStartOfDay(place.zone).plusMinutes(minutes).toInstant()
-            val body = T("notify.n.weatherBody", L("weather.codes.${WeatherCode.of(day.code).key}"), Units.temp(day.max),
-                Units.temp(day.min), percent.format(day.rain / 100.0))
-            Planned("weather-${day.date}", at, T("notify.n.weather", place.name), "$body\nOpen-Meteo.com", NotifyFeature.WEATHER.tab)
-        } + if (Prefs.store.getBoolean("notify.weather.alerts", true)) weatherAlerts(w, place, now) else emptyList()
-    }
-
-    /** Hava uyarıları (2. analiz #110): akşam 19.00'da "yarın belirgin şekilde soğuk/sıcak" (en yüksek 5° ve fazla fark) ve
-     *  önümüzdeki 24 saatte yağış ihtimali %60'ı geçen ilk saatten 15 dk önce "yağmur yaklaşıyor" (saatlik tahminden) */
-    internal fun weatherAlerts(w: WeatherData, place: AppPlace, now: Instant): List<Planned> {
-        val out = ArrayList<Planned>()
-        val title = T("notify.n.weather", place.name)
-        for (i in 0 until minOf(2, w.daily.size - 1)) {
-            val a = w.daily[i]; val b = w.daily[i + 1]
-            val s = tr.bumba.time.core.WeatherWords.tomorrowAlert(a.max, b.max) ?: continue
-            val at = a.date.atTime(19, 0).atZone(place.zone).toInstant()
-            if (at.isAfter(now)) out += Planned("weather-alert-${b.date}", at, title, T(s.key, Units.delta(s.n)) + "\nOpen-Meteo.com", NotifyFeature.WEATHER.tab)
-        }
-        w.hourly.firstOrNull { it.at.isAfter(now.plusSeconds(1800)) && it.at.isBefore(now.plusSeconds(86_400)) && it.rain >= 60 }?.let { h ->
-            out += Planned("weather-rain-${h.at.epochSecond}", h.at.minusSeconds(900), title,
-                T("weather.alert.rainSoon", Fmt.hm(h.at, place.zone)) + "\nOpen-Meteo.com", NotifyFeature.WEATHER.tab)
-        }
-        return out
-    }
-
     /** "30 Ekim 2026 Cuma · 14:25" (yerin saatiyle) */
     private fun whenText(at: Instant, place: AppPlace): String {
         val z = at.atZone(place.zone)
@@ -543,7 +508,7 @@ object FeatureNotifier {
         "cd" -> "timer"
         "alarmpre", "prealarm" -> "alarm"
         // Tebrik kartı olan özel gün (kandil, bayram…): bildirim tebrik kartını açar (10 Aralık 2026, patronun isteği)
-        "cal" -> runCatching { LocalDate.parse(id.removePrefix("cal-")) }.getOrNull()?.let { if (Greetings.occasionOn(it) != null) "greet" else null }
+        "cal", "morning" -> runCatching { LocalDate.parse(id.substringAfter('-')) }.getOrNull()?.let { if (Greetings.occasionOn(it) != null) "greet" else null }
         else -> null
     }
 

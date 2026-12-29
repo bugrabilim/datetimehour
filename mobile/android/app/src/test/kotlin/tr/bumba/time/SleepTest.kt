@@ -23,16 +23,17 @@ class SleepTest {
             assertEquals((1..30).toSet(), days.toSet())
             assertTrue(days.zipWithNext().all { (a, b) -> a != b })
         }
-        // Aynı gün üç bildirim farklı metinle başlar
-        assertTrue(setOf(habitVariant("caf", 20000), habitVariant("scr", 20000), habitVariant("rou", 20000)).size == 3)
+        // Aynı gün iki bildirim farklı metinle başlar (kafein 29 Aralık 2026'da kalktı)
+        assertTrue(setOf(habitVariant("scr", 20000), habitVariant("rou", 20000)).size == 2)
         // Bildirim başlığı o günün metni (kimlikteki gün kalkış günü)
         SleepPlan.on = true
         SleepPlan.wake = 7 * 60
         SleepPlan.duration = 8 * 60
         SleepPlan.days = listOf(1, 2, 3, 4, 5, 6, 7)
         val h = SleepPlan.habits(Instant.parse("2026-10-30T05:00:00Z"), 1, zone)
-        val first = h.first { it.id.startsWith("habits-caf-2026-10-31") }
-        assertEquals(L("habit.caffeine.${habitVariant("caf", java.time.LocalDate.of(2026, 10, 31).toEpochDay())}"), first.title)
+        assertTrue(h.none { it.id.startsWith("habits-caf-") })
+        val first = h.first { it.id.startsWith("habits-scr-2026-10-31") }
+        assertEquals(L("habit.screen.${habitVariant("scr", java.time.LocalDate.of(2026, 10, 31).toEpochDay())}"), first.title)
         assertTrue(h.map { it.title }.none { it.startsWith("habit.") })
         SleepPlan.on = false
         listOf(SleepPlan.WAKE, SleepPlan.DURATION, SleepPlan.DAYS).forEach { Prefs.store.edit().remove(it).commit() }

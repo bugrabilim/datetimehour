@@ -109,26 +109,27 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
             }
             // Cuma, Rashdul Qiblat ve sünnet oruç 27 Aralık 2026'dan beri Vakit bildirimleri sayfasında (patronun isteği)
             RowDivider()
-            val on = FeatureToggle(NotifyFeature.WEATHER, "sun_cloud", Theme.c.sky, ::changed)
-            if (on) {
+            // Günde iki genel bildirim (29 Aralık 2026, patronun kararı): sabah özeti ve akşam günün sözü
+            if (FeatureToggle(NotifyFeature.MORNING, "sunrise", Theme.c.sky, ::changed)) {
                 RowDivider()
                 // Sabah 05.00–11.00 arası, yarım saatte bir
-                TimeChoice(L("notify.cat.weather.time"), FeaturePrefs.weatherMinutes, (10..22).map { it * 30 }, ::minutesLabel) {
-                    FeaturePrefs.weatherMinutes = it
+                TimeChoice(L("notify.cat.weather.time"), FeaturePrefs.morningMinutes, (10..22).map { it * 30 }, ::minutesLabel) {
+                    FeaturePrefs.morningMinutes = it
                     changed()
-                }
-                RowDivider()
-                // Yarın belirgin soğuk/sıcak ve yağmur yaklaşıyor (2. analiz #110)
-                var alerts by remember { mutableStateOf(Prefs.store.getBoolean("notify.weather.alerts", true)) }
-                ToggleRow("umbrella", Theme.c.sky, L("notify.weatherAlerts"), L("notify.weatherAlerts.note"), alerts) {
-                    alerts = it; Prefs.store.edit().putBoolean("notify.weather.alerts", it).apply(); changed()
                 }
             }
             RowDivider()
-            FeatureToggle(NotifyFeature.CALENDAR, "calendar", Theme.c.sage, ::changed)
+            if (FeatureToggle(NotifyFeature.EVENING, "scroll", Theme.c.gold, ::changed)) {
+                RowDivider()
+                // Akşam 17.00–23.00 arası, yarım saatte bir
+                TimeChoice(L("notify.cat.weather.time"), FeaturePrefs.eveningMinutes, (34..46).map { it * 30 }, ::minutesLabel) {
+                    FeaturePrefs.eveningMinutes = it
+                    changed()
+                }
+            }
             RowDivider()
             FeatureToggle(NotifyFeature.BEDTIME, "bed", Theme.c.terra, ::changed)
-            FeatureToggle(NotifyFeature.HABITS, "coffee", Theme.c.terra, ::changed)
+            FeatureToggle(NotifyFeature.HABITS, "moon", Theme.c.terra, ::changed)
             RowDivider()
             val hourlyOn = FeatureToggle(NotifyFeature.HOURLY, "clock", Theme.c.terra, ::changed)
             if (hourlyOn) {

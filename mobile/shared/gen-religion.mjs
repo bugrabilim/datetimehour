@@ -15,6 +15,7 @@
 //                            yazım kusuru (boş "[رقم:]", yinelenen köşeli kaynak, eşsiz tırnak) atılır (cleanHadithAr)
 //   guide.json               namaz rehberi (Hanefî; beş dil)
 //   sayings.json             günün sözü (her dilin atasözleri)
+//   quotes.json              günün sözü bildirimi (düşünür sözleri, 22 dil)
 // Türkçe meal yok: özgün ve kamu malı bir dijital meal bulunamadı (Tanzil'deki Elmalılı metni sonradan sadeleştirilmiş
 // bir baskıdır); uygulamalar Türkçe için Diyanet'in meal sitesine bağlanır. Kullanım: node gen-religion.mjs [--check]
 import fs from "node:fs";
@@ -137,6 +138,14 @@ const guideSrc = JSON.parse(fs.readFileSync(path.join(SRC, "guide.json"), "utf8"
 const guide = { sections: guideSrc.sections, note: guideSrc.note };
 const sayings = JSON.parse(fs.readFileSync(path.join(SRC, "sayings.json"), "utf8")).items;
 for (const l of LANGS) if (!(sayings[l] || []).length) throw new Error(`sayings.json: ${l} yok`);
+// Günün sözü (akşam bildirimi, 29 Aralık 2026): düşünür sözleri; uygulamalara dil başına [[söz, yazar], …]
+const quoteSrc = JSON.parse(fs.readFileSync(path.join(SRC, "quotes.json"), "utf8"));
+const quotes = {};
+for (const l of LANGS) quotes[l] = quoteSrc.items.map((q, i) => {
+  const t = q.t[l], a = quoteSrc.authors[q.a]?.[l];
+  if (!t || !a) throw new Error(`quotes.json ${i + 1}: ${l} yok`);
+  return [t, a];
+});
 
 /* Tecvit (27 Aralık 2026, namaz rakip analizi B4). Veri 2017 Tanzil Osmanlı metnine göre: o metinde vakf işaretleri
    (önündeki boşlukla), rub el-hizb işareti (۞ ve boşluğu) ve tatvillerin bir kısmı yoktu. Konumlar bu farklar çıkarılmış
@@ -224,6 +233,7 @@ const files = {
   "hadith.json": JSON.stringify(hadith) + "\n",
   "guide.json": JSON.stringify(guide) + "\n",
   "sayings.json": JSON.stringify(sayings) + "\n",
+  "quotes.json": JSON.stringify(quotes) + "\n",
 };
 
 let stale = 0;

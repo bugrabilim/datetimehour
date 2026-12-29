@@ -111,6 +111,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         BadgeStore.appOpened()
+        Digest.markOpened() // sabah/akşam özetlerinin seyrekleşmesi
         WearSync.push() // saat komplikasyonları (sıradaki alarm, geri sayım)
         // Girişliyse kayıtlar ve rozetler hesapla eşitlenir (madde 7 ve 13; sahibin kararı S1)
         if (Account.signedIn) lifecycleScopeLaunchSync()

@@ -19,17 +19,16 @@ class FeatureNotifierTest {
 
     @Test fun tapOpensItsScreen() {
         // Bildirime dokununca geldiği ekran: araçtakiler Tümü'nden o sayfaya
-        assertEquals("sleep", FeatureNotifier.toolRoute("habits-caf-2026-12-01"))
+        assertEquals("sleep", FeatureNotifier.toolRoute("habits-scr-2026-12-01"))
         assertEquals("sleep", FeatureNotifier.toolRoute("bed-3"))
         assertEquals("photo", FeatureNotifier.toolRoute("photo-pmGold-2026-12-01"))
         assertEquals("moon", FeatureNotifier.toolRoute("moon-full-1"))
         assertEquals("qibla", FeatureNotifier.toolRoute("rashdul-1"))
         assertEquals("track", FeatureNotifier.toolRoute("prayed-2026-12-27-1"))
-        assertEquals(null, FeatureNotifier.toolRoute("weather-2026-12-01"))
+        assertEquals(null, FeatureNotifier.toolRoute("morning-2026-12-01"))
     }
 
     @Test fun defaultsAndToggles() = runBlocking {
-        FeaturePrefs.set(NotifyFeature.WEATHER, false)
         val now = Instant.parse("2026-10-30T10:00:00Z")
         val all = FeatureNotifier.plan(context, now)
         assertTrue(all.all { it.at.isAfter(now) })
@@ -38,7 +37,12 @@ class FeatureNotifierTest {
         assertEquals(0, all.count { it.id.startsWith("hourly-") })
         FeaturePrefs.set(NotifyFeature.HOURLY, true)
         assertTrue(FeatureNotifier.plan(context, now).count { it.id.startsWith("hourly-") } in 13..26)
-        all.filter { it.id.startsWith("cal-") }.forEach { assertTrue(it.title.isNotBlank()) }
+        // Günde iki genel bildirim: sabah ve akşam özeti, her gün birer tane (ağ yok, hava satırı yok)
+        val mornings = all.filter { it.id.startsWith("morning-") }
+        val evenings = all.filter { it.id.startsWith("evening-") }
+        assertTrue(mornings.size in 13..14 && evenings.size in 13..14)
+        assertEquals(0, all.count { it.id.startsWith("cal-") || it.id.startsWith("weather-") })
+        assertTrue(evenings.all { it.title == L("digest.evening") && it.body.contains("—") })
 
         NotifyFeature.entries.forEach { FeaturePrefs.set(it, false) }
         assertEquals(emptyList<FeatureNotifier.Planned>(), FeatureNotifier.plan(context, now))
@@ -63,27 +67,42 @@ class FeatureNotifierTest {
             .forEach { Prefs.store.edit().remove(it).commit() }
     }
 
-    /** Hava uyarıları (2. analiz #110): yarın 5° ve fazla soğuk/sıcak akşam 19.00'da, yağmurdan 15 dk önce */
-    @Test fun weatherAlerts() {
-        val zone = java.time.ZoneId.of("Europe/Istanbul")
-        val now = java.time.LocalDateTime.of(2026, 11, 3, 10, 0).atZone(zone).toInstant()
+    /** Sabah ve akşam özetleri (29 Aralık 2026): saatler, özel gün başlığı, günün sözü, yarının havası, seyrekleşme */
+    @Test fun digests() {
+        RuntimeEnvironment.setQualifiers("+tr")
+        val place = AppPlace.current()
+        val zone = place.zone
+        val now = java.time.LocalDateTime.of(2026, 11, 3, 6, 0).atZone(zone).toInstant()
         val day0 = java.time.LocalDate.of(2026, 11, 3)
         val w = WeatherData(
             zone,
             WeatherData.Current(15.0, 14.0, 60.0, 10.0, 0.0, 1015.0, 2.0, 2, true, 0.0),
-            (0 until 24).map { WeatherData.Hour(now.plusSeconds(it * 3600L), 15.0, if (it == 5) 61 else 2, if (it == 5) 70 else 10, true) },
+            emptyList(),
             listOf(18.0, 11.0, 12.0).mapIndexed { i, mx -> WeatherData.Day(day0.plusDays(i.toLong()), 2, mx, 8.0, 10, null, null, 2.0) },
         )
         Prefs.saveUnits("metric")
-        val place = AppPlace.current()
-        val out = FeatureNotifier.weatherAlerts(w, place, now)
-        val colder = out.first { it.id == "weather-alert-2026-11-04" }
-        assertEquals(java.time.LocalDateTime.of(2026, 11, 3, 19, 0).atZone(place.zone).toInstant(), colder.at)
-        assertTrue(colder.body.startsWith(T("weather.alert.colder", 7)))
-        val rain = out.first { it.id.startsWith("weather-rain-") }
-        assertEquals(now.plusSeconds(5 * 3600L - 900), rain.at)
-        // 11 → 12: fark 5'ten az, uyarı yok
-        assertTrue(out.none { it.id == "weather-alert-2026-11-05" })
+        Digest.markOpened(day0)
+        val m = Digest.morning(context, place, now, 3, w)
+        assertEquals(3, m.size)
+        assertEquals(java.time.LocalDateTime.of(2026, 11, 3, 7, 30).atZone(zone).toInstant(), m[0].at)
+        assertTrue(m[0].body.contains("Open-Meteo.com") && m[0].body.contains(Fmt.longDate(day0)))
+        val e = Digest.evening(context, place, now, 3, w)
+        assertEquals(java.time.LocalDateTime.of(2026, 11, 3, 20, 0).atZone(zone).toInstant(), e[0].at)
+        val q = Quotes.on(context, day0)!!
+        assertTrue(e[0].body.startsWith("“${q.first}”\n— ${q.second}"))
+        // 18° → 11°: yarın belirgin soğuk uyarısı akşam özetinde
+        assertTrue(e[0].body.contains(T("weather.alert.colder", 7)))
+        // Uygulama 6 gündür açılmadıysa iki günde bir, 11 gündür açılmadıysa haftada bir
+        Digest.markOpened(day0.minusDays(6))
+        assertEquals(listOf(0L), (0..1).map { day0.plusDays(it.toLong()) }.filter { Digest.allowed(it) }.map { Math.floorMod(it.toEpochDay(), 2L) })
+        Digest.markOpened(day0.minusDays(11))
+        assertEquals(1, (0..6).count { Digest.allowed(day0.plusDays(it.toLong())) })
+        Prefs.store.edit().remove(Digest.LAST_OPEN).commit()
+        // Söz havuzu 22 dilde aynı uzunlukta
+        val all = org.json.JSONObject(context.assets.open("quotes.json").bufferedReader().use { it.readText() })
+        val n = all.getJSONArray("tr").length()
+        assertTrue(n >= 70)
+        all.keys().forEach { assertEquals(n, all.getJSONArray(it).length()) }
     }
 
     /** Fotoğraf ışığı (9 Kasım 2026): ekran açılmadan hiç yok; açılınca varsayılan akşam altın saatten 20 dk önce, en çok 7 gün */

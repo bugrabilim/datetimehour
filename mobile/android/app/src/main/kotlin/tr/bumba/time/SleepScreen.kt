@@ -142,7 +142,8 @@ fun SleepPlan.habits(now: Instant, count: Int, zone: ZoneId = ZoneId.systemDefau
         val day = today.plusDays(i.toLong())
         if (day.dayOfWeek.value !in days) return@flatMap emptyList()
         val bed = day.atTime(w / 60, w % 60).atZone(zone).toInstant().minusSeconds(d * 60L)
-        listOf(Triple("caf", 8 * 60, "habit.caffeine"), Triple("scr", 60, "habit.screen"), Triple("rou", 30, "habit.routine")).mapNotNull { (k, before, key) ->
+        // Kafein hatırlatması 29 Aralık 2026'da kalktı (patronun isteği)
+        listOf(Triple("scr", 60, "habit.screen"), Triple("rou", 30, "habit.routine")).mapNotNull { (k, before, key) ->
             val at = bed.minusSeconds(before * 60L)
             if (at.isAfter(now)) FeatureNotifier.Planned("habits-$k-$day", at, L("$key.${habitVariant(k, day.toEpochDay())}"), L("notify.cat.habits"), Tab.TOOLS) else null
         }

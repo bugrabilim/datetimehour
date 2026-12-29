@@ -412103,4243 +412103,133 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uyku planı açıkken: yatmadan 8 saat önce kafein, 1 saat önce ekran, 30 dakika önce akşam rutini hatırlatması."
+            "value": "Uyku planı açıkken: yatmadan 1 saat önce ekran, 30 dakika önce akşam rutini hatırlatması."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "With a sleep plan: reminders for caffeine 8 hours, screens 1 hour and your evening routine 30 minutes before bed."
+            "value": "With a sleep plan: reminders for screens 1 hour and your evening routine 30 minutes before bed."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mit Schlafplan: Erinnerung an Koffein 8 Stunden, Bildschirme 1 Stunde und Abendroutine 30 Minuten vor dem Schlafen."
+            "value": "Mit Schlafplan: Erinnerung an Bildschirme 1 Stunde und Abendroutine 30 Minuten vor dem Schlafen."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yuxu planı açıq olanda: yatmazdan 8 saat əvvəl kofein, 1 saat əvvəl ekran, 30 dəqiqə əvvəl axşam rutini xatırlatması."
+            "value": "Yuxu planı açıq olanda: yatmazdan 1 saat əvvəl ekran, 30 dəqiqə əvvəl axşam rutini xatırlatması."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مع خطة النوم: تذكير بالكافيين قبل النوم بـ 8 ساعات، والشاشات قبل ساعة، وروتين المساء قبل 30 دقيقة."
+            "value": "مع خطة النوم: تذكير بالشاشات قبل النوم بساعة، وروتين المساء قبل 30 دقيقة."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dengan rencana tidur: pengingat kafein 8 jam, layar 1 jam, dan rutinitas malam 30 menit sebelum tidur."
+            "value": "Dengan rencana tidur: pengingat layar 1 jam dan rutinitas malam 30 menit sebelum tidur."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "نیند کا منصوبہ ہو تو: سونے سے 8 گھنٹے پہلے کیفین، 1 گھنٹہ پہلے اسکرین، 30 منٹ پہلے شام کے معمول کی یاددہانی۔"
+            "value": "نیند کا منصوبہ ہو تو: سونے سے 1 گھنٹہ پہلے اسکرین، 30 منٹ پہلے شام کے معمول کی یاددہانی۔"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "با برنامه خواب: یادآوری کافئین 8 ساعت، صفحه‌نمایش 1 ساعت و روال شبانه 30 دقیقه پیش از خواب."
+            "value": "با برنامه خواب: یادآوری صفحه‌نمایش 1 ساعت و روال شبانه 30 دقیقه پیش از خواب."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avec un planning : rappels caféine 8 h, écrans 1 h et routine du soir 30 min avant le coucher."
+            "value": "Avec un planning : rappels écrans 1 h et routine du soir 30 min avant le coucher."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "При плане сна: напоминания о кофеине за 8 часов, экранах за час и вечернем ритуале за 30 минут до сна."
+            "value": "При плане сна: напоминания об экранах за час и вечернем ритуале за 30 минут до сна."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "睡眠プランがある時：就寝8時間前にカフェイン、1時間前に画面、30分前に夜のルーティンをお知らせ。"
+            "value": "睡眠プランがある時：就寝1時間前に画面、30分前に夜のルーティンをお知らせ。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "수면 계획이 있을 때: 취침 8시간 전 카페인, 1시간 전 화면, 30분 전 저녁 루틴 알림."
+            "value": "수면 계획이 있을 때: 취침 1시간 전 화면, 30분 전 저녁 루틴 알림."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "开启睡眠计划时：睡前 8 小时提醒咖啡因、1 小时提醒屏幕、30 分钟提醒晚间习惯。"
+            "value": "开启睡眠计划时：睡前 1 小时提醒屏幕、30 分钟提醒晚间习惯。"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kapag may plano sa tulog: paalala sa caffeine 8 oras, screen 1 oras, at routine sa gabi 30 minuto bago matulog."
+            "value": "Kapag may plano sa tulog: paalala sa screen 1 oras at routine sa gabi 30 minuto bago matulog."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เมื่อมีแผนการนอน: เตือนเรื่องคาเฟอีนก่อนนอน 8 ชั่วโมง หน้าจอ 1 ชั่วโมง และกิจวัตรยามค่ำ 30 นาที"
+            "value": "เมื่อมีแผนการนอน: เตือนเรื่องหน้าจอก่อนนอน 1 ชั่วโมง และกิจวัตรยามค่ำ 30 นาที"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Con un plan de sueño: avisos de cafeína 8 horas, pantallas 1 hora y rutina de la noche 30 minutos antes de acostarse."
+            "value": "Con un plan de sueño: avisos de pantallas 1 hora y rutina de la noche 30 minutos antes de acostarse."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Com um plano de sono: lembretes de cafeína 8 horas, telas 1 hora e rotina da noite 30 minutos antes de dormir."
+            "value": "Com um plano de sono: lembretes de telas 1 hora e rotina da noite 30 minutos antes de dormir."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "नींद की योजना के साथ: सोने से 8 घंटे पहले कैफ़ीन, 1 घंटे पहले स्क्रीन और 30 मिनट पहले शाम की दिनचर्या के रिमाइंडर।"
+            "value": "नींद की योजना के साथ: सोने से 1 घंटे पहले स्क्रीन और 30 मिनट पहले शाम की दिनचर्या के रिमाइंडर।"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ঘুমের সূচি থাকলে: শোয়ার 8 ঘণ্টা আগে ক্যাফেইন, 1 ঘণ্টা আগে পর্দা এবং 30 মিনিট আগে সন্ধ্যার রুটিনের রিমাইন্ডার।"
+            "value": "ঘুমের সূচি থাকলে: শোয়ার 1 ঘণ্টা আগে পর্দা এবং 30 মিনিট আগে সন্ধ্যার রুটিনের রিমাইন্ডার।"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dengan rancangan tidur: peringatan kafein 8 jam, skrin 1 jam dan rutin malam 30 minit sebelum tidur."
+            "value": "Dengan rancangan tidur: peringatan skrin 1 jam dan rutin malam 30 minit sebelum tidur."
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uyqu rejasi bilan: yotishdan 8 soat oldin kofein, 1 soat oldin ekranlar va 30 daqiqa oldin kechki tartibingiz uchun eslatmalar."
+            "value": "Uyqu rejasi bilan: yotishdan 1 soat oldin ekranlar va 30 daqiqa oldin kechki tartibingiz uchun eslatmalar."
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ұйқы жоспарымен: жатардан 8 сағат бұрын кофеин, 1 сағат бұрын экрандар және 30 минут бұрын кешкі тәртібіңіз туралы еске салғыштар."
-          }
-        }
-      }
-    },
-    "habit.caffeine.1": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kafeine son: bundan sonra kahve ve çay yerine su"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Last call for caffeine: water instead of coffee or tea from now on"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schluss mit Koffein: ab jetzt Wasser statt Kaffee oder Tee"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kofeinə son: bundan sonra qəhvə və çay yerinə su"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "آخر الكافيين: من الآن ماء بدلًا من القهوة والشاي"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saatnya berhenti kafein: mulai sekarang air putih, bukan kopi atau teh"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "کیفین بس: اب سے کافی اور چائے کی جگہ پانی"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "پایان کافئین: از حالا به جای قهوه و چای، آب"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fin de la caféine : de l’eau plutôt que café ou thé"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Пора заканчивать с кофеином: дальше вода вместо кофе и чая"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "カフェインはここまで。これからはコーヒーやお茶の代わりに水を"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "카페인은 여기까지: 이제부터 커피와 차 대신 물"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "咖啡因到此为止：从现在起用水代替咖啡和茶"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Huling tawag sa caffeine: tubig na sa halip na kape o tsaa"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "พอแค่นี้สำหรับคาเฟอีน: จากนี้ดื่มน้ำแทนกาแฟและชา"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hora de dejar la cafeína: a partir de ahora, agua en lugar de café o té"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hora de parar com a cafeína: a partir de agora, água no lugar de café ou chá"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कैफ़ीन बस: अब से कॉफ़ी और चाय की जगह पानी"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ক্যাফেইন আর নয়: এখন থেকে কফি ও চায়ের বদলে পানি"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Masa untuk berhenti kafein: mulai sekarang air kosong, bukan kopi atau teh"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kofein uchun oxirgi chaqiriq: bundan buyon qahva yoki choy oʻrniga suv"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кофеинге соңғы шақыру: бұдан былай кофе не шайдың орнына су"
-          }
-        }
-      }
-    },
-    "habit.caffeine.2": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kafeinin yarısı vücutta 5–6 saat kalır; son kahvenin saati şimdi"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Half of your caffeine is still in your body 5–6 hours later; time for the last cup"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Hälfte des Koffeins ist nach 5–6 Stunden noch im Körper; Zeit für die letzte Tasse"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kofeinin yarısı 5–6 saat sonra da bədəndə qalır; son fincanın vaxtıdır"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يبقى نصف الكافيين في الجسم 5–6 ساعات؛ هذا وقت آخر فنجان"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Separuh kafein masih ada di tubuh 5–6 jam kemudian; ini waktu cangkir terakhir"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "کیفین کا آدھا حصہ 5–6 گھنٹے جسم میں رہتا ہے؛ یہ آخری کپ کا وقت ہے"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نیمی از کافئین 5–6 ساعت در بدن می‌ماند؛ الان وقت آخرین فنجان است"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La moitié de la caféine reste dans le corps 5 à 6 heures ; c’est l’heure de la dernière tasse"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Половина кофеина остаётся в организме 5–6 часов; сейчас время последней чашки"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "カフェインの半分は5〜6時間体に残ります。最後の一杯は今です"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "카페인의 절반은 5~6시간 동안 몸에 남습니다. 지금이 마지막 한 잔의 시간"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "咖啡因的一半会在体内停留5–6小时；现在是最后一杯的时间"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kalahati ng caffeine ay nasa katawan pa pagkalipas ng 5–6 na oras; huling tasa na ito"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "คาเฟอีนครึ่งหนึ่งยังอยู่ในร่างกาย 5–6 ชั่วโมง ตอนนี้คือแก้วสุดท้าย"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La mitad de la cafeína sigue en el cuerpo 5–6 horas después; es hora de la última taza"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Metade da cafeína continua no corpo 5–6 horas depois; é hora da última xícara"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कैफ़ीन का आधा हिस्सा 5–6 घंटे शरीर में रहता है; अभी आख़िरी कप का समय है"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ক্যাফেইনের অর্ধেক 5–6 ঘণ্টা শরীরে থাকে; এখনই শেষ কাপের সময়"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Separuh kafein masih ada dalam badan 5–6 jam kemudian; ini masa cawan terakhir"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kofeinning yarmi 5–6 soatdan keyin ham tanangizda boʻladi; oxirgi piyola vaqti"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кофеиннің жартысы 5–6 сағаттан кейін де денеңізде болады; соңғы кесе уақыты"
-          }
-        }
-      }
-    },
-    "habit.caffeine.3": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öğleden sonra yorgunluğu için kahve yerine kısa bir yürüyüş deneyin"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tired this afternoon? Try a short walk instead of coffee"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Müde am Nachmittag? Ein kurzer Spaziergang statt Kaffee"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Günortadan sonra yorğunsunuz? Qəhvə yerinə qısa gəzinti edin"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "متعب بعد الظهر؟ جرّب مشيًا قصيرًا بدلًا من القهوة"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lelah sore ini? Coba jalan kaki sebentar, bukan kopi"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "سہ پہر کی تھکن؟ کافی کی جگہ تھوڑی سی سیر کریں"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عصر خسته‌اید؟ به جای قهوه کمی پیاده‌روی کنید"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fatigué cet après-midi ? Une petite marche plutôt qu’un café"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Устали к вечеру? Попробуйте короткую прогулку вместо кофе"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "午後に疲れたら、コーヒーの代わりに少し歩いてみましょう"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "오후에 피곤하다면 커피 대신 잠깐 걸어 보세요"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下午累了？用短暂散步代替咖啡吧"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pagod ngayong hapon? Subukan ang maikling lakad sa halip na kape"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เหนื่อยช่วงบ่ายหรือ ลองเดินสั้น ๆ แทนกาแฟ"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Cansancio por la tarde? Pruebe un paseo corto en lugar de café"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cansaço à tarde? Experimente uma caminhada curta em vez de café"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "दोपहर में थकान? कॉफ़ी की जगह थोड़ी देर टहलिए"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "বিকেলে ক্লান্ত? কফির বদলে একটু হেঁটে আসুন"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Penat petang ini? Cuba berjalan sebentar, bukan kopi"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tushdan keyin charchadingizmi? Qahva oʻrniga qisqa sayr qilib koʻring"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Түстен кейін шаршадыңыз ба? Кофенің орнына қысқа серуендеп көріңіз"
-          }
-        }
-      }
-    },
-    "habit.caffeine.4": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu akşam iyi uyumak için günün son çayı şimdi olsun"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Make this your last tea of the day for a good night's sleep"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Für einen guten Schlaf heute Abend: das jetzt ist der letzte Tee"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Axşam yaxşı yatmaq üçün günün son çayı indi olsun"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لتنام جيدًا الليلة، ليكن هذا آخر شاي اليوم"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Agar tidur nyenyak malam ini, jadikan ini teh terakhir hari ini"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "آج رات اچھی نیند کے لیے یہ آج کی آخری چائے ہو"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "برای خواب خوب امشب، این آخرین چای امروز باشد"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pour bien dormir ce soir, que ce thé soit le dernier de la journée"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Чтобы хорошо выспаться, пусть этот чай будет последним за день"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今夜ぐっすり眠るために、このお茶を今日の最後にしましょう"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "오늘 밤 푹 자려면 이 차를 오늘의 마지막 잔으로"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "为了今晚睡个好觉，让这杯茶成为今天的最后一杯"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para mahimbing ang tulog mamaya, gawin itong huling tsaa ngayong araw"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เพื่อการนอนที่ดีคืนนี้ ให้ชาแก้วนี้เป็นแก้วสุดท้ายของวัน"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para dormir bien esta noche, que este sea el último té del día"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para dormir bem hoje, que este seja o último chá do dia"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आज रात अच्छी नींद के लिए यह आज की आख़िरी चाय हो"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "আজ রাতে ভালো ঘুমের জন্য এটাই হোক আজকের শেষ চা"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Supaya tidur lena malam ini, jadikan ini teh terakhir hari ini"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yaxshi uyqu uchun buni kunning oxirgi choyi qiling"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Жақсы ұйқы үшін мұны күннің соңғы шайы етіңіз"
-          }
-        }
-      }
-    },
-    "habit.caffeine.5": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kola, enerji içeceği ve bitter çikolata da kafein içerir"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cola, energy drinks and dark chocolate contain caffeine too"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cola, Energydrinks und Zartbitterschokolade enthalten ebenfalls Koffein"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kola, enerji içkiləri və tünd şokolad da kofein saxlayır"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الكولا ومشروبات الطاقة والشوكولاتة الداكنة فيها كافيين أيضًا"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kola, minuman energi, dan cokelat hitam juga mengandung kafein"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "کولا، انرجی ڈرنک اور ڈارک چاکلیٹ میں بھی کیفین ہوتی ہے"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نوشابهٔ کولا، نوشیدنی انرژی‌زا و شکلات تلخ هم کافئین دارند"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cola, boissons énergisantes et chocolat noir contiennent aussi de la caféine"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кола, энергетики и горький шоколад тоже содержат кофеин"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "コーラ、エナジードリンク、ダークチョコレートにもカフェインがあります"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "콜라, 에너지 음료, 다크 초콜릿에도 카페인이 있습니다"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "可乐、能量饮料和黑巧克力也含有咖啡因"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "May caffeine din ang cola, energy drink at dark chocolate"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "โคล่า เครื่องดื่มชูกำลัง และดาร์กช็อกโกแลตก็มีคาเฟอีน"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La cola, las bebidas energéticas y el chocolate negro también tienen cafeína"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Refrigerante de cola, energéticos e chocolate amargo também têm cafeína"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कोला, एनर्जी ड्रिंक और डार्क चॉकलेट में भी कैफ़ीन होती है"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "কোলা, এনার্জি ড্রিংক আর ডার্ক চকলেটেও ক্যাফেইন আছে"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kola, minuman tenaga dan coklat gelap juga mengandungi kafein"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kola, energetik ichimliklar va qora shokoladda ham kofein bor"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кола, энергетикалық сусындар мен қара шоколадта да кофеин бар"
-          }
-        }
-      }
-    },
-    "habit.caffeine.6": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir bardak su, öğleden sonra yorgunluğuna sandığınızdan iyi gelir"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A glass of water helps afternoon tiredness more than you might think"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ein Glas Wasser hilft gegen die Nachmittagsmüdigkeit mehr, als man denkt"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir stəkan su günortadan sonrakı yorğunluğa düşündüyünüzdən yaxşı gəlir"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "كوب من الماء يخفف تعب العصر أكثر مما تظن"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Segelas air membantu lelah sore hari lebih dari yang Anda kira"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ایک گلاس پانی سہ پہر کی تھکن میں آپ کی سوچ سے زیادہ مدد کرتا ہے"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "یک لیوان آب برای خستگی عصر بیش از آنچه فکر می‌کنید کمک می‌کند"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un verre d’eau aide contre la fatigue de l’après-midi plus qu’on ne le pense"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Стакан воды помогает от дневной усталости лучше, чем кажется"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "コップ一杯の水は、午後の疲れに思った以上に効きます"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "물 한 잔은 오후의 피로에 생각보다 도움이 됩니다"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一杯水对下午的疲倦比你想象的更有帮助"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mas nakatutulong ang isang basong tubig sa pagod sa hapon kaysa sa inaakala mo"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "น้ำหนึ่งแก้วช่วยคลายความเหนื่อยยามบ่ายได้มากกว่าที่คิด"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un vaso de agua ayuda con el cansancio de la tarde más de lo que parece"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Um copo de água ajuda no cansaço da tarde mais do que parece"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "एक गिलास पानी दोपहर की थकान में सोच से ज़्यादा मदद करता है"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "এক গ্লাস পানি বিকেলের ক্লান্তিতে ভাবনার চেয়ে বেশি কাজ করে"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Segelas air membantu keletihan petang lebih daripada yang anda sangka"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir stakan suv tushdan keyingi charchoqqa oʻylaganingizdan koʻproq yordam beradi"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Бір стақан су түстен кейінгі шаршауға ойлағаныңыздан көбірек көмектеседі"
-          }
-        }
-      }
-    },
-    "habit.caffeine.7": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bitki çayına geçme vakti: ıhlamur, papatya ya da nane"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Time to switch to herbal tea: linden, chamomile or mint"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zeit für Kräutertee: Linde, Kamille oder Minze"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bitki çayına keçmək vaxtıdır: cökə, çobanyastığı ya da nanə"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حان وقت شاي الأعشاب: البابونج أو الزنجبيل أو النعناع"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saatnya beralih ke teh herbal: kamomil, jahe, atau mint"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قہوے کا وقت: بابونہ، ادرک یا پودینہ"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وقت دمنوش است: بابونه، زنجبیل یا نعناع"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Place à la tisane : tilleul, camomille ou menthe"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Пора перейти на травяной чай: липа, ромашка или мята"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ハーブティーに切り替える時間です。カモミール、しょうが、ミントなど"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "허브차로 바꿀 시간: 캐모마일, 생강, 민트"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "换成花草茶吧：洋甘菊、姜茶或薄荷"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oras na para sa herbal tea: chamomile, luya o mint"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ได้เวลาเปลี่ยนเป็นชาสมุนไพร: คาโมมายล์ ขิง หรือสะระแหน่"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hora de pasar a una infusión: tila, manzanilla o menta"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hora de trocar por um chá de ervas: tília, camomila ou hortelã"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "हर्बल चाय का समय: कैमोमाइल, अदरक या पुदीना"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ভেষজ চায়ের সময়: ক্যামোমাইল, আদা বা পুদিনা"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Masa beralih ke teh herba: kamomil, halia atau pudina"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oʻt choyiga oʻtish vaqti: joʻka, moychechak yoki yalpiz"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Шөп шайына көшетін уақыт: жөке, түймедақ не жалбыз"
-          }
-        }
-      }
-    },
-    "habit.caffeine.8": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kafeinsiz kahvede de biraz kafein vardır; ölçülü olun"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Decaf still has a little caffeine; keep it moderate"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Auch entkoffeinierter Kaffee enthält etwas Koffein; in Maßen"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kofeinsiz qəhvədə də bir az kofein var; ölçülü olun"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "القهوة منزوعة الكافيين فيها قليل من الكافيين؛ باعتدال"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopi tanpa kafein masih mengandung sedikit kafein; secukupnya saja"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ڈی کیف کافی میں بھی تھوڑی کیفین ہوتی ہے؛ اعتدال سے"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قهوهٔ بدون کافئین هم کمی کافئین دارد؛ با اندازه"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le café décaféiné contient un peu de caféine ; avec modération"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "В кофе без кофеина тоже есть немного кофеина; в меру"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "カフェインレスコーヒーにも少しカフェインがあります。ほどほどに"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "디카페인 커피에도 카페인이 조금 있습니다. 적당히"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "低因咖啡也含少量咖啡因；适量就好"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "May kaunting caffeine pa rin ang decaf; katamtaman lang"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "กาแฟไม่มีคาเฟอีนก็ยังมีคาเฟอีนอยู่บ้าง ดื่มแต่พอดี"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El descafeinado también tiene algo de cafeína; con moderación"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O descafeinado também tem um pouco de cafeína; com moderação"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "डिकैफ़ कॉफ़ी में भी थोड़ी कैफ़ीन होती है; संयम से"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ডিক্যাফ কফিতেও সামান্য ক্যাফেইন থাকে; পরিমিত রাখুন"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopi tanpa kafein masih mengandungi sedikit kafein; secukupnya sahaja"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kofeinsiz qahvada ham ozgina kofein bor; meʼyorida iching"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кофеинсіз кофеде де аздап кофеин бар; шамалы ішіңіз"
-          }
-        }
-      }
-    },
-    "habit.caffeine.9": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu saatten sonra içilen kahve derin uykuyu kısaltabilir"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coffee after this hour can shorten your deep sleep"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kaffee nach dieser Uhrzeit kann den Tiefschlaf verkürzen"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu saatdan sonra içilən qəhvə dərin yuxunu qısalda bilər"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "القهوة بعد هذه الساعة قد تقصّر النوم العميق"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopi setelah jam ini dapat memperpendek tidur nyenyak"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اس وقت کے بعد کافی گہری نیند کم کر سکتی ہے"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قهوه بعد از این ساعت ممکن است خواب عمیق را کوتاه کند"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un café après cette heure peut raccourcir le sommeil profond"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кофе после этого часа может сократить глубокий сон"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "この時間以降のコーヒーは深い眠りを短くすることがあります"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이 시간 이후의 커피는 깊은 잠을 줄일 수 있습니다"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "这个时间以后喝咖啡可能缩短深度睡眠"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ang kape pagkatapos ng oras na ito ay maaaring magpaikli ng mahimbing na tulog"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "กาแฟหลังเวลานี้อาจทำให้หลับลึกสั้นลง"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un café a partir de esta hora puede acortar el sueño profundo"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Café depois deste horário pode encurtar o sono profundo"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "इस समय के बाद की कॉफ़ी गहरी नींद कम कर सकती है"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "এই সময়ের পরের কফি গভীর ঘুম কমাতে পারে"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopi selepas waktu ini boleh memendekkan tidur lena"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shu soatdan keyingi qahva chuqur uyqungizni qisqartirishi mumkin"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Осы сағаттан кейінгі кофе терең ұйқыңызды қысқартуы мүмкін"
-          }
-        }
-      }
-    },
-    "habit.caffeine.10": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Susadıysanız su, sıcak bir şey isterseniz bitki çayı"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Thirsty? Water. Want something warm? Herbal tea"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Durst? Wasser. Lust auf etwas Warmes? Kräutertee"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Susamısınız? Su. İsti bir şey istəyirsiniz? Bitki çayı"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عطشان؟ ماء. تريد شيئًا دافئًا؟ شاي أعشاب"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Haus? Air putih. Ingin yang hangat? Teh herbal"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "پیاس لگی؟ پانی۔ کچھ گرم چاہیے؟ قہوہ"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تشنه‌اید؟ آب. چیز گرم می‌خواهید؟ دمنوش"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Soif ? De l’eau. Envie de chaud ? Une tisane"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Хочется пить? Вода. Хочется тёплого? Травяной чай"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "のどが渇いたら水を。温かいものならハーブティーを"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "목마르면 물, 따뜻한 것이 당기면 허브차"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "口渴喝水，想喝热的就喝花草茶"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nauuhaw? Tubig. Gusto ng mainit? Herbal tea"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "กระหายน้ำก็ดื่มน้ำ อยากได้อะไรอุ่น ๆ ก็ชาสมุนไพร"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Sed? Agua. ¿Algo caliente? Una infusión"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Com sede? Água. Quer algo quente? Chá de ervas"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "प्यास लगी? पानी। कुछ गरम चाहिए? हर्बल चाय"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "তৃষ্ণা পেলে পানি, গরম কিছু চাইলে ভেষজ চা"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dahaga? Air kosong. Mahu yang hangat? Teh herba"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chanqadingizmi? Suv. Issiq narsa xohlaysizmi? Oʻt choyi"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Шөлдедіңіз бе? Су. Жылы нәрсе қалайсыз ба? Шөп шайы"
-          }
-        }
-      }
-    },
-    "habit.caffeine.11": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yeşil çay da kafeinlidir; akşama doğru ara verin"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Green tea has caffeine too; give it a rest toward evening"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Auch grüner Tee enthält Koffein; zum Abend hin lieber Pause"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yaşıl çay da kofeinlidir; axşama doğru ara verin"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الشاي الأخضر فيه كافيين أيضًا؛ توقف عنه قرب المساء"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Teh hijau juga berkafein; istirahatkan menjelang malam"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "سبز چائے میں بھی کیفین ہوتی ہے؛ شام کے قریب وقفہ دیں"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "چای سبز هم کافئین دارد؛ نزدیک غروب کنارش بگذارید"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le thé vert contient aussi de la caféine ; faites une pause vers le soir"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "В зелёном чае тоже есть кофеин; к вечеру сделайте перерыв"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "緑茶にもカフェインがあります。夕方からは控えめに"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "녹차에도 카페인이 있습니다. 저녁 무렵엔 쉬어 가세요"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "绿茶也含咖啡因；傍晚起歇一歇"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "May caffeine din ang green tea; ipahinga ito pagdating ng gabi"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ชาเขียวก็มีคาเฟอีน พักไว้ก่อนเมื่อใกล้ค่ำ"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El té verde también tiene cafeína; descanse de él hacia la noche"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chá verde também tem cafeína; faça uma pausa no fim da tarde"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ग्रीन टी में भी कैफ़ीन होती है; शाम की ओर विराम दें"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "গ্রিন টিতেও ক্যাফেইন আছে; সন্ধ্যার দিকে বিরতি দিন"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Teh hijau juga berkafein; rehatkan menjelang malam"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Koʻk choyda ham kofein bor; kechga yaqin undan dam oling"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Көк шайда да кофеин бар; кешке қарай одан үзіліс алыңыз"
-          }
-        }
-      }
-    },
-    "habit.caffeine.12": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kahveyi bırakmak zorsa bugün yarım fincanla yetinin"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If giving up coffee is hard, stop at half a cup today"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fällt der Verzicht schwer, reicht heute eine halbe Tasse"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Qəhvədən imtina çətindirsə, bu gün yarım fincanla kifayətlənin"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إن صعب ترك القهوة فنصف فنجان يكفي اليوم"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jika sulit berhenti minum kopi, cukup setengah cangkir hari ini"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اگر کافی چھوڑنا مشکل ہے تو آج آدھا کپ کافی ہے"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اگر ترک قهوه سخت است، امروز نصف فنجان بس است"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si arrêter le café est difficile, une demi-tasse suffira aujourd’hui"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Если отказаться от кофе трудно, сегодня хватит половины чашки"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "コーヒーをやめるのが難しければ、今日は半分にしましょう"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "커피를 끊기 어렵다면 오늘은 반 잔으로"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "如果戒咖啡很难，今天喝半杯就够了"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kung mahirap tumigil sa kape, kalahating tasa na lang ngayon"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ถ้าเลิกกาแฟยาก วันนี้ครึ่งแก้วก็พอ"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si dejar el café cuesta, hoy basta con media taza"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se for difícil largar o café, hoje meia xícara basta"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अगर कॉफ़ी छोड़ना कठिन है तो आज आधा कप काफ़ी है"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "কফি ছাড়া কঠিন হলে আজ আধা কাপেই থামুন"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jika sukar berhenti minum kopi, cukup setengah cawan hari ini"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Qahvadan voz kechish qiyin boʻlsa, bugun yarim piyolada toʻxtang"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кофеден бас тарту қиын болса, бүгін жарты кеседе тоқтаңыз"
-          }
-        }
-      }
-    },
-    "habit.caffeine.13": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gün ışığına çıkmak, bir fincan kahve kadar canlandırır"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stepping into daylight wakes you up as much as a cup of coffee"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tageslicht macht so wach wie eine Tasse Kaffee"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gün işığına çıxmaq bir fincan qəhvə qədər canlandırır"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الخروج إلى ضوء النهار ينعش مثل فنجان قهوة"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keluar ke cahaya siang menyegarkan sama seperti secangkir kopi"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "دن کی روشنی میں نکلنا ایک کپ کافی جتنا تازہ کرتا ہے"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بیرون رفتن در نور روز به اندازهٔ یک فنجان قهوه سرحال می‌کند"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sortir à la lumière du jour réveille autant qu’une tasse de café"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выйти на дневной свет бодрит не хуже чашки кофе"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "日の光を浴びると、コーヒー一杯分すっきりします"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "햇빛을 쬐면 커피 한 잔만큼 상쾌해집니다"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "出门晒晒太阳，和一杯咖啡一样提神"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ang paglabas sa liwanag ng araw ay nakagigising gaya ng isang tasang kape"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ออกไปรับแสงแดดช่วยให้สดชื่นได้เท่ากาแฟหนึ่งแก้ว"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salir a la luz del día despierta tanto como una taza de café"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sair na luz do dia desperta tanto quanto uma xícara de café"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "धूप में निकलना एक कप कॉफ़ी जितना ताज़ा करता है"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "দিনের আলোয় বের হওয়া এক কাপ কফির মতোই সতেজ করে"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keluar ke cahaya siang menyegarkan sama seperti secawan kopi"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kunduzgi yorugʻlikka chiqish bir piyola qahva kabi uygʻotadi"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Күндізгі жарыққа шығу бір кесе кофедей сергітеді"
-          }
-        }
-      }
-    },
-    "habit.caffeine.14": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bugün kaç fincan içtiniz? Bundan sonrası su olsun"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "How many cups today? Water from here on"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wie viele Tassen waren es heute? Ab jetzt Wasser"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu gün neçə fincan içdiniz? Bundan sonra su olsun"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "كم فنجانًا اليوم؟ من الآن الماء"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Berapa cangkir hari ini? Selanjutnya air putih"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "آج کتنے کپ؟ اب سے پانی"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "امروز چند فنجان؟ از این به بعد آب"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Combien de tasses aujourd’hui ? Désormais, de l’eau"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сколько чашек сегодня? Дальше только вода"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今日は何杯飲みましたか。ここからは水にしましょう"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "오늘 몇 잔 드셨나요? 이제부터는 물"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今天喝了几杯？接下来喝水吧"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ilang tasa na ngayon? Tubig na mula ngayon"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "วันนี้ดื่มไปกี่แก้วแล้ว จากนี้ดื่มน้ำนะ"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Cuántas tazas hoy? A partir de ahora, agua"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quantas xícaras hoje? Daqui em diante, água"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आज कितने कप? अब से पानी"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "আজ কত কাপ হলো? এখন থেকে পানি"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Berapa cawan hari ini? Seterusnya air kosong"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bugun necha piyola? Bundan buyon suv"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Бүгін неше кесе? Бұдан былай су"
-          }
-        }
-      }
-    },
-    "habit.caffeine.15": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öğle uykusu yapacaksanız 20 dakikayı geçmesin"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If you nap, keep it under 20 minutes"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wenn Sie ein Nickerchen machen, dann höchstens 20 Minuten"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gündüz yatırsınızsa, 20 dəqiqəni keçməsin"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إن أخذت قيلولة فلا تتجاوز 20 دقيقة"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jika tidur siang, jangan lebih dari 20 menit"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اگر دوپہر کو سوئیں تو 20 منٹ سے زیادہ نہیں"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اگر چرت می‌زنید، بیشتر از 20 دقیقه نشود"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si vous faites une sieste, pas plus de 20 minutes"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Если спите днём, не дольше 20 минут"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "昼寝をするなら20分以内に"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "낮잠은 20분을 넘기지 마세요"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "午睡的话，不要超过20分钟"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kung iidlip, huwag lumampas sa 20 minuto"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ถ้างีบกลางวัน อย่าให้เกิน 20 นาที"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si duerme la siesta, que no pase de 20 minutos"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se for cochilar, não passe de 20 minutos"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अगर दोपहर में सोएँ तो 20 मिनट से ज़्यादा नहीं"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "দুপুরে ঘুমালে 20 মিনিটের বেশি নয়"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jika tidur siang, jangan lebih daripada 20 minit"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kunduzi uxlasangiz, 20 daqiqadan oshirmang"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Күндіз ұйықтасаңыз, 20 минуттан асырмаңыз"
-          }
-        }
-      }
-    },
-    "habit.caffeine.16": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Akşam yemeğini hafif tutmak da uykuya yardım eder"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A light dinner helps sleep too"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ein leichtes Abendessen hilft ebenfalls beim Einschlafen"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yüngül şam yeməyi də yuxuya kömək edir"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "العشاء الخفيف يساعد على النوم أيضًا"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Makan malam yang ringan juga membantu tidur"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ہلکا رات کا کھانا بھی نیند میں مدد کرتا ہے"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "شام سبک هم به خواب کمک می‌کند"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un dîner léger aide aussi à dormir"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Лёгкий ужин тоже помогает сну"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "軽めの夕食も眠りを助けます"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "가벼운 저녁 식사도 잠에 도움이 됩니다"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "清淡的晚餐也有助于睡眠"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nakatutulong din sa tulog ang magaan na hapunan"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "มื้อเย็นเบา ๆ ก็ช่วยให้นอนหลับ"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Una cena ligera también ayuda a dormir"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Um jantar leve também ajuda a dormir"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "हल्का रात का खाना भी नींद में मदद करता है"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "হালকা রাতের খাবারও ঘুমে সাহায্য করে"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Makan malam yang ringan juga membantu tidur"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yengil kechki ovqat ham uyquga yordam beradi"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Жеңіл кешкі ас та ұйқыға көмектеседі"
-          }
-        }
-      }
-    },
-    "habit.caffeine.17": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kafein uykuya dalmayı geciktirir; şimdi ara verin, gece rahat edin"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Caffeine delays falling asleep; take a break now and rest easy tonight"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Koffein verzögert das Einschlafen; jetzt pausieren, nachts ruhig schlafen"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kofein yuxuya getməyi gecikdirir; indi ara verin, gecə rahat yatın"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الكافيين يؤخر النوم؛ توقف الآن وارتح الليلة"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kafein menunda tidur; berhenti sekarang, malam lebih tenang"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "کیفین نیند میں دیر کرتی ہے؛ ابھی وقفہ دیں، رات سکون سے سوئیں"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "کافئین خواب را دیر می‌کند؛ الان بس کنید و شب آرام بخوابید"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La caféine retarde l’endormissement ; une pause maintenant, une nuit sereine"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кофеин откладывает засыпание; сделайте перерыв сейчас и спите спокойно"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "カフェインは寝つきを遅らせます。今やめて、夜はゆっくり休みましょう"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "카페인은 잠드는 것을 늦춥니다. 지금 멈추고 편히 주무세요"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "咖啡因会推迟入睡；现在停下，今晚睡得安稳"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pinatatagal ng caffeine ang pagtulog; huminto na ngayon para panatag mamayang gabi"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "คาเฟอีนทำให้หลับช้า หยุดตอนนี้แล้วคืนนี้จะนอนสบาย"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La cafeína retrasa el sueño; haga una pausa ahora y descanse esta noche"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A cafeína atrasa o sono; dê uma pausa agora e descanse à noite"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कैफ़ीन नींद में देर करती है; अभी रुकिए, रात आराम से सोइए"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ক্যাফেইন ঘুম দেরি করায়; এখন থামুন, রাতে আরামে ঘুমান"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kafein melewatkan tidur; berhenti sekarang, malam lebih tenang"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kofein uxlab qolishni kechiktiradi; hozir tanaffus qiling, kechasi xotirjam dam oling"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кофеин ұйықтап кетуді кешіктіреді; қазір үзіліс жасап, түнде тыныш демалыңыз"
-          }
-        }
-      }
-    },
-    "habit.caffeine.18": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Soğuk bir bardak su öğleden sonra dikkatinizi tazeler"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A cold glass of water refreshes your focus in the afternoon"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ein kaltes Glas Wasser frischt die Konzentration am Nachmittag auf"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir stəkan soyuq su günortadan sonra diqqəti təzələyir"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "كوب ماء بارد ينعش التركيز بعد الظهر"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Segelas air dingin menyegarkan konsentrasi di sore hari"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ٹھنڈے پانی کا ایک گلاس سہ پہر کی توجہ تازہ کرتا ہے"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "یک لیوان آب خنک تمرکز عصر را تازه می‌کند"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un verre d’eau fraîche ravive la concentration l’après-midi"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Стакан прохладной воды освежает внимание после обеда"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "冷たい水を一杯飲むと、午後の集中力がよみがえります"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "시원한 물 한 잔이 오후의 집중력을 깨웁니다"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一杯凉水能让下午的注意力焕然一新"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ang isang basong malamig na tubig ay nagpapasigla ng pokus sa hapon"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "น้ำเย็นหนึ่งแก้วช่วยให้ตั้งสมาธิได้ดีขึ้นในช่วงบ่าย"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un vaso de agua fría refresca la concentración por la tarde"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Um copo de água gelada renova a concentração à tarde"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ठंडे पानी का एक गिलास दोपहर में ध्यान ताज़ा करता है"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "এক গ্লাস ঠান্ডা পানি বিকেলে মনোযোগ ফিরিয়ে আনে"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Segelas air sejuk menyegarkan tumpuan pada waktu petang"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir stakan sovuq suv tushdan keyin diqqatingizni yangilaydi"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Бір стақан салқын су түстен кейін зейініңізді жаңартады"
-          }
-        }
-      }
-    },
-    "habit.caffeine.19": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kahve molası yerine pencereyi açıp beş dakika nefes alın"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Instead of a coffee break, open a window and breathe for five minutes"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statt Kaffeepause: Fenster auf und fünf Minuten durchatmen"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Qəhvə fasiləsi yerinə pəncərəni açıb beş dəqiqə nəfəs alın"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بدل استراحة القهوة افتح النافذة وتنفّس خمس دقائق"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ganti rehat kopi dengan membuka jendela dan bernapas lima menit"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "کافی کے وقفے کی جگہ کھڑکی کھولیں اور پانچ منٹ سانس لیں"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "به جای استراحت قهوه، پنجره را باز کنید و پنج دقیقه نفس بکشید"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Au lieu d’une pause café, ouvrez la fenêtre et respirez cinq minutes"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вместо кофе-брейка откройте окно и подышите пять минут"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "コーヒー休憩の代わりに、窓を開けて5分深呼吸を"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "커피 휴식 대신 창문을 열고 5분 동안 숨을 쉬어 보세요"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "不如把咖啡时间换成开窗深呼吸五分钟"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sa halip na coffee break, buksan ang bintana at huminga nang limang minuto"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "แทนการพักกาแฟ ลองเปิดหน้าต่างหายใจลึก ๆ ห้านาที"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En vez de una pausa para el café, abra la ventana y respire cinco minutos"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Em vez da pausa para o café, abra a janela e respire por cinco minutos"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कॉफ़ी ब्रेक की जगह खिड़की खोलकर पाँच मिनट साँस लीजिए"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "কফি বিরতির বদলে জানালা খুলে পাঁচ মিনিট শ্বাস নিন"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gantikan rehat kopi dengan membuka tingkap dan bernafas lima minit"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Qahva tanaffusi oʻrniga derazani oching va besh daqiqa nafas oling"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кофе үзілісінің орнына терезені ашып, бес минут тыныс алыңыз"
-          }
-        }
-      }
-    },
-    "habit.caffeine.20": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bazı ağrı kesiciler ve soğuk algınlığı ilaçları da kafein içerir"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Some painkillers and cold medicines contain caffeine too"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Auch manche Schmerz- und Erkältungsmittel enthalten Koffein"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bəzi ağrıkəsicilər və soyuqdəymə dərmanları da kofein saxlayır"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بعض المسكنات وأدوية الزكام فيها كافيين أيضًا"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beberapa obat pereda nyeri dan obat flu juga mengandung kafein"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "کچھ درد کش اور زکام کی دوائیں بھی کیفین رکھتی ہیں"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "برخی مسکّن‌ها و داروهای سرماخوردگی هم کافئین دارند"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Certains antidouleurs et médicaments contre le rhume contiennent de la caféine"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Некоторые обезболивающие и средства от простуды тоже содержат кофеин"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "痛み止めや風邪薬の中にもカフェインを含むものがあります"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "일부 진통제와 감기약에도 카페인이 들어 있습니다"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "有些止痛药和感冒药也含咖啡因"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "May caffeine din ang ilang gamot sa sakit at sipon"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ยาแก้ปวดและยาแก้หวัดบางชนิดก็มีคาเฟอีน"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Algunos analgésicos y medicamentos para el resfriado también tienen cafeína"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alguns analgésicos e remédios para gripe também têm cafeína"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कुछ दर्द निवारक और सर्दी की दवाओं में भी कैफ़ीन होती है"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "কিছু ব্যথানাশক ও সর্দির ওষুধেও ক্যাফেইন থাকে"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sesetengah ubat penahan sakit dan ubat selesema juga mengandungi kafein"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Baʼzi ogʻriq qoldiruvchi va shamollashga qarshi dorilarda ham kofein bor"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кейбір ауырсынуды басатын және суық тиюге қарсы дәрілерде де кофеин бар"
-          }
-        }
-      }
-    },
-    "habit.caffeine.21": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demli çayda kafein daha çoktur; açık ya da bitki çayı seçin"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Strong tea has more caffeine; choose weak or herbal tea"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Starker Tee enthält mehr Koffein; lieber dünnen oder Kräutertee"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dəmli çayda kofein daha çoxdur; açıq ya da bitki çayı seçin"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الشاي الثقيل فيه كافيين أكثر؛ اختر الخفيف أو شاي الأعشاب"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Teh pekat lebih banyak kafeinnya; pilih teh encer atau herbal"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "کڑک چائے میں کیفین زیادہ ہوتی ہے؛ ہلکی یا قہوہ لیں"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "چای پررنگ کافئین بیشتری دارد؛ کم‌رنگ یا دمنوش بنوشید"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un thé fort contient plus de caféine ; préférez-le léger ou une tisane"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "В крепком чае больше кофеина; выберите слабый или травяной"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "濃いお茶ほどカフェインが多めです。薄めかハーブティーを"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "진한 차일수록 카페인이 많습니다. 연한 차나 허브차를"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "浓茶咖啡因更多；选淡茶或花草茶"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mas maraming caffeine ang matapang na tsaa; piliin ang mahina o herbal"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ชาเข้มมีคาเฟอีนมากกว่า เลือกชาอ่อนหรือชาสมุนไพร"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El té cargado tiene más cafeína; elija uno suave o una infusión"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chá forte tem mais cafeína; escolha um fraco ou de ervas"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कड़क चाय में कैफ़ीन ज़्यादा होती है; हल्की या हर्बल चुनिए"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "কড়া চায়ে ক্যাফেইন বেশি; হালকা বা ভেষজ চা বেছে নিন"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Teh pekat lebih banyak kafeinnya; pilih teh cair atau herba"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quyuq choyda kofein koʻproq; suyuq yoki oʻt choyini tanlang"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Қою шайда кофеин көбірек; сұйық не шөп шайын таңдаңыз"
-          }
-        }
-      }
-    },
-    "habit.caffeine.22": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bugün yeterince su içtiniz mi? Bir bardak şimdi"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Have you had enough water today? One glass now"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Haben Sie heute genug getrunken? Jetzt ein Glas Wasser"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu gün kifayət qədər su içdinizmi? İndi bir stəkan"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "هل شربت ماءً كافيًا اليوم؟ كوب الآن"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sudah cukup minum air hari ini? Segelas sekarang"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "کیا آج کافی پانی پیا؟ ابھی ایک گلاس"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "امروز به اندازهٔ کافی آب خورده‌اید؟ یک لیوان الان"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avez-vous assez bu aujourd’hui ? Un verre d’eau maintenant"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Достаточно ли вы выпили воды сегодня? Стакан сейчас"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今日は水を十分に飲みましたか。今一杯どうぞ"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "오늘 물은 충분히 드셨나요? 지금 한 잔"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今天水喝够了吗？现在来一杯"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sapat na ba ang ininom mong tubig ngayon? Isang baso ngayon"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "วันนี้ดื่มน้ำพอหรือยัง ดื่มสักแก้วตอนนี้"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Ha bebido suficiente agua hoy? Un vaso ahora"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Você bebeu água suficiente hoje? Um copo agora"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "क्या आज पर्याप्त पानी पिया? अभी एक गिलास"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "আজ যথেষ্ট পানি পান করেছেন? এখন এক গ্লাস"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sudah cukup minum air hari ini? Segelas sekarang"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bugun yetarlicha suv ichdingizmi? Hozir bir stakan"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Бүгін жеткілікті су іштіңіз бе? Қазір бір стақан"
-          }
-        }
-      }
-    },
-    "habit.caffeine.23": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Akşamüstü canınız bir şey isterse kahve yerine meyve"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Craving a snack this afternoon? Fruit instead of coffee"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lust auf einen Snack am Nachmittag? Obst statt Kaffee"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Günortadan sonra nəsə yemək istəyirsiniz? Qəhvə yerinə meyvə"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تشتهي شيئًا بعد العصر؟ فاكهة بدل القهوة"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ingin camilan sore? Buah, bukan kopi"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "سہ پہر کچھ کھانے کو دل چاہے؟ کافی کی جگہ پھل"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عصر هوس خوراکی کرده‌اید؟ به جای قهوه میوه"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Une petite faim l’après-midi ? Un fruit plutôt qu’un café"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Захотелось перекусить? Фрукт вместо кофе"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "午後に小腹が空いたら、コーヒーより果物を"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "오후에 출출하면 커피 대신 과일"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下午嘴馋？用水果代替咖啡"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gusto ng merienda ngayong hapon? Prutas sa halip na kape"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "อยากกินอะไรช่วงบ่าย ผลไม้แทนกาแฟ"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Ganas de picar algo por la tarde? Fruta en lugar de café"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vontade de beliscar à tarde? Fruta em vez de café"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "दोपहर में कुछ खाने का मन? कॉफ़ी की जगह फल"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "বিকেলে কিছু খেতে ইচ্ছে? কফির বদলে ফল"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mahu snek petang? Buah, bukan kopi"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tushdan keyin biror narsa yegingiz keldimi? Qahva oʻrniga meva"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Түстен кейін бірдеңе жегіңіз келді ме? Кофенің орнына жеміс"
-          }
-        }
-      }
-    },
-    "habit.caffeine.24": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kafeine ara verin: uykunuz bu akşam teşekkür edecek"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Take a break from caffeine: your sleep will thank you tonight"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Koffeinpause: Ihr Schlaf wird es Ihnen heute Abend danken"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kofeinə ara verin: yuxunuz bu axşam sizə təşəkkür edəcək"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "استراحة من الكافيين: سيشكرك نومك الليلة"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rehat dari kafein: tidur Anda akan berterima kasih malam ini"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "کیفین سے وقفہ: آج رات آپ کی نیند شکریہ کہے گی"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "به کافئین استراحت بدهید: خوابتان امشب سپاسگزار است"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Une pause sans caféine : votre sommeil vous remerciera ce soir"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Перерыв в кофеине: сон скажет вам спасибо"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "カフェインをひと休み。今夜の眠りが喜びます"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "카페인에 휴식을: 오늘 밤 잠이 고마워할 거예요"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "给咖啡因放个假：今晚的睡眠会感谢你"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Magpahinga sa caffeine: magpapasalamat ang tulog mo mamaya"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ให้คาเฟอีนได้พัก แล้วการนอนคืนนี้จะขอบคุณคุณ"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un descanso de la cafeína: su sueño se lo agradecerá esta noche"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uma pausa na cafeína: seu sono vai agradecer hoje à noite"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कैफ़ीन से विराम: आज रात आपकी नींद धन्यवाद कहेगी"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ক্যাফেইনকে বিরতি দিন: আজ রাতে ঘুম আপনাকে ধন্যবাদ দেবে"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rehat daripada kafein: tidur anda akan berterima kasih malam ini"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kofeindan dam oling: kechasi uyqungiz sizga rahmat aytadi"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кофеиннен үзіліс алыңыз: түнде ұйқыңыз сізге алғыс айтады"
-          }
-        }
-      }
-    },
-    "habit.caffeine.25": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birkaç dakikalık esneme, ikinci kahveden daha çok canlandırır"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A few minutes of stretching perks you up more than a second coffee"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ein paar Minuten Dehnen machen wacher als ein zweiter Kaffee"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir neçə dəqiqəlik dartınma ikinci qəhvədən daha çox canlandırır"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "دقائق من التمدد تنعش أكثر من فنجان قهوة ثانٍ"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beberapa menit peregangan lebih menyegarkan daripada kopi kedua"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "چند منٹ کی کھنچائی دوسرے کپ کافی سے زیادہ تازہ کرتی ہے"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "چند دقیقه کشش بیش از قهوهٔ دوم سرحال می‌کند"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quelques minutes d’étirements réveillent mieux qu’un deuxième café"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Несколько минут растяжки бодрят лучше второй чашки кофе"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "数分のストレッチは、二杯目のコーヒーよりも元気が出ます"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "몇 분의 스트레칭이 두 번째 커피보다 더 개운합니다"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "几分钟的拉伸比第二杯咖啡更提神"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ilang minutong pag-uunat ay mas nakapagpapasigla kaysa ikalawang kape"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ยืดเส้นสักไม่กี่นาทีช่วยให้กระปรี้กระเปร่ากว่ากาแฟแก้วที่สอง"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unos minutos de estiramiento despiertan más que un segundo café"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alguns minutos de alongamento animam mais que um segundo café"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कुछ मिनट की स्ट्रेचिंग दूसरी कॉफ़ी से ज़्यादा ताज़गी देती है"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "কয়েক মিনিট স্ট্রেচিং দ্বিতীয় কাপ কফির চেয়ে বেশি চাঙা করে"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beberapa minit regangan lebih menyegarkan daripada kopi kedua"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir necha daqiqa choʻzilish ikkinchi qahvadan koʻra koʻproq tetiklashtiradi"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Бірнеше минут созылу екінші кофеден гөрі көбірек сергітеді"
-          }
-        }
-      }
-    },
-    "habit.caffeine.26": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ilık süt ya da ılık su, akşama doğru kahveden iyi bir seçimdir"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Warm milk or warm water is a better choice than coffee toward evening"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Warme Milch oder warmes Wasser sind abends besser als Kaffee"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İlıq süd ya da ilıq su axşama doğru qəhvədən yaxşı seçimdir"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الحليب الدافئ أو الماء الدافئ خيار أفضل من القهوة قرب المساء"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Susu hangat atau air hangat lebih baik daripada kopi menjelang malam"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "شام کے قریب نیم گرم دودھ یا پانی کافی سے بہتر ہے"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "شیر یا آب ولرم نزدیک شب از قهوه بهتر است"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le soir, un lait tiède ou de l’eau tiède vaut mieux qu’un café"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Тёплое молоко или тёплая вода к вечеру лучше кофе"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "夕方からは、コーヒーより温かい牛乳や白湯を"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "저녁 무렵엔 커피보다 따뜻한 우유나 미지근한 물"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "傍晚以后，温牛奶或温水比咖啡更好"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mainit na gatas o maligamgam na tubig ang mas mabuti kaysa kape pagdating ng gabi"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ใกล้ค่ำแล้ว นมอุ่นหรือน้ำอุ่นดีกว่ากาแฟ"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leche tibia o agua tibia son mejor opción que el café hacia la noche"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leite morno ou água morna são melhores que café no fim do dia"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "शाम की ओर गुनगुना दूध या गुनगुना पानी कॉफ़ी से बेहतर है"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "সন্ধ্যার দিকে কফির চেয়ে কুসুম গরম দুধ বা পানি ভালো"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Susu suam atau air suam lebih baik daripada kopi menjelang malam"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kechga yaqin qahvadan koʻra iliq sut yoki iliq suv yaxshiroq"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кешке қарай кофеден гөрі жылы сүт не жылы су жақсырақ"
-          }
-        }
-      }
-    },
-    "habit.caffeine.27": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yatmadan 8 saat önce kafeini bırakmak sık önerilen bir alışkanlıktır"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stopping caffeine 8 hours before bed is a widely recommended habit"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "8 Stunden vor dem Schlafen kein Koffein mehr: eine oft empfohlene Gewohnheit"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yatmazdan 8 saat əvvəl kofeini dayandırmaq çox tövsiyə olunan vərdişdir"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ترك الكافيين قبل النوم بثماني ساعات عادة يُنصح بها كثيرًا"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Berhenti kafein 8 jam sebelum tidur adalah kebiasaan yang sering dianjurkan"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "سونے سے 8 گھنٹے پہلے کیفین چھوڑنا اکثر تجویز کی جانے والی عادت ہے"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قطع کافئین 8 ساعت پیش از خواب عادتی است که زیاد توصیه می‌شود"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arrêter la caféine 8 heures avant le coucher est une habitude souvent conseillée"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прекращать кофеин за 8 часов до сна — часто рекомендуемая привычка"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "寝る8時間前にカフェインをやめるのは、よく勧められる習慣です"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "잠들기 8시간 전에 카페인을 끊는 것은 흔히 권하는 습관입니다"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "睡前8小时停止摄入咖啡因是常被推荐的习惯"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ang pagtigil sa caffeine 8 oras bago matulog ay madalas na ipinapayo"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "หยุดคาเฟอีน 8 ชั่วโมงก่อนนอนเป็นนิสัยที่มักแนะนำกัน"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dejar la cafeína 8 horas antes de dormir es un hábito muy recomendado"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parar a cafeína 8 horas antes de dormir é um hábito muito recomendado"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सोने से 8 घंटे पहले कैफ़ीन छोड़ना अक्सर सुझाई जाने वाली आदत है"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ঘুমের 8 ঘণ্টা আগে ক্যাফেইন বন্ধ করা প্রায়ই পরামর্শ দেওয়া অভ্যাস"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Berhenti kafein 8 jam sebelum tidur ialah tabiat yang sering disyorkan"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kofeinni yotishdan 8 soat oldin toʻxtatish keng tavsiya etiladigan odat"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кофеинді жатардан 8 сағат бұрын тоқтату — кең ұсынылатын әдет"
-          }
-        }
-      }
-    },
-    "habit.caffeine.28": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öğleden sonra enerjinin düşmesi olağandır; biraz gün ışığı yeter"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "An afternoon dip in energy is normal; a little daylight is enough"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ein Energietief am Nachmittag ist normal; etwas Tageslicht genügt"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Günortadan sonra enerjinin düşməsi normaldır; bir az gün işığı kifayətdir"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "هبوط الطاقة بعد الظهر أمر طبيعي؛ قليل من ضوء النهار يكفي"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Energi menurun di sore hari itu wajar; sedikit cahaya siang sudah cukup"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "سہ پہر توانائی کا کم ہونا عام بات ہے؛ تھوڑی دھوپ کافی ہے"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "افت انرژی بعدازظهر طبیعی است؛ کمی نور روز کافی است"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Une baisse d’énergie l’après-midi est normale ; un peu de lumière suffit"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Спад сил после обеда — это нормально; хватит немного дневного света"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "午後にエネルギーが下がるのは自然なこと。少し日の光を浴びれば十分です"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "오후에 기운이 떨어지는 건 자연스러운 일. 햇빛 조금이면 충분합니다"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下午精力下降很正常；晒一点太阳就够了"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Normal ang pagbaba ng enerhiya sa hapon; sapat na ang kaunting liwanag ng araw"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "พลังงานตกช่วงบ่ายเป็นเรื่องปกติ รับแสงแดดสักหน่อยก็พอ"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Una bajada de energía por la tarde es normal; basta un poco de luz natural"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A queda de energia à tarde é normal; um pouco de luz do dia basta"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "दोपहर में ऊर्जा घटना सामान्य है; थोड़ी धूप काफ़ी है"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "বিকেলে শক্তি কমে যাওয়া স্বাভাবিক; একটু দিনের আলোই যথেষ্ট"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tenaga menurun pada waktu petang itu biasa; sedikit cahaya siang sudah memadai"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tushdan keyin quvvat pasayishi odatiy; ozgina kunduzgi yorugʻlik yetarli"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Түстен кейін қуаттың төмендеуі қалыпты; аздап күндізгі жарық жеткілікті"
-          }
-        }
-      }
-    },
-    "habit.caffeine.29": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enerji içeceklerinde bir fincan kahve kadar ya da daha çok kafein olabilir"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Energy drinks can have as much caffeine as a cup of coffee, or more"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Energydrinks können so viel Koffein haben wie eine Tasse Kaffee oder mehr"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enerji içkilərində bir fincan qəhvə qədər ya da daha çox kofein ola bilər"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قد يحتوي مشروب الطاقة على كافيين بقدر فنجان قهوة أو أكثر"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Minuman energi bisa berkafein sebanyak secangkir kopi, bahkan lebih"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "انرجی ڈرنک میں ایک کپ کافی جتنی یا اس سے زیادہ کیفین ہو سکتی ہے"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نوشیدنی انرژی‌زا ممکن است به اندازهٔ یک فنجان قهوه یا بیشتر کافئین داشته باشد"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Une boisson énergisante peut contenir autant de caféine qu’un café, voire plus"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "В энергетике может быть столько же кофеина, сколько в чашке кофе, или больше"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "エナジードリンクにはコーヒー一杯と同じかそれ以上のカフェインが入っていることがあります"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "에너지 음료에는 커피 한 잔만큼, 또는 더 많은 카페인이 있을 수 있습니다"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "能量饮料的咖啡因可能和一杯咖啡一样多，甚至更多"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ang energy drink ay maaaring may caffeine na kasindami ng kape, o higit pa"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เครื่องดื่มชูกำลังอาจมีคาเฟอีนเท่ากาแฟหนึ่งแก้วหรือมากกว่า"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las bebidas energéticas pueden tener tanta cafeína como un café, o más"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Energéticos podem ter tanta cafeína quanto um café, ou mais"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "एनर्जी ड्रिंक में एक कप कॉफ़ी जितनी या उससे ज़्यादा कैफ़ीन हो सकती है"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "এনার্জি ড্রিংকে এক কাপ কফির সমান বা তার বেশি ক্যাফেইন থাকতে পারে"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Minuman tenaga boleh berkafein sebanyak secawan kopi, malah lebih"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Energetik ichimliklarda bir piyola qahvachalik yoki undan koʻp kofein boʻlishi mumkin"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Энергетикалық сусындарда бір кесе кофедей не одан көп кофеин болуы мүмкін"
-          }
-        }
-      }
-    },
-    "habit.caffeine.30": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu saatten sonra suyla devam: hem susuzluğa hem uykuya iyi gelir"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stick with water from now on: good for thirst and for sleep"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ab jetzt Wasser: gut gegen Durst und gut für den Schlaf"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bundan sonra su ilə davam: həm susuzluğa, həm yuxuya yaxşıdır"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "من الآن الماء: مفيد للعطش وللنوم"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mulai sekarang air putih: baik untuk rasa haus dan tidur"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اب سے پانی: پیاس کے لیے بھی اچھا، نیند کے لیے بھی"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "از حالا آب: هم برای تشنگی خوب است هم برای خواب"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Désormais, de l’eau : bon pour la soif et pour le sommeil"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Дальше только вода: хорошо и от жажды, и для сна"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ここからは水で。のどの渇きにも眠りにもやさしい選択です"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이제부터 물: 갈증에도 잠에도 좋습니다"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "接下来喝水：解渴又助眠"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tubig na mula ngayon: mabuti sa uhaw at sa tulog"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "จากนี้ดื่มน้ำ ดีทั้งแก้กระหายและการนอน"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A partir de ahora, agua: buena para la sed y para el sueño"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Daqui em diante, água: boa para a sede e para o sono"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अब से पानी: प्यास के लिए भी अच्छा, नींद के लिए भी"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "এখন থেকে পানি: তৃষ্ণার জন্যও ভালো, ঘুমের জন্যও"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mulai sekarang air kosong: baik untuk dahaga dan tidur"
-          }
-        },
-        "uz": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bundan buyon suv iching: chanqoq uchun ham, uyqu uchun ham foydali"
-          }
-        },
-        "kk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Бұдан былай су ішіңіз: шөлге де, ұйқыға да пайдалы"
+            "value": "Ұйқы жоспарымен: жатардан 1 сағат бұрын экрандар және 30 минут бұрын кешкі тәртібіңіз туралы еске салғыштар."
           }
         }
       }
@@ -620607,6 +616497,1239 @@
           "stringUnit": {
             "state": "translated",
             "value": "Айлық күнтізбе"
+          }
+        }
+      }
+    },
+    "notify.cat.morning": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sabah özeti"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morning summary"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morgenübersicht"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Səhər xülasəsi"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملخص الصباح"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ringkasan pagi"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صبح کا خلاصہ"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خلاصهٔ صبح"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Résumé du matin"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Утренняя сводка"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "朝のまとめ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아침 요약"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "早间摘要"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buod sa umaga"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สรุปยามเช้า"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumen de la mañana"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumo da manhã"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुबह का सारांश"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সকালের সারসংক্ষেপ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ringkasan pagi"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ertalabki xulosa"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Таңғы шолу"
+          }
+        }
+      }
+    },
+    "notify.cat.morning.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hava durumu, bugünün özel günleri, gün doğumu ve batımı."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The weather, today's special days, sunrise and sunset."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wetter, besondere Tage, Sonnenauf- und -untergang."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hava, bu günün xüsusi günləri, gün çıxışı və batışı."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الطقس وأيام اليوم الخاصة والشروق والغروب."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuaca, hari istimewa hari ini, matahari terbit dan terbenam."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موسم، آج کے خاص دن، طلوع اور غروبِ آفتاب۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آب‌وهوا، روزهای ویژهٔ امروز، طلوع و غروب آفتاب."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La météo, les jours particuliers, le lever et le coucher du soleil."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Погода, особые дни, восход и закат."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天気、今日の記念日、日の出と日の入り。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "날씨, 오늘의 기념일, 일출과 일몰."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天气、今天的特别日子、日出和日落。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panahon, espesyal na araw ngayon, pagsikat at paglubog ng araw."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สภาพอากาศ วันสำคัญของวันนี้ เวลาพระอาทิตย์ขึ้นและตก"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El tiempo, los días especiales de hoy, la salida y la puesta del sol."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O tempo, as datas especiais de hoje, o nascer e o pôr do sol."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मौसम, आज के विशेष दिन, सूर्योदय और सूर्यास्त।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আবহাওয়া, আজকের বিশেষ দিন, সূর্যোদয় ও সূর্যাস্ত।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuaca, hari istimewa hari ini, matahari terbit dan terbenam."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ob-havo, bugungi maxsus kunlar, quyosh chiqishi va botishi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ауа райы, бүгінгі ерекше күндер, күннің шығуы мен батуы."
+          }
+        }
+      }
+    },
+    "notify.cat.evening": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akşam: günün sözü"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evening: quote of the day"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abends: Zitat des Tages"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Axşam: günün sözü"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المساء: قول اليوم"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malam: kutipan hari ini"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شام: آج کا قول"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عصر: سخن روز"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le soir : citation du jour"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вечер: цитата дня"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜：今日の言葉"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저녁: 오늘의 명언"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "晚间：每日一句"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gabi: kasabihan ng araw"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยามเย็น: คำคมประจำวัน"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noche: frase del día"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noite: frase do dia"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शाम: आज का विचार"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সন্ধ্যা: আজকের উক্তি"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malam: kata-kata hari ini"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kechqurun: kun hikmati"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кеш: күннің нақыл сөзі"
+          }
+        }
+      }
+    },
+    "notify.cat.evening.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ünlü düşünürlerden bir söz, yarının havası ve özel günü."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A quote from a great thinker, tomorrow's weather and special day."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Zitat großer Denker, das Wetter und der besondere Tag von morgen."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Məşhur mütəfəkkirlərdən bir söz, sabahın havası və xüsusi günü."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قول لأحد كبار المفكرين، وطقس الغد ويومه الخاص."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kutipan dari pemikir besar, cuaca dan hari istimewa besok."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کسی بڑے مفکر کا قول، کل کا موسم اور خاص دن۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سخنی از اندیشمندان بزرگ، آب‌وهوا و روز ویژهٔ فردا."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une citation d'un grand penseur, la météo et le jour particulier de demain."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цитата великого мыслителя, погода и особый день завтра."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "偉大な思想家の言葉、明日の天気と記念日。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "위대한 사상가의 명언, 내일의 날씨와 기념일."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一句伟大思想家的名言，以及明天的天气和特别日子。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kasabihan mula sa dakilang palaisip, panahon at espesyal na araw bukas."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำคมจากนักคิดผู้ยิ่งใหญ่ สภาพอากาศและวันสำคัญของพรุ่งนี้"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una frase de un gran pensador, el tiempo y el día especial de mañana."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma frase de um grande pensador, o tempo e a data especial de amanhã."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किसी महान विचारक का विचार, कल का मौसम और विशेष दिन।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "একজন মহান চিন্তাবিদের উক্তি, আগামীকালের আবহাওয়া ও বিশেষ দিন।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kata-kata pemikir agung, cuaca dan hari istimewa esok."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buyuk mutafakkirlardan hikmat, ertangi ob-havo va maxsus kun."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ұлы ойшылдардың нақыл сөзі, ертеңгі ауа райы мен ерекше күн."
+          }
+        }
+      }
+    },
+    "digest.morning": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günaydın · %1$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good morning · %1$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guten Morgen · %1$@"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sabahınız xeyir · %1$@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صباح الخير · %1$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selamat pagi · %1$@"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صبح بخیر · %1$@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صبح بخیر · %1$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bonjour · %1$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доброе утро · %1$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "おはようございます · %1$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "좋은 아침입니다 · %1$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "早上好 · %1$@"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magandang umaga · %1$@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อรุณสวัสดิ์ · %1$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buenos días · %1$@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bom dia · %1$@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुप्रभात · %1$@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সুপ্রভাত · %1$@"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selamat pagi · %1$@"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xayrli tong · %1$@"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Қайырлы таң · %1$@"
+          }
+        }
+      }
+    },
+    "digest.evening": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günün sözü"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quote of the day"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zitat des Tages"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günün sözü"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قول اليوم"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kutipan hari ini"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آج کا قول"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سخن روز"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citation du jour"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цитата дня"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日の言葉"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘의 명언"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日一句"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kasabihan ng araw"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำคมประจำวัน"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frase del día"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frase do dia"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज का विचार"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজকের উক্তি"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kata-kata hari ini"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kun hikmati"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Күннің нақыл сөзі"
+          }
+        }
+      }
+    },
+    "digest.sun": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gün doğumu %1$@ · Gün batımı %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunrise %1$@ · Sunset %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonnenaufgang %1$@ · Sonnenuntergang %2$@"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gün çıxır %1$@ · Gün batır %2$@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشروق %1$@ · الغروب %2$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terbit %1$@ · Terbenam %2$@"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طلوع %1$@ · غروب %2$@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طلوع %1$@ · غروب %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lever %1$@ · Coucher %2$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Восход %1$@ · Закат %2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日の出 %1$@ · 日の入り %2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일출 %1$@ · 일몰 %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日出 %1$@ · 日落 %2$@"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagsikat %1$@ · Paglubog %2$@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พระอาทิตย์ขึ้น %1$@ · ตก %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salida del sol %1$@ · Puesta %2$@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nascer do sol %1$@ · Pôr do sol %2$@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सूर्योदय %1$@ · सूर्यास्त %2$@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সূর্যোদয় %1$@ · সূর্যাস্ত %2$@"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terbit %1$@ · Terbenam %2$@"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quyosh chiqishi %1$@ · Botishi %2$@"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Күн шығуы %1$@ · Күн батуы %2$@"
+          }
+        }
+      }
+    },
+    "digest.tomorrow": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarın: %1$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomorrow: %1$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morgen: %1$@"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sabah: %1$@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غدًا: %1$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besok: %1$@"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کل: %1$@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فردا: %1$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demain : %1$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завтра: %1$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "明日：%1$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내일: %1$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "明天：%1$@"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bukas: %1$@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พรุ่งนี้: %1$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mañana: %1$@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amanhã: %1$@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कल: %1$@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আগামীকাল: %1$@"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esok: %1$@"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ertaga: %1$@"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ертең: %1$@"
+          }
+        }
+      }
+    },
+    "digest.tonight": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu gece: %1$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonight: %1$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute Nacht: %1$@"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu gecə: %1$@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الليلة: %1$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malam ini: %1$@"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آج رات: %1$@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "امشب: %1$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette nuit : %1$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этой ночью: %1$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今夜：%1$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 밤: %1$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今晚：%1$@"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngayong gabi: %1$@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คืนนี้: %1$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta noche: %1$@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta noite: %1$@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज रात: %1$@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজ রাতে: %1$@"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malam ini: %1$@"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kecha: %1$@"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бүгін түнде: %1$@"
           }
         }
       }
