@@ -519,6 +519,13 @@ class MoreScreensTest {
     @Test fun morning() {
         seedWeather()
         shot("tr-gunaydin") { MorningCard {} }
+        // Müziği aç (soru 27): alarmın bağlantısı varsa günaydın kartının başında
+        shot("tr-gunaydin-muzik") { MorningCard("https://open.spotify.com/playlist/37i9dQZF1DX0XUsuxWHRQd") {} }
+        org.junit.Assert.assertEquals("https://radyo.example.org/canli", MusicLink.normalize(" radyo.example.org/canli "))
+        org.junit.Assert.assertEquals("spotify:playlist:1", MusicLink.normalize("spotify:playlist:1"))
+        org.junit.Assert.assertNull(MusicLink.normalize("radyo dinle"))
+        org.junit.Assert.assertEquals("", MusicLink.normalize("  "))
+        org.junit.Assert.assertEquals("https://youtu.be/x", AlarmItem.fromJson(AlarmItem(hour = 7, minute = 0, link = "https://youtu.be/x").toJson()).link)
     }
     @Test fun journalAndPlanner() {
         // Toplantı planlayıcı: Londra, New York, Tokyo

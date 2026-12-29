@@ -65,12 +65,12 @@ class AlarmActivity : ComponentActivity() {
         setContent {
             AppTheme {
                 var morning by remember { mutableStateOf(false) }
+                val alarm = remember { if (kind == "alarm") AlarmItem.find(id) else null }
                 if (morning) {
-                    MorningCard { finish() }
+                    MorningCard(alarm?.link.orEmpty()) { finish() }
                     return@AppTheme
                 }
                 val now = rememberNow()
-                val alarm = remember { if (kind == "alarm") AlarmItem.find(id) else null }
                 // Kapatınca: uyku düzeni kaydı (2. analiz #47) ve günaydın kartı
                 fun dismissed() {
                     SoundService.stop(this@AlarmActivity, "prealarm")
@@ -134,7 +134,7 @@ fun greeting(hour: Int): String = L(
 
 /** Günaydın kartı: hava Open-Meteo'dan (atıf altta), vakit ve özel günler telefonda hesaplanır */
 @Composable
-fun MorningCard(onDone: () -> Unit) {
+fun MorningCard(link: String = "", onDone: () -> Unit) {
     val place = AppPlace.current()
     val now = remember { Instant.now() }
     val today = place.today(now)
@@ -149,6 +149,11 @@ fun MorningCard(onDone: () -> Unit) {
         Spacer(Modifier.height(24.dp))
         Text(greeting(now.atZone(ZoneId.systemDefault()).hour), color = Theme.c.ink, fontSize = 34.sp, fontWeight = FontWeight.Bold)
         Text(Fmt.longDate(LocalDate.now()), color = Theme.c.muted, fontSize = 16.sp)
+        // Müziği aç (soru 27): alarmın bağlantısı Spotify, YouTube ya da radyo uygulamasında açılır
+        if (link.isNotEmpty()) {
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            RoundButton(L("alarm.link.open"), true, "music", Modifier.fillMaxWidth()) { MusicLink.open(ctx, link) }
+        }
         weather?.daily?.firstOrNull { it.date == today }?.let { day ->
             val code = WeatherCode.of(day.code)
             AppCard {

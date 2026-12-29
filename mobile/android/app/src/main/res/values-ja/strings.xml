@@ -2886,9 +2886,9 @@
     <string name="desk_h12">12時間表示</string>
     <string name="desk_macNote">礼拝の通知はiPhoneアプリにあります。</string>
     <string name="alarm_link">音楽のリンク</string>
-    <string name="alarm_link_placeholder">Spotify または YouTube のリンク</string>
-    <string name="alarm_link_note">アラームが鳴るとリンクが Spotify または YouTube アプリで開きます。1分以内に止めないとアラーム音も鳴ります。スマホがロック中なら、音楽はロック解除後に始まります。Spotify が自動で再生するかどうかは Spotify アプリによります。</string>
-    <string name="alarm_link_invalid">Spotify または YouTube のリンクではありません。</string>
+    <string name="alarm_link_placeholder">Spotify、YouTube、ラジオのリンク</string>
+    <string name="alarm_link_note">アラームは本来の音で鳴ります。止めた後、おはようカードに「音楽を開く」が表示され、Spotify、YouTube、ラジオアプリでリンクが開きます。</string>
+    <string name="alarm_link_invalid">リンクではありません（https:// で始めてください）。</string>
     <string name="alarm_link_try">試す</string>
     <string name="alarm_link_open">音楽を開く</string>
     <string name="alarm_smart">スマートアラーム</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">ダイナミックアイランドに天気</string>
     <string name="live_clock_bar">ステータスバーに時計</string>
     <string name="live_weather_bar">ステータスバーに天気</string>
+    <string name="alarm_quickInH">%1$s時間後</string>
+    <string name="alarm_quickEdit">クイックアラームを選ぶ</string>
+    <string name="alarm_sec_wake">目覚め</string>
+    <string name="alarm_sec_before">アラームの前</string>
+    <string name="alarm_sec_default">標準</string>
     <string name="app_name">時刻と日付</string>
 </resources>

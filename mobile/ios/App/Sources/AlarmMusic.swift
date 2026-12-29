@@ -135,9 +135,11 @@ struct AlarmMusicSection: View {
     @State private var error: String?
     /// Uygulamanın ses kitaplığı (AlarmTones; 2. analiz #3)
     @State private var library = false
+    @Environment(\.openURL) private var openURL
 
+    /// Yalnız satırlar (29 Aralık 2026 düzeni): düzenleyicinin "Ses" bölümünün içinde; notlar "Nasıl çalışır?"ta
     var body: some View {
-        Section {
+        Group {
             // Sayfalar tek satıra bağlı (29 Aralık 2026, patronun bildirimi: Section'a bağlı sayfa her satıra ayrı
             // bağlandığı için ses kitaplığı açılıp hemen kapanıyordu)
             LabeledContent(L("alarm.music")) {
@@ -188,8 +190,16 @@ struct AlarmMusicSection: View {
                 }
             }
             if let error { Text(error).font(.footnote).foregroundStyle(Theme.err) }
-        } footer: {
-            Text(L("alarm.music.note"))
+            // Müzik bağlantısı (soru 27): kapatınca günaydın kartında "Müziği aç"
+            let norm = MusicLink.normalize(item.link)
+            HStack {
+                TextField(L("alarm.link.placeholder"), text: $item.link)
+                    .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
+                if let norm, !norm.isEmpty, let url = URL(string: norm) {
+                    Button(L("alarm.link.try")) { openURL(url) }.buttonStyle(.borderless)
+                }
+            }
+            if norm == nil { Text(L("alarm.link.invalid")).font(.footnote).foregroundStyle(Theme.err) }
         }
     }
 

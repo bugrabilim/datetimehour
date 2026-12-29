@@ -158,8 +158,7 @@ class AlarmRiseSnoozeTest {
         assertEquals(g, back)
     }
 
-    /** Telefondaki şarkı (27 Aralık 2026, iOS'taki gibi) ve akıllı alarm penceresi: JSON'da korunma; eski Spotify/YouTube
-     *  bağlantısı okunmaz */
+    /** Telefondaki şarkı (27 Aralık 2026, iOS'taki gibi) ve akıllı alarm penceresi: JSON'da korunma; bağlantı korunur */
     @Test fun musicAndSmart() {
         val a = AlarmItem(hour = 7, minute = 0, days = listOf(1, 2, 3, 4, 5), music = "ab12cd34", musicName = "Şarkı", musicStart = 42, smart = 20)
         val back = AlarmItem.fromJson(JSONObject(a.toJson().toString()))
@@ -169,7 +168,8 @@ class AlarmRiseSnoozeTest {
             .put("vibrate", false).put("volume", 50).put("task", "light"))
         assertEquals("", old.music); assertEquals(0, old.smart)
         assertEquals("math", old.effectiveTask) // ışık görevi kalktı
-        org.junit.Assert.assertFalse(old.toJson().has("link")); org.junit.Assert.assertFalse(old.toJson().has("volume"))
+        // Bağlantı 29 Aralık 2026'dan beri yine alan (soru 27): kapatınca günaydın kartında "Müziği aç"
+        assertEquals("https://youtu.be/dQw4w9WgXcQ", old.link); org.junit.Assert.assertFalse(old.toJson().has("volume"))
     }
 
     /** Akıllı alarmla erken çalma: tekrarlayan alarmın o çalması atlanır, bir kezlik alarm kapanır */

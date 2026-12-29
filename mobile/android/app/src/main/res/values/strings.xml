@@ -2886,9 +2886,9 @@
     <string name="desk_h12">12-hour clock</string>
     <string name="desk_macNote">Prayer notifications are in the iPhone app.</string>
     <string name="alarm_link">Music link</string>
-    <string name="alarm_link_placeholder">Spotify or YouTube link</string>
-    <string name="alarm_link_note">When the alarm rings, the link opens in the Spotify or YouTube app; if you don\'t turn it off within 1 minute, the alarm sound plays too. If the phone is locked, the music starts once you unlock it; whether Spotify starts playing by itself depends on the Spotify app.</string>
-    <string name="alarm_link_invalid">This is not a Spotify or YouTube link.</string>
+    <string name="alarm_link_placeholder">Spotify, YouTube or radio link</string>
+    <string name="alarm_link_note">The alarm rings with its own sound. After you stop it, \"Open the music\" appears on the good morning card and opens the link in Spotify, YouTube or your radio app.</string>
+    <string name="alarm_link_invalid">This isn\'t a link (it should start with https://).</string>
     <string name="alarm_link_try">Try</string>
     <string name="alarm_link_open">Open the music</string>
     <string name="alarm_smart">Smart alarm</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">Weather in Dynamic Island</string>
     <string name="live_clock_bar">Clock in status bar</string>
     <string name="live_weather_bar">Weather in status bar</string>
+    <string name="alarm_quickInH">In %1$s h</string>
+    <string name="alarm_quickEdit">Choose quick alarms</string>
+    <string name="alarm_sec_wake">Waking up</string>
+    <string name="alarm_sec_before">Before the alarm</string>
+    <string name="alarm_sec_default">Default</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

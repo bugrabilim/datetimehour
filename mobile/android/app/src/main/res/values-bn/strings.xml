@@ -2886,9 +2886,9 @@
     <string name="desk_h12">12 ঘণ্টার ঘড়ি</string>
     <string name="desk_macNote">নামাজের নোটিফিকেশন iPhone অ্যাপে রয়েছে।</string>
     <string name="alarm_link">সংগীতের লিংক</string>
-    <string name="alarm_link_placeholder">Spotify বা YouTube লিংক</string>
-    <string name="alarm_link_note">অ্যালার্ম বাজলে লিংকটি Spotify বা YouTube অ্যাপে খোলে; 1 মিনিটের মধ্যে বন্ধ না করলে অ্যালার্মের শব্দও বাজে। ফোন লক থাকলে আনলক করার পর সংগীত শুরু হয়; Spotify নিজে থেকে বাজানো শুরু করবে কিনা তা Spotify অ্যাপের ওপর নির্ভর করে।</string>
-    <string name="alarm_link_invalid">এটি Spotify বা YouTube লিংক নয়।</string>
+    <string name="alarm_link_placeholder">Spotify, YouTube বা রেডিওর লিংক</string>
+    <string name="alarm_link_note">অ্যালার্ম নিজের শব্দে বাজে। বন্ধ করার পর সুপ্রভাত কার্ডে \"সংগীত খুলুন\" দেখা যায়; লিংকটি Spotify, YouTube বা রেডিও অ্যাপে খোলে।</string>
+    <string name="alarm_link_invalid">এটি লিংক নয় (https:// দিয়ে শুরু হওয়া উচিত)।</string>
     <string name="alarm_link_try">চেষ্টা করুন</string>
     <string name="alarm_link_open">সংগীত খুলুন</string>
     <string name="alarm_smart">স্মার্ট অ্যালার্ম</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">Dynamic Island-এ আবহাওয়া</string>
     <string name="live_clock_bar">স্ট্যাটাস বারে ঘড়ি</string>
     <string name="live_weather_bar">স্ট্যাটাস বারে আবহাওয়া</string>
+    <string name="alarm_quickInH">%1$s ঘণ্টা পর</string>
+    <string name="alarm_quickEdit">দ্রুত অ্যালার্ম বেছে নিন</string>
+    <string name="alarm_sec_wake">জেগে ওঠা</string>
+    <string name="alarm_sec_before">অ্যালার্মের আগে</string>
+    <string name="alarm_sec_default">ডিফল্ট</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

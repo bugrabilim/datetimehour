@@ -152,6 +152,15 @@ class ScreenshotTest {
             AlarmItem(id = "c", hour = 6, minute = 0, label = "Sabah yürüyüşü", days = AlarmItem.WEEKDAYS, sun = "rise", task = "steps")))
         tool("tr-alarm", "alarm")
         AlarmItem.save(emptyList())
+        tool("tr-alarm-bos", "alarm")
+        // Düzenleme sayfası (29 Aralık 2026 düzeni): bölümler kapalı ve Uyanma açık
+        val item = AlarmItem(id = "a", hour = 7, minute = 0, days = AlarmItem.WEEKDAYS, snooze = 10, task = "math", preAlarm = 10, rise = true,
+            link = "https://open.spotify.com/playlist/x")
+        for ((name, sec) in listOf("tr-alarm-duzenle" to "", "tr-alarm-duzenle-uyanma" to "wake", "tr-alarm-duzenle-ses" to "sound")) {
+            captureRoboImage("$dir/$name.png") {
+                AppTheme { AlarmEditor(item, isNew = false, onDismiss = {}, onDelete = {}, inDialog = false, openSection = sec) {} }
+            }
+        }
     }
     @Test fun stopwatches() {
         // Ana kronometre durmuş, iki ek kronometre: biri sayıyor (Fırın), biri durmuş

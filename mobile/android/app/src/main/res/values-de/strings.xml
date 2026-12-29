@@ -2886,9 +2886,9 @@
     <string name="desk_h12">12-Stunden-Format</string>
     <string name="desk_macNote">Gebetsbenachrichtigungen gibt es in der iPhone-App.</string>
     <string name="alarm_link">Musiklink</string>
-    <string name="alarm_link_placeholder">Spotify- oder YouTube-Link</string>
-    <string name="alarm_link_note">Beim Klingeln öffnet sich der Link in der Spotify- oder YouTube-App; schalten Sie den Wecker nicht innerhalb von 1 Minute aus, ertönt zusätzlich der Weckton. Ist das Telefon gesperrt, startet die Musik nach dem Entsperren; ob Spotify von selbst abspielt, hängt von der Spotify-App ab.</string>
-    <string name="alarm_link_invalid">Das ist kein Spotify- oder YouTube-Link.</string>
+    <string name="alarm_link_placeholder">Spotify-, YouTube- oder Radio-Link</string>
+    <string name="alarm_link_note">Der Wecker klingelt mit seinem eigenen Ton. Nach dem Ausschalten erscheint auf der Guten-Morgen-Karte „Musik öffnen“; der Link öffnet sich in Spotify, YouTube oder deiner Radio-App.</string>
+    <string name="alarm_link_invalid">Das ist kein Link (er sollte mit https:// beginnen).</string>
     <string name="alarm_link_try">Testen</string>
     <string name="alarm_link_open">Musik öffnen</string>
     <string name="alarm_smart">Intelligenter Wecker</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">Wetter in der Dynamic Island</string>
     <string name="live_clock_bar">Uhr in der Statusleiste</string>
     <string name="live_weather_bar">Wetter in der Statusleiste</string>
+    <string name="alarm_quickInH">In %1$s Std.</string>
+    <string name="alarm_quickEdit">Schnellwecker wählen</string>
+    <string name="alarm_sec_wake">Aufwachen</string>
+    <string name="alarm_sec_before">Vor dem Wecker</string>
+    <string name="alarm_sec_default">Standard</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

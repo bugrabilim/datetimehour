@@ -2886,9 +2886,9 @@
     <string name="desk_h12">ساعت 12 ساعته</string>
     <string name="desk_macNote">اعلان‌های نماز در برنامهٔ آیفون است.</string>
     <string name="alarm_link">پیوند موسیقی</string>
-    <string name="alarm_link_placeholder">پیوند Spotify یا YouTube</string>
-    <string name="alarm_link_note">هنگام زنگ، پیوند در برنامهٔ Spotify یا YouTube باز می‌شود؛ اگر ظرف 1 دقیقه خاموشش نکنید، صدای هشدار هم پخش می‌شود. اگر گوشی قفل باشد، موسیقی پس از باز کردن قفل شروع می‌شود؛ پخش خودکار Spotify به خود برنامهٔ Spotify بستگی دارد.</string>
-    <string name="alarm_link_invalid">این پیوند Spotify یا YouTube نیست.</string>
+    <string name="alarm_link_placeholder">پیوند Spotify، YouTube یا رادیو</string>
+    <string name="alarm_link_note">زنگ با صدای خودش به صدا درمی‌آید. پس از خاموش کردن، «باز کردن موسیقی» در کارت صبح بخیر ظاهر می‌شود و پیوند در Spotify، YouTube یا برنامهٔ رادیو باز می‌شود.</string>
+    <string name="alarm_link_invalid">این پیوند نیست (باید با https:// شروع شود).</string>
     <string name="alarm_link_try">امتحان</string>
     <string name="alarm_link_open">باز کردن موسیقی</string>
     <string name="alarm_smart">هشدار هوشمند</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">آب‌وهوا در Dynamic Island</string>
     <string name="live_clock_bar">ساعت در نوار وضعیت</string>
     <string name="live_weather_bar">آب‌وهوا در نوار وضعیت</string>
+    <string name="alarm_quickInH">%1$s ساعت بعد</string>
+    <string name="alarm_quickEdit">انتخاب زنگ‌های سریع</string>
+    <string name="alarm_sec_wake">بیدار شدن</string>
+    <string name="alarm_sec_before">پیش از زنگ</string>
+    <string name="alarm_sec_default">پیش‌فرض</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

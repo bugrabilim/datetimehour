@@ -2886,9 +2886,9 @@
     <string name="desk_h12">12 сағаттық сағат</string>
     <string name="desk_macNote">Намаз хабарландырулары iPhone қолданбасында.</string>
     <string name="alarm_link">Музыка сілтемесі</string>
-    <string name="alarm_link_placeholder">Spotify не YouTube сілтемесі</string>
-    <string name="alarm_link_note">Оятқыш шырылдағанда сілтеме Spotify не YouTube қолданбасында ашылады; 1 минут ішінде өшірмесеңіз, оятқыш дыбысы да ойналады. Телефон құлыптаулы болса, музыка құлыпты ашқанда басталады; Spotify-дың өзі ойната бастауы Spotify қолданбасына байланысты.</string>
-    <string name="alarm_link_invalid">Бұл Spotify не YouTube сілтемесі емес.</string>
+    <string name="alarm_link_placeholder">Spotify, YouTube немесе радио сілтемесі</string>
+    <string name="alarm_link_note">Оятқыш өз дыбысымен шырылдайды. Өшіргеннен кейін қайырлы таң картасында «Музыканы ашу» шығады; сілтеме Spotify, YouTube немесе радио қолданбасында ашылады.</string>
+    <string name="alarm_link_invalid">Бұл сілтеме емес (https:// деп басталуы керек).</string>
     <string name="alarm_link_try">Байқап көру</string>
     <string name="alarm_link_open">Музыканы ашу</string>
     <string name="alarm_smart">Ақылды оятқыш</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">Dynamic Island-та ауа райы</string>
     <string name="live_clock_bar">Күй жолағында сағат</string>
     <string name="live_weather_bar">Күй жолағында ауа райы</string>
+    <string name="alarm_quickInH">%1$s сағаттан кейін</string>
+    <string name="alarm_quickEdit">Жылдам оятқыштарды таңдау</string>
+    <string name="alarm_sec_wake">Ояну</string>
+    <string name="alarm_sec_before">Оятқыштан бұрын</string>
+    <string name="alarm_sec_default">Әдепкі</string>
     <string name="app_name">Уақыт және дата</string>
 </resources>

@@ -2886,9 +2886,9 @@
     <string name="desk_h12">12 soatlik soat</string>
     <string name="desk_macNote">Namoz bildirishnomalari iPhone ilovasida.</string>
     <string name="alarm_link">Musiqa havolasi</string>
-    <string name="alarm_link_placeholder">Spotify yoki YouTube havolasi</string>
-    <string name="alarm_link_note">Budilnik jiringlaganda havola Spotify yoki YouTube ilovasida ochiladi; 1 daqiqa ichida oʻchirmasangiz, budilnik ovozi ham chalinadi. Telefon qulflangan boʻlsa, musiqa qulfni ochganingizda boshlanadi; Spotify oʻzi ijro etishni boshlashi Spotify ilovasiga bogʻliq.</string>
-    <string name="alarm_link_invalid">Bu Spotify yoki YouTube havolasi emas.</string>
+    <string name="alarm_link_placeholder">Spotify, YouTube yoki radio havolasi</string>
+    <string name="alarm_link_note">Budilnik o‘z ovozi bilan chaladi. O‘chirganingizdan keyin xayrli tong kartasida \"Musiqani ochish\" chiqadi; havola Spotify, YouTube yoki radio ilovasida ochiladi.</string>
+    <string name="alarm_link_invalid">Bu havola emas (https:// bilan boshlanishi kerak).</string>
     <string name="alarm_link_try">Sinab koʻrish</string>
     <string name="alarm_link_open">Musiqani ochish</string>
     <string name="alarm_smart">Aqlli budilnik</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">Dynamic Island’da ob-havo</string>
     <string name="live_clock_bar">Holat panelida soat</string>
     <string name="live_weather_bar">Holat panelida ob-havo</string>
+    <string name="alarm_quickInH">%1$s soatdan keyin</string>
+    <string name="alarm_quickEdit">Tezkor budilniklarni tanlash</string>
+    <string name="alarm_sec_wake">Uyg‘onish</string>
+    <string name="alarm_sec_before">Budilnikdan oldin</string>
+    <string name="alarm_sec_default">Standart</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

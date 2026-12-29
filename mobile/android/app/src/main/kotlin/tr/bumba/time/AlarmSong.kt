@@ -73,7 +73,7 @@ object AlarmSong {
 
 /** Alarm düzenleyicisindeki "Müzik" satırı: seçili şarkı, Dosyalardan seç, kaldır (iOS'taki AlarmMusicSection) */
 @Composable
-fun AlarmSongRow(key: String, name: String, onChange: (String, String, Int) -> Unit) {
+fun AlarmSongRow(key: String, name: String, showNote: Boolean = true, onChange: (String, String, Int) -> Unit) {
     val context = LocalContext.current
     var trim by remember { mutableStateOf<Pair<String, String>?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -95,7 +95,7 @@ fun AlarmSongRow(key: String, name: String, onChange: (String, String, Int) -> U
         if (key.isNotEmpty()) Text(L("alarm.music.clear"), Modifier.fillMaxWidth().clickable { onChange("", "", 0) }.padding(vertical = 8.dp),
             color = Theme.c.err, fontSize = 15.sp)
         error?.let { Text(it, color = Theme.c.err, fontSize = 12.sp) }
-        Text(L("alarm.music.noteAll"), color = Theme.c.muted, fontSize = 12.sp)
+        if (showNote) Text(L("alarm.music.noteAll"), color = Theme.c.muted, fontSize = 12.sp)
     }
     trim?.let { (k, n) ->
         AlarmSongTrimDialog(k, n, onSave = { start -> trim = null; onChange(k, n, start) },

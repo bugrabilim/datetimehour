@@ -2886,9 +2886,9 @@
     <string name="desk_h12">12 घंटे की घड़ी</string>
     <string name="desk_macNote">नमाज़ की सूचनाएँ iPhone ऐप में हैं।</string>
     <string name="alarm_link">संगीत लिंक</string>
-    <string name="alarm_link_placeholder">Spotify या YouTube लिंक</string>
-    <string name="alarm_link_note">अलार्म बजने पर लिंक Spotify या YouTube ऐप में खुलता है; 1 मिनट में बंद न करें तो अलार्म की आवाज़ भी बजती है। फ़ोन लॉक हो तो अनलॉक करने पर संगीत शुरू होता है; Spotify अपने-आप चलेगा या नहीं, यह Spotify ऐप पर निर्भर है।</string>
-    <string name="alarm_link_invalid">यह Spotify या YouTube लिंक नहीं है।</string>
+    <string name="alarm_link_placeholder">Spotify, YouTube या रेडियो लिंक</string>
+    <string name="alarm_link_note">अलार्म अपनी आवाज़ में बजता है। बंद करने के बाद सुप्रभात कार्ड पर \"संगीत खोलें\" दिखता है और लिंक Spotify, YouTube या रेडियो ऐप में खुलता है।</string>
+    <string name="alarm_link_invalid">यह लिंक नहीं है (https:// से शुरू होना चाहिए)।</string>
     <string name="alarm_link_try">आज़माएँ</string>
     <string name="alarm_link_open">संगीत खोलें</string>
     <string name="alarm_smart">स्मार्ट अलार्म</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">Dynamic Island में मौसम</string>
     <string name="live_clock_bar">स्टेटस बार में घड़ी</string>
     <string name="live_weather_bar">स्टेटस बार में मौसम</string>
+    <string name="alarm_quickInH">%1$s घंटे बाद</string>
+    <string name="alarm_quickEdit">त्वरित अलार्म चुनें</string>
+    <string name="alarm_sec_wake">जागना</string>
+    <string name="alarm_sec_before">अलार्म से पहले</string>
+    <string name="alarm_sec_default">डिफ़ॉल्ट</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

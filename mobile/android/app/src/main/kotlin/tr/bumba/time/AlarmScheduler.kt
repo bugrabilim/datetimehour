@@ -66,6 +66,9 @@ data class AlarmItem(
     val music: String = "",
     val musicName: String = "",
     val musicStart: Int = 0,
+    /** Müzik bağlantısı (29 Aralık 2026, patronun kararı soru 27): alarm kendi sesiyle çalar, kapatınca günaydın kartında
+     *  "Müziği aç" bu bağlantıyı (Spotify, YouTube, radyo) kendi uygulamasında açar; iOS ile aynı alan */
+    val link: String = "",
     /** Akıllı alarm (31 Ekim 2026; iOS ile aynı alan): alarmdan önceki bu kadar dakikada uyku oturumu hafif uyku (hareket)
      *  algılarsa erken çalar; 0 = kapalı (SmartSleep) */
     val smart: Int = 0,
@@ -218,7 +221,7 @@ data class AlarmItem(
         .put("sound", sound).put("snoozeMax", snoozeMax).put("rise", rise).put("skipHolidays", skipHolidays)
         .put("sunrise", sunrise).put("task", task).put("taskLevel", taskLevel).put("code", code).put("wakeCheck", wakeCheck)
         .put("preNotify", preNotify).put("speak", speak).put("date", date).put("every", every).put("anchor", anchor).put("until", until)
-        .put("music", music).put("musicName", musicName).put("musicStart", musicStart).put("smart", smart).put("preAlarm", preAlarm)
+        .put("music", music).put("musicName", musicName).put("musicStart", musicStart).put("link", link).put("smart", smart).put("preAlarm", preAlarm)
         .put("sleepPlan", sleepPlan)
         .put("snoozeShrink", snoozeShrink).put("snoozeEnd", snoozeEnd).put("tz", tz).put("sun", sun).put("sunOffset", sunOffset)
         .put("chain", JSONArray(chain))
@@ -286,7 +289,7 @@ data class AlarmItem(
                 o.optString("task", "none"), o.optInt("taskLevel", 2), o.optString("code", ""), o.optBoolean("wakeCheck", false),
                 o.optInt("preNotify", 0), o.optBoolean("speak", false),
                 o.optString("date", ""), o.optInt("every", 1), o.optString("anchor", ""), o.optString("until", ""),
-                music = o.optString("music", ""), musicName = o.optString("musicName", ""), musicStart = o.optInt("musicStart", 0),
+                music = o.optString("music", ""), musicName = o.optString("musicName", ""), musicStart = o.optInt("musicStart", 0), link = o.optString("link", ""),
                 smart = o.optInt("smart", 0), preAlarm = o.optInt("preAlarm", 0),
                 sleepPlan = o.optBoolean("sleepPlan", false),
                 snoozeShrink = o.optBoolean("snoozeShrink", false), snoozeEnd = o.optString("snoozeEnd", ""),
@@ -688,5 +691,25 @@ class AlarmPreReceiver : BroadcastReceiver() {
 class RescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(c: Context, intent: Intent) {
         AlarmScheduler.restoreAll(c)
+    }
+}
+
+
+/** Müzik bağlantısı (soru 27): boşsa "", geçersizse null; şemasız yazılmışsa https:// eklenir (spotify: da kabul) */
+object MusicLink {
+    fun normalize(raw: String): String? {
+        val t = raw.trim()
+        if (t.isEmpty()) return ""
+        if (t.startsWith("spotify:")) return t
+        val u = if ("://" in t) t else if ('.' in t && ' ' !in t) "https://$t" else return null
+        val uri = runCatching { java.net.URI(u) }.getOrNull() ?: return null
+        return if (uri.scheme?.lowercase() in setOf("https", "http") && !uri.host.isNullOrEmpty()) u else null
+    }
+
+    fun open(c: android.content.Context, link: String) {
+        runCatching {
+            c.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(link))
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
     }
 }

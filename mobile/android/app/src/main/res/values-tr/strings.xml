@@ -2886,9 +2886,9 @@
     <string name="desk_h12">12 saat biçimi</string>
     <string name="desk_macNote">Vakit bildirimleri iPhone uygulamasında.</string>
     <string name="alarm_link">Müzik bağlantısı</string>
-    <string name="alarm_link_placeholder">Spotify ya da YouTube bağlantısı</string>
-    <string name="alarm_link_note">Alarm çalınca bağlantı Spotify ya da YouTube uygulamasında açılır; 1 dakika içinde kapatmazsanız alarm sesi de çalar. Telefon kilitliyse müzik kilit açılınca başlar; Spotify\'ın kendiliğinden çalması Spotify uygulamasına bağlıdır.</string>
-    <string name="alarm_link_invalid">Bu bir Spotify ya da YouTube bağlantısı değil.</string>
+    <string name="alarm_link_placeholder">Spotify, YouTube ya da radyo bağlantısı</string>
+    <string name="alarm_link_note">Alarm kendi sesiyle çalar. Kapattıktan sonra günaydın kartında \"Müziği aç\" çıkar; bağlantı Spotify, YouTube ya da radyo uygulamasında açılır.</string>
+    <string name="alarm_link_invalid">Bu bir bağlantı değil (https:// ile başlamalı).</string>
     <string name="alarm_link_try">Dene</string>
     <string name="alarm_link_open">Müziği aç</string>
     <string name="alarm_smart">Akıllı alarm</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">Dinamik Ada\'da hava</string>
     <string name="live_clock_bar">Durum çubuğunda saat</string>
     <string name="live_weather_bar">Durum çubuğunda hava</string>
+    <string name="alarm_quickInH">%1$s sa sonra</string>
+    <string name="alarm_quickEdit">Hızlı alarmları seç</string>
+    <string name="alarm_sec_wake">Uyanma</string>
+    <string name="alarm_sec_before">Alarmdan önce</string>
+    <string name="alarm_sec_default">Varsayılan</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

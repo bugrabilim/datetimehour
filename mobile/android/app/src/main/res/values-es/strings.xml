@@ -2886,9 +2886,9 @@
     <string name="desk_h12">Reloj de 12 horas</string>
     <string name="desk_macNote">Las notificaciones de oración están en la app del iPhone.</string>
     <string name="alarm_link">Enlace de música</string>
-    <string name="alarm_link_placeholder">Enlace de Spotify o YouTube</string>
-    <string name="alarm_link_note">Cuando suena la alarma, el enlace se abre en la app de Spotify o YouTube; si no la apaga en 1 minuto, también suena la alarma. Si el teléfono está bloqueado, la música empieza al desbloquearlo; que Spotify empiece a sonar automáticamente depende de la app de Spotify.</string>
-    <string name="alarm_link_invalid">Esto no es un enlace de Spotify ni de YouTube.</string>
+    <string name="alarm_link_placeholder">Enlace de Spotify, YouTube o radio</string>
+    <string name="alarm_link_note">La alarma suena con su propio sonido. Al apagarla, aparece «Abrir la música» en la tarjeta de buenos días y abre el enlace en Spotify, YouTube o tu app de radio.</string>
+    <string name="alarm_link_invalid">No es un enlace (debe empezar por https://).</string>
     <string name="alarm_link_try">Probar</string>
     <string name="alarm_link_open">Abrir la música</string>
     <string name="alarm_smart">Alarma inteligente</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">Tiempo en la Dynamic Island</string>
     <string name="live_clock_bar">Reloj en la barra de estado</string>
     <string name="live_weather_bar">Tiempo en la barra de estado</string>
+    <string name="alarm_quickInH">En %1$s h</string>
+    <string name="alarm_quickEdit">Elegir alarmas rápidas</string>
+    <string name="alarm_sec_wake">Despertar</string>
+    <string name="alarm_sec_before">Antes de la alarma</string>
+    <string name="alarm_sec_default">Predeterminado</string>
     <string name="app_name">Hora y Fecha</string>
 </resources>

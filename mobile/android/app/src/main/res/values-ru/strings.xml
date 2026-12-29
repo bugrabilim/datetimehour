@@ -2886,9 +2886,9 @@
     <string name="desk_h12">12-часовой формат</string>
     <string name="desk_macNote">Уведомления о намазе — в приложении на iPhone.</string>
     <string name="alarm_link">Ссылка на музыку</string>
-    <string name="alarm_link_placeholder">Ссылка на Spotify или YouTube</string>
-    <string name="alarm_link_note">Когда будильник срабатывает, ссылка открывается в приложении Spotify или YouTube; если не выключить его за 1 минуту, зазвучит и сигнал будильника. Если телефон заблокирован, музыка начнётся после разблокировки; запустит ли Spotify воспроизведение сам, зависит от приложения Spotify.</string>
-    <string name="alarm_link_invalid">Это не ссылка на Spotify или YouTube.</string>
+    <string name="alarm_link_placeholder">Ссылка Spotify, YouTube или радио</string>
+    <string name="alarm_link_note">Будильник звонит своим звуком. После выключения на карточке «Открыть музыку» появляется «Включить музыку»: ссылка откроется в Spotify, YouTube или приложении радио.</string>
+    <string name="alarm_link_invalid">Это не ссылка (она должна начинаться с https://).</string>
     <string name="alarm_link_try">Проверить</string>
     <string name="alarm_link_open">Открыть музыку</string>
     <string name="alarm_smart">Умный будильник</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">Погода в Dynamic Island</string>
     <string name="live_clock_bar">Часы в строке состояния</string>
     <string name="live_weather_bar">Погода в строке состояния</string>
+    <string name="alarm_quickInH">Через %1$s ч</string>
+    <string name="alarm_quickEdit">Выбрать быстрые будильники</string>
+    <string name="alarm_sec_wake">Пробуждение</string>
+    <string name="alarm_sec_before">До будильника</string>
+    <string name="alarm_sec_default">По умолчанию</string>
     <string name="app_name">Время и дата</string>
 </resources>

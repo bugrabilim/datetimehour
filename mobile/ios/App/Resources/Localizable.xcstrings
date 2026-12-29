@@ -395252,133 +395252,133 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify ya da YouTube bağlantısı"
+            "value": "Spotify, YouTube ya da radyo bağlantısı"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify or YouTube link"
+            "value": "Spotify, YouTube or radio link"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify- oder YouTube-Link"
+            "value": "Spotify-, YouTube- oder Radio-Link"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify və ya YouTube keçidi"
+            "value": "Spotify, YouTube və ya radio keçidi"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "رابط Spotify أو YouTube"
+            "value": "رابط Spotify أو YouTube أو إذاعة"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tautan Spotify atau YouTube"
+            "value": "Tautan Spotify, YouTube, atau radio"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify یا YouTube کا لنک"
+            "value": "Spotify، YouTube یا ریڈیو کا لنک"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "پیوند Spotify یا YouTube"
+            "value": "پیوند Spotify، YouTube یا رادیو"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lien Spotify ou YouTube"
+            "value": "Lien Spotify, YouTube ou radio"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ссылка на Spotify или YouTube"
+            "value": "Ссылка Spotify, YouTube или радио"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify または YouTube のリンク"
+            "value": "Spotify、YouTube、ラジオのリンク"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify 또는 YouTube 링크"
+            "value": "Spotify, YouTube 또는 라디오 링크"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify或YouTube链接"
+            "value": "Spotify、YouTube 或电台链接"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Link ng Spotify o YouTube"
+            "value": "Link ng Spotify, YouTube o radyo"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ลิงก์ Spotify หรือ YouTube"
+            "value": "ลิงก์ Spotify, YouTube หรือวิทยุ"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enlace de Spotify o YouTube"
+            "value": "Enlace de Spotify, YouTube o radio"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Link do Spotify ou YouTube"
+            "value": "Link do Spotify, YouTube ou rádio"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify या YouTube लिंक"
+            "value": "Spotify, YouTube या रेडियो लिंक"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify বা YouTube লিংক"
+            "value": "Spotify, YouTube বা রেডিওর লিংক"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pautan Spotify atau YouTube"
+            "value": "Pautan Spotify, YouTube atau radio"
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify yoki YouTube havolasi"
+            "value": "Spotify, YouTube yoki radio havolasi"
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify не YouTube сілтемесі"
+            "value": "Spotify, YouTube немесе радио сілтемесі"
           }
         }
       }
@@ -395389,133 +395389,133 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alarm çalınca bağlantı Spotify ya da YouTube uygulamasında açılır; 1 dakika içinde kapatmazsanız alarm sesi de çalar. Telefon kilitliyse müzik kilit açılınca başlar; Spotify'ın kendiliğinden çalması Spotify uygulamasına bağlıdır."
+            "value": "Alarm kendi sesiyle çalar. Kapattıktan sonra günaydın kartında \"Müziği aç\" çıkar; bağlantı Spotify, YouTube ya da radyo uygulamasında açılır."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "When the alarm rings, the link opens in the Spotify or YouTube app; if you don't turn it off within 1 minute, the alarm sound plays too. If the phone is locked, the music starts once you unlock it; whether Spotify starts playing by itself depends on the Spotify app."
+            "value": "The alarm rings with its own sound. After you stop it, \"Open the music\" appears on the good morning card and opens the link in Spotify, YouTube or your radio app."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beim Klingeln öffnet sich der Link in der Spotify- oder YouTube-App; schalten Sie den Wecker nicht innerhalb von 1 Minute aus, ertönt zusätzlich der Weckton. Ist das Telefon gesperrt, startet die Musik nach dem Entsperren; ob Spotify von selbst abspielt, hängt von der Spotify-App ab."
+            "value": "Der Wecker klingelt mit seinem eigenen Ton. Nach dem Ausschalten erscheint auf der Guten-Morgen-Karte „Musik öffnen“; der Link öffnet sich in Spotify, YouTube oder deiner Radio-App."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zəng çalanda keçid Spotify və ya YouTube tətbiqində açılır; 1 dəqiqə ərzində söndürməsəniz, zəng səsi də çalır. Telefon kilidlidirsə, musiqi kilid açılanda başlayır; Spotify-ın özü çalması Spotify tətbiqindən asılıdır."
+            "value": "Zəngli saat öz səsi ilə çalır. Söndürdükdən sonra sabahınız xeyir kartında \"Musiqini aç\" görünür; keçid Spotify, YouTube və ya radio tətbiqində açılır."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "عند رنين المنبّه يُفتح الرابط في تطبيق Spotify أو YouTube؛ وإن لم توقفه خلال دقيقة واحدة يرنّ صوت المنبّه أيضًا. وإن كان الهاتف مقفلًا تبدأ الموسيقى بعد فتح القفل؛ أما بدء Spotify التشغيل تلقائيًا فيعتمد على تطبيق Spotify."
+            "value": "يرن المنبه بصوته. بعد إيقافه يظهر «افتح الموسيقى» في بطاقة صباح الخير، ويُفتح الرابط في Spotify أو YouTube أو تطبيق الإذاعة."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saat alarm berbunyi, tautan dibuka di aplikasi Spotify atau YouTube; jika tidak Anda matikan dalam 1 menit, suara alarm juga berbunyi. Jika ponsel terkunci, musik mulai setelah kunci dibuka; apakah Spotify memutar dengan sendirinya bergantung pada aplikasi Spotify."
+            "value": "Alarm berbunyi dengan suaranya sendiri. Setelah dimatikan, \"Buka musik\" muncul di kartu selamat pagi dan membuka tautan di Spotify, YouTube, atau aplikasi radio."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "الارم بجنے پر لنک Spotify یا YouTube ایپ میں کھلتا ہے؛ اگر آپ 1 منٹ میں اسے بند نہ کریں تو الارم کی آواز بھی بجتی ہے۔ فون لاک ہو تو موسیقی لاک کھلنے پر شروع ہوتی ہے؛ Spotify کا خود چلنا Spotify ایپ پر منحصر ہے۔"
+            "value": "الارم اپنی آواز سے بجتا ہے۔ بند کرنے کے بعد صبح بخیر کارڈ پر \"موسیقی کھولیں\" آتا ہے؛ لنک Spotify، YouTube یا ریڈیو ایپ میں کھلتا ہے۔"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "هنگام زنگ، پیوند در برنامهٔ Spotify یا YouTube باز می‌شود؛ اگر ظرف 1 دقیقه خاموشش نکنید، صدای هشدار هم پخش می‌شود. اگر گوشی قفل باشد، موسیقی پس از باز کردن قفل شروع می‌شود؛ پخش خودکار Spotify به خود برنامهٔ Spotify بستگی دارد."
+            "value": "زنگ با صدای خودش به صدا درمی‌آید. پس از خاموش کردن، «باز کردن موسیقی» در کارت صبح بخیر ظاهر می‌شود و پیوند در Spotify، YouTube یا برنامهٔ رادیو باز می‌شود."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quand l’alarme sonne, le lien s’ouvre dans l’application Spotify ou YouTube ; si vous ne l’arrêtez pas dans la minute, le son de l’alarme retentit aussi. Si le téléphone est verrouillé, la musique démarre après le déverrouillage ; la lecture automatique dépend de l’application Spotify."
+            "value": "L’alarme sonne avec son propre son. Après l’avoir arrêtée, «Ouvrir la musique» apparaît sur la carte de bonjour et ouvre le lien dans Spotify, YouTube ou votre appli radio."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Когда будильник срабатывает, ссылка открывается в приложении Spotify или YouTube; если не выключить его за 1 минуту, зазвучит и сигнал будильника. Если телефон заблокирован, музыка начнётся после разблокировки; запустит ли Spotify воспроизведение сам, зависит от приложения Spotify."
+            "value": "Будильник звонит своим звуком. После выключения на карточке «Открыть музыку» появляется «Включить музыку»: ссылка откроется в Spotify, YouTube или приложении радио."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アラームが鳴るとリンクが Spotify または YouTube アプリで開きます。1分以内に止めないとアラーム音も鳴ります。スマホがロック中なら、音楽はロック解除後に始まります。Spotify が自動で再生するかどうかは Spotify アプリによります。"
+            "value": "アラームは本来の音で鳴ります。止めた後、おはようカードに「音楽を開く」が表示され、Spotify、YouTube、ラジオアプリでリンクが開きます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "알람이 울리면 링크가 Spotify나 YouTube 앱에서 열립니다. 1분 안에 끄지 않으면 알람 소리도 함께 울립니다. 휴대폰이 잠겨 있으면 잠금을 풀었을 때 음악이 시작되며, Spotify가 자동으로 재생하는지는 Spotify 앱에 달려 있습니다."
+            "value": "알람은 자체 소리로 울립니다. 끈 뒤 아침 인사 카드에 \"음악 열기\"이 나타나며 Spotify, YouTube 또는 라디오 앱에서 링크가 열립니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "闹钟响起时，链接会在Spotify或YouTube应用中打开；如果您在1分钟内没有关闭，闹钟铃声也会响起。手机锁定时，音乐会在解锁后开始；Spotify是否自动播放取决于Spotify应用。"
+            "value": "闹钟以自带铃声响起。关闭后，早安卡片上会出现“打开音乐”，在 Spotify、YouTube 或电台应用中打开链接。"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kapag tumunog ang alarma, bubukas ang link sa Spotify o YouTube app; kung hindi mo ito papatayin sa loob ng 1 minuto, tutunog din ang alarma. Kung naka-lock ang telepono, magsisimula ang musika pagka-unlock; nakadepende sa Spotify app kung kusa itong tutugtog."
+            "value": "Tumutunog ang alarm sa sarili nitong tunog. Pagkapatay mo, lalabas ang \"Buksan ang musika\" sa card ng magandang umaga at bubuksan ang link sa Spotify, YouTube o radio app."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เมื่อนาฬิกาปลุกดัง ลิงก์จะเปิดในแอป Spotify หรือ YouTube หากไม่ปิดภายใน 1 นาที เสียงปลุกจะดังด้วย หากโทรศัพท์ล็อกอยู่ เพลงจะเริ่มหลังปลดล็อก ส่วน Spotify จะเริ่มเล่นเองหรือไม่ขึ้นอยู่กับแอป Spotify"
+            "value": "นาฬิกาปลุกดังด้วยเสียงของตัวเอง เมื่อปิดแล้ว การ์ดอรุณสวัสดิ์จะแสดง \"เปิดเพลง\" และเปิดลิงก์ใน Spotify, YouTube หรือแอปวิทยุ"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuando suena la alarma, el enlace se abre en la app de Spotify o YouTube; si no la apaga en 1 minuto, también suena la alarma. Si el teléfono está bloqueado, la música empieza al desbloquearlo; que Spotify empiece a sonar automáticamente depende de la app de Spotify."
+            "value": "La alarma suena con su propio sonido. Al apagarla, aparece «Abrir la música» en la tarjeta de buenos días y abre el enlace en Spotify, YouTube o tu app de radio."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quando o alarme toca, o link abre no app do Spotify ou do YouTube; se você não desligar em 1 minuto, o som do alarme também toca. Se o celular estiver bloqueado, a música começa quando você desbloquear; se o Spotify toca sozinho depende do app do Spotify."
+            "value": "O alarme toca com o próprio som. Depois de desligá-lo, \"Abrir a música\" aparece no cartão de bom dia e abre o link no Spotify, YouTube ou app de rádio."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अलार्म बजने पर लिंक Spotify या YouTube ऐप में खुलता है; 1 मिनट में बंद न करें तो अलार्म की आवाज़ भी बजती है। फ़ोन लॉक हो तो अनलॉक करने पर संगीत शुरू होता है; Spotify अपने-आप चलेगा या नहीं, यह Spotify ऐप पर निर्भर है।"
+            "value": "अलार्म अपनी आवाज़ में बजता है। बंद करने के बाद सुप्रभात कार्ड पर \"संगीत खोलें\" दिखता है और लिंक Spotify, YouTube या रेडियो ऐप में खुलता है।"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "অ্যালার্ম বাজলে লিংকটি Spotify বা YouTube অ্যাপে খোলে; 1 মিনিটের মধ্যে বন্ধ না করলে অ্যালার্মের শব্দও বাজে। ফোন লক থাকলে আনলক করার পর সংগীত শুরু হয়; Spotify নিজে থেকে বাজানো শুরু করবে কিনা তা Spotify অ্যাপের ওপর নির্ভর করে।"
+            "value": "অ্যালার্ম নিজের শব্দে বাজে। বন্ধ করার পর সুপ্রভাত কার্ডে \"সংগীত খুলুন\" দেখা যায়; লিংকটি Spotify, YouTube বা রেডিও অ্যাপে খোলে।"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apabila penggera berbunyi, pautan dibuka dalam aplikasi Spotify atau YouTube; jika anda tidak mematikannya dalam 1 minit, bunyi penggera juga berbunyi. Jika telefon dikunci, muzik bermula selepas kunci dibuka; sama ada Spotify memainkannya sendiri bergantung pada aplikasi Spotify."
+            "value": "Penggera berbunyi dengan bunyinya sendiri. Selepas dimatikan, \"Buka muzik\" muncul pada kad selamat pagi dan membuka pautan dalam Spotify, YouTube atau aplikasi radio."
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Budilnik jiringlaganda havola Spotify yoki YouTube ilovasida ochiladi; 1 daqiqa ichida oʻchirmasangiz, budilnik ovozi ham chalinadi. Telefon qulflangan boʻlsa, musiqa qulfni ochganingizda boshlanadi; Spotify oʻzi ijro etishni boshlashi Spotify ilovasiga bogʻliq."
+            "value": "Budilnik o‘z ovozi bilan chaladi. O‘chirganingizdan keyin xayrli tong kartasida \"Musiqani ochish\" chiqadi; havola Spotify, YouTube yoki radio ilovasida ochiladi."
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Оятқыш шырылдағанда сілтеме Spotify не YouTube қолданбасында ашылады; 1 минут ішінде өшірмесеңіз, оятқыш дыбысы да ойналады. Телефон құлыптаулы болса, музыка құлыпты ашқанда басталады; Spotify-дың өзі ойната бастауы Spotify қолданбасына байланысты."
+            "value": "Оятқыш өз дыбысымен шырылдайды. Өшіргеннен кейін қайырлы таң картасында «Музыканы ашу» шығады; сілтеме Spotify, YouTube немесе радио қолданбасында ашылады."
           }
         }
       }
@@ -395526,133 +395526,133 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu bir Spotify ya da YouTube bağlantısı değil."
+            "value": "Bu bir bağlantı değil (https:// ile başlamalı)."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This is not a Spotify or YouTube link."
+            "value": "This isn't a link (it should start with https://)."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das ist kein Spotify- oder YouTube-Link."
+            "value": "Das ist kein Link (er sollte mit https:// beginnen)."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu Spotify və ya YouTube keçidi deyil."
+            "value": "Bu keçid deyil (https:// ilə başlamalıdır)."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "هذا ليس رابط Spotify أو YouTube."
+            "value": "هذا ليس رابطًا (يجب أن يبدأ بـ https://)."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ini bukan tautan Spotify atau YouTube."
+            "value": "Ini bukan tautan (harus diawali https://)."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "یہ Spotify یا YouTube کا لنک نہیں ہے۔"
+            "value": "یہ لنک نہیں ہے (https:// سے شروع ہونا چاہیے)۔"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "این پیوند Spotify یا YouTube نیست."
+            "value": "این پیوند نیست (باید با https:// شروع شود)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce n’est pas un lien Spotify ou YouTube."
+            "value": "Ce n’est pas un lien (il doit commencer par https://)."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Это не ссылка на Spotify или YouTube."
+            "value": "Это не ссылка (она должна начинаться с https://)."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify または YouTube のリンクではありません。"
+            "value": "リンクではありません（https:// で始めてください）。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify 또는 YouTube 링크가 아닙니다."
+            "value": "링크가 아닙니다(https://로 시작해야 합니다)."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这不是Spotify或YouTube链接。"
+            "value": "这不是链接（应以 https:// 开头）。"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hindi ito link ng Spotify o YouTube."
+            "value": "Hindi ito link (dapat magsimula sa https://)."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "นี่ไม่ใช่ลิงก์ Spotify หรือ YouTube"
+            "value": "นี่ไม่ใช่ลิงก์ (ต้องขึ้นต้นด้วย https://)"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esto no es un enlace de Spotify ni de YouTube."
+            "value": "No es un enlace (debe empezar por https://)."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Isto não é um link do Spotify ou do YouTube."
+            "value": "Isto não é um link (deve começar com https://)."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यह Spotify या YouTube लिंक नहीं है।"
+            "value": "यह लिंक नहीं है (https:// से शुरू होना चाहिए)।"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "এটি Spotify বা YouTube লিংক নয়।"
+            "value": "এটি লিংক নয় (https:// দিয়ে শুরু হওয়া উচিত)।"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ini bukan pautan Spotify atau YouTube."
+            "value": "Ini bukan pautan (mesti bermula dengan https://)."
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu Spotify yoki YouTube havolasi emas."
+            "value": "Bu havola emas (https:// bilan boshlanishi kerak)."
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Бұл Spotify не YouTube сілтемесі емес."
+            "value": "Бұл сілтеме емес (https:// деп басталуы керек)."
           }
         }
       }
@@ -618689,6 +618689,691 @@
           "stringUnit": {
             "state": "translated",
             "value": "Күй жолағында ауа райы"
+          }
+        }
+      }
+    },
+    "alarm.quickInH": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ sa sonra"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In %1$@ h"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In %1$@ Std."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ saat sonra"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعد %1$@ س"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ jam lagi"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ گھنٹے بعد"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ساعت بعد"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans %1$@ h"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Через %1$@ ч"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@時間後"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@시간 후"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@小时后"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sa loob ng %1$@ oras"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อีก %1$@ ชม."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En %1$@ h"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em %1$@ h"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ घंटे बाद"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ঘণ্টা পর"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalam %1$@ jam"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ soatdan keyin"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ сағаттан кейін"
+          }
+        }
+      }
+    },
+    "alarm.quickEdit": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hızlı alarmları seç"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose quick alarms"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schnellwecker wählen"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürətli zəngləri seç"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر المنبهات السريعة"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih alarm cepat"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فوری الارم منتخب کریں"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتخاب زنگ‌های سریع"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir les alarmes rapides"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрать быстрые будильники"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クイックアラームを選ぶ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "빠른 알람 선택"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择快速闹钟"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pumili ng mabilis na alarm"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกนาฬิกาปลุกด่วน"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir alarmas rápidas"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher alarmes rápidos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "त्वरित अलार्म चुनें"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "দ্রুত অ্যালার্ম বেছে নিন"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih penggera pantas"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tezkor budilniklarni tanlash"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жылдам оятқыштарды таңдау"
+          }
+        }
+      }
+    },
+    "alarm.sec.wake": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyanma"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waking up"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufwachen"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oyanma"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاستيقاظ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bangun"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جاگنا"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بیدار شدن"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réveil"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пробуждение"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目覚め"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기상"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "起床"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paggising"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การตื่น"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Despertar"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Despertar"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जागना"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "জেগে ওঠা"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bangun"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyg‘onish"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ояну"
+          }
+        }
+      }
+    },
+    "alarm.sec.before": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarmdan önce"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before the alarm"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vor dem Wecker"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zəngdən əvvəl"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قبل المنبه"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sebelum alarm"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الارم سے پہلے"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پیش از زنگ"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant l’alarme"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До будильника"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アラームの前"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알람 전"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "闹钟响前"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bago ang alarm"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ก่อนนาฬิกาปลุก"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes de la alarma"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes do alarme"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अलार्म से पहले"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অ্যালার্মের আগে"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sebelum penggera"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budilnikdan oldin"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оятқыштан бұрын"
+          }
+        }
+      }
+    },
+    "alarm.sec.default": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varsayılan"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standart"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتراضي"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bawaan"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طے شدہ"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پیش‌فرض"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Par défaut"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По умолчанию"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "標準"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ค่าเริ่มต้น"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Predeterminado"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Padrão"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डिफ़ॉल्ट"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ডিফল্ট"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lalai"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standart"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Әдепкі"
           }
         }
       }

@@ -2886,9 +2886,9 @@
     <string name="desk_h12">12小时制</string>
     <string name="desk_macNote">礼拜通知在iPhone应用中。</string>
     <string name="alarm_link">音乐链接</string>
-    <string name="alarm_link_placeholder">Spotify或YouTube链接</string>
-    <string name="alarm_link_note">闹钟响起时，链接会在Spotify或YouTube应用中打开；如果您在1分钟内没有关闭，闹钟铃声也会响起。手机锁定时，音乐会在解锁后开始；Spotify是否自动播放取决于Spotify应用。</string>
-    <string name="alarm_link_invalid">这不是Spotify或YouTube链接。</string>
+    <string name="alarm_link_placeholder">Spotify、YouTube 或电台链接</string>
+    <string name="alarm_link_note">闹钟以自带铃声响起。关闭后，早安卡片上会出现“打开音乐”，在 Spotify、YouTube 或电台应用中打开链接。</string>
+    <string name="alarm_link_invalid">这不是链接（应以 https:// 开头）。</string>
     <string name="alarm_link_try">试一下</string>
     <string name="alarm_link_open">打开音乐</string>
     <string name="alarm_smart">智能闹钟</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">灵动岛显示天气</string>
     <string name="live_clock_bar">状态栏显示时钟</string>
     <string name="live_weather_bar">状态栏显示天气</string>
+    <string name="alarm_quickInH">%1$s小时后</string>
+    <string name="alarm_quickEdit">选择快速闹钟</string>
+    <string name="alarm_sec_wake">起床</string>
+    <string name="alarm_sec_before">闹钟响前</string>
+    <string name="alarm_sec_default">默认</string>
     <string name="app_name">时间与日期</string>
 </resources>

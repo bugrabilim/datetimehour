@@ -331,6 +331,8 @@ struct AlarmsView: View {
     @State private var editing: AlarmItem?
     @State private var denied = false
     @State private var quickMsg = ""
+    @AppStorage("alarm.quickList") private var quickRaw = "15,30,60,120"
+    @State private var quickEdit = false
     @State private var pickingEvent = false
     @AppStorage(CalendarAlarm.leadKey) private var calLead = 15
     @State private var moreOpen = false
@@ -343,11 +345,9 @@ struct AlarmsView: View {
             }
             if items.isEmpty {
                 // Boş durum (2. analiz #96)
+                // Düğme yok: "Alarm ekle" yalnız sayfanın altında (29 Aralık 2026, patronun isteği)
                 EmptyState(icon: "alarm", title: L("tools.alarm.none").trimmingCharacters(in: CharacterSet(charactersIn: ".。۔")),
-                           text: L("empty.alarm.text"), action: L("tools.alarm.add")) {
-                    let now = Calendar.current.dateComponents([.hour, .minute], from: Date())
-                    editing = AlarmItem(hour: now.hour ?? 7, minute: now.minute ?? 0)
-                }
+                           text: L("empty.alarm.text"))
                 .listRowBackground(Color.clear)
             }
             // Uyku planının kalkış alarmı ayrı başlıkta (2. analiz #52)
@@ -380,13 +380,47 @@ struct AlarmsView: View {
             }
             // Hızlı alarm (rakip analizi #17): şu andan X dakika sonrasına bir kezlik alarm
             Section(L("alarm.quick")) {
+                // Kişinin seçtiği hızlı alarmlar (29 Aralık 2026, patronun isteği; varsayılan 15, 30, 60 dk ve 2 sa)
                 FlowLayout(spacing: 8) {
-                        ForEach([5, 10, 15, 20, 30, 45, 60], id: \.self) { m in
-                            Button(T("alarm.quickIn", m)) { quick(m) }
-                                .buttonStyle(.bordered)
-                                .tint(Theme.accent)
-                        }
+                    ForEach(QuickAlarms.list(quickRaw), id: \.self) { m in
+                        Button(QuickAlarms.label(m)) { quick(m) }
+                            .buttonStyle(.bordered)
+                            .tint(Theme.accent)
                     }
+                    Button { quickEdit = true } label: { DuoIcon(name: "sliders", size: 18, color: Theme.muted) }
+                        .buttonStyle(.bordered).tint(Theme.muted)
+                        .accessibilityLabel(L("alarm.quickEdit"))
+                }
+                .sheet(isPresented: $quickEdit) {
+                    NavigationStack {
+                        ScrollView {
+                            FlowLayout(spacing: 8) {
+                                ForEach(QuickAlarms.choices, id: \.self) { m in
+                                    let on = QuickAlarms.list(quickRaw).contains(m)
+                                    Button {
+                                        var l = QuickAlarms.list(quickRaw)
+                                        if on { l.removeAll { $0 == m } } else { l.append(m) }
+                                        quickRaw = l.sorted().map(String.init).joined(separator: ",")
+                                    } label: {
+                                        Text(QuickAlarms.label(m)).font(.subheadline.weight(.semibold))
+                                            .padding(.horizontal, 14).padding(.vertical, 8)
+                                            .background(on ? Theme.accent : Theme.surface2, in: Capsule())
+                                            .foregroundStyle(on ? Theme.onAccent : Theme.text)
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityAddTraits(on ? .isSelected : [])
+                                }
+                            }
+                            .padding(20)
+                        }
+                        .themedBackground()
+                        .navigationTitle(L("alarm.quickEdit"))
+                        .navigationBarTitleDisplayMode(.inline)
+                        .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("common.done")) { quickEdit = false } } }
+                    }
+                    .presentationDetents([.medium])
+                    .tint(Theme.accent)
+                }
                 if !quickMsg.isEmpty { Text(quickMsg).font(.footnote).foregroundStyle(Theme.text) }
             }
             if denied { Section { Text(L("alarm.denied")).foregroundStyle(Theme.err) } }
@@ -577,12 +611,19 @@ private struct AlarmSheets: ViewModifier {
     }
 }
 
+/// Hızlı alarmlar (29 Aralık 2026, patronun isteği): kişinin seçtiği süreler, `alarm.quickList` (dakika, virgülle; Android ile aynı)
+enum QuickAlarms {
+    static let choices = [5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 480]
+    static func list(_ raw: String) -> [Int] { raw.split(separator: ",").compactMap { Int($0.trimmingCharacters(in: .whitespaces)) }.filter { $0 > 0 } }
+    static func label(_ m: Int) -> String { m >= 60 && m % 60 == 0 ? T("alarm.quickInH", m / 60) : T("alarm.quickIn", m) }
+}
+
 extension AlarmsView {
     fileprivate func quick(_ minutes: Int) {
         let at = Date().addingTimeInterval(Double(minutes * 60))
         let c = Calendar.current.dateComponents([.hour, .minute], from: at)
         var item = AlarmItem(hour: c.hour ?? 0, minute: c.minute ?? 0)
-        item.label = T("alarm.quickIn", minutes)
+        item.label = QuickAlarms.label(minutes)
         item.preNotify = 0
         items.append(item)
         items.sort { ($0.hour, $0.minute) < ($1.hour, $1.minute) }
@@ -648,8 +689,58 @@ private struct AlarmEditor: View {
                         chain: item.chain.isEmpty ? nil : item.chain)
     }
 
-    /// Gelişmiş bölüm (2. analiz #201): kapalı gelir
-    @State private var advanced = false
+    /// Düzen (29 Aralık 2026, patronun isteği "çok karışık, düzene sok"): üstte saat, ad ve günler; altında açılır
+    /// bölümler (Ses, Erteleme, Uyanma, Alarmdan önce, Saat neye göre), kapalıyken seçilenleri tek satırda yazar.
+    /// Android'deki AlarmEditor ile aynı sıra.
+    @State private var open = ""
+
+    @ViewBuilder private func group<C: View>(_ id: String, _ title: String, _ summary: String, @ViewBuilder content: () -> C) -> some View {
+        Section {
+            Button { withAnimation { open = open == id ? "" : id } } label: {
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(title).font(.headline).foregroundStyle(Theme.text)
+                        if open != id { Text(summary).font(.footnote).foregroundStyle(Theme.muted).lineLimit(2) }
+                    }
+                    Spacer()
+                    Image(systemName: open == id ? "chevron.up" : "chevron.down").foregroundStyle(Theme.muted)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            if open == id { content() }
+        }
+    }
+
+    private var soundSummary: String {
+        var parts = [item.music.isEmpty ? L("alarm.sec.default") : (AlarmTones.id(fromKey: item.music).map { L("tone.\($0)") } ?? item.musicName)]
+        if !(MusicLink.normalize(item.link) ?? "").isEmpty { parts.append(L("alarm.link")) }
+        if item.rise { parts.append(L("alarm.rise")) }
+        if item.speak { parts.append(L("alarm.speak")) }
+        return parts.joined(separator: " · ")
+    }
+    private var snoozeSummary: String {
+        guard item.snooze > 0 else { return L("alarm.snoozeOff") }
+        var parts = [T("alarm.snoozeMin", item.snooze)]
+        if item.snoozeMax > 0 { parts.append(T("alarm.snoozeMax.n", item.snoozeMax)) }
+        if item.snoozeShrink { parts.append(L("alarm.snoozeShrink")) }
+        if !item.snoozeEnd.isEmpty { parts.append(L("alarm.snoozeEnd") + " " + item.snoozeEnd) }
+        return parts.joined(separator: " · ")
+    }
+    private var wakeSummary: String {
+        var parts: [String] = []
+        if item.task != "none" { parts.append(L("alarm.task.\(item.task)")) }
+        if item.wakeCheck { parts.append(L("alarm.wakeCheck")) }
+        if item.smart > 0 { parts.append(L("alarm.smart")) }
+        if item.sunrise > 0 { parts.append(L("alarm.sunrise")) }
+        return parts.isEmpty ? L("alarm.sec.default") : parts.joined(separator: " · ")
+    }
+    private var beforeSummary: String {
+        var parts: [String] = []
+        if item.preNotify > 0 { parts.append(L("alarm.pre") + " · " + T("alarm.preMin", item.preNotify)) }
+        if item.preAlarm > 0 { parts.append(L("alarm.preAlarm") + " · " + T("alarm.preMin", item.preAlarm)) }
+        return parts.isEmpty ? L("alarm.preOff") : parts.joined(separator: " · ")
+    }
 
     var body: some View {
         NavigationStack {
@@ -703,167 +794,116 @@ private struct AlarmEditor: View {
                         }
                     }
                     Text(item.repeatText).font(.footnote).foregroundStyle(Theme.muted)
-                }
-                // Yalnız tekrarlayan alarmda: Türkiye'deki tam gün resmî tatillerde çalmaz
-                if !item.days.isEmpty {
-                    Section {
-                        Toggle(L("alarm.skipHolidays"), isOn: $item.skipHolidays)
-                            .tint(Theme.accent)
-                    } footer: {
-                        Text(L("alarm.skipHolidaysNote"))
+                    // Yalnız tekrarlayan alarmda: Türkiye'deki tam gün resmî tatillerde çalmaz
+                    if !item.days.isEmpty {
+                        Toggle(L("alarm.skipHolidays"), isOn: $item.skipHolidays).tint(Theme.accent)
                     }
                 }
-                Section {
+                group("sound", L("alarm.sound"), soundSummary) {
+                    AlarmMusicSection(item: $item)
+                    Toggle(L("alarm.rise"), isOn: $item.rise).tint(Theme.accent)
+                    Toggle(L("alarm.speak"), isOn: $item.speak).tint(Theme.accent)
+                }
+                group("snooze", L("alarm.snooze"), snoozeSummary) {
                     Picker(L("alarm.snooze"), selection: $item.snooze) {
                         ForEach(AlarmItem.snoozeChoices, id: \.self) { m in
                             Text(m == 0 ? L("alarm.snoozeOff") : T("alarm.snoozeMin", m)).tag(m)
                         }
                     }
-                }
-                AlarmMusicSection(item: $item)
-                // Gelişmiş (2. analiz #201): kapalı gelir; saat, günler, ses ve erteleme üstte kalır
-                Section {
-                    Button { withAnimation { advanced.toggle() } } label: {
-                        HStack {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(L("alarm.advanced")).font(.body.weight(.semibold)).foregroundStyle(Theme.text)
-                                if !advanced { Text(L("alarm.advanced.note")).font(.caption).foregroundStyle(Theme.muted) }
-                            }
-                            Spacer()
-                            Image(systemName: advanced ? "chevron.up" : "chevron.down").foregroundStyle(Theme.muted)
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                }
-                if advanced {
-                    // Gelişmiş bölümün uzun notları tek "Nasıl çalışır?" alt sayfasında (doğal tasarım madde 13)
-                    Section {
-                        HowItWorks(sections: [
-                            (L("alarm.smart"), L("alarm.smart.note")),
-                            (L("alarm.sunrise"), L("alarm.sunriseNote")),
-                            (L("alarm.task.heading"), L(AlarmCenter.hasRealAlarms ? "alarm.task.noteIOS" : "alarm.task.oldIOS") + " "
-                                + L("alarm.chainNote") + " " + L("alarm.code.hint")),
-                            (L("alarm.wakeCheck"), L("alarm.wakeCheck.note")),
-                        ])
-                    }
-                    .listRowBackground(Color.clear)
-                    // Saat neye göre (2. analiz #132 şehir saati, #153 gün doğumu/batımı ± dk)
-                    Section {
-                        Picker(L("alarm.base"), selection: base) {
-                            ForEach(["phone", "city", "rise", "set"], id: \.self) { b in Text(L("alarm.base.\(b)")).tag(b) }
-                        }
-                        if !item.tz.isEmpty && item.sun.isEmpty {
-                            Picker(L("alarm.city"), selection: $item.tz) {
-                                ForEach(cities) { c in Text(c.displayName).tag(c.tz) }
-                            }
-                        }
-                        if !item.sun.isEmpty {
-                            Picker(L("alarm.sunOffset"), selection: $item.sunOffset) {
-                                ForEach(AlarmItem.sunOffsets, id: \.self) { m in Text(AlarmItem.sunOffsetText(m)).tag(m) }
-                            }
-                        }
-                    } footer: {
-                        if !item.sun.isEmpty {
-                            let next = item.next(after: Date())
-                            Text(T("alarm.sunNote", AppPlace.stored().name, next.map { Fmt.dayMonth($0) + " " + Fmt.time($0) } ?? "—"))
-                        } else if !item.tz.isEmpty {
-                            Text(L("alarm.tzNote"))
-                        }
-                    }
                     if item.snooze > 0 {
-                        Section {
-                            Picker(L("alarm.snoozeMax"), selection: $item.snoozeMax) {
-                                ForEach(AlarmItem.snoozeMaxChoices, id: \.self) { n in
-                                    Text(n == 0 ? L("alarm.snoozeMax.none") : T("alarm.snoozeMax.n", n)).tag(n)
-                                }
-                            }
-                            // 2. analiz #40: her ertelemede kısalan süre, belli saatten sonra erteleme yok
-                            Toggle(L("alarm.snoozeShrink"), isOn: $item.snoozeShrink).tint(Theme.accent)
-                            Picker(L("alarm.snoozeEnd"), selection: $item.snoozeEnd) {
-                                ForEach(endChoices, id: \.self) { e in Text(e.isEmpty ? L("alarm.snoozeEnd.none") : e).tag(e) }
-                            }
-                        } footer: {
-                            if item.snoozeShrink { Text(L("alarm.snoozeShrinkNote")) }
-                        }
-                    }
-                    Section {
-                        Toggle(L("alarm.rise"), isOn: $item.rise)
-                            .tint(Theme.accent)
-                    } footer: {
-                        Text(L("alarm.riseNoteIOS"))
-                    }
-                    // Saati sesli söyleme (rakip analizi #20) ve yaklaşan alarm bildirimi (#19)
-                    Section {
-                        Toggle(L("alarm.speak"), isOn: $item.speak)
-                            .tint(Theme.accent)
-                    } footer: {
-                        Text(L("alarm.speakNoteIOS"))
-                    }
-                    Section {
-                        Picker(L("alarm.pre"), selection: $item.preNotify) {
-                            ForEach(AlarmItem.preNotifyChoices, id: \.self) { m in
-                                Text(m == 0 ? L("alarm.preOff") : T("alarm.preMin", m)).tag(m)
+                        Picker(L("alarm.snoozeMax"), selection: $item.snoozeMax) {
+                            ForEach(AlarmItem.snoozeMaxChoices, id: \.self) { n in
+                                Text(n == 0 ? L("alarm.snoozeMax.none") : T("alarm.snoozeMax.n", n)).tag(n)
                             }
                         }
-                    } footer: {
-                        Text(L("alarm.preNote"))
-                    }
-                    // Sakin ön alarm (2. analiz #42): kısık yağmur ve çan sesli bildirim
-                    Section {
-                        Picker(L("alarm.preAlarm"), selection: $item.preAlarm) {
-                            ForEach(AlarmItem.preAlarmChoices, id: \.self) { m in
-                                Text(m == 0 ? L("alarm.preOff") : T("alarm.preMin", m)).tag(m)
-                            }
+                        Toggle(L("alarm.snoozeShrink"), isOn: $item.snoozeShrink).tint(Theme.accent)
+                        Picker(L("alarm.snoozeEnd"), selection: $item.snoozeEnd) {
+                            ForEach(endChoices, id: \.self) { e in Text(e.isEmpty ? L("alarm.snoozeEnd.none") : e).tag(e) }
                         }
-                    } footer: {
-                        Text(L("alarm.preAlarmNote"))
-                    }
-                    // Akıllı alarm (SmartSleep): Uyku ekranındaki oturum açıkken pencerede hafif uyku algılanırsa erken çalar
-                    Section {
-                        Picker(L("alarm.smart"), selection: $item.smart) {
-                            ForEach(AlarmItem.smartChoices, id: \.self) { m in
-                                Text(m == 0 ? L("alarm.snoozeOff") : T("alarm.smartMin", m)).tag(m)
-                            }
-                        }
-                    }
-                    // Gün doğumu ışığı (rakip analizi #17): tam ekran saat açıkken alarmdan önce ekran yavaşça aydınlanır
-                    Section {
-                        Picker(L("alarm.sunrise"), selection: $item.sunrise) {
-                            ForEach(AlarmItem.sunriseChoices, id: \.self) { m in
-                                Text(m == 0 ? L("alarm.snoozeOff") : T("alarm.sunriseMin", m)).tag(m)
-                            }
-                        }
-                    }
-                    // Kapatma görevi ve uyanma denetimi (rakip analizi #13)
-                    Section {
-                        Picker(L("alarm.task"), selection: $item.task) {
-                            ForEach(AlarmItem.taskKinds + ["random"], id: \.self) { k in Text(L("alarm.task.\(k)")).tag(k) }
-                        }
-                        // Görev zinciri (2. analiz #34): asıl görevden sonra en çok iki görev daha
-                        if item.task != "none" {
-                            ForEach(0..<min(2, item.chain.count + 1), id: \.self) { i in
-                                Picker(L("alarm.chain"), selection: Binding(get: { item.chain.indices.contains(i) ? item.chain[i] : "none" }, set: { v in
-                                    var list = item.chain
-                                    if list.indices.contains(i) { list[i] = v } else { list.append(v) }
-                                    item.chain = Array(list.prefix(i + 1).filter { $0 != "none" }) + (v == "none" ? [] : Array(list.dropFirst(i + 1)))
-                                })) {
-                                    ForEach(AlarmItem.taskKinds + ["random"], id: \.self) { k in Text(L("alarm.task.\(k)")).tag(k) }
-                                }
-                            }
-                            // Önizleme (2. analiz #35): alarm çalmadan görevi dene
-                            Button { tried = false; tryTask = true } label: { Label(L("alarm.taskTry"), systemImage: "play.circle") }
-                        }
-                        if item.task == "math" || item.task == "memory" {
-                            Picker(L("alarm.task.level"), selection: $item.taskLevel) {
-                                ForEach(1...3, id: \.self) { n in Text(L("alarm.task.level.\(n)")).tag(n) }
-                            }
-                        }
-                        Toggle(L("alarm.wakeCheck"), isOn: $item.wakeCheck).tint(Theme.accent)
-                    } header: {
-                        Text(L("alarm.task.heading"))
                     }
                 }
+                group("wake", L("alarm.sec.wake"), wakeSummary) {
+                    Picker(L("alarm.task"), selection: $item.task) {
+                        ForEach(AlarmItem.taskKinds + ["random"], id: \.self) { k in Text(L("alarm.task.\(k)")).tag(k) }
+                    }
+                    if item.task == "math" || item.task == "memory" {
+                        Picker(L("alarm.task.level"), selection: $item.taskLevel) {
+                            ForEach(1...3, id: \.self) { n in Text(L("alarm.task.level.\(n)")).tag(n) }
+                        }
+                    }
+                    if item.task != "none" {
+                        ForEach(0..<min(2, item.chain.count + 1), id: \.self) { i in
+                            Picker(L("alarm.chain"), selection: Binding(get: { item.chain.indices.contains(i) ? item.chain[i] : "none" }, set: { v in
+                                var list = item.chain
+                                if list.indices.contains(i) { list[i] = v } else { list.append(v) }
+                                item.chain = Array(list.prefix(i + 1).filter { $0 != "none" }) + (v == "none" ? [] : Array(list.dropFirst(i + 1)))
+                            })) {
+                                ForEach(AlarmItem.taskKinds + ["random"], id: \.self) { k in Text(L("alarm.task.\(k)")).tag(k) }
+                            }
+                        }
+                        Button { tried = false; tryTask = true } label: { Label(L("alarm.taskTry"), systemImage: "play.circle") }
+                    }
+                    Toggle(L("alarm.wakeCheck"), isOn: $item.wakeCheck).tint(Theme.accent)
+                    Picker(L("alarm.smart"), selection: $item.smart) {
+                        ForEach(AlarmItem.smartChoices, id: \.self) { m in
+                            Text(m == 0 ? L("alarm.snoozeOff") : T("alarm.smartMin", m)).tag(m)
+                        }
+                    }
+                    Picker(L("alarm.sunrise"), selection: $item.sunrise) {
+                        ForEach(AlarmItem.sunriseChoices, id: \.self) { m in
+                            Text(m == 0 ? L("alarm.snoozeOff") : T("alarm.sunriseMin", m)).tag(m)
+                        }
+                    }
+                }
+                group("before", L("alarm.sec.before"), beforeSummary) {
+                    Picker(L("alarm.pre"), selection: $item.preNotify) {
+                        ForEach(AlarmItem.preNotifyChoices, id: \.self) { m in
+                            Text(m == 0 ? L("alarm.preOff") : T("alarm.preMin", m)).tag(m)
+                        }
+                    }
+                    Picker(L("alarm.preAlarm"), selection: $item.preAlarm) {
+                        ForEach(AlarmItem.preAlarmChoices, id: \.self) { m in
+                            Text(m == 0 ? L("alarm.preOff") : T("alarm.preMin", m)).tag(m)
+                        }
+                    }
+                }
+                group("base", L("alarm.base"), L("alarm.base.\(base.wrappedValue)")) {
+                    Picker(L("alarm.base"), selection: base) {
+                        ForEach(["phone", "city", "rise", "set"], id: \.self) { b in Text(L("alarm.base.\(b)")).tag(b) }
+                    }
+                    if !item.tz.isEmpty && item.sun.isEmpty {
+                        Picker(L("alarm.city"), selection: $item.tz) {
+                            ForEach(cities) { c in Text(c.displayName).tag(c.tz) }
+                        }
+                    }
+                    if !item.sun.isEmpty {
+                        Picker(L("alarm.sunOffset"), selection: $item.sunOffset) {
+                            ForEach(AlarmItem.sunOffsets, id: \.self) { m in Text(AlarmItem.sunOffsetText(m)).tag(m) }
+                        }
+                        let next = item.next(after: Date())
+                        Text(T("alarm.sunNote", AppPlace.stored().name, next.map { Fmt.dayMonth($0) + " " + Fmt.time($0) } ?? "—"))
+                            .font(.footnote).foregroundStyle(Theme.muted)
+                    }
+                }
+                // Uzun açıklamalar tek "Nasıl çalışır?" sayfasında (doğal tasarım madde 13)
+                Section {
+                    HowItWorks(sections: [
+                        (L("alarm.skipHolidays"), L("alarm.skipHolidaysNote")),
+                        (L("alarm.music"), L("alarm.music.note")),
+                        (L("alarm.link"), L("alarm.link.note")),
+                        (L("alarm.rise"), L("alarm.riseNoteIOS")),
+                        (L("alarm.speak"), L("alarm.speakNoteIOS")),
+                        (L("alarm.snoozeShrink"), L("alarm.snoozeShrinkNote")),
+                        (L("alarm.task.heading"), L(AlarmCenter.hasRealAlarms ? "alarm.task.noteIOS" : "alarm.task.oldIOS") + " " + L("alarm.chainNote")),
+                        (L("alarm.wakeCheck"), L("alarm.wakeCheck.note")),
+                        (L("alarm.smart"), L("alarm.smart.note")),
+                        (L("alarm.sunrise"), L("alarm.sunriseNote")),
+                        (L("alarm.pre"), L("alarm.preNote")),
+                        (L("alarm.preAlarm"), L("alarm.preAlarmNote")),
+                        (L("alarm.base"), L("alarm.tzNote")),
+                    ])
+                }
+                .listRowBackground(Color.clear)
             }
             .themedBackground()
             .sheet(isPresented: $tryTask) {

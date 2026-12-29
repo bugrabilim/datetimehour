@@ -2886,9 +2886,9 @@
     <string name="desk_h12">Format 12 heures</string>
     <string name="desk_macNote">Les notifications de prière sont dans l’app iPhone.</string>
     <string name="alarm_link">Lien musical</string>
-    <string name="alarm_link_placeholder">Lien Spotify ou YouTube</string>
-    <string name="alarm_link_note">Quand l’alarme sonne, le lien s’ouvre dans l’application Spotify ou YouTube ; si vous ne l’arrêtez pas dans la minute, le son de l’alarme retentit aussi. Si le téléphone est verrouillé, la musique démarre après le déverrouillage ; la lecture automatique dépend de l’application Spotify.</string>
-    <string name="alarm_link_invalid">Ce n’est pas un lien Spotify ou YouTube.</string>
+    <string name="alarm_link_placeholder">Lien Spotify, YouTube ou radio</string>
+    <string name="alarm_link_note">L’alarme sonne avec son propre son. Après l’avoir arrêtée, «Ouvrir la musique» apparaît sur la carte de bonjour et ouvre le lien dans Spotify, YouTube ou votre appli radio.</string>
+    <string name="alarm_link_invalid">Ce n’est pas un lien (il doit commencer par https://).</string>
     <string name="alarm_link_try">Essayer</string>
     <string name="alarm_link_open">Ouvrir la musique</string>
     <string name="alarm_smart">Réveil intelligent</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">Météo dans la Dynamic Island</string>
     <string name="live_clock_bar">Horloge dans la barre d’état</string>
     <string name="live_weather_bar">Météo dans la barre d’état</string>
+    <string name="alarm_quickInH">Dans %1$s h</string>
+    <string name="alarm_quickEdit">Choisir les alarmes rapides</string>
+    <string name="alarm_sec_wake">Réveil</string>
+    <string name="alarm_sec_before">Avant l’alarme</string>
+    <string name="alarm_sec_default">Par défaut</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

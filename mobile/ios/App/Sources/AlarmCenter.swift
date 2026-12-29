@@ -51,6 +51,9 @@ struct AlarmItem: Codable, Identifiable, Hashable {
     /// boşsa yok) ve şarkının adı. Yalnız iPhone'da; Android'de alarm sesi sistemin zil sesi seçicisinden seçilir.
     var music = ""
     var musicName = ""
+    /// Müzik bağlantısı (29 Aralık 2026, patronun kararı soru 27): alarm kendi sesiyle çalar, kapatınca günaydın kartında
+    /// "Müziği aç" bu bağlantıyı (Spotify, YouTube, radyo) kendi uygulamasında açar; Android ile aynı alan
+    var link = ""
     /// Akıllı alarm (31 Ekim 2026; Android ile aynı alan): alarmdan önceki bu kadar dakikada uyku oturumu hafif uyku
     /// (hareket) algılarsa erken çalar; 0 = kapalı (SmartSleep)
     var smart = 0
@@ -87,7 +90,7 @@ struct AlarmItem: Codable, Identifiable, Hashable {
         self.minute = minute
     }
 
-    private enum CodingKeys: String, CodingKey { case id, hour, minute, label, days, enabled, snooze, skipUntil, snoozeMax, rise, skipHolidays, sunrise, task, taskLevel, code, wakeCheck, preNotify, speak, date, every, anchor, until, music, musicName, smart, preAlarm, sleepPlan, wall, snoozeShrink, snoozeEnd, tz, sun, sunOffset, chain }
+    private enum CodingKeys: String, CodingKey { case id, hour, minute, label, days, enabled, snooze, skipUntil, snoozeMax, rise, skipHolidays, sunrise, task, taskLevel, code, wakeCheck, preNotify, speak, date, every, anchor, until, music, musicName, link, smart, preAlarm, sleepPlan, wall, snoozeShrink, snoozeEnd, tz, sun, sunOffset, chain }
     private enum LegacyKeys: String, CodingKey { case repeats }
 
     init(from decoder: Decoder) throws {
@@ -115,6 +118,7 @@ struct AlarmItem: Codable, Identifiable, Hashable {
         until = try c.decodeIfPresent(String.self, forKey: .until) ?? ""
         music = try c.decodeIfPresent(String.self, forKey: .music) ?? ""
         musicName = try c.decodeIfPresent(String.self, forKey: .musicName) ?? ""
+        link = try c.decodeIfPresent(String.self, forKey: .link) ?? ""
         smart = try c.decodeIfPresent(Int.self, forKey: .smart) ?? 0
         preAlarm = try c.decodeIfPresent(Int.self, forKey: .preAlarm) ?? 0
         sleepPlan = try c.decodeIfPresent(Bool.self, forKey: .sleepPlan) ?? false
@@ -759,3 +763,19 @@ struct AlarmStopIntent: LiveActivityIntent {
     }
 }
 #endif
+
+
+/// Müzik bağlantısı (soru 27): boşsa "", geçersizse nil; şemasız yazılmışsa https:// eklenir (spotify: da kabul). Android'deki
+/// MusicLink.normalize ile aynı kural
+enum MusicLink {
+    static func normalize(_ raw: String) -> String? {
+        let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        if t.isEmpty { return "" }
+        if t.hasPrefix("spotify:") { return t }
+        let u: String
+        if t.contains("://") { u = t } else if t.contains("."), !t.contains(" ") { u = "https://" + t } else { return nil }
+        guard let url = URL(string: u), let scheme = url.scheme?.lowercased(), ["https", "http"].contains(scheme),
+              let host = url.host, !host.isEmpty else { return nil }
+        return u
+    }
+}

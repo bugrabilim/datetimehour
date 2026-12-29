@@ -2886,9 +2886,9 @@
     <string name="desk_h12">نظام 12 ساعة</string>
     <string name="desk_macNote">إشعارات الصلاة في تطبيق iPhone.</string>
     <string name="alarm_link">رابط الموسيقى</string>
-    <string name="alarm_link_placeholder">رابط Spotify أو YouTube</string>
-    <string name="alarm_link_note">عند رنين المنبّه يُفتح الرابط في تطبيق Spotify أو YouTube؛ وإن لم توقفه خلال دقيقة واحدة يرنّ صوت المنبّه أيضًا. وإن كان الهاتف مقفلًا تبدأ الموسيقى بعد فتح القفل؛ أما بدء Spotify التشغيل تلقائيًا فيعتمد على تطبيق Spotify.</string>
-    <string name="alarm_link_invalid">هذا ليس رابط Spotify أو YouTube.</string>
+    <string name="alarm_link_placeholder">رابط Spotify أو YouTube أو إذاعة</string>
+    <string name="alarm_link_note">يرن المنبه بصوته. بعد إيقافه يظهر «افتح الموسيقى» في بطاقة صباح الخير، ويُفتح الرابط في Spotify أو YouTube أو تطبيق الإذاعة.</string>
+    <string name="alarm_link_invalid">هذا ليس رابطًا (يجب أن يبدأ بـ https://).</string>
     <string name="alarm_link_try">تجربة</string>
     <string name="alarm_link_open">افتح الموسيقى</string>
     <string name="alarm_smart">المنبّه الذكي</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">الطقس في Dynamic Island</string>
     <string name="live_clock_bar">الساعة في شريط الحالة</string>
     <string name="live_weather_bar">الطقس في شريط الحالة</string>
+    <string name="alarm_quickInH">بعد %1$s س</string>
+    <string name="alarm_quickEdit">اختر المنبهات السريعة</string>
+    <string name="alarm_sec_wake">الاستيقاظ</string>
+    <string name="alarm_sec_before">قبل المنبه</string>
+    <string name="alarm_sec_default">افتراضي</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

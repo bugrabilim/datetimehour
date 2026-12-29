@@ -2886,9 +2886,9 @@
     <string name="desk_h12">12 saat formatı</string>
     <string name="desk_macNote">Vaxt bildirişləri iPhone tətbiqindədir.</string>
     <string name="alarm_link">Musiqi keçidi</string>
-    <string name="alarm_link_placeholder">Spotify və ya YouTube keçidi</string>
-    <string name="alarm_link_note">Zəng çalanda keçid Spotify və ya YouTube tətbiqində açılır; 1 dəqiqə ərzində söndürməsəniz, zəng səsi də çalır. Telefon kilidlidirsə, musiqi kilid açılanda başlayır; Spotify-ın özü çalması Spotify tətbiqindən asılıdır.</string>
-    <string name="alarm_link_invalid">Bu Spotify və ya YouTube keçidi deyil.</string>
+    <string name="alarm_link_placeholder">Spotify, YouTube və ya radio keçidi</string>
+    <string name="alarm_link_note">Zəngli saat öz səsi ilə çalır. Söndürdükdən sonra sabahınız xeyir kartında \"Musiqini aç\" görünür; keçid Spotify, YouTube və ya radio tətbiqində açılır.</string>
+    <string name="alarm_link_invalid">Bu keçid deyil (https:// ilə başlamalıdır).</string>
     <string name="alarm_link_try">Yoxla</string>
     <string name="alarm_link_open">Musiqini aç</string>
     <string name="alarm_smart">Ağıllı zəng</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">Dinamik Adada hava</string>
     <string name="live_clock_bar">Status panelində saat</string>
     <string name="live_weather_bar">Status panelində hava</string>
+    <string name="alarm_quickInH">%1$s saat sonra</string>
+    <string name="alarm_quickEdit">Sürətli zəngləri seç</string>
+    <string name="alarm_sec_wake">Oyanma</string>
+    <string name="alarm_sec_before">Zəngdən əvvəl</string>
+    <string name="alarm_sec_default">Standart</string>
     <string name="app_name">Saat Tarix</string>
 </resources>

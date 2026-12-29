@@ -20,6 +20,14 @@ enum MorningCheck {
         return true
     }
 
+    /// Son iki saatte çalan alarmın müzik bağlantısı (soru 27; yoksa nil)
+    static func lastLink(now: Date = Date()) -> URL? {
+        let rung = AlarmItem.load().filter(\.enabled).compactMap { a in a.occurrence(before: now).map { (a, $0) } }
+            .filter { now.timeIntervalSince($0.1) < 2 * 3600 }.max { $0.1 < $1.1 }
+        guard let raw = rung?.0.link, let link = MusicLink.normalize(raw), !link.isEmpty else { return nil }
+        return URL(string: link)
+    }
+
     static func greeting(_ date: Date = Date()) -> String {
         switch Calendar.current.component(.hour, from: date) {
         case 5..<11: L("morning.good")
@@ -32,6 +40,8 @@ enum MorningCheck {
 
 struct MorningCard: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
+    private let musicLink = MorningCheck.lastLink()
     @State private var weather: Weather?
     private let now = Date()
 
@@ -47,6 +57,14 @@ struct MorningCard: View {
                         Text(Fmt.longDate(now)).foregroundStyle(Theme.muted)
                     }
                     .padding(.vertical, 6)
+                }
+                // Müziği aç (soru 27): alarmın bağlantısı Spotify, YouTube ya da radyo uygulamasında açılır
+                if let musicLink {
+                    Section {
+                        Button { openURL(musicLink) } label: { PageButtonLabel(title: L("alarm.link.open"), icon: "music.note") }
+                            .buttonStyle(.plain)
+                    }
+                    .listRowBackground(Color.clear)
                 }
                 if let day = weather?.dailyForecast.first {
                     Section(L("weather.h1")) {

@@ -2886,9 +2886,9 @@
     <string name="desk_h12">Format 12 jam</string>
     <string name="desk_macNote">Notifikasi salat ada di aplikasi iPhone.</string>
     <string name="alarm_link">Tautan musik</string>
-    <string name="alarm_link_placeholder">Tautan Spotify atau YouTube</string>
-    <string name="alarm_link_note">Saat alarm berbunyi, tautan dibuka di aplikasi Spotify atau YouTube; jika tidak Anda matikan dalam 1 menit, suara alarm juga berbunyi. Jika ponsel terkunci, musik mulai setelah kunci dibuka; apakah Spotify memutar dengan sendirinya bergantung pada aplikasi Spotify.</string>
-    <string name="alarm_link_invalid">Ini bukan tautan Spotify atau YouTube.</string>
+    <string name="alarm_link_placeholder">Tautan Spotify, YouTube, atau radio</string>
+    <string name="alarm_link_note">Alarm berbunyi dengan suaranya sendiri. Setelah dimatikan, \"Buka musik\" muncul di kartu selamat pagi dan membuka tautan di Spotify, YouTube, atau aplikasi radio.</string>
+    <string name="alarm_link_invalid">Ini bukan tautan (harus diawali https://).</string>
     <string name="alarm_link_try">Coba</string>
     <string name="alarm_link_open">Buka musik</string>
     <string name="alarm_smart">Alarm pintar</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">Cuaca di Dynamic Island</string>
     <string name="live_clock_bar">Jam di bilah status</string>
     <string name="live_weather_bar">Cuaca di bilah status</string>
+    <string name="alarm_quickInH">%1$s jam lagi</string>
+    <string name="alarm_quickEdit">Pilih alarm cepat</string>
+    <string name="alarm_sec_wake">Bangun</string>
+    <string name="alarm_sec_before">Sebelum alarm</string>
+    <string name="alarm_sec_default">Bawaan</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

@@ -2886,9 +2886,9 @@
     <string name="desk_h12">12-oras na orasan</string>
     <string name="desk_macNote">Nasa iPhone app ang mga abiso sa dasal.</string>
     <string name="alarm_link">Link ng musika</string>
-    <string name="alarm_link_placeholder">Link ng Spotify o YouTube</string>
-    <string name="alarm_link_note">Kapag tumunog ang alarma, bubukas ang link sa Spotify o YouTube app; kung hindi mo ito papatayin sa loob ng 1 minuto, tutunog din ang alarma. Kung naka-lock ang telepono, magsisimula ang musika pagka-unlock; nakadepende sa Spotify app kung kusa itong tutugtog.</string>
-    <string name="alarm_link_invalid">Hindi ito link ng Spotify o YouTube.</string>
+    <string name="alarm_link_placeholder">Link ng Spotify, YouTube o radyo</string>
+    <string name="alarm_link_note">Tumutunog ang alarm sa sarili nitong tunog. Pagkapatay mo, lalabas ang \"Buksan ang musika\" sa card ng magandang umaga at bubuksan ang link sa Spotify, YouTube o radio app.</string>
+    <string name="alarm_link_invalid">Hindi ito link (dapat magsimula sa https://).</string>
     <string name="alarm_link_try">Subukan</string>
     <string name="alarm_link_open">Buksan ang musika</string>
     <string name="alarm_smart">Matalinong alarma</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">Panahon sa Dynamic Island</string>
     <string name="live_clock_bar">Orasan sa status bar</string>
     <string name="live_weather_bar">Panahon sa status bar</string>
+    <string name="alarm_quickInH">Sa loob ng %1$s oras</string>
+    <string name="alarm_quickEdit">Pumili ng mabilis na alarm</string>
+    <string name="alarm_sec_wake">Paggising</string>
+    <string name="alarm_sec_before">Bago ang alarm</string>
+    <string name="alarm_sec_default">Default</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

@@ -2886,9 +2886,9 @@
     <string name="desk_h12">Format 12 jam</string>
     <string name="desk_macNote">Pemberitahuan solat ada dalam aplikasi iPhone.</string>
     <string name="alarm_link">Pautan muzik</string>
-    <string name="alarm_link_placeholder">Pautan Spotify atau YouTube</string>
-    <string name="alarm_link_note">Apabila penggera berbunyi, pautan dibuka dalam aplikasi Spotify atau YouTube; jika anda tidak mematikannya dalam 1 minit, bunyi penggera juga berbunyi. Jika telefon dikunci, muzik bermula selepas kunci dibuka; sama ada Spotify memainkannya sendiri bergantung pada aplikasi Spotify.</string>
-    <string name="alarm_link_invalid">Ini bukan pautan Spotify atau YouTube.</string>
+    <string name="alarm_link_placeholder">Pautan Spotify, YouTube atau radio</string>
+    <string name="alarm_link_note">Penggera berbunyi dengan bunyinya sendiri. Selepas dimatikan, \"Buka muzik\" muncul pada kad selamat pagi dan membuka pautan dalam Spotify, YouTube atau aplikasi radio.</string>
+    <string name="alarm_link_invalid">Ini bukan pautan (mesti bermula dengan https://).</string>
     <string name="alarm_link_try">Cuba</string>
     <string name="alarm_link_open">Buka muzik</string>
     <string name="alarm_smart">Penggera pintar</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">Cuaca di Dynamic Island</string>
     <string name="live_clock_bar">Jam di bar status</string>
     <string name="live_weather_bar">Cuaca di bar status</string>
+    <string name="alarm_quickInH">Dalam %1$s jam</string>
+    <string name="alarm_quickEdit">Pilih penggera pantas</string>
+    <string name="alarm_sec_wake">Bangun</string>
+    <string name="alarm_sec_before">Sebelum penggera</string>
+    <string name="alarm_sec_default">Lalai</string>
     <string name="app_name">Masa &amp; Tarikh</string>
 </resources>

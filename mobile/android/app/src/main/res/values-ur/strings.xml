@@ -2886,9 +2886,9 @@
     <string name="desk_h12">12 گھنٹے کی گھڑی</string>
     <string name="desk_macNote">نماز کی اطلاعات آئی فون ایپ میں ہیں۔</string>
     <string name="alarm_link">موسیقی کا لنک</string>
-    <string name="alarm_link_placeholder">Spotify یا YouTube کا لنک</string>
-    <string name="alarm_link_note">الارم بجنے پر لنک Spotify یا YouTube ایپ میں کھلتا ہے؛ اگر آپ 1 منٹ میں اسے بند نہ کریں تو الارم کی آواز بھی بجتی ہے۔ فون لاک ہو تو موسیقی لاک کھلنے پر شروع ہوتی ہے؛ Spotify کا خود چلنا Spotify ایپ پر منحصر ہے۔</string>
-    <string name="alarm_link_invalid">یہ Spotify یا YouTube کا لنک نہیں ہے۔</string>
+    <string name="alarm_link_placeholder">Spotify، YouTube یا ریڈیو کا لنک</string>
+    <string name="alarm_link_note">الارم اپنی آواز سے بجتا ہے۔ بند کرنے کے بعد صبح بخیر کارڈ پر \"موسیقی کھولیں\" آتا ہے؛ لنک Spotify، YouTube یا ریڈیو ایپ میں کھلتا ہے۔</string>
+    <string name="alarm_link_invalid">یہ لنک نہیں ہے (https:// سے شروع ہونا چاہیے)۔</string>
     <string name="alarm_link_try">آزمائیں</string>
     <string name="alarm_link_open">موسیقی کھولیں</string>
     <string name="alarm_smart">سمارٹ الارم</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">Dynamic Island میں موسم</string>
     <string name="live_clock_bar">اسٹیٹس بار میں گھڑی</string>
     <string name="live_weather_bar">اسٹیٹس بار میں موسم</string>
+    <string name="alarm_quickInH">%1$s گھنٹے بعد</string>
+    <string name="alarm_quickEdit">فوری الارم منتخب کریں</string>
+    <string name="alarm_sec_wake">جاگنا</string>
+    <string name="alarm_sec_before">الارم سے پہلے</string>
+    <string name="alarm_sec_default">طے شدہ</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

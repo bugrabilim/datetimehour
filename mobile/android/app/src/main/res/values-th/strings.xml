@@ -2886,9 +2886,9 @@
     <string name="desk_h12">นาฬิกา 12 ชั่วโมง</string>
     <string name="desk_macNote">การแจ้งเตือนเวลาละหมาดอยู่ในแอป iPhone</string>
     <string name="alarm_link">ลิงก์เพลง</string>
-    <string name="alarm_link_placeholder">ลิงก์ Spotify หรือ YouTube</string>
-    <string name="alarm_link_note">เมื่อนาฬิกาปลุกดัง ลิงก์จะเปิดในแอป Spotify หรือ YouTube หากไม่ปิดภายใน 1 นาที เสียงปลุกจะดังด้วย หากโทรศัพท์ล็อกอยู่ เพลงจะเริ่มหลังปลดล็อก ส่วน Spotify จะเริ่มเล่นเองหรือไม่ขึ้นอยู่กับแอป Spotify</string>
-    <string name="alarm_link_invalid">นี่ไม่ใช่ลิงก์ Spotify หรือ YouTube</string>
+    <string name="alarm_link_placeholder">ลิงก์ Spotify, YouTube หรือวิทยุ</string>
+    <string name="alarm_link_note">นาฬิกาปลุกดังด้วยเสียงของตัวเอง เมื่อปิดแล้ว การ์ดอรุณสวัสดิ์จะแสดง \"เปิดเพลง\" และเปิดลิงก์ใน Spotify, YouTube หรือแอปวิทยุ</string>
+    <string name="alarm_link_invalid">นี่ไม่ใช่ลิงก์ (ต้องขึ้นต้นด้วย https://)</string>
     <string name="alarm_link_try">ลอง</string>
     <string name="alarm_link_open">เปิดเพลง</string>
     <string name="alarm_smart">นาฬิกาปลุกอัจฉริยะ</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">สภาพอากาศใน Dynamic Island</string>
     <string name="live_clock_bar">นาฬิกาในแถบสถานะ</string>
     <string name="live_weather_bar">สภาพอากาศในแถบสถานะ</string>
+    <string name="alarm_quickInH">อีก %1$s ชม.</string>
+    <string name="alarm_quickEdit">เลือกนาฬิกาปลุกด่วน</string>
+    <string name="alarm_sec_wake">การตื่น</string>
+    <string name="alarm_sec_before">ก่อนนาฬิกาปลุก</string>
+    <string name="alarm_sec_default">ค่าเริ่มต้น</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

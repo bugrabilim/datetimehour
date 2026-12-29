@@ -2886,9 +2886,9 @@
     <string name="desk_h12">12시간제</string>
     <string name="desk_macNote">기도 알림은 iPhone 앱에 있습니다.</string>
     <string name="alarm_link">음악 링크</string>
-    <string name="alarm_link_placeholder">Spotify 또는 YouTube 링크</string>
-    <string name="alarm_link_note">알람이 울리면 링크가 Spotify나 YouTube 앱에서 열립니다. 1분 안에 끄지 않으면 알람 소리도 함께 울립니다. 휴대폰이 잠겨 있으면 잠금을 풀었을 때 음악이 시작되며, Spotify가 자동으로 재생하는지는 Spotify 앱에 달려 있습니다.</string>
-    <string name="alarm_link_invalid">Spotify 또는 YouTube 링크가 아닙니다.</string>
+    <string name="alarm_link_placeholder">Spotify, YouTube 또는 라디오 링크</string>
+    <string name="alarm_link_note">알람은 자체 소리로 울립니다. 끈 뒤 아침 인사 카드에 \"음악 열기\"이 나타나며 Spotify, YouTube 또는 라디오 앱에서 링크가 열립니다.</string>
+    <string name="alarm_link_invalid">링크가 아닙니다(https://로 시작해야 합니다).</string>
     <string name="alarm_link_try">테스트</string>
     <string name="alarm_link_open">음악 열기</string>
     <string name="alarm_smart">스마트 알람</string>
@@ -4517,5 +4517,10 @@
     <string name="live_weather_island">Dynamic Island에 날씨</string>
     <string name="live_clock_bar">상태 표시줄에 시계</string>
     <string name="live_weather_bar">상태 표시줄에 날씨</string>
+    <string name="alarm_quickInH">%1$s시간 후</string>
+    <string name="alarm_quickEdit">빠른 알람 선택</string>
+    <string name="alarm_sec_wake">기상</string>
+    <string name="alarm_sec_before">알람 전</string>
+    <string name="alarm_sec_default">기본</string>
     <string name="app_name">시간과 날짜</string>
 </resources>
