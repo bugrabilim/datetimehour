@@ -108,10 +108,16 @@ fun WeatherTile(id: String, d: WeatherData) {
 
 @Composable
 private fun TileCard(title: String, value: String, note: String?, extra: @Composable () -> Unit) {
-    AppCard {
-        SectionTitle(title)
-        Ltr { Text(value, color = Theme.c.text, fontSize = 30.sp, fontWeight = FontWeight.SemiBold) }
-        if (note != null) Text(note, color = Theme.c.muted, fontSize = 14.sp)
+    // Tek satır (29 Aralık 2026, patronun isteği: sağı boş kalıyordu): solda ad ve açıklama, sağda değer; ek satır altta
+    AppCard(spacing = 6) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(title, color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                if (note != null) Text(note, color = Theme.c.muted, fontSize = 14.sp)
+            }
+            Spacer(Modifier.width(12.dp))
+            Ltr { Text(value, color = Theme.c.text, fontSize = 28.sp, fontWeight = FontWeight.SemiBold) }
+        }
         extra()
     }
 }

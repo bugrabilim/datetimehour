@@ -68,10 +68,16 @@ struct WeatherTile: View {
     }
 
     private func card<Extra: View>(_ value: String, _ note: String?, @ViewBuilder extra: () -> Extra) -> some View {
+        // Tek satır (29 Aralık 2026, patronun isteği: sağı boş kalıyordu): solda ad ve açıklama, sağda değer; ek satır altta
         VStack(alignment: .leading, spacing: 6) {
-            SectionTitle(text: WeatherTiles.title(id))
-            Text(value).font(.system(size: 30, weight: .semibold)).environment(\.layoutDirection, .leftToRight)
-            if let note { Text(note).font(.subheadline).foregroundStyle(Theme.muted) }
+            HStack(alignment: .center, spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(WeatherTiles.title(id)).font(.headline).foregroundStyle(Theme.text)
+                    if let note { Text(note).font(.subheadline).foregroundStyle(Theme.muted) }
+                }
+                Spacer(minLength: 0)
+                Text(value).font(.system(size: 28, weight: .semibold)).environment(\.layoutDirection, .leftToRight)
+            }
             extra()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
