@@ -19,6 +19,28 @@ struct SaatActivityAttributes: ActivityAttributes {
         var lock: Bool? = nil
         var island: Bool? = nil
 
+        /// Sıradaki vakit geçince gösterilecek sonraki vakitler (29 Aralık 2026, patronun bildirimi: uygulama açılmayınca
+        /// sayaç 0:00'da kalıyordu). Görünüm her çizimde geçmiş vakti atlar; etkinlik her vakitte bayatlayıp yeniden çizilir.
+        var later: [Step]? = nil
+
+        struct Step: Codable, Hashable {
+            var date: Date
+            var title: String
+            var subtitle: String
+        }
+
+        /// Şu an gösterilecek durum: sayaç bitmişse listedeki ilk gelecek vakte geçer
+        func current(_ now: Date = Date()) -> ContentState {
+            guard date <= now, let steps = later, let i = steps.firstIndex(where: { $0.date > now }) else { return self }
+            var s = self
+            s.start = i > 0 ? steps[i - 1].date : date
+            s.date = steps[i].date
+            s.title = steps[i].title
+            s.subtitle = steps[i].subtitle
+            s.later = Array(steps[(i + 1)...])
+            return s
+        }
+
         var showLock: Bool { lock ?? true }
         var showIsland: Bool { island ?? true }
     }

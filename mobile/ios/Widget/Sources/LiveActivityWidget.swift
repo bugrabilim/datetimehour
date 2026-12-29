@@ -48,7 +48,7 @@ private struct LiveFamilyContent: View {
 
     var body: some View {
         if family == .small {
-            LiveWatchSmall(attributes: context.attributes, state: context.state, stale: context.isStale)
+            LiveWatchSmall(attributes: context.attributes, state: context.state.current(), stale: context.isStale)
                 .activityBackgroundTint(context.attributes.isWeather ? LiveWeatherStyle.sky : Color.black.opacity(0.45))
                 .widgetURL(context.attributes.isWeather ? URL(string: "saattarih://weather") : nil)
         } else {
@@ -104,13 +104,13 @@ private struct LiveFullContent: View {
         } else {
             Group {
                 if context.attributes.isWeather {
-                    LiveWeatherLockScreen(state: context.state, stale: context.isStale)
+                    LiveWeatherLockScreen(state: context.state.current(), stale: context.isStale)
                         .activityBackgroundTint(LiveWeatherStyle.sky)
                         .activitySystemActionForegroundColor(.white)
                 } else {
                     // Koyu yarı saydam zemin, beyaz yazı (28 Aralık 2026, patronun bildirimi: atmosfer rengi kilit ekranında sarı
                     // görünüyordu ve yazılar okunmuyordu)
-                    LiveLockScreen(attributes: context.attributes, state: context.state, stale: context.isStale)
+                    LiveLockScreen(attributes: context.attributes, state: context.state.current(), stale: context.isStale)
                         .activityBackgroundTint(Color.black.opacity(0.45))
                         .activitySystemActionForegroundColor(.white)
                 }
@@ -123,7 +123,7 @@ private struct LiveFullContent: View {
 
 extension SaatLiveActivity {
     static func dynamicIsland(_ context: ActivityViewContext<SaatActivityAttributes>) -> DynamicIsland {
-            let a = context.attributes, s = context.state
+            let a = context.attributes, s = context.state.current()
             // Dinamik Ada anahtarı kapalı, kilit ekranı açık (29 Aralık 2026): adada boş
             if !s.showIsland {
                 return DynamicIsland {

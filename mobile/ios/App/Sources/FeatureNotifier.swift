@@ -585,7 +585,13 @@ enum BackgroundRefresh {
 
     static func schedule() {
         let r = BGAppRefreshTaskRequest(identifier: id)
-        r.earliestBeginDate = Date().addingTimeInterval(6 * 3600)
+        // Kilit ekranında sıradaki vakit açıksa sıradaki vakitten hemen sonrası istenir: etkinlik ileri taşınsın
+        var at = Date().addingTimeInterval(6 * 3600)
+        if UserDefaults.standard.object(forKey: "live.prayer") as? Bool ?? true,
+           let next = AppPlace.stored().schedule.next(after: Date()) {
+            at = min(at, next.at.addingTimeInterval(60))
+        }
+        r.earliestBeginDate = at
         try? BGTaskScheduler.shared.submit(r)
     }
 

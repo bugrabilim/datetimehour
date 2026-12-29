@@ -142,16 +142,28 @@ enum LiveActivities {
         let yesterday = now.addingTimeInterval(-86_400)
         let prev = (place.schedule.entries(on: yesterday) + place.schedule.entries(on: now)).map(\.at).filter { $0 <= now }.max()
             ?? now.addingTimeInterval(-3600)
-        let ramadan = CalendarData.shared.isRamadan(CalendarDay(next.at, timeZone: place.zone))
-        let name = ramadan && next.prayer == .maghrib ? L("live.iftar")
-            : ramadan && next.prayer == .fajr ? L("live.sahur") : next.prayer.localizedName
+        // Önümüzdeki iki günün vakitleri: ilki sayaçta, kalanlar etkinliğe konur ki uygulama açılmasa da sayaç
+        // vakit geçince sonrakine geçsin (29 Aralık 2026, patronun bildirimi: 0:00'da kalıyordu)
+        let upcoming = (0...2).flatMap { place.schedule.entries(on: now.addingTimeInterval(Double($0) * 86_400)) }
+            .filter { $0.at >= next.at }.prefix(10)
+        func name(_ e: PrayerSchedule.Entry) -> String {
+            let ramadan = CalendarData.shared.isRamadan(CalendarDay(e.at, timeZone: place.zone))
+            return ramadan && e.prayer == .maghrib ? L("live.iftar")
+                : ramadan && e.prayer == .fajr ? L("live.sahur") : e.prayer.localizedName
+        }
         // Sıradaki 3 vakit (2. analiz #86): ilki başlıkta ve sayaçta, sonraki ikisi alt satırda
-        let tomorrow = now.addingTimeInterval(86_400)
-        let after = (place.schedule.entries(on: now) + place.schedule.entries(on: tomorrow)).filter { $0.at > next.at }.prefix(2)
-        let more = after.map { "\($0.prayer.localizedName) \(place.hm($0.at))" }
+        let list = Array(upcoming)
+        let steps = list.indices.map { i in
+            SaatActivityAttributes.ContentState.Step(
+                date: list[i].at, title: "\(name(list[i])) \(place.hm(list[i].at))",
+                subtitle: ([place.name] + list.dropFirst(i + 1).prefix(2).map { "\($0.prayer.localizedName) \(place.hm($0.at))" })
+                    .joined(separator: " · "))
+        }
+        guard let first = steps.first else { return nil }
+        // Bayatlama anı sıradaki vakit: sistem o anda etkinliği yeniden çizer, görünüm sonraki vakte geçer
         return (SaatActivityAttributes(kind: "prayer", id: "prayer"),
-                .init(date: next.at, start: prev, title: "\(name) \(place.hm(next.at))", subtitle: ([place.name] + more).joined(separator: " · ")),
-                next.at.addingTimeInterval(60))
+                .init(date: first.date, start: prev, title: first.title, subtitle: first.subtitle, later: Array(steps.dropFirst())),
+                first.date)
     }
 }
 
