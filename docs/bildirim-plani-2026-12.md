@@ -56,3 +56,17 @@ Kaynaklar:
 - [Sunnah Streaks](https://apps.apple.com/us/app/-/id6745343544), [Everyday Muslim](https://apps.apple.com/us/app/-/id1572387370), [Daily Amal](https://apps.apple.com/us/app/-/id6745180083), [Sunnah Helper](https://apps.apple.com/app/id1524690729)
 - [Fabulous (Google Design)](https://design.google/library/engagement-is-fabulous-health-app), [Calm (Amplitude)](https://amplitude.com/blog/meditate-every-day), [Headspace (Built for Mars)](https://builtformars.com/company/headspace)
 - [Finch yaklaşımı](https://help.finchcare.com/hc/en-us/articles/37935669335309-Our-Approach-to-Self-Care), [Finch App Store](https://apps.apple.com/app/1528595748)
+
+## Patronun kararları (29 Aralık 2026)
+
+Bu bölüm yukarıdaki önerinin yerine geçer.
+
+- **Günde iki genel bildirim, ne az ne fazla.** Vakit, alarm, geri sayım, Cuma, sahur gibi kişinin kurduğu rutin bildirimler bunun dışında, oldukları gibi kalır.
+  - **Sabah (varsayılan 07.30):** bugünün havası, bugünün özel günü ve takvim etkinlikleri. Eski 07.30 hava bildirimi ile 09.00 takvim bildirimi buna katılır.
+  - **Akşam (varsayılan 20.00):** günün sözü ve diğer bilgiler: yarının havası, yarının özel günü, gün batımı, dolunay gibi gök olayları.
+  - İki saati de kişi değiştirebilir. Kişi 5 gün dokunmazsa bildirim seyrekleşir, bir dokunuşla eski sıklığına döner.
+- **Günün sözü:** Mevlana, Yunus Emre ve benzeri kamu malı klasikler.
+  - Yalnız kaynağı belli olan sözler alınır (Mesnevi, Divan-ı Kebir, Yunus Emre Divanı). Çeviriyi biz yaparız; "Gel, ne olursan ol gel" gibi yanlış atfedilen sözler alınmaz.
+  - Mevlana ve Yunus Emre bütün dillerde yer alır, yanlarına her dilin kendi kamu malı klasikleri eklenir (ör. fa Hafız, Sadi; de Goethe). Mevcut atasözleri havuzda kalır.
+- **Kafein bildirimi kalkar.** Ekran ve yatış rutini bildirimleri, uyku planı açıksa, kalır.
+- **İbadete rozet yok. Bahçe ya da toplama oyunu yok.** "Günün küçük işi" havuzu yapılmayacak.
