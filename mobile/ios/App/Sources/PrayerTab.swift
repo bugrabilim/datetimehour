@@ -87,19 +87,23 @@ struct PrayerPanel: View {
         let next = schedule.next(after: now)
         VStack(alignment: .leading, spacing: 12) {
             // Konum hava sayfasındaki gibi sağ üstte, köşeden içeride (27 Aralık 2026, patronun isteği; Android'de de aynı)
-            HStack { Spacer(minLength: 40); PlacePicker(font: .headline).lineLimit(1).frame(minHeight: 44) }
-                .padding(.trailing, 6).padding(.top, 4)
-            SavedPlaceChips()
-            VStack(alignment: .leading, spacing: 4) {
-                // Bugünün miladi ve hicri tarihi büyük (Diyanet takvimi)
-                Text(Fmt.longDate(now, tz: place.zone))
-                    .font(AppFonts.serif ? .custom("Literata-SemiBold", size: 24, relativeTo: .title2) : .system(size: 24, weight: .semibold))
-                    .foregroundStyle(Theme.text)
-                if let h = Hijri.date(now, timeZone: place.zone) {
-                    Text(h.text).font(.system(size: 19)).foregroundStyle(Theme.text)
+            // Sayfa tek ekrana sığsın diye tarih ve konum aynı satırda (29 Aralık 2026, patronun isteği; Android'de de aynı)
+            HStack(alignment: .top, spacing: 8) {
+                VStack(alignment: .leading, spacing: 4) {
+                    // Bugünün miladi ve hicri tarihi büyük (Diyanet takvimi)
+                    Text(Fmt.longDate(now, tz: place.zone))
+                        .font(AppFonts.serif ? .custom("Literata-SemiBold", size: 24, relativeTo: .title2) : .system(size: 24, weight: .semibold))
+                        .foregroundStyle(Theme.text)
+                    if let h = Hijri.date(now, timeZone: place.zone) {
+                        Text(h.text).font(.system(size: 19)).foregroundStyle(Theme.text)
+                    }
                 }
-                UpcomingReligiousLine(today: CalendarDay(now, timeZone: place.zone), big: true)
+                .padding(.top, 4)
+                Spacer(minLength: 0)
+                PlacePicker(font: .headline).lineLimit(1).frame(minHeight: 44).padding(.trailing, 6)
             }
+            SavedPlaceChips()
+            UpcomingReligiousLine(today: CalendarDay(now, timeZone: place.zone), big: true)
             if let next {
                 SkyCountdown(entries: schedule.entries(on: now), next: next, now: now)
             }
@@ -109,8 +113,7 @@ struct PrayerPanel: View {
             RamadanCard(place: place, now: now, openImsakiye: openImsakiye)
 
             VStack(spacing: 0) {
-                SectionTitle(text: String(localized: "prayer.today"))
-                    .padding(.top, 4).padding(.bottom, 4)
+                // Başlıksız: sayfa kaydırmadan sığar (29 Aralık 2026)
                 // Kemenag'ın ek satırları: ihtiyat imsakı sabahtan önce, duha güneşten sonra (yalnız o yöntemde)
                 let extra = place.extraRows(on: now)
                 ForEach(schedule.entries(on: now)) { entry in

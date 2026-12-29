@@ -103,13 +103,16 @@ fun PrayerScreen() {
         ) {
             // Başlık ve sağ üstteki zil yok; konum hava sayfasındaki gibi sağ üstte, köşeden içeride
             // (27 Aralık 2026, patronun isteği). iOS'ta da aynı.
-            Row(Modifier.fillMaxWidth().padding(start = 40.dp, end = 6.dp, top = 4.dp), horizontalArrangement = Arrangement.End) {
-                PlacePicker(Modifier.heightIn(min = 48.dp))
+            // Sayfa tek ekrana sığsın diye tarih ve konum aynı satırda (29 Aralık 2026, patronun isteği)
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                Column(Modifier.weight(1f).padding(top = 4.dp)) {
+                    // Bugünün miladi ve hicri tarihi büyük (Diyanet takvimi)
+                    Text(Fmt.longDate(today), color = Theme.c.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold, fontFamily = AppFonts.heading)
+                    Hijri.date(today)?.let { Text(it.text, color = Theme.c.text, fontSize = 19.sp) }
+                }
+                PlacePicker(Modifier.padding(start = 8.dp, end = 6.dp).heightIn(min = 48.dp))
             }
             SavedPlaceChips()
-            // Bugünün miladi ve hicri tarihi büyük (Diyanet takvimi)
-            Text(Fmt.longDate(today), color = Theme.c.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold, fontFamily = AppFonts.heading)
-            Hijri.date(today)?.let { Text(it.text, color = Theme.c.text, fontSize = 19.sp) }
             UpcomingReligiousLine(today, big = true) { page = "reldays" }
             if (next != null) SkyCountdown(entries, next, now)
             // Kâbe ve tavaf (27 Aralık 2026, patronun isteği); iOS'ta da aynı
@@ -118,8 +121,8 @@ fun PrayerScreen() {
             RamadanCard(place, now) { page = it }
             var trackV by remember { androidx.compose.runtime.mutableIntStateOf(0) }
             val inline = TrackX.inline
-            AppCard {
-                SectionTitle(L("prayer.today"))
+            // Başlıksız ve sık satırlı: sayfa kaydırmadan sığar (29 Aralık 2026)
+            AppCard(padding = 14, spacing = 0) {
                 // Kemenag'ın ek satırları: ihtiyat imsakı sabahtan önce, duha güneşten sonra (yalnız o yöntemde)
                 val extraRows = remember(today, place) { place.extraRows(today) }
                 val altAsr = remember(today, place) { place.altAsr(today) }
