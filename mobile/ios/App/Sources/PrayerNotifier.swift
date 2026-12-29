@@ -252,9 +252,10 @@ enum NotificationRoute {
         case "rashdul": return "qibla"
         case "weather": return "weather"
         // Tebrik kartı olan özel gün (kandil, bayram…): bildirim tebrik kartını açar (10 Aralık 2026, patronun isteği)
-        case "cal":
-            if let day = CalendarDay(iso: String(id.dropFirst(4))), Greetings.occasionOn(day) != nil { return "greet" }
-            return "calendar"
+        case "cal", "morning":
+            if let day = CalendarDay(iso: String(id.dropFirst(head.count + 1))), Greetings.occasionOn(day) != nil { return "greet" }
+            return head == "cal" ? "calendar" : "clock"
+        case "evening": return "clock"
         case "isbat": return "calendar"
         case "season", "sunrise", "sunset", "goldenam", "goldenpm", "noon", "dawn", "dusk": return "seasons"
         case "moon": return "moon"

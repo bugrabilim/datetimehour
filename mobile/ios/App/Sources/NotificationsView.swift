@@ -5,6 +5,8 @@ import UIKit
 struct NotificationsView: View {
     @Environment(\.openURL) private var openURL
     @AppStorage(NotificationPrefs.enabledKey) private var prayer = true
+    @AppStorage(NotifyFeature.morning.key) private var morning = true
+    @AppStorage(NotifyFeature.evening.key) private var evening = true
     @AppStorage(NotifyFeature.calendar.key) private var calendar = true
     @AppStorage(NotifyFeature.seasons.key) private var seasons = true
     @AppStorage(NotifyFeature.moon.key) private var moon = true
@@ -19,8 +21,8 @@ struct NotificationsView: View {
     @AppStorage(NotifyFeature.friday.key) private var friday = true
     @AppStorage(NotifyFeature.qibla.key) private var qibla = true
     @AppStorage(NotifyFeature.fasting.key) private var fasting = false
-    @AppStorage(NotifyFeature.weatherTimeKey) private var weatherTime = 450
-    @AppStorage("notify.weather.alerts") private var weatherAlerts = true
+    @AppStorage(Digest.morningKey) private var morningTime = Digest.morningMinutes
+    @AppStorage(Digest.eveningKey) private var eveningTime = 1200
     @AppStorage(NotifyFeature.hourlyFromKey) private var hourlyFrom = 9
     @AppStorage(NotifyFeature.hourlyToKey) private var hourlyTo = 21
     @AppStorage(HourlyChime.everyKey) private var hourlyEvery = 60
@@ -47,13 +49,15 @@ struct NotificationsView: View {
                     Button(L("notify.heading")) { showPrayer = true }
                 }
                 // Cuma, Rashdul Qiblat ve sünnet oruç 27 Aralık 2026'dan beri Vakit bildirimleri sayfasında (patronun isteği)
-                row(.weather, $weather)
-                if weather {
-                    DatePicker(L("notify.cat.weather.time"), selection: minutes($weatherTime), displayedComponents: .hourAndMinute)
-                    // Yarın belirgin soğuk/sıcak ve yağmur yaklaşıyor (2. analiz #110)
-                    Toggle(L("notify.weatherAlerts"), isOn: $weatherAlerts).tint(Theme.accent)
+                // Günde iki genel bildirim (29 Aralık 2026, patronun kararı): sabah özeti ve akşam günün sözü
+                row(.morning, $morning)
+                if morning {
+                    DatePicker(L("notify.cat.weather.time"), selection: minutes($morningTime), displayedComponents: .hourAndMinute)
                 }
-                row(.calendar, $calendar)
+                row(.evening, $evening)
+                if evening {
+                    DatePicker(L("notify.cat.weather.time"), selection: minutes($eveningTime), displayedComponents: .hourAndMinute)
+                }
                 row(.bedtime, $bedtime)
                 row(.habits, $habits)
                 row(.hourly, $hourly)
@@ -109,10 +113,9 @@ struct NotificationsView: View {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
             Task { await refresh() }
         }
-        .onChange(of: [prayer, calendar, seasons, moon, sun, weather, hourly, dst, bedtime, habits, sky, photo, friday, qibla, fasting]) { reschedule() }
-        .onChange(of: [weatherTime, hourlyFrom, hourlyTo, hourlyEvery]) { reschedule() }
+        .onChange(of: [prayer, morning, evening, calendar, seasons, moon, sun, weather, hourly, dst, bedtime, habits, sky, photo, friday, qibla, fasting]) { reschedule() }
+        .onChange(of: [morningTime, eveningTime, hourlyFrom, hourlyTo, hourlyEvery]) { reschedule() }
         .onChange(of: [hourlySound, hourlyDays]) { reschedule() }
-        .onChange(of: weatherAlerts) { reschedule() }
     }
 
     private func row(_ f: NotifyFeature, _ on: Binding<Bool>) -> some View {

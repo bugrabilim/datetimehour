@@ -45,6 +45,7 @@ struct SaatTarihApp: App {
             // Otomatik konumdaysa konum sessizce yenilenir (değişirse bildirimler de yeniden kurulur)
             if phase == .active {
                 BadgeStore.shared.appOpened()
+                Digest.markOpened() // sabah/akşam özetlerinin seyrekleşmesi
                 CloudSync.start()
                 // Hesap açıksa kayıtlar ve rozetler hesapla eşitlenir (iCloud eşitlemesi ayrıca sürer)
                 if Account.shared.signedIn { Task { await AccountSync.shared.sync() } }

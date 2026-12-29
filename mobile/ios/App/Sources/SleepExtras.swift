@@ -116,7 +116,7 @@ extension SleepPlan {
             guard let day = cal.date(byAdding: .day, value: i, to: start), days.contains(AlarmItem.isoWeekday(day)),
                   let wakeAt = cal.date(bySettingHour: wake / 60, minute: wake % 60, second: 0, of: day) else { return [] }
             let bed = wakeAt.addingTimeInterval(-Double(duration) * 60)
-            return [("caf", 480, "habit.caffeine"), ("scr", 60, "habit.screen"), ("rou", 30, "habit.routine")].compactMap { k, before, key in
+            return [("scr", 60, "habit.screen"), ("rou", 30, "habit.routine")].compactMap { k, before, key in
                 let at = bed.addingTimeInterval(-Double(before) * 60)
                 guard at > now else { return nil }
                 return PlannedNotification(id: "\(FeatureNotifier.featurePrefix)habits-\(k)-\(BadgeStore.day(day))", fireAt: at,

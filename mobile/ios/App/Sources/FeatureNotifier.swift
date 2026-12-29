@@ -10,6 +10,8 @@ import SaatCore
 /// kurulur; yalnız hava özeti için hava servisine (WeatherKit) sorulur. iOS en çok 64 bekleyen bildirim tuttuğu için
 /// liste PrayerNotifier'da vakitlerle birlikte zamana göre sıralanıp kesilir; arka plan yenilemesi listeyi ileri taşır.
 enum NotifyFeature: String, CaseIterable, Identifiable {
+    /// Sabah ve akşam özetleri (29 Aralık 2026): günde iki genel bildirim; eski sabah hava özeti ve 09.00 takvim bildirimi bunlara katıldı
+    case morning, evening
     case calendar, seasons, moon, sun, weather, hourly, dst, bedtime, habits, friday, sky, photo
     /// Rashdul Qiblat ve sünnet oruçlar (10 Kasım 2026): yalnız Vakitler açıkken; oruçlar varsayılan kapalı
     case qibla, fasting
@@ -30,6 +32,8 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
 
     var icon: String {
         switch self {
+        case .morning: "sunrise"
+        case .evening: "quote.bubble"
         case .calendar: "calendar"
         case .seasons: "leaf"
         case .moon: "moon.circle"
@@ -38,7 +42,7 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
         case .hourly: "clock"
         case .dst: "clock.arrow.2.circlepath"
         case .bedtime: "bed.double"
-        case .habits: "cup.and.saucer"
+        case .habits: "moon.zzz"
         case .friday: "building.columns"
         case .sky: "sparkles"
         case .photo: "camera.aperture"
@@ -52,6 +56,8 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
     /// İki tonlu simgenin adı (8 Kasım 2026, DUOTONE.md; Ayarlar › Bildirimler satırları)
     var duo: String {
         switch self {
+        case .morning: "sunrise"
+        case .evening: "scroll"
         case .calendar: "calendar"
         case .seasons: "leaf"
         case .moon: "moon"
@@ -60,7 +66,7 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
         case .hourly: "clock"
         case .dst: "dst"
         case .bedtime: "bed"
-        case .habits: "coffee"
+        case .habits: "moon"
         case .friday: "mosque"
         case .sky: "telescope"
         case .photo: "aperture"
@@ -75,9 +81,9 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
     var tint: Color {
         switch self {
         case .calendar: Theme.sage
-        case .seasons, .moon, .sun, .weather, .sky, .photo: Theme.sky
+        case .morning, .seasons, .moon, .sun, .weather, .sky, .photo: Theme.sky
         case .hourly, .dst, .bedtime, .habits: Theme.terra
-        case .friday, .qibla, .fasting, .kamet, .prayed: Theme.gold
+        case .evening, .friday, .qibla, .fasting, .kamet, .prayed: Theme.gold
         }
     }
 
@@ -187,12 +193,16 @@ enum FeatureNotifier {
     /// `now` sonrasındaki özellik bildirimleri (`days` gün; mevsim ve Ay olayları daha ileriye bakar)
     static func planned(place: AppPlace, now: Date, days: Int = 14) async -> [PlannedNotification] {
         var out: [PlannedNotification] = []
-        if NotifyFeature.calendar.isOn { out += calendar(now: now, days: days) }
+        // Günde iki genel bildirim: sabah ve akşam özetleri (hava bir kez sorulur)
+        if NotifyFeature.morning.isOn || NotifyFeature.evening.isOn {
+            let w = try? await WeatherCache.weather(lat: place.lat, lon: place.lon)
+            if NotifyFeature.morning.isOn { out += Digest.morning(place: place, now: now, days: days, weather: w) }
+            if NotifyFeature.evening.isOn { out += Digest.evening(place: place, now: now, days: days, weather: w) }
+        }
         if NotifyFeature.seasons.isOn { out += seasons(place: place, now: now) }
         if NotifyFeature.moon.isOn { out += moon(place: place, now: now) }
         if NotifyFeature.sun.isOn { out += sun(place: place, now: now, days: days) }
         if NotifyFeature.dst.isOn { out += dst(now: now) + worldDST(now: now) }
-        if NotifyFeature.weather.isOn { out += await weather(place: place, now: now) }
         if NotifyFeature.hourly.isOn && !HourlyChime.repeating { out += await hourlyOnce(place: place, now: now) }
         out += CountdownItem.reminders(now: now) // kişisel geri sayımların hatırlatmaları (her biri kendi ayarıyla)
         if NotifyFeature.bedtime.isOn { out += SleepPlan.reminders(now: now, days: days) } // uyku planı kuruluysa
@@ -209,8 +219,8 @@ enum FeatureNotifier {
             if NotifyFeature.fasting.isOn { out += fasting(place: place, now: now, days: days) }
             if NotifyFeature.kamet.isOn { out += kamet(place: place, now: now, days: min(days, 2)) }
             if NotifyFeature.prayed.isOn { out += prayed(place: place, now: now, days: min(days, 2)) }
-            if NotifyFeature.calendar.isOn { out += isbat(place: place, now: now, days: days) }
-            if NotifyFeature.calendar.isOn { out += ramadanEve(place: place, now: now, days: days) }
+            if NotifyFeature.evening.isOn { out += isbat(place: place, now: now, days: days) }
+            if NotifyFeature.evening.isOn { out += ramadanEve(place: place, now: now, days: days) }
         }
         return out.filter { $0.fireAt > now }
     }
@@ -388,22 +398,6 @@ enum FeatureNotifier {
         }
     }
 
-    /// Özel günler: o gün sabah 09.00'da (telefonun saatiyle), günün bütün olayları tek bildirimde
-    private static func calendar(now: Date, days: Int) -> [PlannedNotification] {
-        let today = CalendarDay(now)
-        return (0..<days).compactMap { i in
-            let day = today.adding(days: i)
-            var seen = Set<String>()
-            // Kapsayıcı takvimlerin çok günlü olayları yalnız ilk gününde (her gün yinelenmesin)
-            let names = calEvents(day).filter { !$0.type.hasPrefix("cal:") || $0.date == day.iso }.map(\.name).filter { seen.insert($0).inserted }
-            guard !names.isEmpty else { return nil }
-            // Kandil, bayram gibi tebrik kartı olan günlerde sabah erken (07.00, hava özetinden önce; 10 Aralık 2026, patronun isteği)
-            let fire = day.noon(in: .current).addingTimeInterval(Greetings.occasionOn(day) != nil ? -5 * 3600 : -3 * 3600)
-            return PlannedNotification(id: "\(featurePrefix)cal-\(day.iso)", fireAt: fire,
-                                       title: names.joined(separator: " · "), body: T("notify.n.today", Fmt.day(day)))
-        }
-    }
-
     /// Ekinoks ve gündönümü anında; güney yarımkürede mevsim adları yer değiştirir
     private static func seasons(place: AppPlace, now: Date) -> [PlannedNotification] {
         let names = place.lat < 0 ? ["autumn", "winter", "spring", "summer"] : ["spring", "summer", "autumn", "winter"]
@@ -512,47 +506,6 @@ enum FeatureNotifier {
             return PlannedNotification(id: "\(featurePrefix)wdst-\(city.key)-\(Int(d.at.timeIntervalSince1970))", fireAt: fire,
                                        title: T("world.dstTitle", city.displayName), body: city.dstNote(now: now, days: 30) ?? "")
         }
-    }
-
-    /// Her sabah günün tahmini (önümüzdeki üç gün; liste her açılışta ve arka planda tazelenir).
-    /// WeatherKit şartı: Apple Hava Durumu adı bildirimde de yazar.
-    private static func weather(place: AppPlace, now: Date) async -> [PlannedNotification] {
-        guard let w = try? await WeatherCache.weather(lat: place.lat, lon: place.lon) else { return [] }
-        let percent = FloatingPointFormatStyle<Double>.Percent(locale: AppLocale.locale).precision(.fractionLength(0))
-        let minutes = NotifyFeature.weatherMinutes
-        return w.dailyForecast.prefix(3).compactMap { day in
-            let d = CalendarDay(day.date, timeZone: place.zone)
-            let fire = d.noon(in: place.zone).addingTimeInterval(Double(minutes * 60 - 12 * 3600))
-            guard fire > now else { return nil }
-            let body = T("notify.n.weatherBody", day.condition.description, Units.temp(day.highTemperature),
-                         Units.temp(day.lowTemperature), day.precipitationChance.formatted(percent))
-            return PlannedNotification(id: "\(featurePrefix)weather-\(d.iso)", fireAt: fire,
-                                       title: T("notify.n.weather", place.name), body: body + "\n\u{F8FF} Weather")
-        } + (UserDefaults.standard.object(forKey: "notify.weather.alerts") as? Bool ?? true ? weatherAlerts(w, place: place, now: now) : [])
-    }
-
-    /// Hava uyarıları (2. analiz #110; Android'deki weatherAlerts ile aynı): akşam 19.00'da "yarın belirgin şekilde
-    /// soğuk/sıcak" (en yüksek 5° ve fazla fark) ve önümüzdeki 24 saatte yağış ihtimali %60'ı geçen ilk saatten 15 dk önce
-    private static func weatherAlerts(_ w: Weather, place: AppPlace, now: Date) -> [PlannedNotification] {
-        var out: [PlannedNotification] = []
-        let title = T("notify.n.weather", place.name)
-        let days = Array(w.dailyForecast.prefix(3))
-        if days.count > 1 {
-            for i in 0..<(days.count - 1) {
-                let a = days[i].highTemperature.converted(to: .celsius).value, b = days[i + 1].highTemperature.converted(to: .celsius).value
-                guard let s = WeatherWords.tomorrowAlert(todayMax: a, tomorrowMax: b) else { continue }
-                let d = CalendarDay(days[i].date, timeZone: place.zone)
-                let fire = d.noon(in: place.zone).addingTimeInterval(7 * 3600)
-                guard fire > now else { continue }
-                out.append(PlannedNotification(id: "\(featurePrefix)weather-alert-\(CalendarDay(days[i + 1].date, timeZone: place.zone).iso)", fireAt: fire,
-                                               title: title, body: T(s.key, Units.delta(s.n)) + "\n\u{F8FF} Weather"))
-            }
-        }
-        if let h = w.hourlyForecast.first(where: { $0.date > now.addingTimeInterval(1800) && $0.date < now.addingTimeInterval(86_400) && $0.precipitationChance >= 0.6 }) {
-            out.append(PlannedNotification(id: "\(featurePrefix)weather-rain-\(Int(h.date.timeIntervalSince1970))", fireAt: h.date.addingTimeInterval(-900),
-                                           title: title, body: T("weather.alert.rainSoon", Fmt.time(h.date, tz: place.zone)) + "\n\u{F8FF} Weather"))
-        }
-        return out
     }
 
     /// Saat başı: her an için yinelenen tek bildirim (iOS sınırında az yer tutsun diye; seçili günlerde gün başına bir kayıt).
