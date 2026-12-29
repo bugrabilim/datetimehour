@@ -35,3 +35,4 @@ Platformun karşılığıyla karşılanan, değişmeyenler:
 - Ekran koruyucu (Daydream) ve Wear OS saat kadranı (Apple saat kadranı yaptırmaz).
 - Ekran görüntüsü uyarısı yalnız Android 14+ (iPhone'da her sürümde).
 - Saat başı sesli saat: iPhone'da önceden kaydedilmiş ses dosyası (havalıda en çok 12 kayıt), Android'de anında konuşma.
+- Kilit ekranında saat ve hava saatte: iPhone'daki etkinlik Apple Watch'ın akıllı yığınında kendiliğinden görünür (watchOS 11+); Android'in kalıcı bildirimleri Wear OS'a aktarılmaz (sistem kuralı), saatte aynı bilgiyi "Saat, tarih ve hava" kutucuğu ve komplikasyonu verir.

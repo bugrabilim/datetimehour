@@ -29,7 +29,12 @@ struct SaatTarihWidgets: WidgetBundle {
         WordsDateWidget()
         SunWidget()
         DailyContentWidget()
-        SaatLiveActivity()
+        // iOS 18'de aynı etkinlik Apple Watch'ın küçük düzeniyle de (akıllı yığın)
+        if #available(iOSApplicationExtension 18.0, *) {
+            SaatLiveActivityWatch()
+        } else {
+            SaatLiveActivity()
+        }
         // Denetim Merkezi düğmeleri (iOS 18+)
         if #available(iOSApplicationExtension 18.0, *) {
             ClockControl()

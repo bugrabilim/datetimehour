@@ -7,8 +7,96 @@ import WidgetKit
 /// gün doğumu/batımı ve hava durumu. Süre sistemin sayacıyla akar (Text(timerInterval:)), uygulamanın her saniye
 /// güncellemesi gerekmez. Hava durumunda süre yerine sıcaklık durur; kapatmak Hava ekranındaki anahtardan ya da Denetim Merkezi'nden (16 Kasım 2026, sahibin isteği: × kalktı).
 struct SaatLiveActivity: Widget {
-    var body: some WidgetConfiguration {
+    var body: some WidgetConfiguration { Self.configuration() }
+
+    static func configuration() -> some WidgetConfiguration {
         ActivityConfiguration(for: SaatActivityAttributes.self) { context in
+            LiveActivityContent(context: context)
+        } dynamicIsland: { context in
+            dynamicIsland(context)
+        }
+    }
+}
+
+/// Apple Watch (watchOS 11+ akıllı yığın): iPhone'daki etkinlikler saatte de kendi küçük düzeniyle görünür
+/// (29 Aralık 2026, patronun isteği: kilit ekranında saat ve havanın Apple Watch sürümü). Saatte ayrı anahtar yok:
+/// iPhone'da açık olan etkinlik saate kendiliğinden gelir; kişi Watch uygulamasından kapatabilir.
+@available(iOSApplicationExtension 18.0, *)
+struct SaatLiveActivityWatch: Widget {
+    var body: some WidgetConfiguration {
+        SaatLiveActivity.configuration().supplementalActivityFamilies([.small])
+    }
+}
+
+/// Kilit ekranı içeriği; iOS 18'de saatin küçük düzeni ayrı
+private struct LiveActivityContent: View {
+    let context: ActivityViewContext<SaatActivityAttributes>
+
+    var body: some View {
+        if #available(iOSApplicationExtension 18.0, *) {
+            LiveFamilyContent(context: context)
+        } else {
+            LiveFullContent(context: context)
+        }
+    }
+}
+
+@available(iOSApplicationExtension 18.0, *)
+private struct LiveFamilyContent: View {
+    let context: ActivityViewContext<SaatActivityAttributes>
+    @Environment(\.activityFamily) private var family
+
+    var body: some View {
+        if family == .small {
+            LiveWatchSmall(attributes: context.attributes, state: context.state, stale: context.isStale)
+                .activityBackgroundTint(context.attributes.isWeather ? LiveWeatherStyle.sky : Color.black.opacity(0.45))
+                .widgetURL(context.attributes.isWeather ? URL(string: "saattarih://weather") : nil)
+        } else {
+            LiveFullContent(context: context)
+        }
+    }
+}
+
+/// Saatin küçük düzeni: simge ve başlık üstte, süre ya da sıcaklık büyük; havada Apple işareti (WeatherKit şartı)
+private struct LiveWatchSmall: View {
+    let attributes: SaatActivityAttributes
+    let state: SaatActivityAttributes.ContentState
+    let stale: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 4) {
+                if attributes.isWeather {
+                    LiveWeatherStyle.glyph(state.symbol, size: 18)
+                } else {
+                    Image(systemName: attributes.symbol).font(.caption)
+                }
+                Text(state.title).font(.caption2.weight(.semibold)).lineLimit(1)
+            }
+            .foregroundStyle(.white.opacity(0.85))
+            if attributes.isWeather {
+                Text(state.value ?? "")
+                    .font(.system(size: 30, weight: .medium, design: .rounded))
+                    .environment(\.layoutDirection, .leftToRight)
+                Text("\u{F8FF} Weather").font(.system(size: 9, weight: .semibold)).foregroundStyle(.white.opacity(0.8))
+            } else {
+                LiveTime(attributes: attributes, state: state)
+                    .font(.system(size: 28, weight: .medium, design: .rounded).monospacedDigit())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+            }
+        }
+        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(8)
+        .opacity(stale ? 0.6 : 1)
+    }
+}
+
+private struct LiveFullContent: View {
+    let context: ActivityViewContext<SaatActivityAttributes>
+
+    var body: some View {
             Group {
                 if context.attributes.isWeather {
                     LiveWeatherLockScreen(state: context.state, stale: context.isStale)
@@ -24,7 +112,11 @@ struct SaatLiveActivity: Widget {
             }
             // Hava kartına dokununca Hava sekmesi; diğerlerinde uygulama kaldığı yerde açılır
             .widgetURL(context.attributes.isWeather ? URL(string: "saattarih://weather") : nil)
-        } dynamicIsland: { context in
+    }
+}
+
+extension SaatLiveActivity {
+    static func dynamicIsland(_ context: ActivityViewContext<SaatActivityAttributes>) -> DynamicIsland {
             let a = context.attributes, s = context.state
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
@@ -109,7 +201,6 @@ struct SaatLiveActivity: Widget {
             }
             .widgetURL(a.isWeather ? URL(string: "saattarih://weather") : nil)
             .keylineTint(a.isWeather ? LiveWeatherStyle.sky : .white)
-        }
     }
 }
 
