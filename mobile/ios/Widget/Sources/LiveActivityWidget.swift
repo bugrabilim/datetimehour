@@ -174,7 +174,7 @@ extension SaatLiveActivity {
                             if !s.subtitle.isEmpty {
                                 Text(s.subtitle).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                             }
-                            if !a.countsUp, s.start < s.date {
+                            if !a.countsUp, !a.isPrayer, s.start < s.date {
                                 ProgressView(timerInterval: s.start...s.date, countsDown: true) { EmptyView() } currentValueLabel: { EmptyView() }
                                     .tint(.white)
                             }
@@ -251,6 +251,10 @@ private struct LiveWeatherLockScreen: View {
                     if !state.subtitle.isEmpty {
                         Text(state.subtitle).font(.subheadline).foregroundStyle(.white.opacity(0.8)).lineLimit(1)
                     }
+                    if let line = state.prayerLine() {
+                        Label(line, systemImage: "moon.stars").font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.white).lineLimit(1)
+                    }
                 }
                 Spacer(minLength: 8)
                 Text(state.value ?? "")
@@ -272,7 +276,10 @@ private struct LiveTime: View {
 
     var body: some View {
         Group {
-            if attributes.countsUp {
+            if attributes.isPrayer {
+                // Vakit kartında geri sayım yok, vaktin saati (29 Aralık 2026, patronun kararı soru 28)
+                Text(state.value ?? "")
+            } else if attributes.countsUp {
                 Text(state.date, style: .timer)
             } else {
                 Text(timerInterval: min(state.start, state.date)...state.date, countsDown: true)
@@ -313,7 +320,7 @@ private struct LiveLockScreen: View {
                     .foregroundStyle(.white)
                     .opacity(stale ? 0.5 : 1)
             }
-            if !attributes.countsUp, state.start < state.date {
+            if !attributes.countsUp, !attributes.isPrayer, state.start < state.date {
                 ProgressView(timerInterval: state.start...state.date, countsDown: true) { EmptyView() } currentValueLabel: { EmptyView() }
                     .tint(.white)
             }

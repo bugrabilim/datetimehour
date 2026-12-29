@@ -33,6 +33,13 @@ enum LiveActivities {
         var wanted: [String: Want] = [:]
         // Zamanlayıcı ve güneş sayacı kalktı (28 Aralık 2026, patronun isteği)
         for w in [stopwatch(), prayer(now), weather(now), clock(now)].compactMap({ $0 }) { wanted[w.attributes.id] = w }
+        // Hava kartı açıksa sıradaki vakit ayrı kart değil, hava kartında tek satır (29 Aralık 2026, patronun kararı
+        // soru 28: iki kart üst üste biniyordu, hava dokunmadan görünmüyordu)
+        if var w = wanted["weather"], let p = wanted.removeValue(forKey: "prayer") {
+            w.state.prayers = [SaatActivityAttributes.ContentState.Step(date: p.state.date, title: p.state.title, subtitle: "")]
+                + (p.state.later ?? []).map { .init(date: $0.date, title: $0.title, subtitle: "") }
+            wanted["weather"] = w
+        }
         for a in Activity<SaatActivityAttributes>.activities where a.activityState == .active || a.activityState == .stale {
             if let w = wanted.removeValue(forKey: a.attributes.id), w.attributes.kind == a.attributes.kind {
                 if a.content.state != w.state || a.activityState == .stale {
@@ -157,12 +164,13 @@ enum LiveActivities {
             SaatActivityAttributes.ContentState.Step(
                 date: list[i].at, title: "\(name(list[i])) \(place.hm(list[i].at))",
                 subtitle: ([place.name] + list.dropFirst(i + 1).prefix(2).map { "\($0.prayer.localizedName) \(place.hm($0.at))" })
-                    .joined(separator: " · "))
+                    .joined(separator: " · "), value: place.hm(list[i].at))
         }
         guard let first = steps.first else { return nil }
         // Bayatlama anı sıradaki vakit: sistem o anda etkinliği yeniden çizer, görünüm sonraki vakte geçer
         return (SaatActivityAttributes(kind: "prayer", id: "prayer"),
-                .init(date: first.date, start: prev, title: first.title, subtitle: first.subtitle, later: Array(steps.dropFirst())),
+                .init(date: first.date, start: prev, title: first.title, subtitle: first.subtitle, value: first.value, island: false,
+                      later: Array(steps.dropFirst())),
                 first.date)
     }
 }

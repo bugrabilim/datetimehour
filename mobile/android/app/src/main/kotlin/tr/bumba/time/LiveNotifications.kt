@@ -82,7 +82,9 @@ object LiveNotifications {
                        /** Sayaçsız bildirim (hava): durum çubuğu çipinde bu yazı */
                        val chip: String? = null,
                        /** Kilit ekranında görünsün mü, durum çubuğunda çip olsun mu */
-                       val lock: Boolean = true, val bar: Boolean = true)
+                       val lock: Boolean = true, val bar: Boolean = true,
+                       /** Akan sayaç gösterilsin mi (vakitte yok: yalnız vaktin saati) */
+                       val timer: Boolean = true)
 
     fun sync(c: Context, now: Long = System.currentTimeMillis()) {
         val app = c.applicationContext
@@ -102,7 +104,13 @@ object LiveNotifications {
         // Güneş sayacı Mevsimler'le birlikte kalktı (28 Aralık 2026)
         val sun: Pair<Item, Long>? = null
         sun?.let { items += it.first }
-        val weather = if (weatherLive(now)) weatherItem(now) else null
+        var weather = if (weatherLive(now)) weatherItem(now) else null
+        // Hava açıksa sıradaki vakit ayrı bildirim değil, hava bildiriminde tek satır; durum çubuğu çipinde yalnız hava
+        // (29 Aralık 2026, patronun kararı soru 28 ve isteği: "Dinamik adada sadece hava durumu")
+        if (weather != null && prayer != null) {
+            items.remove(prayer.first)
+            weather = weather.withLine(prayer.first.title)
+        }
         weather?.let { items += it }
         // Canlı saat: gece yarısından geçen süre sistemin sayacıyla akar (saat:dakika:saniye); gece yarısında yeni gün
         val clockAt = if (clockLive(now)) {
@@ -188,7 +196,10 @@ object LiveNotifications {
             lock = Prefs.store.getBoolean(WEATHER_KEY, false), bar = bar(WEATHER_BAR, WEATHER_KEY))
     }
 
-    /** Sıradaki vakit ve o vaktin anı */
+    private fun Item.withLine(line: String) = Item(key, title, if (text.isEmpty()) line else "$line\n$text", whenMs, countDown,
+        tab, tool, icon, chip, lock, bar, timer)
+
+    /** Sıradaki vakit ve o vaktin anı: geri sayım yok, çip yok (yalnız kilit ekranı ve bildirim alanı) */
     private fun prayerItem(now: Long): Pair<Item, Long>? {
         val place = AppPlace.current()
         val next = place.next(Instant.ofEpochMilli(now)) ?: return null
@@ -200,8 +211,8 @@ object LiveNotifications {
             else -> next.prayer.title
         }
         val at = next.at.toEpochMilli()
-        return Item("prayer", name + " " + Fmt.time(next.at.atZone(place.zone)), place.name, at, true,
-            Tab.PRAYER, null, R.drawable.ic_stat_prayer) to at
+        return Item("prayer", name + " " + Fmt.time(next.at.atZone(place.zone)), place.name, at, false,
+            Tab.PRAYER, null, R.drawable.ic_stat_prayer, bar = false, timer = false) to at
     }
 
     /** Sıradaki gün doğumu ya da batımı (vakit düzeltmesi olmadan; bugün ve yarın) */
@@ -232,10 +243,11 @@ object LiveNotifications {
     private fun build(c: Context, it: Item) = NotificationCompat.Builder(c, CHANNEL)
         .setSmallIcon(it.icon)
         .setContentTitle(it.title)
-        .apply { if (it.text.isNotEmpty()) setContentText(it.text) }
+        .apply { if (it.text.isNotEmpty()) setContentText(it.text.substringBefore('\n'))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(it.text)) }
         .setWhen(it.whenMs)
-        .setShowWhen(it.chip == null)
-        .setUsesChronometer(it.chip == null)
+        .setShowWhen(it.chip == null && it.timer)
+        .setUsesChronometer(it.chip == null && it.timer)
         .setChronometerCountDown(it.countDown)
         .setOngoing(true)
         .setOnlyAlertOnce(true)
@@ -245,7 +257,6 @@ object LiveNotifications {
         .setVisibility(if (it.lock) NotificationCompat.VISIBILITY_PUBLIC else NotificationCompat.VISIBILITY_SECRET)
         // Android 16 canlı güncelleme (2. analiz #170): durum çubuğunda çip olarak öne çıkar; vakitte çipte vaktin adı
         .setRequestPromotedOngoing(it.bar)
-        .apply { if (it.key == "prayer") setShortCriticalText(it.title.take(12)) }
         // Hava: çipte sıcaklık (bildirimdeki "Kapat" 16 Kasım 2026'da sahibin isteğiyle kalktı; kapatmak Hava ekranından ya da kutucuktan)
         .apply { it.chip?.let { chip -> setShortCriticalText(chip) } }
         .setContentIntent(PendingIntent.getActivity(c, nid(it.key),

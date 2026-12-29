@@ -66,4 +66,21 @@ class LiveNotificationsTest {
         LiveNotifications.setWeather(c, false, LiveNotifications.WEATHER_BAR)
         assertEquals(0, active().size)
     }
+
+    /** Hava ve vakit tek bildirimde (29 Aralık 2026, patronun kararı soru 28): vakit satırı havada, geri sayım ve çip yok */
+    @Test fun weatherWithPrayer() {
+        val now = System.currentTimeMillis()
+        Prefs.saveUnits("metric")
+        Prefs.store.edit().putBoolean(LiveNotifications.PRAYER_KEY, true).putBoolean(LiveNotifications.WEATHER_KEY, true).putLong(LiveNotifications.WEATHER_SINCE, now)
+            .putString("live.weather.snap", """{"t":10,"c":2,"d":true,"p":"İstanbul","at":${now - 60_000},"hi":10,"lo":6}""").apply()
+        LiveNotifications.sync(c, now)
+        val n = active().single()
+        assertTrue(n.extras.getString("android.title")!!.startsWith("10°"))
+        assertTrue(n.extras.getCharSequence("android.bigText").toString().contains("Open-Meteo.com"))
+        // Yalnız vakit açıkken: ayrı bildirim, sayaçsız
+        LiveNotifications.setWeather(c, false, both = true)
+        val p = active().single()
+        assertEquals(false, p.extras.getBoolean("android.showChronometer"))
+        assertEquals(false, p.extras.getBoolean("android.showWhen"))
+    }
 }

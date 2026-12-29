@@ -22,11 +22,20 @@ struct SaatActivityAttributes: ActivityAttributes {
         /// Sıradaki vakit geçince gösterilecek sonraki vakitler (29 Aralık 2026, patronun bildirimi: uygulama açılmayınca
         /// sayaç 0:00'da kalıyordu). Görünüm her çizimde geçmiş vakti atlar; etkinlik her vakitte bayatlayıp yeniden çizilir.
         var later: [Step]? = nil
+        /// Hava kartının altındaki sıradaki vakit satırı (29 Aralık 2026, patronun kararı soru 28: vakit ayrı kart değil,
+        /// hava kartında tek satır, geri sayım yok); görünüm her çizimde geçmiş vakti atlar
+        var prayers: [Step]? = nil
 
         struct Step: Codable, Hashable {
             var date: Date
             var title: String
             var subtitle: String
+            var value: String? = nil
+        }
+
+        /// Hava kartındaki vakit satırı: şu andan sonraki ilk vakit ("Akşam 17:52")
+        func prayerLine(_ now: Date = Date()) -> String? {
+            prayers?.first(where: { $0.date > now })?.title
         }
 
         /// Şu an gösterilecek durum: sayaç bitmişse listedeki ilk gelecek vakte geçer
@@ -37,6 +46,7 @@ struct SaatActivityAttributes: ActivityAttributes {
             s.date = steps[i].date
             s.title = steps[i].title
             s.subtitle = steps[i].subtitle
+            s.value = steps[i].value
             s.later = Array(steps[(i + 1)...])
             return s
         }
@@ -55,6 +65,9 @@ struct SaatActivityAttributes: ActivityAttributes {
 
     /// Süre yerine sabit değer gösterir (hava durumu)
     var isWeather: Bool { kind == "weather" }
+
+    /// Geri sayım yok, sağda yalnız vaktin saati (29 Aralık 2026, patronun kararı soru 28)
+    var isPrayer: Bool { kind == "prayer" }
 
     var symbol: String {
         switch kind {
