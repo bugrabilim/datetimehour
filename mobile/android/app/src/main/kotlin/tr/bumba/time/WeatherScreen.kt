@@ -304,6 +304,8 @@ private fun WeatherCardsDialog(order: List<String>, on: Set<String>, onOrder: (L
         androidx.compose.material3.Surface(shape = RoundedCornerShape(28.dp), color = Theme.c.surface) {
             Column(Modifier.padding(top = 24.dp, bottom = 12.dp)) {
                 Text(L("common.more"), Modifier.padding(horizontal = 24.dp), color = Theme.c.text, fontSize = 22.sp)
+                // Kilit ekranında hava (29 Aralık 2026, patronun isteği: hava sayfasında)
+                Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { LiveWeatherSwitch() }
                 Text(L("weather.cardsHint"), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), color = Theme.c.muted, fontSize = 13.sp)
                 Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState(), enabled = dragging == null)) {
                     list.forEach { id ->

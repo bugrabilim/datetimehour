@@ -45,6 +45,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material3.Icon
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -103,6 +104,8 @@ object FsLook {
     var slides by mutableIntStateOf(0); private set
     var slideVersion by mutableLongStateOf(0L); private set
     var slideEvery by mutableIntStateOf(30); private set
+    /** Fotoğraf slaytı açık mı (29 Aralık 2026, patronun isteği: Düzenle'de anahtar; açılınca fotoğraf seçimi görünür) */
+    var slidesOn by mutableStateOf(false); private set
 
     fun load() {
         val s = Prefs.store
@@ -115,7 +118,10 @@ object FsLook {
         slides = s.getInt("fsSlides", 0)
         slideVersion = s.getLong("fsSlideV", 0L)
         slideEvery = s.getInt("fsSlideEvery", 30)
+        slidesOn = s.getBoolean("fs.slides.on", false)
     }
+
+    fun saveSlidesOn(v: Boolean) { slidesOn = v; Prefs.store.edit().putBoolean("fs.slides.on", v).apply() }
 
     fun saveText(v: String) { text = v.take(60); Prefs.store.edit().putString("fs.text", text).apply() }
     fun saveScale(v: Float) { scale = v.coerceIn(0.5f, 1.3f); Prefs.store.edit().putFloat("fs.scale", scale).apply() }
@@ -146,6 +152,8 @@ object FsLook {
     }
 
     val hasAny: Boolean get() = Prefs.fsPhoto > 0 || slides > 0
+    /** Saatin altında fotoğraf gösterilir mi (anahtar açık ve en az bir fotoğraf var) */
+    val showing: Boolean get() = slidesOn && hasAny
     val count: Int get() = (if (Prefs.fsPhoto > 0) 1 else 0) + slides
 
     private fun list(): List<Pair<String, Long>> = buildList {
@@ -293,6 +301,16 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
                 }
             }
         }
+        // Saat görünümü dışındaki ayarlar "Daha fazla"da (29 Aralık 2026, patronun isteği)
+        PageButton(L("common.more"), Modifier.fillMaxWidth(), androidx.compose.material.icons.Icons.Filled.GridView) { onRoute("lookMore") }
+    }
+}
+
+/** Saat görünümünün "Daha fazla" sayfası (29 Aralık 2026, patronun isteği): yatayda saatin yanı, arka planda hava
+ *  (tek satır, başlıksız), yüzen saat */
+@Composable
+fun AppearanceMoreScreen() {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         // Yatayda saatin yanında (2. analiz #169)
         AppCard {
             SectionTitle(L("fs.duo"))
@@ -308,35 +326,26 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
             }
             Text(L("fs.duoNote"), color = Theme.c.muted, fontSize = 12.sp)
         }
-        // Tam ekran arka planı (29 Aralık 2026, patronun isteği): yalnız "hava durumu göster/gösterme"; açıklama yok
-        AppCard {
-            SectionTitle(L("look.photo"))
+        // Tam ekranda arka planda hava durumu: tek satır, başlıksız
+        AppCard(padding = 12) {
             val wx = FullscreenBackground.current == FullscreenBackground.WEATHER
-            LookSwitch(L("look.bg.weather"), wx) {
+            LookSwitch(L("look.bgWeather"), wx) {
                 Prefs.saveFsBg(if (it) FullscreenBackground.WEATHER.id else FullscreenBackground.PLAIN.id)
-            }
-        }
-        // Fotoğraf slaytı ayrı düğme (29 Aralık 2026, patronun isteği): tam ekranda saatin altındaki boş alanda döner
-        AppCard(padding = 4) {
-            Row(Modifier.fillMaxWidth().clickable { onRoute("photos") }.padding(horizontal = 12.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-                DuoIcon("camera", 24.dp, Theme.c.accent)
-                Spacer(Modifier.width(14.dp))
-                Text(L("look.slideshow"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
-                Text(if (FsLook.count > 0) T("look.slideCount", FsLook.count) else "›", color = Theme.c.muted, fontSize = 14.sp)
             }
         }
         FloatingClockCard()
     }
 }
 
-/** Fotoğraf slaytı (29 Aralık 2026, patronun isteği): en çok 10 fotoğraf, tek tek kaldırılır, dönme süresini kişi seçer */
+/** Fotoğraf slaytı (29 Aralık 2026, patronun isteği): Düzenle'deki anahtar açılınca görünür; en çok 10 fotoğraf, tek tek
+ *  kaldırılır, dönme süresini kişi seçer */
 @Composable
-fun PhotoSlidesScreen() {
+fun PhotoSlidesContent() {
     val context = LocalContext.current
     val pickMany = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(FsLook.MAX_SLIDES)) { uris ->
         if (uris.isNotEmpty()) FsLook.addSlides(context, uris)
     }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         AppCard {
             val all = FsLook.images(context)
             for (row in all.withIndex().chunked(3)) {
@@ -389,19 +398,35 @@ private fun LookSwitch(title: String, on: Boolean, onChange: (Boolean) -> Unit) 
 }
 
 /** Bildirim alanında ve kilit ekranında hava (4 Kasım 2026; iOS'taki Dynamic Island karşılığı). 27 Aralık 2026'dan beri
- *  varsayılan açık (hava sayfasına ilk girişte açılır); 29 Aralık 2026'dan beri anahtarı saat ekranının "Daha fazla"
+ *  varsayılan açık (hava sayfasına ilk girişte açılır); 29 Aralık 2026'dan beri anahtarı Hava sayfasının "Daha fazla"
  *  penceresinde, açıklamasız (patronun isteği) */
 @Composable
 fun LiveWeatherSwitch() {
     val ctx = LocalContext.current
-    var liveWeather by remember { mutableStateOf(Prefs.store.getBoolean(LiveNotifications.WEATHER_KEY, false)) }
+    LiveSwitchRow("cloud", L("live.weather.control"), Prefs.store.getBoolean(LiveNotifications.WEATHER_KEY, false)) {
+        LiveNotifications.setWeather(ctx, it)
+    }
+}
+
+/** Bildirim alanında ve kilit ekranında canlı saat (29 Aralık 2026, patronun isteği; saat ekranının "Daha fazla" penceresinde) */
+@Composable
+fun LiveClockSwitch() {
+    val ctx = LocalContext.current
+    LiveSwitchRow("clock", L("live.clock.control"), Prefs.store.getBoolean(LiveNotifications.CLOCK_KEY, false)) {
+        LiveNotifications.setClock(ctx, it)
+    }
+}
+
+@Composable
+private fun LiveSwitchRow(icon: String, title: String, initial: Boolean, onChange: (Boolean) -> Unit) {
+    var on by remember { mutableStateOf(initial) }
     // Kutu kenarlıklı (anahtarın kapalı izi zeminle karışmasın)
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).border(1.dp, Theme.c.border, RoundedCornerShape(16.dp))
-        .clickable { liveWeather = !liveWeather; LiveNotifications.setWeather(ctx, liveWeather) }
+        .clickable { on = !on; onChange(on) }
         .padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-        DuoIcon("cloud", 24.dp, Theme.c.accent)
+        DuoIcon(icon, 24.dp, Theme.c.accent)
         Spacer(Modifier.width(12.dp))
-        Text(L("live.weather.control"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
-        SoftSwitch(liveWeather, { liveWeather = it; LiveNotifications.setWeather(ctx, it) })
+        Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
+        SoftSwitch(on, { on = it; onChange(it) })
     }
 }

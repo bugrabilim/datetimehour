@@ -4510,5 +4510,7 @@
     <string name="digest_sun">Sunrise %1$s · Sunset %2$s</string>
     <string name="digest_tomorrow">Tomorrow: %1$s</string>
     <string name="digest_tonight">Tonight: %1$s</string>
+    <string name="live_clock_control">Clock on Lock Screen</string>
+    <string name="look_bgWeather">Weather in the background</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

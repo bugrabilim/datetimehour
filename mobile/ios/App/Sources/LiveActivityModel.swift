@@ -17,13 +17,13 @@ struct SaatActivityAttributes: ActivityAttributes {
         var symbol: String? = nil
     }
 
-    /// "timer", "pomodoro", "stopwatch", "prayer", "sun", "weather"
+    /// "timer", "pomodoro", "stopwatch", "prayer", "sun", "weather", "clock"
     var kind: String
     /// Etkinliğin kimliği (zamanlayıcıda zamanlayıcının kimliği, diğerlerinde tür adı)
     var id: String
 
     /// Kronometre ileri sayar
-    var countsUp: Bool { kind == "stopwatch" }
+    var countsUp: Bool { kind == "stopwatch" || kind == "clock" }
 
     /// Süre yerine sabit değer gösterir (hava durumu)
     var isWeather: Bool { kind == "weather" }
@@ -35,6 +35,7 @@ struct SaatActivityAttributes: ActivityAttributes {
         case "prayer": return "moon.stars"
         case "weather": return "cloud.sun.fill"
         case "sun": return "sun.horizon"
+        case "clock": return "clock"
         default: return "timer"
         }
     }

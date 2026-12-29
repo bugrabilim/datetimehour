@@ -46,6 +46,10 @@ enum FullscreenPhoto {
     private static func slideName(_ i: Int) -> String { "fs-slide-\(i).jpg" }
     static var slideCount: Int { UserDefaults.standard.integer(forKey: slidesKey) }
     static var hasAny: Bool { UserDefaults.standard.double(forKey: versionKey) > 0 || slideCount > 0 }
+    /// Fotoğraf slaytı açık mı (29 Aralık 2026, patronun isteği: Düzenle'de anahtar; açılınca fotoğraf seçimi görünür)
+    static let onKey = "fs.slides.on"
+    /// Saatin altında fotoğraf gösterilir mi (anahtar açık ve en az bir fotoğraf var)
+    static var showing: Bool { UserDefaults.standard.bool(forKey: onKey) && hasAny }
 
     /// Seçilen fotoğrafları slayda ekler; eklenen sayıyı döner
     static func addSlides(_ items: [Data]) -> Int {
@@ -246,10 +250,6 @@ struct AppearanceView: View {
                     .labelsHidden()
                 }
             }
-            // Yatayda saatin yanında (2. analiz #169)
-            Section {
-                FsDuoPicker()
-            }
             if style == .flip {
                 Section(L("stage.models.flip")) {
                     Toggle(L("flip.pair"), isOn: $flipPair)
@@ -264,22 +264,12 @@ struct AppearanceView: View {
                     }
                 }
             }
-            // Tam ekran arka planı (29 Aralık 2026, patronun isteği): yalnız "hava durumu göster/gösterme"
-            Section(L("look.photo")) {
-                Toggle(L("look.bg.weather"), isOn: Binding(get: { background == .weather },
-                                                           set: { bgRaw = ($0 ? FullscreenBackground.weather : .plain).rawValue }))
-            }
-            // Fotoğraf slaytı ayrı düğme (29 Aralık 2026, patronun isteği): tam ekranda saatin altındaki boş alanda döner
+            // Saat görünümü dışındaki ayarlar "Daha fazla"da (29 Aralık 2026, patronun isteği)
             Section {
-                NavigationLink { PhotoSlidesView() } label: {
-                    LabeledContent {
-                        if FullscreenPhoto.count > 0 { Text(T("look.slideCount", FullscreenPhoto.count)) }
-                    } label: {
-                        Label(L("look.slideshow"), systemImage: "photo.on.rectangle")
-                    }
+                NavigationLink { AppearanceMoreView() } label: {
+                    Label(L("common.more"), systemImage: "square.grid.2x2")
                 }
             }
-            FloatingClockSection()
         }
         .themedBackground()
         .tint(Theme.accent)
@@ -289,8 +279,31 @@ struct AppearanceView: View {
 
 }
 
-/// Fotoğraf slaytı (29 Aralık 2026, patronun isteği): en çok 10 fotoğraf, tek tek kaldırılır, dönme süresini kişi seçer
-struct PhotoSlidesView: View {
+/// Saat görünümünün "Daha fazla" sayfası (29 Aralık 2026, patronun isteği): yatayda saatin yanı, arka planda hava
+/// (tek satır, başlıksız), yüzen saat
+struct AppearanceMoreView: View {
+    @AppStorage(FullscreenBackground.key) private var bgRaw = ""
+
+    var body: some View {
+        Form {
+            // Yatayda saatin yanında (2. analiz #169)
+            Section { FsDuoPicker() }
+            Section {
+                Toggle(L("look.bgWeather"), isOn: Binding(get: { FullscreenBackground.of(bgRaw) == .weather },
+                                                          set: { bgRaw = ($0 ? FullscreenBackground.weather : .plain).rawValue }))
+            }
+            FloatingClockSection()
+        }
+        .themedBackground()
+        .tint(Theme.accent)
+        .navigationTitle(L("common.more"))
+        .navigationBarTitleDisplayMode(.large)
+    }
+}
+
+/// Fotoğraf slaytı (29 Aralık 2026, patronun isteği): Düzenle'deki anahtar açılınca görünür; en çok 10 fotoğraf, tek tek
+/// kaldırılır, dönme süresini kişi seçer. Form/List içinde bölüm olarak kullanılır.
+struct PhotoSlidesSections: View {
     @AppStorage(FullscreenPhoto.slidesKey) private var slideCount = 0
     @AppStorage(FullscreenPhoto.versionKey) private var photoVersion = 0.0
     @AppStorage(FullscreenPhoto.slideEveryKey) private var slideEvery = 30
@@ -299,7 +312,7 @@ struct PhotoSlidesView: View {
     var body: some View {
         let images = FullscreenPhoto.images
         let room = FullscreenPhoto.maxSlides - FullscreenPhoto.count
-        Form {
+        Group {
             Section {
                 if !images.isEmpty {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
@@ -340,10 +353,6 @@ struct PhotoSlidesView: View {
                 }
             }
         }
-        .themedBackground()
-        .tint(Theme.accent)
-        .navigationTitle(L("look.slideshow"))
-        .navigationBarTitleDisplayMode(.inline)
         .onChange(of: items) { _, new in
             guard !new.isEmpty else { return }
             Task {

@@ -4510,5 +4510,7 @@
     <string name="digest_sun">日の出 %1$s · 日の入り %2$s</string>
     <string name="digest_tomorrow">明日：%1$s</string>
     <string name="digest_tonight">今夜：%1$s</string>
+    <string name="live_clock_control">ロック画面に時計</string>
+    <string name="look_bgWeather">背景に天気</string>
     <string name="app_name">時刻と日付</string>
 </resources>

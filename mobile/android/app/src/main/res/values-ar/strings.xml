@@ -4510,5 +4510,7 @@
     <string name="digest_sun">الشروق %1$s · الغروب %2$s</string>
     <string name="digest_tomorrow">غدًا: %1$s</string>
     <string name="digest_tonight">الليلة: %1$s</string>
+    <string name="live_clock_control">الساعة على شاشة القفل</string>
+    <string name="look_bgWeather">الطقس في الخلفية</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

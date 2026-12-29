@@ -4510,5 +4510,7 @@
     <string name="digest_sun">সূর্যোদয় %1$s · সূর্যাস্ত %2$s</string>
     <string name="digest_tomorrow">আগামীকাল: %1$s</string>
     <string name="digest_tonight">আজ রাতে: %1$s</string>
+    <string name="live_clock_control">লক স্ক্রিনে ঘড়ি</string>
+    <string name="look_bgWeather">পটভূমিতে আবহাওয়া</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

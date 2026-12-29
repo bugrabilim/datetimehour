@@ -4510,5 +4510,7 @@
     <string name="digest_sun">Lever %1$s · Coucher %2$s</string>
     <string name="digest_tomorrow">Demain : %1$s</string>
     <string name="digest_tonight">Cette nuit : %1$s</string>
+    <string name="live_clock_control">Horloge sur l\'écran verrouillé</string>
+    <string name="look_bgWeather">Météo en arrière-plan</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

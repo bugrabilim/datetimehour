@@ -99,6 +99,7 @@ struct HomeLayout {
 /// Ayarlar › Saat ekranı: alanları aç/kapat, sürükleyerek sırala
 struct HomeItemsView: View {
     @AppStorage("homeItems") private var raw = HomeItem.defaultRaw
+    @AppStorage(FullscreenPhoto.onKey) private var slidesOn = false
 
     var body: some View {
         let layout = HomeLayout(raw: raw)
@@ -126,6 +127,13 @@ struct HomeItemsView: View {
             } footer: {
                 Text(L("home.customizeNote"))
             }
+            // Fotoğraf slaytı (29 Aralık 2026, patronun isteği): anahtar açılınca fotoğraf seçimi görünür; fotoğraflar saatin
+            // altındaki boş alanda döner
+            Section {
+                Toggle(isOn: $slidesOn) { BoxLabel(L("look.slideshow"), duo: "camera", tint: Theme.accent) }
+                    .tint(Theme.accent)
+            }
+            if slidesOn { PhotoSlidesSections() }
             Section {
                 Button(L("world.reset")) { raw = HomeItem.defaultRaw }
                     .tint(Theme.accent)

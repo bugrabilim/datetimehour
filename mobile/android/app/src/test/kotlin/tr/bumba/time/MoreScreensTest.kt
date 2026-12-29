@@ -249,16 +249,21 @@ class MoreScreensTest {
         Prefs.saveClockFont("serif")
         // Tipine göre ayarlar (29 Aralık 2026): analogda kadranlar, dijitalde yazı tipi, çevirmelide kart ayarları
         Prefs.saveClockModel(ClockModel.CLASSIC.ordinal)
-        page("tr-saat-gorunumu", "Saat görünümü", qualifiers = "tr-h1500dp") { AppearanceScreen() }
+        page("tr-saat-gorunumu", "Saat görünümü") { AppearanceScreen() }
         Prefs.saveClockModel(ClockModel.DIGITAL.ordinal)
-        page("tr-saat-gorunumu-dijital", "Saat görünümü", qualifiers = "tr-h1900dp") { AppearanceScreen() }
+        page("tr-saat-gorunumu-dijital", "Saat görünümü", qualifiers = "tr-h1200dp") { AppearanceScreen() }
         Prefs.saveClockModel(ClockModel.FLIP.ordinal)
-        page("tr-saat-gorunumu-cevirmeli", "Saat görünümü", qualifiers = "tr-h1700dp") { AppearanceScreen() }
+        page("tr-saat-gorunumu-cevirmeli", "Saat görünümü") { AppearanceScreen() }
         Prefs.saveClockModel(ClockModel.CLASSIC.ordinal)
         Prefs.saveClockFont("rounded")
-        // Saat ekranının Daha fazla penceresi: kareler ve kilit ekranındaki hava anahtarı
-        shot("tr-saat-daha-fazla") { MoreTilesContent(clockMoreTiles {}, extra = { LiveWeatherSwitch() }) }
-        page("tr-fotograf-slayti", "Fotoğraf slaytı") { PhotoSlidesScreen() }
+        // Görünümün Daha fazla sayfası: yatayda saatin yanı, arka planda hava (tek satır), yüzen saat
+        page("tr-saat-gorunumu-daha-fazla", "Daha fazla") { AppearanceMoreScreen() }
+        // Saat ekranının Daha fazla penceresi: kareler ve kilit ekranındaki saat anahtarı
+        shot("tr-saat-daha-fazla") { MoreTilesContent(clockMoreTiles {}, extra = { LiveClockSwitch() }) }
+        // Düzenle: fotoğraf slaytı anahtarı açılınca fotoğraf seçimi
+        FsLook.saveSlidesOn(true)
+        page("tr-duzenle-fotograf", "Saat ekranını düzenle", qualifiers = "tr-h1300dp") { HomeItemsEditor() }
+        FsLook.saveSlidesOn(false)
     }
     @Test fun moon() {
         Prefs.saveProvince("istanbul")

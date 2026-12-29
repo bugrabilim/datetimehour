@@ -86,7 +86,7 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         "color" -> Page(L("settings.color"), { onRoute(Nav.settingsBack) }) { ColorScreen() }
         "appearance" -> Page(L("look.title"), { onRoute(Nav.settingsBack) }) { AppearanceScreen { onRoute(it) } }
         "dials" -> Page(L("dial.title"), { onRoute("appearance") }) { DialGalleryScreen() }
-        "photos" -> Page(L("look.slideshow"), { onRoute("appearance") }) { PhotoSlidesScreen() }
+        "lookMore" -> Page(L("common.more"), { onRoute("appearance") }) { AppearanceMoreScreen() }
         "widgets" -> Page(L("widgets.gallery"), { onRoute("appearance") }) { WidgetGalleryScreen() }
         "homeItems" -> Page(L("home.customize"), { onRoute(Nav.settingsBack) }) { HomeItemsEditor() }
         // Hesap (üyelik aşama 1, 10 Kasım 2026): isteğe bağlı, e-posta + şifre

@@ -4510,5 +4510,7 @@
     <string name="digest_sun">Күн шығуы %1$s · Күн батуы %2$s</string>
     <string name="digest_tomorrow">Ертең: %1$s</string>
     <string name="digest_tonight">Бүгін түнде: %1$s</string>
+    <string name="live_clock_control">Құлып экранындағы сағат</string>
+    <string name="look_bgWeather">Фонда ауа райы</string>
     <string name="app_name">Уақыт және дата</string>
 </resources>

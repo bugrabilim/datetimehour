@@ -4510,5 +4510,7 @@
     <string name="digest_sun">พระอาทิตย์ขึ้น %1$s · ตก %2$s</string>
     <string name="digest_tomorrow">พรุ่งนี้: %1$s</string>
     <string name="digest_tonight">คืนนี้: %1$s</string>
+    <string name="live_clock_control">นาฬิกาบนหน้าจอล็อก</string>
+    <string name="look_bgWeather">สภาพอากาศเป็นพื้นหลัง</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

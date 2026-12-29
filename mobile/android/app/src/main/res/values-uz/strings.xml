@@ -4510,5 +4510,7 @@
     <string name="digest_sun">Quyosh chiqishi %1$s · Botishi %2$s</string>
     <string name="digest_tomorrow">Ertaga: %1$s</string>
     <string name="digest_tonight">Bu kecha: %1$s</string>
+    <string name="live_clock_control">Qulflangan ekranda soat</string>
+    <string name="look_bgWeather">Fonda ob-havo</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

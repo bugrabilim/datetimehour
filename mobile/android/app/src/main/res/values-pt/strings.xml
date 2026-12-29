@@ -4510,5 +4510,7 @@
     <string name="digest_sun">Nascer do sol %1$s · Pôr do sol %2$s</string>
     <string name="digest_tomorrow">Amanhã: %1$s</string>
     <string name="digest_tonight">Esta noite: %1$s</string>
+    <string name="live_clock_control">Relógio na tela bloqueada</string>
+    <string name="look_bgWeather">Clima no fundo</string>
     <string name="app_name">Hora e Data</string>
 </resources>

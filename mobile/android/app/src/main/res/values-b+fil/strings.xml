@@ -4510,5 +4510,7 @@
     <string name="digest_sun">Pagsikat %1$s · Paglubog %2$s</string>
     <string name="digest_tomorrow">Bukas: %1$s</string>
     <string name="digest_tonight">Ngayong gabi: %1$s</string>
+    <string name="live_clock_control">Orasan sa Lock Screen</string>
+    <string name="look_bgWeather">Panahon sa background</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

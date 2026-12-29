@@ -4510,5 +4510,7 @@
     <string name="digest_sun">Terbit %1$s · Terbenam %2$s</string>
     <string name="digest_tomorrow">Esok: %1$s</string>
     <string name="digest_tonight">Malam ini: %1$s</string>
+    <string name="live_clock_control">Jam pada Skrin Kunci</string>
+    <string name="look_bgWeather">Cuaca di latar belakang</string>
     <string name="app_name">Masa &amp; Tarikh</string>
 </resources>

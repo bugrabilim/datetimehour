@@ -121,7 +121,8 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
         val globeHeight = rememberGlobeHeight()
         // Saat ekranında yalnız saat varsa (30 Ekim kararı) saat ve denetim satırı dikeyde ortalanır, saat genişliğe büyür
         // (2. analiz #94)
-        val onlyClock = items.isEmpty() && FsLook.text.isEmpty()
+        val photo = if (FsLook.showing) FsLook.image(LocalContext.current, now.toEpochMilli()) else null
+        val onlyClock = items.isEmpty() && photo == null
         val stage = if (onlyClock) min((viewport - 150.dp).value, (minOf(maxWidth, 640.dp) * 0.95f).value).dp.coerceAtLeast(280.dp)
             else if (style == ClockModel.CLASSIC) stageHeight(viewport)
             // Dijital ve çevirmeli saat yatay olduğu için altında eklenti varken daha az yer kaplar
@@ -140,12 +141,13 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
             ) {
                 // Tek saat (28 Aralık 2026, soru 19): tip Ayarlar › Saat görünümü'nde (Analog, Dijital, Çevirmeli); kaydırma yok
                 ClockModelView(style, now, place, Modifier.fillMaxWidth().height(stage).padding(horizontal = 2.dp))
-                // Saatin altındaki kişisel metin (rakip analizi #25)
-                if (FsLook.text.isNotEmpty()) Text(FsLook.text, color = Theme.c.text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 for (item in items) {
                     HomeItemView(item, now, place, globeHeight.value) { onOpen(it.open()) }
                 }
+                // Fotoğraf slaytı (Düzenle'de açılır): saatin altındaki boş alanda
+                if (photo != null) androidx.compose.foundation.Image(photo, null,
+                    Modifier.fillMaxWidth().height(if (items.isEmpty()) (viewport - stage - 60.dp).coerceIn(160.dp, 420.dp) else 220.dp)
+                        .clip(RoundedCornerShape(18.dp)), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
                 // Yenilikler: yeni kadranlar bir kez tanıtılır (2. analiz #1)
                 Box(Modifier.padding(horizontal = 16.dp)) { DialNewsCard { onSettings("dials") } }
                 // "Özellikleri aç" satırı 25 Aralık 2026'da kalktı: alt çubuktaki Ekle düğmesi var
@@ -156,7 +158,7 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
         Row(Modifier.fillMaxWidth().height(actionBar + 8.dp).padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             PageButton(L("clock.fullscreen"), Modifier.weight(1f), Icons.Filled.Fullscreen, onClick = onFullscreen)
-            MoreTilesButton(clockMoreTiles(onSettings), Modifier.weight(1f)) { LiveWeatherSwitch() }
+            MoreTilesButton(clockMoreTiles(onSettings), Modifier.weight(1f)) { LiveClockSwitch() }
         }
         }
     }
@@ -283,7 +285,7 @@ fun FullscreenClock(controls: Boolean = true, onExit: () -> Unit) {
     val bg = if (night || sunrise > 0) FullscreenBackground.PLAIN else FullscreenBackground.current
     // Fotoğraflar arka plan değil (29 Aralık 2026, patronun isteği): saatin altındaki boş alanda sırayla döner
     val photo: androidx.compose.ui.graphics.ImageBitmap? = null
-    val frame = if (FsLook.hasAny && !asleep) FsLook.image(LocalContext.current, now.toEpochMilli()) else null
+    val frame = if (FsLook.showing && !asleep) FsLook.image(LocalContext.current, now.toEpochMilli()) else null
     // Yön kilidi (rakip analizi #22): açıksa tam ekran o anki yöne kilitlenir; çıkınca bırakılır
     val activity = LocalContext.current as? Activity
     DisposableEffect(FsLook.lock) {

@@ -4510,5 +4510,7 @@
     <string name="digest_sun">طلوع %1$s · غروب %2$s</string>
     <string name="digest_tomorrow">کل: %1$s</string>
     <string name="digest_tonight">آج رات: %1$s</string>
+    <string name="live_clock_control">لاک اسکرین پر گھڑی</string>
+    <string name="look_bgWeather">پس منظر میں موسم</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

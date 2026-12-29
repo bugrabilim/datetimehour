@@ -4510,5 +4510,7 @@
     <string name="digest_sun">Gün doğumu %1$s · Gün batımı %2$s</string>
     <string name="digest_tomorrow">Yarın: %1$s</string>
     <string name="digest_tonight">Bu gece: %1$s</string>
+    <string name="live_clock_control">Kilit ekranında saat</string>
+    <string name="look_bgWeather">Arka planda hava durumu</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

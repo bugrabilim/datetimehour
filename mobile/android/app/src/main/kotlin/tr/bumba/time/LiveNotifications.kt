@@ -46,6 +46,19 @@ object LiveNotifications {
     /** Uygulama öne gelince: 8 saatlik süre yeniden başlar */
     fun weatherTouch(now: Long = System.currentTimeMillis()) {
         if (Prefs.store.getBoolean(WEATHER_KEY, false)) Prefs.store.edit().putLong(WEATHER_SINCE, now).apply()
+        if (Prefs.store.getBoolean(CLOCK_KEY, false)) Prefs.store.edit().putLong(CLOCK_SINCE, now).apply()
+    }
+    /** Bildirim alanında ve kilit ekranında canlı saat (29 Aralık 2026, patronun isteği; varsayılan kapalı). Hava gibi en çok
+     *  8 saat sürer, uygulama açılınca yeniden başlar (iPhone'daki canlı etkinlikle aynı) */
+    const val CLOCK_KEY = "live.clock"
+    const val CLOCK_SINCE = "live.clock.since"
+
+    fun clockLive(now: Long = System.currentTimeMillis()): Boolean =
+        Prefs.store.getBoolean(CLOCK_KEY, false) && now - Prefs.store.getLong(CLOCK_SINCE, 0L) < WEATHER_MAX_MS
+
+    fun setClock(c: Context, on: Boolean) {
+        Prefs.store.edit().putBoolean(CLOCK_KEY, on).putLong(CLOCK_SINCE, System.currentTimeMillis()).apply()
+        sync(c.applicationContext)
     }
     private const val WEATHER_EVERY = 60 * 60_000L
     private const val IDS_KEY = "live.ids"
@@ -77,6 +90,14 @@ object LiveNotifications {
         sun?.let { items += it.first }
         val weather = if (weatherLive(now)) weatherItem(now) else null
         weather?.let { items += it }
+        // Canlı saat: gece yarısından geçen süre sistemin sayacıyla akar (saat:dakika:saniye); gece yarısında yeni gün
+        val clockAt = if (clockLive(now)) {
+            val day = LocalDate.now()
+            val midnight = day.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+            items += Item("clock", Fmt.longDate(day), "", midnight, false, Tab.CLOCK, null, R.drawable.ic_stat_alarm)
+            minOf(day.plusDays(1).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli(),
+                sp.getLong(CLOCK_SINCE, 0L) + WEATHER_MAX_MS)
+        } else null
 
         val wanted = items.map { nid(it.key) }.toSet()
         for (id in sp.getStringSet(IDS_KEY, emptySet())!!.mapNotNull { it.toIntOrNull() }) if (id !in wanted) nm.cancel(id)
@@ -90,7 +111,7 @@ object LiveNotifications {
         // Hava açıksa en geç saatte bir yenilenir (alıcı Open-Meteo'dan yeni veri alır)
         val weatherNext = if (weatherLive(now)) minOf(maxOf(now + 60_000, weatherBase() + WEATHER_EVERY),
             sp.getLong(WEATHER_SINCE, 0L) + WEATHER_MAX_MS) else null
-        val next = (items.filter { it.countDown }.map { it.whenMs } + listOfNotNull(prayer?.second, sun?.second, weatherNext)).filter { it > now }.minOrNull()
+        val next = (items.filter { it.countDown }.map { it.whenMs } + listOfNotNull(prayer?.second, sun?.second, weatherNext, clockAt)).filter { it > now }.minOrNull()
         schedule(app, next)
     }
 

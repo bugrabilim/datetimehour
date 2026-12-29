@@ -4510,5 +4510,7 @@
     <string name="digest_sun">Восход %1$s · Закат %2$s</string>
     <string name="digest_tomorrow">Завтра: %1$s</string>
     <string name="digest_tonight">Этой ночью: %1$s</string>
+    <string name="live_clock_control">Часы на экране блокировки</string>
+    <string name="look_bgWeather">Погода на фоне</string>
     <string name="app_name">Время и дата</string>
 </resources>

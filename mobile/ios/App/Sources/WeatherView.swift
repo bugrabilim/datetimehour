@@ -442,6 +442,10 @@ struct WeatherCardsEditor: View {
     var body: some View {
         NavigationStack {
             List {
+                // Kilit ekranında hava (29 Aralık 2026, patronun isteği: hava sayfasında)
+                Section {
+                    LiveWeatherSwitchRow().listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
+                }
                 Section {
                     ForEach(WeatherCards.order(orderRaw), id: \.self) { id in
                         Toggle(WeatherCards.title(id), isOn: Binding(get: { isOn(id) }, set: { set(id, $0) }))

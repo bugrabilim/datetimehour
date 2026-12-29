@@ -16,17 +16,17 @@ enum LiveActivities {
     static let prayerKey = "live.prayer"
     /// Güneş sayacı (2. analiz #150): sıradaki gün doğumu ya da batımına kalan süre
     static let sunKey = "live.sun"
+    /// Kilit ekranında ve Dynamic Island'da canlı saat (29 Aralık 2026, patronun isteği; varsayılan kapalı; saat ekranının
+    /// "Daha fazla" penceresinde). 4 Kasım 2026'da kaldırılmıştı, isteğe bağlı olarak geri döndü.
+    static let clockKey = "live.clock"
 
     private typealias Want = (attributes: SaatActivityAttributes, state: SaatActivityAttributes.ContentState, stale: Date?)
 
     static func sync(now: Date = Date()) {
-        // Dynamic Island'daki canlı saat kaldırıldı (4 Kasım 2026, sahibin isteği: saat telefonda zaten var); açık olan
-        // eski etkinlik aşağıda istenmediği için kapanır
-        UserDefaults.standard.removeObject(forKey: "live.clock")
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
         var wanted: [String: Want] = [:]
         // Zamanlayıcı ve güneş sayacı kalktı (28 Aralık 2026, patronun isteği)
-        for w in [stopwatch(), prayer(now), weather(now)].compactMap({ $0 }) { wanted[w.attributes.id] = w }
+        for w in [stopwatch(), prayer(now), weather(now), clock(now)].compactMap({ $0 }) { wanted[w.attributes.id] = w }
         for a in Activity<SaatActivityAttributes>.activities where a.activityState == .active || a.activityState == .stale {
             if let w = wanted.removeValue(forKey: a.attributes.id), w.attributes.kind == a.attributes.kind {
                 if a.content.state != w.state || a.activityState == .stale {
@@ -39,6 +39,16 @@ enum LiveActivities {
         for w in wanted.values {
             _ = try? Activity.request(attributes: w.attributes, content: ActivityContent(state: w.state, staleDate: w.stale), pushType: nil)
         }
+    }
+
+    /// Canlı saat: gece yarısından geçen süre sistemin sayacıyla akar (saat:dakika:saniye); gece yarısında eskir,
+    /// uygulama açılınca yeni gün için yenilenir
+    private static func clock(_ now: Date) -> Want? {
+        guard UserDefaults.standard.bool(forKey: clockKey) else { return nil }
+        let midnight = Calendar.current.startOfDay(for: now)
+        return (SaatActivityAttributes(kind: "clock", id: "clock"),
+                .init(date: midnight, start: midnight, title: Fmt.longDate(now), subtitle: ""),
+                midnight.addingTimeInterval(86_400))
     }
 
     /// Süren zamanlayıcılar (duraklatılan ve biten kapanır)
@@ -162,6 +172,24 @@ struct LiveWeatherSwitchRow: View {
                 if #available(iOS 18.0, *) { ControlCenter.shared.reloadControls(ofKind: LiveWeather.controlKind) }
             }
         }
+    }
+}
+
+/// Kilit ekranında canlı saat anahtarı (29 Aralık 2026, patronun isteği; saat ekranının "Daha fazla" penceresinde)
+struct LiveClockSwitchRow: View {
+    @AppStorage(LiveActivities.clockKey) private var on = false
+
+    var body: some View {
+        Toggle(isOn: $on) {
+            HStack(spacing: 12) {
+                DuoIcon(name: "clock", size: 24, color: Theme.accent)
+                Text(L("live.clock.control")).foregroundStyle(Theme.text)
+            }
+        }
+        .tint(Theme.accent)
+        .padding(.horizontal, 14).padding(.vertical, 10)
+        .background(Theme.surface2, in: RoundedRectangle(cornerRadius: 16))
+        .onChange(of: on) { _, _ in LiveActivities.sync() }
     }
 }
 

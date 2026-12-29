@@ -32,7 +32,8 @@ struct ClockTab: View {
                 let viewport = geo.size.height - Self.actionBar - (weatherBg ? Self.markRow : 0)
                 // Saat ekranında yalnız saat varsa (30 Ekim kararı) saat ve denetim satırı dikeyde ortalanır, saat genişliğe
                 // büyür (2. analiz #94)
-                let onlyClock = items.isEmpty && personalText.isEmpty
+                let photo = FullscreenPhoto.showing ? FullscreenPhoto.image(at: now) : nil
+                let onlyClock = items.isEmpty && photo == nil
                 // Dijital ve çevirmeli saat yatay olduğu için altında eklenti varken daha az yer kaplar (28 Aralık 2026)
                 let stage = onlyClock ? max(280, min(viewport - 150, min(geo.size.width, 640) * 0.95))
                     : ClockModel.current == .classic ? Self.stageHeight(viewport) : max(170, Self.stageHeight(viewport) * 0.55)
@@ -40,11 +41,15 @@ struct ClockTab: View {
                 ScrollView {
                     VStack(spacing: 16) {
                         ClockStage(now: now, place: place, height: stage)
-                        if !personalText.isEmpty {
-                            Text(personalText).font(.title3.weight(.semibold)).multilineTextAlignment(.center).foregroundStyle(Theme.text)
-                        }
                         ForEach(items) { item in
                             HomeItemView(item: item, now: now, place: place, globeHeight: globeHeight)
+                        }
+                        // Fotoğraf slaytı (Düzenle'de açılır): saatin altındaki boş alanda
+                        if let photo {
+                            Image(uiImage: photo).resizable().scaledToFill()
+                                .frame(maxWidth: .infinity)
+                                .frame(height: items.isEmpty ? min(420, max(160, viewport - stage - 60)) : 220)
+                                .clipShape(RoundedRectangle(cornerRadius: 18))
                         }
                         // Yenilikler: yeni kadranlar bir kez tanıtılır (2. analiz #1)
                         DialNewsCard()
@@ -74,7 +79,7 @@ struct ClockTab: View {
                         fullscreen = true
                         BadgeStore.shared.hit(.tamEkran)
                     }
-                    MoreTilesButton(tiles: ClockMore.tiles, extra: AnyView(LiveWeatherSwitchRow()))
+                    MoreTilesButton(tiles: ClockMore.tiles, extra: AnyView(LiveClockSwitchRow()))
                 }
                 .padding(.horizontal, 16)
                 .shadow(color: .black.opacity(weatherBg ? 0.35 : 0), radius: 3, y: 1)
@@ -223,7 +228,7 @@ struct FullscreenClock: View {
                 // Uyku zamanlayıcısı doldu: ekran kararır, telefon kendini kilitleyebilir, uyku sesleri durur
                 let asleep = sleepUntil > 0 && now.timeIntervalSince1970 >= sleepUntil
                 let showBanner = banner && !personalText.isEmpty
-                let frame = FullscreenPhoto.hasAny ? FullscreenPhoto.image(at: now) : nil
+                let frame = FullscreenPhoto.showing ? FullscreenPhoto.image(at: now) : nil
                 let stage = Self.stageHeight(geo.size, hasItems: !items.isEmpty || frame != nil)
                 ScrollView {
                     VStack(spacing: 16) {
