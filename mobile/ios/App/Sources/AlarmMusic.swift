@@ -138,8 +138,45 @@ struct AlarmMusicSection: View {
 
     var body: some View {
         Section {
+            // Sayfalar tek satıra bağlı (29 Aralık 2026, patronun bildirimi: Section'a bağlı sayfa her satıra ayrı
+            // bağlandığı için ses kitaplığı açılıp hemen kapanıyordu)
             LabeledContent(L("alarm.music")) {
                 Text(item.music.isEmpty ? L("alarm.music.none") : item.musicName).lineLimit(1)
+            }
+            .sheet(isPresented: $library) { AlarmToneLibrary(item: $item) }
+            .sheet(isPresented: $pickingLibrary) {
+                MusicLibraryPicker { picked in
+                    pickingLibrary = false
+                    guard let picked else { return }
+                    guard let url = picked.assetURL, !picked.hasProtectedAsset else {
+                        error = L("alarm.music.protected")
+                        return
+                    }
+                    open(url, title: picked.title ?? L("alarm.music"), temporary: false)
+                }
+                .ignoresSafeArea()
+            }
+            .fileImporter(isPresented: $pickingFile, allowedContentTypes: [.audio]) { result in
+                guard case .success(let url) = result else { return }
+                // Dosyalar'dan gelen adres izin kapsamında; okumak için uygulamanın geçici klasörüne kopyalanır
+                let ok = url.startAccessingSecurityScopedResource()
+                defer { if ok { url.stopAccessingSecurityScopedResource() } }
+                let copy = FileManager.default.temporaryDirectory.appendingPathComponent("alarm-src-\(UUID().uuidString).\(url.pathExtension)")
+                do {
+                    try FileManager.default.copyItem(at: url, to: copy)
+                    open(copy, title: url.deletingPathExtension().lastPathComponent, temporary: true)
+                } catch {
+                    self.error = L("alarm.music.unreadable")
+                }
+            }
+            .sheet(item: $source) { src in
+                AlarmMusicTrimSheet(source: src) { key in
+                    source = nil
+                    if src.temporary { try? FileManager.default.removeItem(at: src.url) }
+                    guard let key else { return }
+                    item.music = key
+                    item.musicName = src.title
+                }
             }
             Button(L("tone.library")) { library = true }
             Button(L("alarm.music.library")) { pickingLibrary = true }
@@ -153,41 +190,6 @@ struct AlarmMusicSection: View {
             if let error { Text(error).font(.footnote).foregroundStyle(Theme.err) }
         } footer: {
             Text(L("alarm.music.note"))
-        }
-        .sheet(isPresented: $library) { AlarmToneLibrary(item: $item) }
-        .sheet(isPresented: $pickingLibrary) {
-            MusicLibraryPicker { picked in
-                pickingLibrary = false
-                guard let picked else { return }
-                guard let url = picked.assetURL, !picked.hasProtectedAsset else {
-                    error = L("alarm.music.protected")
-                    return
-                }
-                open(url, title: picked.title ?? L("alarm.music"), temporary: false)
-            }
-            .ignoresSafeArea()
-        }
-        .fileImporter(isPresented: $pickingFile, allowedContentTypes: [.audio]) { result in
-            guard case .success(let url) = result else { return }
-            // Dosyalar'dan gelen adres izin kapsamında; okumak için uygulamanın geçici klasörüne kopyalanır
-            let ok = url.startAccessingSecurityScopedResource()
-            defer { if ok { url.stopAccessingSecurityScopedResource() } }
-            let copy = FileManager.default.temporaryDirectory.appendingPathComponent("alarm-src-\(UUID().uuidString).\(url.pathExtension)")
-            do {
-                try FileManager.default.copyItem(at: url, to: copy)
-                open(copy, title: url.deletingPathExtension().lastPathComponent, temporary: true)
-            } catch {
-                self.error = L("alarm.music.unreadable")
-            }
-        }
-        .sheet(item: $source) { src in
-            AlarmMusicTrimSheet(source: src) { key in
-                source = nil
-                if src.temporary { try? FileManager.default.removeItem(at: src.url) }
-                guard let key else { return }
-                item.music = key
-                item.musicName = src.title
-            }
         }
     }
 
