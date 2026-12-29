@@ -68,12 +68,15 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.Instant
 
+/** Ekran görüntüsü testleri için sabit "şimdi" (uygulamada hep null) */
+internal var nowOverride: Instant? = null
+
 /** Saniye başında yenilenen "şimdi" */
 @Composable
 fun rememberNow(): Instant {
-    val now by produceState(Instant.now()) {
+    val now by produceState(nowOverride ?: Instant.now()) {
         while (true) {
-            value = Instant.now()
+            value = nowOverride ?: Instant.now()
             delay(1000 - System.currentTimeMillis() % 1000)
         }
     }

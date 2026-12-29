@@ -66,7 +66,7 @@ extension PrayerTab {
                 Text(title).font(.system(size: 16, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
             }
             .foregroundStyle(Theme.accent)
-            .frame(maxWidth: .infinity, minHeight: 52)
+            .frame(maxWidth: .infinity, minHeight: 48)
             .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.accent, lineWidth: 1))
             .contentShape(Rectangle())
         }
@@ -87,28 +87,26 @@ struct PrayerPanel: View {
         let next = schedule.next(after: now)
         VStack(alignment: .leading, spacing: 12) {
             // Konum hava sayfasındaki gibi sağ üstte, köşeden içeride (27 Aralık 2026, patronun isteği; Android'de de aynı)
-            // Sayfa tek ekrana sığsın diye tarih ve konum aynı satırda (29 Aralık 2026, patronun isteği; Android'de de aynı)
-            HStack(alignment: .top, spacing: 8) {
-                VStack(alignment: .leading, spacing: 4) {
-                    // Bugünün miladi ve hicri tarihi büyük (Diyanet takvimi)
-                    Text(Fmt.longDate(now, tz: place.zone))
-                        .font(AppFonts.serif ? .custom("Literata-SemiBold", size: 24, relativeTo: .title2) : .system(size: 24, weight: .semibold))
-                        .foregroundStyle(Theme.text)
-                    if let h = Hijri.date(now, timeZone: place.zone) {
-                        Text(h.text).font(.system(size: 19)).foregroundStyle(Theme.text)
-                    }
-                }
-                .padding(.top, 4)
-                Spacer(minLength: 0)
-                PlacePicker(font: .headline).lineLimit(1).frame(minHeight: 44).padding(.trailing, 6)
-            }
+            // Konum sağ üstte, köşeden içeride, solu boş (27–29 Aralık 2026, patronun isteği; Android'de de aynı)
+            HStack { Spacer(minLength: 40); PlacePicker(font: .headline).lineLimit(1).frame(minHeight: 44) }
+                .padding(.trailing, 6)
             SavedPlaceChips()
+            VStack(alignment: .leading, spacing: 4) {
+                // Bugünün miladi ve hicri tarihi büyük (Diyanet takvimi)
+                Text(Fmt.longDate(now, tz: place.zone))
+                    .font(AppFonts.serif ? .custom("Literata-SemiBold", size: 24, relativeTo: .title2) : .system(size: 24, weight: .semibold))
+                    .foregroundStyle(Theme.text)
+                if let h = Hijri.date(now, timeZone: place.zone) {
+                    Text(h.text).font(.system(size: 19)).foregroundStyle(Theme.text)
+                }
+            }
             UpcomingReligiousLine(today: CalendarDay(now, timeZone: place.zone), big: true)
             if let next {
                 SkyCountdown(entries: schedule.entries(on: now), next: next, now: now)
             }
             // Kâbe ve tavaf (27 Aralık 2026, patronun isteği); Android'de de aynı
-            TawafView()
+            // Üstünde ve altında biraz boşluk (29 Aralık 2026, patronun isteği)
+            TawafView().padding(.vertical, 6)
             // Ramazan kartı (26 Aralık 2026): yalnız Şaban'ın son haftası, Ramazan ve bayramın ilk günü
             RamadanCard(place: place, now: now, openImsakiye: openImsakiye)
 
@@ -134,7 +132,7 @@ struct PrayerPanel: View {
                     }
                     .font(.body.weight(isNext ? .bold : .regular))
                     .foregroundStyle(Theme.text)
-                    .padding(.vertical, inline ? 4 : 9)
+                    .padding(.vertical, inline ? 3 : 7)
                     .padding(.horizontal, 14)
                     .background(isNext ? Theme.accentSoft : .clear, in: RoundedRectangle(cornerRadius: 10))
                     if entry.prayer == .sunrise, let at = extra?.duha { PrayerSubRow(label: L("prayer.method.rowDuha"), time: place.hm(at)) }

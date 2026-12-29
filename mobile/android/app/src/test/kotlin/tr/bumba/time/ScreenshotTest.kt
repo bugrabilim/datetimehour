@@ -98,6 +98,11 @@ class ScreenshotTest {
     @Test fun worldDark() = shot("tr-dunya-koyu", Tab.WORLD, dark = true)
     @Test fun seasons() = shot("tr-mevsimler", Tab.SEASONS)
     @Test fun prayer() = shot("tr-vakitler", Tab.PRAYER)
+    // Yaklaşan özel gün satırı görünürken (Miraç Kandili 3 gün sonra)
+    @Test fun prayerUpcoming() {
+        nowOverride = java.time.Instant.parse("2027-01-01T08:00:00Z")
+        try { shot("tr-vakitler-yaklasan", Tab.PRAYER) } finally { nowOverride = null }
+    }
     @Test fun tools() = shot("tr-araclar", Tab.TOOLS)
     // Seçenek B (2. analiz #195, #197): Tümü sayfasında sık kullanılanlar
     @Test fun allFavorites() {

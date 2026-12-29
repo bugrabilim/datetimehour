@@ -97,32 +97,33 @@ fun PrayerScreen() {
     Column(Modifier.fillMaxSize()) {
         val shareCtx = androidx.compose.ui.platform.LocalContext.current
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(top = 16.dp, bottom = 16.dp),
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(top = 4.dp, bottom = 12.dp),
             horizontalAlignment = Alignment.Start,
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             // Başlık ve sağ üstteki zil yok; konum hava sayfasındaki gibi sağ üstte, köşeden içeride
             // (27 Aralık 2026, patronun isteği). iOS'ta da aynı.
-            // Sayfa tek ekrana sığsın diye tarih ve konum aynı satırda (29 Aralık 2026, patronun isteği)
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-                Column(Modifier.weight(1f).padding(top = 4.dp)) {
-                    // Bugünün miladi ve hicri tarihi büyük (Diyanet takvimi)
-                    Text(Fmt.longDate(today), color = Theme.c.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold, fontFamily = AppFonts.heading)
-                    Hijri.date(today)?.let { Text(it.text, color = Theme.c.text, fontSize = 19.sp) }
-                }
-                PlacePicker(Modifier.padding(start = 8.dp, end = 6.dp).heightIn(min = 48.dp))
+            // Konum hava sayfasındaki gibi sağ üstte, köşeden içeride, solu boş (27–29 Aralık 2026, patronun isteği). iOS'ta da aynı.
+            Row(Modifier.fillMaxWidth().padding(start = 40.dp, end = 6.dp), horizontalArrangement = Arrangement.End) {
+                PlacePicker(Modifier.heightIn(min = 48.dp))
             }
             SavedPlaceChips()
+            // Bugünün miladi ve hicri tarihi büyük (Diyanet takvimi)
+            Column {
+                Text(Fmt.longDate(today), color = Theme.c.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold, fontFamily = AppFonts.heading)
+                Hijri.date(today)?.let { Text(it.text, color = Theme.c.text, fontSize = 19.sp) }
+            }
             UpcomingReligiousLine(today, big = true) { page = "reldays" }
             if (next != null) SkyCountdown(entries, next, now)
             // Kâbe ve tavaf (27 Aralık 2026, patronun isteği); iOS'ta da aynı
-            TawafView()
+            // Üstünde ve altında biraz boşluk (29 Aralık 2026, patronun isteği)
+            TawafView(Modifier.padding(vertical = 6.dp))
             // Ramazan kartı (26 Aralık 2026): yalnız Şaban'ın son haftası, Ramazan ve bayramın ilk günü
             RamadanCard(place, now) { page = it }
             var trackV by remember { androidx.compose.runtime.mutableIntStateOf(0) }
             val inline = TrackX.inline
             // Başlıksız ve sık satırlı: sayfa kaydırmadan sığar (29 Aralık 2026)
-            AppCard(padding = 14, spacing = 0) {
+            AppCard(padding = 12, spacing = 0) {
                 // Kemenag'ın ek satırları: ihtiyat imsakı sabahtan önce, duha güneşten sonra (yalnız o yöntemde)
                 val extraRows = remember(today, place) { place.extraRows(today) }
                 val altAsr = remember(today, place) { place.altAsr(today) }
@@ -139,8 +140,8 @@ fun PrayerScreen() {
                     Row(
                         Modifier.fillMaxWidth()
                             .background(if (on) Theme.c.accentSoft else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(10.dp))
-                            .padding(start = 10.dp, end = if (inline) 0.dp else 10.dp, top = 5.dp, bottom = 5.dp)
-                            .heightIn(min = 34.dp),
+                            .padding(start = 10.dp, end = if (inline) 0.dp else 10.dp, top = 3.dp, bottom = 3.dp)
+                            .heightIn(min = 32.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Box(Modifier.padding(end = 10.dp)) {
@@ -171,7 +172,7 @@ fun PrayerScreen() {
 /** Vakitler'in altındaki iki düğmeden biri (çerçeveli, yarım genişlik) */
 @Composable
 private fun PrayerButton(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, modifier: Modifier, onClick: () -> Unit) {
-    OutlinedButton(onClick = onClick, modifier.heightIn(min = 52.dp),
+    OutlinedButton(onClick = onClick, modifier.heightIn(min = 48.dp),
         shape = RoundedCornerShape(16.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Theme.c.accent)) {
         Icon(icon, null, tint = Theme.c.accent)
         Spacer(Modifier.width(8.dp))
