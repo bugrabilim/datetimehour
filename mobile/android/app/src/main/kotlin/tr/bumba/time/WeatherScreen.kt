@@ -142,7 +142,13 @@ fun WeatherScreen() {
                     onSet = on; WeatherCards.saveOn(on)
                 }, onDismiss = { editing = false })
                 // En altta yalnız "Kartları sırala" düğmesi (27 Aralık 2026, patronun isteği; "Daha fazla" bölümü kalktı)
-                RoundButton(L("common.more"), false, "sliders", Modifier.fillMaxWidth()) { editing = true }
+                // Kartlarla aynı kâğıt zeminde (29 Aralık 2026, patronun isteği: bej düğme hava zemininde güzel durmuyordu)
+                Row(Modifier.fillMaxWidth().height(52.dp).paper(radius = 26).clip(RoundedCornerShape(26.dp)).clickable { editing = true },
+                    horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                    DuoIcon("sliders", 18.dp, Theme.c.text)
+                    Spacer(Modifier.width(8.dp))
+                    Text(L("common.more"), color = Theme.c.text, fontWeight = FontWeight.Medium, fontSize = 16.sp)
+                }
             }
             failed -> {
                 Text(L("weather.error"), color = Theme.c.muted, textAlign = TextAlign.Center)

@@ -94,6 +94,8 @@ class MoreScreensTest {
         Prefs.store.edit().putString(WeatherCards.KEY, saved).commit()
         // Yeni tek konulu kartlar (varsayılan kapalı): hepsi açıkken
         WeatherCards.saveOn(WeatherCards.on() + WeatherTiles.IDS)
+        // Sayfa açılınca önbellek ağdan yenilenebilir; örnek veriyle yeniden doldurulur
+        seedWeather()
         org.junit.Assert.assertEquals("wxc.pFalling", WeatherTiles.pressureTrend(WeatherCache.cached(AppPlace.current().lat, AppPlace.current().lon)!!))
         shot("tr-hava-kartlar", qualifiers = "tr-h5200dp") { WeatherScreen() }
     }

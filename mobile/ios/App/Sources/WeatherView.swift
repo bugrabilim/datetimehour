@@ -72,10 +72,15 @@ struct WeatherView: View {
                             }
                     }
                     // En altta yalnız "Kartları sırala" düğmesi (27 Aralık 2026, patronun isteği; "Daha fazla" bölümü kalktı)
+                    // Kartlarla aynı kâğıt zeminde (29 Aralık 2026, patronun isteği: renkli düğme hava zemininde güzel durmuyordu)
                     Button { editingCards = true } label: {
-                        Label(L("common.more"), systemImage: "slider.horizontal.3").frame(maxWidth: .infinity).padding(.vertical, 6)
+                        Label(L("common.more"), systemImage: "slider.horizontal.3")
+                            .font(.body.weight(.medium)).foregroundStyle(Theme.text)
+                            .frame(maxWidth: .infinity).frame(height: 52)
+                            .background(Theme.surface, in: Capsule())
+                            .shadow(color: .black.opacity(0.08), radius: 6, y: 2)
                     }
-                    .buttonStyle(.bordered).buttonBorderShape(.capsule).tint(Theme.accent)
+                    .buttonStyle(.plain)
                     // Apple Hava Durumu işareti aynı sayfanın en altında (27 Aralık 2026, patronun isteği; App Review 5.2.5:
                     // WeatherKit verisinin gösterildiği ekranda görünür olmalı)
                     AppleWeatherMark().padding(.top, 8)
