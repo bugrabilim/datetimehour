@@ -62,7 +62,8 @@ object Prefs {
         clockFont = sp.getString("clockFont", "rounded")!!
         fsPhoto = sp.getLong("fsPhoto", 0L)
         fsBg = sp.getString(FullscreenBackground.KEY, null)
-        nightMode = sp.getString(NightMode.KEY, "off")!!.let { if (it == "light") "auto" else it }
+        // Gece modu 29 Aralık 2026'da kalktı (patronun isteği: "gece modunu komple kaldır")
+        nightMode = "off"
         FsLook.load()
         ClockLook.load()
         world = sp.getString("world", City.DEFAULT_KEYS)!!

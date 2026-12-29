@@ -20,7 +20,7 @@ enum CloudSync {
         "metro", "classroom", "talking.every", "talking.chime",
         // Görünüm ve saat
         "appearance", "accent", "h12", "units", "keepAwake", "clockModel", "clockFont", "digital.style", "world.view", "qibla.style", "qibla.favs", "secA", "secD", "homeItems",
-        Features.key, Features.barKey, AllPrefs.favsKey, CalPrefs.modeKey, CalPrefs.hijriNavKey, CalPrefs.countryKey, CalPrefs.hiddenKey, ExtraCals.key, FullscreenBackground.key, NightMode.key, "fs.text", "fs.scale", FullscreenPhoto.slideEveryKey,
+        Features.key, Features.barKey, AllPrefs.favsKey, CalPrefs.modeKey, CalPrefs.hijriNavKey, CalPrefs.countryKey, CalPrefs.hiddenKey, ExtraCals.key, FullscreenBackground.key, FullscreenPhoto.slideEveryKey,
         // Kişisel listeler
         "world", SavedPlaces.key, "countdowns", "tools.voice", "hiit.cfg", "hiit.routine", "hiit.log", "world.labels", "hiit.cue.next", "hiit.cue.half", "hiit.cue.ten", "timers.visual", "timers.keypad", "routines", "timers.history", Journal.key, "meet.cities", PrayerMethod.methodKey, PrayerMethod.hanafiKey,
         // Pomodoro ve uyku
@@ -37,7 +37,7 @@ enum CloudSync {
         // Sahibin ekran görüntüleri (3 Kasım 2026): yazı boyutu
         FontScale.key, Atmosphere.key,
         // 2. analiz K-6 (3 Kasım 2026): gece yazı rengi ve saatleri, lüm rengi
-        NightMode.colorKey, NightMode.fromKey, NightMode.toKey, Lume.key,
+        Lume.key,
         ClockDigits.colorKey, ClockDigits.outlineKey, FlipLook.pairKey, FlipLook.smallSecKey, FlipLook.hingeKey, FlipLook.cardKey,
     ]
 

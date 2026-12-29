@@ -223,19 +223,19 @@ fun PageButtons(content: @Composable androidx.compose.foundation.layout.RowScope
  *  Kare: (iki tonlu simge adı, başlık, eylem) */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-fun MoreTilesButton(tiles: List<Triple<String, String, () -> Unit>>, modifier: Modifier = Modifier) {
+fun MoreTilesButton(tiles: List<Triple<String, String, () -> Unit>>, modifier: Modifier = Modifier, extra: (@Composable () -> Unit)? = null) {
     var open by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     PageButton(L("common.more"), modifier, androidx.compose.material.icons.Icons.Filled.GridView) { open = true }
     if (open) {
         androidx.compose.material3.ModalBottomSheet(onDismissRequest = { open = false }, containerColor = Theme.c.surface) {
-            MoreTilesContent(tiles) { open = false }
+            MoreTilesContent(tiles, extra = extra) { open = false }
         }
     }
 }
 
 /** Kare düğmeler (alt pencerenin içi; ekran görüntüsü testinde doğrudan çizilir) */
 @Composable
-fun MoreTilesContent(tiles: List<Triple<String, String, () -> Unit>>, close: () -> Unit = {}) {
+fun MoreTilesContent(tiles: List<Triple<String, String, () -> Unit>>, extra: (@Composable () -> Unit)? = null, close: () -> Unit = {}) {
     Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 28.dp)) {
         Text(L("common.more"), color = Theme.c.text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold,
             fontFamily = AppFonts.heading, modifier = Modifier.padding(start = 4.dp, bottom = 14.dp))
@@ -255,6 +255,8 @@ fun MoreTilesContent(tiles: List<Triple<String, String, () -> Unit>>, close: () 
                 repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
+        // Karelerin altında anahtar satırı (saat ekranında kilit ekranındaki hava)
+        extra?.invoke()
     }
 }
 

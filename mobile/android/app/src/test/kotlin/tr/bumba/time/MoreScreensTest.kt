@@ -171,17 +171,6 @@ class MoreScreensTest {
         page("tr-geri-sayimlar", "Zamanlayıcı") { CountdownsScreen() }
         CountdownItem.save(emptyList())
     }
-    /** Gece modu: siyah zemin, kırmızı ve kısık saat (yıldızlı arka plan seçili olsa da düz siyah) */
-    @Test fun nightMode() {
-        android.provider.Settings.Global.putFloat(RuntimeEnvironment.getApplication().contentResolver,
-            android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
-        Prefs.saveFsBg("stars")
-        Prefs.saveNightMode("on")
-        shot("tr-gece-modu") { FullscreenClock {} }
-        Prefs.saveNightMode("off")
-        Prefs.saveFsBg("plain")
-    }
-
     /** Uyku (rakip analizi #17): plan açık (kalkış 07.00, 8 saat), döngüler, uyku sesleri */
     @Test fun sleep() {
         RuntimeEnvironment.setQualifiers("+tr")
@@ -247,25 +236,29 @@ class MoreScreensTest {
         // "Animasyonları kapat" açık: arka plan durağan tek kare çizer (sonsuz kare döngüsü ekran görüntüsünü bekletmesin)
         android.provider.Settings.Global.putFloat(RuntimeEnvironment.getApplication().contentResolver,
             android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
+        // Seçilebilen arka planlar düz ve hava durumu (29 Aralık 2026); eski seçimler düze döner
         Prefs.saveFsBg("stars")
-        shot("tr-tam-ekran-yildizlar") { FullscreenClock {} }
-        Prefs.saveFsBg("flow")
-        shot("tr-tam-ekran-renk-akisi") { FullscreenClock {} }
-        Prefs.saveFsBg("sky")
-        page("tr-saat-gorunumu-gokyuzu", "Saat görünümü") { AppearanceScreen() }
-        // Havaya göre: İstanbul'da yağmur ve kar (örnek veri)
+        org.junit.Assert.assertEquals(FullscreenBackground.PLAIN, FullscreenBackground.current)
         Prefs.saveProvince("istanbul")
         Prefs.saveFsBg("weather")
         seedWeather(61)
         shot("tr-tam-ekran-hava-yagmur") { FullscreenClock {} }
-        seedWeather(73)
-        shot("tr-tam-ekran-hava-kar") { FullscreenClock {} }
         Prefs.saveFsBg("plain")
     }
     @Test fun appearance() {
         Prefs.saveClockFont("serif")
-        page("tr-saat-gorunumu", "Saat görünümü") { AppearanceScreen() }
+        // Tipine göre ayarlar (29 Aralık 2026): analogda kadranlar, dijitalde yazı tipi, çevirmelide kart ayarları
+        Prefs.saveClockModel(ClockModel.CLASSIC.ordinal)
+        page("tr-saat-gorunumu", "Saat görünümü", qualifiers = "tr-h1500dp") { AppearanceScreen() }
+        Prefs.saveClockModel(ClockModel.DIGITAL.ordinal)
+        page("tr-saat-gorunumu-dijital", "Saat görünümü", qualifiers = "tr-h1900dp") { AppearanceScreen() }
+        Prefs.saveClockModel(ClockModel.FLIP.ordinal)
+        page("tr-saat-gorunumu-cevirmeli", "Saat görünümü", qualifiers = "tr-h1700dp") { AppearanceScreen() }
+        Prefs.saveClockModel(ClockModel.CLASSIC.ordinal)
         Prefs.saveClockFont("rounded")
+        // Saat ekranının Daha fazla penceresi: kareler ve kilit ekranındaki hava anahtarı
+        shot("tr-saat-daha-fazla") { MoreTilesContent(clockMoreTiles {}, extra = { LiveWeatherSwitch() }) }
+        page("tr-fotograf-slayti", "Fotoğraf slaytı") { PhotoSlidesScreen() }
     }
     @Test fun moon() {
         Prefs.saveProvince("istanbul")

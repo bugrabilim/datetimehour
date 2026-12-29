@@ -1,3 +1,4 @@
+import UIKit
 import Foundation
 
 /// Kaldırılan özelliklerin kalıntılarını temizler (28 Aralık 2026, patronun isteği: zamanlayıcı ve aralık antrenmanı,
@@ -5,6 +6,15 @@ import Foundation
 enum Retired {
     @MainActor static func cleanup() {
         let d = UserDefaults.standard
+        // Saat görünümünden kalkanlar (29 Aralık 2026, patronun isteği): gece modu, saat boyutu, saniye hareketi, küçük
+        // saniye, tık sesi, saatin altındaki metin, saatin hava zemini, fotoğraf ve havaya göre tam ekran zemini, uygulama simgesi
+        if !d.bool(forKey: "retired.v2") {
+            for k in [NightMode.key, "fs.scale", SecondsMotion.key, "secSmall", TickSound.key, "fs.text", "fs.banner",
+                      WeatherScene.clockKey] { d.removeObject(forKey: k) }
+            if let bg = d.string(forKey: FullscreenBackground.key), bg != "plain" && bg != "weather" { d.removeObject(forKey: FullscreenBackground.key) }
+            if UIApplication.shared.alternateIconName != nil { UIApplication.shared.setAlternateIconName(nil) }
+            d.set(true, forKey: "retired.v2")
+        }
         guard !d.bool(forKey: "retired.v1") else { return }
         for t in TimerItem.load() { if let id = UUID(uuidString: t.id) { AlarmCenter.cancel(id: id) } }
         TimerItem.save([])

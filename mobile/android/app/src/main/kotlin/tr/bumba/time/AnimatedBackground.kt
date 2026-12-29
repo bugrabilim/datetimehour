@@ -49,8 +49,12 @@ enum class FullscreenBackground(val id: String) {
     companion object {
         const val KEY = "fsBg"
 
-        fun of(raw: String?, hasPhoto: Boolean): FullscreenBackground =
-            entries.firstOrNull { it.id == raw } ?: if (hasPhoto) PHOTO else PLAIN
+        /** Seçilebilenler (29 Aralık 2026, patronun isteği): düz ve hava durumu; fotoğraflar arka plan değil, ayrı
+         *  "Fotoğraf slaytı" sayfasında ve tam ekranda saatin altındaki boş alanda gösterilir */
+        val CHOICES get() = listOf(PLAIN, WEATHER)
+
+        fun of(raw: String?, @Suppress("UNUSED_PARAMETER") hasPhoto: Boolean): FullscreenBackground =
+            CHOICES.firstOrNull { it.id == raw } ?: PLAIN
 
         val current: FullscreenBackground get() = of(Prefs.fsBg, Prefs.fsPhoto > 0)
     }

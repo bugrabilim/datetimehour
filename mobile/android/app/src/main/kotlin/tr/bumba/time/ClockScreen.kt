@@ -109,7 +109,8 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
 
     // Hava zemini açıkken (2. analiz #193) denetimler beyaz, atıf saatin altında akışta (4 Kasım 2026, sahibin ekran
     // görüntüsü: atıf saatin üstüne biniyordu, tema rengindeki yazılar yağmur zemininde soluk kalıyordu)
-    val onScene = Prefs.store.getBoolean(WeatherScene.CLOCK_KEY, false)
+    // Saatin havaya göre zemini 29 Aralık 2026'da kalktı (patronun isteği)
+    val onScene = false
     val ctrl = if (onScene) androidx.compose.ui.graphics.Color.White else Theme.c.accent
     BoxWithConstraints(Modifier.fillMaxSize()) {
         // Düğme satırı alt çubuğun hemen üstünde, başparmak bölgesinde (2. analiz #202)
@@ -155,7 +156,7 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
         Row(Modifier.fillMaxWidth().height(actionBar + 8.dp).padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             PageButton(L("clock.fullscreen"), Modifier.weight(1f), Icons.Filled.Fullscreen, onClick = onFullscreen)
-            MoreTilesButton(clockMoreTiles(onSettings), Modifier.weight(1f))
+            MoreTilesButton(clockMoreTiles(onSettings), Modifier.weight(1f)) { LiveWeatherSwitch() }
         }
         }
     }
@@ -257,7 +258,8 @@ fun FullscreenClock(controls: Boolean = true, onExit: () -> Unit) {
     // Gün doğumu ışığı (rakip analizi #17): alarmdan önce zemin siyahtan sıcak beyaza döner, parlaklık artar
     val sunrise = AlarmItem.nextSunrise(now.toEpochMilli())
         ?.let { (at, window) -> tr.bumba.time.core.SunriseLight.level(now.toEpochMilli(), at, window) } ?: 0.0
-    val night = sunrise == 0.0 && NightMode.active(Prefs.nightMode, place.lat, place.lon, now.toEpochMilli())
+    // Gece modu 29 Aralık 2026'da kalktı (patronun isteği)
+    val night = false
     // Uyku zamanlayıcısı (rakip analizi #1): süre dolunca ekran kararır, telefon kendini kilitleyebilir, uyku sesleri durur
     val context = LocalContext.current
     var sleepUntil by remember { mutableLongStateOf(Prefs.store.getLong(SleepTimer.KEY, 0L)) }
@@ -279,8 +281,9 @@ fun FullscreenClock(controls: Boolean = true, onExit: () -> Unit) {
         else -> null
     })
     val bg = if (night || sunrise > 0) FullscreenBackground.PLAIN else FullscreenBackground.current
-    // Fotoğraf: ana fotoğraf ve slaytlar sırayla (rakip analizi #24)
-    val photo = if (bg == FullscreenBackground.PHOTO) FsLook.image(LocalContext.current, now.toEpochMilli()) else null
+    // Fotoğraflar arka plan değil (29 Aralık 2026, patronun isteği): saatin altındaki boş alanda sırayla döner
+    val photo: androidx.compose.ui.graphics.ImageBitmap? = null
+    val frame = if (FsLook.hasAny && !asleep) FsLook.image(LocalContext.current, now.toEpochMilli()) else null
     // Yön kilidi (rakip analizi #22): açıksa tam ekran o anki yöne kilitlenir; çıkınca bırakılır
     val activity = LocalContext.current as? Activity
     DisposableEffect(FsLook.lock) {
@@ -311,20 +314,7 @@ fun FullscreenClock(controls: Boolean = true, onExit: () -> Unit) {
                     touched = System.nanoTime()
                 }
             }
-            // İki parmakla saat boyutu (çocuklardan önce yakalanır; tek parmak kaydırma ve sayfalama bozulmaz)
-            .pointerInput(Unit) {
-                awaitEachGesture {
-                    awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-                    do {
-                        val event = awaitPointerEvent(PointerEventPass.Initial)
-                        if (event.changes.count { it.pressed } >= 2) {
-                            val zoom = event.calculateZoom()
-                            if (zoom != 1f) FsLook.saveScale(FsLook.scale * zoom)
-                            event.changes.forEach { it.consume() }
-                        }
-                    } while (event.changes.any { it.pressed })
-                }
-            },
+            ,
     ) {
         if (photo != null) PhotoBackground(photo, Modifier.fillMaxSize())
         else if (bg.animated) AnimatedBackground(bg, Modifier.fillMaxSize())
@@ -356,7 +346,7 @@ fun FullscreenClock(controls: Boolean = true, onExit: () -> Unit) {
                 val stage = when {
                     banner -> maxOf(180.dp, viewport * 0.4f)
                     landscape -> maxOf(220.dp, viewport - 48.dp)
-                    items.isEmpty() -> maxOf(300.dp, viewport - 60.dp)
+                    items.isEmpty() && frame == null -> maxOf(300.dp, viewport - 60.dp)
                     else -> stageHeight(viewport * 1.08f)
                 }
                 // Yatayda saatin yanında ikinci alan (2. analiz #169, `fs.duo`): takvim, vakitler ya da hava
@@ -383,15 +373,14 @@ fun FullscreenClock(controls: Boolean = true, onExit: () -> Unit) {
                         Nav.tab = it.open()
                     }
                 }
+                if (frame != null) androidx.compose.foundation.Image(frame, null,
+                    Modifier.fillMaxWidth().height(if (items.isEmpty()) (viewport - stage - 90.dp).coerceAtLeast(160.dp) else 220.dp)
+                        .clip(RoundedCornerShape(16.dp)),
+                    contentScale = androidx.compose.ui.layout.ContentScale.Fit)
                 // Ekran koruyucuda (ClockDreamService) düğme yok: dokunuş ekran koruyucuyu kapatır
                 if (controls) Row(Modifier.graphicsLayer { alpha = controlsAlpha }.then(
                     if (shown) Modifier else Modifier.pointerInput(Unit) { awaitEachGesture { awaitFirstDown(pass = PointerEventPass.Initial).consume() } },
                 )) {
-                    // Gece modu: açıkken kapatır, kapalıyken açar (otomatik seçim Ayarlar › Saat görünümü'nde)
-                    TextButton(onClick = { Prefs.saveNightMode(NightMode.toggled(night)) }) {
-                        Icon(Icons.Filled.DarkMode, null, tint = if (night) Theme.c.accent else Theme.c.muted, modifier = Modifier.size(18.dp))
-                        Text(" " + L("night.title"), color = Theme.c.muted, fontSize = 13.sp)
-                    }
                     // Uyku zamanlayıcısı: seçilen süre sonra ekran kararır
                     Box {
                         var open by remember { mutableStateOf(false) }
@@ -479,8 +468,7 @@ fun clockMoreTiles(onSettings: (String) -> Unit): List<Triple<String, String, ()
     Triple("bed", L("sleep.title"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "sleep" }),
     Triple("knight", L("chess.h1"), { Nav.tab = Tab.TOOLS; Nav.toolsRoute = "chess" }),
     Triple("palette", L("look.title"), { onSettings("appearance") }),
-    // Kadranlar yalnız analog saatte (28 Aralık 2026, soru 19)
-) + (if (ClockModel.style == ClockModel.CLASSIC) listOf(Triple("dial", L("dial.title"), { onSettings("dials") })) else emptyList()) + listOf(
+    // Kadranlar Saat görünümü sayfasında (29 Aralık 2026, patronun isteği)
     Triple("homeitems", L("home.edit"), { onSettings("homeItems") }),
     Triple("widgets", L("widgets.gallery"), { onSettings("widgets") }),
 )

@@ -217,7 +217,7 @@ class AccountTest {
         fake { m, p, b, _ ->
             when {
                 p.endsWith("sign-in/email") -> signInResp()
-                p == "/v1/kayitlar" && m == "GET" -> Account.Resp(200, "{\"kayitlar\":{\"zikir.total\":{\"v\":\"99\",\"t\":5},\"pomo.goal\":{\"v\":\"6\",\"t\":5},\"fs.scale\":{\"v\":\"0.8\",\"t\":5}}}", null)
+                p == "/v1/kayitlar" && m == "GET" -> Account.Resp(200, "{\"kayitlar\":{\"zikir.total\":{\"v\":\"99\",\"t\":5},\"pomo.goal\":{\"v\":\"6\",\"t\":5}}}", null)
                 p == "/v1/kayitlar" -> { pushed += b!!.getJSONObject("degisiklik"); Account.Resp(200, "{\"tamam\":true}", null) }
                 else -> empty
             }
@@ -225,7 +225,6 @@ class AccountTest {
         Account.signIn("ayse@example.com", "Guclu-sifre1")
         assertEquals(99, st.getInt("zikir.total", 0))
         assertEquals(6, st.getInt("pomo.goal", 0))
-        assertEquals(0.8f, st.getFloat("fs.scale", 0f), 0.0001f)
         val first = pushed.single()
         assertEquals("true", first.getJSONObject("h12").getString("v"))
         assertEquals("\"[\\\"london\\\"]\"", first.getJSONObject("world").getString("v"))

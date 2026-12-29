@@ -74,7 +74,7 @@ struct ClockTab: View {
                         fullscreen = true
                         BadgeStore.shared.hit(.tamEkran)
                     }
-                    MoreTilesButton(tiles: ClockMore.tiles)
+                    MoreTilesButton(tiles: ClockMore.tiles, extra: AnyView(LiveWeatherSwitchRow()))
                 }
                 .padding(.horizontal, 16)
                 .shadow(color: .black.opacity(weatherBg ? 0.35 : 0), radius: 3, y: 1)
@@ -176,18 +176,15 @@ struct FullscreenClock: View {
     @AppStorage("homeItems") private var homeItems = HomeItem.defaultRaw
     @AppStorage(FullscreenPhoto.versionKey) private var photoVersion = 0.0
     @AppStorage(FullscreenBackground.key) private var bgRaw = ""
-    @AppStorage(NightMode.key) private var nightRaw = "off"
     /// Uyku zamanlayıcısı (rakip analizi #1): bitiş anı (1970'ten saniye, 0 = kapalı); tam ekrandan çıkınca silinir
     @AppStorage(SleepTimer.key) private var sleepUntil = 0.0
     @AppStorage(FullscreenPhoto.slidesKey) private var slideCount = 0
     /// Saatin altındaki kişisel metin, saat boyutu, karartma ve yön kilidi (rakip analizi #25, #22)
     @AppStorage("fs.text") private var personalText = ""
-    @AppStorage("fs.scale") private var scale = 1.0
     @AppStorage("fs.dim") private var dim = 0.0
     @AppStorage("fs.lock") private var locked = false
     @AppStorage(FsDuo.key) private var duo = "off"
     @State private var dimStart: Double?
-    @State private var scaleStart: Double?
     @State private var globeHeight: CGFloat = 260
     /// Metni tabela gibi büyük gösterme (2. analiz #22)
     @AppStorage("fs.banner") private var banner = false
@@ -210,8 +207,8 @@ struct FullscreenClock: View {
 
     var body: some View {
         // Arka plan: fotoğraf (koyulaştırılmış; slayt varsa sırayla) ya da hareketli; ikisinde de yazılar açık renk
-        let bg = FullscreenBackground(rawValue: bgRaw) ?? (photoVersion > 0 ? .photo : .plain)
-        let hasPhoto = bg == .photo && (photoVersion > 0 || slideCount > 0)
+        let bg = FullscreenBackground.of(bgRaw)
+        let hasPhoto = false
         let darkText = hasPhoto || bg.animated
         GeometryReader { geo in
             TimelineView(.periodic(from: .now, by: 1)) { context in
@@ -221,11 +218,13 @@ struct FullscreenClock: View {
                 // Gece modunda siyah zemin, kırmızı ve kısık yazı, düşük parlaklık; arka plan fotoğrafı ve hareket yok
                 // Gün doğumu ışığı (rakip analizi #17): alarmdan önce zemin siyahtan sıcak beyaza döner, parlaklık artar
                 let sunrise = AlarmItem.nextSunrise(now: now).map { SunriseLight.level(now: now, alarmAt: $0.at, window: $0.window) } ?? 0
-                let night = sunrise == 0 && NightMode.active(nightRaw, place: place, at: now)
+                // Gece modu 29 Aralık 2026'da kalktı (patronun isteği)
+                let night = false
                 // Uyku zamanlayıcısı doldu: ekran kararır, telefon kendini kilitleyebilir, uyku sesleri durur
                 let asleep = sleepUntil > 0 && now.timeIntervalSince1970 >= sleepUntil
                 let showBanner = banner && !personalText.isEmpty
-                let stage = Self.stageHeight(geo.size, hasItems: !items.isEmpty)
+                let frame = FullscreenPhoto.hasAny ? FullscreenPhoto.image(at: now) : nil
+                let stage = Self.stageHeight(geo.size, hasItems: !items.isEmpty || frame != nil)
                 ScrollView {
                     VStack(spacing: 16) {
                         // Tabela: metin ekranın üst yarısını doldurur, saat altında küçülür
@@ -243,7 +242,6 @@ struct FullscreenClock: View {
                         HStack(spacing: 16) {
                             TabView(selection: $page) {
                                 ClockModelView(model: ClockModel.current, now: now, place: place)
-                                    .scaleEffect(scale)
                                     .padding(.horizontal, 8)
                                     .tag("clock")
                                 FullscreenToolPage(tool: .stopwatch).tag(FullscreenTool.stopwatch.rawValue)
@@ -262,12 +260,14 @@ struct FullscreenClock: View {
                         ForEach(items) { item in
                             HomeItemView(item: item, now: now, place: place, globeHeight: globeHeight) { dismiss() }
                         }
+                        // Fotoğraflar arka plan değil (29 Aralık 2026, patronun isteği): saatin altındaki boş alanda döner
+                        if let frame, !asleep {
+                            Image(uiImage: frame).resizable().scaledToFit()
+                                .frame(maxWidth: .infinity)
+                                .frame(height: items.isEmpty ? max(160, geo.size.height - stage - 90) : 220)
+                                .clipShape(RoundedRectangle(cornerRadius: 16))
+                        }
                         HStack(spacing: 20) {
-                            // Gece modu: açıkken kapatır, kapalıyken açar (otomatik seçim Ayarlar › Saat görünümü'nde)
-                            Button { nightRaw = NightMode.toggled(night) } label: {
-                                Label(L("night.title"), systemImage: night ? "moon.fill" : "moon")
-                                    .font(.footnote)
-                            }
                             Menu {
                                 ForEach(SleepTimer.choices, id: \.self) { m in
                                     Button(m == 0 ? L("alarm.snoozeOff") : T("alarm.snoozeMin", m)) {
@@ -354,11 +354,6 @@ struct FullscreenClock: View {
                             .padding(10).background(.regularMaterial, in: Capsule()).allowsHitTesting(false)
                     }
                 }
-                .simultaneousGesture(MagnifyGesture().onChanged { v in
-                    let start = scaleStart ?? scale
-                    scaleStart = start
-                    scale = min(1.3, max(0.5, start * Double(v.magnification)))
-                }.onEnded { _ in scaleStart = nil })
                 .overlay {
                     // Dokununca saat geri gelir
                     if asleep {
@@ -473,7 +468,7 @@ enum ClockMore {
                 r.tab = .tools
             }
         } + [MoreTile(icon: "palette", title: L("look.title")) { Router.shared.sheet = .appearance },
-        ] + (ClockModel.current == .classic ? [MoreTile(icon: "dial", title: L("dial.title")) { Router.shared.sheet = .dials }] : []) + [
+        ] + [
          MoreTile(icon: "homeitems", title: L("home.edit")) { Router.shared.sheet = .homeItems },
          MoreTile(icon: "widgets", title: L("widgets.gallery")) { Router.shared.sheet = .widgets }]
     }

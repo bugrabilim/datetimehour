@@ -17,9 +17,15 @@ enum FullscreenBackground: String, CaseIterable, Identifiable {
     var title: String { L("look.bg.\(rawValue)") }
     var animated: Bool { self != .plain && self != .photo }
 
-    static var current: FullscreenBackground {
-        if let raw = UserDefaults.standard.string(forKey: key), let v = FullscreenBackground(rawValue: raw) { return v }
-        return UserDefaults.standard.double(forKey: FullscreenPhoto.versionKey) > 0 ? .photo : .plain
+    /// Seçilebilenler (29 Aralık 2026, patronun isteği): düz ve hava durumu; fotoğraflar arka plan değil, ayrı
+    /// "Fotoğraf slaytı" sayfasında ve tam ekranda saatin altındaki boş alanda gösterilir
+    static var choices: [FullscreenBackground] { [.plain, .weather] }
+
+    static var current: FullscreenBackground { of(UserDefaults.standard.string(forKey: key)) }
+
+    static func of(_ raw: String?) -> FullscreenBackground {
+        guard let raw, let v = FullscreenBackground(rawValue: raw), choices.contains(v) else { return .plain }
+        return v
     }
 }
 

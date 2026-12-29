@@ -68,19 +68,24 @@ fun DrawScope.topo(t: Double, accent: Color) {
 fun DrawScope.dotMap(t: Double, mask: BooleanArray?, accent: Color) {
     drawRect(Color(0xFF070B14))
     val m = mask ?: return
-    val w = size.width
-    val h = min(size.height, w / 2)
+    // Harita ekranı kaplar (29 Aralık 2026, patron: analog saatte noktalı dünya görünmüyordu; dikey ekranda harita
+    // ortada ince bir şeritti ve kadranın arkasında kalıyordu): 2:1 harita yükseklik ya da genişliğe göre büyür, taşan kısım kesilir
+    val w = maxOf(size.width, size.height * 2)
+    val h = w / 2
+    val left = (size.width - w) / 2
     val top = (size.height - h) / 2
     val step = w / GenArt.COLS
     val r = step * 0.32f
     val now = System.currentTimeMillis() + (t * 0).toLong()
     for (row in 0 until GenArt.ROWS) for (col in 0 until GenArt.COLS) {
         if (!m[row * GenArt.COLS + col]) continue
+        val x = left + (col + 0.5f) * step
+        if (x < -r || x > size.width + r) continue
         val lat = 90.0 - (row + 0.5) * 180.0 / GenArt.ROWS
         val lon = -180.0 + (col + 0.5) * 360.0 / GenArt.COLS
         val alt = SkyMath.sunAltitude(lat, lon, now)
         val day = ((alt + 6) / 12).coerceIn(0.0, 1.0).toFloat()
-        drawCircle(lerpColor(Color(0xFF26324D), accent, day), r, Offset((col + 0.5f) * step, top + (row + 0.5f) * (h / GenArt.ROWS)))
+        drawCircle(lerpColor(Color(0xFF26324D), accent, day), r, Offset(x, top + (row + 0.5f) * (h / GenArt.ROWS)))
     }
 }
 

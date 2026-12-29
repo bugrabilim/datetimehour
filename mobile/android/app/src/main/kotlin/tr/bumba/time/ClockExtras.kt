@@ -76,10 +76,11 @@ object ClockLook {
 
     fun load() {
         val s = Prefs.store
-        motion = s.getString("secMotion", "tick")!!
-        secSmall = s.getBoolean("secSmall", false)
-        tickSound = s.getBoolean("tickSound", false)
-        banner = s.getBoolean("fs.banner", false)
+        // Saniye hareketi, küçük saniye ve tık sesi 29 Aralık 2026'da ayardan kalktı (patronun isteği): herkes varsayılanda
+        motion = "tick"
+        secSmall = false
+        tickSound = false
+        banner = false
         dualCity = s.getString("dualCity", "")!!
         // Rakam rengi ve dış hat 25 Aralık 2026'da ayardan kalktı: herkes varsayılanda
         digitColor = "theme"

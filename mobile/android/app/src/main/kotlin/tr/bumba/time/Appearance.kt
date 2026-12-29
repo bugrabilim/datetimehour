@@ -44,7 +44,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material3.Icon
 import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.material.icons.Icons
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -107,8 +106,10 @@ object FsLook {
 
     fun load() {
         val s = Prefs.store
-        text = s.getString("fs.text", "")!!
-        scale = s.getFloat("fs.scale", 1f)
+        // Saatin altındaki metin 29 Aralık 2026'da kalktı (patronun isteği)
+        text = ""
+        // Saat boyutu 29 Aralık 2026'da kalktı (patronun isteği): hep %100
+        scale = 1f
         dim = s.getFloat("fs.dim", 0f)
         lock = s.getBoolean("fs.lock", false)
         slides = s.getInt("fsSlides", 0)
@@ -128,7 +129,7 @@ object FsLook {
         var n = slides
         var added = 0
         for (u in uris) {
-            if (n >= MAX_SLIDES) break
+            if (n + (if (Prefs.fsPhoto > 0) 1 else 0) >= MAX_SLIDES) break
             if (PhotoFile.save(c, u, slideName(n), 1600)) { n++; added++ }
         }
         slides = n
@@ -145,13 +146,35 @@ object FsLook {
     }
 
     val hasAny: Boolean get() = Prefs.fsPhoto > 0 || slides > 0
+    val count: Int get() = (if (Prefs.fsPhoto > 0) 1 else 0) + slides
+
+    private fun list(): List<Pair<String, Long>> = buildList {
+        if (Prefs.fsPhoto > 0) add("fs-photo.jpg" to Prefs.fsPhoto)
+        for (i in 0 until slides) add(slideName(i) to slideVersion)
+    }
+
+    /** Bütün fotoğraflar sırayla (sayfadaki küçük görüntüler) */
+    fun images(c: Context): List<ImageBitmap> = list().mapNotNull { (n, v) -> PhotoFile.image(c, n, v) }
+
+    /** Sıradaki fotoğrafı kaldırır (ana fotoğraf ya da slayt; sonrakiler bir öne kayar) */
+    fun removeAt(c: Context, index: Int) {
+        var i = index
+        if (Prefs.fsPhoto > 0) {
+            if (i == 0) { FullscreenPhoto.remove(c); return }
+            i--
+        }
+        if (i !in 0 until slides) return
+        val dir = c.filesDir
+        File(dir, slideName(i)).delete()
+        for (k in i + 1 until slides) File(dir, slideName(k)).renameTo(File(dir, slideName(k - 1)))
+        slides--
+        slideVersion = System.currentTimeMillis()
+        Prefs.store.edit().putInt("fsSlides", slides).putLong("fsSlideV", slideVersion).apply()
+    }
 
     /** O anda gösterilecek fotoğraf (ana fotoğraf + slaytlar sırayla) */
     fun image(c: Context, nowMs: Long): ImageBitmap? {
-        val list = buildList {
-            if (Prefs.fsPhoto > 0) add("fs-photo.jpg" to Prefs.fsPhoto)
-            for (i in 0 until slides) add(slideName(i) to slideVersion)
-        }
+        val list = list()
         if (list.isEmpty()) return null
         val i = ((nowMs / 1000 / maxOf(5, slideEvery)) % list.size).toInt()
         return PhotoFile.image(c, list[i].first, list[i].second)
@@ -205,21 +228,14 @@ fun PhotoBackground(img: ImageBitmap, modifier: Modifier = Modifier) {
     }
 }
 
-/** Ayarlar › Saat görünümü: yazı tipi (canlı örnek) ve tam ekran fotoğrafı */
+/** Ayarlar › Saat görünümü (29 Aralık 2026, patronun isteği): tip ve 24/12, tipine göre ayarlar, yatayda saatin yanı, arka plan, fotoğraf slaytı, yüzen saat */
 @Composable
 fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
     // İzinler sayfaya ilk girişte (24 Aralık 2026, patronun kararı, soru 114)
     PageGate("look", listOf("overlay"))
-    val context = LocalContext.current
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null && FullscreenPhoto.save(context, uri)) Prefs.saveFsBg(FullscreenBackground.PHOTO.id)
-    }
-    val pickMany = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(FsLook.MAX_SLIDES)) { uris ->
-        if (uris.isNotEmpty() && FsLook.addSlides(context, uris) > 0) Prefs.saveFsBg(FullscreenBackground.PHOTO.id)
-    }
     val now = rememberNow()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        // Saat tipi (28 Aralık 2026, patronun kararı, soru 19): 21 model yerine üç tip ve iki anahtar
+        // Saat tipi (28 Aralık 2026, patronun kararı, soru 19): üç tip ve 24/12
         AppCard {
             SectionTitle(L("clock.type"))
             val style = ClockModel.style
@@ -227,36 +243,22 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
             SoftSegmentedRow(Modifier.fillMaxWidth()) {
                 for (m in ClockModel.STYLES) SoftSegment(m == style, { Prefs.saveClockModel(m.ordinal) }) { Text(m.title, maxLines = 1) }
             }
-            val secOn = if (style == ClockModel.CLASSIC) Prefs.secA else Prefs.secD
-            Row(Modifier.fillMaxWidth().clickable { Prefs.saveSecA(!secOn); Prefs.saveSecD(!secOn) }.padding(vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically) {
-                Text(L("look.seconds"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
-                SoftSwitch(secOn, { Prefs.saveSecA(it); Prefs.saveSecD(it) })
-            }
             SoftSegmentedRow(Modifier.fillMaxWidth()) {
                 SoftSegment(!Prefs.h12, { Prefs.saveH12(false) }) { Text(L("client.format24")) }
                 SoftSegment(Prefs.h12, { Prefs.saveH12(true) }) { Text(L("client.format12")) }
             }
         }
-        // Kadran koleksiyonu (2. analiz #1); yalnız analog saatte
-        AppCard(padding = 4) {
-            if (ClockModel.style == ClockModel.CLASSIC) Row(Modifier.fillMaxWidth().clickable { onRoute("dials") }.padding(horizontal = 12.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+        // Tipine göre ayarlar (29 Aralık 2026, patronun isteği): analogda kadranlar, dijitalde yazı tipi, çevirmelide kart
+        // ayarları; widget galerisi ve kilit ekranındaki hava saat ekranının "Daha fazla" penceresinde
+        if (ClockModel.style == ClockModel.CLASSIC) AppCard(padding = 4) {
+            Row(Modifier.fillMaxWidth().clickable { onRoute("dials") }.padding(horizontal = 12.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.Schedule, null, tint = Theme.c.accent)
                 Spacer(Modifier.width(14.dp))
                 Text(L("dial.title"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
                 Text(DialFace.current.title, color = Theme.c.muted, fontSize = 14.sp)
             }
-            // Widget galerisi (2. analiz #166)
-            Row(Modifier.fillMaxWidth().clickable { onRoute("widgets") }.padding(horizontal = 12.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.Widgets, null, tint = Theme.c.accent)
-                Spacer(Modifier.width(14.dp))
-                Text(L("widgets.gallery"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
-                Text("›", color = Theme.c.muted, fontSize = 18.sp)
-            }
         }
-        // Bildirim alanında ve kilit ekranında hava (iOS'ta aynı yerde Dynamic Island anahtarı); varsayılan açık
-        LiveWeatherSetting()
-        AppCard {
+        if (ClockModel.style == ClockModel.DIGITAL) AppCard {
             SectionTitle(L("look.font"))
             val f = ClockFont.current
             Ltr {
@@ -271,23 +273,8 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
                 }
             }
         }
-        // Yatayda saatin yanında (2. analiz #169)
-        AppCard {
-            SectionTitle(L("fs.duo"))
-            var duo by remember { mutableStateOf(FsDuo.current) }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (id in FsDuo.ALL) {
-                    val on = id == duo
-                    Text(L("fs.duo.$id"),
-                        Modifier.background(if (on) Theme.c.accent else Theme.c.surface2, RoundedCornerShape(50)).clickable { duo = id; FsDuo.save(id) }
-                            .padding(horizontal = 14.dp, vertical = 8.dp),
-                        color = if (on) androidx.compose.ui.graphics.Color.White else Theme.c.text, fontSize = 14.sp)
-                }
-            }
-            Text(L("fs.duoNote"), color = Theme.c.muted, fontSize = 12.sp)
-        }
         // Çevirmeli saat (2. analiz #20): iki rakam tek kart, köşede küçük saniye, kart çizgisi, kart rengi
-        AppCard {
+        if (ClockModel.style == ClockModel.FLIP) AppCard {
             SectionTitle(L("stage.models.flip"))
             var pair by remember { mutableStateOf(FlipLook.pair) }
             var small by remember { mutableStateOf(FlipLook.smallSec) }
@@ -306,137 +293,80 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
                 }
             }
         }
+        // Yatayda saatin yanında (2. analiz #169)
+        AppCard {
+            SectionTitle(L("fs.duo"))
+            var duo by remember { mutableStateOf(FsDuo.current) }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (id in FsDuo.ALL) {
+                    val on = id == duo
+                    Text(L("fs.duo.$id"),
+                        Modifier.background(if (on) Theme.c.accent else Theme.c.surface2, RoundedCornerShape(50)).clickable { duo = id; FsDuo.save(id) }
+                            .padding(horizontal = 14.dp, vertical = 8.dp),
+                        color = if (on) androidx.compose.ui.graphics.Color.White else Theme.c.text, fontSize = 14.sp)
+                }
+            }
+            Text(L("fs.duoNote"), color = Theme.c.muted, fontSize = 12.sp)
+        }
+        // Tam ekran arka planı (29 Aralık 2026, patronun isteği): yalnız "hava durumu göster/gösterme"; açıklama yok
         AppCard {
             SectionTitle(L("look.photo"))
-            // Canlı örnek: seçili arka plan ve saat
-            val bg = FullscreenBackground.current
-            val photo = if (bg == FullscreenBackground.PHOTO) FullscreenPhoto.image(context) else null
-            val colors = if (photo != null || bg.animated) AccentPalette.find(Prefs.accent).colors(true) else Theme.c
-            androidx.compose.runtime.CompositionLocalProvider(LocalColors provides colors) {
-                Box(Modifier.fillMaxWidth().height(160.dp).clip(RoundedCornerShape(12.dp)).background(Theme.c.bg), contentAlignment = Alignment.Center) {
-                    if (photo != null) PhotoBackground(photo, Modifier.fillMaxSize())
-                    else if (bg.animated) AnimatedBackground(bg, Modifier.fillMaxSize())
-                    Ltr {
-                        Text(Fmt.bare(now.atZone(java.time.ZoneId.systemDefault())), color = Theme.c.ink, fontSize = 44.sp,
-                            fontFamily = ClockFont.current.family, fontWeight = ClockFont.current.weight, style = Tnum)
-                    }
-                }
+            val wx = FullscreenBackground.current == FullscreenBackground.WEATHER
+            LookSwitch(L("look.bg.weather"), wx) {
+                Prefs.saveFsBg(if (it) FullscreenBackground.WEATHER.id else FullscreenBackground.PLAIN.id)
             }
-            for (b in FullscreenBackground.entries) {
-                Row(Modifier.fillMaxWidth().clickable { Prefs.saveFsBg(b.id) }.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                    RadioButton(b == bg, { Prefs.saveFsBg(b.id) }, colors = RadioButtonDefaults.colors(selectedColor = Theme.c.accent))
-                    Text(b.title, color = Theme.c.text, fontSize = 15.sp)
-                }
+        }
+        // Fotoğraf slaytı ayrı düğme (29 Aralık 2026, patronun isteği): tam ekranda saatin altındaki boş alanda döner
+        AppCard(padding = 4) {
+            Row(Modifier.fillMaxWidth().clickable { onRoute("photos") }.padding(horizontal = 12.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                DuoIcon("camera", 24.dp, Theme.c.accent)
+                Spacer(Modifier.width(14.dp))
+                Text(L("look.slideshow"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
+                Text(if (FsLook.count > 0) T("look.slideCount", FsLook.count) else "›", color = Theme.c.muted, fontSize = 14.sp)
             }
-            Row {
-                TextButton(onClick = { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
-                    Text(L("look.photo.pick"), color = Theme.c.accent)
-                }
-                if (Prefs.fsPhoto > 0) TextButton(onClick = {
-                    FullscreenPhoto.remove(context)
-                    if (bg == FullscreenBackground.PHOTO && FsLook.slides == 0) Prefs.saveFsBg(FullscreenBackground.PLAIN.id)
-                }) {
-                    Text(L("look.photo.remove"), color = Theme.c.err)
-                }
-            }
-            Text(L("look.photo.note") + " " + L("look.bg.note") + " " + L("look.bg.weatherNote"), color = Theme.c.muted, fontSize = 12.sp)
         }
         FloatingClockCard()
-        // Saniye: ibrenin hareketi, dijitalde küçük saniye, tık sesi (2. analiz #10, #21)
+    }
+}
+
+/** Fotoğraf slaytı (29 Aralık 2026, patronun isteği): en çok 10 fotoğraf, tek tek kaldırılır, dönme süresini kişi seçer */
+@Composable
+fun PhotoSlidesScreen() {
+    val context = LocalContext.current
+    val pickMany = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(FsLook.MAX_SLIDES)) { uris ->
+        if (uris.isNotEmpty()) FsLook.addSlides(context, uris)
+    }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         AppCard {
-            SectionTitle(L("look.seconds"))
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                AnalogClock(now.atZone(java.time.ZoneId.systemDefault()), Modifier.height(120.dp))
-            }
-            for (m in ClockLook.MOTIONS) {
-                Row(Modifier.fillMaxWidth().clickable { ClockLook.saveMotion(m) }.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                    RadioButton(ClockLook.motion == m, { ClockLook.saveMotion(m) }, colors = RadioButtonDefaults.colors(selectedColor = Theme.c.accent))
-                    Text(L("look.motion.$m"), color = Theme.c.text, fontSize = 15.sp)
+            val all = FsLook.images(context)
+            for (row in all.withIndex().chunked(3)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for ((i, img) in row) Box(Modifier.weight(1f).height(110.dp).clip(RoundedCornerShape(10.dp))) {
+                        Image(img, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                        Box(Modifier.align(Alignment.TopEnd).padding(4.dp).size(30.dp).background(Color.Black.copy(alpha = 0.55f), CircleShape)
+                            .clickable(onClickLabel = L("look.photo.remove")) { FsLook.removeAt(context, i) }, contentAlignment = Alignment.Center) {
+                            Text("×", color = Color.White, fontSize = 18.sp)
+                        }
+                    }
+                    repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
-            LookSwitch(L("look.secSmall"), ClockLook.secSmall) { ClockLook.saveSecSmall(it) }
-            LookSwitch(L("look.tickSound"), ClockLook.tickSound) { ClockLook.saveTickSound(it) }
-            Text(L("look.secondsNote"), color = Theme.c.muted, fontSize = 12.sp)
-        }
-        // Fotoğraf slaytı: ana fotoğrafa ek en çok 10 fotoğraf sırayla
-        AppCard {
-            SectionTitle(L("look.slideshow"))
-            if (FsLook.slides < FsLook.MAX_SLIDES) TextButton(onClick = {
+            if (FsLook.count < FsLook.MAX_SLIDES) TextButton(onClick = {
                 pickMany.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-            }) { Text(L("look.slideAdd"), color = Theme.c.accent) }
-            if (FsLook.slides > 0) {
-                Text(T("look.slideCount", FsLook.slides), color = Theme.c.muted, fontSize = 14.sp)
-                Text(L("look.slideEvery"), color = Theme.c.text, fontSize = 14.sp)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (s in FsLook.INTERVALS) {
-                        val on = s == FsLook.slideEvery
-                        Box(
-                            Modifier.background(if (on) Theme.c.accent else Theme.c.surface2, RoundedCornerShape(50))
-                                .clickable { FsLook.saveEvery(s) }.padding(horizontal = 14.dp, vertical = 8.dp),
-                        ) { Text(if (s < 60) "$s ${L("common.secondsShort")}" else "${s / 60} ${L("client.minuteShort")}", color = if (on) Theme.c.bg else Theme.c.text, fontSize = 14.sp) }
+            }) { Text(L("look.slideAdd"), color = Theme.c.accent, fontSize = 16.sp) }
+        }
+        if (FsLook.count > 1) AppCard {
+            SectionTitle(L("look.slideEvery"))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (s in FsLook.INTERVALS) {
+                    val on = s == FsLook.slideEvery
+                    Box(Modifier.background(if (on) Theme.c.accent else Theme.c.surface2, RoundedCornerShape(50))
+                        .clickable { FsLook.saveEvery(s) }.padding(horizontal = 14.dp, vertical = 8.dp)) {
+                        Text(if (s < 60) "$s ${L("common.secondsShort")}" else "${s / 60} ${L("client.minuteShort")}",
+                            color = if (on) Theme.c.onAccent else Theme.c.text, fontSize = 14.sp)
                     }
                 }
-                TextButton(onClick = {
-                    FsLook.clearSlides(context)
-                    if (FullscreenBackground.current == FullscreenBackground.PHOTO && Prefs.fsPhoto == 0L) Prefs.saveFsBg(FullscreenBackground.PLAIN.id)
-                }) { Text(L("look.slideClear"), color = Theme.c.err) }
             }
-            Text(L("look.slideNote"), color = Theme.c.muted, fontSize = 12.sp)
-        }
-        // Saatin altındaki kişisel metin ve tam ekranda saat boyutu
-        AppCard {
-            SectionTitle(L("look.text"))
-            androidx.compose.material3.OutlinedTextField(FsLook.text, { FsLook.saveText(it) }, Modifier.fillMaxWidth(), singleLine = true,
-                placeholder = { Text(L("look.textPlaceholder")) })
-            LookSwitch(L("look.banner"), ClockLook.banner) { ClockLook.saveBanner(it) }
-            Text(L("look.textNote") + " " + L("look.bannerNote"), color = Theme.c.muted, fontSize = 12.sp)
-        }
-        AppCard {
-            SectionTitle(L("look.size"))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                androidx.compose.material3.Slider(FsLook.scale, { FsLook.saveScale(it) }, Modifier.weight(1f), valueRange = 0.5f..1.3f, steps = 15,
-                    colors = androidx.compose.material3.SliderDefaults.colors(thumbColor = Theme.c.accent, activeTrackColor = Theme.c.accent))
-                Text(" " + Fmt.percent(Math.round(FsLook.scale * 100)), color = Theme.c.muted, style = Tnum)
-            }
-            Text(L("look.fsNote") + " " + L("fs.toolsNote"), color = Theme.c.muted, fontSize = 12.sp)
-        }
-        // Hava neyse ekran öyle (2. analiz #193): saat ekranının zemini ve hava sekmesinin üst kartı
-        AppCard {
-            SectionTitle(L("look.weatherAnim"))
-            var clockWx by remember { mutableStateOf(Prefs.store.getBoolean(WeatherScene.CLOCK_KEY, false)) }
-            LookSwitch(L("look.weatherClock"), clockWx) { clockWx = it; Prefs.store.edit().putBoolean(WeatherScene.CLOCK_KEY, it).apply() }
-            Text(L("look.weatherAnimNote"), color = Theme.c.muted, fontSize = 12.sp)
-        }
-        // Gece / yatak başı modu (tam ekran saat)
-        AppCard {
-            SectionTitle(L("night.title"))
-            for (m in NightMode.CHOICES_MODE) {
-                Row(Modifier.fillMaxWidth().clickable { Prefs.saveNightMode(m) }.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                    RadioButton(Prefs.nightMode == m, { Prefs.saveNightMode(m) }, colors = RadioButtonDefaults.colors(selectedColor = Theme.c.accent))
-                    Text(L("night.$m"), color = Theme.c.text, fontSize = 15.sp)
-                }
-            }
-            // Belirli saatler (2. analiz #11): başlangıç ve bitiş, yarım saatlik adımlarla
-            if (Prefs.nightMode == "schedule") {
-                var from by remember { mutableStateOf(NightMode.from) }
-                var to by remember { mutableStateOf(NightMode.to) }
-                val halfHours = (0 until 48).map { it * 30 }
-                fun hm(m: Int) = Fmt.time(java.time.LocalDate.now().atTime(m / 60, m % 60).atZone(java.time.ZoneId.systemDefault()))
-                ChoiceRow(L("night.from"), hm(from), halfHours.map { it to hm(it) }) { from = it; Prefs.store.edit().putInt(NightMode.FROM_KEY, it).apply() }
-                ChoiceRow(L("night.to"), hm(to), halfHours.map { it to hm(it) }) { to = it; Prefs.store.edit().putInt(NightMode.TO_KEY, it).apply() }
-            }
-            // Gece yazı rengi (2. analiz #189): 7 renk, siyah zemin üstünde kısık
-            Text(L("night.color"), color = Theme.c.muted, fontSize = 13.sp)
-            var nc by remember { mutableStateOf(NightMode.colorId) }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                for ((id, rgb) in NightMode.COLORS) Box(
-                    Modifier.size(34.dp).border(if (id == nc) 3.dp else 0.dp, Theme.c.text, CircleShape).padding(4.dp)
-                        .background(androidx.compose.ui.graphics.Color.Black, CircleShape).padding(5.dp)
-                        .background(androidx.compose.ui.graphics.Color(0xFF000000 or rgb), CircleShape)
-                        .clickable(onClickLabel = L("color.$id")) { nc = id; Prefs.store.edit().putString(NightMode.COLOR_KEY, id).apply() },
-                )
-            }
-            Text(L("night.note"), color = Theme.c.muted, fontSize = 12.sp)
         }
     }
 }
@@ -459,21 +389,19 @@ private fun LookSwitch(title: String, on: Boolean, onChange: (Boolean) -> Unit) 
 }
 
 /** Bildirim alanında ve kilit ekranında hava (4 Kasım 2026; iOS'taki Dynamic Island karşılığı). 27 Aralık 2026'dan beri
- *  varsayılan açık (hava sayfasına ilk girişte açılır) ve anahtarı yalnız burada (hava sayfasından kalktı) */
+ *  varsayılan açık (hava sayfasına ilk girişte açılır); 29 Aralık 2026'dan beri anahtarı saat ekranının "Daha fazla"
+ *  penceresinde, açıklamasız (patronun isteği) */
 @Composable
-fun LiveWeatherSetting() {
+fun LiveWeatherSwitch() {
     val ctx = LocalContext.current
     var liveWeather by remember { mutableStateOf(Prefs.store.getBoolean(LiveNotifications.WEATHER_KEY, false)) }
-    AppCard {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(L("live.weather.toggleAndroid"), color = Theme.c.text, fontSize = 15.sp)
-                Text(L("live.weather.noteAndroid"), color = Theme.c.muted, fontSize = 12.sp)
-            }
-            SoftSwitch(liveWeather, {
-                liveWeather = it
-                LiveNotifications.setWeather(ctx, it)
-            })
-        }
+    // Kutu kenarlıklı (anahtarın kapalı izi zeminle karışmasın)
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).border(1.dp, Theme.c.border, RoundedCornerShape(16.dp))
+        .clickable { liveWeather = !liveWeather; LiveNotifications.setWeather(ctx, liveWeather) }
+        .padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        DuoIcon("cloud", 24.dp, Theme.c.accent)
+        Spacer(Modifier.width(12.dp))
+        Text(L("live.weather.control"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
+        SoftSwitch(liveWeather, { liveWeather = it; LiveNotifications.setWeather(ctx, it) })
     }
 }

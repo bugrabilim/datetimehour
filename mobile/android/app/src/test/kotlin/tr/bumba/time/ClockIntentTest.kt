@@ -43,11 +43,9 @@ class ClockIntentTest {
         Nav.handleShortcut(Intent().putExtra("shortcut", "timer"))
         assertEquals(Tab.TOOLS, Nav.tab)
         assertEquals("timer", Nav.toolsRoute)
-        Nav.handleShortcut(Intent().putExtra("shortcut", "fullscreen").putExtra("night", true))
+        Nav.handleShortcut(Intent().putExtra("shortcut", "fullscreen"))
         assertEquals(Tab.CLOCK, Nav.tab)
         assertTrue(Nav.openFullscreen)
-        assertEquals("on", Prefs.nightMode)
         Nav.openFullscreen = false
-        Prefs.saveNightMode("off")
     }
 }

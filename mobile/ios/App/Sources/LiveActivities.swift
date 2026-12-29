@@ -140,6 +140,31 @@ enum LiveActivities {
 
 /// Kilit ekranı / Dynamic Island hava etkinliğinin aç/kapa anahtarı (Hava sekmesinde ve Saat görünümünde; ayrıca
 /// etkinliğin üstündeki × ve Denetim Merkezi düğmesi). Açınca güncel hava alınıp etkinlik başlar.
+/// Saat ekranının "Daha fazla" penceresinde, açıklamasız (29 Aralık 2026, patronun isteği; Android'deki LiveWeatherSwitch)
+struct LiveWeatherSwitchRow: View {
+    @State private var on = LiveWeather.isOn
+
+    var body: some View {
+        Toggle(isOn: $on) {
+            HStack(spacing: 12) {
+                DuoIcon(name: "cloud", size: 24, color: Theme.accent)
+                Text(L("live.weather.control")).foregroundStyle(Theme.text)
+            }
+        }
+        .tint(Theme.accent)
+        .padding(.horizontal, 14).padding(.vertical, 10)
+        .background(Theme.surface2, in: RoundedRectangle(cornerRadius: 16))
+        .onAppear { on = LiveWeather.isOn }
+        .onChange(of: on) { _, value in
+            guard value != LiveWeather.isOn else { return }
+            Task {
+                await LiveWeather.apply(value)
+                if #available(iOS 18.0, *) { ControlCenter.shared.reloadControls(ofKind: LiveWeather.controlKind) }
+            }
+        }
+    }
+}
+
 struct LiveWeatherToggle: View {
     var showNote = true
     @State private var on = LiveWeather.isOn

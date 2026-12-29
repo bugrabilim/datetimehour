@@ -19,14 +19,14 @@ final class AccountSync {
 
     nonisolated static let types: [String: Kind] = {
         let s = "metro classroom talking.every appearance accent units clockFont digital.style world.view qibla.style qibla.favs homeItems " +
-            "features features.bar all.favs cal.mode cal.country cal.hidden cal.extra fsBg nightMode fs.text world places.saved countdowns " +
+            "features features.bar all.favs cal.mode cal.country cal.hidden cal.extra fsBg world places.saved countdowns " +
             "hiit.cfg hiit.routine hiit.log world.labels timers.visual routines timers.history journal meet.cities prayer.method " +
             "pomo.log pomo.todo study.log study.subjects wake.events pomo.task pomo.tag pomo.noise sleep.days sleep.noise quran.bookmark " +
             "zikir.kind track.prayer track.kaza track.fast zakat.values zakat.std track.when track.pauses track.pausedFrom track.kazaLog " +
-            "track.life quran.hatim quran.read quran.theme dua.favs zikir.custom prayer.visual hijri.cal meet.h12 atmo night.color " +
+            "track.life quran.hatim quran.read quran.theme dua.favs zikir.custom prayer.visual hijri.cal meet.h12 atmo " +
             "dial.lume look.digitColor flip.card"
         let i = "clockModel fsSlideEvery pomo.goal pomo.vol pomo.work pomo.short pomo.long pomo.rounds sleep.wake sleep.dur sleep.remind " +
-            "sleep.vol sleep.timer quran.size zikir.target zikir.total quran.goal hijri.offset fontScale night.from night.to"
+            "sleep.vol sleep.timer quran.size zikir.target zikir.total quran.goal hijri.offset fontScale"
         let b = "talking.chime h12 keepAwake secA secD cal.hijriNav tools.voice hiit.cue.next hiit.cue.half hiit.cue.ten timers.keypad " +
             "prayer.hanafi sleep.on quran.en quran.tl quran.tajweed zikir.tesbihat track.inline zikir.beads zikir.shake prayer.words meet.exchanges look.outline " +
             "flip.pair flip.smallSec flip.hinge"
@@ -34,7 +34,6 @@ final class AccountSync {
         for k in s.split(separator: " ") { out[String(k)] = .s }
         for k in i.split(separator: " ") { out[String(k)] = .i }
         for k in b.split(separator: " ") { out[String(k)] = .b }
-        out["fs.scale"] = .f
         return out
     }()
     /// iPhone'da JSON metni Data olarak saklanan anahtarlar

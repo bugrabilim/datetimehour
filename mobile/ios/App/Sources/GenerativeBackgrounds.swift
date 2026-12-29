@@ -65,7 +65,9 @@ enum GenArt {
         ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(hex: 0x070B14)))
         let mask = landMask
         guard mask.count == cols * rows else { return }
-        let w = size.width, h = min(size.height, w / 2), top = (size.height - h) / 2
+        // Harita ekranı kaplar (29 Aralık 2026, patron: analog saatte noktalı dünya görünmüyordu; dikey ekranda harita
+        // ortada ince bir şeritti ve kadranın arkasında kalıyordu); taşan kısım kesilir
+        let w = max(size.width, size.height * 2), h = w / 2, top = (size.height - h) / 2, left = (size.width - w) / 2
         let step = w / CGFloat(cols), r = step * 0.32
         let night = (0.149, 0.196, 0.302)
         let day = rgb(Theme.accent)
@@ -75,7 +77,8 @@ enum GenArt {
                 let lon = -180.0 + (Double(col) + 0.5) * 360.0 / Double(cols)
                 let alt = WorldMath.sunAltitude(lat: lat, lon: lon, at: date)
                 let f = max(0, min(1, (alt + 6) / 12))
-                let x = (CGFloat(col) + 0.5) * step, y = top + (CGFloat(row) + 0.5) * (h / CGFloat(rows))
+                let x = left + (CGFloat(col) + 0.5) * step, y = top + (CGFloat(row) + 0.5) * (h / CGFloat(rows))
+                if x < -r || x > size.width + r { continue }
                 ctx.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: 2 * r, height: 2 * r)), with: .color(mix(night, day, f)))
             }
         }

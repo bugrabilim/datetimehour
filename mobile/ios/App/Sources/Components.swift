@@ -330,14 +330,15 @@ struct MoreTile {
 /// "Daha fazla" düğmesi; dokununca kare düğmeli alt pencere açılır (28 Aralık 2026, patronun isteği: saat ekranı)
 struct MoreTilesButton: View {
     let tiles: [MoreTile]
+    var extra: AnyView? = nil
     @State private var open = false
 
     var body: some View {
         Button { open = true } label: { PageButtonLabel(title: L("common.more"), icon: "square.grid.2x2.fill") }
             .buttonStyle(.plain)
             .sheet(isPresented: $open) {
-                MoreTilesSheet(tiles: tiles) { open = false }
-                    .presentationDetents([.height(CGFloat(110 + ((tiles.count + 2) / 3) * 86))])
+                MoreTilesSheet(tiles: tiles, extra: extra) { open = false }
+                    .presentationDetents([.height(CGFloat(110 + ((tiles.count + 2) / 3) * 86 + (extra == nil ? 0 : 64)))])
                     .presentationDragIndicator(.visible)
             }
     }
@@ -345,6 +346,7 @@ struct MoreTilesButton: View {
 
 struct MoreTilesSheet: View {
     let tiles: [MoreTile]
+    var extra: AnyView? = nil
     let close: () -> Void
 
     var body: some View {
@@ -370,6 +372,8 @@ struct MoreTilesSheet: View {
                     .buttonStyle(.plain)
                 }
             }
+            // Karelerin altında anahtar satırı (saat ekranında kilit ekranındaki hava)
+            if let extra { extra }
             Spacer(minLength: 0)
         }
         .padding(16)

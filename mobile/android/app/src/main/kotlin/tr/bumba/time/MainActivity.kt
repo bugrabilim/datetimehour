@@ -178,14 +178,12 @@ object Nav {
 
     /**
      * Simge kısayolları (res/xml/shortcuts.xml, "shortcut" ekstrası): fullscreen, timer, alarm, prayer.
-     * "night" doğruysa gece modu açılır (şarj otomasyonu gibi).
      */
     fun handleShortcut(intent: android.content.Intent?) {
         // Paylaşılan geri sayım bağlantısı (2. analiz #138): listeye eklenir, geri sayımlar açılır
         if (CountdownImport.handle(intent)) { overlay = null; tool("timer"); return }
         // Halka daveti (üyelik aşama 2c): Halkalar › Kodla katıl kodla açılır
         if (Circles.handle(intent)) { overlay = null; tool(if (Groups.pendingCode != null) "groups" else "circles"); return }
-        if (intent?.getBooleanExtra("night", false) == true) Prefs.saveNightMode("on")
         when (intent?.getStringExtra("shortcut")) {
             "fullscreen" -> { overlay = null; tab = Tab.CLOCK; openFullscreen = true }
             "timer" -> { overlay = null; tool("timer") }
@@ -254,7 +252,7 @@ fun Root(start: Int) {
     }
     // Ayarlar katmanı: geri gelince alt sayfadan ayarlara, ayarlardan saat ekranına dönülür
     Nav.overlay?.let { route ->
-        val back: (String?) -> Unit = { r -> Nav.overlay = r ?: if (route in setOf("settings", "features", "appearance", "dials", "homeItems", "widgets")) null else "settings" }
+        val back: (String?) -> Unit = { r -> Nav.overlay = r ?: if (route in setOf("settings", "features", "appearance", "dials", "photos", "homeItems", "widgets")) null else "settings" }
         BackHandler { back(null) }
         Box(Modifier.fillMaxSize().appBackdrop(Theme.c).statusBarsPadding().navigationBarsPadding().windowInsetsPadding(WindowInsets.displayCutout)) {
             ToolsScreen(route, back)
@@ -278,10 +276,8 @@ fun Root(start: Int) {
     }
 
     if (landscape) HideSystemBars()
-    // Hava neyse ekran öyle (2. analiz #193): seçilirse saat ekranının zemini seçili yerin havası, yazılar koyu temanın renkleri
-    // Hava sekmesinde de canlandırma açıksa yağmur, kar, bulut bütün sayfada (4 Kasım 2026; önceden yalnız üst kartta)
-    val clockWx = (tab == Tab.CLOCK && Prefs.store.getBoolean(WeatherScene.CLOCK_KEY, false)) ||
-        tab == Tab.WEATHER
+    // Hava sekmesinde yağmur, kar, bulut bütün sayfada (4 Kasım 2026); saat ekranının hava zemini 29 Aralık 2026'da kalktı
+    val clockWx = tab == Tab.WEATHER
     Box(Modifier.fillMaxSize()) {
     if (clockWx) {
         // Atıf sayfanın akışında (saat ekranında saatin altında, hava sekmesinde verinin altında); hafif karartma okunurluk için
