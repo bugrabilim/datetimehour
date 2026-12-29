@@ -67,6 +67,6 @@ Bu bölüm yukarıdaki önerinin yerine geçer.
   - İki saati de kişi değiştirebilir. Kişi 5 gün dokunmazsa bildirim seyrekleşir, bir dokunuşla eski sıklığına döner.
 - **Günün sözü:** Mevlana, Yunus Emre ve benzeri kamu malı klasikler.
   - Yalnız kaynağı belli olan sözler alınır (Mesnevi, Divan-ı Kebir, Yunus Emre Divanı). Çeviriyi biz yaparız; "Gel, ne olursan ol gel" gibi yanlış atfedilen sözler alınmaz.
-  - Mevlana ve Yunus Emre bütün dillerde yer alır, yanlarına her dilin kendi kamu malı klasikleri eklenir (ör. fa Hafız, Sadi; de Goethe). Mevcut atasözleri havuzda kalır.
+  - Patronun ikinci kararı: Mevlana ve Yunus Emre'yle sınırlı değil; her dildeki ünlü düşünür, şair ve filozoflar bütün dillere uygulanır. İlk sürüm: 46 kişiden 72 söz, 22 dilde (`mobile/shared/religion/quotes.json`). Takvim yaprağındaki atasözleri ayrı kalır.
 - **Kafein bildirimi kalkar.** Ekran ve yatış rutini bildirimleri, uyku planı açıksa, kalır.
 - **İbadete rozet yok. Bahçe ya da toplama oyunu yok.** "Günün küçük işi" havuzu yapılmayacak.
