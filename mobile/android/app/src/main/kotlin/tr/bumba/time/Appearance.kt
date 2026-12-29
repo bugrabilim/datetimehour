@@ -255,6 +255,13 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
                 SoftSegment(!Prefs.h12, { Prefs.saveH12(false) }) { Text(L("client.format24")) }
                 SoftSegment(Prefs.h12, { Prefs.saveH12(true) }) { Text(L("client.format12")) }
             }
+            // Saniye aç/kapa (her üç tipte; analog ve dijital birlikte)
+            val sec = if (style == ClockModel.CLASSIC) Prefs.secA else Prefs.secD
+            val setSec = { v: Boolean -> Prefs.saveSecA(v); Prefs.saveSecD(v) }
+            Row(Modifier.fillMaxWidth().clickable { setSec(!sec) }.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(L("look.seconds"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
+                SoftSwitch(sec, { setSec(it) }, colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+            }
         }
         // Tipine göre ayarlar (29 Aralık 2026, patronun isteği): analogda kadranlar, dijitalde yazı tipi, çevirmelide kart
         // ayarları; widget galerisi ve kilit ekranındaki hava saat ekranının "Daha fazla" penceresinde

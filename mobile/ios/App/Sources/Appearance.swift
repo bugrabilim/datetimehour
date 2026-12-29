@@ -183,6 +183,8 @@ struct AppearanceView: View {
     @AppStorage(FlipLook.cardKey) private var flipCard = "theme"
     @AppStorage("clockModel") private var modelID = ClockModel.classic.rawValue
     @AppStorage("h12") private var h12 = false
+    @AppStorage("secA") private var secA = true
+    @AppStorage("secD") private var secD = true
 
     private func cardSwatch(_ id: String) -> some View {
         let color: Color = FlipLook.colors(id).bg
@@ -219,6 +221,10 @@ struct AppearanceView: View {
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
+                // Saniye aç/kapa (her üç tipte; analog ve dijital birlikte)
+                Toggle(L("look.seconds"), isOn: Binding(get: { style == .classic ? secA : secD },
+                                                        set: { secA = $0; secD = $0 }))
+                    .tint(Theme.accent)
             }
             if style == .classic {
                 Section {
