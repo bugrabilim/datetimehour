@@ -118,7 +118,9 @@ enum AllPrefs {
 
     /// Emeklilik hesabı yalnız Türkçe arayüzde (Türkiye mevzuatı, metni Türkçe)
     /// Gruplar ve Profilim kareleri yalnız girişliyken (28 Aralık 2026, patronun isteği)
-    static func memberOK(_ e: AllEntry) -> Bool { e.id != "groups" || Account.shared.signedIn }
+    static func memberOK(_ e: AllEntry) -> Bool {
+        e.id != "groups" || MainActor.assumeIsolated { Account.shared.signedIn }
+    }
     static func visible(_ e: AllEntry) -> Bool { e.feature.map(Features.isOn) ?? true }
 
     static func byID(_ id: String) -> AllEntry? { (entries + settings).first { $0.id == id } }

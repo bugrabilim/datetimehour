@@ -696,7 +696,7 @@ enum DebugScreen: String, Identifiable {
          privacy, about, list, globe, google, badges, notifications, morning, moon, look, features, qibla, mosques, night, sleep,
          wake, quran, sura, duas, zikir, track, zakat, esma, hadith, guide, leaf, method, journal, planner, breath, reldays, greet,
          qr, colors, wall, study, wakegame, language, dials, chess, metronome, talking, zodiac, timecalc, bridge, retire, exam, classroom, permissions,
-         photo, account, widgets, panchang, kaaba
+         photo, account, profile, widgets, panchang, kaaba
     var id: String { rawValue }
 
     @MainActor @ViewBuilder var view: some View {
