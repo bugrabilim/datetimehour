@@ -4431,6 +4431,7 @@
     <string name="wxc_hourly">Stündliche Vorhersage</string>
     <string name="worship_others">Weitere Bereiche zur Glaubenspraxis</string>
     <string name="notify_toggleTitle">Benachrichtigungen ein/aus</string>
+    <string name="notify_master">Alle Benachrichtigungen</string>
     <string name="notify_timing">Zeitpunkt</string>
     <string name="notify_permOff">Benachrichtigungen sind aus</string>
     <string name="notify_permAllow">Erlauben</string>

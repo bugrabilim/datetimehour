@@ -4431,6 +4431,7 @@
     <string name="wxc_hourly">Прогноз по часам</string>
     <string name="worship_others">Другие разделы ибадата</string>
     <string name="notify_toggleTitle">Включение и отключение уведомлений</string>
+    <string name="notify_master">Все уведомления</string>
     <string name="notify_timing">Время уведомления</string>
     <string name="notify_permOff">Уведомления отключены</string>
     <string name="notify_permAllow">Разрешить</string>

@@ -4431,6 +4431,7 @@
     <string name="wxc_hourly">Prévisions heure par heure</string>
     <string name="worship_others">Autres rubriques de pratique</string>
     <string name="notify_toggleTitle">Activer ou désactiver les notifications</string>
+    <string name="notify_master">Toutes les notifications</string>
     <string name="notify_timing">Moment de la notification</string>
     <string name="notify_permOff">Notifications désactivées</string>
     <string name="notify_permAllow">Autoriser</string>

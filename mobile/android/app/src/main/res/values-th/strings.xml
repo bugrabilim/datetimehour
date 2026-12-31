@@ -4431,6 +4431,7 @@
     <string name="wxc_hourly">พยากรณ์รายชั่วโมง</string>
     <string name="worship_others">หมวดอิบาดะฮ์อื่น ๆ</string>
     <string name="notify_toggleTitle">เปิดหรือปิดการแจ้งเตือน</string>
+    <string name="notify_master">การแจ้งเตือนทั้งหมด</string>
     <string name="notify_timing">เวลาแจ้งเตือน</string>
     <string name="notify_permOff">การแจ้งเตือนปิดอยู่</string>
     <string name="notify_permAllow">อนุญาต</string>

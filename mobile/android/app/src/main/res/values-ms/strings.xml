@@ -4431,6 +4431,7 @@
     <string name="wxc_hourly">Ramalan setiap jam</string>
     <string name="worship_others">Bahagian ibadah lain</string>
     <string name="notify_toggleTitle">Hidupkan atau matikan pemberitahuan</string>
+    <string name="notify_master">Semua pemberitahuan</string>
     <string name="notify_timing">Masa pemberitahuan</string>
     <string name="notify_permOff">Kebenaran pemberitahuan dimatikan</string>
     <string name="notify_permAllow">Benarkan</string>

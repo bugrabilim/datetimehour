@@ -4431,6 +4431,7 @@
     <string name="wxc_hourly">Сағаттық болжам</string>
     <string name="worship_others">Ғибадаттың басқа бөлімдері</string>
     <string name="notify_toggleTitle">Хабарламаларды қосу немесе өшіру</string>
+    <string name="notify_master">Барлық хабарландырулар</string>
     <string name="notify_timing">Хабарлама уақыты</string>
     <string name="notify_permOff">Хабарлама рұқсаты өшірулі</string>
     <string name="notify_permAllow">Рұқсат беру</string>

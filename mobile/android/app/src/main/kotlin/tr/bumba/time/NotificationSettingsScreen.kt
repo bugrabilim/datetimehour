@@ -65,6 +65,7 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
     var voice by remember { mutableStateOf<NotificationSounds.VoiceStatus?>(null) }
     // Ayarlardan dönünce izinler yeniden okunur
     var resumed by remember { mutableIntStateOf(0) }
+    var masterVer by remember { mutableIntStateOf(0) }
     LifecycleResumeEffect(Unit) {
         resumed++
         onPauseOrDispose {}
@@ -77,7 +78,7 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
     LaunchedEffect(NotifyPrefs.sound, enabled) {
         if (enabled && NotifyPrefs.sound == "voice" && voice == null) voice = runCatching { NotificationSounds.voiceStatus(context) }.getOrNull()
     }
-    fun changed() = PrayerNotifier.reschedule(context)
+    fun changed() { PrayerNotifier.reschedule(context); masterVer++ }
 
     // Ana anahtar yok (27 Aralık 2026, patronun isteği): vakitler tek tek açılır. Kapalıyken (ilk kurulumda "Hayır"
     // ya da eski sürümde kapatılmış) bir vakit açılırsa yalnız o vakit seçilir ve bildirimler açılır.
@@ -131,6 +132,24 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
                 } else openNotifySettings()
             } else context.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + context.packageName)))
         }
+        // Tek dokunuşla hepsi (31 Aralık 2026, patronun isteği): vakitler ve diğer hatırlatmalar. Açınca beş vakit ve
+        // varsayılan hatırlatmalar (Cuma, sünnet oruçlar, "Kıldınız mı?") gelir. iOS'taki NotificationSettingsView ile aynı.
+        val others = listOf(NotifyFeature.FRIDAY, NotifyFeature.QIBLA, NotifyFeature.FASTING, NotifyFeature.KAMET, NotifyFeature.PRAYED)
+        val anyOn = (enabled && NotifyPrefs.prayers.isNotEmpty()) || others.any { FeaturePrefs.isOn(it) }
+        AppCard(padding = 4) {
+            ToggleRow("bell", Theme.c.accent, L("notify.master"), "", anyOn) { on ->
+                listOf(NotifyFeature.FRIDAY, NotifyFeature.FASTING, NotifyFeature.PRAYED).forEach { FeaturePrefs.set(it, on) }
+                if (!on) {
+                    FeaturePrefs.set(NotifyFeature.QIBLA, false); FeaturePrefs.set(NotifyFeature.KAMET, false)
+                    NotifyPrefs.saveEnabled(false)
+                    changed()
+                } else {
+                    if ((NotifyPrefs.prayers - Prayer.SUNRISE).isEmpty()) NotifyPrefs.savePrayers(PrayerAlerts.DEFAULT_PRAYERS)
+                    toggle(Prayer.FAJR, true)
+                }
+                masterVer++
+            }
+        }
         PrayersCard(changed = { changed() }, toggle = ::toggle)
         if (enabled && NotifyPrefs.prayers.isNotEmpty()) {
             AppCard {
@@ -172,6 +191,7 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
         if (rState.phase == Ramadan.Phase.SOON || rState.phase == Ramadan.Phase.DURING) {
             AppCard { SahurAlarmRow { resumed++ } }
         }
+        androidx.compose.runtime.key(masterVer) {
         AppCard(padding = 4) {
             // Kilit ekranında sıradaki vakit (31 Aralık 2026, patronun isteği): varsayılan kapalı; açılınca kilit ekranındaki
             // hava kapanır, kilit ekranında aynı anda tek gösterim
@@ -193,6 +213,7 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
             if (kametOn) KametOptions(::changed)
             HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
             FeatureToggle(NotifyFeature.PRAYED, "checklist", Theme.c.gold, ::changed)
+        }
         }
     }
     }

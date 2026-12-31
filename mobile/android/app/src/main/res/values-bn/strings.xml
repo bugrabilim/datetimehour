@@ -4431,6 +4431,7 @@
     <string name="wxc_hourly">ঘণ্টাভিত্তিক পূর্বাভাস</string>
     <string name="worship_others">ইবাদতের অন্যান্য অংশ</string>
     <string name="notify_toggleTitle">নোটিফিকেশন চালু বা বন্ধ করুন</string>
+    <string name="notify_master">সব নোটিফিকেশন</string>
     <string name="notify_timing">নোটিফিকেশনের সময়</string>
     <string name="notify_permOff">নোটিফিকেশনের অনুমতি বন্ধ</string>
     <string name="notify_permAllow">অনুমতি দিন</string>

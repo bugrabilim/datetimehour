@@ -15,11 +15,11 @@ struct NotificationSettingsView: View {
     @AppStorage(AdhanVoice.key) private var adhanVoice = AdhanVoice.medina.rawValue
     @State private var denied = false
     @AppStorage(NotifyFeature.friday.key) private var friday = true
-    @AppStorage(NotifyFeature.qibla.key) private var qibla = true
-    @AppStorage(NotifyFeature.fasting.key) private var fasting = false
+    @AppStorage(NotifyFeature.qibla.key) private var qibla = false
+    @AppStorage(NotifyFeature.fasting.key) private var fasting = true
     @AppStorage(NotifyFeature.kamet.key) private var kamet = false
     @AppStorage(NotifyFeature.kametKey) private var kametMin = 10
-    @AppStorage(NotifyFeature.prayed.key) private var prayed = false
+    @AppStorage(NotifyFeature.prayed.key) private var prayed = true
     /// Kilit ekranında / Dynamic Island'da sıradaki vakit (Live Activity; 2. analiz #199 ile Vakitler'den buraya)
 
     @State private var openPrayer: Prayer?
@@ -40,6 +40,13 @@ struct NotificationSettingsView: View {
                         }
                     }
                     .listRowBackground(Theme.accent.opacity(0.15))
+                }
+                // Tek dokunuşla hepsi (31 Aralık 2026, patronun isteği): vakitler ve diğer hatırlatmalar
+                Section {
+                    Toggle(isOn: Binding(get: { anyOn }, set: { setAll($0) })) {
+                        Text(L("notify.master")).fontWeight(.semibold)
+                    }
+                    .tint(Theme.accent)
                 }
                 Section {
                     ForEach(Prayer.allCases, id: \.self) { prayer in
@@ -165,6 +172,15 @@ struct NotificationSettingsView: View {
 
     /// Ana anahtar yok: kapalıysa (kurulumda "Hayır") bütün vakitler kapalı görünür
     private var active: Bool { enabled && !NotificationPrefs.decode(prayersRaw).isEmpty }
+    private var anyOn: Bool { active || friday || qibla || fasting || kamet || prayed }
+
+    /// Hepsini kapatır; açınca beş vakit ve varsayılan hatırlatmalar (Cuma, sünnet oruçlar, "Kıldınız mı?") gelir
+    private func setAll(_ on: Bool) {
+        friday = on; fasting = on; prayed = on
+        if !on { qibla = false; kamet = false; enabled = false; return }
+        if NotificationPrefs.decode(prayersRaw).filter({ $0 != .sunrise }).isEmpty { prayersRaw = NotificationPrefs.defaultPrayers }
+        toggle(.fajr, true)
+    }
     private func isOn(_ prayer: Prayer) -> Bool { enabled && NotificationPrefs.decode(prayersRaw).contains(prayer) }
 
     /// Vakte özel ayar varsa satırın altındaki not ("15 dk önce · Özel"), yoksa nil
