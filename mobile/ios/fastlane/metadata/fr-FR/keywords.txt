@@ -1,1 +1,1 @@
-horloge,mondiale,minuteur,chronomètre,calendrier,sommeil,lune,fériés,échecs,qibla,ramadan
+horloge,mondiale,rebours,chronomètre,calendrier,sommeil,lune,fériés,échecs,qibla,ramadan

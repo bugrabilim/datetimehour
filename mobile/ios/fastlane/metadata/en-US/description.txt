@@ -2,12 +2,14 @@ Time & Date brings the clock, widgets, weather, calendar, alarms and everyday to
 
 READY FROM THE START
 • Clock, weather and calendar are ready on first launch
-• Tap Add in the tab bar to pin world clocks, sleep, greeting cards or prayer times
-• Everything else is under All, with search
+• Tap Add in the tab bar to pin prayer times or world clocks
+• Settings and search in the Profile tab
 
 CLOCK AND WIDGETS
 • 3 clock styles and 25 analog dials; full screen and a dim red night mode
 • Add the weather, date or world clocks under the clock
+• The weather on the Lock Screen and in the Dynamic Island
+• A morning and evening summary with a quote of the day
 • Widgets for clocks, world clocks, weather, countdowns and the Moon phase
 • On Apple Watch, see the time, weather, next alarm and countdowns without opening the app
 
@@ -19,16 +21,16 @@ CALENDAR AND WEATHER
 ALARM AND SLEEP
 • Alarms that ring even in silent mode, with wake-up tasks such as math, shaking, squats or reading aloud
 • Sleep plan, sleep sounds, smart alarm
+• Wake up to a song from your phone
 
 TOOLS
-• Timer and countdowns, stopwatch, interval training, chess clock
-• World clocks with a spinning globe, meeting planner
-• Seasons, Moon calendar, eclipses, the night sky, golden hour for photography
+• Countdowns, stopwatch and chess clock
+• World clocks on a spinning globe
 • Greeting cards for birthdays, the new year and more
 
 PRAYER TIMES AND WORSHIP
 • Prayer times anywhere, with 14 calculation methods (Diyanet, MWL, ISNA, Umm al-Qura and more) and Hanafi Asr
-• Notifications with an adhan sound, Ramadan timetable
+• Notifications with an adhan sound, iqamah reminder, Ramadan timetable
 • Qibla compass, nearby mosques and a live stream from the Kaaba
 • The Quran in Arabic, duas, the 99 Names of Allah, a tasbih counter, prayer and fasting tracker, zakat calculator
 
@@ -38,7 +40,7 @@ FREE ACCOUNT, IF YOU WANT ONE
 • Everything works without an account; try "Explore the demo" first
 
 PRIVACY
-No ads, no tracking. The app never uses the camera. Your location stays on your phone; only for weather and nearby mosques is an approximate location sent to the service (Apple, Open-Meteo), never who you are. Permissions are asked with a short explanation the first time you open a feature; see and turn off every one in Settings › Permissions.
+No ads, no tracking. The app never uses the camera. Your location stays on your phone; only for weather and nearby mosques is an approximate location sent to the service (Apple, Open-Meteo), never who you are. Permissions are asked with a short explanation the first time you open a feature; turn them off any time in your phone's settings.
 
 In 19 languages. For iPhone, iPad and Apple Watch.
 

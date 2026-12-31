@@ -1,1 +1,1 @@
-despertador,cronómetro,temporizador,mundial,luna,ajedrez,cuenta regresiva,oración,qibla,ramadán
+despertador,cronómetro,sueño,mundial,luna,ajedrez,cuenta regresiva,oración,qibla,ramadán

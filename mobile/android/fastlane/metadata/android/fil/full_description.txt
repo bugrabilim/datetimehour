@@ -2,33 +2,35 @@ Pinagsasama ng Oras at Petsa ang orasan, widget, panahon, kalendaryo, alarm at m
 
 Handa mula simula
 • Handa na ang orasan, panahon at kalendaryo sa unang bukas
-• I-tap ang Idagdag sa ibabang bar para i-pin ang world clock, tulog, greeting card o oras ng pagdarasal
-• Nasa Lahat ang iba pa, may paghahanap
+• I-tap ang Idagdag sa tab bar para i-pin ang oras ng pagdarasal o mga world clock
+• Settings at paghahanap sa tab na Profile
 
 Orasan at widget
 • 3 estilo ng orasan at 25 analog na dial; full screen at madilim na pulang night mode
 • Ipakita ang panahon, petsa o world clock sa ilalim ng orasan
+• Panahon sa lock screen at status bar
+• Buod sa umaga at gabi, kasama ang quote ng araw
 • Mga widget ng orasan, world clock, panahon, countdown at yugto ng Buwan
 • Sa Wear OS, oras, panahon, susunod na alarm at countdown sa mga tile at complication
 
 Kalendaryo at panahon
 • Mga pista opisyal ng 32 bansa, katabi ng mga kalendaryo sa iyong phone
 • Kung gusto mo, 22 pang kalendaryo: Tsino, Kristiyano, Hudyo, Hindu at iba pa
-• Oras-oras at 14-araw na forecast, kalidad ng hangin at screen na nagbabago ayon sa panahon
+• Oras-oras at 10-araw na forecast, kalidad ng hangin at screen na nagbabago ayon sa panahon
 
 Alarm at tulog
 • Alarm na tumutunog kahit naka-silent, may gawain para patayin: math, pag-alog, squat o pagbasa nang malakas
 • Plano sa pagtulog, tunog pampatulog, smart alarm
+• Gumising sa isang kanta mula sa phone mo
 
 Mga tool
-• Timer at countdown, stopwatch, interval training, chess clock
-• World clock na may umiikot na globo, meeting planner
-• Mga panahon ng taon, kalendaryo ng Buwan, eklipse, kalangitan sa gabi, golden hour para sa litrato
+• Mga countdown, stopwatch at chess clock
+• Mga world clock sa umiikot na globo
 • Mga greeting card para sa kaarawan, Bagong Taon at iba pa
 
 Oras ng pagdarasal
 • Oras ng pagdarasal kahit saan, may 14 na paraan ng pagkalkula at Hanafi Asr
-• Notification na may adhan, iskedyul ng Ramadan
+• Mga abiso na may adhan, paalala sa iqamah, iskedyul ng Ramadan
 • Qibla compass, kalapit na moske at live mula sa Kaaba
 • Ang Quran sa Arabic, mga dua, 99 na Pangalan ng Allah, tasbih counter, talaan ng pagdarasal at pag-aayuno, zakat calculator
 
@@ -38,7 +40,7 @@ Account, kung gusto mo
 • Gumagana ang lahat kahit walang account; subukan muna ang "Tingnan ang demo"
 
 Privacy
-Walang ad, walang tracking. Hindi kailanman ginagamit ng app ang camera. Nananatili sa phone ang lokasyon mo; para lang sa panahon at kalapit na moske ipinapadala ang tinatayang lokasyon sa serbisyo (Open-Meteo, OpenStreetMap), hindi kung sino ka. Hinihingi ang mga pahintulot na may maikling paliwanag sa unang bukas ng feature; tingnan at i-off lahat sa Settings › Mga pahintulot.
+Walang ad, walang tracking. Hindi kailanman ginagamit ng app ang camera. Nananatili sa phone ang lokasyon mo; para lang sa panahon at kalapit na moske ipinapadala ang tinatayang lokasyon sa serbisyo (Open-Meteo, OpenStreetMap), hindi kung sino ka. Hinihingi ang mga pahintulot na may maikling paliwanag sa unang pagbukas ng isang feature; i-off ang mga ito anumang oras sa settings ng phone mo.
 
 Sa 19 na wika. Para sa mga Android phone at tablet, Wear OS at Android TV.
 

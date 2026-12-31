@@ -2,12 +2,14 @@ Saat Tarix saatı, təqvimi, havanı, zəngli saatı və gündəlik alətləri b
 
 Əvvəldən hazır
 • Saat, hava və təqvim ilk açılışda hazırdır
-• Aşağı paneldəki Əlavə et düyməsi ilə namaz vaxtlarını, dünya saatlarını, yuxunu və ya təbrik kartlarını bir toxunuşla əlavə edin
-• Qalan hər şey Hamısı bölməsində, axtarışla
+• Alt çubuqdakı Əlavə et düyməsi ilə namaz vaxtlarını və ya dünya saatlarını əlavə edin
+• Ayarlar və axtarış Profil bölməsində
 
 Saat və vidjetlər
 • 3 saat növü və 25 analoq siferblat; tam ekran və zəif qırmızı gecə rejimi
 • Saatın altında növbəti namazı, havanı, tarixi və ya dünya saatlarını göstərin
+• Kilid ekranında və status zolağında hava
+• Səhər və axşam xülasəsi, günün sözü
 • Saat, dünya saatları, hava, geri sayım və Ay fazası vidjetləri
 • Wear OS-da kafel və komplikasiyalarda vaxt, hava, növbəti namaz, zəngli saat və geri sayım
 
@@ -15,22 +17,22 @@ Təqvim və hava
 • 32 ölkənin rəsmi bayramları, telefonunuzdakı təqvimlərlə yanaşı
 • Hicri təqvim
 • İstəsəniz daha 22 təqvim: Çin, İran (Novruz), hindu və digərləri
-• Saatlıq və 14 günlük proqnoz, havanın keyfiyyəti, havaya görə dəyişən ekran
+• Saatlıq və 10 günlük proqnoz, havanın keyfiyyəti, havaya görə dəyişən ekran
 
 Namaz vaxtları və ibadət
 • Hər yerdə namaz vaxtları, Diyanət daxil 14 hesablama üsulu və Hənəfi əsri
-• Azanlı bildirişlər, vaxtında zəngli saat, Ramazan təqvimi
+• Azanlı vaxt bildirişi, iqamə xatırlatması, Ramazan imsakiyyəsi
 • Qiblə kompası, yaxınlıqdakı məscidlər və Kəbədən canlı yayım
 • Ərəbcə Quran, dualar, Əsmaül-Hüsna, zikr sayğacı, namaz və oruc qeydi, zəkat hesablaması
 
 Zəngli saat və yuxu
 • Səssiz rejimdə də çalan zəngli saat, söndürmə tapşırıqları ilə: riyaziyyat, silkələmə, oturub-durma və ya ucadan oxuma
 • Yuxu planı, yuxu səsləri, ağıllı zəngli saat
+• Telefonunuzdakı bir mahnı ilə oyanın
 
 Alətlər
-• Taymer və geri sayım, saniyəölçən, interval məşqi, şahmat saatı
-• Fırlanan qlobusla dünya saatları, görüş planlayıcısı
-• Fəsillər, Ay təqvimi, tutulmalar, gecə səması, foto üçün qızıl saat
+• Geri sayım, saniyəölçən və şahmat saatı
+• Fırlanan dünyada dünya saatları
 • Cümə, Ramazan, bayram və ad günü üçün təbrik kartları
 
 İstəsəniz hesab
@@ -39,7 +41,7 @@ Alətlər
 • Hesabsız da hər şey işləyir; əvvəlcə "Demoya bax"
 
 Məxfilik
-Reklam və izləmə yoxdur. Tətbiq kameradan heç vaxt istifadə etmir. Məkanınız telefonda qalır; yalnız hava və yaxınlıqdakı məscidlər üçün təxmini məkan aidiyyəti xidmətə (Open-Meteo, OpenStreetMap) gedir, kim olduğunuz yox. İcazələr funksiyanı ilk dəfə açanda qısa izahla istənilir; hamısını Parametrlər › İcazələr bölməsində görüb söndürə bilərsiniz.
+Reklam və izləmə yoxdur. Tətbiq kameradan heç vaxt istifadə etmir. Məkanınız telefonda qalır; yalnız hava və yaxınlıqdakı məscidlər üçün təxmini məkan aidiyyəti xidmətə (Open-Meteo, OpenStreetMap) gedir, kim olduğunuz yox. İcazələr hər funksiyanı ilk dəfə açanda qısa izahla istənir; istədiyiniz vaxt telefonun ayarlarından söndürürsünüz.
 
 19 dildə. Android telefon və planşetləri, Wear OS və Android TV üçün.
 

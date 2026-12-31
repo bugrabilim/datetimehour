@@ -2,12 +2,14 @@ Hora y Fecha reúne reloj, widgets, el clima, calendario, alarmas y herramientas
 
 LISTA DESDE EL PRINCIPIO
 • Reloj, clima y calendario están listos al abrirla por primera vez
-• Toca Añadir en la barra inferior para fijar relojes mundiales, sueño, tarjetas de felicitación u horarios de oración
-• Todo lo demás está en Todo, con búsqueda
+• Toque Añadir en la barra para fijar los horarios de oración o relojes mundiales
+• Ajustes y búsqueda en la pestaña Perfil
 
 RELOJ Y WIDGETS
 • 3 estilos de reloj y 25 esferas analógicas; pantalla completa y modo noche rojo tenue
 • Muestra el clima, la fecha o relojes mundiales bajo el reloj
+• El tiempo en la pantalla de bloqueo y en la Dynamic Island
+• Resumen de mañana y de noche con la frase del día
 • Widgets de reloj, relojes mundiales, clima, cuentas regresivas y fase lunar
 • En el Apple Watch, la hora, el clima, la próxima alarma y las cuentas regresivas sin abrir la app
 
@@ -19,16 +21,16 @@ CALENDARIO Y TIEMPO
 ALARMA Y SUEÑO
 • Alarmas que suenan incluso en silencio, con tareas para apagarlas: cálculo, agitar, sentadillas o leer en voz alta
 • Plan de sueño, sonidos para dormir, alarma inteligente
+• Despiértese con una canción de su teléfono
 
 HERRAMIENTAS
-• Temporizador y cuentas regresivas, cronómetro, entrenamiento por intervalos, reloj de ajedrez
-• Relojes mundiales con globo giratorio, planificador de reuniones
-• Estaciones, calendario lunar, eclipses, cielo nocturno, hora dorada para fotografía
+• Cuentas atrás, cronómetro y reloj de ajedrez
+• Relojes mundiales en un globo que gira
 • Tarjetas de felicitación para cumpleaños, Año Nuevo y más
 
 HORARIOS DE ORACIÓN
 • Horarios de oración en cualquier lugar, con 14 métodos de cálculo y el Asr hanafí
-• Avisos con el adhan, calendario de Ramadán
+• Avisos con el adhan, recordatorio de iqama, calendario de Ramadán
 • Brújula de la qibla, mezquitas cercanas y directo desde la Kaaba
 • El Corán en árabe, súplicas, los 99 nombres de Alá, contador de tasbih, registro de oración y ayuno, calculadora de zakat
 
@@ -38,7 +40,7 @@ CUENTA GRATUITA, SI LA QUIERES
 • Todo funciona sin cuenta; prueba primero «Ver la demo»
 
 PRIVACIDAD
-Sin anuncios ni rastreo. La app nunca usa la cámara. Tu ubicación se queda en el teléfono; solo para el clima y las mezquitas cercanas se envía una ubicación aproximada al servicio (Apple, Open-Meteo), nunca quién eres. Los permisos se piden con una breve explicación la primera vez que abres una función; míralos y desactívalos en Ajustes › Permisos.
+Sin anuncios ni rastreo. La app nunca usa la cámara. Tu ubicación se queda en el teléfono; solo para el clima y las mezquitas cercanas se envía una ubicación aproximada al servicio (Apple, Open-Meteo), nunca quién eres. Los permisos se piden con una breve explicación la primera vez que abre una función; puede desactivarlos cuando quiera en los ajustes de su teléfono.
 
 En 19 idiomas. Para iPhone, iPad y Apple Watch.
 

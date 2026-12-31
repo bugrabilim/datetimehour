@@ -1,12 +1,12 @@
 What's new in 1.1
-• New tab bar: clock, weather and calendar are ready; tap Add to pin world clocks, sleep, greeting cards or prayer times, and find everything under All
+• New tab bar: clock, weather and calendar are ready; tap Add to pin prayer times or world clocks; settings and your profile in the Profile tab
 • A short intro; permissions are asked with an explanation the first time you open a feature
-• Settings › Permissions: see what each permission is for and turn it off with one tap
+• A morning and evening summary with a quote of the day; the weather on the Lock Screen and in the Dynamic Island
 • Apple Watch complications for the time, weather, alarms and countdowns
 • 22 more calendars and public holidays for 32 countries
 • 25 analog dials, night mode and a screen that changes with the weather
 • Sleep plan, smart alarm and wake-up tasks
-• Chess clock, golden hour and more tools
+• Chess clock, countdowns and an alarm with a song from your phone
 • Qibla compass, nearby mosques, the Quran, duas, the 99 Names, tasbih counter, prayer and fasting tracker
 • Ramadan: iftar and suhoor countdown, suhoor alarm, fasting and tarawih marks, a khatm plan, the last ten nights and a full timetable; adjust any prayer time by minutes
 • Optional free account: shared groups and sync across devices

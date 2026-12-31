@@ -2,12 +2,14 @@ Jam & Tanggal mengumpulkan jam, kalender, cuaca, alarm, dan alat sehari-hari dal
 
 SIAP DARI AWAL, ANDA YANG MENAMBAH
 • Jam, cuaca, dan kalender sudah siap saat pertama dibuka
-• Dengan tombol Tambah di bilah bawah, tambahkan jadwal sholat, jam dunia, tidur, atau kartu ucapan sekali sentuh
-• Semua yang lain ada di Semua, dengan pencarian
+• Ketuk Tambah di bilah tab untuk menyematkan jadwal sholat atau jam dunia
+• Pengaturan dan pencarian di tab Profil
 
 JAM DAN WIDGET
 • 3 model jam dan 25 muka analog; layar penuh dan mode malam merah redup
 • Tambahkan sholat berikutnya, cuaca, tanggal, atau jam dunia di bawah jam
+• Cuaca di layar kunci dan Dynamic Island
+• Ringkasan pagi dan sore dengan kutipan hari ini
 • Widget jam, jam dunia, cuaca, hitung mundur, dan fase Bulan
 • Di Apple Watch: jam, cuaca, sholat berikutnya, alarm, dan hitung mundur tanpa membuka aplikasi
 
@@ -19,18 +21,18 @@ KALENDER DAN CUACA
 
 JADWAL SHOLAT DAN IBADAH
 • Jadwal sholat di mana saja dengan metode Kemenag dan 13 metode lain, termasuk Asar Hanafi
-• Notifikasi dengan suara azan, alarm saat waktu sholat, imsakiyah Ramadan
+• Notifikasi dengan azan, pengingat iqamah, jadwal imsakiyah Ramadan
 • Kompas kiblat, masjid terdekat, Rashdul Qiblat, dan siaran langsung dari Ka'bah
 • Al-Qur'an, doa, Asmaul Husna, tasbih, pencatat sholat dan puasa, kalkulator zakat
 
 ALARM DAN TIDUR
 • Alarm yang tetap berbunyi dalam mode senyap, dengan tugas mematikan seperti hitungan, guncangan, jongkok, atau membaca keras
 • Rencana tidur, suara tidur, alarm pintar
+• Bangun dengan lagu dari ponsel Anda
 
 ALAT
-• Timer dan hitung mundur, stopwatch, latihan interval, jam catur
-• Jam dunia dengan bola dunia berputar, perencana rapat
-• Musim, kalender Bulan, gerhana, langit malam, golden hour untuk fotografi
+• Hitung mundur, stopwatch, dan jam catur
+• Jam dunia di bola dunia yang berputar
 • Kartu ucapan untuk Jumat, Ramadan, Lebaran, ulang tahun, dan tahun baru
 
 AKUN GRATIS, JIKA ANDA MAU
@@ -39,7 +41,7 @@ AKUN GRATIS, JIKA ANDA MAU
 • Semuanya berfungsi tanpa akun; coba "Jelajahi demo" dulu
 
 PRIVASI
-Tanpa iklan, tanpa pelacakan. Aplikasi tidak memakai kamera. Lokasi Anda tetap di ponsel; hanya untuk cuaca dan masjid terdekat lokasi perkiraan dikirim ke layanan terkait (Apple, Open-Meteo), tanpa identitas Anda. Izin diminta dengan penjelasan singkat saat fitur pertama kali dibuka; lihat dan matikan semuanya di Pengaturan › Izin.
+Tanpa iklan, tanpa pelacakan. Aplikasi tidak memakai kamera. Lokasi Anda tetap di ponsel; hanya untuk cuaca dan masjid terdekat lokasi perkiraan dikirim ke layanan terkait (Apple, Open-Meteo), tanpa identitas Anda. Izin diminta dengan penjelasan singkat saat fitur pertama kali dibuka; matikan kapan saja di pengaturan ponsel Anda.
 
 Dalam 19 bahasa. Untuk iPhone, iPad, dan Apple Watch.
 

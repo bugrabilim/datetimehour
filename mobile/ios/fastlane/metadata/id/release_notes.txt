@@ -1,7 +1,7 @@
 Yang baru di 1.1
-• Bilah bawah baru: jam, cuaca, dan kalender siap; tambahkan jadwal sholat, jam dunia, tidur, atau kartu ucapan dengan tombol Tambah, semuanya ada di Semua
+• Bilah tab baru: jam, cuaca, dan kalender siap; ketuk Tambah untuk menyematkan jadwal sholat atau jam dunia; pengaturan dan profil Anda di tab Profil
 • Pengenalan singkat; izin diminta dengan penjelasan saat fitur pertama kali dibuka
-• Pengaturan › Izin: untuk apa setiap izin, matikan sekali sentuh
+• Ringkasan pagi dan sore dengan kutipan hari ini; cuaca di layar kunci dan Dynamic Island
 • Metode Kemenag, kalender Hijriah Kemenag, Rashdul Qiblat, dan libur resmi Indonesia
 • Ramadan: hitung mundur buka puasa dan sahur, alarm sahur, tanda puasa dan tarawih, rencana khatam, sepuluh malam terakhir, dan imsakiyah enam waktu; sesuaikan waktu sholat per menit
 • Kompas kiblat, masjid terdekat, siaran langsung dari Ka'bah, Al-Qur'an, doa, Asmaul Husna, tasbih, pencatat sholat dan puasa
@@ -9,6 +9,6 @@ Yang baru di 1.1
 • 22 kalender tambahan dan libur resmi 32 negara
 • 25 muka analog, mode malam, dan layar yang berubah mengikuti cuaca
 • Rencana tidur, alarm pintar, dan tugas mematikan alarm
-• Jam catur, golden hour, dan alat lainnya
+• Jam catur, hitung mundur, dan alarm dengan lagu dari ponsel Anda
 • Akun gratis opsional: lingkaran zikir dan khatam, grup bersama
 • Dukungan iPad dan 19 bahasa

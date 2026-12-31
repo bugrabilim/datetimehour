@@ -1,1 +1,1 @@
-timer,stoppuhr,schlaf,mondphase,feiertage,countdown,schachuhr,nachttischuhr,gebetszeiten,namaz,qibla
+stoppuhr,schlaf,mondphase,feiertage,countdown,schachuhr,nachttischuhr,gebetszeiten,namaz,qibla

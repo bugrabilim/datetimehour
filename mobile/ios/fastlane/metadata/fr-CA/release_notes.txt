@@ -1,12 +1,12 @@
 Nouveautés de la 1.1
-• Nouvelle barre du bas : horloge, météo et calendrier sont prêts ; touchez Ajouter pour épingler horloges du monde, sommeil, cartes de vœux ou heures de prière, et retrouvez tout dans Tout
+• Nouvelle barre d'onglets : horloge, météo et calendrier prêts ; touchez Ajouter pour épingler les heures de prière ou des horloges mondiales ; réglages et profil dans l'onglet Profil
 • Courte introduction ; les autorisations sont demandées avec une explication à la première ouverture d'une fonction
-• Réglages › Autorisations : à quoi sert chaque autorisation, désactivation d'un toucher
+• Un résumé du matin et du soir avec la citation du jour ; la météo sur l'écran verrouillé et dans la Dynamic Island
 • Complications Apple Watch pour l'heure, la météo, les réveils et les comptes à rebours
 • 22 calendriers de plus et les jours fériés de 32 pays
 • 25 cadrans analogiques, mode nuit et écran qui change avec la météo
 • Plan de sommeil, réveil intelligent et tâches pour arrêter le réveil
-• Pendule d'échecs, heure dorée et d'autres outils
+• Pendule d'échecs, comptes à rebours et une alarme avec une chanson de votre téléphone
 • Boussole de la qibla, mosquées proches, le Coran, invocations, les 99 noms, compteur de tasbih, suivi de la prière et du jeûne
 • Ramadan : compte à rebours de l'iftar et du suhour, alarme du suhour, cases jeûne et tarawih, plan de lecture du Coran, les dix dernières nuits et horaire complet ; ajustez chaque heure de prière à la minute
 • Compte gratuit facultatif : groupes partagés et synchronisation entre appareils

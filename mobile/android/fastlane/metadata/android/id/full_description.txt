@@ -2,12 +2,14 @@ Jam & Tanggal mengumpulkan jam, kalender, cuaca, alarm, dan alat sehari-hari dal
 
 Siap dari awal, Anda yang menambah
 • Jam, cuaca, dan kalender sudah siap saat pertama dibuka
-• Dengan tombol Tambah di bilah bawah, tambahkan jadwal sholat, jam dunia, tidur, atau kartu ucapan sekali sentuh
-• Semua yang lain ada di Semua, dengan pencarian
+• Ketuk Tambah di bilah tab untuk menyematkan jadwal sholat atau jam dunia
+• Pengaturan dan pencarian di tab Profil
 
 Jam dan widget
 • 3 model jam dan 25 muka analog; layar penuh dan mode malam merah redup
 • Tambahkan sholat berikutnya, cuaca, tanggal, atau jam dunia di bawah jam
+• Cuaca di layar kunci dan bilah status
+• Ringkasan pagi dan sore dengan kutipan hari ini
 • Widget jam, jam dunia, cuaca, hitung mundur, dan fase Bulan
 • Di Wear OS: jam, cuaca, sholat berikutnya, alarm, dan hitung mundur lewat tile dan komplikasi
 
@@ -15,22 +17,22 @@ Kalender dan cuaca
 • Libur nasional dan cuti bersama Indonesia, serta libur resmi 32 negara, berdampingan dengan kalender di ponsel Anda
 • Kalender Hijriah versi Kemenag
 • Jika mau, 22 kalender lagi: Tionghoa, Jawa, Hindu, Buddha, dan lainnya
-• Prakiraan per jam dan 14 hari, kualitas udara, layar yang berubah mengikuti cuaca
+• Prakiraan per jam dan 10 hari, kualitas udara, layar yang berubah mengikuti cuaca
 
 Jadwal sholat dan ibadah
 • Jadwal sholat di mana saja dengan metode Kemenag dan 13 metode lain, termasuk Asar Hanafi
-• Notifikasi dengan suara azan, alarm saat waktu sholat, imsakiyah Ramadan
+• Notifikasi dengan azan, pengingat iqamah, jadwal imsakiyah Ramadan
 • Kompas kiblat, masjid terdekat, Rashdul Qiblat, dan siaran langsung dari Ka'bah
 • Al-Qur'an, doa, Asmaul Husna, tasbih, pencatat sholat dan puasa, kalkulator zakat
 
 Alarm dan tidur
 • Alarm yang tetap berbunyi dalam mode senyap, dengan tugas mematikan seperti hitungan, guncangan, jongkok, atau membaca keras
 • Rencana tidur, suara tidur, alarm pintar
+• Bangun dengan lagu dari ponsel Anda
 
 Alat
-• Timer dan hitung mundur, stopwatch, latihan interval, jam catur
-• Jam dunia dengan bola dunia berputar, perencana rapat
-• Musim, kalender Bulan, gerhana, langit malam, golden hour untuk fotografi
+• Hitung mundur, stopwatch, dan jam catur
+• Jam dunia di bola dunia yang berputar
 • Kartu ucapan untuk Jumat, Ramadan, Lebaran, dan ulang tahun
 
 Akun, jika Anda mau
@@ -39,7 +41,7 @@ Akun, jika Anda mau
 • Semuanya berfungsi tanpa akun; coba "Jelajahi demo" dulu
 
 Privasi
-Tanpa iklan, tanpa pelacakan. Aplikasi tidak memakai kamera. Lokasi Anda tetap di ponsel; hanya untuk cuaca dan masjid terdekat lokasi perkiraan dikirim ke layanan terkait (Open-Meteo, OpenStreetMap), tanpa identitas Anda. Izin diminta dengan penjelasan singkat saat fitur pertama kali dibuka; lihat dan matikan semuanya di Pengaturan › Izin.
+Tanpa iklan, tanpa pelacakan. Aplikasi tidak memakai kamera. Lokasi Anda tetap di ponsel; hanya untuk cuaca dan masjid terdekat lokasi perkiraan dikirim ke layanan terkait (Open-Meteo, OpenStreetMap), tanpa identitas Anda. Izin diminta dengan penjelasan singkat saat fitur pertama kali dibuka; matikan kapan saja di pengaturan ponsel Anda.
 
 Dalam 19 bahasa. Untuk ponsel dan tablet Android, Wear OS, dan Android TV.
 

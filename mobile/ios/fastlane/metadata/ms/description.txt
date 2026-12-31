@@ -2,12 +2,14 @@ Masa & Tarikh menghimpunkan jam, kalendar, cuaca, penggera dan alat harian dalam
 
 SEDIA DARI AWAL, ANDA YANG MENAMBAH
 • Jam, cuaca dan kalendar sedia sebaik dibuka kali pertama
-• Dengan butang Tambah di bar bawah, tambah waktu solat, jam dunia, tidur atau kad ucapan dengan satu sentuhan
-• Selebihnya di Semua, dengan carian
+• Ketik Tambah pada bar tab untuk menyemat waktu solat atau jam dunia
+• Tetapan dan carian dalam tab Profil
 
 JAM DAN WIDGET
 • 3 gaya jam dan 25 dail analog; skrin penuh dan mod malam merah malap
 • Tambah solat seterusnya, cuaca, tarikh atau jam dunia di bawah jam
+• Cuaca pada skrin kunci dan Dynamic Island
+• Ringkasan pagi dan petang dengan kata-kata hari ini
 • Widget jam, jam dunia, cuaca, kira detik dan fasa Bulan
 • Di Apple Watch: masa, cuaca, solat seterusnya, penggera dan kira detik tanpa membuka aplikasi
 
@@ -19,18 +21,18 @@ KALENDAR DAN CUACA
 
 WAKTU SOLAT DAN IBADAH
 • Waktu solat di mana-mana dengan kaedah Malaysia/Singapura dan 13 kaedah lain, termasuk Asar Hanafi
-• Pemberitahuan dengan suara azan, penggera pada waktu solat, jadual imsakiah Ramadan
+• Pemberitahuan dengan azan, peringatan iqamah, jadual imsakiah Ramadan
 • Kompas kiblat, masjid berdekatan dan siaran langsung dari Kaabah
 • Al-Quran, doa, Asmaul Husna, tasbih, penjejak solat dan puasa, kalkulator zakat
 
 PENGGERA DAN TIDUR
 • Penggera yang berbunyi walaupun dalam mod senyap, dengan tugas untuk mematikannya seperti matematik, goncang, cangkung atau membaca kuat
 • Pelan tidur, bunyi tidur, penggera pintar
+• Bangun dengan lagu daripada telefon anda
 
 ALAT
-• Pemasa dan kira detik, jam randik, latihan selang, jam catur
-• Jam dunia dengan glob berputar, perancang mesyuarat
-• Musim, kalendar Bulan, gerhana, langit malam, golden hour untuk fotografi
+• Kiraan detik, jam randik dan jam catur
+• Jam dunia pada glob yang berputar
 • Kad ucapan untuk Jumaat, Ramadan, Hari Raya, hari jadi dan tahun baharu
 
 AKAUN PERCUMA, JIKA ANDA MAHU
@@ -39,7 +41,7 @@ AKAUN PERCUMA, JIKA ANDA MAHU
 • Semuanya berfungsi tanpa akaun; cuba demo dahulu
 
 PRIVASI
-Tiada iklan, tiada penjejakan. Aplikasi tidak menggunakan kamera. Lokasi anda kekal dalam telefon; hanya untuk cuaca dan masjid berdekatan lokasi anggaran dihantar kepada perkhidmatan berkaitan (Apple, Open-Meteo), tanpa identiti anda. Kebenaran diminta dengan penerangan ringkas apabila ciri dibuka kali pertama; lihat dan matikan semuanya dalam Tetapan › Kebenaran.
+Tiada iklan, tiada penjejakan. Aplikasi tidak menggunakan kamera. Lokasi anda kekal dalam telefon; hanya untuk cuaca dan masjid berdekatan lokasi anggaran dihantar kepada perkhidmatan berkaitan (Apple, Open-Meteo), tanpa identiti anda. Kebenaran diminta dengan penerangan ringkas apabila ciri dibuka kali pertama; matikan bila-bila masa dalam tetapan telefon anda.
 
 Dalam 19 bahasa. Untuk iPhone, iPad dan Apple Watch.
 

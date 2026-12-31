@@ -2,18 +2,20 @@ Saat Tarih; saat, takvim, hava durumu, alarm ve günlük araçları tek, sade bi
 
 Namaz vakitleri ve ibadet
 • 81 il ve 973 ilçe; Diyanet yöntemi ve 13 hesap yöntemi daha, Hanefî ikindi
-• Ezanlı vakit bildirimi, vakitte alarm, Ramazan imsakiyesi
+• Ezanlı vakit bildirimi, kamet hatırlatması, Ramazan imsakiyesi
 • Kıble pusulası ve yakındaki camiler, Kâbe'den canlı yayın
 • Kur'an-ı Kerim (Arapça), dualar, Esmaü'l-Hüsna, zikirmatik, namaz ve oruç takibi, zekât hesabı
 
 Hazır gelir, siz eklersiniz
 • Saat, hava ve takvim ilk açılışta hazır
-• Alt çubuktaki Ekle düğmesiyle vakitleri, dünya saatlerini, uykuyu ya da tebrik kartlarını bir dokunuşla ekleyin
-• Her şey Tümü'nde, aramayla
+• Alt çubuktaki Ekle düğmesiyle vakitleri ya da dünya saatlerini ekleyin
+• Ayarlar ve arama Profil sekmesinde
 
-Saat ve wıdget'lar
+Saat ve widget'lar
 • 3 saat tipi ve 25 analog kadran; tam ekran ve kısık kırmızı gece modu
 • Saatin altına sıradaki vakit, hava, tarih ya da dünya saatlerini ekleyin
+• Kilit ekranında ve durum çubuğunda hava durumu
+• Sabah ve akşam özeti, günün sözü
 • Saat, dünya saatleri, hava, geri sayım ve Ay evresi widget'ları
 • Wear OS'ta kutucuk ve komplikasyonlarla saat, hava, sıradaki vakit, alarm ve geri sayım
 
@@ -21,16 +23,16 @@ Takvim ve hava
 • Resmî tatiller, arifeler, dini ve özel günler; telefonunuzdaki takvimlerle bir arada
 • Hicri takvim ve 32 ülkenin resmî tatilleri
 • İsterseniz 22 takvim daha: Çin, Yahudi, Hindu, Fars ve diğerleri
-• Saatlik ve 14 günlük tahmin, hava kalitesi, havaya göre canlanan ekran
+• Saatlik ve 10 günlük tahmin, hava kalitesi, havaya göre canlanan ekran
 
 Alarm ve uyku
 • Telefon sessizdeyken de çalan alarm; matematik, sallama, çömelme, sesli okuma gibi kapatma görevleri
 • Uyku planı, uyku sesleri, akıllı alarm
+• Telefonunuzdaki bir şarkıyla uyanın
 
 Araçlar
-• Zamanlayıcı ve geri sayım, kronometre, aralık antrenmanı, satranç saati
-• Dönen dünyayla dünya saatleri, toplantı planlayıcı
-• Mevsimler, Ay takvimi, tutulmalar, gece gökyüzü, fotoğraf için altın saat
+• Geri sayım, kronometre ve satranç saati
+• Dönen dünyayla dünya saatleri
 • Doğum günü, yılbaşı, Cuma, Ramazan, bayram ve kandiller için tebrik kartları
 
 İsterseniz üyelik
@@ -39,7 +41,7 @@ Araçlar
 • Üye olmadan da her şey çalışır; "Demoyu gez" ile önce bakabilirsiniz
 
 Gizlilik
-Reklam ve takip yok. Uygulama kamerayı kullanmaz. Konumunuz telefonda kalır; yalnız hava durumu ve yakındaki camiler için yaklaşık konum ilgili servise (Open-Meteo, OpenStreetMap) gider, kim olduğunuz gitmez. İzinler, o özelliği ilk açtığınızda kısa bir açıklamayla istenir; hepsini Ayarlar › İzinler'den görür, kapatırsınız.
+Reklam ve takip yok. Uygulama kamerayı kullanmaz. Konumunuz telefonda kalır; yalnız hava durumu ve yakındaki camiler için yaklaşık konum ilgili servise (Open-Meteo, OpenStreetMap) gider, kim olduğunuz gitmez. İzinler, o özelliği ilk açtığınızda kısa bir açıklamayla istenir; istediğiniz zaman telefonunuzun ayarlarından kapatırsınız.
 
 19 dilde. Android telefon ve tabletler, Wear OS ve Android TV için.
 

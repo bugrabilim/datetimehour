@@ -2,33 +2,35 @@ Uhr & Datum vereint Uhr, Widgets, Wetter, Kalender, Wecker und Alltagswerkzeuge 
 
 Sofort startklar
 • Uhr, Wetter und Kalender sind beim ersten Start bereit
-• Mit Hinzufügen in der Leiste unten heften Sie Weltuhren, Schlaf, Grußkarten oder Gebetszeiten an
-• Alles andere finden Sie unter Alle, mit Suche
+• Mit „Hinzufügen“ in der Tab-Leiste Gebetszeiten oder Weltuhren anheften
+• Einstellungen und Suche im Tab „Profil“
 
 Uhr und Widgets
 • 3 Uhrenstile und 25 analoge Zifferblätter; Vollbild und gedimmter roter Nachtmodus
 • Wetter, Datum oder Weltuhren unter der Uhr einblenden
+• Das Wetter auf dem Sperrbildschirm und in der Statusleiste
+• Morgen- und Abendübersicht mit dem Zitat des Tages
 • Widgets für Uhren, Weltuhren, Wetter, Countdowns und die Mondphase
 • Auf Wear OS Uhrzeit, Wetter, nächster Wecker und Countdowns in Kacheln und Komplikationen
 
 Kalender und Wetter
 • Feiertage für 32 Länder, darunter Deutschland, Österreich und die Schweiz, neben den Kalendern auf Ihrem Telefon
 • Auf Wunsch 22 weitere Kalender: chinesisch, jüdisch, hinduistisch, persisch, christlich und mehr
-• Stündliche und 14-Tage-Vorhersage, Luftqualität und ein Bildschirm, der sich mit dem Wetter ändert
+• Stündliche und 10-Tage-Vorhersage, Luftqualität und ein Bildschirm, der sich mit dem Wetter ändert
 
 Wecker und Schlaf
 • Wecker, die auch im Lautlos-Modus klingeln, mit Weckaufgaben wie Rechnen, Schütteln, Kniebeugen oder Vorlesen
 • Schlafplan, Schlafklänge, intelligenter Wecker
+• Mit einem Lied von Ihrem Telefon aufwachen
 
 Werkzeuge
-• Timer und Countdowns, Stoppuhr, Intervalltraining, Schachuhr
-• Weltuhren mit drehendem Globus, Meeting-Planer
-• Jahreszeiten, Mondkalender, Finsternisse, Nachthimmel, goldene Stunde für Fotos
+• Countdowns, Stoppuhr und Schachuhr
+• Weltuhren auf einem drehenden Globus
 • Grußkarten zum Geburtstag, zu Neujahr und mehr
 
 Gebetszeiten
 • Gebetszeiten überall, mit 14 Berechnungsmethoden und hanafitischem Asr
-• Benachrichtigungen mit Adhan, Ramadan-Kalender
+• Benachrichtigungen mit Adhan, Iqama-Erinnerung, Ramadan-Kalender
 • Qibla-Kompass, Moscheen in der Nähe und Live-Übertragung von der Kaaba
 • Der Koran auf Arabisch, Bittgebete, die 99 Namen Allahs, Tasbih-Zähler, Gebets- und Fastenprotokoll, Zakat-Rechner
 
@@ -38,7 +40,7 @@ Konto, wenn Sie möchten
 • Alles funktioniert ohne Konto; schauen Sie sich zuerst die Demo an
 
 Datenschutz
-Keine Werbung, kein Tracking. Die App nutzt nie die Kamera. Ihr Standort bleibt auf dem Telefon; nur für Wetter und Moscheen in der Nähe geht ein ungefährer Standort an den Dienst (Open-Meteo, OpenStreetMap), nie, wer Sie sind. Berechtigungen werden mit einer kurzen Erklärung erfragt, wenn Sie eine Funktion zum ersten Mal öffnen; Sie sehen und widerrufen alle unter Einstellungen › Berechtigungen.
+Keine Werbung, kein Tracking. Die App nutzt nie die Kamera. Ihr Standort bleibt auf dem Telefon; nur für Wetter und Moscheen in der Nähe geht ein ungefährer Standort an den Dienst (Open-Meteo, OpenStreetMap), nie, wer Sie sind. Berechtigungen werden mit einer kurzen Erklärung erfragt, wenn Sie eine Funktion zum ersten Mal öffnen; Sie können sie jederzeit in den Einstellungen Ihres Telefons widerrufen.
 
 In 19 Sprachen. Für Android-Smartphones und -Tablets, Wear OS und Android TV.
 

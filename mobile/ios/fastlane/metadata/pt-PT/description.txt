@@ -2,12 +2,14 @@ Hora e Data reúne relógio, widgets, tempo, calendário, alarmes e ferramentas 
 
 PRONTO DESDE O INÍCIO
 • Relógio, tempo e calendário prontos na primeira abertura
-• Toque em Adicionar na barra inferior para fixar relógios mundiais, sono, cartões de felicitação ou horários de oração
-• Todo o resto fica em Tudo, com pesquisa
+• Toque em Adicionar na barra para fixar os horários de oração ou relógios mundiais
+• Definições e pesquisa no separador Perfil
 
 RELÓGIO E WIDGETS
 • 3 estilos de relógio e 25 mostradores analógicos; ecrã inteiro e modo noturno vermelho suave
 • Mostre o tempo, a data ou relógios mundiais abaixo do relógio
+• O tempo no ecrã bloqueado e na Dynamic Island
+• Resumo da manhã e da noite com a frase do dia
 • Widgets de relógio, relógios mundiais, tempo, contagens regressivas e fase da Lua
 • No Apple Watch, hora, tempo, próximo alarme e contagens regressivas sem abrir a app
 
@@ -19,16 +21,16 @@ CALENDÁRIO E TEMPO
 ALARME E SONO
 • Alarmes que tocam até no modo silencioso, com tarefas para desligar: contas, sacudir, agachamentos ou ler em voz alta
 • Plano de sono, sons para dormir, alarme inteligente
+• Acorde com uma música do seu telemóvel
 
 FERRAMENTAS
-• Temporizador e contagens decrescentes, cronómetro, treino intervalado, relógio de xadrez
-• Relógios mundiais com globo girando, planejador de reuniões
-• Estações, calendário lunar, eclipses, céu noturno, hora dourada para fotografia
+• Contagens decrescentes, cronómetro e relógio de xadrez
+• Relógios mundiais num globo que gira
 • Cartões de felicitação para aniversários, Ano Novo e mais
 
 HORÁRIOS DE ORAÇÃO
 • Horários de oração em qualquer lugar, com 14 métodos de cálculo e o Asr hanafita
-• Notificações com o adhan, calendário do Ramadão
+• Avisos com o adhan, lembrete de iqama, calendário do Ramadão
 • Bússola da qibla, mesquitas próximas e transmissão em direto da Caaba
 • O Alcorão em árabe, súplicas, os 99 nomes de Alá, contador de tasbih, registro de oração e jejum, calculadora de zakat
 
@@ -38,7 +40,7 @@ CONTA GRÁTIS, SE QUISER
 • Tudo funciona sem conta; experimente primeiro "Ver a demonstração"
 
 PRIVACIDADE
-Sem anúncios, sem rastreio. A app nunca usa a câmera. A sua localização fica no telemóvel; só para o tempo e as mesquitas próximas uma localização aproximada vai para o serviço (Apple, Open-Meteo), nunca quem é. As permissões são pedidas com uma breve explicação na primeira vez que abre um recurso; veja e desative todas em Definições › Permissões.
+Sem anúncios, sem rastreio. A app nunca usa a câmera. A sua localização fica no telemóvel; só para o tempo e as mesquitas próximas uma localização aproximada vai para o serviço (Apple, Open-Meteo), nunca quem é. As permissões são pedidas com uma breve explicação na primeira vez que abre um recurso; desative-as quando quiser nas definições do telemóvel.
 
 Em 19 idiomas. Para iPhone, iPad e Apple Watch.
 

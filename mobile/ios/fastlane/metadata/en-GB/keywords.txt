@@ -1,1 +1,1 @@
-qibla,quran,adhan,azan,namaz,salah,ramadan,calendar,stopwatch,timer,moon,sleep,world,holidays
+qibla,quran,adhan,azan,namaz,salah,ramadan,calendar,stopwatch,countdown,moon,sleep,world,holidays

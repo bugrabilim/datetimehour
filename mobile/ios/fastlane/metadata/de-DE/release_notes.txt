@@ -1,12 +1,12 @@
 Neu in 1.1
-• Neue Leiste unten: Uhr, Wetter und Kalender sind bereit; mit Hinzufügen Weltuhren, Schlaf, Grußkarten oder Gebetszeiten anheften, alles andere unter Alle
+• Neue Tab-Leiste: Uhr, Wetter und Kalender sind bereit; mit „Hinzufügen“ Gebetszeiten oder Weltuhren anheften; Einstellungen und Ihr Profil im Tab „Profil“
 • Kurze Einführung; Berechtigungen werden mit Erklärung erfragt, wenn Sie eine Funktion zum ersten Mal öffnen
-• Einstellungen › Berechtigungen: wofür jede Berechtigung ist, mit einem Tippen abschalten
+• Morgen- und Abendübersicht mit dem Zitat des Tages; das Wetter auf dem Sperrbildschirm und in der Dynamic Island
 • Komplikationen für die Apple Watch: Uhrzeit, Wetter, Wecker und Countdowns
 • 22 weitere Kalender und Feiertage für 32 Länder
 • 25 analoge Zifferblätter, Nachtmodus und ein Bildschirm, der sich mit dem Wetter ändert
 • Schlafplan, intelligenter Wecker und Weckaufgaben
-• Schachuhr, goldene Stunde und weitere Werkzeuge
+• Schachuhr, Countdowns und ein Wecker mit einem Lied von Ihrem Telefon
 • Qibla-Kompass, Moscheen in der Nähe, der Koran, Bittgebete, die 99 Namen, Tasbih-Zähler, Gebets- und Fastenprotokoll
 • Ramadan: Countdown bis Iftar und Sahur, Sahur-Wecker, Fasten- und Tarawih-Häkchen, Khatm-Plan, die letzten zehn Nächte und Imsakiye mit allen Zeiten; Gebetszeiten minutengenau anpassen
 • Optionales kostenloses Konto: gemeinsame Gruppen und Abgleich zwischen Geräten

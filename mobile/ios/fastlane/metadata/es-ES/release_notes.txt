@@ -1,12 +1,12 @@
 Novedades de la 1.1
-• Nueva barra inferior: reloj, tiempo y calendario listos; toque Añadir para fijar relojes mundiales, sueño, tarjetas u horarios de oración, y encuentre todo en Todo
+• Nueva barra de pestañas: reloj, tiempo y calendario listos; toque Añadir para fijar los horarios de oración o relojes mundiales; ajustes y su perfil en la pestaña Perfil
 • Breve introducción; los permisos se piden con una explicación la primera vez que abre una función
-• Ajustes › Permisos: para qué sirve cada permiso, desactívelo con un toque
+• Resumen de mañana y de noche con la frase del día; el tiempo en la pantalla de bloqueo y en la Dynamic Island
 • Complicaciones del Apple Watch para la hora, el tiempo, las alarmas y las cuentas atrás
 • 22 calendarios más y festivos de 32 países
 • 25 esferas analógicas, modo noche y una pantalla que cambia con el tiempo
 • Plan de sueño, alarma inteligente y tareas para apagar la alarma
-• Reloj de ajedrez, hora dorada y más herramientas
+• Reloj de ajedrez, cuentas atrás y una alarma con una canción de su teléfono
 • Brújula de la qibla, mezquitas cercanas, el Corán, súplicas, los 99 nombres, contador de tasbih, registro de oración y ayuno
 • Ramadán: cuenta atrás para el iftar y el suhur, alarma de suhur, marcas de ayuno y tarawih, plan de lectura del Corán, las diez últimas noches y horario completo; ajuste cada hora de oración por minutos
 • Cuenta gratuita opcional: grupos compartidos y sincronización entre dispositivos

@@ -1,7 +1,7 @@
 Yang baharu dalam 1.1
-• Bar bawah baharu: jam, cuaca dan kalendar sedia; tambah waktu solat, jam dunia, tidur atau kad ucapan dengan butang Tambah, semuanya di Semua
+• Bar tab baharu: jam, cuaca dan kalendar sedia; ketik Tambah untuk menyemat waktu solat atau jam dunia; tetapan dan profil anda dalam tab Profil
 • Pengenalan ringkas; kebenaran diminta dengan penerangan apabila ciri dibuka kali pertama
-• Tetapan › Kebenaran: untuk apa setiap kebenaran, matikan dengan satu sentuhan
+• Ringkasan pagi dan petang dengan kata-kata hari ini; cuaca pada skrin kunci dan Dynamic Island
 • Kompas kiblat, masjid berdekatan, siaran langsung dari Kaabah, Al-Quran, doa, Asmaul Husna, tasbih, penjejak solat dan puasa
 • Ramadan: kira detik berbuka dan sahur, penggera sahur, tanda puasa dan tarawih, pelan khatam, sepuluh malam terakhir dan jadual imsak enam waktu; laraskan waktu solat mengikut minit
 • 14 kaedah pengiraan waktu solat
@@ -9,6 +9,6 @@ Yang baharu dalam 1.1
 • 22 kalendar tambahan dan cuti umum 32 negara
 • 25 dail analog, mod malam dan skrin yang berubah mengikut cuaca
 • Pelan tidur, penggera pintar dan tugas mematikan penggera
-• Jam catur, golden hour dan alat lain
+• Jam catur, kiraan detik dan penggera dengan lagu daripada telefon anda
 • Akaun percuma pilihan: halaqah zikir dan khatam, kumpulan bersama
 • Sokongan iPad dan 19 bahasa

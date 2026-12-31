@@ -2,33 +2,35 @@ Heure & Date réunit horloge, widgets, météo, calendrier, réveil et outils du
 
 Prête dès le départ
 • Horloge, météo et calendrier sont prêts dès la première ouverture
-• Touchez Ajouter dans la barre du bas pour épingler horloges du monde, sommeil, cartes de vœux ou heures de prière
-• Tout le reste est dans Tout, avec la recherche
+• Touchez Ajouter dans la barre pour épingler les heures de prière ou des horloges mondiales
+• Réglages et recherche dans l'onglet Profil
 
 Horloge et widgets
 • 3 styles d'horloge et 25 cadrans analogiques ; plein écran et mode nuit rouge tamisé
 • Affichez la météo, la date ou les horloges du monde sous l'horloge
+• La météo sur l'écran verrouillé et dans la barre d'état
+• Un résumé du matin et du soir avec la citation du jour
 • Widgets d'horloge, horloges du monde, météo, comptes à rebours et phase de la Lune
 • Sur Wear OS, l'heure, la météo, le prochain réveil et les comptes à rebours en tuiles et complications
 
 Calendrier et météo
 • Jours fériés de 32 pays, dont la France, à côté des calendriers de votre téléphone
 • Si vous le souhaitez, 22 autres calendriers : chinois, juif, hindou, persan, chrétien et plus
-• Prévisions heure par heure et sur 14 jours, qualité de l'air, écran qui change avec la météo
+• Prévisions heure par heure et sur 10 jours, qualité de l'air, écran qui change avec la météo
 
 Réveil et sommeil
 • Réveils qui sonnent même en mode silencieux, avec des tâches pour les arrêter : calcul, secousses, squats ou lecture à voix haute
 • Plan de sommeil, sons pour dormir, réveil intelligent
+• Réveillez-vous avec une chanson de votre téléphone
 
 Outils
-• Minuteur et comptes à rebours, chronomètre, entraînement fractionné, pendule d'échecs
-• Horloges du monde avec globe en rotation, planificateur de réunions
-• Saisons, calendrier lunaire, éclipses, ciel nocturne, heure dorée pour la photo
+• Comptes à rebours, chronomètre et pendule d'échecs
+• Horloges mondiales sur un globe qui tourne
 • Cartes de vœux pour les anniversaires, le Nouvel An et plus
 
 Heures de prière
 • Heures de prière partout, avec 14 méthodes de calcul (dont celle de la Ligue islamique mondiale) et l'Asr hanafite
-• Notifications avec l'adhan, calendrier du Ramadan
+• Notifications avec l'adhan, rappel de l'iqama, calendrier du Ramadan
 • Boussole de la qibla, mosquées proches et direct depuis la Kaaba
 • Le Coran en arabe, invocations, les 99 noms d'Allah, compteur de tasbih, suivi de la prière et du jeûne, calcul de la zakat
 
@@ -38,7 +40,7 @@ Un compte, si vous le voulez
 • Tout fonctionne sans compte ; essayez d'abord « Découvrir la démo »
 
 Confidentialité
-Sans pub, sans suivi. L'app n'utilise jamais l'appareil photo. Votre position reste sur votre téléphone ; seule une position approximative est envoyée au service (Open-Meteo, OpenStreetMap) pour la météo et les mosquées proches, jamais votre identité. Les autorisations sont demandées avec une courte explication à la première ouverture d'une fonction ; voyez-les et désactivez-les dans Réglages › Autorisations.
+Sans pub, sans suivi. L'app n'utilise jamais l'appareil photo. Votre position reste sur votre téléphone ; seule une position approximative est envoyée au service (Open-Meteo, OpenStreetMap) pour la météo et les mosquées proches, jamais votre identité. Les autorisations sont demandées avec une courte explication à la première ouverture d'une fonction ; vous pouvez les désactiver à tout moment dans les réglages de votre téléphone.
 
 En 19 langues. Pour téléphones et tablettes Android, Wear OS et Android TV.
 

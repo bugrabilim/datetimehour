@@ -2,12 +2,14 @@ Masa & Tarikh menghimpunkan jam, kalendar, cuaca, penggera dan alat harian dalam
 
 Sedia dari awal, anda yang menambah
 • Jam, cuaca dan kalendar sedia sebaik dibuka kali pertama
-• Dengan butang Tambah di bar bawah, tambah waktu solat, jam dunia, tidur atau kad ucapan dengan satu sentuhan
-• Selebihnya di Semua, dengan carian
+• Ketik Tambah pada bar tab untuk menyemat waktu solat atau jam dunia
+• Tetapan dan carian dalam tab Profil
 
 Jam dan widget
 • 3 gaya jam dan 25 dail analog; skrin penuh dan mod malam merah malap
 • Tambah solat seterusnya, cuaca, tarikh atau jam dunia di bawah jam
+• Cuaca pada skrin kunci dan bar status
+• Ringkasan pagi dan petang dengan kata-kata hari ini
 • Widget jam, jam dunia, cuaca, kira detik dan fasa Bulan
 • Di Wear OS: masa, cuaca, solat seterusnya, penggera dan kira detik melalui jubin dan komplikasi
 
@@ -15,22 +17,22 @@ Kalendar dan cuaca
 • Cuti umum 32 negara di sebelah kalendar dalam telefon anda
 • Takwim Hijrah
 • Jika mahu, 22 kalendar lagi: Cina, Hindu, Buddha, Jawa dan lain-lain
-• Ramalan setiap jam dan 14 hari, kualiti udara, skrin yang berubah mengikut cuaca
+• Ramalan setiap jam dan 10 hari, kualiti udara, skrin yang berubah mengikut cuaca
 
 Waktu solat dan ibadah
 • Waktu solat di mana-mana dengan kaedah Malaysia/Singapura dan 13 kaedah lain, termasuk Asar Hanafi
-• Pemberitahuan dengan suara azan, penggera pada waktu solat, jadual imsakiah Ramadan
+• Pemberitahuan dengan azan, peringatan iqamah, jadual imsakiah Ramadan
 • Kompas kiblat, masjid berdekatan dan siaran langsung dari Kaabah
 • Al-Quran, doa, Asmaul Husna, tasbih, penjejak solat dan puasa, kalkulator zakat
 
 Penggera dan tidur
 • Penggera yang berbunyi walaupun dalam mod senyap, dengan tugas untuk mematikannya seperti matematik, goncang, cangkung atau membaca kuat
 • Pelan tidur, bunyi tidur, penggera pintar
+• Bangun dengan lagu daripada telefon anda
 
 Alat
-• Pemasa dan kira detik, jam randik, latihan selang, jam catur
-• Jam dunia dengan glob berputar, perancang mesyuarat
-• Musim, kalendar Bulan, gerhana, langit malam, golden hour untuk fotografi
+• Kiraan detik, jam randik dan jam catur
+• Jam dunia pada glob yang berputar
 • Kad ucapan untuk Jumaat, Ramadan, Hari Raya, hari jadi dan tahun baharu
 
 Akaun, jika anda mahu
@@ -39,7 +41,7 @@ Akaun, jika anda mahu
 • Semuanya berfungsi tanpa akaun; cuba demo dahulu
 
 Privasi
-Tiada iklan, tiada penjejakan. Aplikasi tidak menggunakan kamera. Lokasi anda kekal dalam telefon; hanya untuk cuaca dan masjid berdekatan lokasi anggaran dihantar kepada perkhidmatan berkaitan (Open-Meteo, OpenStreetMap), tanpa identiti anda. Kebenaran diminta dengan penerangan ringkas apabila ciri dibuka kali pertama; lihat dan matikan semuanya dalam Tetapan › Kebenaran.
+Tiada iklan, tiada penjejakan. Aplikasi tidak menggunakan kamera. Lokasi anda kekal dalam telefon; hanya untuk cuaca dan masjid berdekatan lokasi anggaran dihantar kepada perkhidmatan berkaitan (Open-Meteo, OpenStreetMap), tanpa identiti anda. Kebenaran diminta dengan penerangan ringkas apabila ciri dibuka kali pertama; matikan bila-bila masa dalam tetapan telefon anda.
 
 Dalam 19 bahasa. Untuk telefon dan tablet Android, Wear OS dan Android TV.
 
