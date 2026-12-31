@@ -266,7 +266,11 @@ class MoreScreensTest {
         // Görünümün Daha fazla sayfası: yatayda saatin yanı, arka planda hava (tek satır), yüzen saat
         page("tr-yuzen-saat", "Yüzen saat") { androidx.compose.foundation.layout.Column(Modifier.padding(16.dp)) { FloatingClockCard() } }
         // Saat ekranının Daha fazla penceresi: kareler ve kilit ekranındaki saat anahtarı
-        shot("tr-saat-daha-fazla") { MoreTilesContent(clockMoreTiles {}, extra = { LiveClockSwitch() }) }
+        shot("tr-saat-daha-fazla") { MoreTilesContent(clockMoreTiles {}) }
+        // Büyük yazı tipinde kare yazıları sığar (31 Aralık 2026)
+        RuntimeEnvironment.setFontScale(1.6f)
+        shot("tr-saat-daha-fazla-buyuk-yazi") { MoreTilesContent(clockMoreTiles {}) }
+        RuntimeEnvironment.setFontScale(1f)
         page("tr-duzenle", "Saat ekranını düzenle", qualifiers = "tr-h1300dp") { HomeItemsEditor() }
         // Yatayda saatin yanında: Fotoğraflar seçilince fotoğraf seçimi
         FsDuo.save("photo")

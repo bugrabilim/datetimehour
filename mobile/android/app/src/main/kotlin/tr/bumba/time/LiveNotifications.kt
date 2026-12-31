@@ -54,15 +54,16 @@ object LiveNotifications {
     /** Uygulama öne gelince: 8 saatlik süre yeniden başlar */
     fun weatherTouch(now: Long = System.currentTimeMillis()) {
         if (anyOn(WEATHER_KEY, WEATHER_BAR)) Prefs.store.edit().putLong(WEATHER_SINCE, now).apply()
-        if (anyOn(CLOCK_KEY, CLOCK_BAR)) Prefs.store.edit().putLong(CLOCK_SINCE, now).apply()
     }
     /** Bildirim alanında ve kilit ekranında canlı saat (29 Aralık 2026, patronun isteği; varsayılan kapalı). Hava gibi en çok
      *  8 saat sürer, uygulama açılınca yeniden başlar (iPhone'daki canlı etkinlikle aynı) */
     const val CLOCK_KEY = "live.clock"
     const val CLOCK_SINCE = "live.clock.since"
 
-    fun clockLive(now: Long = System.currentTimeMillis()): Boolean =
-        anyOn(CLOCK_KEY, CLOCK_BAR) && now - Prefs.store.getLong(CLOCK_SINCE, 0L) < WEATHER_MAX_MS
+    /** Kilit ekranında ve durum çubuğunda saat kalktı (31 Aralık 2026, patronun kararı: orada yalnız hava); açık kalmış
+     *  bildirim ilk eşitlemede kapanır */
+    @Suppress("UNUSED_PARAMETER")
+    fun clockLive(now: Long = System.currentTimeMillis()): Boolean = false
 
     /** Kilit ekranında (key = CLOCK_KEY) ya da durum çubuğunda (CLOCK_BAR) saat */
     fun setClock(c: Context, on: Boolean, key: String = CLOCK_KEY) {

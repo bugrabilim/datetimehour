@@ -158,3 +158,38 @@ struct DialNewsCard: View {
         .sheet(isPresented: $open) { NavigationStack { DialGalleryView() } }
     }
 }
+
+/// Görünüm sayfasındaki kadran ızgarası (31 Aralık 2026): dokununca seçilir, seçili olana dokununca renk ve önizleme
+struct DialInlineGrid: View {
+    @AppStorage(DialFace.key) private var faceRaw = DialFace.classic.rawValue
+    @AppStorage(DialFace.colorKey) private var colorRaw = DialColor.auto.rawValue
+    @AppStorage(DialFace.seenKey) private var seen = false
+    @State private var preview: DialFace?
+
+    var body: some View {
+        TimelineView(.everyMinute) { ctx in
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 12) {
+                ForEach(DialFace.allCases) { f in
+                    let selected: Bool = f.rawValue == faceRaw
+                    Button {
+                        if selected { preview = f } else { faceRaw = f.rawValue; colorRaw = DialColor.auto.rawValue }
+                    } label: {
+                        VStack(spacing: 4) {
+                            AnalogClock(date: ctx.date, showSeconds: false, face: f,
+                                        dialColor: selected ? DialColor(rawValue: colorRaw) ?? .auto : .auto)
+                                .padding(4)
+                                .overlay(Circle().stroke(Theme.accent, lineWidth: selected ? 3 : 0))
+                            Text(f.title).font(.caption).foregroundStyle(selected ? Theme.accent : Theme.text)
+                                .multilineTextAlignment(.center).lineLimit(2)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(selected ? .isSelected : [])
+                }
+            }
+            .padding(.vertical, 6)
+        }
+        .onAppear { seen = true }
+        .sheet(item: $preview) { f in DialPreview(face: f) }
+    }
+}

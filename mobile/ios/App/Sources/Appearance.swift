@@ -215,27 +215,24 @@ struct AppearanceView: View {
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
-                Picker(L("client.formatLabel"), selection: $h12) {
-                    Text(L("client.format24")).tag(false)
-                    Text(L("client.format12")).tag(true)
+                // 12/24 analog saatte anlamsız (31 Aralık 2026, patronun uyarısı)
+                if style != .classic {
+                    Picker(L("client.formatLabel"), selection: $h12) {
+                        Text(L("client.format24")).tag(false)
+                        Text(L("client.format12")).tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
                 }
-                .pickerStyle(.segmented)
-                .labelsHidden()
                 // Saniye aç/kapa (her üç tipte; analog ve dijital birlikte)
                 Toggle(L("look.seconds"), isOn: Binding(get: { style == .classic ? secA : secD },
                                                         set: { secA = $0; secD = $0 }))
                     .tint(Theme.accent)
             }
             if style == .classic {
-                Section {
-                    NavigationLink { DialGalleryView() } label: {
-                        LabeledContent {
-                            Text(DialFace.current.title)
-                        } label: {
-                            Label(L("dial.title"), systemImage: "clock")
-                        }
-                    }
-                }
+                // Kadranlar doğrudan sayfada (31 Aralık 2026, patronun isteği: düğme arkasına saklanmasın); dokununca seçilir,
+                // seçili kadrana yeniden dokununca renk seçimi açılır
+                Section(L("dial.title")) { DialInlineGrid() }
             }
             if style == .digital {
                 Section(L("look.font")) {

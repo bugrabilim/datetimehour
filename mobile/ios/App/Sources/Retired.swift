@@ -15,6 +15,8 @@ enum Retired {
             if UIApplication.shared.alternateIconName != nil { UIApplication.shared.setAlternateIconName(nil) }
             d.set(true, forKey: "retired.v2")
         }
+        // Kilit ekranında ve Dinamik Ada'da saat kalktı (31 Aralık 2026, patronun kararı)
+        d.removeObject(forKey: LiveActivities.clockKey); d.removeObject(forKey: LiveActivities.clockIslandKey)
         guard !d.bool(forKey: "retired.v1") else { return }
         for t in TimerItem.load() { if let id = UUID(uuidString: t.id) { AlarmCenter.cancel(id: id) } }
         TimerItem.save([])

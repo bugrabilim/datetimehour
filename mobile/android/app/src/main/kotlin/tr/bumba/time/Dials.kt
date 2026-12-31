@@ -483,13 +483,21 @@ fun DialGalleryScreen() {
         }
     }
     preview?.let { f ->
+        DialPreviewDialog(f, now, face, color, { preview = null }) { nf, nc -> face = nf; color = nc }
+    }
+}
+
+/** Kadran önizlemesi: büyük canlı kadran, renkler, "Kullan" (galeri ve Görünüm sayfası) */
+@Composable
+fun DialPreviewDialog(f: DialFace, now: java.time.ZonedDateTime, face: DialFace, color: DialColor, close: () -> Unit,
+                      chosen: (DialFace, DialColor) -> Unit) {
         var pick by remember(f) { mutableStateOf(if (f == face) color else DialColor.AUTO) }
-        Dialog(onDismissRequest = { preview = null }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Dialog(onDismissRequest = { close() }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
             Column(Modifier.fillMaxSize().background(Theme.c.bg).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(20.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(f.title, Modifier.weight(1f), color = Theme.c.text, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                    IconButton(onClick = { preview = null }) { Icon(Icons.Filled.Close, L("common.close"), tint = Theme.c.text) }
+                    IconButton(onClick = { close() }) { Icon(Icons.Filled.Close, L("common.close"), tint = Theme.c.text) }
                 }
                 var lume by remember { mutableStateOf(Lume.id) }
                 key(lume) { AnalogClock(now, Modifier.widthIn(max = 340.dp).fillMaxWidth(), face = f, dialColor = pick, tap = false) }
@@ -514,12 +522,40 @@ fun DialGalleryScreen() {
                 val inUse = face == f && color == pick
                 RoundButton(L(if (inUse) "dial.inUse" else "dial.use"), true, Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                     Prefs.store.edit().putString(DialFace.KEY, f.id).putString(DialFace.COLOR_KEY, pick.id).apply()
-                    face = f; color = pick; preview = null
+                    chosen(f, pick); close()
                 }
                 Spacer(Modifier.weight(1f))
             }
         }
+}
+
+/** Görünüm sayfasındaki kadran ızgarası (31 Aralık 2026, patronun isteği): dokununca seçilir, seçili olana dokununca renk */
+@Composable
+fun DialInlineGrid(nowInstant: java.time.Instant) {
+    var face by remember { mutableStateOf(DialFace.current) }
+    var color by remember { mutableStateOf(DialColor.current) }
+    var preview by remember { mutableStateOf<DialFace?>(null) }
+    remember { Prefs.store.edit().putBoolean(DialFace.SEEN_KEY, true).apply(); 0 }
+    val now = nowInstant.atZone(java.time.ZoneId.systemDefault())
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        for (row in DialFace.entries.chunked(3)) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            for (f in row) {
+                val sel = f == face
+                Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).clickable {
+                    if (sel) preview = f
+                    else { face = f; color = DialColor.AUTO
+                        Prefs.store.edit().putString(DialFace.KEY, f.id).putString(DialFace.COLOR_KEY, DialColor.AUTO.id).apply() }
+                }.padding(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    AnalogClock(now, Modifier.fillMaxWidth().border(if (sel) 3.dp else 0.dp, Theme.c.accent, CircleShape),
+                        face = f, dialColor = if (sel) color else DialColor.AUTO, tap = false)
+                    Text(f.title, color = if (sel) Theme.c.accent else Theme.c.text, fontSize = 12.sp, maxLines = 2,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
+                }
+            }
+            repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+        }
     }
+    preview?.let { f -> DialPreviewDialog(f, now, face, color, { preview = null }) { nf, nc -> face = nf; color = nc } }
 }
 
 /** Saat ekranında bir kez "Yeni kadranlar" tanıtımı (galeri açılınca ya da kapatılınca kalkar) */

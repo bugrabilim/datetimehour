@@ -57,7 +57,9 @@ enum LiveActivities {
     /// Canlı saat: gece yarısından geçen süre sistemin sayacıyla akar (saat:dakika:saniye); gece yarısında eskir,
     /// uygulama açılınca yeni gün için yenilenir
     private static func clock(_ now: Date) -> Want? {
-        let lock = UserDefaults.standard.bool(forKey: clockKey), island = clockIsland
+        // Kilit ekranında ve Dinamik Ada'da saat kalktı (31 Aralık 2026, patronun kararı: orada yalnız hava); açık kalmış
+        // etkinlik bu yüzden ilk eşitlemede kapanır
+        let lock = false, island = false
         guard lock || island else { return nil }
         let midnight = Calendar.current.startOfDay(for: now)
         return (SaatActivityAttributes(kind: "clock", id: "clock"),

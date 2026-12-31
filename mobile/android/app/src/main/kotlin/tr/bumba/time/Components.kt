@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -190,7 +191,9 @@ fun PageButton(title: String, modifier: Modifier = Modifier, icon: ImageVector? 
         shape = RoundedCornerShape(16.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Theme.c.accent),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp)) {
         if (icon != null) { Icon(icon, null, tint = Theme.c.accent); Spacer(Modifier.width(8.dp)) }
-        Text(title, color = Theme.c.accent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        // Büyük yazı tipinde iki satıra iner, düğme uzar (31 Aralık 2026)
+        Text(title, color = Theme.c.accent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, lineHeight = 19.sp,
+            overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
 }
 
@@ -236,23 +239,29 @@ fun MoreTilesButton(tiles: List<Triple<String, String, () -> Unit>>, modifier: M
 /** Kare düğmeler (alt pencerenin içi; ekran görüntüsü testinde doğrudan çizilir) */
 @Composable
 fun MoreTilesContent(tiles: List<Triple<String, String, () -> Unit>>, extra: (@Composable () -> Unit)? = null, close: () -> Unit = {}) {
-    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 28.dp)) {
+    // Büyük yazı tipinde de sığsın (31 Aralık 2026, patronun uyarısı): pencere kayar, kareler yazıya göre uzar, bir satırdaki
+    // kareler aynı boyda
+    Column(Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState())
+        .padding(start = 16.dp, end = 16.dp, bottom = 28.dp)) {
         Text(L("common.more"), color = Theme.c.text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold,
             fontFamily = AppFonts.heading, modifier = Modifier.padding(start = 4.dp, bottom = 14.dp))
-        for (row in tiles.chunked(3)) {
-            Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        // Yazı büyükse iki sütun: uzun kelimeler bölünmesin
+        val cols = if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f) 2 else 3
+        for (row in tiles.chunked(cols)) {
+            Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min).padding(bottom = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 for ((icon, title, action) in row) {
-                    Column(Modifier.weight(1f).height(88.dp).clip(RoundedCornerShape(16.dp)).background(Theme.c.surface2)
+                    Column(Modifier.weight(1f).fillMaxHeight().heightIn(min = 88.dp).clip(RoundedCornerShape(16.dp)).background(Theme.c.surface2)
                         .clickable { close(); action() }.padding(10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                         // Kutunun içinde ayrıca daire yok (patron: "buton içinde buton olmasın")
                         DuoIcon(icon, 26.dp, Theme.c.accent)
                         Spacer(Modifier.height(6.dp))
-                        Text(title, color = Theme.c.text, fontSize = 13.sp, maxLines = 2, lineHeight = 15.sp,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center, overflow = TextOverflow.Ellipsis)
+                        Text(title, color = Theme.c.text, fontSize = 13.sp, lineHeight = 16.sp,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                     }
                 }
-                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
         // Karelerin altında anahtar satırı (saat ekranında kilit ekranındaki hava)

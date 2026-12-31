@@ -310,8 +310,11 @@ struct PageButtonLabel: View {
         let tint = onScene ? Color.white : Theme.accent
         HStack(spacing: 8) {
             if let icon { Image(systemName: icon) }
-            Text(title).font(.system(size: 16, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+            // Büyük yazı tipinde iki satıra iner, düğme uzar (31 Aralık 2026)
+            Text(title).font(.callout.weight(.semibold)).multilineTextAlignment(.center).lineLimit(2)
+                .minimumScaleFactor(0.85).fixedSize(horizontal: false, vertical: true)
         }
+        .padding(.horizontal, 8).padding(.vertical, 10)
         .foregroundStyle(tint)
         .frame(maxWidth: .infinity, minHeight: 52)
         .overlay(RoundedRectangle(cornerRadius: 16).stroke(tint, lineWidth: 1))
@@ -332,12 +335,17 @@ struct MoreTilesButton: View {
     let tiles: [MoreTile]
     var extra: AnyView? = nil
     @State private var open = false
+    /// Büyük yazı tipinde kareler ve pencere de büyür (31 Aralık 2026, patronun uyarısı: yazı sığmıyordu)
+    @ScaledMetric(relativeTo: .footnote) private var rowHeight: CGFloat = 102
+    @ScaledMetric(relativeTo: .title3) private var headHeight: CGFloat = 110
 
     /// Pencere yüksekliği: başlık + kare satırları (+ anahtar satırı); derleyici tek ifadeyi çözemiyordu
+    @Environment(\.dynamicTypeSize) private var typeSize
     private var sheetHeight: CGFloat {
-        let rows: Int = (tiles.count + 2) / 3
-        let extraHeight: Int = extra == nil ? 0 : 64
-        return CGFloat(110 + rows * 86 + extraHeight)
+        let cols: Int = typeSize >= .xxLarge ? 2 : 3
+        let rows: CGFloat = CGFloat((tiles.count + cols - 1) / cols)
+        let extraHeight: CGFloat = extra == nil ? 0 : 64
+        return headHeight + rows * rowHeight + extraHeight
     }
 
     var body: some View {
@@ -345,7 +353,7 @@ struct MoreTilesButton: View {
             .buttonStyle(.plain)
             .sheet(isPresented: $open) {
                 MoreTilesSheet(tiles: tiles, extra: extra) { open = false }
-                    .presentationDetents([.height(sheetHeight)])
+                    .presentationDetents([.height(sheetHeight), .large])
                     .presentationDragIndicator(.visible)
             }
     }
@@ -355,11 +363,15 @@ struct MoreTilesSheet: View {
     let tiles: [MoreTile]
     var extra: AnyView? = nil
     let close: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
+        // Yazı büyükse iki sütun: uzun kelimeler bölünmesin
+        let cols: Int = typeSize >= .xxLarge ? 2 : 3
+        ScrollView {
         VStack(alignment: .leading, spacing: 14) {
             Text(L("common.more")).font(AppFonts.section).foregroundStyle(Theme.text).padding(.leading, 4)
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: cols), spacing: 10) {
                 ForEach(Array(tiles.enumerated()), id: \.offset) { _, t in
                     Button {
                         close()
@@ -369,10 +381,13 @@ struct MoreTilesSheet: View {
                         // Kutunun içinde ayrıca daire yok (patron: "buton içinde buton olmasın")
                         VStack(spacing: 6) {
                             DuoIcon(name: t.icon, size: 26, color: Theme.accent)
-                            Text(t.title).font(.system(size: 13)).foregroundStyle(Theme.text)
-                                .lineLimit(1).minimumScaleFactor(0.8)
+                            // Uzun ad iki satıra iner, büyük yazı tipinde kare uzar
+                            Text(t.title).font(.footnote).foregroundStyle(Theme.text)
+                                .multilineTextAlignment(.center).lineLimit(3)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
-                        .frame(maxWidth: .infinity, minHeight: 76)
+                        .padding(.horizontal, 6).padding(.vertical, 12)
+                        .frame(maxWidth: .infinity, minHeight: 88)
                         .background(Theme.surface2, in: RoundedRectangle(cornerRadius: 16))
                         .contentShape(Rectangle())
                     }
@@ -381,10 +396,10 @@ struct MoreTilesSheet: View {
             }
             // Karelerin altında anahtar satırı (saat ekranında kilit ekranındaki hava)
             if let extra { extra }
-            Spacer(minLength: 0)
         }
         .padding(16)
         .padding(.top, 8)
+        }
         .background(Theme.surface.ignoresSafeArea())
     }
 }

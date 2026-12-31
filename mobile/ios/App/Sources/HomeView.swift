@@ -79,7 +79,7 @@ struct ClockTab: View {
                         fullscreen = true
                         BadgeStore.shared.hit(.tamEkran)
                     }
-                    MoreTilesButton(tiles: ClockMore.tiles, extra: AnyView(LiveClockSwitchRow()))
+                    MoreTilesButton(tiles: ClockMore.tiles)
                 }
                 .padding(.horizontal, 16)
                 .shadow(color: .black.opacity(weatherBg ? 0.35 : 0), radius: 3, y: 1)
@@ -389,7 +389,8 @@ struct FullscreenClock: View {
         .persistentSystemOverlays(.hidden)
         .onAppear {
             UIApplication.shared.isIdleTimerDisabled = true
-            if locked { OrientationLock.lockCurrent() }
+            // Yan çevirince açılan tam ekranda yön kilidi uygulanmaz: telefon dik tutulunca kapanabilsin (31 Aralık 2026)
+            if locked && !closeOnPortrait { OrientationLock.lockCurrent() }
         }
         .onDisappear {
             UIApplication.shared.isIdleTimerDisabled = false

@@ -158,7 +158,7 @@ fun ClockScreen(onFullscreen: () -> Unit, onOpen: (Tab) -> Unit, onSettings: (St
         Row(Modifier.fillMaxWidth().height(actionBar + 8.dp).padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             PageButton(L("clock.fullscreen"), Modifier.weight(1f), Icons.Filled.Fullscreen, onClick = onFullscreen)
-            MoreTilesButton(clockMoreTiles(onSettings), Modifier.weight(1f)) { LiveClockSwitch() }
+            MoreTilesButton(clockMoreTiles(onSettings), Modifier.weight(1f))
         }
         }
     }

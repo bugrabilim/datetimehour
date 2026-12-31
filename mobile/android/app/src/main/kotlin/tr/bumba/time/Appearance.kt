@@ -251,7 +251,8 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
             SoftSegmentedRow(Modifier.fillMaxWidth()) {
                 for (m in ClockModel.STYLES) SoftSegment(m == style, { Prefs.saveClockModel(m.ordinal) }) { Text(m.title, maxLines = 1) }
             }
-            SoftSegmentedRow(Modifier.fillMaxWidth()) {
+            // 12/24 analog saatte anlamsız (31 Aralık 2026, patronun uyarısı)
+            if (style != ClockModel.CLASSIC) SoftSegmentedRow(Modifier.fillMaxWidth()) {
                 SoftSegment(!Prefs.h12, { Prefs.saveH12(false) }) { Text(L("client.format24")) }
                 SoftSegment(Prefs.h12, { Prefs.saveH12(true) }) { Text(L("client.format12")) }
             }
@@ -265,13 +266,10 @@ fun AppearanceScreen(onRoute: (String) -> Unit = {}) {
         }
         // Tipine göre ayarlar (29 Aralık 2026, patronun isteği): analogda kadranlar, dijitalde yazı tipi, çevirmelide kart
         // ayarları; widget galerisi ve kilit ekranındaki hava saat ekranının "Daha fazla" penceresinde
-        if (ClockModel.style == ClockModel.CLASSIC) AppCard(padding = 4) {
-            Row(Modifier.fillMaxWidth().clickable { onRoute("dials") }.padding(horizontal = 12.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.Schedule, null, tint = Theme.c.accent)
-                Spacer(Modifier.width(14.dp))
-                Text(L("dial.title"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
-                Text(DialFace.current.title, color = Theme.c.muted, fontSize = 14.sp)
-            }
+        // Kadranlar doğrudan sayfada (31 Aralık 2026, patronun isteği: düğme arkasına saklanmasın)
+        if (ClockModel.style == ClockModel.CLASSIC) AppCard {
+            SectionTitle(L("dial.title"))
+            DialInlineGrid(now)
         }
         if (ClockModel.style == ClockModel.DIGITAL) AppCard {
             SectionTitle(L("look.font"))
