@@ -503,7 +503,7 @@ enum ClockMore {
         } + [// Yüzen saat görünümden buraya, görünümün önünde (29 Aralık 2026, patronun isteği)
              MoreTile(icon: "overlay", title: L("float.title")) { Router.shared.sheet = .float },
              MoreTile(icon: "palette", title: L("settings.appearance")) { Router.shared.sheet = .appearance },
-             MoreTile(icon: "homeitems", title: L("home.edit")) { Router.shared.sheet = .homeItems },
+             MoreTile(icon: "homeitems", title: L("home.customize")) { Router.shared.sheet = .homeItems },
              // Widget'lar Ayarlar'da; yerine yatayda saatin yanı (29 Aralık 2026, patronun isteği)
              MoreTile(icon: "fullscreen", title: L("fs.duo")) { Router.shared.sheet = .duo }]
     }

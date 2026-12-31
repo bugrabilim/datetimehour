@@ -99,7 +99,6 @@ struct HomeLayout {
 /// Ayarlar › Saat ekranı: alanları aç/kapat, sürükleyerek sırala
 struct HomeItemsView: View {
     @AppStorage("homeItems") private var raw = HomeItem.defaultRaw
-    @AppStorage(FullscreenBackground.key) private var bgRaw = ""
 
     var body: some View {
         let layout = HomeLayout(raw: raw)
@@ -125,18 +124,7 @@ struct HomeItemsView: View {
                     raw = l.raw
                 }
             }
-            // Arka planda hava durumu ve yatayda saatin yanı (29 Aralık 2026, patronun isteği: görünümden Düzenle'ye, açıklamasız)
-            Section {
-                Toggle(isOn: Binding(get: { FullscreenBackground.of(bgRaw) == .weather },
-                                     set: { bgRaw = ($0 ? FullscreenBackground.weather : .plain).rawValue })) {
-                    BoxLabel(L("look.bgWeather"), duo: "cloud", tint: Theme.accent)
-                }
-                .tint(Theme.accent)
-            }
-            Section {
-                Button(L("world.reset")) { raw = HomeItem.defaultRaw }
-                    .tint(Theme.accent)
-            }
+            // "Arka planda hava durumu" ve "Varsayılana dön" kalktı (31 Aralık 2026, patronun isteği)
         }
         .themedBackground()
         .environment(\.editMode, .constant(.active))

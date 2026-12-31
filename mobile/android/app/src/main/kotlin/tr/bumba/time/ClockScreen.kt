@@ -479,7 +479,7 @@ fun clockMoreTiles(onSettings: (String) -> Unit): List<Triple<String, String, ()
     Triple("overlay", L("float.title"), { onSettings("float") }),
     Triple("palette", L("settings.appearance"), { onSettings("appearance") }),
     // Kadranlar Saat görünümü sayfasında (29 Aralık 2026, patronun isteği)
-    Triple("homeitems", L("home.edit"), { onSettings("homeItems") }),
+    Triple("homeitems", L("home.customize"), { onSettings("homeItems") }),
     // Widget'lar Ayarlar'da; yerine yatayda saatin yanı (29 Aralık 2026, patronun isteği)
     Triple("fullscreen", L("fs.duo"), { onSettings("duo") }),
 )
