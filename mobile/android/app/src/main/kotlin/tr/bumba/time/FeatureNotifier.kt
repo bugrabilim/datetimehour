@@ -60,7 +60,8 @@ enum class NotifyFeature(val id: String, val tab: Tab) {
 
     val key: String get() = "notify.$id"
     /** Varsayılan: saat başı ve sünnet oruçlar kapalı, diğerleri açık (30 Ekim 2026, sahibin kararı) */
-    val defaultOn: Boolean get() = this != HOURLY && this != FASTING && this != KAMET && this != PRAYED
+    // Diğer hatırlatmalar (31 Aralık 2026, patronun isteği): Cuma, sünnet oruçlar ve "Kıldınız mı?" açık; Güneş Kâbe'nin üstünde ve kamet kapalı
+    val defaultOn: Boolean get() = this != HOURLY && this != QIBLA && this != KAMET
     val title: String get() = when (this) { PHOTO -> L("photoApp.title"); QIBLA -> L("qibla.rashdul"); else -> L("notify.cat.$id") }
     val note: String get() = if (this == PHOTO) L("photoApp.notify.note") else L("notify.cat.$id.note")
 }

@@ -88,7 +88,8 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
     }
 
     /// Varsayılan: saat başı kapalı, diğerleri açık (30 Ekim 2026, sahibin kararı)
-    var defaultOn: Bool { self != .hourly && self != .fasting && self != .kamet && self != .prayed }
+    // Diğer hatırlatmalar (31 Aralık 2026, patronun isteği): Cuma, sünnet oruçlar ve "Kıldınız mı?" açık; Güneş Kâbe'nin üstünde ve kamet kapalı
+    var defaultOn: Bool { self != .hourly && self != .qibla && self != .kamet }
     /// Kaldırılan ekranların bildirimleri (28 Aralık 2026, patronun isteği: Mevsimler, Ay, gece gökyüzü, fotoğraf ışığı)
     static let retired: Set<NotifyFeature> = [.seasons, .moon, .sun, .sky, .photo]
     var isOn: Bool { !Self.retired.contains(self) && (UserDefaults.standard.object(forKey: key) as? Bool ?? defaultOn) }

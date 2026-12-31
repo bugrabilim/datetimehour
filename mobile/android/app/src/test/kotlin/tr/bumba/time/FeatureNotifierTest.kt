@@ -111,7 +111,9 @@ class FeatureNotifierTest {
     @Test fun kametAndPrayed() = runBlocking {
         NotifyFeature.entries.forEach { Prefs.store.edit().remove(it.key).commit() }
         assertFalse(FeaturePrefs.isOn(NotifyFeature.KAMET))
-        assertFalse(FeaturePrefs.isOn(NotifyFeature.PRAYED))
+        assertTrue(FeaturePrefs.isOn(NotifyFeature.PRAYED))
+        assertTrue(FeaturePrefs.isOn(NotifyFeature.FASTING))
+        assertFalse(FeaturePrefs.isOn(NotifyFeature.QIBLA))
         Features.set(Tab.PRAYER, true)
         NotifyFeature.entries.forEach { FeaturePrefs.set(it, false) }
         FeaturePrefs.set(NotifyFeature.KAMET, true)
