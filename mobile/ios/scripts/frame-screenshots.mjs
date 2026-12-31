@@ -64,9 +64,18 @@ const FONTS = `-apple-system, "SF Pro Display", "Helvetica Neue", "Geeza Pro", "
 const fontsFor = (lang) => (lang === "zh-Hant" ? FONTS.replace('"PingFang SC"', '"PingFang TC", "PingFang HK", "PingFang SC"') : FONTS);
 
 /** Bir görselin HTML'i. kind: "phone" | "tablet" | "night" */
-function page({ w, h, img, lang, title, sub, kind, island = true }) {
+// Ekran başına renk (31 Aralık 2026, patronun onayı soru 29: görseller mağazalarda öne çıkan örneklere göre yenilendi): koyu ve
+// doygun düz zemin, beyaz iri başlık, büyük ve alttan taşan cihaz. Renkler sitenin "Sabah Göğü" ve doğa renklerinden; beyaz
+// yazıyla hepsi ≥ 4,5:1.
+const SCREEN_BG = {
+  saat: "#1F4E79", vakitler: "#2F5D50", takvim: "#9A3C0B", hava: "#2B6497", dunya: "#3B3F8F", araclar: "#5B4B8A",
+  imsakiye: "#2F5D50", uyku: "#2A2F5A", kadranlar: "#5B4B8A", widgetlar: "#1F4E79", planlayici: "#3B3F8F",
+  panchang: "#8A3A2E", takvimler: "#9A3C0B", kopru: "#2F5D50",
+};
+function page({ w, h, img, lang, title, sub, kind, key = "", island = true }) {
   const base = Math.min(w, h * 0.46);
   const night = kind === "night";
+  const bg = SCREEN_BG[key] || "#1F4E79";
   const tablet = kind === "tablet";
   const dir = RTL.has(lang) ? "rtl" : "ltr";
   // Cihaz ölçüleri: ekran oranı görüntüden; çerçeve kalınlığı ve köşe yarıçapı ekran genişliğine oranla (yerleşim sayfadaki betikte)
@@ -79,18 +88,17 @@ function page({ w, h, img, lang, title, sub, kind, island = true }) {
   html, body { width: ${w}px; height: ${h}px; overflow: hidden; }
   body { font-family: ${fontsFor(lang)}; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; align-items: center;
     background: ${night ? "radial-gradient(60% 45% at 12% 52%, rgba(255,186,110,.30), rgba(255,186,110,0) 70%), linear-gradient(180deg, #1d2536 0%, #2a3247 55%, #363d52 100%)"
-      : "radial-gradient(120% 60% at 50% 0%, #fdf3df 0%, rgba(253,243,223,0) 60%), #f7f4ee"}; }
+      : `radial-gradient(90% 55% at 50% 78%, rgba(255,255,255,.16), rgba(255,255,255,0) 70%), radial-gradient(70% 40% at 100% 0%, rgba(255,255,255,.10), rgba(255,255,255,0) 70%), ${bg}`}; }
   header { width: 100%; padding: calc(var(--base) * 0.085) calc(var(--base) * 0.07) 0; text-align: center; position: relative; z-index: 3; }
-  h1 { font-size: calc(var(--base) * ${tablet ? 0.072 : 0.078}); line-height: 1.12; font-weight: 800; letter-spacing: -0.01em;
-    color: ${night ? "#efece6" : "#1b1b1b"}; }
-  p { margin-top: calc(var(--base) * 0.026); font-size: calc(var(--base) * 0.038); line-height: 1.3; font-weight: 500;
-    color: ${night ? "#a9a397" : "#6b6458"}; }
-  h1::after { content: ""; display: block; width: calc(var(--base) * 0.09); height: calc(var(--base) * 0.012);
-    border-radius: 99px; background: ${night ? "#c0392b" : "#d68a1f"}; margin: calc(var(--base) * 0.032) auto 0; }
+  h1 { font-size: calc(var(--base) * ${tablet ? 0.084 : 0.098}); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em;
+    color: ${night ? "#efece6" : "#ffffff"}; text-wrap: balance; }
+  p { margin-top: calc(var(--base) * 0.03); font-size: calc(var(--base) * 0.044); line-height: 1.28; font-weight: 600;
+    color: ${night ? "#a9a397" : "rgba(255,255,255,.84)"}; text-wrap: balance; }
+  h1::after { content: none; }
   .stage { flex: 1; width: 100%; min-height: 0; position: relative; display: flex; justify-content: center; align-items: flex-start;
-    padding-top: calc(var(--base) * 0.06); padding-bottom: calc(var(--base) * ${night ? 0.0 : 0.05}); }
+    padding-top: calc(var(--base) * 0.065); padding-bottom: 0; }
   .device { position: relative; flex: none; background: #17181b; z-index: 2;
-    box-shadow: inset 0 0 0 calc(var(--base) * 0.004) #3a3c42, 0 calc(var(--base) * 0.03) calc(var(--base) * 0.08) rgba(${night ? "0,0,0,.55" : "60,45,20,.25"}); }
+    box-shadow: inset 0 0 0 calc(var(--base) * 0.004) #3a3c42, 0 calc(var(--base) * 0.03) calc(var(--base) * 0.09) rgba(0,0,0,${night ? ".55" : ".35"}); }
   .screen { position: absolute; overflow: hidden; background: #000; }
   .screen img { display: block; width: 100%; height: 100%; }
   .island { position: absolute; top: 1.25%; left: 50%; transform: translateX(-50%); width: 29%; border-radius: 99px; background: #000; }
@@ -102,9 +110,10 @@ function page({ w, h, img, lang, title, sub, kind, island = true }) {
   const fit = `(() => {
     const st = document.querySelector(".stage"), cs = getComputedStyle(st);
     const availH = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    const maxW = st.clientWidth * ${tablet ? 0.86 : night ? 0.66 : 0.8};
+    const maxW = st.clientWidth * ${tablet ? 0.88 : night ? 0.74 : 0.86};
+    const bleed = ${night ? 1 : 1.16}; // cihazın alt kısmı sayfanın dışına taşar, ekran daha büyük görünür
     const r = ${ratio}, b = ${bez}, k = ${rad};
-    const sw = Math.min(maxW / (1 + 2 * b), availH / (r + 2 * b)); // ekran genişliği
+    const sw = Math.min(maxW / (1 + 2 * b), availH * bleed / (r + 2 * b)); // ekran genişliği
     const d = document.querySelector(".device"), sc = document.querySelector(".screen"), is = document.querySelector(".island");
     d.style.width = sw * (1 + 2 * b) + "px"; d.style.height = sw * (r + 2 * b) + "px"; d.style.borderRadius = sw * k + "px";
     Object.assign(sc.style, { left: sw * b + "px", top: sw * b + "px", width: sw + "px", height: sw * r + "px", borderRadius: sw * (k - b) + "px" });
@@ -127,7 +136,7 @@ function promisePage({ w, h, lang, t }) {
   html, body { width: ${w}px; height: ${h}px; overflow: hidden; }
   body { font-family: ${fontsFor(lang)}; -webkit-font-smoothing: antialiased; color: #2B2520; display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: calc(var(--b) * 0.11);
-    background: radial-gradient(120% 60% at 50% 0%, #fdf3df 0%, rgba(253,243,223,0) 60%), #f7f4ee; }
+    background: radial-gradient(90% 55% at 50% 40%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%), #1F4E79; }
   .icon svg { display: block; width: calc(var(--b) * 0.17); height: calc(var(--b) * 0.17); border-radius: 22%;
     box-shadow: 0 calc(var(--b) * 0.012) calc(var(--b) * 0.04) rgba(120,80,30,.18); }
   ul { list-style: none; width: min(${w}px - var(--b) * 0.16, var(--b) * 0.9); display: flex; flex-direction: column; gap: calc(var(--b) * 0.04); }
@@ -138,8 +147,8 @@ function promisePage({ w, h, lang, t }) {
     display: grid; place-items: center; }
   .ok svg { width: 58%; height: 58%; }
   .foot { text-align: center; padding: 0 calc(var(--b) * 0.06); }
-  .foot b { display: block; font-size: calc(var(--b) * 0.082); line-height: 1.12; font-weight: 800; color: #9A3C0B; letter-spacing: -0.01em; }
-  .foot span { display: block; margin-top: calc(var(--b) * 0.022); font-size: calc(var(--b) * 0.05); font-weight: 500; color: #6b6458; }
+  .foot b { display: block; font-size: calc(var(--b) * 0.086); line-height: 1.12; font-weight: 800; color: #ffffff; letter-spacing: -0.01em; }
+  .foot span { display: block; margin-top: calc(var(--b) * 0.022); font-size: calc(var(--b) * 0.05); font-weight: 600; color: rgba(255,255,255,.84); }
   `;
   return `<!doctype html><html lang="${HTML_LANG[lang] || lang}" dir="${dir}"><head><meta charset="utf-8"><style>${css}</style></head>
   <body><div class="icon">${ICON}</div><ul>${rows}</ul><div class="foot"><b>${esc(t[5])}</b><span>${esc(t[6])}</span></div></body></html>`;
@@ -227,7 +236,7 @@ if (PLAY_SHOTS) {
       if (!cap) throw new Error(`${folder}/${file}: captions.json'da "${key}.${lang}" yok`);
       const img = pngSize(join(IN, folder, file));
       await pg.setViewportSize({ width: w, height: h });
-      await pg.setContent(page({ w, h, img, lang, title: cap[0], sub: cap[1], kind: key === "gece" ? "night" : "phone", island: false }), { waitUntil: "load" });
+      await pg.setContent(page({ w, h, img, lang, title: cap[0], sub: cap[1], kind: key === "gece" ? "night" : "phone", key, island: false }), { waitUntil: "load" });
       await pg.evaluate(() => document.fonts.ready);
       await pg.screenshot({ path: join(d, file), type: "png" });
       n++;
@@ -261,7 +270,7 @@ for (const folder of PLAY || PLAY_SHOTS ? [] : readdirSync(IN).sort()) {
     const img = pngSize(join(dir, file));
     const kind = file.startsWith("ipad-") ? "tablet" : key === "gece" ? "night" : "phone";
     await pg.setViewportSize({ width: img.w, height: img.h });
-    await pg.setContent(page({ w: img.w, h: img.h, img, lang, title: cap[0], sub: cap[1], kind }), { waitUntil: "load" });
+    await pg.setContent(page({ w: img.w, h: img.h, img, lang, title: cap[0], sub: cap[1], kind, key }), { waitUntil: "load" });
     await pg.evaluate(() => document.fonts.ready);
     await pg.screenshot({ path: join(OUT, folder, file), type: "png" });
     n++;
