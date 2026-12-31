@@ -163,7 +163,7 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
                 }
             }
         }
-        // Kilit ekranında sıradaki vakit varsayılan açık, ayarı yok; sessize alma ve vakitte alarm kalktı (27 Aralık 2026, patronun isteği)
+        // Sessize alma ve vakitte alarm kalktı (27 Aralık 2026, patronun isteği)
         // Diğer hatırlatmalar (27 Aralık 2026, patronun isteği; Ayarlar › Bildirimler'den taşındı): Ramazan'da ve
         // Ramazan'dan önceki hafta sahur alarmı, Cuma, Rashdul Qiblat, sünnet oruçlar
         Text(L("notify.otherTitle"), Modifier.padding(top = 6.dp), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp,
@@ -173,6 +173,15 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
             AppCard { SahurAlarmRow { resumed++ } }
         }
         AppCard(padding = 4) {
+            // Kilit ekranında sıradaki vakit (31 Aralık 2026, patronun isteği): varsayılan kapalı; açılınca kilit ekranındaki
+            // hava kapanır, kilit ekranında aynı anda tek gösterim
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            var livePrayer by remember { mutableStateOf(Prefs.store.getBoolean(LiveNotifications.PRAYER_KEY, false)) }
+            ToggleRow("mosque", Theme.c.gold, L("live.prayer.toggle"), "", livePrayer) {
+                livePrayer = it
+                LiveNotifications.setPrayer(ctx, it)
+            }
+            HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
             FeatureToggle(NotifyFeature.FRIDAY, "mosque", Theme.c.gold, ::changed)
             HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
             FeatureToggle(NotifyFeature.QIBLA, "kaaba", Theme.c.gold, ::changed)

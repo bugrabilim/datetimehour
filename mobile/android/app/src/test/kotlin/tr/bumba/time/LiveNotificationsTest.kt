@@ -67,20 +67,25 @@ class LiveNotificationsTest {
         assertEquals(0, active().size)
     }
 
-    /** Hava ve vakit tek bildirimde (29 Aralık 2026, patronun kararı soru 28): vakit satırı havada, geri sayım ve çip yok */
-    @Test fun weatherWithPrayer() {
+    /** Kilit ekranında tek gösterim (31 Aralık 2026, patronun isteği): vakit açılınca kilit ekranındaki hava kapanır,
+     *  durum çubuğunda yalnız hava kalır; hava açılınca vakit kapanır */
+    @Test fun lockScreenShowsOne() {
         val now = System.currentTimeMillis()
         Prefs.saveUnits("metric")
-        Prefs.store.edit().putBoolean(LiveNotifications.PRAYER_KEY, true).putBoolean(LiveNotifications.WEATHER_KEY, true).putLong(LiveNotifications.WEATHER_SINCE, now)
+        Prefs.store.edit().putBoolean(LiveNotifications.WEATHER_KEY, true).putBoolean(LiveNotifications.WEATHER_BAR, true)
+            .putLong(LiveNotifications.WEATHER_SINCE, now)
             .putString("live.weather.snap", """{"t":10,"c":2,"d":true,"p":"İstanbul","at":${now - 60_000},"hi":10,"lo":6}""").apply()
         LiveNotifications.sync(c, now)
-        val n = active().single()
-        assertTrue(n.extras.getString("android.title")!!.startsWith("10°"))
-        assertTrue(n.extras.getCharSequence("android.bigText").toString().contains("Open-Meteo.com"))
-        // Yalnız vakit açıkken: ayrı bildirim, sayaçsız
-        LiveNotifications.setWeather(c, false, both = true)
-        val p = active().single()
+        assertTrue(active().single().extras.getString("android.title")!!.startsWith("10°"))
+        LiveNotifications.setPrayer(c, true)
+        assertEquals(false, Prefs.store.getBoolean(LiveNotifications.WEATHER_KEY, true))
+        assertEquals(true, Prefs.store.getBoolean(LiveNotifications.WEATHER_BAR, false))
+        val ns = active()
+        assertEquals(2, ns.size)
+        val p = ns.single { it.extras.getString("android.title")?.startsWith("10°") != true }
         assertEquals(false, p.extras.getBoolean("android.showChronometer"))
-        assertEquals(false, p.extras.getBoolean("android.showWhen"))
+        LiveNotifications.setWeather(c, true)
+        assertEquals(false, Prefs.store.getBoolean(LiveNotifications.PRAYER_KEY, true))
+        assertEquals(1, active().size)
     }
 }

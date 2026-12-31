@@ -33,13 +33,8 @@ enum LiveActivities {
         var wanted: [String: Want] = [:]
         // Zamanlayıcı ve güneş sayacı kalktı (28 Aralık 2026, patronun isteği)
         for w in [stopwatch(), prayer(now), weather(now), clock(now)].compactMap({ $0 }) { wanted[w.attributes.id] = w }
-        // Hava kartı açıksa sıradaki vakit ayrı kart değil, hava kartında tek satır (29 Aralık 2026, patronun kararı
-        // soru 28: iki kart üst üste biniyordu, hava dokunmadan görünmüyordu)
-        if var w = wanted["weather"], let p = wanted.removeValue(forKey: "prayer") {
-            w.state.prayers = [SaatActivityAttributes.ContentState.Step(date: p.state.date, title: p.state.title, subtitle: "")]
-                + (p.state.later ?? []).map { .init(date: $0.date, title: $0.title, subtitle: "") }
-            wanted["weather"] = w
-        }
+        // Kilit ekranında aynı anda tek gösterim: hava ya da sıradaki vakit; ikisi birbirini kapatır. Dinamik Ada'da yalnız
+        // hava (31 Aralık 2026, patronun isteği; 29 Aralık'taki "hava kartında vakit satırı" kalktı)
         for a in Activity<SaatActivityAttributes>.activities where a.activityState == .active || a.activityState == .stale {
             if let w = wanted.removeValue(forKey: a.attributes.id), w.attributes.kind == a.attributes.kind {
                 if a.content.state != w.state || a.activityState == .stale {
@@ -112,7 +107,7 @@ enum LiveActivities {
         guard start > 0 else { return nil }
         let from = Date(timeIntervalSinceReferenceDate: start - acc)
         return (SaatActivityAttributes(kind: "stopwatch", id: "stopwatch"),
-                .init(date: from, start: from, title: L("tools.hub.cards.stopwatch.name"), subtitle: ""), nil)
+                .init(date: from, start: from, title: L("tools.hub.cards.stopwatch.name"), subtitle: "", island: false), nil)
     }
 
     /// Çalışan pomodoro aşaması
@@ -145,7 +140,8 @@ enum LiveActivities {
 
     /// Sıradaki vakit (Ayarlar: Vakitler › "Kilit ekranında sıradaki vakit"); Ramazan'da akşam iftar, imsak sahur
     private static func prayer(_ now: Date) -> Want? {
-        guard UserDefaults.standard.object(forKey: prayerKey) as? Bool ?? true else { return nil }
+        // Varsayılan kapalı (kilit ekranında varsayılan hava); açılınca kilit ekranındaki hava kapanır
+        guard UserDefaults.standard.bool(forKey: prayerKey) else { return nil }
         let place = AppPlace.stored()
         guard let next = place.schedule.next(after: now) else { return nil }
         let yesterday = now.addingTimeInterval(-86_400)

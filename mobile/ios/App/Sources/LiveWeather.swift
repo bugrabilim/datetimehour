@@ -21,7 +21,7 @@ enum LiveWeather {
     static var islandOn: Bool {
         if let g = group, g.object(forKey: islandKey) != nil { return g.bool(forKey: islandKey) }
         if UserDefaults.standard.object(forKey: islandKey) != nil { return UserDefaults.standard.bool(forKey: islandKey) }
-        return lockOn
+        return lockOn || UserDefaults.standard.bool(forKey: "live.prayer")
     }
 
     /// Etkinlik açık mı (kilit ekranı ya da Dinamik Ada)
@@ -32,6 +32,7 @@ enum LiveWeather {
 
     /// İkisi birden (Denetim Merkezi düğmesi, hava sayfasına ilk giriş)
     static func setOn(_ on: Bool) {
+        if on { UserDefaults.standard.set(false, forKey: "live.prayer") }
         for k in [key, islandKey] {
             group?.set(on, forKey: k)
             UserDefaults.standard.set(on, forKey: k)
@@ -41,6 +42,8 @@ enum LiveWeather {
     /// Tek anahtar (kilit ekranı ya da Dinamik Ada); öbürünün kaydı yoksa eski değeri yazılır
     static func set(_ on: Bool, key k: String) {
         let lock = lockOn, island = islandOn
+        // Kilit ekranında tek gösterim: hava açılınca sıradaki vakit kapanır (31 Aralık 2026, patronun isteği)
+        if on && k == key { UserDefaults.standard.set(false, forKey: "live.prayer") }
         for d in [group, UserDefaults.standard].compactMap({ $0 }) {
             d.set(lock, forKey: key)
             d.set(island, forKey: islandKey)

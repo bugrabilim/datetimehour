@@ -7,6 +7,8 @@ struct NotificationSettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @AppStorage(NotificationPrefs.enabledKey) private var enabled = true
+    /// Kilit ekranında sıradaki vakit (31 Aralık 2026, patronun isteği; varsayılan kapalı, açılınca kilit ekranındaki hava kapanır)
+    @AppStorage(LiveActivities.prayerKey) private var livePrayer = false
     @AppStorage(NotificationPrefs.prayersKey) private var prayersRaw = NotificationPrefs.defaultPrayers
     @AppStorage(NotificationPrefs.leadKey) private var lead = 0
     @AppStorage(SoundMode.key) private var sound = SoundMode.adhan.rawValue
@@ -100,6 +102,14 @@ struct NotificationSettingsView: View {
                 // Diğer hatırlatmalar (27 Aralık 2026, patronun isteği; Ayarlar › Bildirimler'den taşındı): Ramazan'da ve
                 // önceki hafta sahur alarmı, Cuma, Rashdul Qiblat, sünnet oruçlar. Android'deki NotificationSettingsScreen ile aynı.
                 Section(L("notify.otherTitle")) {
+                    Toggle(isOn: $livePrayer) { BoxLabel(L("live.prayer.toggle"), duo: "mosque", tint: Theme.accent) }
+                        .tint(Theme.accent)
+                        .onChange(of: livePrayer) { _, on in
+                            Task {
+                                if on { await LiveWeather.apply(false, key: LiveWeather.key) }
+                                LiveActivities.sync()
+                            }
+                        }
                     let phase = Ramadan.state(CalendarDay(Date(), timeZone: PlaceModel.shared.place.zone)).phase
                     if phase == .soon || phase == .during { SahurAlarmPicker() }
                     featureRow(.friday, $friday)

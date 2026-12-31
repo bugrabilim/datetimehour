@@ -44,7 +44,8 @@ object LiveNotifications {
     const val WEATHER_BAR = "live.weather.island"
     const val CLOCK_BAR = "live.clock.island"
     fun bar(barKey: String, lockKey: String): Boolean =
-        if (Prefs.store.contains(barKey)) Prefs.store.getBoolean(barKey, false) else Prefs.store.getBoolean(lockKey, false)
+        if (Prefs.store.contains(barKey)) Prefs.store.getBoolean(barKey, false)
+        else Prefs.store.getBoolean(lockKey, false) || (barKey == WEATHER_BAR && Prefs.store.getBoolean(PRAYER_KEY, false))
     private fun anyOn(lockKey: String, barKey: String) = Prefs.store.getBoolean(lockKey, false) || bar(barKey, lockKey)
 
     /** Hava bildirimi açık ve süresi dolmadı mı */
@@ -98,20 +99,16 @@ object LiveNotifications {
         val swStart = sp.getLong("sw.start", 0L)
         if (swStart > 0) {
             items += Item("stopwatch", L("tools.hub.cards.stopwatch.name"), "", swStart - sp.getLong("sw.acc", 0L), false,
-                Tab.TOOLS, "stopwatch", R.drawable.ic_stat_alarm)
+                Tab.TOOLS, "stopwatch", R.drawable.ic_stat_alarm, bar = false)
         }
-        val prayer = if (sp.getBoolean(PRAYER_KEY, true)) prayerItem(now) else null
+        // Kilit ekranında aynı anda tek gösterim: hava ya da sıradaki vakit (vakit varsayılan kapalı; açılınca kilit
+        // ekranındaki hava kapanır). Durum çubuğunda yalnız hava (31 Aralık 2026, patronun isteği)
+        val prayer = if (sp.getBoolean(PRAYER_KEY, false)) prayerItem(now) else null
         prayer?.let { items += it.first }
         // Güneş sayacı Mevsimler'le birlikte kalktı (28 Aralık 2026)
         val sun: Pair<Item, Long>? = null
         sun?.let { items += it.first }
-        var weather = if (weatherLive(now)) weatherItem(now) else null
-        // Hava açıksa sıradaki vakit ayrı bildirim değil, hava bildiriminde tek satır; durum çubuğu çipinde yalnız hava
-        // (29 Aralık 2026, patronun kararı soru 28 ve isteği: "Dinamik adada sadece hava durumu")
-        if (weather != null && prayer != null) {
-            items.remove(prayer.first)
-            weather = weather.withLine(prayer.first.title)
-        }
+        val weather = if (weatherLive(now)) weatherItem(now) else null
         weather?.let { items += it }
         // Canlı saat: gece yarısından geçen süre sistemin sayacıyla akar (saat:dakika:saniye); gece yarısında yeni gün
         val clockAt = if (clockLive(now)) {
@@ -162,13 +159,26 @@ object LiveNotifications {
     /** Aç/kapa (Hava ekranı, bildirimdeki Kapat, Hızlı Ayarlar kutucuğu): açınca güncel hava alınıp bildirim çizilir */
     /** Varsayılan açık (27 Aralık 2026, patronun isteği): kişi hiç seçmediyse hava sayfasına ilk girişte açılır */
     fun enableByDefault(c: Context) {
-        if (!Prefs.store.contains(WEATHER_KEY)) setWeather(c, true)
+        if (Prefs.store.contains(WEATHER_KEY)) return
+        // Kilit ekranında sıradaki vakit seçildiyse hava yalnız durum çubuğunda
+        if (Prefs.store.getBoolean(PRAYER_KEY, false)) {
+            Prefs.store.edit().putBoolean(WEATHER_KEY, false).apply()
+            setWeather(c, true, WEATHER_BAR)
+        } else setWeather(c, true)
+    }
+
+    /** Kilit ekranında sıradaki vakit (vakit bildirimleri sayfasında); açılınca kilit ekranındaki hava kapanır */
+    fun setPrayer(c: Context, on: Boolean) {
+        Prefs.store.edit().putBoolean(PRAYER_KEY, on).apply()
+        if (on && Prefs.store.getBoolean(WEATHER_KEY, false)) setWeather(c, false, WEATHER_KEY) else sync(c.applicationContext)
     }
 
     /** key = WEATHER_KEY kilit ekranı, WEATHER_BAR durum çubuğu; both: ikisi birden (Hızlı Ayarlar kutucuğu) */
     fun setWeather(c: Context, on: Boolean, key: String = WEATHER_KEY, both: Boolean = false) {
         val app = c.applicationContext
         val e = Prefs.store.edit()
+        // Kilit ekranında tek gösterim: hava açılınca sıradaki vakit kapanır
+        if (on && (both || key == WEATHER_KEY)) e.putBoolean(PRAYER_KEY, false)
         if (both) e.putBoolean(WEATHER_BAR, on)
         else if (key == WEATHER_KEY && !Prefs.store.contains(WEATHER_BAR)) e.putBoolean(WEATHER_BAR, Prefs.store.getBoolean(WEATHER_KEY, false))
         e.putBoolean(if (both) WEATHER_KEY else key, on).putLong(WEATHER_SINCE, System.currentTimeMillis()).apply()
@@ -197,7 +207,7 @@ object LiveNotifications {
             lock = Prefs.store.getBoolean(WEATHER_KEY, false), bar = bar(WEATHER_BAR, WEATHER_KEY))
     }
 
-    private fun Item.withLine(line: String) = Item(key, title, if (text.isEmpty()) line else "$line\n$text", whenMs, countDown,
+    @Suppress("unused") private fun Item.withLine(line: String) = Item(key, title, if (text.isEmpty()) line else "$line\n$text", whenMs, countDown,
         tab, tool, icon, chip, lock, bar, timer)
 
     /** Sıradaki vakit ve o vaktin anı: geri sayım yok, çip yok (yalnız kilit ekranı ve bildirim alanı) */

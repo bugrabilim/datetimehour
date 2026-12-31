@@ -202,7 +202,7 @@ internal fun FeatureToggle(f: NotifyFeature, icon: String, tint: Color, changed:
 }
 
 @Composable
-private fun ToggleRow(icon: String, tint: Color, title: String, note: String, on: Boolean, onChange: (Boolean) -> Unit) {
+internal fun ToggleRow(icon: String, tint: Color, title: String, note: String, on: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         Modifier.fillMaxWidth().clickable { onChange(!on) }.padding(horizontal = 12.dp, vertical = 4.dp).heightIn(min = 36.dp),
         verticalAlignment = Alignment.CenterVertically,
