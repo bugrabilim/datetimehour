@@ -58,8 +58,8 @@ pt:pt_BR:pt-BR:n:BR:pt-PT/PT hi:hi_IN:hi:n:-:- bn:bn_BD:bn-BD:n:-:-"
 ITEMS="-date,week,next,prayers,-upcoming,-world,-weather,-sun,-globe"
 ITEMS_N="-date,week,world,sun,-next,-prayers,-upcoming,-weather,-globe"
 # Alt çubuk yeni kurulumdaki gibi: Saat · Hava · Takvim · Ekle · Tümü; açılan sekme çubukta değilse eklenir (yoksa üstte
-# geri düğmesi çıkar). Sıra (24 Aralık 2026, patronun onayı, soru 117): saat, vakitler, takvim, hava, dünya, araçlar, gece;
-# nötr vitrinde vakitler sonda. İmsakiye ve uyku sette yok.
+# geri düğmesi çıkar). Sıra (31 Aralık 2026, patronun isteği): saat (analog), hava, vakitler, dünya, takvim, araçlar; nötr
+# vitrinde vakitler sonda. Gece modu, imsakiye ve uyku sette yok.
 BASE="weather,calendar"; BAR_PRAYER="weather,calendar,prayer"; BAR_WORLD="weather,calendar,world"
 
 takvim() { # dil bölge klasör dosya ülke ("-": özel günsüz, "m": Türkiye ve dini günler açık)
@@ -75,7 +75,7 @@ takvim() { # dil bölge klasör dosya ülke ("-": özel günsüz, "m": Türkiye 
 shots() { # cihaz önek (""|"ipad-") dil bölge klasör vitrin ülke
   local pre=$1 i=1 key keys
   shift
-  if [ "$4" = m ]; then keys="saat vakitler takvim hava dunya araclar gece"; else keys="saat takvim hava dunya araclar gece vakitler"; fi
+  if [ "$4" = m ]; then keys="saat hava vakitler dunya takvim araclar"; else keys="saat hava dunya takvim araclar vakitler"; fi
   for key in $keys; do
     local f="${pre}0$i-$key"
     case $key in
@@ -102,7 +102,7 @@ ipad() { shots "ipad-" "$@"; }
 extras() { # cihaz (phone|ipad) dil bölge klasör ülke ek klasörler: kopyala, ülke farklıysa takvimi yeniden çek
   if [ "$6" = - ]; then return 0; fi
   local pat cal E f c
-  if [ "$1" = phone ]; then pat='[0-9]*.png'; cal=02-takvim; else pat='ipad-*.png'; cal=ipad-02-takvim; fi  # ek klasörler hep nötr vitrin
+  if [ "$1" = phone ]; then pat='[0-9]*.png'; cal=04-takvim; else pat='ipad-*.png'; cal=ipad-04-takvim; fi  # ek klasörler hep nötr vitrin
   for E in ${6//,/ }; do
     f=${E%/*}; c=${E#*/}
     mkdir -p "$OUT/$f"

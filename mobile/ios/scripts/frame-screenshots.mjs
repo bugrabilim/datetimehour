@@ -89,7 +89,10 @@ function page({ w, h, img, lang, title, sub, kind, key = "", island = true }) {
   body { font-family: ${fontsFor(lang)}; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; align-items: center;
     background: ${night ? "radial-gradient(60% 45% at 12% 52%, rgba(255,186,110,.30), rgba(255,186,110,0) 70%), linear-gradient(180deg, #1d2536 0%, #2a3247 55%, #363d52 100%)"
       : `radial-gradient(90% 55% at 50% 78%, rgba(255,255,255,.16), rgba(255,255,255,0) 70%), radial-gradient(70% 40% at 100% 0%, rgba(255,255,255,.10), rgba(255,255,255,0) 70%), ${bg}`}; }
-  header { width: 100%; padding: calc(var(--base) * 0.085) calc(var(--base) * 0.07) 0; text-align: center; position: relative; z-index: 3; }
+  /* Başlık alanı sabit yükseklikte: tek ya da iki satırlı başlıkta cihaz her görselde aynı yükseklikte başlar (31 Aralık 2026,
+     patronun isteği "görseller tek hizada olsun"); sığmayan başlık sayfadaki betikte küçültülür */
+  header { width: 100%; flex: none; height: calc(var(--base) * ${tablet ? 0.42 : 0.45}); overflow: hidden;
+    padding: calc(var(--base) * 0.085) calc(var(--base) * 0.07) 0; text-align: center; position: relative; z-index: 3; }
   h1 { font-size: calc(var(--base) * ${tablet ? 0.084 : 0.098}); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em;
     color: ${night ? "#efece6" : "#ffffff"}; text-wrap: balance; }
   p { margin-top: calc(var(--base) * 0.03); font-size: calc(var(--base) * 0.044); line-height: 1.28; font-weight: 600;
@@ -108,6 +111,11 @@ function page({ w, h, img, lang, title, sub, kind, key = "", island = true }) {
   const scene = night ? `<div class="lamp"><div class="glow"></div><div class="shade"></div><div class="stem"></div><div class="foot"></div></div>
     <div class="books"><i></i><i></i><i></i></div><div class="table"></div><div class="stand"></div>` : "";
   const fit = `(() => {
+    const hd = document.querySelector("header"), h1 = hd.querySelector("h1"), pp = hd.querySelector("p");
+    for (let i = 0; i < 30 && hd.scrollHeight > hd.clientHeight + 1; i++) {
+      h1.style.fontSize = parseFloat(getComputedStyle(h1).fontSize) * 0.95 + "px";
+      pp.style.fontSize = parseFloat(getComputedStyle(pp).fontSize) * 0.97 + "px";
+    }
     const st = document.querySelector(".stage"), cs = getComputedStyle(st);
     const availH = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     const maxW = st.clientWidth * ${tablet ? 0.88 : night ? 0.74 : 0.86};

@@ -15,7 +15,7 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Google Play mağaza görselleri için ham ekranlar (8 Aralık 2026, patronun kararı, soru 84): 23 Play dilinin her biri
- * için 7 ekran, App Store'daki sırayla (24 Aralık 2026: saat, vakitler, takvim, hava, dünya, araçlar, gece;
+ * için 6 ekran, App Store'daki sırayla (31 Aralık 2026: saat [analog], hava, vakitler, dünya, takvim, araçlar; gece yok;
  * Vakitler'i başta göstermeyen dillerde vakitler sonda) (mobile/ios/scripts/store-screenshots.sh). Yalnız istenince çalışır:
  *   ./gradlew :app:testDebugUnitTest --tests '*PlayStoreScreensTest*' -Pplay.shots
  * Çıktı: app/build/screens/play/<Play dili>/0N-<başlık anahtarı>.png; çerçeve ve başlık
@@ -98,8 +98,8 @@ class PlayStoreScreensTest {
             java.io.File(d).mkdirs()
             val (vitrin, country) = v.split(":")
             val m = vitrin == "m"
-            val shots = if (m) listOf("saat", "vakitler", "takvim", "hava", "dunya", "araclar", "gece")
-                else listOf("saat", "takvim", "hava", "dunya", "araclar", "gece", "vakitler")
+            val shots = if (m) listOf("saat", "hava", "vakitler", "dunya", "takvim", "araclar")
+                else listOf("saat", "hava", "dunya", "takvim", "araclar", "vakitler")
             shots.forEachIndexed { i, key ->
                 val out = "$d/0${i + 1}-$key"
                 when (key) {
