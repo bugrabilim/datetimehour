@@ -333,12 +333,19 @@ struct MoreTilesButton: View {
     var extra: AnyView? = nil
     @State private var open = false
 
+    /// Pencere yüksekliği: başlık + kare satırları (+ anahtar satırı); derleyici tek ifadeyi çözemiyordu
+    private var sheetHeight: CGFloat {
+        let rows: Int = (tiles.count + 2) / 3
+        let extraHeight: Int = extra == nil ? 0 : 64
+        return CGFloat(110 + rows * 86 + extraHeight)
+    }
+
     var body: some View {
         Button { open = true } label: { PageButtonLabel(title: L("common.more"), icon: "square.grid.2x2.fill") }
             .buttonStyle(.plain)
             .sheet(isPresented: $open) {
                 MoreTilesSheet(tiles: tiles, extra: extra) { open = false }
-                    .presentationDetents([.height(CGFloat(110 + ((tiles.count + 2) / 3) * 86 + (extra == nil ? 0 : 64)))])
+                    .presentationDetents([.height(sheetHeight)])
                     .presentationDragIndicator(.visible)
             }
     }
