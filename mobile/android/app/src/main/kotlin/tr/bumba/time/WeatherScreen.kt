@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.Instant
+import kotlinx.coroutines.launch
 
 /**
  * Hava durumu sekmesi (iOS'taki WeatherView): seçili konum için güncel durum, saatlik (24 saat) ve 7 günlük tahmin.
@@ -81,7 +82,43 @@ fun WeatherScreen() {
         }
         return
     }
-    val place = AppPlace.current()
+    // Kayıtlı yerler arasında sağa sola kaydırarak geçiş (1 Ocak 2027, patronun isteği): ilk sayfa seçili yer, sonra kayıtlı
+    // yerler; kayıtlı yer yoksa İstanbul (seçili yer İstanbul'sa Antalya). Seçili yeri değiştirmez, yalnız bu sayfada.
+    val current = AppPlace.current()
+    val places = WeatherPlaces.list(current)
+    val pager = androidx.compose.foundation.pager.rememberPagerState { places.size }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    LaunchedEffect(current.id) { pager.scrollToPage(0) }
+    val shownId = places.getOrNull(pager.currentPage)?.id
+    LaunchedEffect(shownId, pager.currentPage) { WeatherPlaces.viewed = if (pager.currentPage == 0) null else places.getOrNull(pager.currentPage) }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { WeatherPlaces.viewed = null } }
+    androidx.compose.foundation.pager.HorizontalPager(pager, Modifier.fillMaxSize(), key = { places.getOrNull(it)?.id ?: "$it" }) { page ->
+        val p = places.getOrElse(page) { current }
+        WeatherPage(p, page, places.size, onMoon = { moonPage = true }, onHome = { scope.launch { pager.animateScrollToPage(0) } })
+    }
+}
+
+/** Hava sayfalarının listesi: seçili yer + kayıtlı yerler (aynı yer bir kez); kayıtlı yer yoksa İstanbul ya da Antalya.
+ *  [viewed] ilk sayfa dışındaki görünen yer (zemindeki hava onu izler). */
+object WeatherPlaces {
+    var viewed by mutableStateOf<AppPlace?>(null)
+
+    private fun isIstanbul(p: AppPlace): Boolean {
+        val ist = Province.find("istanbul")
+        return p.id == "istanbul" || p.id.startsWith("d:istanbul:") || km(p.lat, p.lon, ist.lat, ist.lon) < 60
+    }
+
+    fun list(current: AppPlace): List<AppPlace> {
+        val same = { p: AppPlace -> km(p.lat, p.lon, current.lat, current.lon) < 5 }
+        val saved = Prefs.savedPlaces.map { AppPlace.byId(it) }.filterNot(same).distinctBy { it.id }
+        if (saved.isNotEmpty()) return listOf(current) + saved
+        val def = AppPlace.of(Province.find(if (isIstanbul(current)) "antalya" else "istanbul"))
+        return listOf(current, def)
+    }
+}
+
+@Composable
+private fun WeatherPage(place: AppPlace, index: Int, count: Int, onMoon: () -> Unit, onHome: () -> Unit) {
     var data by remember(place.lat, place.lon) { mutableStateOf(WeatherCache.cached(place.lat, place.lon)) }
     var failed by remember { mutableStateOf(false) }
     var attempt by remember { mutableIntStateOf(0) }
@@ -120,7 +157,18 @@ fun WeatherScreen() {
         // dokunulamıyor). iOS'ta da aynı yerde.
         val d = data
         Row(Modifier.fillMaxWidth().padding(start = 40.dp, end = 6.dp, top = 4.dp), horizontalArrangement = Arrangement.End) {
-            PlacePicker(Modifier.heightIn(min = 48.dp))
+            if (index == 0) PlacePicker(Modifier.heightIn(min = 48.dp))
+            else Row(Modifier.heightIn(min = 48.dp).clickable(onClick = onHome).padding(vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                DuoIcon("pin", 18.dp, Theme.c.accent)
+                Text(place.name, color = Theme.c.accent, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            }
+        }
+        // Sayfa noktaları: kaçıncı yerde olunduğu
+        if (count > 1) Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.offset(y = (-10).dp)) {
+            repeat(count) { i ->
+                Box(Modifier.size(7.dp).clip(RoundedCornerShape(50)).background(if (i == index) Theme.c.text else Theme.c.text.copy(alpha = 0.35f)))
+            }
         }
         when {
             d != null -> {
@@ -136,7 +184,7 @@ fun WeatherScreen() {
                 ReorderColumn(shown, onOrder = { v ->
                     val rest = WeatherCards.order(orderRaw).filter { it !in onSet }
                     orderRaw = (v + rest).joinToString(","); Prefs.store.edit().putString(WeatherCards.KEY, orderRaw).apply()
-                }) { id -> CompositionLocalProvider(LocalDailyAnchor provides anchor) { WeatherCardContent(id, d, place) { moonPage = true } } }
+                }) { id -> CompositionLocalProvider(LocalDailyAnchor provides anchor) { WeatherCardContent(id, d, place, onMoon) } }
                 if (editing) WeatherCardsDialog(WeatherCards.order(orderRaw), onSet, onOrder = { list, on ->
                     orderRaw = list.joinToString(","); Prefs.store.edit().putString(WeatherCards.KEY, orderRaw).apply()
                     onSet = on; WeatherCards.saveOn(on)

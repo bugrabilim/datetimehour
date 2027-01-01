@@ -100,6 +100,23 @@ class MoreScreensTest {
         shot("tr-hava-kartlar", qualifiers = "tr-h5200dp") { WeatherScreen() }
     }
 
+    /** Hava sayfasında kayıtlı yerler arasında kaydırma (1 Ocak 2027): kayıtlı yer yoksa İstanbul, İstanbul'daysa Antalya */
+    @Test fun weatherPlaces() {
+        Prefs.saveSavedPlaces(emptyList())
+        Prefs.saveProvince("istanbul")
+        org.junit.Assert.assertEquals(listOf("istanbul", "antalya"), WeatherPlaces.list(AppPlace.current()).map { it.id })
+        Prefs.saveProvince("d:istanbul:kadikoy")
+        org.junit.Assert.assertEquals("antalya", WeatherPlaces.list(AppPlace.current())[1].id)
+        Prefs.saveProvince("ankara")
+        org.junit.Assert.assertEquals(listOf("ankara", "istanbul"), WeatherPlaces.list(AppPlace.current()).map { it.id })
+        Prefs.saveSavedPlaces(listOf("ankara", "izmir", "bursa"))
+        org.junit.Assert.assertEquals(listOf("ankara", "izmir", "bursa"), WeatherPlaces.list(AppPlace.current()).map { it.id })
+        Prefs.saveSavedPlaces(emptyList())
+        Prefs.saveProvince("istanbul")
+        seedWeather()
+        shot("tr-hava-yerler") { WeatherScreen() }
+    }
+
     /** Eski kayıtta saatlik kart kapalı ve aşağıdaysa bir kez açılıp 10 günlüğün üstüne gelir (27 Aralık 2026) */
     @Test fun weatherHourlyMigration() {
         Prefs.saveProvince("istanbul")

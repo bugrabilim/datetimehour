@@ -281,7 +281,7 @@ fun Root(start: Int) {
     Box(Modifier.fillMaxSize()) {
     if (clockWx) {
         // Atıf sayfanın akışında (saat ekranında saatin altında, hava sekmesinde verinin altında); hafif karartma okunurluk için
-        AnimatedBackground(FullscreenBackground.WEATHER, Modifier.fillMaxSize(), attribution = false)
+        AnimatedBackground(FullscreenBackground.WEATHER, Modifier.fillMaxSize(), attribution = false, at = WeatherPlaces.viewed)
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.25f)))
     }
     CompositionLocalProvider(LocalColors provides if (clockWx) AccentPalette.find(Prefs.accent).colors(true) else Theme.c) {

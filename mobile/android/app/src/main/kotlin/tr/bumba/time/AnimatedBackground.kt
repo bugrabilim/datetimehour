@@ -132,7 +132,7 @@ object SkyMath {
  * `attribution` Open-Meteo atfını gösterir (hava sekmesinde atıf zaten sayfada).
  */
 @Composable
-fun AnimatedBackground(kind: FullscreenBackground, modifier: Modifier = Modifier, scene: WeatherScene? = null, attribution: Boolean = true) {
+fun AnimatedBackground(kind: FullscreenBackground, modifier: Modifier = Modifier, scene: WeatherScene? = null, attribution: Boolean = true, at: AppPlace? = null) {
     val context = LocalContext.current
     val still = remember {
         runCatching { Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }.getOrDefault(false)
@@ -144,12 +144,12 @@ fun AnimatedBackground(kind: FullscreenBackground, modifier: Modifier = Modifier
         val start = withInfiniteAnimationFrameMillis { it }
         while (true) withInfiniteAnimationFrameMillis { t = (it - start) / 1000.0 }
     }
-    val place = AppPlace.current()
+    val place = at ?: AppPlace.current()
     val landMask = if (kind == FullscreenBackground.DOTS) remember { GenArt.landMask(context) } else null
     val accent = Theme.c.accent
     val accent2 = Theme.c.accent2
     // Hava durumu arka planı: seçili yerin güncel havası (Open-Meteo, 15 dk önbellek)
-    var fetched by remember { mutableStateOf(WeatherCache.cached(place.lat, place.lon)?.let { WeatherScene.of(it.current) }) }
+    var fetched by remember(place.id) { mutableStateOf(WeatherCache.cached(place.lat, place.lon)?.let { WeatherScene.of(it.current) }) }
     if (kind == FullscreenBackground.WEATHER && scene == null) LaunchedEffect(place.id) {
         while (true) {
             runCatching { WeatherCache.weather(place.lat, place.lon) }.getOrNull()?.let { fetched = WeatherScene.of(it.current) }

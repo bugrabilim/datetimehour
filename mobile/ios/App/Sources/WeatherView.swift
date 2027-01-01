@@ -7,6 +7,47 @@ import SaatCore
 /// Sağlayıcı Apple WeatherKit (Apple Developer üyeliğinde ayda 500.000 çağrı dahil). Apple'ın şartı gereği
 /// "Apple Hava Durumu" işareti ve yasal bilgiler bağlantısı ekranda gösterilir.
 struct WeatherView: View {
+    /// Kayıtlı yerler arasında sağa sola kaydırarak geçiş (1 Ocak 2027, patronun isteği): ilk sayfa seçili yer, sonra kayıtlı
+    /// yerler; kayıtlı yer yoksa İstanbul (seçili yer İstanbul'sa Antalya). Seçili yeri değiştirmez, yalnız bu sayfada.
+    @AppStorage(SavedPlaces.key) private var savedRaw = ""
+    @State private var page = 0
+
+    var body: some View {
+        let current = PlaceModel.shared.place
+        let places = WeatherPlaces.list(current, saved: savedRaw)
+        TabView(selection: $page) {
+            ForEach(Array(places.enumerated()), id: \.offset) { i, p in
+                WeatherPage(place: p, index: i, count: places.count) { withAnimation { page = 0 } }.tag(i)
+            }
+        }
+        .tabViewStyle(.page(indexDisplayMode: .never))
+        .onChange(of: current.id) { _, _ in page = 0 }
+    }
+}
+
+/// Hava sayfalarının listesi: seçili yer + kayıtlı yerler (aynı yer bir kez); kayıtlı yer yoksa İstanbul ya da Antalya
+enum WeatherPlaces {
+    private static func km(_ a: AppPlace, _ lat: Double, _ lon: Double) -> Double {
+        CLLocation(latitude: a.lat, longitude: a.lon).distance(from: CLLocation(latitude: lat, longitude: lon)) / 1000
+    }
+
+    static func list(_ current: AppPlace, saved raw: String) -> [AppPlace] {
+        var seen = Set<String>()
+        let saved = raw.split(separator: "|").map { AppPlace.byID(String($0)) }
+            .filter { km($0, current.lat, current.lon) >= 5 && seen.insert($0.id).inserted }
+        if !saved.isEmpty { return [current] + saved }
+        let ist = Province.find("istanbul")
+        let inIstanbul = current.id == "istanbul" || current.id.hasPrefix("d:istanbul:") || km(current, ist.lat, ist.lon) < 60
+        return [current, AppPlace(province: Province.find(inIstanbul ? "antalya" : "istanbul"))]
+    }
+}
+
+/// Tek yerin hava sayfası
+struct WeatherPage: View {
+    let place: AppPlace
+    let index: Int
+    let count: Int
+    let onHome: () -> Void
     /// Birim değişince yeniden çizilir
     @AppStorage("units") private var units = Units.systemDefault
     @State private var data: Weather?
@@ -34,18 +75,34 @@ struct WeatherView: View {
     @State private var editingCards = false
     @Environment(\.colorScheme) private var colorScheme
 
-    private var zone: TimeZone { PlaceModel.shared.place.zone }
+    private var zone: TimeZone { place.zone }
     /// Sayfanın zeminindeki hava sahnesi (veri geldiyse; 27 Aralık 2026, patronun isteği: hep açık, kapatma yok)
     private var pageScene: WeatherScene? { data.map { WeatherScene($0.currentWeather) } }
 
     var body: some View {
-        let place = PlaceModel.shared.place
         ScrollView {
             VStack(spacing: 18) {
                 // Başlık yok; konum sağ üstte, köşeden içeride (27 Aralık 2026, patronun isteği: bazı telefonlarda en köşeye
                 // dokunulamıyor). Android'de de aynı yerde.
-                HStack { Spacer(minLength: 40); PlacePicker(font: .headline).lineLimit(1).frame(minHeight: 44) }
-                    .padding(.trailing, 6).padding(.top, 4)
+                HStack {
+                    Spacer(minLength: 40)
+                    if index == 0 { PlacePicker(font: .headline).lineLimit(1).frame(minHeight: 44) }
+                    else {
+                        Button(action: onHome) {
+                            HStack(spacing: 6) { DuoIcon(name: "pin", size: 18, color: Theme.accent); Text(place.name).font(.headline) }
+                                .foregroundStyle(Theme.accent).lineLimit(1).frame(minHeight: 44)
+                        }.buttonStyle(.plain)
+                    }
+                }
+                .padding(.trailing, 6).padding(.top, 4)
+                // Sayfa noktaları: kaçıncı yerde olunduğu
+                if count > 1 {
+                    HStack(spacing: 6) {
+                        ForEach(0..<count, id: \.self) { i in
+                            Circle().fill(Theme.text.opacity(i == index ? 1 : 0.35)).frame(width: 7, height: 7)
+                        }
+                    }.padding(.top, -10).accessibilityHidden(true)
+                }
                 if let d = data {
                     current(d)
                     // Kartlar aşağıda (27 Aralık 2026, patronun isteği): kaydırmadan 10 günlük tahminin ilk üç günü ekranın
