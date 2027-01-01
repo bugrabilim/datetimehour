@@ -46,7 +46,7 @@ final class AccountSync {
     private(set) var records = 0
 
     private let d = UserDefaults.standard
-    private static let syncKey = "account.sync", syncUserKey = "account.syncUser"
+    private static let syncKey = "account.sync", syncUserKey = "account.syncUser", guestKey = "account.guest"
 
     /// Cihazdaki değer JSON ilkel değeri olarak; yoksa nil
     func encode(_ key: String) -> String? {
@@ -101,11 +101,30 @@ final class AccountSync {
         (d.data(forKey: Self.syncKey).flatMap { try? JSONSerialization.jsonObject(with: $0) } as? [String: [String: Any]]) ?? [:]
     }
 
-    /// Çıkışta ve silmede eşitleme durumu unutulur (cihazdaki kayıtlar kalır)
+    /// Çıkışta, silmede ve oturum düşünce eşitleme durumu unutulur ve cihazdaki kayıtlar girişten önceki hâline döner
+    /// (1 Ocak 2027, patronun bildirimi: girişle gelen dünya saatleri çıkışta kalıyordu). Hesaptaki değişiklikler hesapta
+    /// durur, yeniden girişte gelir.
     func forget() {
+        restoreGuest()
         d.removeObject(forKey: Self.syncKey)
         d.removeObject(forKey: Self.syncUserKey)
         accountBadges = 0; records = 0; askBadges = 0
+    }
+
+    /// Girişten önceki kayıtlar: hesapla ilk eşitlemede hesaptaki değerler yazılmadan önce bir kez saklanır
+    private func saveGuest() {
+        guard d.object(forKey: Self.guestKey) == nil else { return }
+        var o: [String: Any] = [:]
+        for key in Self.types.keys { o[key] = encode(key).map { $0 as Any } ?? NSNull() }
+        d.set(try? JSONSerialization.data(withJSONObject: o), forKey: Self.guestKey)
+    }
+
+    private func restoreGuest() {
+        guard let data = d.data(forKey: Self.guestKey) else { return }
+        if let o = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+            for key in Self.types.keys { if let v = o[key] { apply(key, v as? String) } }
+        }
+        d.removeObject(forKey: Self.guestKey)
     }
 
     /// Kayıtlar ve rozetler. `first`: girişten hemen sonra; o hesapla ilk eşitlemede hesaptaki değer kazanır, hesapta
@@ -120,6 +139,7 @@ final class AccountSync {
         var map = fresh ? [:] : synced()
         let r = await account.call("GET", "/v1/kayitlar", auth: true)
         guard r.code == 200 else { return false }
+        if fresh { saveGuest() }
         let server = Account.json(r.body)?["kayitlar"] as? [String: [String: Any]] ?? [:]
         var push: [String: Any] = [:]
         for key in Self.types.keys.sorted() {

@@ -90,8 +90,32 @@ object AccountSync {
 
     private fun synced(): JSONObject = runCatching { JSONObject(state?.getString("sync", null) ?: "{}") }.getOrDefault(JSONObject())
 
-    /** Çıkışta ve silmede eşitleme durumu unutulur (cihazdaki kayıtlar kalır) */
-    fun forget() { state?.edit()?.remove("sync")?.remove("syncUser")?.apply(); accountBadges = 0; records = 0; askBadges = 0 }
+    /**
+     * Çıkışta, silmede ve oturum düşünce eşitleme durumu unutulur ve cihazdaki kayıtlar girişten önceki hâline döner
+     * (1 Ocak 2027, patronun bildirimi: girişle gelen dünya saatleri çıkışta kalıyordu). Hesapta yapılan değişiklikler
+     * hesapta durur, yeniden girişte gelir.
+     */
+    fun forget() {
+        restoreGuest()
+        state?.edit()?.remove("sync")?.remove("syncUser")?.apply(); accountBadges = 0; records = 0; askBadges = 0
+    }
+
+    /** Girişten önceki kayıtlar ("guest"): hesapla ilk eşitlemede hesaptaki değerler yazılmadan önce bir kez saklanır */
+    private fun saveGuest() {
+        if (state?.contains("guest") == true) return
+        val o = JSONObject()
+        for (key in TYPES.keys) o.put(key, encode(key) ?: JSONObject.NULL)
+        state?.edit()?.putString("guest", o.toString())?.apply()
+    }
+
+    private fun restoreGuest() {
+        val raw = state?.getString("guest", null) ?: return
+        runCatching {
+            val o = JSONObject(raw)
+            for (key in TYPES.keys) if (o.has(key)) apply(key, if (o.isNull(key)) null else o.getString(key))
+        }
+        state?.edit()?.remove("guest")?.apply()
+    }
 
     /**
      * Kayıtlar ve rozetler. [first]: girişten hemen sonra; o hesapla ilk eşitlemede sunucuda olan değer kazanır, sunucuda
@@ -107,6 +131,7 @@ object AccountSync {
             if (fresh) map = JSONObject()
             val r = Account.call("GET", "/v1/kayitlar", auth = true)
             if (r.code != 200) return false
+            if (fresh) saveGuest()
             val server = JSONObject(r.body).optJSONObject("kayitlar") ?: JSONObject()
             val push = JSONObject()
             for (key in TYPES.keys) {

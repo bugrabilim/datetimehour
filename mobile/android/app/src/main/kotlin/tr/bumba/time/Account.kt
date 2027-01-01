@@ -202,7 +202,7 @@ object Account {
      */
     suspend fun choosePassword(site: String): Result {
         val r = call("POST", "/v1/uyelik/sifre-sec", JSONObject().put("site", site), auth = true)
-        if (r.code == 200 && runCatching { JSONObject(r.body).optBoolean("yenidenGiris") }.getOrDefault(false)) save(null, null)
+        if (r.code == 200 && runCatching { JSONObject(r.body).optBoolean("yenidenGiris") }.getOrDefault(false)) { save(null, null); AccountSync.forget() }
         return if (r.code == 200 || r.code == 404) Result() else Result(errorOf(r))
     }
 
@@ -212,7 +212,7 @@ object Account {
         val r = call("GET", "/api/auth/get-session", auth = true)
         if (r.code == 0) return Result("account.err.network")
         val o = runCatching { JSONObject(r.body) }.getOrNull()
-        if (r.code == 401 || (r.code == 200 && (o == null || !o.has("user")))) { save(null, null); return Result() }
+        if (r.code == 401 || (r.code == 200 && (o == null || !o.has("user")))) { save(null, null); AccountSync.forget(); return Result() }
         if (r.code != 200 || o == null) return Result(errorOf(r))
         save(token, parseUser(o.getJSONObject("user")))
         syncPrefs()
@@ -231,7 +231,7 @@ object Account {
     /** Hesap sayfasının verisi: e-posta, numara, üyelik tarihi, kutlama, profil (JSON) */
     suspend fun load(): Result {
         val r = call("GET", "/v1/hesap", auth = true)
-        if (r.code == 401) { save(null, null); return Result("account.err.generic") }
+        if (r.code == 401) { save(null, null); AccountSync.forget(); return Result("account.err.generic") }
         return if (r.code == 200) Result(data = r.body) else Result(errorOf(r))
     }
 

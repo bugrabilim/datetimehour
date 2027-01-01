@@ -240,6 +240,25 @@ class AccountTest {
         assertTrue(st.getBoolean("h12", false))
     }
 
+    @Test fun signOutRestoresRecordsFromBeforeSignIn() = runBlocking {
+        val st = Prefs.store
+        st.edit().putString("world", "").remove("pomo.goal").apply()
+        fake { m, p, _, _ ->
+            when {
+                p.endsWith("sign-in/email") -> signInResp()
+                p == "/v1/kayitlar" && m == "GET" -> Account.Resp(200, "{\"kayitlar\":{\"world\":{\"v\":\"\\\"london,tokyo\\\"\",\"t\":5},\"pomo.goal\":{\"v\":\"6\",\"t\":5}}}", null)
+                else -> empty
+            }
+        }
+        Account.signIn("ayse@example.com", "Guclu-sifre1")
+        assertEquals("london,tokyo", st.getString("world", null))
+        assertEquals(6, st.getInt("pomo.goal", 0))
+        Account.signOut()
+        // Girişle gelen şehirler çıkışta gider, girişten önceki (boş) liste geri gelir
+        assertEquals("", st.getString("world", null))
+        assertFalse(st.contains("pomo.goal"))
+    }
+
     @Test fun badgesMoveToNewAccountAndAskOnExisting() = runBlocking {
         BadgeStore.hit(Badge.RENK)
         val added = mutableListOf<JSONObject>()
