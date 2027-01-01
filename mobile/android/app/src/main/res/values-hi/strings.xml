@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">जागना</string>
     <string name="alarm_sec_before">अलार्म से पहले</string>
     <string name="alarm_sec_default">डिफ़ॉल्ट</string>
+    <string name="live_one_title">लॉक स्क्रीन पर केवल एक</string>
+    <string name="live_one_toPrayer">लॉक स्क्रीन पर एक समय में केवल एक ही दिख सकता है। मौसम बंद करके अगली नमाज़ का समय दिखाएँ?</string>
+    <string name="live_one_toWeather">लॉक स्क्रीन पर एक समय में केवल एक ही दिख सकता है। अगली नमाज़ का समय बंद करके मौसम दिखाएँ?</string>
+    <string name="live_one_switch">बदलें</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

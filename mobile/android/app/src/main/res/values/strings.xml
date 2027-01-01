@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">Waking up</string>
     <string name="alarm_sec_before">Before the alarm</string>
     <string name="alarm_sec_default">Default</string>
+    <string name="live_one_title">One item on the Lock Screen</string>
+    <string name="live_one_toPrayer">Only one can be shown on the Lock Screen at a time. Turn off the weather and show the next prayer time?</string>
+    <string name="live_one_toWeather">Only one can be shown on the Lock Screen at a time. Turn off the next prayer time and show the weather?</string>
+    <string name="live_one_switch">Switch</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

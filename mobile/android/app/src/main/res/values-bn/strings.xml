@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">জেগে ওঠা</string>
     <string name="alarm_sec_before">অ্যালার্মের আগে</string>
     <string name="alarm_sec_default">ডিফল্ট</string>
+    <string name="live_one_title">লক স্ক্রিনে শুধু একটি</string>
+    <string name="live_one_toPrayer">লক স্ক্রিনে একসাথে শুধু একটি দেখানো যায়। আবহাওয়া বন্ধ করে পরের নামাজের সময় দেখাবেন?</string>
+    <string name="live_one_toWeather">লক স্ক্রিনে একসাথে শুধু একটি দেখানো যায়। পরের নামাজের সময় বন্ধ করে আবহাওয়া দেখাবেন?</string>
+    <string name="live_one_switch">বদলান</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">بیدار شدن</string>
     <string name="alarm_sec_before">پیش از زنگ</string>
     <string name="alarm_sec_default">پیش‌فرض</string>
+    <string name="live_one_title">فقط یک مورد در صفحه قفل</string>
+    <string name="live_one_toPrayer">در صفحه قفل همزمان فقط یکی نمایش داده می‌شود. هوا خاموش و وقت نماز بعدی نمایش داده شود؟</string>
+    <string name="live_one_toWeather">در صفحه قفل همزمان فقط یکی نمایش داده می‌شود. وقت نماز بعدی خاموش و هوا نمایش داده شود؟</string>
+    <string name="live_one_switch">تغییر</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

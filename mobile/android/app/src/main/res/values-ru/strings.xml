@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">Пробуждение</string>
     <string name="alarm_sec_before">До будильника</string>
     <string name="alarm_sec_default">По умолчанию</string>
+    <string name="live_one_title">Только одно на экране блокировки</string>
+    <string name="live_one_toPrayer">На экране блокировки можно показывать только одно. Отключить погоду и показывать следующий намаз?</string>
+    <string name="live_one_toWeather">На экране блокировки можно показывать только одно. Отключить следующий намаз и показывать погоду?</string>
+    <string name="live_one_switch">Заменить</string>
     <string name="app_name">Время и дата</string>
 </resources>

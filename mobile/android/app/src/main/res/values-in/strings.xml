@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">Bangun</string>
     <string name="alarm_sec_before">Sebelum alarm</string>
     <string name="alarm_sec_default">Bawaan</string>
+    <string name="live_one_title">Satu tampilan di layar kunci</string>
+    <string name="live_one_toPrayer">Layar kunci hanya dapat menampilkan satu. Matikan cuaca dan tampilkan waktu salat berikutnya?</string>
+    <string name="live_one_toWeather">Layar kunci hanya dapat menampilkan satu. Matikan waktu salat berikutnya dan tampilkan cuaca?</string>
+    <string name="live_one_switch">Ganti</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

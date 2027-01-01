@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">جاگنا</string>
     <string name="alarm_sec_before">الارم سے پہلے</string>
     <string name="alarm_sec_default">طے شدہ</string>
+    <string name="live_one_title">لاک اسکرین پر ایک ہی چیز</string>
+    <string name="live_one_toPrayer">لاک اسکرین پر ایک وقت میں صرف ایک چیز دکھائی جا سکتی ہے۔ موسم بند کر کے اگلی نماز کا وقت دکھائیں؟</string>
+    <string name="live_one_toWeather">لاک اسکرین پر ایک وقت میں صرف ایک چیز دکھائی جا سکتی ہے۔ اگلی نماز کا وقت بند کر کے موسم دکھائیں؟</string>
+    <string name="live_one_switch">بدلیں</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

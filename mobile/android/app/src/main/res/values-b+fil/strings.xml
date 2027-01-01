@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">Paggising</string>
     <string name="alarm_sec_before">Bago ang alarm</string>
     <string name="alarm_sec_default">Default</string>
+    <string name="live_one_title">Isa lang sa lock screen</string>
+    <string name="live_one_toPrayer">Isa lang ang maipapakita sa lock screen. Patayin ang panahon at ipakita ang susunod na oras ng dasal?</string>
+    <string name="live_one_toWeather">Isa lang ang maipapakita sa lock screen. Patayin ang susunod na oras ng dasal at ipakita ang panahon?</string>
+    <string name="live_one_switch">Palitan</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

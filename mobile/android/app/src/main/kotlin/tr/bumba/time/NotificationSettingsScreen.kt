@@ -175,9 +175,14 @@ fun PrayerNotifySection() {
             // hava kapanır, kilit ekranında aynı anda tek gösterim
             val ctx = androidx.compose.ui.platform.LocalContext.current
             var livePrayer by remember { mutableStateOf(Prefs.store.getBoolean(LiveNotifications.PRAYER_KEY, false)) }
+            var askOne by remember { mutableStateOf(false) }
             ToggleRow("mosque", Theme.c.gold, L("live.prayer.toggle"), "", livePrayer) {
-                livePrayer = it
-                LiveNotifications.setPrayer(ctx, it)
+                // Kilit ekranında hava açıksa önce sorulur (1 Ocak 2027, patronun isteği)
+                if (it && Prefs.store.getBoolean(LiveNotifications.WEATHER_KEY, false)) askOne = true
+                else { livePrayer = it; LiveNotifications.setPrayer(ctx, it) }
+            }
+            if (askOne) LiveOneDialog(toPrayer = true, onCancel = { askOne = false }) {
+                askOne = false; livePrayer = true; LiveNotifications.setPrayer(ctx, true)
             }
             HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
             FeatureToggle(NotifyFeature.FRIDAY, "mosque", Theme.c.gold, ::changed)

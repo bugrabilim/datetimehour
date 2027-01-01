@@ -193,16 +193,27 @@ private struct LiveWeatherKeyRow: View {
 
     private var stored: Bool { key == LiveWeather.key ? LiveWeather.lockOn : LiveWeather.islandOn }
 
+    @State private var askOne = false
+
     var body: some View {
         LiveSwitchLabel(icon: "cloud", title: title, on: $on)
             .onAppear { on = stored }
             .onChange(of: on) { _, value in
                 guard value != stored else { return }
+                // Kilit ekranında tek gösterim: sıradaki vakit açıksa önce sorulur (1 Ocak 2027, patronun isteği)
+                if value, key == LiveWeather.key, UserDefaults.standard.bool(forKey: LiveActivities.prayerKey) {
+                    on = false; askOne = true; return
+                }
+                apply(value)
+            }
+            .liveOneAlert(isPresented: $askOne, toPrayer: false) { UserDefaults.standard.set(false, forKey: LiveActivities.prayerKey); on = true }
+    }
+
+    private func apply(_ value: Bool) {
                 Task {
                     await LiveWeather.apply(value, key: key)
                     if #available(iOS 18.0, *) { ControlCenter.shared.reloadControls(ofKind: LiveWeather.controlKind) }
                 }
-            }
     }
 }
 
@@ -264,6 +275,19 @@ struct LiveWeatherToggle: View {
                 await LiveWeather.apply(value)
                 if #available(iOS 18.0, *) { ControlCenter.shared.reloadControls(ofKind: LiveWeather.controlKind) }
             }
+        }
+    }
+}
+
+extension View {
+    /// Kilit ekranında aynı anda yalnız biri (hava ya da sıradaki vakit): öbürü açıkken sorulur, "Değiştir" öbürünü kapatır
+    /// (1 Ocak 2027, patronun isteği; Android'de LiveOneDialog)
+    func liveOneAlert(isPresented: Binding<Bool>, toPrayer: Bool, onSwitch: @escaping () -> Void) -> some View {
+        alert(L("live.one.title"), isPresented: isPresented) {
+            Button(L("live.one.switch"), action: onSwitch)
+            Button(L("common.cancel"), role: .cancel) {}
+        } message: {
+            Text(L(toPrayer ? "live.one.toPrayer" : "live.one.toWeather"))
         }
     }
 }

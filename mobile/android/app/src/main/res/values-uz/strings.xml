@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">Uyg‘onish</string>
     <string name="alarm_sec_before">Budilnikdan oldin</string>
     <string name="alarm_sec_default">Standart</string>
+    <string name="live_one_title">Qulf ekranida faqat bittasi</string>
+    <string name="live_one_toPrayer">Qulf ekranida bir vaqtda faqat bittasi ko‘rinadi. Ob-havo o‘chirilib, keyingi namoz vaqti ko‘rsatilsinmi?</string>
+    <string name="live_one_toWeather">Qulf ekranida bir vaqtda faqat bittasi ko‘rinadi. Keyingi namoz vaqti o‘chirilib, ob-havo ko‘rsatilsinmi?</string>
+    <string name="live_one_switch">Almashtirish</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

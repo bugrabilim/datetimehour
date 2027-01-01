@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">Aufwachen</string>
     <string name="alarm_sec_before">Vor dem Wecker</string>
     <string name="alarm_sec_default">Standard</string>
+    <string name="live_one_title">Nur eine Anzeige auf dem Sperrbildschirm</string>
+    <string name="live_one_toPrayer">Auf dem Sperrbildschirm kann nur eines angezeigt werden. Wetter ausschalten und die nächste Gebetszeit zeigen?</string>
+    <string name="live_one_toWeather">Auf dem Sperrbildschirm kann nur eines angezeigt werden. Nächste Gebetszeit ausschalten und das Wetter zeigen?</string>
+    <string name="live_one_switch">Wechseln</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

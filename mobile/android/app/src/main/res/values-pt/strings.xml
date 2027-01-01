@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">Despertar</string>
     <string name="alarm_sec_before">Antes do alarme</string>
     <string name="alarm_sec_default">Padrão</string>
+    <string name="live_one_title">Só um na tela de bloqueio</string>
+    <string name="live_one_toPrayer">Só um pode aparecer na tela de bloqueio. Desligar o clima e mostrar a próxima oração?</string>
+    <string name="live_one_toWeather">Só um pode aparecer na tela de bloqueio. Desligar a próxima oração e mostrar o clima?</string>
+    <string name="live_one_switch">Trocar</string>
     <string name="app_name">Hora e Data</string>
 </resources>

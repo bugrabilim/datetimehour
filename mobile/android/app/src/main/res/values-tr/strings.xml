@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">Uyanma</string>
     <string name="alarm_sec_before">Alarmdan önce</string>
     <string name="alarm_sec_default">Varsayılan</string>
+    <string name="live_one_title">Kilit ekranında tek gösterim</string>
+    <string name="live_one_toPrayer">Kilit ekranında aynı anda yalnız biri gösterilebilir. Hava kapatılıp sıradaki vakit gösterilsin mi?</string>
+    <string name="live_one_toWeather">Kilit ekranında aynı anda yalnız biri gösterilebilir. Sıradaki vakit kapatılıp hava gösterilsin mi?</string>
+    <string name="live_one_switch">Değiştir</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

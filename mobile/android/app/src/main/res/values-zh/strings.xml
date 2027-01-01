@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">起床</string>
     <string name="alarm_sec_before">闹钟响前</string>
     <string name="alarm_sec_default">默认</string>
+    <string name="live_one_title">锁屏上只能显示一项</string>
+    <string name="live_one_toPrayer">锁屏上同时只能显示一项。关闭天气并显示下一次礼拜时间吗？</string>
+    <string name="live_one_toWeather">锁屏上同时只能显示一项。关闭下一次礼拜时间并显示天气吗？</string>
+    <string name="live_one_switch">切换</string>
     <string name="app_name">时间与日期</string>
 </resources>

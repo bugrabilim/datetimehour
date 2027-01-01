@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">الاستيقاظ</string>
     <string name="alarm_sec_before">قبل المنبه</string>
     <string name="alarm_sec_default">افتراضي</string>
+    <string name="live_one_title">عنصر واحد على شاشة القفل</string>
+    <string name="live_one_toPrayer">يمكن عرض عنصر واحد فقط على شاشة القفل. هل نوقف الطقس ونعرض وقت الصلاة التالي؟</string>
+    <string name="live_one_toWeather">يمكن عرض عنصر واحد فقط على شاشة القفل. هل نوقف وقت الصلاة التالي ونعرض الطقس؟</string>
+    <string name="live_one_switch">تبديل</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

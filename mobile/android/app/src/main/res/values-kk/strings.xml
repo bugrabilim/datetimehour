@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">Ояну</string>
     <string name="alarm_sec_before">Оятқыштан бұрын</string>
     <string name="alarm_sec_default">Әдепкі</string>
+    <string name="live_one_title">Құлып экранында тек біреуі</string>
+    <string name="live_one_toPrayer">Құлып экранында бір уақытта тек біреуі көрсетіледі. Ауа райын өшіріп, келесі намаз уақытын көрсету керек пе?</string>
+    <string name="live_one_toWeather">Құлып экранында бір уақытта тек біреуі көрсетіледі. Келесі намаз уақытын өшіріп, ауа райын көрсету керек пе?</string>
+    <string name="live_one_switch">Ауыстыру</string>
     <string name="app_name">Уақыт және дата</string>
 </resources>

@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">การตื่น</string>
     <string name="alarm_sec_before">ก่อนนาฬิกาปลุก</string>
     <string name="alarm_sec_default">ค่าเริ่มต้น</string>
+    <string name="live_one_title">แสดงได้อย่างเดียวบนหน้าจอล็อก</string>
+    <string name="live_one_toPrayer">หน้าจอล็อกแสดงได้ครั้งละอย่างเดียว ปิดสภาพอากาศแล้วแสดงเวลาละหมาดถัดไปไหม</string>
+    <string name="live_one_toWeather">หน้าจอล็อกแสดงได้ครั้งละอย่างเดียว ปิดเวลาละหมาดถัดไปแล้วแสดงสภาพอากาศไหม</string>
+    <string name="live_one_switch">สลับ</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

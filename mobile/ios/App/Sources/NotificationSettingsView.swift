@@ -9,6 +9,8 @@ struct PrayerNotifySections: View {
     @AppStorage(NotificationPrefs.enabledKey) private var enabled = true
     /// Kilit ekranında sıradaki vakit (31 Aralık 2026, patronun isteği; varsayılan kapalı, açılınca kilit ekranındaki hava kapanır)
     @AppStorage(LiveActivities.prayerKey) private var livePrayer = false
+    @State private var askOne = false
+    @State private var confirmedOne = false
     @AppStorage(NotificationPrefs.prayersKey) private var prayersRaw = NotificationPrefs.defaultPrayers
     @AppStorage(NotificationPrefs.leadKey) private var lead = 0
     @AppStorage(SoundMode.key) private var sound = SoundMode.adhan.rawValue
@@ -121,11 +123,15 @@ struct PrayerNotifySections: View {
                     Toggle(isOn: $livePrayer) { BoxLabel(L("live.prayer.toggle"), duo: "mosque", tint: Theme.accent) }
                         .tint(Theme.accent)
                         .onChange(of: livePrayer) { _, on in
+                            // Kilit ekranında hava açıksa önce sorulur (1 Ocak 2027, patronun isteği)
+                            if on, !confirmedOne, LiveWeather.lockOn { livePrayer = false; askOne = true; return }
+                            confirmedOne = false
                             Task {
                                 if on { await LiveWeather.apply(false, key: LiveWeather.key) }
                                 LiveActivities.sync()
                             }
                         }
+                        .liveOneAlert(isPresented: $askOne, toPrayer: true) { confirmedOne = true; livePrayer = true }
                     let phase = Ramadan.state(CalendarDay(Date(), timeZone: PlaceModel.shared.place.zone)).phase
                     if phase == .soon || phase == .during { SahurAlarmPicker() }
                     featureRow(.friday, $friday)

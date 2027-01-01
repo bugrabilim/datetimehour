@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">Despertar</string>
     <string name="alarm_sec_before">Antes de la alarma</string>
     <string name="alarm_sec_default">Predeterminado</string>
+    <string name="live_one_title">Solo uno en la pantalla de bloqueo</string>
+    <string name="live_one_toPrayer">Solo se puede mostrar uno en la pantalla de bloqueo. ¿Desactivar el tiempo y mostrar la próxima oración?</string>
+    <string name="live_one_toWeather">Solo se puede mostrar uno en la pantalla de bloqueo. ¿Desactivar la próxima oración y mostrar el tiempo?</string>
+    <string name="live_one_switch">Cambiar</string>
     <string name="app_name">Hora y Fecha</string>
 </resources>

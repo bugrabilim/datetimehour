@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">Bangun</string>
     <string name="alarm_sec_before">Sebelum penggera</string>
     <string name="alarm_sec_default">Lalai</string>
+    <string name="live_one_title">Satu paparan di skrin kunci</string>
+    <string name="live_one_toPrayer">Skrin kunci hanya boleh memaparkan satu. Matikan cuaca dan paparkan waktu solat seterusnya?</string>
+    <string name="live_one_toWeather">Skrin kunci hanya boleh memaparkan satu. Matikan waktu solat seterusnya dan paparkan cuaca?</string>
+    <string name="live_one_switch">Tukar</string>
     <string name="app_name">Masa &amp; Tarikh</string>
 </resources>

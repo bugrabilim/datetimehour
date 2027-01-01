@@ -4525,5 +4525,9 @@
     <string name="alarm_sec_wake">Réveil</string>
     <string name="alarm_sec_before">Avant l’alarme</string>
     <string name="alarm_sec_default">Par défaut</string>
+    <string name="live_one_title">Un seul élément sur l’écran verrouillé</string>
+    <string name="live_one_toPrayer">Un seul élément peut s’afficher sur l’écran verrouillé. Désactiver la météo et afficher la prochaine prière ?</string>
+    <string name="live_one_toWeather">Un seul élément peut s’afficher sur l’écran verrouillé. Désactiver la prochaine prière et afficher la météo ?</string>
+    <string name="live_one_switch">Changer</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

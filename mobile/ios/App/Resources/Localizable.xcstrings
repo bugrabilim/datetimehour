@@ -619788,6 +619788,554 @@
           }
         }
       }
+    },
+    "live.one.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilit ekranında tek gösterim"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One item on the Lock Screen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur eine Anzeige auf dem Sperrbildschirm"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilid ekranında tək göstərim"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عنصر واحد على شاشة القفل"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satu tampilan di layar kunci"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لاک اسکرین پر ایک ہی چیز"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فقط یک مورد در صفحه قفل"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un seul élément sur l’écran verrouillé"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Только одно на экране блокировки"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ロック画面には1つだけ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠금 화면에는 하나만"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "锁屏上只能显示一项"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isa lang sa lock screen"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงได้อย่างเดียวบนหน้าจอล็อก"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo uno en la pantalla de bloqueo"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só um na tela de bloqueio"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लॉक स्क्रीन पर केवल एक"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "লক স্ক্রিনে শুধু একটি"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satu paparan di skrin kunci"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qulf ekranida faqat bittasi"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Құлып экранында тек біреуі"
+          }
+        }
+      }
+    },
+    "live.one.toPrayer": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilit ekranında aynı anda yalnız biri gösterilebilir. Hava kapatılıp sıradaki vakit gösterilsin mi?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only one can be shown on the Lock Screen at a time. Turn off the weather and show the next prayer time?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf dem Sperrbildschirm kann nur eines angezeigt werden. Wetter ausschalten und die nächste Gebetszeit zeigen?"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilid ekranında eyni anda yalnız biri göstərilə bilər. Hava söndürülüb növbəti vaxt göstərilsin?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن عرض عنصر واحد فقط على شاشة القفل. هل نوقف الطقس ونعرض وقت الصلاة التالي؟"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layar kunci hanya dapat menampilkan satu. Matikan cuaca dan tampilkan waktu salat berikutnya?"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لاک اسکرین پر ایک وقت میں صرف ایک چیز دکھائی جا سکتی ہے۔ موسم بند کر کے اگلی نماز کا وقت دکھائیں؟"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "در صفحه قفل همزمان فقط یکی نمایش داده می‌شود. هوا خاموش و وقت نماز بعدی نمایش داده شود؟"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un seul élément peut s’afficher sur l’écran verrouillé. Désactiver la météo et afficher la prochaine prière ?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На экране блокировки можно показывать только одно. Отключить погоду и показывать следующий намаз?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ロック画面に同時に表示できるのは1つだけです。天気をオフにして次の礼拝時刻を表示しますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠금 화면에는 한 번에 하나만 표시됩니다. 날씨를 끄고 다음 기도 시간을 표시할까요?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "锁屏上同时只能显示一项。关闭天气并显示下一次礼拜时间吗？"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isa lang ang maipapakita sa lock screen. Patayin ang panahon at ipakita ang susunod na oras ng dasal?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หน้าจอล็อกแสดงได้ครั้งละอย่างเดียว ปิดสภาพอากาศแล้วแสดงเวลาละหมาดถัดไปไหม"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se puede mostrar uno en la pantalla de bloqueo. ¿Desactivar el tiempo y mostrar la próxima oración?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só um pode aparecer na tela de bloqueio. Desligar o clima e mostrar a próxima oração?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लॉक स्क्रीन पर एक समय में केवल एक ही दिख सकता है। मौसम बंद करके अगली नमाज़ का समय दिखाएँ?"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "লক স্ক্রিনে একসাথে শুধু একটি দেখানো যায়। আবহাওয়া বন্ধ করে পরের নামাজের সময় দেখাবেন?"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skrin kunci hanya boleh memaparkan satu. Matikan cuaca dan paparkan waktu solat seterusnya?"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qulf ekranida bir vaqtda faqat bittasi ko‘rinadi. Ob-havo o‘chirilib, keyingi namoz vaqti ko‘rsatilsinmi?"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Құлып экранында бір уақытта тек біреуі көрсетіледі. Ауа райын өшіріп, келесі намаз уақытын көрсету керек пе?"
+          }
+        }
+      }
+    },
+    "live.one.toWeather": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilit ekranında aynı anda yalnız biri gösterilebilir. Sıradaki vakit kapatılıp hava gösterilsin mi?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only one can be shown on the Lock Screen at a time. Turn off the next prayer time and show the weather?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf dem Sperrbildschirm kann nur eines angezeigt werden. Nächste Gebetszeit ausschalten und das Wetter zeigen?"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilid ekranında eyni anda yalnız biri göstərilə bilər. Növbəti vaxt söndürülüb hava göstərilsin?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن عرض عنصر واحد فقط على شاشة القفل. هل نوقف وقت الصلاة التالي ونعرض الطقس؟"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layar kunci hanya dapat menampilkan satu. Matikan waktu salat berikutnya dan tampilkan cuaca?"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لاک اسکرین پر ایک وقت میں صرف ایک چیز دکھائی جا سکتی ہے۔ اگلی نماز کا وقت بند کر کے موسم دکھائیں؟"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "در صفحه قفل همزمان فقط یکی نمایش داده می‌شود. وقت نماز بعدی خاموش و هوا نمایش داده شود؟"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un seul élément peut s’afficher sur l’écran verrouillé. Désactiver la prochaine prière et afficher la météo ?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На экране блокировки можно показывать только одно. Отключить следующий намаз и показывать погоду?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ロック画面に同時に表示できるのは1つだけです。次の礼拝時刻をオフにして天気を表示しますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠금 화면에는 한 번에 하나만 표시됩니다. 다음 기도 시간을 끄고 날씨를 표시할까요?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "锁屏上同时只能显示一项。关闭下一次礼拜时间并显示天气吗？"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isa lang ang maipapakita sa lock screen. Patayin ang susunod na oras ng dasal at ipakita ang panahon?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หน้าจอล็อกแสดงได้ครั้งละอย่างเดียว ปิดเวลาละหมาดถัดไปแล้วแสดงสภาพอากาศไหม"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se puede mostrar uno en la pantalla de bloqueo. ¿Desactivar la próxima oración y mostrar el tiempo?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só um pode aparecer na tela de bloqueio. Desligar a próxima oração e mostrar o clima?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लॉक स्क्रीन पर एक समय में केवल एक ही दिख सकता है। अगली नमाज़ का समय बंद करके मौसम दिखाएँ?"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "লক স্ক্রিনে একসাথে শুধু একটি দেখানো যায়। পরের নামাজের সময় বন্ধ করে আবহাওয়া দেখাবেন?"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skrin kunci hanya boleh memaparkan satu. Matikan waktu solat seterusnya dan paparkan cuaca?"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qulf ekranida bir vaqtda faqat bittasi ko‘rinadi. Keyingi namoz vaqti o‘chirilib, ob-havo ko‘rsatilsinmi?"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Құлып экранында бір уақытта тек біреуі көрсетіледі. Келесі намаз уақытын өшіріп, ауа райын көрсету керек пе?"
+          }
+        }
+      }
+    },
+    "live.one.switch": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değiştir"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wechseln"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dəyişdir"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبديل"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganti"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدلیں"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغییر"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changer"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заменить"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切り替える"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "바꾸기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Palitan"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สลับ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trocar"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बदलें"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বদলান"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tukar"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almashtirish"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ауыстыру"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
