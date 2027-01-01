@@ -50,7 +50,8 @@ struct CalendarTab: View {
             List {
                 Section {
                     // Görünüm: ay, hafta, gün, ajanda, yıl (2. analiz #116)
-                    CalModeBar()
+                    // En sağda Bugün (1 Ocak 2027, patronun isteği)
+                    CalModeBar { go(to: today) }
                         .listRowInsets(EdgeInsets(top: 0, leading: 8, bottom: 4, trailing: 8))
                         .listRowSeparator(.hidden)
                     modeContent(today: today, deviceEvents: deviceEvents)
@@ -66,40 +67,6 @@ struct CalendarTab: View {
                     header
                 }
                 if mode == "month" { dayList(today: today, deviceEvents: deviceEvents[selected.dayNumber] ?? []) }
-                // En altta iki düğme: Bugün ve Daha fazla; renk açıklaması ve notlar "Nasıl çalışır?"ta
-                // (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4-5)
-                Section {
-                    HStack(spacing: 10) {
-                        PageButton(title: L("client.today"), icon: "calendar") { go(to: today) }
-                        Menu {
-                            Button { howOpen = true } label: { Label(L("common.how"), systemImage: "info.circle") }
-                        Button { leafOpen = true } label: { Label(L("leaf.title"), systemImage: "doc.text.image") }
-                        // Dini günler Tümü'nden buraya geldi (25 Aralık 2026)
-                        if Features.isOn(.prayer) {
-                            Button { relOpen = true } label: {
-                                Label(L("relday.title"), systemImage: "calendar.badge.exclamationmark")
-                            }
-                        }
-                        Divider()
-                        Toggle(L("cal.weekNo"), isOn: $showWeek)
-                        Toggle(L("cal.moon"), isOn: $showMoon)
-                        Toggle(L("cal.dst"), isOn: $showDst)
-                        Toggle(L("cal.hijriDays"), isOn: $showHijri)
-                        Toggle(L("cal.names"), isOn: $showNames)
-                        Toggle(L("cal.hijriNav"), isOn: $hijriNav)
-                        // Takvimler ve ülke (kapsayıcı takvimler, 9 Kasım 2026): altında seçili ülke
-                        Button { countrySheet = true } label: {
-                            Text(L("calendars.title"))
-                            Text(WorldHol.countryName(country))
-                        }
-                        } label: { PageButtonLabel(title: L("common.more"), icon: "square.grid.2x2.fill") }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(L("cal.view"))
-                    }
-                    .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 16, trailing: 12))
-                    .listRowSeparator(.hidden)
-                    .listRowBackground(Color.clear)
-                }
             }
             .themedBackground()
             .listStyle(.plain)
@@ -191,6 +158,31 @@ struct CalendarTab: View {
             // Etkinlik ekle başlık satırında (Android'deki gibi); üstteki gezinme çubuğu yok (29 Aralık 2026, patronun isteği)
             Button { adding = AddRequest(day: selected) } label: { Image(systemName: "plus") }
                 .accessibilityLabel(L("calendar.add"))
+                .padding(.trailing, 14)
+            // "Daha fazla" +'nın sağında "…" (1 Ocak 2027, patronun isteği); renk açıklaması ve notlar "Nasıl çalışır?"ta
+            Menu {
+                            Button { howOpen = true } label: { Label(L("common.how"), systemImage: "info.circle") }
+                        Button { leafOpen = true } label: { Label(L("leaf.title"), systemImage: "doc.text.image") }
+                        // Dini günler Tümü'nden buraya geldi (25 Aralık 2026)
+                        if Features.isOn(.prayer) {
+                            Button { relOpen = true } label: {
+                                Label(L("relday.title"), systemImage: "calendar.badge.exclamationmark")
+                            }
+                        }
+                        Divider()
+                        Toggle(L("cal.weekNo"), isOn: $showWeek)
+                        Toggle(L("cal.moon"), isOn: $showMoon)
+                        Toggle(L("cal.dst"), isOn: $showDst)
+                        Toggle(L("cal.hijriDays"), isOn: $showHijri)
+                        Toggle(L("cal.names"), isOn: $showNames)
+                        Toggle(L("cal.hijriNav"), isOn: $hijriNav)
+                        // Takvimler ve ülke (kapsayıcı takvimler, 9 Kasım 2026): altında seçili ülke
+                        Button { countrySheet = true } label: {
+                            Text(L("calendars.title"))
+                            Text(WorldHol.countryName(country))
+                        }
+            } label: { Image(systemName: "ellipsis") }
+                .accessibilityLabel(L("common.more"))
         }
         .font(.title3.weight(.semibold))
         .foregroundStyle(Theme.accent)
@@ -355,8 +347,7 @@ struct CalendarTab: View {
                         .font(.caption)
                         .foregroundStyle(Theme.accent)
                 }
-                // Açık kapsayıcı takvimlerin ikinci tarihi (her takvim tek satır, takvimin rengiyle nokta)
-                ExtraCalDayLines(day: selected)
+                // Kapsayıcı takvimlerin ikinci tarih satırı gün başlığında gösterilmez (1 Ocak 2027, patronun isteği)
             }
             .textCase(nil)
             .padding(.vertical, 4)

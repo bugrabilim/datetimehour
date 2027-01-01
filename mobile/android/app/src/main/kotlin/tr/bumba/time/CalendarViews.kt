@@ -3,6 +3,7 @@ package tr.bumba.time
 import android.content.Context
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -125,8 +126,9 @@ fun calEvents(d: LocalDate): List<CalEvent> {
 
 /** Ay / hafta / gün / ajanda / yıl seçimi */
 @Composable
-fun CalModeBar() {
+fun CalModeBar(onToday: (() -> Unit)? = null) {
     val modes = listOf("month", "agenda", "year")
+    // "Bugün" satırın en sağında (1 Ocak 2027, patronun isteği)
     FlowRow(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         for (m in modes) {
             val on = m == CalView.mode
@@ -134,6 +136,12 @@ fun CalModeBar() {
                 Modifier.background(if (on) Theme.c.accentSoft else Theme.c.surface2, RoundedCornerShape(50))
                     .clickable { CalView.mode = m; CalView.save() }.padding(horizontal = 14.dp, vertical = 7.dp),
                 color = if (on) Theme.c.accent else Theme.c.text, fontSize = 14.sp, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal)
+        }
+        if (onToday != null) {
+            Spacer(Modifier.weight(1f))
+            Text(L("client.today"),
+                Modifier.border(1.dp, Theme.c.accent, RoundedCornerShape(50)).clickable { onToday() }.padding(horizontal = 14.dp, vertical = 6.dp),
+                color = Theme.c.accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
         }
     }
 }
@@ -351,7 +359,6 @@ fun YearView(year: Int, today: LocalDate, deviceCount: (LocalDate) -> Int, onMon
                 }
             }
         }
-        Text(L("cal.density"), color = Theme.c.muted, fontSize = 12.sp)
     }
 }
 

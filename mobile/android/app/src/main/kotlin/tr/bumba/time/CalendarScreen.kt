@@ -6,6 +6,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Article
@@ -138,9 +139,11 @@ fun CalendarScreen() {
             IconButton(onClick = { step(-1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, L("prayer.prevMonth"), tint = Theme.c.accent) }
             IconButton(onClick = { step(1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, L("prayer.nextMonth"), tint = Theme.c.accent) }
             IconButton(onClick = { DeviceCalendar.add(context, selected) }) { Icon(Icons.Filled.Add, L("calendar.add"), tint = Theme.c.accent) }
+            // "Daha fazla" +'nın sağında "…" (1 Ocak 2027, patronun isteği)
+            CalViewMenu(projected = month.year in AppData.projectedYears, onLeaf = { leaf = true }, onRelDays = { relDays = true })
         }
-        // Görünüm: ay, hafta, gün, ajanda, yıl (2. analiz #116)
-        CalModeBar()
+        // Görünüm: ay, ajanda, yıl; en sağda Bugün (2. analiz #116)
+        CalModeBar { go(today) }
         val swipe = Modifier.pointerInput(ym, CalView.mode, CalView.hijriNav) {
             var total = 0f
             detectHorizontalDragGestures(onDragEnd = {
@@ -174,14 +177,7 @@ fun CalendarScreen() {
         }
         Spacer(Modifier.height(12.dp))
         if (CalView.mode == "month") DayDetail(selected, today, device[selected].orEmpty())
-        // Renk açıklaması ve notlar ana ekranda değil, "Daha fazla › Nasıl çalışır?"ta; en altta iki düğme
-        // (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4-5)
-        Spacer(Modifier.height(6.dp))
-        PageButtons {
-            PageButton(L("client.today"), Modifier.weight(1f), Icons.Filled.Today) { go(today) }
-            CalViewMenu(Modifier.weight(1f), projected = month.year in AppData.projectedYears,
-                onLeaf = { leaf = true }, onRelDays = { relDays = true })
-        }
+        // Renk açıklaması ve notlar ana ekranda değil, "… › Nasıl çalışır?"ta; Bugün ve "…" 1 Ocak 2027'den beri yukarıda
         Spacer(Modifier.height(8.dp))
     }
 }
@@ -385,12 +381,12 @@ object CalView {
 }
 
 @Composable
-private fun CalViewMenu(modifier: Modifier, projected: Boolean, onLeaf: () -> Unit, onRelDays: () -> Unit) {
+private fun CalViewMenu(projected: Boolean, onLeaf: () -> Unit, onRelDays: () -> Unit) {
     var open by remember { mutableStateOf(false) }
     var countryOpen by remember { mutableStateOf(false) }
     var howOpen by remember { mutableStateOf(false) }
-    androidx.compose.foundation.layout.Box(modifier) {
-        PageButton(L("common.more"), Modifier.fillMaxWidth(), Icons.Filled.GridView) { open = true }
+    androidx.compose.foundation.layout.Box {
+        IconButton(onClick = { open = true }) { Icon(Icons.Filled.MoreHoriz, L("common.more"), tint = Theme.c.accent) }
         androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             androidx.compose.material3.DropdownMenuItem(
                 text = { Text(L("common.how")) },
@@ -459,8 +455,7 @@ internal fun DayDetail(d: LocalDate, today: LocalDate, device: List<DeviceCalend
             color = Theme.c.muted, fontSize = 13.sp)
         // Hicri tarih (Diyanet takvimi); dini günler görünürken
         if (CalView.religious) Hijri.date(d)?.let { Text("☾ " + it.text, color = Theme.c.accent, fontSize = 13.sp) }
-        // Açık kapsayıcı takvimlerin ikinci tarihi (her takvim tek satır, takvimin rengiyle nokta)
-        ExtraCalDayLines(d)
+        // Kapsayıcı takvimlerin ikinci tarih satırı gün başlığında gösterilmez (1 Ocak 2027, patronun isteği)
         // O günün havası (2. analiz #118): Open-Meteo günlük tahmininde varsa; yalnız Hava özelliği açıkken
         if (Features.isOn(Tab.WEATHER)) {
             val place = AppPlace.current()

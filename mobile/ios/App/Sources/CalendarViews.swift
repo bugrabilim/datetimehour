@@ -122,11 +122,24 @@ func calUpcoming(from today: CalendarDay, limit: Int) -> [CalendarData.Event] {
 /// Ay / hafta / gün / ajanda / yıl seçimi
 struct CalModeBar: View {
     @AppStorage(CalPrefs.modeKey) private var mode = "month"
+    /// Satırın en sağında "Bugün" (1 Ocak 2027, patronun isteği)
+    var onToday: (() -> Void)? = nil
 
     var body: some View {
-        FlowLayout(spacing: 6) {
-                ForEach(CalPrefs.modes, id: \.self) { m in chip(m) }
+        HStack(spacing: 6) {
+            ForEach(CalPrefs.modes, id: \.self) { m in chip(m) }
+            if let onToday {
+                Spacer(minLength: 6)
+                Button(action: onToday) {
+                    Text(L("client.today"))
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 14).padding(.vertical, 6)
+                        .overlay(Capsule().stroke(Theme.accent, lineWidth: 1))
+                        .foregroundStyle(Theme.accent)
+                }
+                .buttonStyle(.plain)
             }
+        }
     }
 
     private func chip(_ m: String) -> some View {
@@ -350,7 +363,6 @@ struct YearHeatmapView: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
                 ForEach(1...12, id: \.self) { m in month(m) }
             }
-            Text(L("cal.density")).font(.caption).foregroundStyle(Theme.muted)
         }
     }
 
