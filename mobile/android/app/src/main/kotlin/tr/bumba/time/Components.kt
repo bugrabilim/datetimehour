@@ -1,5 +1,6 @@
 package tr.bumba.time
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.ui.graphics.compositeOver
@@ -271,12 +272,24 @@ fun MoreSheetRow(title: String, icon: String? = null, value: String? = null, col
 
 /** Kare düğmeler (alt pencerenin içi; ekran görüntüsü testinde doğrudan çizilir) */
 @Composable
-fun MoreTilesContent(tiles: List<Triple<String, String, () -> Unit>>, extra: (@Composable () -> Unit)? = null, close: () -> Unit = {}) {
+fun MoreTilesContent(tiles: List<Triple<String, String, () -> Unit>>, extra: (@Composable () -> Unit)? = null,
+    top: Triple<String, String, () -> Unit>? = null, close: () -> Unit = {}) {
     // Büyük yazı tipinde de sığsın (31 Aralık 2026, patronun uyarısı): pencere kayar, kareler yazıya göre uzar, bir satırdaki
     // kareler aynı boyda
     Column(Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState())
         .padding(start = 16.dp, end = 16.dp, bottom = 28.dp)) {
         MoreSheetTitle()
+        // Karelerin üstünde tek satır (Vakitler'de Bildirimler; 1 Ocak 2027, patronun isteği)
+        top?.let { (icon, title, action) ->
+            androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().padding(bottom = 10.dp).heightIn(min = 56.dp)
+                .clip(RoundedCornerShape(16.dp)).background(Theme.c.surface2).clickable { close(); action() }.padding(horizontal = 14.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                DuoIcon(icon, 24.dp, Theme.c.accent)
+                Spacer(Modifier.width(12.dp))
+                Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
+                Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Theme.c.muted)
+            }
+        }
         // Yazı büyükse iki sütun: uzun kelimeler bölünmesin
         val cols = if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f) 2 else 3
         for (row in tiles.chunked(cols)) {

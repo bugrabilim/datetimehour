@@ -69,7 +69,8 @@ struct PrayerTab: View {
             }
             // "Daha fazla": her sayfadaki gibi alttan açılan pencere, kareler (1 Ocak 2027)
             .sheet(isPresented: $moreOpen) {
-                MoreTilesSheet(tiles: prayerMoreTiles { r in route = r }) { moreOpen = false }
+                MoreTilesSheet(tiles: prayerMoreTiles { r in route = r },
+                               top: MoreTile(icon: "bell", title: L("settings.notifications")) { route = .notifications }) { moreOpen = false }
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.visible)
             }
@@ -567,11 +568,10 @@ struct ImsakiyeCard: View {
 }
 
 /// Vakitler › Daha fazla kareleri (1 Ocak 2027, patronun isteği: sayfa değil, her sayfadaki gibi alttan açılan pencere,
-/// saat ekranındaki gibi kareler). Bildirimler en üstte. Android'deki prayerMoreTiles ile aynı sıra.
+/// saat ekranındaki gibi kareler). Bildirimler karelerin üstünde ayrı satır. Android'deki prayerMoreTiles ile aynı sıra.
 @MainActor
 func prayerMoreTiles(_ go: @escaping @MainActor (PrayerTab.PrayerRoute) -> Void) -> [MoreTile] {
     var t: [MoreTile] = [
-        MoreTile(icon: "bell", title: L("settings.notifications")) { go(.notifications) },
         MoreTile(icon: "compass", title: L("qibla.title")) { go(.qibla) },
         MoreTile(icon: "book", title: L("quran.title")) { go(.quran) },
         MoreTile(icon: "beads", title: L("zikir.title")) { go(.zikir) },

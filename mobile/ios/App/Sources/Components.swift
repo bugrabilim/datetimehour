@@ -397,6 +397,8 @@ struct MoreTilesButton: View {
 struct MoreTilesSheet: View {
     let tiles: [MoreTile]
     var extra: AnyView? = nil
+    /// Karelerin üstünde tek satır (Vakitler'de Bildirimler; 1 Ocak 2027, patronun isteği)
+    var top: MoreTile? = nil
     let close: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -407,6 +409,24 @@ struct MoreTilesSheet: View {
         VStack(alignment: .leading, spacing: 14) {
             Text(L("common.more")).font(AppFonts.section).foregroundStyle(Theme.text).padding(.leading, 4)
                 .padding(.top, 8)
+            if let top {
+                Button {
+                    close()
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { top.action() }
+                } label: {
+                    HStack(spacing: 12) {
+                        DuoIcon(name: top.icon, size: 24, color: Theme.accent)
+                        Text(top.title).foregroundStyle(Theme.text)
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
+                    }
+                    .padding(.horizontal, 14)
+                    .frame(maxWidth: .infinity, minHeight: 56)
+                    .background(Theme.surface2, in: RoundedRectangle(cornerRadius: 16))
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: cols), spacing: 10) {
                 ForEach(Array(tiles.enumerated()), id: \.offset) { _, t in
                     Button {

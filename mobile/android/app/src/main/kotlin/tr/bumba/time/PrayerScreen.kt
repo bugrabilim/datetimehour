@@ -102,7 +102,7 @@ fun PrayerScreen() {
     }
     // "Daha fazla": her sayfadaki gibi alttan açılan pencere, saat ekranındaki gibi kareler (1 Ocak 2027, patronun isteği)
     if (page == "more") androidx.compose.material3.ModalBottomSheet(onDismissRequest = { page = null }, containerColor = Theme.c.surface) {
-        MoreTilesContent(prayerMoreTiles(place, ramadan) { page = it }) { page = null }
+        MoreTilesContent(prayerMoreTiles(place, ramadan) { page = it }, top = Triple("bell", L("settings.notifications")) { page = "notify" }) { page = null }
     }
     // Kayıtlı yerler arasında sağa sola kaydırma (1 Ocak 2027, patronun isteği; hava sayfasıyla aynı kural ve varsayılan:
     // kayıtlı yer yoksa İstanbul, seçili yer İstanbul'sa Antalya). İlk sayfa seçili yer; öbürleri seçili yeri değiştirmez.
@@ -224,10 +224,9 @@ private fun PrayerButton(icon: androidx.compose.ui.graphics.vector.ImageVector, 
     }
 }
 
-/** Vakitler › Daha fazla kareleri (1 Ocak 2027: sayfa değil, alttan açılan pencere). Bildirimler en üstte. */
+/** Vakitler › Daha fazla kareleri (1 Ocak 2027: sayfa değil, alttan açılan pencere). Bildirimler karelerin üstünde ayrı satır. */
 internal fun prayerMoreTiles(place: AppPlace, ramadan: ClosedRange<java.time.LocalDate>?, open: (String) -> Unit): List<Triple<String, String, () -> Unit>> =
     buildList {
-        add(Triple("bell", L("settings.notifications")) { open("notify") })
         add(Triple("compass", L("qibla.title")) { open("qibla") })
         add(Triple("book", L("quran.title")) { open("quran") })
         add(Triple("beads", L("zikir.title")) { open("zikir") })
