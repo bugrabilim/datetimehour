@@ -487,8 +487,12 @@ internal fun DayDetail(d: LocalDate, today: LocalDate, device: List<DeviceCalend
             }
         }
         if (ev.isEmpty() && device.isEmpty() && !(CalView.religious && AppData.isRamadan(d))) Text(L("calendar.noDayEvents"), color = Theme.c.muted)
-        if (!DeviceCalendar.authorized) {
-            Column(Modifier.fillMaxWidth().clickable(onClick = ask).padding(vertical = 6.dp)) {
+    }
+    // Telefon takvimleri izni ayrı kutuda; izin verilince kutu kalkar (1 Ocak 2027, patronun isteği)
+    if (!DeviceCalendar.authorized) {
+        Spacer(Modifier.height(10.dp))
+        AppCard {
+            Column(Modifier.fillMaxWidth().clickable(onClick = ask).padding(vertical = 2.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.EventAvailable, null, tint = Theme.c.accent)
                     Text("  " + L("calendar.showDevice"), color = Theme.c.accent, fontWeight = FontWeight.SemiBold)

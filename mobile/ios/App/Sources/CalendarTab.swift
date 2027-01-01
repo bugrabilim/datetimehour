@@ -322,17 +322,26 @@ struct CalendarTab: View {
             if special.isEmpty && deviceEvents.isEmpty && !(CalPrefs.religious && data.isRamadan(selected)) {
                 Text(L("calendar.noDayEvents")).foregroundStyle(Theme.muted)
             }
-            if !device.authorized && device.canAsk {
+        }
+        // Telefon takvimleri izni ayrı kutuda; izin verilince kutu kalkar (1 Ocak 2027, patronun isteği)
+        if !device.authorized && device.canAsk {
+            Section {
                 Button {
                     Task { await device.requestAccess() }
                 } label: {
                     VStack(alignment: .leading, spacing: 4) {
                         Label(L("calendar.showDevice"), systemImage: "calendar.badge.checkmark")
-                            .font(.headline)
+                            .font(.headline).foregroundStyle(Theme.accent)
                         Text(L("calendar.showDeviceNote")).font(.caption).foregroundStyle(Theme.muted)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .card(padding: 16)
                 }
+                .buttonStyle(.plain)
                 .tint(Theme.accent)
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+                .listRowInsets(EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
             }
         }
     }
