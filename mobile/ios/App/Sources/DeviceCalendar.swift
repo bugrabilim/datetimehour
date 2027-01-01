@@ -52,7 +52,11 @@ final class DeviceCalendar {
                 d = d.adding(days: 1)
             }
         }
-        for k in out.keys { out[k]?.sort { ($0.isAllDay ? 0 : 1, $0.startDate) < ($1.isAllDay ? 0 : 1, $1.startDate) } }
+        for k in out.keys {
+            out[k] = DeviceCalendar.dedupe(first.adding(days: k - first.dayNumber), out[k] ?? [])
+            out[k]?.sort { ($0.isAllDay ? 0 : 1, $0.startDate) < ($1.isAllDay ? 0 : 1, $1.startDate) }
+            if out[k]?.isEmpty == true { out[k] = nil }
+        }
         return out
     }
 
@@ -61,7 +65,25 @@ final class DeviceCalendar {
         guard authorized else { return [] }
         let start = day.noon(in: .current).addingTimeInterval(-12 * 3600)
         let found = store.events(matching: store.predicateForEvents(withStart: start, end: start.addingTimeInterval(86400), calendars: nil))
-        return found.sorted { ($0.isAllDay ? 0 : 1, $0.startDate) < ($1.isAllDay ? 0 : 1, $1.startDate) }
+        return DeviceCalendar.dedupe(day, found).sorted { ($0.isAllDay ? 0 : 1, $0.startDate) < ($1.isAllDay ? 0 : 1, $1.startDate) }
+    }
+
+    /// Telefon takviminden gelip uygulamanın o günkü özel günüyle aynı olan tüm gün etkinlikleri gizlenir (1 Ocak 2027,
+    /// patronun kararı: "Tekrar eden tatilleri gizle"); ad büyük/küçük harf ve aksan farkı gözetmeden, biri öbürünü içeriyorsa.
+    static func dedupe(_ day: CalendarDay, _ list: [EKEvent]) -> [EKEvent] {
+        guard list.contains(where: { $0.isAllDay }) else { return list }
+        let app = calEvents(day).map { norm($0.name) }.filter { $0.count >= 3 }
+        guard !app.isEmpty else { return list }
+        return list.filter { e in
+            guard e.isAllDay else { return true }
+            let t = norm(e.title ?? "")
+            return !(t.count >= 3 && app.contains { $0 == t || $0.contains(t) || t.contains($0) })
+        }
+    }
+
+    static func norm(_ s: String) -> String {
+        s.replacingOccurrences(of: "ı", with: "i").folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+            .lowercased().filter { $0.isLetter || $0.isNumber }
     }
 
     func remove(_ event: EKEvent) {

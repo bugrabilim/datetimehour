@@ -9,6 +9,11 @@ import android.content.Context
 object Retired {
     fun cleanup(c: Context) {
         val sp = Prefs.store
+        // "Hicri aylarla gez" varsayılan kapalı (1 Ocak 2027, patronun kararı): açık kalmış eski seçim bir kez kapanır
+        if (!sp.getBoolean("cal.hijriNav.v2", false)) {
+            sp.edit().putBoolean("cal.hijriNav", false).putBoolean("cal.hijriNav.v2", true).apply()
+            CalView.hijriNav = false
+        }
         if (sp.getBoolean("retired.v1", false)) return
         for (t in TimerItem.load()) AlarmScheduler.cancel(c, t.alarmId)
         TimerItem.save(emptyList())

@@ -133,8 +133,21 @@ object DeviceCalendar {
                 }
             }
         }
-        return out.mapValues { (_, v) -> v.sortedWith(compareBy({ !it.allDay }, { it.begin })) }
+        return out.mapValues { (d, v) -> dedupe(d, v).sortedWith(compareBy({ !it.allDay }, { it.begin })) }
+            .filterValues { it.isNotEmpty() }
     }
+
+    /** Telefon takviminden gelip uygulamanın o günkü özel günüyle aynı olan tüm gün etkinlikleri gizlenir (1 Ocak 2027,
+     *  patronun kararı: "Tekrar eden tatilleri gizle"); ad büyük/küçük harf ve aksan farkı gözetmeden, biri öbürünü içeriyorsa. */
+    fun dedupe(d: LocalDate, list: List<Event>): List<Event> {
+        if (list.none { it.allDay }) return list
+        val app = runCatching { calEvents(d).map { norm(it.name) } }.getOrDefault(emptyList()).filter { it.length >= 3 }
+        if (app.isEmpty()) return list
+        return list.filterNot { e -> e.allDay && norm(e.title).let { t -> t.length >= 3 && app.any { a -> a == t || a.contains(t) || t.contains(a) } } }
+    }
+
+    fun norm(s: String): String = java.text.Normalizer.normalize(s.lowercase(java.util.Locale.ROOT).replace('ı', 'i'), java.text.Normalizer.Form.NFD)
+        .filter { it.isLetterOrDigit() }
 
     /** Sistemin takvim uygulamasında yeni etkinlik: boş (gün 09:00–10:00) ya da özel günden (tüm gün) */
     fun add(c: Context, day: LocalDate, title: String? = null) {
