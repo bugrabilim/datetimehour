@@ -2008,6 +2008,7 @@
     <string name="account_demoNote">サンプルデータでアカウントページを見られます。アカウントは不要で、何も保存されません。</string>
     <string name="account_myProfile">マイプロフィール</string>
     <string name="account_editProfile">プロフィールを編集</string>
+    <string name="account_settings">アカウント設定</string>
     <string name="common_done">完了</string>
     <string name="notify_heading">礼拝時刻の通知</string>
     <string name="notify_enable">礼拝時刻に通知する</string>

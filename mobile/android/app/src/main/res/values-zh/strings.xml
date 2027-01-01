@@ -2008,6 +2008,7 @@
     <string name="account_demoNote">用示例数据浏览账户页面。无需账户，不会保存任何内容。</string>
     <string name="account_myProfile">我的资料</string>
     <string name="account_editProfile">编辑资料</string>
+    <string name="account_settings">账户设置</string>
     <string name="common_done">完成</string>
     <string name="notify_heading">礼拜时间通知</string>
     <string name="notify_enable">礼拜时间提醒我</string>

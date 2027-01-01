@@ -2008,6 +2008,7 @@
     <string name="account_demoNote">नमूना जानकारी के साथ खाता पेज देखें। खाते की ज़रूरत नहीं, कुछ भी सहेजा नहीं जाता।</string>
     <string name="account_myProfile">मेरी प्रोफ़ाइल</string>
     <string name="account_editProfile">प्रोफ़ाइल बदलें</string>
+    <string name="account_settings">खाता सेटिंग्स</string>
     <string name="common_done">हो गया</string>
     <string name="notify_heading">नमाज़ के समय की सूचनाएँ</string>
     <string name="notify_enable">नमाज़ के समय मुझे सूचित करें</string>

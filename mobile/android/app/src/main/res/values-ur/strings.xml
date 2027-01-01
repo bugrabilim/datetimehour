@@ -2008,6 +2008,7 @@
     <string name="account_demoNote">اکاؤنٹ کا صفحہ نمونہ معلومات کے ساتھ دیکھیں۔ اکاؤنٹ کی ضرورت نہیں، کچھ محفوظ نہیں ہوتا۔</string>
     <string name="account_myProfile">میری پروفائل</string>
     <string name="account_editProfile">پروفائل میں ترمیم کریں</string>
+    <string name="account_settings">اکاؤنٹ کی ترتیبات</string>
     <string name="common_done">ہو گیا</string>
     <string name="notify_heading">اوقاتِ نماز کی اطلاعات</string>
     <string name="notify_enable">نماز کے وقت مجھے اطلاع دیں</string>

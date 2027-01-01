@@ -2008,6 +2008,7 @@
     <string name="account_demoNote">নমুনা তথ্য দিয়ে অ্যাকাউন্ট পাতাটি ঘুরে দেখুন। অ্যাকাউন্ট লাগবে না, কিছুই সংরক্ষিত হয় না।</string>
     <string name="account_myProfile">আমার প্রোফাইল</string>
     <string name="account_editProfile">প্রোফাইল সম্পাদনা</string>
+    <string name="account_settings">অ্যাকাউন্ট সেটিংস</string>
     <string name="common_done">হয়ে গেছে</string>
     <string name="notify_heading">নামাজের সময়ের নোটিফিকেশন</string>
     <string name="notify_enable">নামাজের সময়ে আমাকে জানান</string>

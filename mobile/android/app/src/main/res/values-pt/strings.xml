@@ -2008,6 +2008,7 @@
     <string name="account_demoNote">Explore a página da conta com dados de exemplo. Não precisa de conta; nada é salvo.</string>
     <string name="account_myProfile">Meu perfil</string>
     <string name="account_editProfile">Editar perfil</string>
+    <string name="account_settings">Ajustes da conta</string>
     <string name="common_done">Pronto</string>
     <string name="notify_heading">Notificações de horários de oração</string>
     <string name="notify_enable">Avisar nos horários de oração</string>

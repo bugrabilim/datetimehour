@@ -2008,6 +2008,7 @@
     <string name="account_demoNote">Tingnan ang pahina ng account gamit ang halimbawang datos. Hindi kailangan ng account; walang nase-save.</string>
     <string name="account_myProfile">Aking profile</string>
     <string name="account_editProfile">I-edit ang profile</string>
+    <string name="account_settings">Settings ng account</string>
     <string name="common_done">Tapos na</string>
     <string name="notify_heading">Abiso sa oras ng dasal</string>
     <string name="notify_enable">Abisuhan ako sa oras ng dasal</string>

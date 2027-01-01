@@ -207,20 +207,14 @@ fun AccountScreen(onRoute: (String) -> Unit) {
     }
 }
 
-/** Hesap sayfasının bölüm grubu (web'deki sekme): başlığa dokununca açılır, altında ortak metinlere bağlantı */
+/**
+ * Hesap sayfasının bölüm grubu. 1 Ocak 2027'den beri (patronun isteği: "her butonu dropdown yapma") açılır kapanır
+ * değil, bölümler alt alta açık; ortak metin bağlantıları sayfanın sonunda bir kez.
+ */
+@Suppress("UNUSED_PARAMETER")
 @Composable
 private fun Group(title: String, open: Boolean, onToggle: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    AppCard(padding = 4) {
-        Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onToggle)
-            .padding(horizontal = 14.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-            Text(if (open) "−" else "+", color = Theme.c.muted, fontSize = 22.sp)
-        }
-    }
-    if (open) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        content()
-        LegalLine()
-    }
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { content() }
 }
 
 @Composable
@@ -536,12 +530,7 @@ private fun SignedIn(onRoute: (String) -> Unit, open: String, setOpen: (String) 
         return
     }
 
-    AppCard {
-        SectionTitle(u.email)
-        Text(A("signedInNote"), color = Theme.c.muted, fontSize = 13.sp)
-        RoundButton(A("signOut"), false, Modifier.fillMaxWidth()) { scope.launch { Account.signOut(); onSignedOut("account.signedOut") } }
-    }
-
+    // E-posta ve Çıkış yap Profil sekmesinde (1 Ocak 2027, patronun isteği); burada yalnız bölümler
     // Beş bölüm grubu web'deki sekmelerle aynı: Profil (1, 2), Güvenlik (3, 4, 7; e-posta değişikliği güvenlikte, sahibin
     // kararı 15 Kasım 2026), Tercihler (5, 6), Üyelikler (8), Veri ve hesap (9, 10); sonra rozetler ve kayıtlar
     Group(A("tabProfile"), open == "profil", { toggle("profil") }) {
@@ -731,6 +720,7 @@ private fun SignedIn(onRoute: (String) -> Unit, open: String, setOpen: (String) 
             CardMessage("delete")
         }
     }
+    LegalLine()
     askOpen?.let { sites ->
         var pw by remember { mutableStateOf("") }
         AlertDialog(onDismissRequest = { askOpen = null },
@@ -823,18 +813,30 @@ private fun ColumnScope.ProfileInfo(u: Account.User, preload: String?, onRoute: 
                 Text(name, color = Theme.c.text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
                 if (ps("takmaAd").isNotEmpty() && ps("takmaAd") != name) Text("@" + ps("takmaAd"), color = Theme.c.muted, fontSize = 15.sp)
                 Text(u.email, color = Theme.c.muted, fontSize = 14.sp)
+                // Üye numarası ve üyelik tarihi adın kutusunda (1 Ocak 2027, patronun isteği)
+                val since = runCatching { Instant.parse(d.optString("uyelikTarihi")).atZone(java.time.ZoneId.systemDefault()).toLocalDate().format(dateFmt) }.getOrDefault("")
+                val facts = listOf(
+                    A("memberNo") to (if (d.isNull("uyeNo")) "" else d.optLong("uyeNo").toString()),
+                    A("memberSince") to since,
+                ).filter { it.second.isNotEmpty() }
+                if (facts.isNotEmpty()) Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
+                    facts.forEach { (k, v) ->
+                        HorizontalDivider(color = Theme.c.border.copy(alpha = 0.5f))
+                        Row(Modifier.fillMaxWidth().padding(vertical = 10.dp)) {
+                            Text(k, Modifier.weight(1f), color = Theme.c.muted, fontSize = 15.sp)
+                            Text(v, color = Theme.c.text, fontSize = 15.sp, textAlign = TextAlign.End)
+                        }
+                    }
+                }
             }
         }
-        AppCard(padding = 4) {
-            val countries = remember { Countries.list(context) }
-            val place = listOf(ps("sehir"), countries.firstOrNull { it.first == ps("ulke") }?.third ?: "").filter { it.isNotEmpty() }.joinToString(", ")
-            val since = runCatching { Instant.parse(d.optString("uyelikTarihi")).atZone(java.time.ZoneId.systemDefault()).toLocalDate().format(dateFmt) }.getOrDefault("")
-            val rows = listOf(
-                A("memberNo") to (if (d.isNull("uyeNo")) "" else d.optLong("uyeNo").toString()),
-                A("memberSince") to since,
+        val countries = remember { Countries.list(context) }
+        val place = listOf(ps("sehir"), countries.firstOrNull { it.first == ps("ulke") }?.third ?: "").filter { it.isNotEmpty() }.joinToString(", ")
+        val rows = listOf(
                 A("city") to place,
                 A("job") to ps("meslek"),
             ).filter { it.second.isNotEmpty() }
+        if (rows.isNotEmpty()) AppCard(padding = 4) {
             rows.forEachIndexed { i, (k, v) ->
                 if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 12.dp), color = Theme.c.border.copy(alpha = 0.5f))
                 Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp)) {
@@ -847,7 +849,7 @@ private fun ColumnScope.ProfileInfo(u: Account.User, preload: String?, onRoute: 
             Text(A("about"), color = Theme.c.muted, fontSize = 13.sp)
             Text(ps("hakkimda"), color = Theme.c.text, fontSize = 15.sp)
         }
-        PageButton(L("account.editProfile"), Modifier.fillMaxWidth()) { onRoute("account") }
+        PageButton(L("account.settings"), Modifier.fillMaxWidth()) { onRoute("account") }
     }
 }
 

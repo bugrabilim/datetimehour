@@ -2008,6 +2008,7 @@
     <string name="account_demoNote">예시 정보로 계정 페이지를 둘러봅니다. 계정이 필요 없으며 아무것도 저장되지 않습니다.</string>
     <string name="account_myProfile">내 프로필</string>
     <string name="account_editProfile">프로필 편집</string>
+    <string name="account_settings">계정 설정</string>
     <string name="common_done">완료</string>
     <string name="notify_heading">기도 시간 알림</string>
     <string name="notify_enable">기도 시간에 알림 받기</string>

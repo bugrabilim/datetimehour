@@ -2008,6 +2008,7 @@
     <string name="account_demoNote">Hesap sayfasını örnek bilgilerle gezersiniz. Hesap gerekmez, hiçbir şey kaydedilmez.</string>
     <string name="account_myProfile">Profilim</string>
     <string name="account_editProfile">Profili düzenle</string>
+    <string name="account_settings">Hesap ayarları</string>
     <string name="common_done">Bitti</string>
     <string name="notify_heading">Vakit bildirimleri</string>
     <string name="notify_enable">Vakitlerde bildirim al</string>

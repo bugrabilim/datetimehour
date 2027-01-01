@@ -2008,6 +2008,7 @@
     <string name="account_demoNote">Тіркелгі бетін үлгі деректермен қараңыз. Тіркелгі қажет емес; ештеңе сақталмайды.</string>
     <string name="account_myProfile">Менің профилім</string>
     <string name="account_editProfile">Профильді өңдеу</string>
+    <string name="account_settings">Тіркелгі параметрлері</string>
     <string name="common_done">Дайын</string>
     <string name="notify_heading">Намаз уақыты хабарландырулары</string>
     <string name="notify_enable">Намаз уақыттарында хабарлау</string>

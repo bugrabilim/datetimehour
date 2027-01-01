@@ -2008,6 +2008,7 @@
     <string name="account_demoNote">Посмотрите страницу аккаунта с примерными данными. Аккаунт не нужен, ничего не сохраняется.</string>
     <string name="account_myProfile">Мой профиль</string>
     <string name="account_editProfile">Изменить профиль</string>
+    <string name="account_settings">Настройки аккаунта</string>
     <string name="common_done">Готово</string>
     <string name="notify_heading">Уведомления о времени намаза</string>
     <string name="notify_enable">Уведомлять о времени намаза</string>

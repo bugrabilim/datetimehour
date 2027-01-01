@@ -648,7 +648,7 @@ class MoreScreensTest {
             }
         }
         kotlinx.coroutines.runBlocking { Account.signIn("ayse@example.com", "guclu-sifre-1") }
-        page("tr-hesap-girisli", "Hesap") { AccountScreen {} }
+        page("tr-hesap-girisli", "Hesap ayarları") { AccountScreen {} }
         page("tr-ayarlar-hesap", "Ayarlar") { SettingsScreen({}) }
         // Profilim ve ayarlar ızgarası girişliyken (Gruplar ve Profilim kareleri yalnız girişliyken görünür)
         val hesap = kotlinx.coroutines.runBlocking { Account.load() }.data

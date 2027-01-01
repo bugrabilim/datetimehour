@@ -2008,6 +2008,7 @@
     <string name="account_demoNote">Parcourez la page du compte avec des données d’exemple. Aucun compte requis, rien n’est enregistré.</string>
     <string name="account_myProfile">Mon profil</string>
     <string name="account_editProfile">Modifier le profil</string>
+    <string name="account_settings">Réglages du compte</string>
     <string name="common_done">OK</string>
     <string name="notify_heading">Notifications des heures de prière</string>
     <string name="notify_enable">M’avertir aux heures de prière</string>

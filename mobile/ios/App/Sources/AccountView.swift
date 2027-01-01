@@ -131,7 +131,7 @@ struct AccountView: View {
             // Standart 5.23: girişte ve kayıtta ayrı bağlantı satırı yok (ortak metinler yalnız onay cümlesinin içinde);
             // hesap sayfasında her bölümün altında ortak metinler
         }
-        .navigationTitle(A("title"))
+        .navigationTitle(Account.shared.signedIn ? A("settings") : A("title"))
         .themedBackground()
         .task { if Account.shared.signedIn { await Account.shared.refresh() } }
     }
@@ -364,27 +364,19 @@ private struct AccountSignedIn: View {
         withAnimation { open = open == id ? "" : id }
     }
 
-    /// Bölüm grubu başlığı; açıkken içerik ve altında ortak metinlere bağlantı
+    /// Bölüm grubu: 1 Ocak 2027'den beri (patronun isteği: "her butonu dropdown yapma") açılır kapanır değil, bölümler
+    /// alt alta açık; ortak metin bağlantıları sayfanın sonunda bir kez (`legalLinks`)
     @ViewBuilder private func group<C: View>(_ id: String, _ title: String, @ViewBuilder content: () -> C) -> some View {
+        content()
+    }
+
+    @ViewBuilder private var legalLinks: some View {
         Section {
-            Button { toggle(id) } label: {
-                HStack {
-                    Text(title).font(.headline).foregroundStyle(Theme.text)
-                    Spacer()
-                    Image(systemName: open == id ? "chevron.up" : "chevron.down").foregroundStyle(Theme.muted)
-                }
-            }
-            .accessibilityAddTraits(.isHeader)
+            Link(A("notice"), destination: AccountLinks.notice)
+            Link(A("terms"), destination: AccountLinks.terms)
         }
-        if open == id {
-            content()
-            Section {
-                Link(A("notice"), destination: AccountLinks.notice)
-                Link(A("terms"), destination: AccountLinks.terms)
-            }
-            .font(.footnote)
-            .tint(Theme.accent)
-        }
+        .font(.footnote)
+        .tint(Theme.accent)
     }
 
     private var memberNo: String { (data?["uyeNo"] as? NSNumber).map { String($0.int64Value) } ?? "" }
@@ -431,6 +423,7 @@ private struct AccountSignedIn: View {
                 group("tercihler", A("tabPrefs")) { prefs; emails }
                 group("uyelikler", A("tabMembership")) { membership }
                 group("veri", A("tabData")) { downloadSection; deleteSection }
+                legalLinks
             }
         }
     }
@@ -457,10 +450,8 @@ private struct AccountSignedIn: View {
 
     // Üst: e-posta ve çıkış
     @ViewBuilder private func header(_ u: Account.User) -> some View {
-        Section {
-            Text(u.email).font(.headline)
-            Button(A("signOut")) { Task { await Account.shared.signOut(); onSignedOut("account.signedOut") } }
-        } footer: { Text(A("signedInNote")) }
+        // E-posta ve Çıkış yap Profil sekmesinde (1 Ocak 2027, patronun isteği); burada yalnız girişteki rozet sorusu
+        EmptyView()
         // Var olan hesaba girişte bir kez: bu cihazdaki rozetler hesaba eklensin mi
         .alert(T("account.badgesAsk", sync.askBadges), isPresented: Binding(get: { sync.askBadges > 0 }, set: { if !$0 { sync.declineBadges() } })) {
             Button(A("yes")) { Task { await sync.addBadges() } }
@@ -875,6 +866,8 @@ struct ProfileView: View {
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 8)
+                        // Üye numarası ve üyelik tarihi adın kutusunda (1 Ocak 2027, patronun isteği)
+                        ForEach(Self.facts(d).filter { !$0.1.isEmpty }, id: \.0) { r in LabeledContent(r.0, value: r.1) }
                     }
                     let rows = Self.rows(d, p).filter { !$0.1.isEmpty }
                     if !rows.isEmpty {
@@ -886,7 +879,7 @@ struct ProfileView: View {
                         Section(A("about")) { Text(about).foregroundStyle(Theme.text) }
                     }
                     Section {
-                        NavigationLink { AccountView() } label: { PageButtonLabel(title: L("account.editProfile")) }
+                        NavigationLink { AccountView() } label: { PageButtonLabel(title: L("account.settings")) }
                     }
                     .listRowBackground(Color.clear)
                 } else {
@@ -932,7 +925,7 @@ struct ProfileView: View {
         return full.isEmpty ? (s(p, "takmaAd") ?? String(email.split(separator: "@").first ?? "")) : full
     }
 
-    private static func rows(_ d: [String: Any], _ p: [String: Any]) -> [(String, String)] {
+    private static func facts(_ d: [String: Any]) -> [(String, String)] {
         let no = (d["uyeNo"] as? NSNumber).map { String($0.int64Value) } ?? ""
         var since = ""
         if let iso = d["uyelikTarihi"] as? String {
@@ -942,9 +935,13 @@ struct ProfileView: View {
                 since = o.string(from: dt)
             }
         }
+        return [(A("memberNo"), no), (A("memberSince"), since)]
+    }
+
+    private static func rows(_ d: [String: Any], _ p: [String: Any]) -> [(String, String)] {
         let country = s(p, "ulke").flatMap { cc in Countries.list.first { $0.code == cc }?.name } ?? ""
         let place = [s(p, "sehir") ?? "", country].filter { !$0.isEmpty }.joined(separator: ", ")
-        return [(A("memberNo"), no), (A("memberSince"), since), (A("city"), place), (A("job"), s(p, "meslek") ?? "")]
+        return [(A("city"), place), (A("job"), s(p, "meslek") ?? "")]
     }
 
     private static func photo(_ dataUrl: String) -> UIImage? {
