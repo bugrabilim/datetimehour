@@ -1789,6 +1789,7 @@
     <string name="account_signIn">Entrar</string>
     <string name="account_signUp">Cadastrar-se</string>
     <string name="account_signOut">Sair</string>
+    <string name="account_signOutAsk">Deseja sair?</string>
     <string name="account_email">E-mail</string>
     <string name="account_password">Senha</string>
     <string name="account_forgot">Esqueci a senha</string>

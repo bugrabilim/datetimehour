@@ -1789,6 +1789,7 @@
     <string name="account_signIn">Giriş yap</string>
     <string name="account_signUp">Üye ol</string>
     <string name="account_signOut">Çıkış yap</string>
+    <string name="account_signOutAsk">Çıkış yapmak istiyor musunuz?</string>
     <string name="account_email">E-posta</string>
     <string name="account_password">Şifre</string>
     <string name="account_forgot">Şifremi unuttum</string>

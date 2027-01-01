@@ -1789,6 +1789,7 @@
     <string name="account_signIn">Log masuk</string>
     <string name="account_signUp">Daftar</string>
     <string name="account_signOut">Log keluar</string>
+    <string name="account_signOutAsk">Adakah anda mahu log keluar?</string>
     <string name="account_email">E-mel</string>
     <string name="account_password">Kata laluan</string>
     <string name="account_forgot">Lupa kata laluan</string>

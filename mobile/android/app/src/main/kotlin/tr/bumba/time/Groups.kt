@@ -190,12 +190,10 @@ fun GroupsScreen(onBack: () -> Unit, showBar: Boolean = true, onAccount: () -> U
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(L("group.intro"), color = Theme.c.muted, fontSize = 15.sp, lineHeight = 21.sp)
-            if (!Account.signedIn) DemoBanner()
             when {
                 !Account.active -> AppCard {
                     Text(L("group.signIn"), color = Theme.c.text, fontSize = 16.sp)
                     RoundButton(L("circle.signInButton"), true, Modifier.fillMaxWidth()) { onAccount() }
-                    DemoButton()
                 }
                 err == "closed" -> EmptyState(Icons.Filled.Groups, L("group.closed"), null)
                 err != null -> Text(L(err!!), color = Theme.c.err, fontSize = 15.sp)

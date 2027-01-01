@@ -215,12 +215,10 @@ fun CirclesScreen(onBack: () -> Unit, showBar: Boolean = true, onAccount: () -> 
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(L("circle.intro"), color = Theme.c.muted, fontSize = 15.sp, lineHeight = 21.sp)
-            if (!Account.signedIn) DemoBanner()
             when {
                 !Account.active -> AppCard {
                     Text(L("circle.signIn"), color = Theme.c.text, fontSize = 16.sp)
                     RoundButton(L("circle.signInButton"), true, Modifier.fillMaxWidth()) { onAccount() }
-                    DemoButton()
                 }
                 err == "closed" -> EmptyState(Icons.Filled.Groups, L("circle.closed"), null)
                 err != null -> Text(L(err!!), color = Theme.c.err, fontSize = 15.sp)

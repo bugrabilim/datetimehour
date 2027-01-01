@@ -46,7 +46,8 @@ final class AccountSync {
     private(set) var records = 0
 
     private let d = UserDefaults.standard
-    private static let syncKey = "account.sync", syncUserKey = "account.syncUser", guestKey = "account.guest"
+    private static let syncKey = "account.sync", syncUserKey = "account.syncUser", guestKey = "account.guest", guestExtraKey = "account.guestExtra"
+    private static let guestExtra = [Features.key, Features.barKey, Features.toolsKey, AllPrefs.favsKey, "badges"]
 
     /// Cihazdaki değer JSON ilkel değeri olarak; yoksa nil
     func encode(_ key: String) -> String? {
@@ -116,7 +117,11 @@ final class AccountSync {
         guard d.object(forKey: Self.guestKey) == nil else { return }
         var o: [String: Any] = [:]
         for key in Self.types.keys { o[key] = encode(key).map { $0 as Any } ?? NSNull() }
+        // Eşitlenmeyen ama girişten önceki hâline dönmesi gerekenler (alt çubuk, rozetler); olmayanlar sözlükte yer almaz
+        var x: [String: Any] = [:]
+        for key in Self.guestExtra { if let v = d.object(forKey: key) { x[key] = v } }
         d.set(try? JSONSerialization.data(withJSONObject: o), forKey: Self.guestKey)
+        d.set(x, forKey: Self.guestExtraKey)
     }
 
     private func restoreGuest() {
@@ -124,7 +129,12 @@ final class AccountSync {
         if let o = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
             for key in Self.types.keys { if let v = o[key] { apply(key, v as? String) } }
         }
+        if let x = d.dictionary(forKey: Self.guestExtraKey) {
+            for key in Self.guestExtra { if let v = x[key] { d.set(v, forKey: key) } else { d.removeObject(forKey: key) } }
+            BadgeStore.shared.reload()
+        }
         d.removeObject(forKey: Self.guestKey)
+        d.removeObject(forKey: Self.guestExtraKey)
     }
 
     /// Kayıtlar ve rozetler. `first`: girişten hemen sonra; o hesapla ilk eşitlemede hesaptaki değer kazanır, hesapta

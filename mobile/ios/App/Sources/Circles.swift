@@ -177,7 +177,6 @@ struct CirclesView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 Text(L("circle.intro")).font(.subheadline).foregroundStyle(Theme.muted)
-                if !Account.shared.signedIn { DemoBanner() }
                 if !Account.shared.active {
                     VStack(alignment: .leading, spacing: 12) {
                         Text(L("circle.signIn")).foregroundStyle(Theme.text)
@@ -185,7 +184,6 @@ struct CirclesView: View {
                             Text(L("circle.signInButton")).font(.body.weight(.medium)).frame(maxWidth: .infinity, minHeight: 50)
                                 .background(Capsule().fill(Theme.accent)).foregroundStyle(Theme.onAccent)
                         }
-                        DemoButton()
                     }
                     .card()
                 } else if err == "closed" {

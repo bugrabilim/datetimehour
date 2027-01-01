@@ -1789,6 +1789,7 @@
     <string name="account_signIn">সাইন ইন করুন</string>
     <string name="account_signUp">সদস্য হন</string>
     <string name="account_signOut">সাইন আউট</string>
+    <string name="account_signOutAsk">আপনি কি সাইন আউট করতে চান?</string>
     <string name="account_email">ইমেইল</string>
     <string name="account_password">পাসওয়ার্ড</string>
     <string name="account_forgot">পাসওয়ার্ড ভুলে গেছি</string>

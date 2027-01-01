@@ -1789,6 +1789,7 @@
     <string name="account_signIn">تسجيل الدخول</string>
     <string name="account_signUp">اشترك</string>
     <string name="account_signOut">تسجيل الخروج</string>
+    <string name="account_signOutAsk">هل تريد تسجيل الخروج؟</string>
     <string name="account_email">البريد الإلكتروني</string>
     <string name="account_password">كلمة المرور</string>
     <string name="account_forgot">نسيت كلمة المرور</string>

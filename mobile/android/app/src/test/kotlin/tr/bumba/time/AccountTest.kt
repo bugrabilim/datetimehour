@@ -242,7 +242,7 @@ class AccountTest {
 
     @Test fun signOutRestoresRecordsFromBeforeSignIn() = runBlocking {
         val st = Prefs.store
-        st.edit().putString("world", "").remove("pomo.goal").apply()
+        st.edit().putString("world", "").remove("pomo.goal").putString(Features.KEY, "prayer").putString(Features.BAR_KEY, "prayer,weather").apply()
         fake { m, p, _, _ ->
             when {
                 p.endsWith("sign-in/email") -> signInResp()
@@ -253,7 +253,9 @@ class AccountTest {
         Account.signIn("ayse@example.com", "Guclu-sifre1")
         assertEquals("london,tokyo", st.getString("world", null))
         assertEquals(6, st.getInt("pomo.goal", 0))
+        st.edit().putString(Features.BAR_KEY, "weather,calendar").apply() // eski sürümlerde hesaptan gelirdi
         Account.signOut()
+        assertEquals("prayer,weather", st.getString(Features.BAR_KEY, null))
         // Girişle gelen şehirler çıkışta gider, girişten önceki (boş) liste geri gelir
         assertEquals("", st.getString("world", null))
         assertFalse(st.contains("pomo.goal"))

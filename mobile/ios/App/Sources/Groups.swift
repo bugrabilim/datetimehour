@@ -126,12 +126,10 @@ struct GroupsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 Text(L("group.intro")).font(.subheadline).foregroundStyle(Theme.muted)
-                if !Account.shared.signedIn { DemoBanner() }
                 if !Account.shared.active {
                     VStack(alignment: .leading, spacing: 12) {
                         Text(L("group.signIn")).foregroundStyle(Theme.text)
                         NavigationLink { AccountView() } label: { GroupPill(title: L("circle.signInButton"), prominent: true) }
-                        DemoButton()
                     }
                     .card()
                 } else if err == "closed" {

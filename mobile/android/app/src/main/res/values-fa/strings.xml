@@ -1789,6 +1789,7 @@
     <string name="account_signIn">ورود</string>
     <string name="account_signUp">عضویت</string>
     <string name="account_signOut">خروج</string>
+    <string name="account_signOutAsk">می‌خواهید خارج شوید؟</string>
     <string name="account_email">ایمیل</string>
     <string name="account_password">رمز عبور</string>
     <string name="account_forgot">فراموشی رمز عبور</string>

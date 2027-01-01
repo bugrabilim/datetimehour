@@ -1789,6 +1789,7 @@
     <string name="account_signIn">Кіру</string>
     <string name="account_signUp">Тіркелу</string>
     <string name="account_signOut">Шығу</string>
+    <string name="account_signOutAsk">Шыққыңыз келе ме?</string>
     <string name="account_email">Электрондық пошта</string>
     <string name="account_password">Құпиясөз</string>
     <string name="account_forgot">Құпиясөзді ұмыттым</string>

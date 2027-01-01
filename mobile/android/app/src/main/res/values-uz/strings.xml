@@ -1789,6 +1789,7 @@
     <string name="account_signIn">Kirish</string>
     <string name="account_signUp">Roʻyxatdan oʻtish</string>
     <string name="account_signOut">Chiqish</string>
+    <string name="account_signOutAsk">Chiqmoqchimisiz?</string>
     <string name="account_email">E-pochta</string>
     <string name="account_password">Parol</string>
     <string name="account_forgot">Parolni unutdim</string>

@@ -229,13 +229,9 @@ private struct AccountSignedOut: View {
                 AccountMessage(key: "account.signedUp", ok: true)
                 Button(A("signIn")) { mode = "in"; info = nil }
             default:
+                // Giriş formu (1 Ocak 2027, patronun bildirimi "karışık olmuş"): kutuda yalnız alanlar, düğmeler altta ayrı
                 TextField(A("email"), text: $email).textContentType(.username).emailField()
                 SecureField(A("password"), text: $password).textContentType(.password)
-                Button { run({ await Account.shared.signIn(email: email, password: password) }) { _ in password = "" } } label: {
-                    BusyLabel(A("signIn"), busy: busy)
-                }
-                Button(A("forgot")) { mode = "forgot"; err = nil; info = nil }
-                if profile { Button(A("signUp")) { mode = "up"; err = nil; info = nil } }
             }
             AccountMessage(key: err)
             AccountMessage(key: info, ok: true)
@@ -246,24 +242,39 @@ private struct AccountSignedOut: View {
             if mode == "forgot" { Text(A("forgot")) } else if mode == "link" { Text(A("bumbaSignIn")) }
         }
         .tint(Theme.accent)
-        // Gizlilik ve lisanslar üye ol ekranında (28 Aralık 2026, patronun isteği)
-        if mode == "up" { LegalLinksSection() }
-        // Demo vitrini (Demo.swift): hesapsız, salt okunur örnek halka ve gruplar
         if mode == "in" {
             Section {
-                if Demo.shared.on {
-                    Text(L("demo.on"))
-                    NavigationLink(L("circle.title")) { CirclesView() }
-                    NavigationLink(L("group.title")) { GroupsView() }
-                    Button(L("demo.exit")) { Demo.shared.stop() }
-                } else {
-                    Button(L("demo.button")) { Demo.shared.start() }
+                VStack(spacing: 14) {
+                    Button { run({ await Account.shared.signIn(email: email, password: password) }) { _ in password = "" } } label: {
+                        HStack(spacing: 8) {
+                            Text(A("signIn")).font(.headline)
+                            if busy { ProgressView().tint(Theme.onAccent) }
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .background(Capsule().fill(Theme.accent))
+                        .foregroundStyle(Theme.onAccent)
+                    }
+                    .buttonStyle(.plain)
+                    Button(A("forgot")) { mode = "forgot"; err = nil; info = nil }
+                        .font(.subheadline).foregroundStyle(Theme.accent).buttonStyle(.plain)
+                    if profile {
+                        Button { mode = "up"; err = nil; info = nil } label: {
+                            Text(A("signUp")).font(.headline)
+                                .frame(maxWidth: .infinity, minHeight: 52)
+                                .overlay(Capsule().stroke(Theme.accent, lineWidth: 1.5))
+                                .foregroundStyle(Theme.accent)
+                                .contentShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .padding(.top, 10)
+                    }
                 }
-            } footer: {
-                Text(L("demo.note"))
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
             }
-            .tint(Theme.accent)
         }
+        // Gizlilik ve lisanslar üye ol ekranında (28 Aralık 2026, patronun isteği)
+        if mode == "up" { LegalLinksSection() }
     }
 }
 
@@ -443,7 +454,7 @@ private struct AccountSignedIn: View {
                 .font(.headline)
             }
             message("choice")
-            Button(A("signOut")) { Task { await Account.shared.signOut(); onSignedOut("account.signedOut") } }
+            SignOutButton { onSignedOut("account.signedOut") }
         } header: { Text(A("mergedTitle")) } footer: { Text(A("mergedNote")) }
         .tint(Theme.accent)
     }
@@ -870,7 +881,7 @@ struct ProfileView: View {
                     .accessibilityHint(A("title"))
                 }
             } else {
-                // Giriş formu doğrudan burada (29 Aralık 2026, patronun isteği: e-posta, şifre, şifremi unuttum, üye ol, demoyu gez)
+                // Giriş formu doğrudan burada (29 Aralık 2026, patronun isteği: e-posta, şifre, şifremi unuttum, üye ol)
                 AccountSignedOut(notice: nil, profile: true)
             }
             // Gruplar ayrı, tek başına (1 Ocak 2027, patronun isteği)
@@ -883,9 +894,7 @@ struct ProfileView: View {
             }
             if user != nil {
                 Section {
-                    Button(A("signOut"), role: .destructive) {
-                        Task { await Account.shared.signOut(); data = nil }
-                    }
+                    SignOutButton { data = nil }
                 }
             }
         }
@@ -942,5 +951,18 @@ struct AccountBadgesSection: View {
             Button(A("sync")) { run({ await sync.sync() ? .success : .fail("account.err.network") }, ok: "account.saved") }
             if let m = msg { AccountMessage(key: m.0, ok: m.1) }
         } header: { Text(A("badgesTitle")) } footer: { Text(A("syncNote") + "\n" + A("badgesNote")) }
+    }
+}
+
+/// Çıkış yap: önce sorulur (1 Ocak 2027, patronun isteği)
+struct SignOutButton: View {
+    var onDone: () -> Void
+    @State private var ask = false
+    var body: some View {
+        Button(A("signOut"), role: .destructive) { ask = true }
+            .confirmationDialog(A("signOutAsk"), isPresented: $ask, titleVisibility: .visible) {
+                Button(A("signOut"), role: .destructive) { Task { await Account.shared.signOut(); onDone() } }
+                Button(A("cancel"), role: .cancel) {}
+            }
     }
 }

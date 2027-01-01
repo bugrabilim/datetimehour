@@ -1789,6 +1789,7 @@
     <string name="account_signIn">로그인</string>
     <string name="account_signUp">회원 가입</string>
     <string name="account_signOut">로그아웃</string>
+    <string name="account_signOutAsk">로그아웃하시겠습니까?</string>
     <string name="account_email">이메일</string>
     <string name="account_password">비밀번호</string>
     <string name="account_forgot">비밀번호 찾기</string>

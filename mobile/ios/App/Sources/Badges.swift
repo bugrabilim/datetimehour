@@ -70,6 +70,12 @@ final class BadgeStore {
             .flatMap { try? JSONDecoder().decode(Saved.self, from: $0) } ?? Saved()
     }
 
+    /// Hesaptan çıkışta girişten önceki rozetler geri yazılınca (AccountSync.restoreGuest)
+    func reload() {
+        saved = UserDefaults.standard.data(forKey: Self.key)
+            .flatMap { try? JSONDecoder().decode(Saved.self, from: $0) } ?? Saved()
+    }
+
     private func persist() {
         if let d = try? JSONEncoder().encode(saved) { UserDefaults.standard.set(d, forKey: Self.key) }
     }

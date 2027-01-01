@@ -1789,6 +1789,7 @@
     <string name="account_signIn">Войти</string>
     <string name="account_signUp">Зарегистрироваться</string>
     <string name="account_signOut">Выйти</string>
+    <string name="account_signOutAsk">Вы хотите выйти?</string>
     <string name="account_email">Эл. почта</string>
     <string name="account_password">Пароль</string>
     <string name="account_forgot">Забыли пароль</string>

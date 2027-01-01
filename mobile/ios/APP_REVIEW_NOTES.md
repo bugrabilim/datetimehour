@@ -23,7 +23,7 @@ Attached (physical iPhone, from launch). No purchases; account optional (3).
 Saat Tarih ("Time & Date") is a free clock and calendar utility. Audience: people who follow prayer times; 19 languages. No ads or tracking.
 
 3. HOW TO USE
-No login needed. Optional email+password account (Settings > Account), deletable in the app; only shared circles/groups (8) need it: use the demo account in the sign-in fields or tap "Explore the demo" (sample data, read-only).
+No login needed. Optional email+password account (Settings > Account), deletable in the app; only shared circles/groups (8) need it: use the demo account in the sign-in fields.
 - First launch: setup questions pick tab bar sections; the rest and Settings are under "All".
 - Clock: faces (swipe), full screen, night mode.
 - Location: from the device time zone, or search / "Use my location".

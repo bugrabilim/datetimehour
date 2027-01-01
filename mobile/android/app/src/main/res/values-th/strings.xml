@@ -1789,6 +1789,7 @@
     <string name="account_signIn">ลงชื่อเข้าใช้</string>
     <string name="account_signUp">สมัครสมาชิก</string>
     <string name="account_signOut">ออกจากระบบ</string>
+    <string name="account_signOutAsk">ต้องการออกจากระบบหรือไม่</string>
     <string name="account_email">อีเมล</string>
     <string name="account_password">รหัสผ่าน</string>
     <string name="account_forgot">ลืมรหัสผ่าน</string>

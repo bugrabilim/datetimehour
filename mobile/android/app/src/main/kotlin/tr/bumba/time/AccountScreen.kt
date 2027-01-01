@@ -330,15 +330,6 @@ private fun SignedOut(initialNotice: String?, onRoute: (String) -> Unit, profile
                 }
                 TextButton({ mode = "forgot"; err = null; info = null }) { Text(A("forgot"), color = Theme.c.accent) }
                 if (profile) RoundButton(A("signUp"), false, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { mode = "up"; err = null; info = null }
-                // Demo vitrini (Demo.kt): hesapsız, salt okunur örnek halka ve gruplar
-                if (Demo.on) {
-                    Text(L("demo.on"), color = Theme.c.text, fontSize = 15.sp)
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        RoundButton(L("circle.title"), false, Modifier.weight(1f)) { onRoute("circles") }
-                        RoundButton(L("group.title"), false, Modifier.weight(1f)) { onRoute("groups") }
-                    }
-                    TextButton({ Demo.stop() }) { Text(L("demo.exit"), color = Theme.c.accent) }
-                } else DemoButton { onRoute("groups") }
             }
         }
         Message(err)
@@ -525,7 +516,7 @@ private fun SignedIn(onRoute: (String) -> Unit, open: String, setOpen: (String) 
             }
             Text(A("mergedNote"), color = Theme.c.muted, fontSize = 13.sp)
             CardMessage("choice")
-            RoundButton(A("signOut"), false, Modifier.fillMaxWidth()) { scope.launch { Account.signOut(); onSignedOut("account.signedOut") } }
+            SignOutButton { onSignedOut("account.signedOut") }
         }
         return
     }
@@ -786,7 +777,7 @@ fun ProfileTab(preload: String? = null, onRoute: (String?) -> Unit) {
             SettingsRow("medal", Theme.c.gold, L("badges.h1")) { onRoute("badges") }
             SettingsRow("gear", Theme.c.sage, L("settings.title")) { onRoute("settings") }
         }
-        if (u != null) RoundButton(A("signOut"), false, Modifier.fillMaxWidth()) { scope.launch { Account.signOut() } }
+        if (u != null) SignOutButton {}
     }
 }
 
@@ -843,4 +834,18 @@ fun AccountBadgesCard() {
         Text(A("badgesNote"), color = Theme.c.muted, fontSize = 13.sp)
         msg?.let { Message(it.first, it.second) }
     }
+}
+
+/** Çıkış yap: önce sorulur (1 Ocak 2027, patronun isteği) */
+@Composable
+private fun SignOutButton(onDone: () -> Unit) {
+    val scope = rememberCoroutineScope()
+    var ask by remember { mutableStateOf(false) }
+    RoundButton(A("signOut"), false, Modifier.fillMaxWidth()) { ask = true }
+    if (ask) AlertDialog(
+        onDismissRequest = { ask = false },
+        text = { Text(A("signOutAsk"), color = Theme.c.text, fontSize = 16.sp) },
+        confirmButton = { TextButton({ ask = false; scope.launch { Account.signOut(); onDone() } }) { Text(A("signOut"), color = Theme.c.err) } },
+        dismissButton = { TextButton({ ask = false }) { Text(A("cancel")) } },
+    )
 }

@@ -361,9 +361,8 @@ kapalı testte "Kitaplıktan ekle" ile yeniden seçilir.
 geçmeden "Değişiklikleri kaydet" açılmaz.
 
 **12.4 Oturum açma bilgileri:** sıradan bir **deneme üyesi** (yönetici hesabı bilgi@bumbagroup.com değil); adres ve
-şifre yalnız bu ekrana; "Diğer bilgiler" İngilizce. Sürüm 6'dan (sonraki paket) beri giriş ekranında ve halka/grup
-ekranlarında **"Demoyu gez"** de var (23 Aralık 2026, patronun isteği; hesapsız, salt okunur örnek halka ve gruplar,
-`Demo.kt`); "Diğer bilgiler"e eklenebilir: `Or tap "Explore the demo" on the sign-in screen (sample data, read-only).`
+şifre yalnız bu ekrana; "Diğer bilgiler" İngilizce. "Demoyu gez" 1 Ocak 2027'de patronun kararıyla kalktı; "Diğer
+bilgiler"e demo satırı yazılmaz.
 
 **12.5 İçerik derecelendirmesi** (kategori "Diğer Tüm Uygulama Türleri"):
 - İndirilen uygulama: paket derecelendirmeye konu içerik barındırıyor mu → Hayır.

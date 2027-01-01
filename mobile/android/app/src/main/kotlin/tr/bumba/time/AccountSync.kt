@@ -100,11 +100,17 @@ object AccountSync {
         state?.edit()?.remove("sync")?.remove("syncUser")?.apply(); accountBadges = 0; records = 0; askBadges = 0
     }
 
+    /** Eşitlenmeyen ama girişten önceki hâline dönmesi gerekenler (alt çubuk, rozetler; eski sürümler alt çubuğu eşitliyordu) */
+    private val GUEST_EXTRA = listOf(Features.KEY, Features.BAR_KEY, Features.TOOLS_KEY, "all.favs", "badges")
+
     /** Girişten önceki kayıtlar ("guest"): hesapla ilk eşitlemede hesaptaki değerler yazılmadan önce bir kez saklanır */
     private fun saveGuest() {
         if (state?.contains("guest") == true) return
         val o = JSONObject()
         for (key in TYPES.keys) o.put(key, encode(key) ?: JSONObject.NULL)
+        val x = JSONObject()
+        for (key in GUEST_EXTRA) x.put(key, runCatching { store.getString(key, null) }.getOrNull() ?: JSONObject.NULL)
+        o.put("_extra", x)
         state?.edit()?.putString("guest", o.toString())?.apply()
     }
 
@@ -113,6 +119,13 @@ object AccountSync {
         runCatching {
             val o = JSONObject(raw)
             for (key in TYPES.keys) if (o.has(key)) apply(key, if (o.isNull(key)) null else o.getString(key))
+            o.optJSONObject("_extra")?.let { x ->
+                val e = store.edit()
+                for (key in GUEST_EXTRA) if (x.has(key)) { if (x.isNull(key)) e.remove(key) else e.putString(key, x.getString(key)) }
+                e.apply()
+                Features.load(store)
+                BadgeStore.load()
+            }
         }
         state?.edit()?.remove("guest")?.apply()
     }

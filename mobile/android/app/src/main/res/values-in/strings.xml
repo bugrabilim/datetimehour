@@ -1789,6 +1789,7 @@
     <string name="account_signIn">Masuk</string>
     <string name="account_signUp">Daftar</string>
     <string name="account_signOut">Keluar</string>
+    <string name="account_signOutAsk">Apakah Anda ingin keluar?</string>
     <string name="account_email">Email</string>
     <string name="account_password">Kata sandi</string>
     <string name="account_forgot">Lupa kata sandi</string>

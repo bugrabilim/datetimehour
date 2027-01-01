@@ -1789,6 +1789,7 @@
     <string name="account_signIn">Se connecter</string>
     <string name="account_signUp">S\'inscrire</string>
     <string name="account_signOut">Se déconnecter</string>
+    <string name="account_signOutAsk">Voulez-vous vous déconnecter ?</string>
     <string name="account_email">E-mail</string>
     <string name="account_password">Mot de passe</string>
     <string name="account_forgot">Mot de passe oublié</string>

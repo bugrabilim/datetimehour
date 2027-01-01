@@ -1789,6 +1789,7 @@
     <string name="account_signIn">ログイン</string>
     <string name="account_signUp">会員登録</string>
     <string name="account_signOut">ログアウト</string>
+    <string name="account_signOutAsk">ログアウトしますか？</string>
     <string name="account_email">メールアドレス</string>
     <string name="account_password">パスワード</string>
     <string name="account_forgot">パスワードを忘れた場合</string>
