@@ -228,7 +228,10 @@ class ScreenshotTest {
         Prefs.saveAppearance("light")
         Prefs.saveAccent("amber")
         NotifyPrefs.saveEnabled(true)
-        captureRoboImage("$dir/tr-bildirim-ayarlari.png") { AppTheme { NotificationSettingsScreen {} } }
+        Features.set(Tab.PRAYER, true)
+        captureRoboImage("$dir/tr-bildirim-ayarlari.png") { AppTheme { NotificationsScreen {} } }
+        RuntimeEnvironment.setQualifiers("+h2600dp")
+        captureRoboImage("$dir/tr-bildirim-ayarlari-tam.png") { AppTheme { NotificationsScreen {} } }
         NotifyPrefs.saveEnabled(false)
     }
 

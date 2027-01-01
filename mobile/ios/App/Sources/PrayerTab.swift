@@ -3,9 +3,6 @@ import SaatCore
 
 /// Vakitler sekmesi: il, sıradaki vakte kalan süre, bugünün vakitleri, aylık çizelge, imsakiye, bildirimler.
 struct PrayerTab: View {
-    @AppStorage(NotificationPrefs.enabledKey) private var notifyOn = true
-    /// Ekran görüntüsü için: -openNotifications ile ayar penceresi açık başlar
-    @State private var showNotify = ProcessInfo.processInfo.arguments.contains("-openNotifications")
     @State private var sharing = false
     /// İbadet bölümünün altındaki satırlardan açılan sayfalar
     @State private var route: PrayerRoute?
@@ -30,11 +27,8 @@ struct PrayerTab: View {
                             // Yer değişince ya da vakit girince kilit ekranındaki sayaç ileri taşınır
                             .onChange(of: place.name) { LiveActivities.sync() }
                             .onChange(of: place.schedule.next(after: context.date)?.at) { LiveActivities.sync() }
-                        // En altta iki düğme: Bildirimler ve Daha fazla (27 Aralık 2026, patronun isteği; "Daha fazla" kendi sayfasında)
-                        HStack(spacing: 10) {
-                            bottomButton(notifyOn ? "bell.fill" : "bell", L("settings.notifications")) { showNotify = true }
-                            bottomButton("square.grid.2x2.fill", L("common.more")) { route = .more }
-                        }
+                        // En altta tek düğme: Daha fazla (1 Ocak 2027, patronun isteği: Bildirimler "Daha fazla"nın en üstünde)
+                        bottomButton("square.grid.2x2.fill", L("common.more")) { route = .more }
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 6).padding(.bottom, 20)
@@ -60,7 +54,6 @@ struct PrayerTab: View {
                     }
                 }
             }
-            .sheet(isPresented: $showNotify) { NotificationSettingsView() }
             .sheet(isPresented: $sharing) {
                 let place = PlaceModel.shared.place, now = Date()
                 ShareCardSheet(title: L("share.prayer")) { PrayerShareCard(place: place, now: now) }
@@ -571,6 +564,8 @@ private struct PrayerMoreView: View {
     private var rows: some View {
         VStack(spacing: 4) {
             // Bu sayfadan açılanlar yığına eklenir; geri dönünce yine "Daha fazla"
+            // Bildirimler en üstte; Ayarlar › Bildirimler'in aynısı (1 Ocak 2027, patronun isteği)
+            link("bell", L("settings.notifications")) { NotificationsView() }
             link("compass", L("qibla.title")) { QiblaView() }
             link("book", L("quran.title")) { QuranView() }
             link("beads", L("zikir.title")) { ZikirView() }

@@ -500,8 +500,8 @@ class MoreScreensTest {
         Prefs.store.edit().putString(PrayerMethod.METHOD, "mwl").putBoolean(PrayerMethod.HANAFI, true)
             .putInt(PrayerSilent.MINUTES, 30).commit()
         shot("tr-hesap-yontemi") { PrayerMethodScreen {} }
-        shot("tr-vakit-bildirimleri") { NotificationSettingsScreen({}) }
-        shot("tr-vakit-bildirimleri-tam", "tr-h2600dp") { NotificationSettingsScreen({}) }
+        shot("tr-vakit-bildirimleri") { NotificationsScreen {} }
+        shot("tr-vakit-bildirimleri-tam", "tr-h2600dp") { NotificationsScreen {} }
         Prefs.store.edit().remove(PrayerMethod.METHOD).remove(PrayerMethod.HANAFI).remove(PrayerSilent.MINUTES).commit()
         shot("tr-vakitler-yay") { PrayerScreen() }
     }

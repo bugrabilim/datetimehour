@@ -70,7 +70,15 @@ fun PrayerScreen() {
     val ramadan = Imsakiye.nextRamadan(place.today())
     when (page) {
         "monthly" -> { BackHandler { page = null }; MonthlyPrayers { page = null }; return }
-        "notify" -> { BackHandler { page = null }; NotificationSettingsScreen { page = null }; return }
+        // Ayarlar › Bildirimler'in aynısı (1 Ocak 2027, patronun isteği); geri "Daha fazla"ya döner
+        "notify" -> {
+            BackHandler { page = "more" }
+            Column(Modifier.fillMaxSize()) {
+                SubBar(L("settings.notifications"), { page = "more" })
+                Box(Modifier.weight(1f)) { NotificationsScreen {} }
+            }
+            return
+        }
         "qibla" -> { BackHandler { page = null }; QiblaScreen { page = null }; return }
         "method" -> { BackHandler { page = null }; PrayerMethodScreen { page = null }; return }
         // İbadet bölümü (Religion.kt)
@@ -192,10 +200,8 @@ private fun PrayerPage(place: AppPlace, index: Int, count: Int, setPage: (String
                 SectionTitle(L("hadith.today"))
                 HadithCard(h)
             }
-            // En altta iki düğme: Bildirimler ve Daha fazla (27 Aralık 2026, patronun isteği; "Daha fazla" kendi sayfasında)
-            Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                PrayerButton(if (NotifyPrefs.enabled) Icons.Filled.Notifications else Icons.Outlined.Notifications,
-                    L("settings.notifications"), Modifier.weight(1f)) { setPage("notify") }
+            // En altta tek düğme: Daha fazla (1 Ocak 2027, patronun isteği: Bildirimler "Daha fazla"nın en üstünde)
+            Row(Modifier.fillMaxWidth().padding(top = 6.dp)) {
                 PrayerButton(Icons.Filled.GridView, L("common.more"), Modifier.weight(1f)) { setPage("more") }
             }
         }
@@ -223,6 +229,8 @@ internal fun PrayerMore(place: AppPlace, ramadan: ClosedRange<java.time.LocalDat
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             AppCard {
+                // Bildirimler en üstte; Ayarlar › Bildirimler'i açar (1 Ocak 2027, patronun isteği)
+                ToolRow("bell", L("settings.notifications")) { open("notify") }
                 ToolRow("compass", L("qibla.title")) { open("qibla") }
                 ToolRow("book", L("quran.title")) { open("quran") }
                 ToolRow("beads", L("zikir.title")) { open("zikir") }

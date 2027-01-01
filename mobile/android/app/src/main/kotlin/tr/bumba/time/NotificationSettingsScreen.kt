@@ -50,12 +50,12 @@ import kotlinx.coroutines.launch
 import tr.bumba.time.core.Prayer
 
 /**
- * Vakit bildirimleri ayarı (iOS'taki NotificationSettingsView): aç/kapat, hangi vakitler, kaç dakika önce, ses
+ * Vakit bildirimleri bölümü (iOS'taki PrayerNotifySection), Ayarlar › Bildirimler'in içinde: aç/kapat, hangi vakitler, kaç dakika önce, ses
  * (sesli duyuru, kısa zil, telefonun sesi) ve "Dinle". Bildirim izni yalnız açarken istenir (Android 13+);
  * tam zamanlı alarm izni yoksa (Android 12+) izin satırı gösterilir.
  */
 @Composable
-fun NotificationSettingsScreen(onBack: () -> Unit) {
+fun PrayerNotifySection() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     NotifyPrefs.load()
@@ -112,13 +112,8 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),
     )
 
-    Column(Modifier.fillMaxSize()) {
-    // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, patronun kararı, soru 13)
-    SubBar(L("settings.notifications"), onBack)
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
+    // 1 Ocak 2027 (patronun isteği): ayrı sayfa değil, Ayarlar › Bildirimler'in içinde; Vakitler › Daha fazla › Bildirimler oraya gider
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         // Düzen: izin satırı (yalnız izin yoksa),
         // vakitler (sık satırlar, vaktin adına dokununca o vaktin süre, ses, günleri), genel bildirim zamanı ve ses,
         // en altta kilit ekranında sıradaki vakit ve (Android) sessize alma. iOS'taki NotificationSettingsView ile aynı.
@@ -215,7 +210,6 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
             FeatureToggle(NotifyFeature.PRAYED, "checklist", Theme.c.gold, ::changed)
         }
         }
-    }
     }
 }
 

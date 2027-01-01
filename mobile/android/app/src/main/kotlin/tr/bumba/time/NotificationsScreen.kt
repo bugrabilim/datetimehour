@@ -59,7 +59,7 @@ import java.time.ZoneId
 
 /**
  * Ayarlar › Bildirimler (iOS'taki NotificationsView): her özelliğin bildirimi (varsayılan açık) tek sayfada;
- * vakitlerin ayrıntısı (hangi vakitler, kaç dakika önce, ses) kendi sayfasında ("prayerNotify").
+ * vakit bildirimleri (vakitler, zaman, ses, diğer hatırlatmalar) 1 Ocak 2027'den beri aynı sayfada, Vakitler açıkken.
  */
 @Composable
 private fun NotifyHeading(text: String) {
@@ -80,7 +80,8 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         // Bütün bildirimler tek kutuda, açıklamasız (28 Aralık 2026, patronun isteği: başlıklar ve notlar kalktı)
-        if (!allowed) {
+        // Vakitler açıkken izin satırı vakit bölümünde (tek satır, iki kez gösterilmez)
+        if (!allowed && !Features.isOn(Tab.PRAYER)) {
             AppCard {
                 Text(L("notify.denied"), color = Theme.c.text, fontSize = 14.sp)
                 TextButton(onClick = {
@@ -91,24 +92,16 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
                 }) { Text(L("notify.openSettings"), color = Theme.c.accent) }
             }
         }
+        // Vakit bildirimleri en üstte (1 Ocak 2027, patronun isteği: Vakitler'deki bildirim sayfası buraya taşındı;
+        // Vakitler › Daha fazla › Bildirimler bu sayfayı açar). Vakitler kapalıyken görünmez.
+        if (Features.isOn(Tab.PRAYER)) {
+            NotifyHeading(L("notify.cat.prayer"))
+            PrayerNotifySection()
+            NotifyHeading(L("settings.color.general"))
+        }
         // Satırlar arası boşluk yok, sık liste (28 Aralık 2026, patronun isteği)
         AppCard(padding = 4, spacing = 0) {
-            ToggleRow("mosque", Theme.c.gold, L("notify.cat.prayer"), L("notify.cat.prayer.note"), NotifyPrefs.enabled) {
-                NotifyPrefs.saveEnabled(it)
-                changed()
-            }
-            if (NotifyPrefs.enabled) {
-                RowDivider()
-                Row(
-                    Modifier.fillMaxWidth().clickable { onRoute("prayerNotify") }.padding(horizontal = 12.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(L("notify.heading"), Modifier.weight(1f), color = Theme.c.accent, fontSize = 15.sp)
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Theme.c.muted)
-                }
-            }
-            // Cuma, Rashdul Qiblat ve sünnet oruç 27 Aralık 2026'dan beri Vakit bildirimleri sayfasında (patronun isteği)
-            RowDivider()
+            // Vakit bildirimleri 1 Ocak 2027'den beri bu sayfanın altında (kartın dışında, aşağıda)
             // Günde iki genel bildirim (29 Aralık 2026, patronun kararı): sabah özeti ve akşam günün sözü
             if (FeatureToggle(NotifyFeature.MORNING, "sunrise", Theme.c.sky, ::changed)) {
                 RowDivider()

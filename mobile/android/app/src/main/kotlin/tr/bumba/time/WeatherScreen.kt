@@ -357,7 +357,7 @@ fun ReorderColumn(items: List<String>, onOrder: (List<String>) -> Unit, spacing:
 }
 
 /** "Daha fazla" penceresi (27 Aralık 2026, patronun isteği): kart satırın sağındaki tutamaçtan tutulup sürüklenerek
- *  sıralanır (yukarı/aşağı okları kalktı); "Varsayılana dön" ve "Tamam" kaydırılan listenin dışında, hep görünür. */
+ *  sıralanır (yukarı/aşağı okları kalktı); "Tamam" kaydırılan listenin dışında, hep görünür; açıklama ve "Varsayılana dön" 1 Ocak 2027'de kalktı. */
 @Composable
 private fun WeatherCardsDialog(order: List<String>, on: Set<String>, onOrder: (List<String>, Set<String>) -> Unit, onDismiss: () -> Unit) {
     var list by remember { mutableStateOf(order) }
@@ -374,7 +374,6 @@ private fun WeatherCardsDialog(order: List<String>, on: Set<String>, onOrder: (L
                 Text(L("common.more"), Modifier.padding(horizontal = 24.dp), color = Theme.c.text, fontSize = 22.sp)
                 // Kilit ekranında hava (29 Aralık 2026, patronun isteği: hava sayfasında)
                 Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { LiveWeatherSwitch() }
-                Text(L("weather.cardsHint"), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), color = Theme.c.muted, fontSize = 13.sp)
                 Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState(), enabled = dragging == null)) {
                     list.forEach { id ->
                         androidx.compose.runtime.key(id) {
@@ -419,7 +418,6 @@ private fun WeatherCardsDialog(order: List<String>, on: Set<String>, onOrder: (L
                     }
                 }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = { list = WeatherCards.order(""); sel = WeatherCards.DEFAULT_ON.toSet() }) { Text(L("world.reset"), color = Theme.c.accent) }
                     Spacer(Modifier.weight(1f))
                     TextButton(close) { Text(L("common.done"), color = Theme.c.accent) }
                 }

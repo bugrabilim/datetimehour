@@ -77,7 +77,7 @@ shoot en en_US light en-takvim -startTab 2
 shoot tr tr_TR light tr-vakitler -startTab 5
 shoot tr tr_TR light tr-araclar -startTab 6
 # Bildirim ayarı penceresi (açık hâli; izin sorulmaz, yalnız görünüm)
-shoot tr tr_TR light tr-bildirim -startTab 5 -openNotifications -notify.enabled "<true/>" -notify.lead "<integer>10</integer>"
+shoot tr tr_TR light tr-bildirim -openScreen notifications -notify.enabled "<true/>" -notify.lead "<integer>10</integer>"
 # Alt ekranlar (doğrudan açılır)
 for S in monthly imsakiye alarm timer stopwatch pomodoro datecalc world seasons settings homeItems privacy about list badges notifications morning moon look qibla study wakegame language dials chess metronome talking zodiac timecalc bridge retire exam classroom photo; do
   shoot tr tr_TR light "ekran-$S" -openScreen "$S"

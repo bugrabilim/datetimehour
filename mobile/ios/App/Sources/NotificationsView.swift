@@ -1,7 +1,9 @@
 import SwiftUI
 import UIKit
+import SaatCore
 
-/// Ayarlar › Bildirimler: her özelliğin bildirimi (varsayılan açık) tek sayfada; vakitlerin ayrıntısı kendi penceresinde.
+/// Ayarlar › Bildirimler: her özelliğin bildirimi (varsayılan açık) tek sayfada; vakit bildirimleri (PrayerNotifySections) 1 Ocak 2027'den
+/// beri en üstte, Vakitler açıkken. Vakitler › Daha fazla › Bildirimler de bu sayfayı açar.
 struct NotificationsView: View {
     @Environment(\.openURL) private var openURL
     @AppStorage(NotificationPrefs.enabledKey) private var prayer = true
@@ -28,13 +30,14 @@ struct NotificationsView: View {
     @AppStorage(HourlyChime.everyKey) private var hourlyEvery = 60
     @AppStorage(HourlyChime.soundKey) private var hourlySound = "system"
     @AppStorage(HourlyChime.daysKey) private var hourlyDays = ""
-    @State private var showPrayer = false
+    @State private var openPrayer: Prayer?
     @State private var denied = false
 
     var body: some View {
         Form {
             // Bütün bildirimler tek kutuda, açıklamasız (28 Aralık 2026, patronun isteği: başlıklar ve notlar kalktı)
-            if denied {
+            // Vakitler açıkken izin satırı vakit bölümünde (tek satır, iki kez gösterilmez)
+            if denied && !Features.isOn(.prayer) {
                 Section {
                     Text(L("notify.denied"))
                     Button(L("notify.openSettings")) {
@@ -42,13 +45,10 @@ struct NotificationsView: View {
                     }
                 }
             }
+            // Vakit bildirimleri en üstte (1 Ocak 2027, patronun isteği: Vakitler'deki bildirim sayfası buraya taşındı)
+            if Features.isOn(.prayer) { PrayerNotifySections(openPrayer: $openPrayer) }
             // Sık satırlar (28 Aralık 2026, patronun isteği: aralar geniş)
             Section {
-                row(L("notify.cat.prayer"), L("notify.cat.prayer.note"), "mosque", Theme.gold, $prayer)
-                if prayer {
-                    Button(L("notify.heading")) { showPrayer = true }
-                }
-                // Cuma, Rashdul Qiblat ve sünnet oruç 27 Aralık 2026'dan beri Vakit bildirimleri sayfasında (patronun isteği)
                 // Günde iki genel bildirim (29 Aralık 2026, patronun kararı): sabah özeti ve akşam günün sözü
                 row(.morning, $morning)
                 if morning {
@@ -97,6 +97,8 @@ struct NotificationsView: View {
                     }
                 }
                 row(.dst, $dst)
+            } header: {
+                if Features.isOn(.prayer) { Text(L("settings.color.general")) }
             }
             // Gök ve dünya bildirimleri kalktı (28 Aralık 2026, patronun isteği: Mevsimler sayfasıyla birlikte)
             // İzinler sayfası kalktı (28 Aralık 2026, patronun isteği: iOS ve Android zorunlu kılmıyor)
@@ -108,7 +110,7 @@ struct NotificationsView: View {
         .tint(Theme.accent)
         .navigationTitle(L("settings.notifications"))
         .navigationBarTitleDisplayMode(.large)
-        .sheet(isPresented: $showPrayer) { NotificationSettingsView() }
+        .navigationDestination(item: $openPrayer) { PerPrayerSettings(prayer: $0) }
         .task { await refresh() }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
             Task { await refresh() }

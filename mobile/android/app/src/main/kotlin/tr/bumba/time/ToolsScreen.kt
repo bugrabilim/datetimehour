@@ -105,10 +105,6 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         "language" -> Page(L("lang.title"), { onRoute(Nav.settingsBack) }) { LanguageScreen() }
         "badges" -> Page(L("badges.h1"), { onRoute(Nav.settingsBack) }) { BadgesScreen() }
         "notifications" -> Page(L("settings.notifications"), { onRoute(Nav.settingsBack) }) { NotificationsScreen(onRoute) }
-        "prayerNotify" -> {
-            BackHandler { onRoute("notifications") }
-            NotificationSettingsScreen { onRoute("notifications") }
-        }
         // Tümü'nden açılan ibadet, Ay ve takvim yaprağı sayfaları (kendi geri düğmeleriyle)
         "qibla" -> QiblaScreen { onRoute(null) }
         "quran" -> QuranScreen { onRoute(null) }

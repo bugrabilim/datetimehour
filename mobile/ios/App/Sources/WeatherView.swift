@@ -503,7 +503,7 @@ enum WeatherCards {
     }
 }
 
-/// "Kartları sırala": sürükleyerek sıralama listesi ve varsayılana dönüş
+/// "Daha fazla": kilit ekranında hava ve sürükleyerek sıralanan kart listesi (1 Ocak 2027: açıklama ve varsayılana dönüş kalktı)
 struct WeatherCardsEditor: View {
     @Binding var orderRaw: String
     @Binding var onRaw: String
@@ -535,11 +535,6 @@ struct WeatherCardsEditor: View {
                         o.move(fromOffsets: from, toOffset: to)
                         orderRaw = o.joined(separator: ",")
                     }
-                } footer: {
-                    Text(L("weather.cardsHint"))
-                }
-                Section {
-                    Button(L("world.reset")) { orderRaw = ""; onRaw = "" }.tint(Theme.accent)
                 }
             }
             .environment(\.editMode, .constant(.active))

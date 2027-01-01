@@ -2,9 +2,9 @@ import SwiftUI
 import UIKit
 import SaatCore
 
-/// Vakit bildirimleri ayarı: vakitler tek tek, bildirim zamanı, ses.
-struct NotificationSettingsView: View {
-    @Environment(\.dismiss) private var dismiss
+/// Vakit bildirimleri: vakitler tek tek, bildirim zamanı, ses, diğer hatırlatmalar. 1 Ocak 2027'den beri ayrı pencere değil,
+/// Ayarlar › Bildirimler'in (NotificationsView) içindeki bölümler; Vakitler › Daha fazla › Bildirimler aynı sayfayı açar.
+struct PrayerNotifySections: View {
     @Environment(\.openURL) private var openURL
     @AppStorage(NotificationPrefs.enabledKey) private var enabled = true
     /// Kilit ekranında sıradaki vakit (31 Aralık 2026, patronun isteği; varsayılan kapalı, açılınca kilit ekranındaki hava kapanır)
@@ -22,15 +22,15 @@ struct NotificationSettingsView: View {
     @AppStorage(NotifyFeature.prayed.key) private var prayed = true
     /// Kilit ekranında / Dynamic Island'da sıradaki vakit (Live Activity; 2. analiz #199 ile Vakitler'den buraya)
 
-    @State private var openPrayer: Prayer?
+    /// Vaktin ayrıntı sayfası; navigationDestination üst sayfada (Form'un içinde olmaz)
+    @Binding var openPrayer: Prayer?
     /// Tam zamanında bildirim yetkisi iOS'ta yok; yalnız bildirim izni satırı var
 
     var body: some View {
-        NavigationStack {
+        Group {
             // Düzen (27 Aralık 2026, patronun isteği): başlık ve ana anahtar yok; vakitler tek tek açılır (sık liste,
             // vaktin adına dokununca o vaktin süre, ses, günleri), genel bildirim zamanı ve ses, Dinle küçük düğme,
             // en altta kilit ekranında sıradaki vakit. Ezan kaydının atfı Hakkında'da. Android'deki NotificationSettingsScreen ile aynı.
-            Form {
                 if denied {
                     Section {
                         HStack {
@@ -47,7 +47,19 @@ struct NotificationSettingsView: View {
                         Text(L("notify.master")).fontWeight(.semibold)
                     }
                     .tint(Theme.accent)
+                } header: {
+                    Text(L("notify.cat.prayer"))
                 }
+                .task { await refreshDenied() }
+                .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+                    Task { await refreshDenied() }
+                }
+                .onChange(of: prayersRaw) { Task { await PrayerNotifier.reschedule() } }
+                .onChange(of: lead) { Task { await PrayerNotifier.reschedule() } }
+                .onChange(of: sound) { Task { await PrayerNotifier.reschedule() } }
+                .onChange(of: adhanVoice) { Task { await PrayerNotifier.reschedule() } }
+                .onChange(of: [friday, qibla, fasting, kamet, prayed]) { Task { await PrayerNotifier.reschedule() } }
+                .onChange(of: kametMin) { Task { await PrayerNotifier.reschedule() } }
                 Section {
                     ForEach(Prayer.allCases, id: \.self) { prayer in
                         HStack {
@@ -132,29 +144,7 @@ struct NotificationSettingsView: View {
                     }
                     featureRow(.prayed, $prayed)
                 }
-            }
-            .themedBackground()
-            .tint(Theme.accent)
-            // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, patronun kararı, soru 13)
-            .navigationTitle(L("settings.notifications"))
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationDestination(item: $openPrayer) { PerPrayerSettings(prayer: $0) }
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(L("common.done")) { dismiss() }
-                }
-            }
         }
-        .task { await refreshDenied() }
-        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
-            Task { await refreshDenied() }
-        }
-        .onChange(of: prayersRaw) { Task { await PrayerNotifier.reschedule() } }
-        .onChange(of: lead) { Task { await PrayerNotifier.reschedule() } }
-        .onChange(of: sound) { Task { await PrayerNotifier.reschedule() } }
-        .onChange(of: adhanVoice) { Task { await PrayerNotifier.reschedule() } }
-        .onChange(of: [friday, qibla, fasting, kamet, prayed]) { Task { await PrayerNotifier.reschedule() } }
-        .onChange(of: kametMin) { Task { await PrayerNotifier.reschedule() } }
     }
 
     private func featureRow(_ f: NotifyFeature, _ on: Binding<Bool>) -> some View {
@@ -231,7 +221,7 @@ struct NotificationSettingsView: View {
 }
 
 /// Vakte göre ayar (2. analiz #54): bu vakit için önceden bildirim süresi, ses ve günler; boşsa genel ayar
-private struct PerPrayerSettings: View {
+struct PerPrayerSettings: View {
     let prayer: Prayer
     @State private var lead = -1
     @State private var sound = ""
