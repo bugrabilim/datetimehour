@@ -431,7 +431,6 @@ private struct AccountSignedIn: View {
                 group("tercihler", A("tabPrefs")) { prefs; emails }
                 group("uyelikler", A("tabMembership")) { membership }
                 group("veri", A("tabData")) { downloadSection; deleteSection }
-                group("rozetler", A("badgesTitle")) { badges }
             }
         }
     }
@@ -462,21 +461,7 @@ private struct AccountSignedIn: View {
             Text(u.email).font(.headline)
             Button(A("signOut")) { Task { await Account.shared.signOut(); onSignedOut("account.signedOut") } }
         } footer: { Text(A("signedInNote")) }
-    }
-
-    // Rozetlerim ve kayıtlarım (madde 7: hesap sayfasının beş grubundan sonra kendi grubunda)
-    @ViewBuilder private var badges: some View {
-        Section {
-            Text(T("account.badgesCount", max(sync.accountBadges, 0)))
-            Text(sync.records > 0 ? T("account.recordsCount", sync.records) : A("recordsNone")).foregroundStyle(Theme.muted)
-            if !BadgeStore.shared.saved.r.isEmpty {
-                Button(A("badgesAdd")) {
-                    run("badges", { await sync.addBadges() ? .success : .fail("account.err.generic") }, ok: "account.badgesAdded")
-                }
-            }
-            Button(A("sync")) { run("badges", { await sync.sync() ? .success : .fail("account.err.network") }, ok: "account.saved") }
-            message("badges")
-        } header: { Text(A("badgesTitle")) } footer: { Text(A("syncNote") + "\n" + A("badgesNote")) }
+        // Var olan hesaba girişte bir kez: bu cihazdaki rozetler hesaba eklensin mi
         .alert(T("account.badgesAsk", sync.askBadges), isPresented: Binding(get: { sync.askBadges > 0 }, set: { if !$0 { sync.declineBadges() } })) {
             Button(A("yes")) { Task { await sync.addBadges() } }
             Button(A("no"), role: .cancel) { sync.declineBadges() }
@@ -965,5 +950,35 @@ struct ProfileView: View {
     private static func photo(_ dataUrl: String) -> UIImage? {
         guard let comma = dataUrl.firstIndex(of: ","), let d = Data(base64Encoded: String(dataUrl[dataUrl.index(after: comma)...])) else { return nil }
         return UIImage(data: d)
+    }
+}
+
+/// Hesaptaki rozetler ve kayıtlar (1 Ocak 2027, patronun isteği: rozetler hem hesap ekranında hem Profil'deydi): hesap
+/// ekranındaki grup kalktı, aynı bölüm girişliyken Rozetler sayfasının başında.
+struct AccountBadgesSection: View {
+    @State private var msg: (String, Bool)?
+    @State private var busy = false
+    private var sync: AccountSync { AccountSync.shared }
+
+    private func run(_ block: @escaping () async -> Account.Result, ok okKey: String) {
+        guard !busy else { return }
+        busy = true; msg = nil
+        Task {
+            let r = await block()
+            busy = false
+            msg = r.ok ? (okKey, true) : (r.err ?? "account.err.generic", false)
+        }
+    }
+
+    var body: some View {
+        Section {
+            Text(T("account.badgesCount", max(sync.accountBadges, 0)))
+            Text(sync.records > 0 ? T("account.recordsCount", sync.records) : A("recordsNone")).foregroundStyle(Theme.muted)
+            if !BadgeStore.shared.saved.r.isEmpty {
+                Button(A("badgesAdd")) { run({ await sync.addBadges() ? .success : .fail("account.err.generic") }, ok: "account.badgesAdded") }
+            }
+            Button(A("sync")) { run({ await sync.sync() ? .success : .fail("account.err.network") }, ok: "account.saved") }
+            if let m = msg { AccountMessage(key: m.0, ok: m.1) }
+        } header: { Text(A("badgesTitle")) } footer: { Text(A("syncNote") + "\n" + A("badgesNote")) }
     }
 }

@@ -2055,7 +2055,7 @@
     <string name="tab_calendar">Kalender</string>
     <string name="tab_tools">Werkzeuge</string>
     <string name="tab_more">Mehr</string>
-    <string name="settings_title">Einstellungen</string>
+    <string name="settings_title">App-Einstellungen</string>
     <string name="settings_appearance">Erscheinungsbild</string>
     <string name="settings_system">System</string>
     <string name="settings_light">Hell</string>

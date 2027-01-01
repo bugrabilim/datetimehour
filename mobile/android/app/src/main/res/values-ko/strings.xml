@@ -2055,7 +2055,7 @@
     <string name="tab_calendar">달력</string>
     <string name="tab_tools">도구</string>
     <string name="tab_more">더보기</string>
-    <string name="settings_title">설정</string>
+    <string name="settings_title">앱 설정</string>
     <string name="settings_appearance">화면 모드</string>
     <string name="settings_system">시스템</string>
     <string name="settings_light">라이트</string>

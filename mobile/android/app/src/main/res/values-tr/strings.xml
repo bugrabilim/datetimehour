@@ -2055,7 +2055,7 @@
     <string name="tab_calendar">Takvim</string>
     <string name="tab_tools">Araçlar</string>
     <string name="tab_more">Diğer</string>
-    <string name="settings_title">Ayarlar</string>
+    <string name="settings_title">Uygulama ayarları</string>
     <string name="settings_appearance">Görünüm</string>
     <string name="settings_system">Sistem</string>
     <string name="settings_light">Açık</string>

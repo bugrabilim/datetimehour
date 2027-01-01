@@ -2055,7 +2055,7 @@
     <string name="tab_calendar">Təqvim</string>
     <string name="tab_tools">Alətlər</string>
     <string name="tab_more">Digər</string>
-    <string name="settings_title">Parametrlər</string>
+    <string name="settings_title">Tətbiq parametrləri</string>
     <string name="settings_appearance">Görünüş</string>
     <string name="settings_system">Sistem</string>
     <string name="settings_light">Açıq</string>

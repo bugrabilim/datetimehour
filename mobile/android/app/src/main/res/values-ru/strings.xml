@@ -2055,7 +2055,7 @@
     <string name="tab_calendar">Календарь</string>
     <string name="tab_tools">Инструменты</string>
     <string name="tab_more">Ещё</string>
-    <string name="settings_title">Настройки</string>
+    <string name="settings_title">Настройки приложения</string>
     <string name="settings_appearance">Оформление</string>
     <string name="settings_system">Системное</string>
     <string name="settings_light">Светлое</string>

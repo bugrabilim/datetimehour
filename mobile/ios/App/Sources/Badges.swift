@@ -221,6 +221,7 @@ struct BadgesView: View {
                 Text(T("badges.count", num(store.earnedCount), num(Badge.allCases.count)))
                     .font(.subheadline.weight(.semibold))
             }
+            if Account.shared.signedIn { AccountBadgesSection() }
             Section {
                 ForEach(Badge.allCases) { b in
                     row(b)

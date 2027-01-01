@@ -274,6 +274,7 @@ fun BadgesScreen() {
         AppCard {
             Text(T("badges.count", BadgeStore.earnedCount, Badge.entries.size), color = Theme.c.text, fontWeight = FontWeight.SemiBold)
         }
+        if (Account.signedIn) AccountBadgesCard()
         AppCard(padding = 4) {
             Badge.entries.forEachIndexed { i, b ->
                 BadgeRow(b)

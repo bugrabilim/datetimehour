@@ -281405,133 +281405,133 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ayarlar"
+            "value": "Uygulama ayarları"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Settings"
+            "value": "App settings"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Einstellungen"
+            "value": "App-Einstellungen"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Parametrlər"
+            "value": "Tətbiq parametrləri"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الإعدادات"
+            "value": "إعدادات التطبيق"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengaturan"
+            "value": "Pengaturan aplikasi"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "ترتیبات"
+            "value": "ایپ کی ترتیبات"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "تنظیمات"
+            "value": "تنظیمات برنامه"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Réglages"
+            "value": "Réglages de l’app"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Настройки"
+            "value": "Настройки приложения"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "設定"
+            "value": "アプリの設定"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "설정"
+            "value": "앱 설정"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "设置"
+            "value": "应用设置"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Settings"
+            "value": "Settings ng app"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "การตั้งค่า"
+            "value": "การตั้งค่าแอป"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajustes"
+            "value": "Ajustes de la app"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajustes"
+            "value": "Ajustes do app"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सेटिंग्स"
+            "value": "ऐप सेटिंग्स"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "সেটিংস"
+            "value": "অ্যাপ সেটিংস"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tetapan"
+            "value": "Tetapan aplikasi"
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sozlamalar"
+            "value": "Ilova sozlamalari"
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Параметрлер"
+            "value": "Қолданба параметрлері"
           }
         }
       }

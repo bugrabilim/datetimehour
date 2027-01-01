@@ -2055,7 +2055,7 @@
     <string name="tab_calendar">ปฏิทิน</string>
     <string name="tab_tools">เครื่องมือ</string>
     <string name="tab_more">เพิ่มเติม</string>
-    <string name="settings_title">การตั้งค่า</string>
+    <string name="settings_title">การตั้งค่าแอป</string>
     <string name="settings_appearance">ลักษณะที่ปรากฏ</string>
     <string name="settings_system">ตามระบบ</string>
     <string name="settings_light">สว่าง</string>

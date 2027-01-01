@@ -731,22 +731,6 @@ private fun SignedIn(onRoute: (String) -> Unit, open: String, setOpen: (String) 
             CardMessage("delete")
         }
     }
-    Group(A("badgesTitle"), open == "rozetler", { toggle("rozetler") }) {
-        AppCard {
-            SectionTitle(A("badgesTitle"))
-            Text(T("account.badgesCount", maxOf(AccountSync.accountBadges, 0)), color = Theme.c.text, fontSize = 15.sp)
-            Text(A("syncNote"), color = Theme.c.muted, fontSize = 13.sp)
-            if (BadgeStore.saved.r.isNotEmpty()) RoundButton(A("badgesAdd"), false, Modifier.fillMaxWidth()) {
-                run("badges", { if (AccountSync.addBadges()) Account.Result() else Account.Result("account.err.generic") }, "account.badgesAdded")
-            }
-            RoundButton(A("sync"), false, Modifier.fillMaxWidth()) {
-                run("badges", { if (AccountSync.sync()) Account.Result() else Account.Result("account.err.network") }, "account.saved")
-            }
-            Text(if (AccountSync.records > 0) T("account.recordsCount", AccountSync.records) else A("recordsNone"), color = Theme.c.muted, fontSize = 13.sp)
-            Text(A("badgesNote"), color = Theme.c.muted, fontSize = 13.sp)
-            CardMessage("badges")
-        }
-    }
     askOpen?.let { sites ->
         var pw by remember { mutableStateOf("") }
         AlertDialog(onDismissRequest = { askOpen = null },
@@ -864,5 +848,35 @@ private fun ColumnScope.ProfileInfo(u: Account.User, preload: String?, onRoute: 
             Text(ps("hakkimda"), color = Theme.c.text, fontSize = 15.sp)
         }
         PageButton(L("account.editProfile"), Modifier.fillMaxWidth()) { onRoute("account") }
+    }
+}
+
+/**
+ * Hesaptaki rozetler ve kayıtlar (1 Ocak 2027, patronun isteği: rozetler hem hesap ekranında hem Profil'deydi): hesap
+ * ekranındaki grup kalktı, aynı kart girişliyken Rozetler sayfasının başında.
+ */
+@Composable
+fun AccountBadgesCard() {
+    val scope = rememberCoroutineScope()
+    var msg by remember { mutableStateOf<Pair<String, Boolean>?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    fun run(block: suspend () -> Account.Result, okKey: String) {
+        if (busy) return
+        busy = true; msg = null
+        scope.launch { val r = block(); busy = false; msg = if (r.ok) okKey to true else r.err!! to false }
+    }
+    AppCard {
+        SectionTitle(A("badgesTitle"))
+        Text(T("account.badgesCount", maxOf(AccountSync.accountBadges, 0)), color = Theme.c.text, fontSize = 15.sp)
+        Text(A("syncNote"), color = Theme.c.muted, fontSize = 13.sp)
+        if (BadgeStore.saved.r.isNotEmpty()) RoundButton(A("badgesAdd"), false, Modifier.fillMaxWidth()) {
+            run({ if (AccountSync.addBadges()) Account.Result() else Account.Result("account.err.generic") }, "account.badgesAdded")
+        }
+        RoundButton(A("sync"), false, Modifier.fillMaxWidth()) {
+            run({ if (AccountSync.sync()) Account.Result() else Account.Result("account.err.network") }, "account.saved")
+        }
+        Text(if (AccountSync.records > 0) T("account.recordsCount", AccountSync.records) else A("recordsNone"), color = Theme.c.muted, fontSize = 13.sp)
+        Text(A("badgesNote"), color = Theme.c.muted, fontSize = 13.sp)
+        msg?.let { Message(it.first, it.second) }
     }
 }

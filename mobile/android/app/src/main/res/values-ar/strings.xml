@@ -2055,7 +2055,7 @@
     <string name="tab_calendar">التقويم</string>
     <string name="tab_tools">الأدوات</string>
     <string name="tab_more">المزيد</string>
-    <string name="settings_title">الإعدادات</string>
+    <string name="settings_title">إعدادات التطبيق</string>
     <string name="settings_appearance">المظهر</string>
     <string name="settings_system">النظام</string>
     <string name="settings_light">فاتح</string>
