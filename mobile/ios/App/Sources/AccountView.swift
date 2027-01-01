@@ -849,50 +849,35 @@ struct ProfileView: View {
     var body: some View {
         List {
             if let u = user {
-                if let d = data {
-                    let p = d["profil"] as? [String: Any] ?? [:]
-                    let name = Self.name(p, email: u.email)
-                    Section {
+                // Üst kutu yalnız fotoğraf, varsa ad soyad ve e-posta; dokununca Hesap sayfası (1 Ocak 2027, patronun isteği)
+                let p = data?["profil"] as? [String: Any] ?? [:]
+                let name = Self.name(p)
+                Section {
+                    NavigationLink { AccountView() } label: {
                         VStack(spacing: 6) {
                             if let img = (p["foto"] as? String).flatMap(Self.photo) {
                                 Image(uiImage: img).resizable().scaledToFill().frame(width: 96, height: 96).clipShape(Circle())
                             } else {
                                 Circle().fill(Theme.surface2).frame(width: 96, height: 96)
-                                    .overlay(Text(String(name.prefix(1)).uppercased()).font(.system(size: 38, weight: .semibold)).foregroundStyle(Theme.text))
+                                    .overlay(Text(String((name.isEmpty ? u.email : name).prefix(1)).uppercased()).font(.system(size: 38, weight: .semibold)).foregroundStyle(Theme.text))
                             }
-                            Text(name).font(.title2.weight(.semibold)).foregroundStyle(Theme.text).multilineTextAlignment(.center)
-                            if let nick = Self.s(p, "takmaAd"), nick != name { Text("@" + nick).foregroundStyle(Theme.muted) }
+                            if !name.isEmpty { Text(name).font(.title2.weight(.semibold)).foregroundStyle(Theme.text).multilineTextAlignment(.center) }
                             Text(u.email).font(.subheadline).foregroundStyle(Theme.muted)
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 8)
-                        // Üye numarası ve üyelik tarihi adın kutusunda (1 Ocak 2027, patronun isteği)
-                        ForEach(Self.facts(d).filter { !$0.1.isEmpty }, id: \.0) { r in LabeledContent(r.0, value: r.1) }
                     }
-                    let rows = Self.rows(d, p).filter { !$0.1.isEmpty }
-                    if !rows.isEmpty {
-                        Section {
-                            ForEach(rows, id: \.0) { r in LabeledContent(r.0, value: r.1) }
-                        }
-                    }
-                    if let about = Self.s(p, "hakkimda") {
-                        Section(A("about")) { Text(about).foregroundStyle(Theme.text) }
-                    }
-                    Section {
-                        NavigationLink { AccountView() } label: { PageButtonLabel(title: L("account.settings")) }
-                    }
-                    .listRowBackground(Color.clear)
-                } else {
-                    Text(err.map { L($0) } ?? "…").foregroundStyle(Theme.muted)
+                    .accessibilityHint(A("title"))
                 }
             } else {
                 // Giriş formu doğrudan burada (29 Aralık 2026, patronun isteği: e-posta, şifre, şifremi unuttum, üye ol, demoyu gez)
                 AccountSignedOut(notice: nil, profile: true)
             }
+            // Gruplar ayrı, tek başına (1 Ocak 2027, patronun isteği)
+            if user != nil {
+                Section { NavigationLink(value: ToolRoute.groups) { BoxLabel(L("group.title"), duo: "people", tint: Theme.sky) } }
+            }
             Section {
-                if user != nil {
-                    NavigationLink(value: ToolRoute.groups) { BoxLabel(L("group.title"), duo: "people", tint: Theme.sky) }
-                }
                 NavigationLink(value: ToolRoute.badges) { BoxLabel(L("badges.h1"), duo: "medal", tint: Theme.gold) }
                 NavigationLink(value: ToolRoute.settings) { BoxLabel(L("settings.title"), duo: "gear", tint: Theme.sage) }
             }
@@ -920,28 +905,8 @@ struct ProfileView: View {
         return v
     }
 
-    private static func name(_ p: [String: Any], email: String) -> String {
-        let full = [s(p, "ad"), s(p, "soyad")].compactMap { $0 }.joined(separator: " ")
-        return full.isEmpty ? (s(p, "takmaAd") ?? String(email.split(separator: "@").first ?? "")) : full
-    }
-
-    private static func facts(_ d: [String: Any]) -> [(String, String)] {
-        let no = (d["uyeNo"] as? NSNumber).map { String($0.int64Value) } ?? ""
-        var since = ""
-        if let iso = d["uyelikTarihi"] as? String {
-            let f = ISO8601DateFormatter(); f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-            if let dt = f.date(from: iso) ?? ISO8601DateFormatter().date(from: iso) {
-                let o = DateFormatter(); o.locale = AppLocale.locale; o.calendar = AppLocale.gregorian; o.dateStyle = .long
-                since = o.string(from: dt)
-            }
-        }
-        return [(A("memberNo"), no), (A("memberSince"), since)]
-    }
-
-    private static func rows(_ d: [String: Any], _ p: [String: Any]) -> [(String, String)] {
-        let country = s(p, "ulke").flatMap { cc in Countries.list.first { $0.code == cc }?.name } ?? ""
-        let place = [s(p, "sehir") ?? "", country].filter { !$0.isEmpty }.joined(separator: ", ")
-        return [(A("city"), place), (A("job"), s(p, "meslek") ?? "")]
+    private static func name(_ p: [String: Any]) -> String {
+        [s(p, "ad"), s(p, "soyad")].compactMap { $0 }.joined(separator: " ")
     }
 
     private static func photo(_ dataUrl: String) -> UIImage? {

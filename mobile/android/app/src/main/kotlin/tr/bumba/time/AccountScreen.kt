@@ -780,8 +780,9 @@ fun ProfileTab(preload: String? = null, onRoute: (String?) -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         // Giriş formu doğrudan burada (29 Aralık 2026, patronun isteği: e-posta, şifre, şifremi unuttum, üye ol, demoyu gez)
         if (u == null) SignedOut(null, { onRoute(it) }, profile = true) else ProfileInfo(u, preload, onRoute)
+        // Gruplar ayrı, tek başına (1 Ocak 2027, patronun isteği)
+        if (u != null) AppCard(padding = 4, spacing = 0) { SettingsRow("people", Theme.c.sky, L("group.title")) { onRoute("groups") } }
         AppCard(padding = 4, spacing = 0) {
-            if (u != null) SettingsRow("people", Theme.c.sky, L("group.title")) { onRoute("groups") }
             SettingsRow("medal", Theme.c.gold, L("badges.h1")) { onRoute("badges") }
             SettingsRow("gear", Theme.c.sage, L("settings.title")) { onRoute("settings") }
         }
@@ -789,67 +790,28 @@ fun ProfileTab(preload: String? = null, onRoute: (String?) -> Unit) {
     }
 }
 
+/**
+ * Profil sekmesinin üst kutusu (1 Ocak 2027, patronun isteği): yalnız fotoğraf, varsa ad soyad ve e-posta; kutuya
+ * dokununca Hesap sayfası açılır. Üye numarası, tarih, şehir ve öbür hesap bilgileri Hesap sayfasında.
+ */
 @Composable
-private fun ColumnScope.ProfileInfo(u: Account.User, preload: String?, onRoute: (String?) -> Unit) {
-    val context = LocalContext.current
+private fun ProfileInfo(u: Account.User, preload: String?, onRoute: (String?) -> Unit) {
     var data by remember { mutableStateOf(preload?.let { JSONObject(it) }) }
-    var err by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(u.id) { if (preload != null) return@LaunchedEffect; val r = Account.load(); if (r.ok) data = JSONObject(r.data!!) else err = r.err }
-    val dateFmt = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(Strings.locale) }
-    run {
-        val d = data
-        if (d == null) { AppCard { Text(err?.let { L(it) } ?: "…", color = Theme.c.muted) }; return@run }
-        val p = d.optJSONObject("profil") ?: JSONObject()
-        fun ps(k: String) = if (p.isNull(k)) "" else p.optString(k).trim()
-        val name = listOf(ps("ad"), ps("soyad")).filter { it.isNotEmpty() }.joinToString(" ").ifEmpty { ps("takmaAd") }.ifEmpty { u.email.substringBefore('@') }
-        AppCard {
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                val foto = if (p.isNull("foto")) null else p.optString("foto").ifEmpty { null }
-                val bmp = remember(foto) { photoBitmap(foto) }
-                if (bmp != null) Image(bmp, A("photo"), Modifier.size(96.dp).clip(CircleShape), contentScale = ContentScale.Crop)
-                else Box(Modifier.size(96.dp).clip(CircleShape).background(Theme.c.surface2), contentAlignment = Alignment.Center) {
-                    Text(name.take(1).uppercase(), color = Theme.c.text, fontSize = 38.sp, fontWeight = FontWeight.SemiBold)
-                }
-                Text(name, color = Theme.c.text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
-                if (ps("takmaAd").isNotEmpty() && ps("takmaAd") != name) Text("@" + ps("takmaAd"), color = Theme.c.muted, fontSize = 15.sp)
-                Text(u.email, color = Theme.c.muted, fontSize = 14.sp)
-                // Üye numarası ve üyelik tarihi adın kutusunda (1 Ocak 2027, patronun isteği)
-                val since = runCatching { Instant.parse(d.optString("uyelikTarihi")).atZone(java.time.ZoneId.systemDefault()).toLocalDate().format(dateFmt) }.getOrDefault("")
-                val facts = listOf(
-                    A("memberNo") to (if (d.isNull("uyeNo")) "" else d.optLong("uyeNo").toString()),
-                    A("memberSince") to since,
-                ).filter { it.second.isNotEmpty() }
-                if (facts.isNotEmpty()) Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
-                    facts.forEach { (k, v) ->
-                        HorizontalDivider(color = Theme.c.border.copy(alpha = 0.5f))
-                        Row(Modifier.fillMaxWidth().padding(vertical = 10.dp)) {
-                            Text(k, Modifier.weight(1f), color = Theme.c.muted, fontSize = 15.sp)
-                            Text(v, color = Theme.c.text, fontSize = 15.sp, textAlign = TextAlign.End)
-                        }
-                    }
-                }
+    LaunchedEffect(u.id) { if (preload != null) return@LaunchedEffect; val r = Account.load(); if (r.ok) data = JSONObject(r.data!!) }
+    val p = data?.optJSONObject("profil") ?: JSONObject()
+    fun ps(k: String) = if (p.isNull(k)) "" else p.optString(k).trim()
+    val name = listOf(ps("ad"), ps("soyad")).filter { it.isNotEmpty() }.joinToString(" ")
+    AppCard(Modifier.clip(RoundedCornerShape(22.dp)).clickable(role = Role.Button, onClickLabel = L("account.title")) { onRoute("account") }) {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            val foto = if (p.isNull("foto")) null else p.optString("foto").ifEmpty { null }
+            val bmp = remember(foto) { photoBitmap(foto) }
+            if (bmp != null) Image(bmp, A("photo"), Modifier.size(96.dp).clip(CircleShape), contentScale = ContentScale.Crop)
+            else Box(Modifier.size(96.dp).clip(CircleShape).background(Theme.c.surface2), contentAlignment = Alignment.Center) {
+                Text(name.ifEmpty { u.email }.take(1).uppercase(), color = Theme.c.text, fontSize = 38.sp, fontWeight = FontWeight.SemiBold)
             }
+            if (name.isNotEmpty()) Text(name, color = Theme.c.text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+            Text(u.email, color = Theme.c.muted, fontSize = 14.sp)
         }
-        val countries = remember { Countries.list(context) }
-        val place = listOf(ps("sehir"), countries.firstOrNull { it.first == ps("ulke") }?.third ?: "").filter { it.isNotEmpty() }.joinToString(", ")
-        val rows = listOf(
-                A("city") to place,
-                A("job") to ps("meslek"),
-            ).filter { it.second.isNotEmpty() }
-        if (rows.isNotEmpty()) AppCard(padding = 4) {
-            rows.forEachIndexed { i, (k, v) ->
-                if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 12.dp), color = Theme.c.border.copy(alpha = 0.5f))
-                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp)) {
-                    Text(k, Modifier.weight(1f), color = Theme.c.muted, fontSize = 15.sp)
-                    Text(v, color = Theme.c.text, fontSize = 15.sp, textAlign = TextAlign.End)
-                }
-            }
-        }
-        if (ps("hakkimda").isNotEmpty()) AppCard {
-            Text(A("about"), color = Theme.c.muted, fontSize = 13.sp)
-            Text(ps("hakkimda"), color = Theme.c.text, fontSize = 15.sp)
-        }
-        PageButton(L("account.settings"), Modifier.fillMaxWidth()) { onRoute("account") }
     }
 }
 
