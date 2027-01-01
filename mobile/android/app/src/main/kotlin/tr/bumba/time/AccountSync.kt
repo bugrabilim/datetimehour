@@ -23,7 +23,7 @@ object AccountSync {
 
     val TYPES: Map<String, T> = buildMap {
         val s = "metro classroom talking.every appearance accent units clockFont digital.style world.view qibla.style qibla.favs homeItems " +
-            "features features.bar all.favs cal.mode cal.country cal.hidden cal.extra fsBg world places.saved countdowns " +
+            "cal.mode cal.country cal.hidden cal.extra fsBg world places.saved countdowns " +
             "hiit.cfg hiit.routine hiit.log world.labels timers.visual routines timers.history journal meet.cities prayer.method " +
             "pomo.log pomo.todo study.log study.subjects wake.events pomo.task pomo.tag pomo.noise sleep.days sleep.noise quran.bookmark " +
             "zikir.kind track.prayer track.kaza track.fast zakat.values zakat.std track.when track.pauses track.pausedFrom track.kazaLog " +
