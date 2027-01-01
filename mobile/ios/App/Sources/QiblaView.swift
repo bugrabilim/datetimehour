@@ -71,13 +71,57 @@ struct QiblaView: View {
     @State private var aligned = false
     @AppStorage(QiblaStyle.key) private var styleRaw = QiblaStyle.classic.rawValue
 
+    /// Kayıtlı yerler arasında sağa sola kaydırma (1 Ocak 2027, patronun isteği: konumlu bütün sayfalarda hava sayfasıyla
+    /// aynı kural ve varsayılan). İlk sayfa seçili yer; öbürleri seçili yeri değiştirmez.
+    @AppStorage(SavedPlaces.key) private var savedRaw = ""
+    @State private var page = 0
+
     var body: some View {
-        let place = PlaceModel.shared.place
+        let current = PlaceModel.shared.place
+        let places = WeatherPlaces.list(current, saved: savedRaw)
+        let shown = places.indices.contains(page) ? places[page] : current
+        let bearing = Qibla.direction(latitude: shown.lat, longitude: shown.lon).bearing
+        TabView(selection: $page) {
+            ForEach(Array(places.enumerated()), id: \.offset) { i, place in
+                pageView(place: place, index: i, count: places.count).tag(i)
+            }
+        }
+        .tabViewStyle(.page(indexDisplayMode: .never))
+        .onChange(of: current.id) { _, _ in page = 0 }
+        .background(AppBackdrop().ignoresSafeArea())
+        .navigationTitle(L("qibla.title"))
+        // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, soru 13)
+        .navigationBarTitleDisplayMode(.large)
+        .onAppear { compass.start() }
+        .onDisappear { compass.stop() }
+        .onChange(of: compass.heading) { _, h in
+            guard let h else { return }
+            aligned = abs(angleDiff(bearing, h)) < 3
+        }
+        .onChange(of: page) { _, _ in aligned = false }
+        .sensoryFeedback(.success, trigger: aligned) { _, now in now }
+    }
+
+    private func pageView(place: AppPlace, index: Int, count: Int) -> some View {
         let q = Qibla.direction(latitude: place.lat, longitude: place.lon)
         let atKaaba = q.km < 1
-        ScrollView {
+        return ScrollView {
             VStack(spacing: 20) {
-                PlacePicker()
+                if index == 0 { PlacePicker() }
+                else {
+                    Button { withAnimation { page = 0 } } label: {
+                        HStack(spacing: 6) { DuoIcon(name: "pin", size: 18, color: Theme.accent); Text(place.name).font(.headline) }
+                            .foregroundStyle(Theme.accent).lineLimit(1).frame(minHeight: 44)
+                    }.buttonStyle(.plain)
+                }
+                if count > 1 {
+                    HStack(spacing: 6) {
+                        ForEach(0..<count, id: \.self) { i in
+                            Circle().fill(Theme.text.opacity(i == index ? 1 : 0.35)).frame(width: 7, height: 7)
+                        }
+                    }
+                    .padding(.top, -10).accessibilityHidden(true)
+                }
                 if atKaaba {
                     Text(L("qibla.atKaaba"))
                         .font(.title3.weight(.semibold))
@@ -118,17 +162,6 @@ struct QiblaView: View {
             .frame(maxWidth: 560)
             .frame(maxWidth: .infinity)
         }
-        .background(AppBackdrop().ignoresSafeArea())
-        .navigationTitle(L("qibla.title"))
-        // Vakitler'in alt sayfalarında başlık görünür (28 Aralık 2026, soru 13)
-        .navigationBarTitleDisplayMode(.large)
-        .onAppear { compass.start() }
-        .onDisappear { compass.stop() }
-        .onChange(of: compass.heading) { _, h in
-            guard let h else { return }
-            aligned = abs(angleDiff(q.bearing, h)) < 3
-        }
-        .sensoryFeedback(.success, trigger: aligned) { _, now in now }
     }
 
     /// İki yön arasındaki işaretli fark (−180…180)

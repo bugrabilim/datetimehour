@@ -35,19 +35,29 @@ enum AppFonts {
     /// Büyük sayı (tarih rakamı, sıcaklık): her dilde Latin rakamı olduğu için hep Literata
     static func numerals(_ size: CGFloat) -> Font { .custom("Literata-Medium", size: size, relativeTo: .largeTitle) }
 
-    /// Gezinme çubuğu başlıkları (büyük ve satır içi): uygulama açılırken bir kez
+    /// Gezinme çubuğu başlıkları (büyük ve satır içi): uygulama açılırken bir kez.
+    /// Sayfa kayınca üstte küçük başlık belirmez (1 Ocak 2027, patronun isteği: "Aşağı çekince yukarıda başlık çıkıyor,
+    /// böyle olmasın"): büyük başlık sayfa açılınca görünür, kaydırınca içerikle birlikte gider; kaydırılmış durumun
+    /// görünümünde (standart) başlık yazısı saydam. Sayfa en üstteyken (kenar görünümü) satır içi başlık görünür kalır.
     static func applyNavigationBar() {
-        guard serif,
-              let large = UIFont(name: "Literata-SemiBold", size: 32),
-              let inline = UIFont(name: "Literata-Medium", size: 18) else { return }
+        let standard = UINavigationBarAppearance()
+        standard.configureWithDefaultBackground()
+        let edge = UINavigationBarAppearance()
+        edge.configureWithTransparentBackground()
+        if serif, let large = UIFont(name: "Literata-SemiBold", size: 32), let inline = UIFont(name: "Literata-Medium", size: 18) {
+            let largeFont = UIFontMetrics(forTextStyle: .largeTitle).scaledFont(for: large)
+            let inlineFont = UIFontMetrics(forTextStyle: .headline).scaledFont(for: inline)
+            for a in [standard, edge] {
+                a.largeTitleTextAttributes[.font] = largeFont
+                a.titleTextAttributes[.font] = inlineFont
+            }
+        }
+        standard.titleTextAttributes[.foregroundColor] = UIColor.clear
         let bar = UINavigationBar.appearance()
-        // Görünüm vekilindeki sözlükler isteğe bağlı (nil olabilir): var olanın üstüne yazı tipi eklenir
-        var largeAttrs = bar.largeTitleTextAttributes ?? [:]
-        largeAttrs[.font] = UIFontMetrics(forTextStyle: .largeTitle).scaledFont(for: large)
-        bar.largeTitleTextAttributes = largeAttrs
-        var inlineAttrs = bar.titleTextAttributes ?? [:]
-        inlineAttrs[.font] = UIFontMetrics(forTextStyle: .headline).scaledFont(for: inline)
-        bar.titleTextAttributes = inlineAttrs
+        bar.standardAppearance = standard
+        bar.compactAppearance = standard
+        bar.scrollEdgeAppearance = edge
+        bar.compactScrollEdgeAppearance = edge
     }
 
     /// Yumuşak bölmeli seçici (doğal tasarım madde 5): kenarlıksız `surface2` iz, seçili parça `surface`, ayraç çizgisi

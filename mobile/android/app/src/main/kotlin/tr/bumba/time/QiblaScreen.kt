@@ -1,5 +1,8 @@
 package tr.bumba.time
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -179,8 +182,26 @@ fun QiblaScreen(onBack: () -> Unit) {
         NearbyMosquesScreen { page = null }
         return
     }
-    val context = LocalContext.current
     val place = AppPlace.current()
+    // Kayıtlı yerler arasında sağa sola kaydırma (1 Ocak 2027, patronun isteği: konumlu bütün sayfalarda hava
+    // sayfasıyla aynı kural ve varsayılan). İlk sayfa seçili yer; öbürleri seçili yeri değiştirmez.
+    val places = WeatherPlaces.list(place)
+    val pager = androidx.compose.foundation.pager.rememberPagerState { places.size }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    LaunchedEffect(place.id) { pager.scrollToPage(0) }
+    Column(Modifier.fillMaxSize()) {
+        SubBar(L("qibla.title"), onBack)
+        androidx.compose.foundation.pager.HorizontalPager(pager, Modifier.fillMaxSize(), key = { places.getOrNull(it)?.id ?: "$it" }) { i ->
+            QiblaPage(places.getOrNull(i) ?: place, i, places.size, { page = "mosques" }) {
+                scope.launch { pager.animateScrollToPage(0) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun QiblaPage(place: AppPlace, index: Int, count: Int, openMosques: () -> Unit, onHome: () -> Unit) {
+    val context = LocalContext.current
     val q = remember(place.lat, place.lon) { Qibla.direction(place.lat, place.lon) }
     val atKaaba = q.km < 1
     val compass = remember(place.lat, place.lon) { CompassState(context, place.lat, place.lon) }
@@ -194,13 +215,22 @@ fun QiblaScreen(onBack: () -> Unit) {
     LaunchedEffect(aligned) { if (aligned) haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
 
     Column(Modifier.fillMaxSize()) {
-        SubBar(L("qibla.title"), onBack)
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            PlacePicker()
+            if (index == 0) PlacePicker()
+            else Row(Modifier.heightIn(min = 48.dp).clickable(onClick = onHome).padding(vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                DuoIcon("pin", 18.dp, Theme.c.accent)
+                Text(place.name, color = Theme.c.accent, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            }
+            if (count > 1) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                repeat(count) { i ->
+                    Box(Modifier.size(7.dp).clip(RoundedCornerShape(50)).background(if (i == index) Theme.c.text else Theme.c.text.copy(alpha = 0.35f)))
+                }
+            }
             if (atKaaba) {
                 Text(L("qibla.atKaaba"), Modifier.padding(vertical = 40.dp), color = Theme.c.accent, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
             } else {
@@ -250,7 +280,7 @@ fun QiblaScreen(onBack: () -> Unit) {
             // Açıklamalar "Nasıl çalışır?"ta (27 Aralık 2026, docs/tasarim-ilkeleri-2026-12.md madde 4)
             if (!atKaaba) HowItWorks(listOf(L("qibla.angle") to L("qibla.angleNote"), L("qibla.time") to L("qibla.timeNote"),
                 L("qibla.rashdul") to L("qibla.rashdulNote")))
-            AppCard(Modifier.clickable { page = "mosques" }) {
+            AppCard(Modifier.clickable(onClick = openMosques)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.Mosque, null, tint = Theme.c.accent)
                     Text("  " + L("qibla.mosques"), Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
