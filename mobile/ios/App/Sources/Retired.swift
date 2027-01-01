@@ -15,8 +15,13 @@ enum Retired {
             if UIApplication.shared.alternateIconName != nil { UIApplication.shared.setAlternateIconName(nil) }
             d.set(true, forKey: "retired.v2")
         }
-        // "Hicri aylarla gez" varsayılan kapalı (1 Ocak 2027, patronun kararı): açık kalmış eski seçim bir kez kapanır
-        if !d.bool(forKey: "cal.hijriNav.v2") { d.set(false, forKey: CalPrefs.hijriNavKey); d.set(true, forKey: "cal.hijriNav.v2") }
+        // Takvim seçenekleri (1 Ocak 2027, patronun isteği): hicri günler ve hicri aylar tek seçim, varsayılan kapalı; hafta numarası
+        // varsayılan açık; Ay evresi, saat değişimi ve etkinlik adı seçenekleri kalktı. Bir kez uygulanır.
+        if !d.bool(forKey: "cal.v3") {
+            d.set(false, forKey: CalPrefs.hijriKey); d.set(true, forKey: "cal.weekNo")
+            for k in ["cal.hijriNav", "cal.hijriNav.v2", "cal.moon", "cal.dst", "cal.names"] { d.removeObject(forKey: k) }
+            d.set(true, forKey: "cal.v3")
+        }
         // Kilit ekranında ve Dinamik Ada'da saat kalktı (31 Aralık 2026, patronun kararı)
         d.removeObject(forKey: LiveActivities.clockKey); d.removeObject(forKey: LiveActivities.clockIslandKey)
         guard !d.bool(forKey: "retired.v1") else { return }

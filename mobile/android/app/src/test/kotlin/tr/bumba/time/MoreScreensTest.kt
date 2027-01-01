@@ -542,8 +542,6 @@ class MoreScreensTest {
                 }
             }
         }
-        shot("tr-takvim-yapragi") { CalendarLeafScreen {} }
-        shot("de-takvim-yapragi", "de") { CalendarLeafScreen {} }
     }
     @Test fun morning() {
         seedWeather()

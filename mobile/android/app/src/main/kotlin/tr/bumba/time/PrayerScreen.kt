@@ -187,6 +187,11 @@ private fun PrayerPage(place: AppPlace, index: Int, count: Int, setPage: (String
             }
             // Bayram namazı (Diyanet: güneş + 38 dk) yalnız bayram ve arefe günü görünür
             if (PrayerMethod.isDiyanet(place)) BayramRow(today, now, place)
+            // Günün hadisi takvim yaprağından buraya (1 Ocak 2027, patronun isteği)
+            if (index == 0) Hadiths.today(shareCtx, today)?.let { h ->
+                SectionTitle(L("hadith.today"))
+                HadithCard(h)
+            }
             // En altta iki düğme: Bildirimler ve Daha fazla (27 Aralık 2026, patronun isteği; "Daha fazla" kendi sayfasında)
             Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 PrayerButton(if (NotifyPrefs.enabled) Icons.Filled.Notifications else Icons.Outlined.Notifications,
@@ -226,6 +231,8 @@ internal fun PrayerMore(place: AppPlace, ramadan: ClosedRange<java.time.LocalDat
                 ToolRow("guide", L("guide.title")) { open("guide") }
                 ToolRow("kaaba", L("kaaba.h1")) { open("kaaba") }
                 ToolRow("coin", L("zakat.title")) { open("zakat") }
+                // Dini günler Takvim'den buraya (1 Ocak 2027, patronun isteği)
+                ToolRow("star_crescent", L("relday.title")) { open("reldays") }
                 // Tebrik kartları Tümü'den buraya (28 Aralık 2026, patronun isteği)
                 ToolRow("love_letter", L("greet.title")) { open("greet") }
                 // Ayrıntılar, Vakitleri paylaş ve Diğer ibadet bölümleri (Miras, Elifba) kalktı (28 Aralık 2026, patronun kararı, soru 16)

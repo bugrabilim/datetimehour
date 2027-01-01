@@ -175,6 +175,8 @@ object Nav {
     var settingsBack by mutableStateOf<String?>("settings")
     /** Simge kısayolu "Tam ekran saat": saat sekmesi tam ekran açılır */
     var openFullscreen by mutableStateOf(false)
+    /** Seçili sekmeye yeniden dokunulunca artar: sekmenin içeriği baştan kurulur, alt sayfadan ana sayfaya dönülür (1 Ocak 2027) */
+    var home by androidx.compose.runtime.mutableIntStateOf(0)
 
     /**
      * Simge kısayolları (res/xml/shortcuts.xml, "shortcut" ekstrası): fullscreen, timer, alarm, prayer.
@@ -289,6 +291,7 @@ fun Root(start: Int) {
         Column(Modifier.weight(1f).fillMaxWidth().statusBarsPadding().windowInsetsPadding(WindowInsets.displayCutout)) {
         if (offBar && !(tab == Tab.TOOLS && toolsRoute != null)) BackRow(backTab) { Nav.tab = backTab }
         Box(Modifier.weight(1f).fillMaxWidth()) {
+            androidx.compose.runtime.key(tab, Nav.home) {
             when (tab) {
                 Tab.CLOCK -> ClockScreen(
                     onFullscreen = { fullscreen = true; BadgeStore.hit(Badge.TAM_EKRAN) }, onOpen = { Nav.tab = it },
@@ -305,12 +308,14 @@ fun Root(start: Int) {
                     Nav.toolsRoute = r
                 }
             }
+            }
         }
         }
         // Yalnız Saat açıksa bar yok
         if (!landscape && tabs.size > 1) {
             TabBar(tabs, tab, toolsRoute, onTool = { r -> Nav.tab = Tab.TOOLS; Nav.toolsRoute = r }) { t ->
-                if (t == tab && t == Tab.TOOLS) Nav.toolsRoute = null
+                // Seçili sekmeye yeniden dokununca o sekmenin ana sayfası (ör. Takvim › dini günlerden takvime; 1 Ocak 2027, patronun isteği)
+                if (t == tab) { if (t == Tab.TOOLS) Nav.toolsRoute = null; Nav.home++ }
                 Nav.tab = t
             }
         }

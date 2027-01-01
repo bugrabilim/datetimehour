@@ -138,7 +138,7 @@ object Hadiths {
 }
 
 @Composable
-private fun HadithCard(h: Hadiths.Hadith) {
+internal fun HadithCard(h: Hadiths.Hadith) {
     AppCard {
         if (h.text.isNotEmpty()) Text(h.text, color = Theme.c.text, fontSize = 16.sp)
         Rtl(h.ar, 18)
@@ -232,96 +232,7 @@ object Sayings {
     }
 }
 
-@Composable
-fun CalendarLeafScreen(onBack: () -> Unit) {
-    val context = LocalContext.current
-    val place = AppPlace.current()
-    var iso by rememberSaveable { mutableStateOf(place.today().toString()) }
-    val day = LocalDate.parse(iso)
-    val entries = place.entries(day)
-    val events = AppData.events[day].orEmpty()
-    val locale = Strings.locale
-    Column(Modifier.fillMaxSize()) {
-        SubBar(L("leaf.title"), onBack = onBack, showTitle = false)
-        Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp).pointerInput(iso) {
-                var total = 0f
-                detectHorizontalDragGestures(onDragEnd = {
-                    if (total < -60) iso = day.plusDays(1).toString() else if (total > 60) iso = day.minusDays(1).toString()
-                    total = 0f
-                }) { _, dx -> total += dx }
-            },
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Column(
-                Modifier.fillMaxWidth().background(Theme.c.accent, RoundedCornerShape(18.dp)).padding(vertical = 20.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(Fmt.month(day.monthValue) + " " + day.year, color = Color.White.copy(alpha = 0.9f), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-                Text("${day.dayOfMonth}", color = Color.White, fontSize = 104.sp, fontWeight = FontWeight.Bold, style = Tnum)
-                Text(day.dayOfWeek.getDisplayName(TextStyle.FULL, locale).replaceFirstChar { it.titlecase(locale) }, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
-                Hijri.date(day)?.let { Text("☾ " + it.text, color = Color.White.copy(alpha = 0.9f), fontSize = 14.sp) }
-                Text(Rumi.text(day), color = Color.White.copy(alpha = 0.85f), fontSize = 13.sp)
-            }
-            Text(T("leaf.dayOfYear", day.dayOfYear.toString(), day.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR).toString()), color = Theme.c.muted, fontSize = 14.sp)
-            if (turkic) {
-                val (kasim, n) = Sayings.hizirKasim(day)
-                Text(T(if (kasim) "leaf.kasim" else "leaf.hizir", n.toString()), color = Theme.c.muted, fontSize = 13.sp)
-            }
-            if (events.isNotEmpty()) AppCard {
-                SectionTitle(L("leaf.special"))
-                for (e in events) Row(verticalAlignment = Alignment.CenterVertically) {
-                    Spacer(Modifier.size(10.dp).background(AppData.color(e.type), CircleShape))
-                    Text("  " + e.name, color = Theme.c.text, fontSize = 15.sp)
-                }
-            }
-            val rise = entries.firstOrNull { it.prayer == Prayer.SUNRISE }
-            val set = entries.firstOrNull { it.prayer == Prayer.MAGHRIB }
-            if (rise != null && set != null) AppCard {
-                SectionTitle(L("leaf.sun") + " · " + place.name)
-                Text(T("leaf.sunTimes", Fmt.hm(rise.at, place.zone), Fmt.hm(set.at, place.zone)), color = Theme.c.text, fontSize = 15.sp)
-                if (Features.isOn(Tab.PRAYER)) Text(entries.joinToString(" · ") { it.prayer.title + " " + Fmt.hm(it.at, place.zone) }, color = Theme.c.muted, fontSize = 13.sp)
-            }
-            Sayings.today(context, day)?.let { s ->
-                AppCard {
-                    SectionTitle(L("leaf.saying"))
-                    Text("“$s”", color = Theme.c.text, fontSize = 19.sp, fontStyle = FontStyle.Italic)
-                }
-            }
-            // Günün hadisi (2. analiz #124; İbadet içeriği, Vakitler açıkken)
-            if (Features.isOn(Tab.PRAYER)) Hadiths.today(context, day)?.let { h ->
-                SectionTitle(L("hadith.today"))
-                HadithCard(h)
-            }
-            // Ayın adının kökeni (2. analiz #125)
-            AppCard {
-                SectionTitle(L("calendar.monthOrigin.heading"))
-                Text(L("calendar.monthOrigin.items.${day.monthValue - 1}"), color = Theme.c.text, fontSize = 15.sp)
-                Text(L("calendar.monthOrigin.source"), color = Theme.c.muted, fontSize = 11.sp)
-            }
-            // Tarihte bugün (2. analiz #124): Wikidata (CC0)
-            val otd = OnThisDay.items(context, day)
-            if (otd.isNotEmpty()) AppCard {
-                SectionTitle(L("otd.h1"))
-                for (it in otd) {
-                    IconText(it.icon, "${it.year} · ${it.title}", Theme.c.text, fontSize = 15.sp, iconColor = Theme.c.sage)
-                    if (it.desc.isNotEmpty()) Text(it.desc, color = Theme.c.muted, fontSize = 12.sp)
-                }
-                Text("Wikidata (CC0)", color = Theme.c.muted, fontSize = 11.sp)
-            }
-            Row(Modifier.fillMaxWidth()) {
-                TextButton(onClick = { iso = day.minusDays(1).toString() }) {
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, null, tint = Theme.c.accent); Text(L("leaf.prev"), color = Theme.c.accent)
-                }
-                Spacer(Modifier.weight(1f))
-                TextButton(onClick = { iso = day.plusDays(1).toString() }) {
-                    Text(L("leaf.next"), color = Theme.c.accent); Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Theme.c.accent)
-                }
-            }
-        }
-    }
-}
+// Takvim yaprağı sayfası 1 Ocak 2027'de kalktı (patronun isteği): günün sözü ve tarihte bugün takvimde, günün hadisi Vakitler'de
 
 /** Rumi tarih (2. analiz #120): Jülyen takvimi, yılbaşı 1 Mart, yıl = Jülyen yıl − 584 (Mart–Aralık) ya da − 585 */
 object Rumi {

@@ -66,7 +66,7 @@ enum AllPrefs {
         AllEntry(id: "sleep", titleKey: "sleep.title", icon: "bed.double", cat: .time, feature: .tools, route: .sleep, grid: false),
         AllEntry(id: "chess", titleKey: "chess.h1", icon: "checkerboard.rectangle", cat: .time, feature: .tools, route: .chess, grid: false),
         AllEntry(id: "calendar", titleKey: "tab.calendar", icon: "calendar", cat: .plan, feature: .calendar, tab: .calendar,
-                 words: ["leaf.title", "relday.title"], grid: false),
+                 words: ["leaf.saying", "otd.h1"], grid: false),
         // Gruplar Ayarlar grubunda (28 Aralık 2026, patronun isteği)
         AllEntry(id: "groups", titleKey: "group.title", icon: "person.3", cat: .settings, feature: .tools, route: .groups,
                  words: ["circle.title"]),
@@ -76,7 +76,7 @@ enum AllPrefs {
         AllEntry(id: "world", titleKey: "tab.world", icon: "globe.europe.africa", cat: .sky, feature: .world, tab: .world, grid: false),
         // Ramazan sözcükleri (26 Aralık 2026): imsakiye, iftar, sahur, hatim, son on gece Vakitler'deki Ramazan kartında
         AllEntry(id: "prayer", titleKey: "tab.prayer", icon: "moon.stars", cat: .faith, feature: .prayer, tab: .prayer,
-                 words: ["ramadan.imsakiye", "live.iftar", "live.sahur", "ramadan.sahurAlarm", "ramadan.lastTen", "ramadan.hatim",
+                 words: ["relday.title", "hadith.today", "ramadan.imsakiye", "live.iftar", "live.sahur", "ramadan.sahurAlarm", "ramadan.lastTen", "ramadan.hatim",
                          "ramadan.tarawih", "prayer.adjust.title", "prayer.method.app"]),
         AllEntry(id: "qibla", titleKey: "qibla.title", icon: "location.north.line", cat: .faith, feature: .prayer, route: .qibla),
         AllEntry(id: "quran", titleKey: "quran.title", icon: "book", cat: .faith, feature: .prayer, route: .quran),
@@ -391,7 +391,6 @@ extension ToolRoute {
         case .esma: ReadingsView(start: "esma")
         case .hadith: ReadingsView(start: "hadith")
         case .guide: PrayerGuideView()
-        case .leaf: CalendarLeafView()
         case .moon: MoonView()
         case .sky: SkyView()
         case .sunpath: SunPathView()

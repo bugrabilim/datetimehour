@@ -107,7 +107,7 @@ enum Hadiths {
     }
 }
 
-private struct HadithCard: View {
+struct HadithCard: View {
     let h: Hadith
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -232,118 +232,40 @@ enum Sayings {
     }
 }
 
-struct CalendarLeafView: View {
-    @State private var day = CalendarDay(Date())
-    private let place = PlaceModel.shared.place
+// Takvim yaprağı sayfası 1 Ocak 2027'de kalktı (patronun isteği): günün sözü ve tarihte bugün takvimde (CalDayExtras),
+// günün hadisi Vakitler'de
+
+/// Takvimin altında günün sözü ve tarihte bugün (takvim yaprağından; 1 Ocak 2027, patronun isteği); seçili güne göre
+struct CalDayExtras: View {
+    let day: CalendarDay
 
     var body: some View {
-        let date = day.noon(in: place.zone)
-        let entries = place.schedule.entries(on: date)
-        let events = CalendarData.shared.events(on: day)
-        ScrollView {
-            VStack(spacing: 14) {
-                VStack(spacing: 4) {
-                    Text(monthYear(date)).font(.headline).foregroundStyle(.white.opacity(0.9))
-                    Text("\(day.day)").font(.system(size: 110, weight: .bold, design: .rounded)).foregroundStyle(.white).minimumScaleFactor(0.5)
-                    Text(weekday(date)).font(.title3.weight(.semibold)).foregroundStyle(.white)
-                    if let h = Hijri.date(year: day.year, month: day.month, day: day.day) {
-                        Text("☾ " + h.text).font(.subheadline).foregroundStyle(.white.opacity(0.9))
-                    }
-                    Text(Rumi.text(day)).font(.footnote).foregroundStyle(.white.opacity(0.85))
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 22)
-                .background(RoundedRectangle(cornerRadius: 18).fill(Theme.accent))
-                .accessibilityElement(children: .combine)
-
-                Text(T("leaf.dayOfYear", day.dayOfYear, day.isoWeek.week)).font(.subheadline).foregroundStyle(Theme.muted)
-                if ["tr", "az"].contains(AppLocale.code) {
-                    let hk = Sayings.hizirKasim(day)
-                    Text(T(hk.kasim ? "leaf.kasim" : "leaf.hizir", hk.n)).font(.footnote).foregroundStyle(Theme.muted)
-                }
-                if !events.isEmpty {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(L("leaf.special")).font(.headline).foregroundStyle(Theme.text)
-                        ForEach(events, id: \.self) { e in
-                            Label { Text(e.name).foregroundStyle(Theme.text) } icon: { Circle().fill(e.color).frame(width: 10, height: 10) }
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading).card()
-                }
-                if let rise = entries.first(where: { $0.prayer == .sunrise }), let set = entries.first(where: { $0.prayer == .maghrib }) {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(L("leaf.sun") + " · " + place.name).font(.headline).foregroundStyle(Theme.text)
-                        Text(T("leaf.sunTimes", place.hm(rise.at), place.hm(set.at))).foregroundStyle(Theme.text)
-                        if Features.isOn(.prayer) {
-                            Text(entries.map { $0.prayer.localizedName + " " + place.hm($0.at) }.joined(separator: " · "))
-                                .font(.footnote).foregroundStyle(Theme.muted)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading).card()
-                }
-                if let s = Sayings.today(day) {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(L("leaf.saying")).font(.headline).foregroundStyle(Theme.text)
-                        Text("“" + s + "”").font(.title3).italic().foregroundStyle(Theme.text)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading).card()
-                }
-                if Features.isOn(.prayer), let h = Hadiths.today(day) {
-                    Text(L("hadith.today")).font(.headline).foregroundStyle(Theme.text).frame(maxWidth: .infinity, alignment: .leading)
-                    HadithCard(h: h)
-                }
+        VStack(spacing: 10) {
+            if let s = Sayings.today(day) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(L("calendar.monthOrigin.heading")).font(.headline).foregroundStyle(Theme.text)
-                    Text(L("calendar.monthOrigin.items.\(day.month - 1)")).foregroundStyle(Theme.text)
-                    Text(L("calendar.monthOrigin.source")).font(.caption2).foregroundStyle(Theme.muted)
+                    Text(L("leaf.saying")).font(.headline).foregroundStyle(Theme.text)
+                    Text("“" + s + "”").font(.title3).italic().foregroundStyle(Theme.text)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading).card()
-                let otd = OnThisDay.items(day)
-                if !otd.isEmpty {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(L("otd.h1")).font(.headline).foregroundStyle(Theme.text)
-                        ForEach(otd, id: \.self) { it in
-                            HStack(alignment: .top, spacing: 8) {
-                                DuoIcon(name: it.icon, size: 18, color: Theme.sage).padding(.top, 1)
-                                VStack(alignment: .leading, spacing: 1) {
-                                    Text(String(it.year) + " · " + it.title).foregroundStyle(Theme.text)
-                                    if !it.desc.isEmpty { Text(it.desc).font(.caption).foregroundStyle(Theme.muted) }
-                                }
+            }
+            let otd = OnThisDay.items(day)
+            if !otd.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(L("otd.h1")).font(.headline).foregroundStyle(Theme.text)
+                    ForEach(otd, id: \.self) { it in
+                        HStack(alignment: .top, spacing: 8) {
+                            DuoIcon(name: it.icon, size: 18, color: Theme.sage).padding(.top, 1)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(String(it.year) + " · " + it.title).foregroundStyle(Theme.text)
+                                if !it.desc.isEmpty { Text(it.desc).font(.caption).foregroundStyle(Theme.muted) }
                             }
                         }
-                        Text("Wikidata (CC0)").font(.caption2).foregroundStyle(Theme.muted)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading).card()
+                    Text("Wikidata (CC0)").font(.caption2).foregroundStyle(Theme.muted)
                 }
-                HStack {
-                    Button { day = day.adding(days: -1) } label: { Label(L("leaf.prev"), systemImage: "chevron.backward") }
-                    Spacer()
-                    Button { day = day.adding(days: 1) } label: { Label(L("leaf.next"), systemImage: "chevron.forward").labelStyle(.titleAndIcon) }
-                }
-                .tint(Theme.accent)
+                .frame(maxWidth: .infinity, alignment: .leading).card()
             }
-            .padding(16)
         }
-        .gesture(DragGesture(minimumDistance: 30).onEnded { v in
-            if abs(v.translation.width) > abs(v.translation.height) { day = day.adding(days: v.translation.width < 0 ? 1 : -1) }
-        })
-        .background(AppBackdrop().ignoresSafeArea())
-        .navigationTitle(L("leaf.title"))
-        .hiddenPageTitle()
-        .navigationBarTitleDisplayMode(.large)
-    }
-
-    private func monthYear(_ d: Date) -> String {
-        var s = Date.FormatStyle.dateTime.month(.wide).year().locale(AppLocale.locale)
-        s.timeZone = place.zone
-        s.calendar = AppLocale.gregorian
-        return d.formatted(s)
-    }
-    private func weekday(_ d: Date) -> String {
-        var s = Date.FormatStyle.dateTime.weekday(.wide).locale(AppLocale.locale)
-        s.timeZone = place.zone
-        s.calendar = AppLocale.gregorian
-        return d.formatted(s)
     }
 }
 

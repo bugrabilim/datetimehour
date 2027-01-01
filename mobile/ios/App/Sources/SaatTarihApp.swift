@@ -153,7 +153,7 @@ enum ToolRoute: Hashable {
     // Geri sayımlar (28 Aralık 2026: zamanlayıcı kalktı, saat ekranındaki düğmeden) ve Tümü'deki Ayarlar grubunun sayfaları
     case countdowns, settingsGroup(String)
     // Tümü'nden açılan sayfalar (Seçenek B, 2. analiz #195): ibadet, Ay, takvim yaprağı ve ayar sayfaları
-    case qibla, quran, duas, zikir, track, zakat, reldays, greet, esma, hadith, guide, leaf, moon, sky, sunpath, photo
+    case qibla, quran, duas, zikir, track, zakat, reldays, greet, esma, hadith, guide, moon, sky, sunpath, photo
     // Panchang ve Rahu Kaal (10 Kasım 2026, Hindistan araştırması #9); kutlama kartları (nötr vesileler)
     case panchang, greetN
     // Kâbe canlı ve Cuma hutbesi (28 Kasım 2026)
@@ -174,6 +174,8 @@ final class Router {
     /// Ekran görüntüsü için: -startTab 2 ile o sekmede açılır
     var tab = AppTab(rawValue: UserDefaults.standard.integer(forKey: "startTab")) ?? .clock
     var toolsPath: [ToolRoute] = []
+    /// Seçili sekmeye yeniden dokunulunca artar: sekme baştan kurulur, alt sayfadan ana sayfaya dönülür (1 Ocak 2027, patronun isteği)
+    var home = 0
     /// Alt çubuktan açılan araç (Features.barTools): sayfasında geri düğmesi yok, çubukta onun düğmesi seçili
     var barTool: String?
     /// Saat ekranındaki düğmeden açılan araç (28 Aralık 2026): geri gelince Saat sekmesine dönülür
@@ -448,7 +450,11 @@ struct RootView: View {
         }
     }
 
-    @ViewBuilder private var content: some View {
+    private var content: some View {
+        tabContent.id("\(router.tab.rawValue)-\(router.home)")
+    }
+
+    @ViewBuilder private var tabContent: some View {
         switch router.tab {
         case .clock: ClockTab()
         case .weather: NavigationStack { WeatherView() }
@@ -564,6 +570,8 @@ private struct TabBar: View {
                 let movable = tab != .clock
                 item(DuoIcon(name: LineIconMap.tab(tab), size: 24, color: on ? Theme.accent : Theme.muted),
                      title: tab.barTitle, on: on) {
+                    // Seçili sekmeye yeniden dokununca o sekmenin ana sayfası (ör. Takvim'in alt sayfasından takvime; 1 Ocak 2027)
+                    if on && !clockTool { router.home += 1 }
                     selection = tab
                     router.barTool = nil
                     router.clockTool = false
@@ -577,7 +585,7 @@ private struct TabBar: View {
             item(DuoIcon(name: LineIconMap.tab(.tools), size: 24, color: selection == .tools && activeTool == nil && !clockTool ? Theme.accent : Theme.muted),
                  title: AppTab.tools.barTitle, on: selection == .tools && activeTool == nil && !clockTool) {
                 // Seçili sekmeye yeniden dokununca Tümü'nün listesine dönülür
-                if selection == .tools { router.toolsPath = [] }
+                if selection == .tools && activeTool == nil && !clockTool { router.toolsPath = []; router.home += 1 }
                 router.barTool = nil
                 router.clockTool = false
                 selection = .tools
@@ -694,7 +702,7 @@ private struct TabBar: View {
 enum DebugScreen: String, Identifiable {
     case monthly, imsakiye, alarm, timer, stopwatch, pomodoro, datecalc, world, weather, seasons, settings, homeItems,
          privacy, about, list, globe, google, badges, notifications, morning, moon, look, qibla, mosques, night, sleep,
-         wake, quran, sura, duas, zikir, track, zakat, esma, hadith, guide, leaf, method, journal, planner, breath, reldays, greet,
+         wake, quran, sura, duas, zikir, track, zakat, esma, hadith, guide, method, journal, planner, breath, reldays, greet,
          qr, colors, wall, study, wakegame, language, dials, chess, metronome, talking, zodiac, timecalc, bridge, retire, exam, classroom, permissions,
          photo, account, profile, widgets, panchang, kaaba
     var id: String { rawValue }
@@ -764,7 +772,6 @@ enum DebugScreen: String, Identifiable {
         case .esma: EsmaView()
         case .hadith: HadithView()
         case .guide: PrayerGuideView()
-        case .leaf: CalendarLeafView()
         case .method: PrayerMethodView()
         case .zikir: ZikirView()
         case .track: TrackerView()

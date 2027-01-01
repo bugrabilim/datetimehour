@@ -5,11 +5,13 @@ import SwiftUI
 /// Takvim görünümleri ve ülke seçimi (2. analiz #116, #119, #122, #126, #127; Android CalendarViews.kt ile aynı):
 /// ay / hafta / gün (zaman çizelgesi, bayram kartı) / ajanda (60 gün) / yıl (yoğunluk ısı haritası); hicri aylarla gezme;
 /// ülke seçimi (30 ülkenin ulusal tatilleri, world-holidays.json) ve gösterilen gün türleri.
-/// Kayıt: `cal.mode`, `cal.hijriNav`, `cal.country` (yoksa telefonun bölgesi, 30 ülke dışında TR), `cal.hidden` (virgülle tür;
+/// Kayıt: `cal.mode`, `cal.hijri` (hicri günler ve aylar tek seçim), `cal.country` (yoksa telefonun bölgesi, 30 ülke dışında TR), `cal.hidden` (virgülle tür;
 /// yoksa Vakitler kapalıyken "religious"). İkisi yalnız kullanıcı seçince yazılır (9 Kasım 2026, Müslüman olmayanlar raporu A4).
 enum CalPrefs {
     static let modeKey = "cal.mode"
-    static let hijriNavKey = "cal.hijriNav"
+    /// Hicri günler ve hicri aylarla gezme tek seçim, varsayılan kapalı (1 Ocak 2027, patronun isteği); açıkken dini günler de takvimde
+    static let hijriKey = "cal.hijri"
+    static var hijri: Bool { UserDefaults.standard.bool(forKey: hijriKey) }
     static let countryKey = "cal.country"
     static let hiddenKey = "cal.hidden"
     static let modes = ["month", "agenda", "year"] // hafta ve gün 25 Aralık 2026 sadeleştirmesinde kalktı
@@ -28,9 +30,9 @@ enum CalPrefs {
         return defaultHidden
     }
     /// Vakitler kapalıyken dini günler varsayılan gizli
-    static var defaultHidden: Set<String> { Features.isOn(.prayer) ? [] : ["religious"] }
+    static var defaultHidden: Set<String> { Features.isOn(.prayer) || hijri ? [] : ["religious"] }
     /// Dini günler, hicri tarih ve Ramazan gölgesi görünür mü
-    static var religious: Bool { !hidden.contains("religious") }
+    static var religious: Bool { hijri && !hidden.contains("religious") }
 }
 
 /// Dünya resmî tatilleri (Nager.Date, MIT; gen-strings ad tablosuyla)
@@ -105,6 +107,13 @@ func calEvents(_ day: CalendarDay) -> [CalendarData.Event] {
     let list = cc == "TR" ? base : base.filter { $0.type == "religious" } + WorldHol.events(cc, on: day)
     let hidden = CalPrefs.hidden
     return list.filter { !hidden.contains($0.type) } + ExtraCals.events(on: day)
+}
+
+/// Takvim ekranında gösterilen özel günler: dini günler yalnız hicri günler açıkken (1 Ocak 2027, patronun isteği; dini günler
+/// listesi Vakitler'de). Bildirim, günaydın kartı ve widget'lar `calEvents`'i kullanır.
+func calGridEvents(_ day: CalendarDay) -> [CalendarData.Event] {
+    let l = calEvents(day)
+    return CalPrefs.hijri ? l : l.filter { $0.type != "religious" }
 }
 
 /// Yaklaşan özel günler, takvimin ülke ve tür seçimiyle (9 Kasım 2026; saat ekranındaki "yaklaşan özel gün")
@@ -186,7 +195,7 @@ struct WeekListView: View {
     }
 
     private func row(_ d: CalendarDay, index i: Int) -> some View {
-        let ev = calEvents(d)
+        let ev = calGridEvents(d)
         let mine = DeviceCalendar.shared.events(on: d)
         return Button { onPick(d) } label: {
             HStack(alignment: .top, spacing: 12) {
@@ -219,7 +228,7 @@ struct DayTimelineView: View {
     let day: CalendarDay
 
     var body: some View {
-        let ev = calEvents(day)
+        let ev = calGridEvents(day)
         let mine = DeviceCalendar.shared.events(on: day)
         VStack(spacing: 10) {
             if let b = ev.first(where: { ($0.key.hasPrefix("rb") || $0.key.hasPrefix("kb")) && !$0.key.hasSuffix("Eve") }) {
@@ -324,7 +333,7 @@ struct AgendaListView: View {
 
     var body: some View {
         let days = (0..<60).map { from.adding(days: $0) }
-            .filter { !calEvents($0).isEmpty || !DeviceCalendar.shared.events(on: $0).isEmpty }
+            .filter { !calGridEvents($0).isEmpty || !DeviceCalendar.shared.events(on: $0).isEmpty }
         if days.isEmpty {
             EmptyState(icon: "calendar", title: L("cal.agendaEmpty"), text: nil)
         } else {
@@ -338,7 +347,7 @@ struct AgendaListView: View {
         Button { onPick(d) } label: {
             VStack(alignment: .leading, spacing: 4) {
                 Text(Fmt.day(d)).font(.subheadline.weight(.semibold))
-                ForEach(calEvents(d), id: \.self) { e in EventLine(text: e.name, color: e.color) }
+                ForEach(calGridEvents(d), id: \.self) { e in EventLine(text: e.name, color: e.color) }
                 ForEach(DeviceCalendar.shared.events(on: d), id: \.eventIdentifier) { e in
                     EventLine(text: (e.isAllDay ? "" : Fmt.time(e.startDate) + " ") + (e.title ?? ""), color: Color(cgColor: e.calendar.cgColor))
                 }
@@ -386,7 +395,7 @@ struct YearHeatmapView: View {
             Color.clear.frame(height: 12)
         } else {
             let d = CalendarDay(year, m, n)
-            let k = calEvents(d).count + (deviceCounts[d.dayNumber] ?? 0)
+            let k = calGridEvents(d).count + (deviceCounts[d.dayNumber] ?? 0)
             Text("\(n)")
                 .font(.system(size: 7, weight: d == today ? .bold : .regular))
                 .foregroundStyle(d == today ? Theme.accent : k >= 3 ? Theme.surface : Theme.text)
@@ -427,7 +436,7 @@ struct HijriMonthGridView: View {
             Color.clear.frame(height: 44)
         } else {
             let d = first.adding(days: n - 1)
-            let ev = calEvents(d)
+            let ev = calGridEvents(d)
             Button { onPick(d) } label: {
                 VStack(spacing: 1) {
                     Text("\(n)").font(.system(size: 17, weight: .semibold))

@@ -19,11 +19,16 @@ class CalendarDefaultsTest {
     @Test fun religiousDaysFollowPrayerFeature() {
         CalView.load()
         CalView.clearChoices()
+        // Takvim ekranında dini günler 1 Ocak 2027'den beri yalnız hicri günler açıkken; burada hicri açık
+        CalView.hijri = true
         val d = religiousDay()
         Features.save(emptySet())
+        CalView.hijri = false
         assertFalse(CalView.religious)
         assertTrue(calEvents(d).none { it.type == "religious" })
         Features.save(setOf(Tab.PRAYER))
+        assertFalse(CalView.religious)
+        CalView.hijri = true
         assertTrue(CalView.religious)
         assertTrue(calEvents(d).any { it.type == "religious" })
         // Kullanıcı türleri seçince seçim kalıcıdır, Vakitler'e bağlı değildir
@@ -31,7 +36,7 @@ class CalendarDefaultsTest {
         Features.save(emptySet())
         assertTrue(CalView.religious)
         assertEquals("", Prefs.store.getString("cal.hidden", null))
-        CalView.clearChoices()
+        CalView.clearChoices(); CalView.hijri = false
     }
 
     @Test fun countryOnlySavedWhenChosen() {
@@ -59,13 +64,28 @@ class CalendarDefaultsTest {
         CalView.clearChoices()
     }
 
-    @Test fun hijriNavTurnedOffOnce() {
-        Prefs.store.edit().putBoolean("cal.hijriNav", true).remove("cal.hijriNav.v2").apply()
+    /** Takvim seçenekleri bir kez: hicri kapalı, hafta numarası açık, eski anahtarlar silinir; sonra kişinin seçimi kalır */
+    @Test fun calendarOptionsMigratedOnce() {
+        Prefs.store.edit().putBoolean("cal.hijri", true).putBoolean("cal.weekNo", false).putBoolean("cal.moon", true)
+            .putBoolean("cal.hijriNav", true).remove("cal.v3").apply()
         Retired.cleanup(org.robolectric.RuntimeEnvironment.getApplication())
-        assertFalse(Prefs.store.getBoolean("cal.hijriNav", true))
-        Prefs.store.edit().putBoolean("cal.hijriNav", true).apply()
+        assertFalse(Prefs.store.getBoolean("cal.hijri", true))
+        assertTrue(Prefs.store.getBoolean("cal.weekNo", false))
+        assertFalse(Prefs.store.contains("cal.moon") || Prefs.store.contains("cal.hijriNav"))
+        Prefs.store.edit().putBoolean("cal.hijri", true).apply()
         Retired.cleanup(org.robolectric.RuntimeEnvironment.getApplication())
-        assertTrue(Prefs.store.getBoolean("cal.hijriNav", false))
-        Prefs.store.edit().putBoolean("cal.hijriNav", false).apply()
+        assertTrue(Prefs.store.getBoolean("cal.hijri", false))
+        Prefs.store.edit().putBoolean("cal.hijri", false).apply(); CalView.hijri = false
+    }
+
+    /** Dini günler takvimde yalnız hicri günler açıkken (1 Ocak 2027) */
+    @Test fun religiousDaysOnlyWithHijri() {
+        CalView.load(); CalView.clearChoices()
+        val d = AppData.events.entries.first { (_, l) -> l.any { it.type == "religious" } }.key
+        CalView.hijri = false
+        assertTrue(calGridEvents(d).none { it.type == "religious" })
+        CalView.hijri = true
+        assertTrue(calGridEvents(d).any { it.type == "religious" })
+        CalView.hijri = false
     }
 }

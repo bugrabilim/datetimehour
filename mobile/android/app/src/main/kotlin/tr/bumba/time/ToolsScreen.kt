@@ -126,7 +126,6 @@ fun ToolsScreen(route: String?, onRoute: (String?) -> Unit) {
         // Kâbe canlı ve Cuma hutbesi (28 Kasım 2026)
         "kaaba" -> KaabaScreen { onRoute(null) }
         "guide" -> PrayerGuideScreen({ onRoute(null) }) { onRoute("duas") }
-        "leaf" -> CalendarLeafScreen { onRoute(null) }
         // Ay, gece gökyüzü, Güneş yolu ve fotoğraf ışığı Mevsimler'le birlikte kalktı (28 Aralık 2026, patronun isteği)
         // Satranç saati (sitedeki araçlardan uygulamada kalan tek araç; 25 Aralık 2026)
         "chess" -> Page(L("chess.h1"), onRoute, showTitle = false) { ChessClockScreen() }

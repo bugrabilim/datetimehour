@@ -155,7 +155,7 @@ object AllPrefs {
         AllEntry("sleep", "sleep.title", Icons.Filled.Bedtime, AllCat.TIME, Tab.TOOLS, route = "sleep", grid = false),
         AllEntry("chess", "chess.h1", Icons.Filled.Games, AllCat.TIME, Tab.TOOLS, route = "chess", grid = false),
         AllEntry("calendar", "tab.calendar", Icons.Filled.CalendarMonth, AllCat.PLAN, Tab.CALENDAR, tab = Tab.CALENDAR,
-            words = "leaf.title relday.title", grid = false),
+            words = "leaf.saying otd.h1", grid = false),
         // Gruplar Ayarlar grubunda (28 Aralık 2026, patronun isteği)
         AllEntry("groups", "group.title", Icons.Filled.Groups, AllCat.SETTINGS, Tab.TOOLS, route = "groups",
             words = "circle.title circle.kindZikir circle.kindHatim group.k.geri-sayim group.k.dunya group.k.oylama group.k.alarm group.k.gozlem"),
@@ -165,7 +165,7 @@ object AllPrefs {
         AllEntry("world", "tab.world", Icons.Filled.Public, AllCat.SKY, Tab.WORLD, tab = Tab.WORLD, grid = false),
         // Ramazan sözcükleri (26 Aralık 2026): imsakiye, iftar, sahur, hatim, son on gece Vakitler'deki Ramazan kartında
         AllEntry("prayer", "tab.prayer", Icons.Filled.DarkMode, AllCat.FAITH, Tab.PRAYER, tab = Tab.PRAYER,
-            words = "ramadan.imsakiye live.iftar live.sahur ramadan.sahurAlarm ramadan.lastTen ramadan.hatim ramadan.tarawih prayer.adjust.title prayer.method.app"),
+            words = "relday.title hadith.today ramadan.imsakiye live.iftar live.sahur ramadan.sahurAlarm ramadan.lastTen ramadan.hatim ramadan.tarawih prayer.adjust.title prayer.method.app"),
         AllEntry("qibla", "qibla.title", Icons.Filled.Explore, AllCat.FAITH, Tab.PRAYER, route = "qibla"),
         AllEntry("quran", "quran.title", Icons.AutoMirrored.Filled.MenuBook, AllCat.FAITH, Tab.PRAYER, route = "quran"),
         AllEntry("zikir", "zikir.title", Icons.Filled.TouchApp, AllCat.FAITH, Tab.PRAYER, route = "zikir"),

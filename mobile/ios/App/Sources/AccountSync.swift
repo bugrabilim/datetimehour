@@ -27,7 +27,7 @@ final class AccountSync {
             "dial.lume look.digitColor flip.card"
         let i = "clockModel fsSlideEvery pomo.goal pomo.vol pomo.work pomo.short pomo.long pomo.rounds sleep.wake sleep.dur sleep.remind " +
             "sleep.vol sleep.timer quran.size zikir.target zikir.total quran.goal hijri.offset fontScale"
-        let b = "talking.chime h12 keepAwake secA secD cal.hijriNav tools.voice hiit.cue.next hiit.cue.half hiit.cue.ten timers.keypad " +
+        let b = "talking.chime h12 keepAwake secA secD cal.hijri tools.voice hiit.cue.next hiit.cue.half hiit.cue.ten timers.keypad " +
             "prayer.hanafi sleep.on quran.en quran.tl quran.tajweed zikir.tesbihat track.inline zikir.beads zikir.shake prayer.words meet.exchanges look.outline " +
             "flip.pair flip.smallSec flip.hinge"
         var out: [String: Kind] = [:]

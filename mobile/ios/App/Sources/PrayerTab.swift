@@ -182,6 +182,11 @@ struct PrayerPanel: View {
             // Bayram namazı (Diyanet: güneş + 38 dk), ezani saat ve Türkiye Takvimi ek vakitleri yalnız Diyanet yönteminde
             let diyanet = PrayerMethod.isDiyanet(place)
             if diyanet { BayramRow(place: place, now: now) }
+            // Günün hadisi takvim yaprağından buraya (1 Ocak 2027, patronun isteği)
+            if index == 0, let h = Hadiths.today(CalendarDay(now, timeZone: place.zone)) {
+                Text(L("hadith.today")).font(.headline).foregroundStyle(Theme.text).frame(maxWidth: .infinity, alignment: .leading)
+                HadithCard(h: h)
+            }
         }
     }
 }
@@ -574,6 +579,8 @@ private struct PrayerMoreView: View {
             link("guide", L("guide.title")) { PrayerGuideView() }
             link("kaaba", L("kaaba.h1")) { KaabaView() }
             link("coin", L("zakat.title")) { ZakatView() }
+            // Dini günler Takvim'den buraya (1 Ocak 2027, patronun isteği)
+            link("star_crescent", L("relday.title")) { ReligiousDaysView() }
             // Tebrik kartları Tümü'den buraya (28 Aralık 2026, patronun isteği)
             link("love_letter", L("greet.title")) { GreetingView() }
             // Ayrıntılar, Vakitleri paylaş ve Diğer ibadet bölümleri (Miras, Elifba) kalktı (28 Aralık 2026, patronun kararı, soru 16)

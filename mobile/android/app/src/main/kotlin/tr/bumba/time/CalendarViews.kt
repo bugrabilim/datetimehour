@@ -124,6 +124,10 @@ fun calEvents(d: LocalDate): List<CalEvent> {
     return list.filter { it.type !in CalView.hidden } + ExtraCals.events(d)
 }
 
+/** Takvim ekranında gösterilen özel günler: dini günler yalnız hicri günler açıkken (1 Ocak 2027, patronun isteği; dini günler
+ *  listesi Vakitler'de). Bildirim, günaydın kartı ve widget'lar `calEvents`'i kullanır. */
+fun calGridEvents(d: LocalDate): List<CalEvent> = calEvents(d).let { l -> if (CalView.hijri) l else l.filter { it.type != "religious" } }
+
 /** Ay / hafta / gün / ajanda / yıl seçimi */
 @Composable
 fun CalModeBar(onToday: (() -> Unit)? = null) {
@@ -146,14 +150,9 @@ fun CalModeBar(onToday: (() -> Unit)? = null) {
     }
 }
 
-/** Görünüm menüsüne ek: hicri aylarla gezme, ülke ve gösterilen türler */
+/** Görünüm menüsüne ek: ülke ve gösterilen türler ("Hicri aylarla gez" 1 Ocak 2027'den beri "Hicri günler"le tek seçim) */
 @Composable
 fun CalExtraMenuItems(onCountry: () -> Unit) {
-    DropdownMenuItem(
-        text = { Text(L("cal.hijriNav")) },
-        trailingIcon = { Checkbox(checked = CalView.hijriNav, onCheckedChange = null) },
-        onClick = { CalView.hijriNav = !CalView.hijriNav; CalView.save() },
-    )
     // Takvimler ve ülke (kapsayıcı takvimler, 9 Kasım 2026): altında seçili ülke
     DropdownMenuItem(
         text = {
@@ -213,7 +212,7 @@ fun WeekView(selected: LocalDate, today: LocalDate, device: Map<LocalDate, List<
     AppCard(padding = 4) {
         for (i in 0..6) {
             val d = start.plusDays(i.toLong())
-            val ev = calEvents(d)
+            val ev = calGridEvents(d)
             val mine = device[d].orEmpty()
             Row(Modifier.fillMaxWidth().clickable { onPick(d) }.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.Top) {
                 Column(Modifier.width(54.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -245,7 +244,7 @@ private fun EventChip(text: String, color: Color) {
 /** Gün: tüm gün olanlar üstte (bayramda çizimli kart), altında 24 saatlik zaman çizelgesi (etkinlikler ve namaz vakitleri) */
 @Composable
 fun DayTimeline(d: LocalDate, device: List<DeviceCalendar.Event>) {
-    val ev = calEvents(d)
+    val ev = calGridEvents(d)
     val zone = ZoneId.systemDefault()
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (ev.any { it.key.startsWith("rb") || it.key.startsWith("kb") } && ev.none { it.key.endsWith("Eve") }) BayramCard(ev.first { it.key.startsWith("rb") || it.key.startsWith("kb") }.name)
@@ -311,13 +310,13 @@ fun BayramCard(name: String) {
 @Composable
 fun AgendaView(from: LocalDate, device: (LocalDate) -> List<DeviceCalendar.Event>, onPick: (LocalDate) -> Unit) {
     val days = remember(from, CalView.country, CalView.hidden) { (0L until 60L).map { from.plusDays(it) } }
-    val shown = days.filter { calEvents(it).isNotEmpty() || device(it).isNotEmpty() }
+    val shown = days.filter { calGridEvents(it).isNotEmpty() || device(it).isNotEmpty() }
     if (shown.isEmpty()) { EmptyState(androidx.compose.material.icons.Icons.Filled.DateRange, L("cal.agendaEmpty"), null); return }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         for (d in shown) {
             AppCard(Modifier.clickable { onPick(d) }) {
                 Text(Fmt.longDate(d), color = Theme.c.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                for (e in calEvents(d).distinctBy { it.key }) EventChip(e.name, AppData.color(e.type))
+                for (e in calGridEvents(d).distinctBy { it.key }) EventChip(e.name, AppData.color(e.type))
                 for (e in device(d)) EventChip((if (e.allDay) "" else Fmt.time(e.begin, ZoneId.systemDefault()) + " ") + e.title, e.color)
             }
         }
@@ -343,7 +342,7 @@ fun YearView(year: Int, today: LocalDate, deviceCount: (LocalDate) -> Int, onMon
                                     Box(Modifier.weight(1f).aspectRatio(1f).padding(0.5.dp), contentAlignment = Alignment.Center) {
                                         if (n in 1..ym.lengthOfMonth()) {
                                             val d = ym.atDay(n)
-                                            val k = calEvents(d).size + deviceCount(d)
+                                            val k = calGridEvents(d).size + deviceCount(d)
                                             val bg = if (k == 0) Color.Transparent else Theme.c.accent.copy(alpha = (0.18f + 0.22f * minOf(k, 4)).coerceAtMost(0.95f))
                                             Box(Modifier.fillMaxSize().background(bg, RoundedCornerShape(2.dp))
                                                 .then(if (d == today) Modifier.background(Color.Transparent).padding(0.dp) else Modifier), contentAlignment = Alignment.Center) {
@@ -381,7 +380,7 @@ fun HijriMonthGrid(hy: Int, hm: Int, today: LocalDate, selected: LocalDate, onPi
                     Box(Modifier.weight(1f).aspectRatio(1f).padding(2.dp), contentAlignment = Alignment.Center) {
                         if (n in 1..len) {
                             val d = first.plusDays((n - 1).toLong())
-                            val ev = calEvents(d)
+                            val ev = calGridEvents(d)
                             Column(
                                 Modifier.fillMaxSize().background(
                                     if (d == today) Theme.c.accent else if (d == selected) Theme.c.accentSoft else Color.Transparent, RoundedCornerShape(10.dp),

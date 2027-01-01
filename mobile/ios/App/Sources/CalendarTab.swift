@@ -13,18 +13,14 @@ struct CalendarTab: View {
     @State private var showing: EKEvent?
     @State private var deleting: EKEvent?
     @State private var googleGuide = false
-    @State private var relOpen = false
     @State private var router = Router.shared
     @State private var device = DeviceCalendar.shared
     private let data = CalendarData.shared
     @AppStorage("cal.weekNo") private var showWeek = true
-    @AppStorage("cal.moon") private var showMoon = true
-    @AppStorage("cal.dst") private var showDst = true
-    @AppStorage("cal.hijri") private var showHijri = false
-    @AppStorage("cal.names") private var showNames = false
-    /// 2. analiz #116, #119, #122: görünüm, hicri aylarla gezme, ülke
+    /// Hicri günler ve hicri aylarla gezme tek seçim (1 Ocak 2027, patronun isteği)
+    @AppStorage(CalPrefs.hijriKey) private var hijriNav = false
+    /// 2. analiz #116, #122: görünüm, ülke
     @AppStorage(CalPrefs.modeKey) private var mode = "month"
-    @AppStorage(CalPrefs.hijriNavKey) private var hijriNav = false
     // Ülke ve türler yalnız seçilince yazılır (CalPrefs: yoksa bölge ve Vakitler'e bağlı varsayılan); burada değişince yenilensin diye
     @AppStorage(CalPrefs.countryKey) private var countryRaw = ""
     @AppStorage(CalPrefs.hiddenKey) private var hiddenRaw: String?
@@ -33,8 +29,6 @@ struct CalendarTab: View {
     @AppStorage(ExtraCals.key) private var extraRaw: String?
     private var country: String { CalPrefs.country }
     @State private var countrySheet = false
-    @State private var leafOpen = false
-    @State private var howOpen = false
 
     /// Yeni etkinlik: boş (seçili gün 09:00) ya da bir özel günden (tüm gün)
     struct AddRequest: Identifiable {
@@ -67,32 +61,19 @@ struct CalendarTab: View {
                     header
                 }
                 if mode == "month" { dayList(today: today, deviceEvents: deviceEvents[selected.dayNumber] ?? []) }
+                // Takvim yaprağı kalktı, günün sözü ve tarihte bugün takvimde (1 Ocak 2027, patronun isteği); seçili güne göre
+                Section {
+                    CalDayExtras(day: mode == "month" ? selected : today)
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                        .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 12, trailing: 12))
+                }
             }
             .themedBackground()
             .listStyle(.plain)
             // Gezinme çubuğu yok: + başlık satırında, takvim sayfanın en üstünde (28–29 Aralık 2026, patronun isteği)
             .toolbar(.hidden, for: .navigationBar)
             .onAppear { if !CalPrefs.modes.contains(mode) { mode = "month" } }
-            .navigationDestination(isPresented: $leafOpen) { CalendarLeafView() }
-            .sheet(isPresented: $howOpen) {
-                NavigationStack {
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 10) {
-                            legend
-                            if let y = data.years[month.year], y.projected {
-                                Text(L("calendar.projected")).font(.footnote).foregroundStyle(Theme.muted)
-                            }
-                            if CalPrefs.religious { Text(L("hijri.note")).font(.footnote).foregroundStyle(Theme.muted) }
-                        }
-                        .padding(20)
-                    }
-                    .navigationTitle(L("common.how"))
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("common.done")) { howOpen = false } } }
-                }
-                .presentationDetents([.medium, .large])
-            }
-            .navigationDestination(isPresented: $relOpen) { ReligiousDaysView() }
             .sheet(item: $adding) { req in
                 EventEditor(configure: { e in
                     if let title = req.title {
@@ -159,23 +140,11 @@ struct CalendarTab: View {
             Button { adding = AddRequest(day: selected) } label: { Image(systemName: "plus") }
                 .accessibilityLabel(L("calendar.add"))
                 .padding(.trailing, 14)
-            // "Daha fazla" +'nın sağında "…" (1 Ocak 2027, patronun isteği); renk açıklaması ve notlar "Nasıl çalışır?"ta
+            // "Daha fazla" +'nın sağında "…" (1 Ocak 2027, patronun isteği). Nasıl çalışır?, takvim yaprağı, dini günler (Vakitler'e
+            // taşındı), Ay evreleri, saat değişimi ve etkinlik adları kalktı; hicri günler ve hicri aylar tek seçim
             Menu {
-                            Button { howOpen = true } label: { Label(L("common.how"), systemImage: "info.circle") }
-                        Button { leafOpen = true } label: { Label(L("leaf.title"), systemImage: "doc.text.image") }
-                        // Dini günler Tümü'nden buraya geldi (25 Aralık 2026)
-                        if Features.isOn(.prayer) {
-                            Button { relOpen = true } label: {
-                                Label(L("relday.title"), systemImage: "calendar.badge.exclamationmark")
-                            }
-                        }
-                        Divider()
                         Toggle(L("cal.weekNo"), isOn: $showWeek)
-                        Toggle(L("cal.moon"), isOn: $showMoon)
-                        Toggle(L("cal.dst"), isOn: $showDst)
-                        Toggle(L("cal.hijriDays"), isOn: $showHijri)
-                        Toggle(L("cal.names"), isOn: $showNames)
-                        Toggle(L("cal.hijriNav"), isOn: $hijriNav)
+                        Toggle(L("cal.hijriDays"), isOn: $hijriNav)
                         // Takvimler ve ülke (kapsayıcı takvimler, 9 Kasım 2026): altında seçili ülke
                         Button { countrySheet = true } label: {
                             Text(L("calendars.title"))
@@ -276,7 +245,7 @@ struct CalendarTab: View {
 
     @ViewBuilder
     private func dayList(today: CalendarDay, deviceEvents: [EKEvent]) -> some View {
-        let special = calEvents(selected)
+        let special = calGridEvents(selected)
         Section {
             // Gün başlığı ve günün havası kalktı (1 Ocak 2027, patronun isteği); seçili gün ızgarada belli
             ForEach(special, id: \.self) { e in
@@ -345,17 +314,6 @@ struct CalendarTab: View {
             }
         }
     }
-
-    private var legend: some View {
-        let hidden = CalPrefs.hidden
-        let types = WorldHol.types(CalPrefs.country).filter { !hidden.contains($0) } + ExtraCals.sorted().filter { ExtraCals.isOn($0.id) }.map { "cal:\($0.id)" }
-        return FlowRow(items: types) { t in
-            HStack(spacing: 4) {
-                Circle().fill(CalendarData.color(t)).frame(width: 8, height: 8)
-                Text(calendarTypeLabel(t)).font(.caption2).foregroundStyle(Theme.muted)
-            }
-        }
-    }
 }
 
 /// Telefondaki bir etkinlik: saat sütunu, takvim rengi, başlık
@@ -414,48 +372,15 @@ struct MonthGrid: View {
     private let data = CalendarData.shared
     // Görünüm seçenekleri (2. analiz #123, #119, #117): Takvim › Görünüm menüsü
     @AppStorage("cal.weekNo") private var showWeek = true
-    @AppStorage("cal.moon") private var showMoon = true
-    @AppStorage("cal.dst") private var showDst = true
-    @AppStorage("cal.hijri") private var showHijri = false
-    @AppStorage("cal.names") private var showNames = false
+    @AppStorage(CalPrefs.hijriKey) private var showHijri = false
     /// Kapsayıcı takvimlerin seçimi (değişince hücreler yenilensin)
     @AppStorage(ExtraCals.key) private var extraRaw: String?
-
-    /// Bu ayın yeni ay ve dolunay günleri (telefonun saat diliminde): gün numarası → emoji
-    private var moonMarks: [Int: String] {
-        guard showMoon else { return [:] }
-        let start = month.firstOfMonth.noon(in: .current).timeIntervalSince1970 * 1000
-        let k0 = Int((start / 86400000 + 2440587.5 - 2451550.09766) / 29.530588861) - 1
-        var out: [Int: String] = [:]
-        for k in k0...(k0 + 3) {
-            for full in [false, true] {
-                let d = CalendarDay(Date(timeIntervalSince1970: Double(Nature.phaseMilliseconds(k: k, full: full)) / 1000))
-                if d.year == month.year && d.month == month.month { out[d.dayNumber] = full ? "full" : "new" }
-            }
-        }
-        return out
-    }
-    /// Telefonun saat diliminde yaz saati değişimi olan günler
-    private var dstDays: Set<Int> {
-        guard showDst else { return [] }
-        let start = month.firstOfMonth.noon(in: .current).addingTimeInterval(-13 * 3600)
-        let end = start.addingTimeInterval(Double(CalendarDay.daysIn(month.year, month.month)) * 86400)
-        var out = Set<Int>()
-        var t = start
-        while let n = TimeZone.current.nextDaylightSavingTimeTransition(after: t), n < end {
-            out.insert(CalendarDay(n).dayNumber)
-            t = n
-        }
-        return out
-    }
 
     var body: some View {
         let first = month.firstOfMonth
         let count = CalendarDay.daysIn(month.year, month.month)
         let cells: [CalendarDay?] = Array(repeating: nil, count: first.weekday) + (0..<count).map { first.adding(days: $0) }
         let weeks = stride(from: 0, to: cells.count, by: 7).map { Array(cells[$0..<min($0 + 7, cells.count)]) }
-        let moons = moonMarks
-        let dst = dstDays
         VStack(spacing: 0) {
             HStack(spacing: 0) {
                 if showWeek {
@@ -478,7 +403,7 @@ struct MonthGrid: View {
                     }
                     ForEach(0..<7, id: \.self) { i in
                         if i < week.count, let d = week[i] {
-                            cell(d, moon: moons[d.dayNumber], dst: dst.contains(d.dayNumber)).onTapGesture { onSelect(d) }
+                            cell(d).onTapGesture { onSelect(d) }
                         } else {
                             Color.clear.frame(maxWidth: .infinity, minHeight: 52)
                         }
@@ -488,8 +413,8 @@ struct MonthGrid: View {
         }
     }
 
-    private func cell(_ d: CalendarDay, moon: String?, dst: Bool) -> some View {
-        let events = calEvents(d)
+    private func cell(_ d: CalendarDay) -> some View {
+        let events = calGridEvents(d)
         let isHoliday = events.contains { $0.type == "holiday" }
         let isToday = d == today
         let isSelected = d == selected
@@ -509,28 +434,11 @@ struct MonthGrid: View {
             if showHijri, let h = Hijri.date(year: d.year, month: d.month, day: d.day) {
                 Text(String(h.day)).font(.system(size: 9)).monospacedDigit().foregroundStyle(Theme.muted)
             }
-            if showNames, let e = events.first {
-                // Etkinlik adı; aynı rengin art arda günleri boşluksuz şerit gibi birleşir (bayram tatili gibi)
-                Text(e.name).font(.system(size: 8.5, weight: .medium)).lineLimit(1).minimumScaleFactor(0.8)
-                    .foregroundStyle(Theme.text)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 1)
-                    .background(e.color.opacity(0.22))
-            } else {
-                HStack(spacing: 3) {
-                    ForEach(Array(colors.prefix(3).enumerated()), id: \.offset) { _, c in Circle().fill(c).frame(width: 5, height: 5) }
-                    if mine > 0 { Circle().fill(Theme.muted).frame(width: 5, height: 5) }
-                }
-                .frame(height: 5)
+            HStack(spacing: 3) {
+                ForEach(Array(colors.prefix(3).enumerated()), id: \.offset) { _, c in Circle().fill(c).frame(width: 5, height: 5) }
+                if mine > 0 { Circle().fill(Theme.muted).frame(width: 5, height: 5) }
             }
-        }
-        .overlay(alignment: .topTrailing) {
-            // Yeni ay ve dolunay küçük Meteocons simgesiyle (27 Aralık 2026'dan beri emoji yok)
-            if let moon { moonPhaseStill(moon == "full" ? 4 : 0, size: 11).padding(.trailing, 1) }
-        }
-        .overlay(alignment: .topLeading) {
-            // Saat değişimi günü: "⏱" emojisinin yerine iki tonlu simge (8 Kasım 2026)
-            if dst { DuoIcon(name: "dst", size: 10, color: Theme.terra).padding(.leading, 1) }
+            .frame(height: 5)
         }
         .padding(.vertical, 5)
         .frame(maxWidth: .infinity)

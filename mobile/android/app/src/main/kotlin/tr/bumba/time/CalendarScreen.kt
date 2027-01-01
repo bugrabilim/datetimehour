@@ -76,8 +76,6 @@ fun CalendarScreen() {
     val today = LocalDate.now()
     var ym by rememberSaveable { mutableStateOf(YearMonth.from(today).toString()) }
     var sel by rememberSaveable { mutableStateOf(today.toString()) }
-    var leaf by rememberSaveable { mutableStateOf(false) }
-    var relDays by rememberSaveable { mutableStateOf(false) }
     val month = YearMonth.parse(ym)
     val selected = LocalDate.parse(sel)
     fun go(d: LocalDate) {
@@ -104,7 +102,7 @@ fun CalendarScreen() {
             "week" -> go(selected.plusWeeks(d.toLong()))
             "day" -> go(selected.plusDays(d.toLong()))
             "year" -> go(selected.plusYears(d.toLong()))
-            else -> if (CalView.hijriNav && CalView.mode == "month") moveHijri(d) else move(d.toLong())
+            else -> if (CalView.hijri && CalView.mode == "month") moveHijri(d) else move(d.toLong())
         }
     }
     // Saat ekranından istenen gün
@@ -114,16 +112,6 @@ fun CalendarScreen() {
     LaunchedEffect(Unit) { DeviceCalendar.reload(context) }
     CalView.load()
     remember { WorldHol.load(context) }
-    if (relDays) {
-        BackHandler { relDays = false }
-        ReligiousDaysScreen { relDays = false }
-        return
-    }
-    if (leaf) {
-        BackHandler { leaf = false }
-        CalendarLeafScreen { leaf = false }
-        return
-    }
     val device = remember(ym, DeviceCalendar.version, DeviceCalendar.authorized) { DeviceCalendar.events(context, month) }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp)) {
@@ -140,17 +128,17 @@ fun CalendarScreen() {
             IconButton(onClick = { step(1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, L("prayer.nextMonth"), tint = Theme.c.accent) }
             IconButton(onClick = { DeviceCalendar.add(context, selected) }) { Icon(Icons.Filled.Add, L("calendar.add"), tint = Theme.c.accent) }
             // "Daha fazla" +'nın sağında "…" (1 Ocak 2027, patronun isteği)
-            CalViewMenu(projected = month.year in AppData.projectedYears, onLeaf = { leaf = true }, onRelDays = { relDays = true })
+            CalViewMenu()
         }
         // Görünüm: ay, ajanda, yıl; en sağda Bugün (2. analiz #116)
         CalModeBar { go(today) }
-        val swipe = Modifier.pointerInput(ym, CalView.mode, CalView.hijriNav) {
+        val swipe = Modifier.pointerInput(ym, CalView.mode, CalView.hijri) {
             var total = 0f
             detectHorizontalDragGestures(onDragEnd = {
                 val dir = if (total < -60) 1 else if (total > 60) -1 else 0
                 if (dir != 0) when {
                     CalView.mode == "year" -> go(selected.plusYears(dir.toLong() * if (Strings.isRtl) -1 else 1))
-                    CalView.mode == "month" && CalView.hijriNav -> moveHijri(dir * if (Strings.isRtl) -1 else 1)
+                    CalView.mode == "month" && CalView.hijri -> moveHijri(dir * if (Strings.isRtl) -1 else 1)
                     else -> move((dir * if (Strings.isRtl) -1 else 1).toLong())
                 }
                 total = 0f
@@ -166,7 +154,7 @@ fun CalendarScreen() {
                 YearView(selected.year, today, { counts[it] ?: 0 }) { m -> ym = m.toString(); sel = m.atDay(1).toString(); CalView.mode = "month"; CalView.save() }
             }
             else -> {
-                if (CalView.hijriNav) {
+                if (CalView.hijri) {
                     val h = Hijri.date(selected)
                     if (h != null) {
                         Text(h.monthName + " " + h.year, color = Theme.c.accent, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = 4.dp))
@@ -177,6 +165,9 @@ fun CalendarScreen() {
         }
         Spacer(Modifier.height(12.dp))
         if (CalView.mode == "month") DayDetail(selected, today, device[selected].orEmpty())
+        // Takvim yaprağı kalktı, günün sözü ve tarihte bugün takvimde (1 Ocak 2027, patronun isteği); seçili güne göre
+        Spacer(Modifier.height(10.dp))
+        CalDayExtras(if (CalView.mode == "month") selected else today)
         // Renk açıklaması ve notlar ana ekranda değil, "… › Nasıl çalışır?"ta; Bugün ve "…" 1 Ocak 2027'den beri yukarıda
         Spacer(Modifier.height(8.dp))
     }
@@ -190,8 +181,6 @@ private fun MonthGrid(
     val first = month.atDay(1)
     val lead = first.dayOfWeek.value - 1 // Pazartesi başlar
     val cells = lead + month.lengthOfMonth()
-    val moons = remember(month, CalView.moon) { if (CalView.moon) CalView.moonMarks(month) else emptyMap() }
-    val dst = remember(month, CalView.dst) { if (CalView.dst) CalView.dstDays(month) else emptySet() }
     Column(modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth()) {
             if (CalView.week) Text(L("cal.wk"), Modifier.width(26.dp), textAlign = TextAlign.Center, fontSize = 11.sp, color = Theme.c.muted)
@@ -209,10 +198,10 @@ private fun MonthGrid(
                 }
                 for (col in 0..6) {
                     val n = row * 7 + col - lead + 1
-                    Box(Modifier.weight(1f).then(if (CalView.names) Modifier.height(80.dp) else Modifier.aspectRatio(1f)), contentAlignment = Alignment.Center) {
+                    Box(Modifier.weight(1f).aspectRatio(1f), contentAlignment = Alignment.Center) {
                         if (n in 1..month.lengthOfMonth()) {
                             val d = month.atDay(n)
-                            DayCell(d, d == today, d == selected, device[d].orEmpty().isNotEmpty(), moons[n], n in dst) { onPick(d) }
+                            DayCell(d, d == today, d == selected, device[d].orEmpty().isNotEmpty()) { onPick(d) }
                         }
                     }
                 }
@@ -222,8 +211,8 @@ private fun MonthGrid(
 }
 
 @Composable
-private fun DayCell(d: LocalDate, isToday: Boolean, isSelected: Boolean, mine: Boolean, moon: String?, dst: Boolean, onClick: () -> Unit) {
-    val ev = calEvents(d)
+private fun DayCell(d: LocalDate, isToday: Boolean, isSelected: Boolean, mine: Boolean, onClick: () -> Unit) {
+    val ev = calGridEvents(d)
     val holiday = ev.any { it.type == "holiday" }
     val ramadan = CalView.religious && AppData.isRamadan(d)
     Column(
@@ -255,43 +244,23 @@ private fun DayCell(d: LocalDate, isToday: Boolean, isSelected: Boolean, mine: B
             )
         }
         if (CalView.hijri) Hijri.date(d)?.let { Text(it.day.toString(), fontSize = 9.sp, color = Theme.c.muted, style = Tnum) }
-        val first = ev.firstOrNull()
-        if (CalView.names && first != null) {
-            // Etkinlik adı; aynı rengin art arda günleri boşluksuz şerit gibi birleşir (bayram tatili gibi)
-            Text(first.name, Modifier.fillMaxWidth().background(AppData.color(first.type).copy(alpha = 0.22f)).padding(vertical = 1.dp),
-                fontSize = 8.sp, maxLines = 1, color = Theme.c.text, textAlign = TextAlign.Center,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-        } else {
-            Row(Modifier.height(6.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                for (t in ev.map { it.type }.distinct().take(3)) {
-                    Box(Modifier.size(5.dp).background(AppData.color(t), CircleShape))
-                }
-                // Telefondaki etkinlikler gri nokta
-                if (mine) Box(Modifier.size(5.dp).background(Theme.c.muted, CircleShape))
+        Row(Modifier.height(6.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            for (t in ev.map { it.type }.distinct().take(3)) {
+                Box(Modifier.size(5.dp).background(AppData.color(t), CircleShape))
             }
-        }
-    }
-    // Ay evresi ve saat değişimi işareti sağ üst köşede (hücrenin yüksekliğini değiştirmez)
-    if (moon != null || dst) Box(Modifier.fillMaxSize().padding(2.dp), contentAlignment = Alignment.TopEnd) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            // Saat değişimi günü iki tonlu simgeyle (8 Kasım 2026; "⏱" yerine)
-            if (dst) DuoIcon("dst", 10.dp, Theme.c.terra)
-            // Yeni ay ve dolunay küçük Meteocons simgesiyle (27 Aralık 2026'dan beri emoji yok)
-            if (moon != null) MoonPhaseIcon(if (moon == "full") 4 else 0, 11.dp)
+            // Telefondaki etkinlikler gri nokta
+            if (mine) Box(Modifier.size(5.dp).background(Theme.c.muted, CircleShape))
         }
     }
 }
 
-/** Takvim görünüm seçenekleri (2. analiz #123, #119, #117): hafta no, Ay evreleri, saat değişimi, hicri gün, etkinlik adları */
+/** Takvim görünüm seçenekleri: hafta numarası, hicri günler; ülke ve gizli türler */
 object CalView {
     var week by androidx.compose.runtime.mutableStateOf(true)
-    var moon by androidx.compose.runtime.mutableStateOf(true)
-    var dst by androidx.compose.runtime.mutableStateOf(true)
+    /** Hicri günler ve hicri aylarla gezme tek seçim, varsayılan kapalı (1 Ocak 2027, patronun isteği); açıkken dini günler de takvimde */
     var hijri by androidx.compose.runtime.mutableStateOf(false)
-    var names by androidx.compose.runtime.mutableStateOf(false)
     /** 2. analiz #116, #119, #122: görünüm, hicri aylarla gezme, ülke, gizli türler */
     var mode by androidx.compose.runtime.mutableStateOf("month")
-    var hijriNav by androidx.compose.runtime.mutableStateOf(false)
     /** Ülke ve gizli türler yalnız kullanıcı seçince yazılır (9 Kasım 2026, Müslüman olmayanlar raporu A4): seçim yoksa
      *  ülke telefonun bölgesinden (`regionDefault`), dini günler/hicri tarih/Ramazan yalnız Vakitler açıkken görünür. */
     private var countryState by androidx.compose.runtime.mutableStateOf<String?>(null)
@@ -303,17 +272,17 @@ object CalView {
         get() = hiddenState ?: defaultHidden()
         set(v) { hiddenState = v }
     /** Dini günler, hicri tarih ve Ramazan gölgesi görünür mü */
-    val religious: Boolean get() = "religious" !in hidden
+    val religious: Boolean get() = hijri && "religious" !in hidden
     private var loaded = false
 
     fun load() {
         if (loaded) return
         loaded = true
         val sp = Prefs.store
-        week = sp.getBoolean("cal.weekNo", true); moon = sp.getBoolean("cal.moon", true); dst = sp.getBoolean("cal.dst", true)
-        hijri = sp.getBoolean("cal.hijri", false); names = sp.getBoolean("cal.names", false)
+        week = sp.getBoolean("cal.weekNo", true)
+        hijri = sp.getBoolean("cal.hijri", false)
         // Hafta ve gün görünümleri 25 Aralık 2026'da kalktı (sadeleştirme): eski kayıt ay görünümüne döner
-        mode = (sp.getString("cal.mode", "month") ?: "month").takeIf { it in listOf("month", "agenda", "year") } ?: "month"; hijriNav = sp.getBoolean("cal.hijriNav", false)
+        mode = (sp.getString("cal.mode", "month") ?: "month").takeIf { it in listOf("month", "agenda", "year") } ?: "month"
         countryState = sp.getString("cal.country", null)
         hiddenState = if (sp.contains("cal.hidden")) (sp.getString("cal.hidden", "") ?: "").split(",").filter { it.isNotEmpty() }.toSet() else null
         // Sınav tarihleri 9 Kasım 2026'da kaldırıldı (sahibin kararı); eski seçim silinir
@@ -321,9 +290,8 @@ object CalView {
     }
 
     fun save() {
-        Prefs.store.edit().putBoolean("cal.weekNo", week).putBoolean("cal.moon", moon).putBoolean("cal.dst", dst)
-            .putBoolean("cal.hijri", hijri).putBoolean("cal.names", names)
-            .putString("cal.mode", mode).putBoolean("cal.hijriNav", hijriNav)
+        Prefs.store.edit().putBoolean("cal.weekNo", week).putBoolean("cal.hijri", hijri)
+            .putString("cal.mode", mode)
             .also { e ->
                 countryState?.let { e.putString("cal.country", it) }
                 hiddenState?.let { e.putString("cal.hidden", it.joinToString(",")) }
@@ -348,63 +316,19 @@ object CalView {
         else listOfNotNull("holiday", "leave".takeIf { WorldHol.hasLeave(country) }, "religious")
 
     /** Vakitler kapalıyken dini günler varsayılan gizli */
-    fun defaultHidden(): Set<String> = if (Features.isOn(Tab.PRAYER)) emptySet() else setOf("religious")
-
-    /** Ayın yeni ay ve dolunay günleri (telefonun saat diliminde): gün → "new" / "full" */
-    fun moonMarks(month: YearMonth): Map<Int, String> {
-        val zone = java.time.ZoneId.systemDefault()
-        val start = month.atDay(1).atStartOfDay(zone).toInstant().toEpochMilli().toDouble()
-        val k0 = Math.floor((start / 86_400_000.0 + 2440587.5 - 2451550.09766) / 29.530588861).toInt() - 1
-        val out = HashMap<Int, String>()
-        for (k in k0..k0 + 3) for (full in listOf(false, true)) {
-            val d = java.time.Instant.ofEpochMilli(tr.bumba.time.core.Nature.phaseMillis(k, full)).atZone(zone).toLocalDate()
-            if (YearMonth.from(d) == month) out[d.dayOfMonth] = if (full) "full" else "new"
-        }
-        return out
-    }
-
-    /** Telefonun saat diliminde saat değişimi (yaz saati) olan günler */
-    fun dstDays(month: YearMonth): Set<Int> {
-        val zone = java.time.ZoneId.systemDefault()
-        val rules = zone.rules
-        var t = month.atDay(1).atStartOfDay(zone).toInstant().minusSeconds(1)
-        val end = month.atEndOfMonth().plusDays(1).atStartOfDay(zone).toInstant()
-        val out = HashSet<Int>()
-        while (true) {
-            val tr = rules.nextTransition(t) ?: break
-            if (!tr.instant.isBefore(end)) break
-            out.add(tr.instant.atZone(zone).toLocalDate().dayOfMonth)
-            t = tr.instant
-        }
-        return out
-    }
+    fun defaultHidden(): Set<String> = if (Features.isOn(Tab.PRAYER) || hijri) emptySet() else setOf("religious")
 }
 
+/** Takvim görünüm seçenekleri: hafta numarası (varsayılan açık) ve hicri günler (hicri aylarla gezme ve dini günlerle tek seçim).
+ *  Nasıl çalışır?, takvim yaprağı, dini günler (Vakitler'e taşındı), Ay evreleri, saat değişimi ve etkinlik adları
+ *  1 Ocak 2027'de kalktı (patronun isteği). */
 @Composable
-private fun CalViewMenu(projected: Boolean, onLeaf: () -> Unit, onRelDays: () -> Unit) {
+private fun CalViewMenu() {
     var open by remember { mutableStateOf(false) }
     var countryOpen by remember { mutableStateOf(false) }
-    var howOpen by remember { mutableStateOf(false) }
     androidx.compose.foundation.layout.Box {
         IconButton(onClick = { open = true }) { Icon(Icons.Filled.MoreHoriz, L("common.more"), tint = Theme.c.accent) }
         androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            androidx.compose.material3.DropdownMenuItem(
-                text = { Text(L("common.how")) },
-                leadingIcon = { Icon(Icons.Filled.Info, null, tint = Theme.c.accent) },
-                onClick = { open = false; howOpen = true },
-            )
-            androidx.compose.material3.DropdownMenuItem(
-                text = { Text(L("leaf.title")) },
-                leadingIcon = { Icon(Icons.Filled.Article, null, tint = Theme.c.accent) },
-                onClick = { open = false; onLeaf() },
-            )
-            // Dini günler de Takvim'de (25 Aralık 2026 sadeleştirmesi; Vakitler açıkken)
-            if (Features.isOn(Tab.PRAYER)) androidx.compose.material3.DropdownMenuItem(
-                text = { Text(L("relday.title")) },
-                leadingIcon = { Icon(Icons.Filled.Event, null, tint = Theme.c.accent) },
-                onClick = { open = false; onRelDays() },
-            )
-            androidx.compose.material3.HorizontalDivider(color = Theme.c.line)
             @Composable
             fun item(key: String, on: Boolean, set: (Boolean) -> Unit) = androidx.compose.material3.DropdownMenuItem(
                 text = { Text(L(key)) },
@@ -412,34 +336,41 @@ private fun CalViewMenu(projected: Boolean, onLeaf: () -> Unit, onRelDays: () ->
                 onClick = { set(!on); CalView.save() },
             )
             item("cal.weekNo", CalView.week) { CalView.week = it }
-            item("cal.moon", CalView.moon) { CalView.moon = it }
-            item("cal.dst", CalView.dst) { CalView.dst = it }
             item("cal.hijriDays", CalView.hijri) { CalView.hijri = it }
-            item("cal.names", CalView.names) { CalView.names = it }
             CalExtraMenuItems { open = false; countryOpen = true }
         }
     }
     if (countryOpen) CalCountryDialog { countryOpen = false }
-    if (howOpen) androidx.compose.material3.AlertDialog(
-        onDismissRequest = { howOpen = false },
-        confirmButton = { androidx.compose.material3.TextButton({ howOpen = false }) { Text(L("common.done")) } },
-        title = { Text(L("common.how")) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Legend()
-                if (projected) Text(L("calendar.projected"), color = Theme.c.muted, fontSize = 13.sp)
-                Text(L("hijri.note"), color = Theme.c.muted, fontSize = 13.sp)
+}
+
+/** Takvimin altında günün sözü ve tarihte bugün (takvim yaprağından; 1 Ocak 2027, patronun isteği) */
+@Composable
+private fun CalDayExtras(day: LocalDate) {
+    val context = LocalContext.current
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Sayings.today(context, day)?.let { s ->
+            AppCard {
+                SectionTitle(L("leaf.saying"))
+                Text("“$s”", color = Theme.c.text, fontSize = 18.sp, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic)
             }
-        },
-        containerColor = Theme.c.surface,
-    )
+        }
+        val otd = OnThisDay.items(context, day)
+        if (otd.isNotEmpty()) AppCard {
+            SectionTitle(L("otd.h1"))
+            for (it in otd) {
+                IconText(it.icon, "${it.year} · ${it.title}", Theme.c.text, fontSize = 15.sp, iconColor = Theme.c.sage)
+                if (it.desc.isNotEmpty()) Text(it.desc, color = Theme.c.muted, fontSize = 12.sp)
+            }
+            Text("Wikidata (CC0)", color = Theme.c.muted, fontSize = 11.sp)
+        }
+    }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun DayDetail(d: LocalDate, today: LocalDate, device: List<DeviceCalendar.Event>) {
     val context = LocalContext.current
-    val ev = calEvents(d)
+    val ev = calGridEvents(d)
     var deleting by remember { mutableStateOf<DeviceCalendar.Event?>(null) }
     val ask = rememberCalendarPermission()
     AppCard {

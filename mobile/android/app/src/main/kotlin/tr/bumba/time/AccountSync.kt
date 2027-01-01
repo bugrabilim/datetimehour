@@ -31,7 +31,7 @@ object AccountSync {
             "dial.lume look.digitColor flip.card"
         val i = "clockModel fsSlideEvery pomo.goal pomo.vol pomo.work pomo.short pomo.long pomo.rounds sleep.wake sleep.dur sleep.remind " +
             "sleep.vol sleep.timer quran.size zikir.target zikir.total quran.goal hijri.offset fontScale"
-        val b = "talking.chime h12 keepAwake secA secD cal.hijriNav tools.voice hiit.cue.next hiit.cue.half hiit.cue.ten timers.keypad " +
+        val b = "talking.chime h12 keepAwake secA secD cal.hijri tools.voice hiit.cue.next hiit.cue.half hiit.cue.ten timers.keypad " +
             "prayer.hanafi sleep.on quran.en quran.tl quran.tajweed zikir.tesbihat track.inline zikir.beads zikir.shake prayer.words meet.exchanges look.outline " +
             "flip.pair flip.smallSec flip.hinge"
         s.split(" ").forEach { put(it, T.S) }
