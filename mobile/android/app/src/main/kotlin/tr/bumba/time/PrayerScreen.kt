@@ -101,7 +101,7 @@ fun PrayerScreen() {
         }
     }
     // "Daha fazla": her sayfadaki gibi alttan açılan pencere, saat ekranındaki gibi kareler (1 Ocak 2027, patronun isteği)
-    if (page == "more") androidx.compose.material3.ModalBottomSheet(onDismissRequest = { page = null }, containerColor = Theme.c.surface) {
+    if (page == "more") androidx.compose.material3.ModalBottomSheet(onDismissRequest = { page = null }, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Theme.c.surface) {
         MoreTilesContent(prayerMoreTiles(place, ramadan) { page = it }, top = Triple("bell", L("settings.notifications")) { page = "notify" }) { page = null }
     }
     // Kayıtlı yerler arasında sağa sola kaydırma (1 Ocak 2027, patronun isteği; hava sayfasıyla aynı kural ve varsayılan:

@@ -199,7 +199,8 @@ extension View {
                 .scrollContentBackground(.hidden)
                 .background(Theme.surface.ignoresSafeArea())
                 .tint(Theme.accent)
-                .presentationDetents([.medium, .large])
+                // En üste kadar açılır (1 Ocak 2027, patronun isteği)
+                .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
         }
     }
@@ -370,27 +371,46 @@ struct MoreTilesButton: View {
     let tiles: [MoreTile]
     var extra: AnyView? = nil
     @State private var open = false
-    /// Büyük yazı tipinde kareler ve pencere de büyür (31 Aralık 2026, patronun uyarısı: yazı sığmıyordu)
-    @ScaledMetric(relativeTo: .footnote) private var rowHeight: CGFloat = 102
-    @ScaledMetric(relativeTo: .title3) private var headHeight: CGFloat = 110
-
-    /// Pencere yüksekliği: başlık + kare satırları (+ anahtar satırı); derleyici tek ifadeyi çözemiyordu
-    @Environment(\.dynamicTypeSize) private var typeSize
-    private var sheetHeight: CGFloat {
-        let cols: Int = typeSize >= .xxLarge ? 2 : 3
-        let rows: CGFloat = CGFloat((tiles.count + cols - 1) / cols)
-        let extraHeight: CGFloat = extra == nil ? 0 : 64
-        return headHeight + rows * rowHeight + extraHeight
-    }
 
     var body: some View {
         Button { open = true } label: { PageButtonLabel(title: L("common.more"), icon: "square.grid.2x2.fill") }
             .buttonStyle(.plain)
             .sheet(isPresented: $open) {
                 MoreTilesSheet(tiles: tiles, extra: extra) { open = false }
-                    .presentationDetents([.height(sheetHeight), .large])
-                    .presentationDragIndicator(.visible)
+                    .moreTilesDetents(count: tiles.count, extra: extra != nil)
             }
+    }
+}
+
+/// Kareli "Daha fazla" penceresi içeriğin tamamını gösterecek yükseklikte açılır, ekrandan uzunsa en üste kadar
+/// (1 Ocak 2027, patronun isteği: "yukarı kadar çıksın"). Büyük yazı tipinde kareler ve pencere de büyür.
+struct MoreTilesDetents: ViewModifier {
+    let count: Int
+    var extra = false
+    var top = false
+    @ScaledMetric(relativeTo: .footnote) private var rowHeight: CGFloat = 102
+    @ScaledMetric(relativeTo: .title3) private var headHeight: CGFloat = 110
+    @ScaledMetric(relativeTo: .body) private var topHeight: CGFloat = 72
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var height: CGFloat {
+        let cols: Int = typeSize >= .xxLarge ? 2 : 3
+        let rows: CGFloat = CGFloat((count + cols - 1) / cols)
+        let extraHeight: CGFloat = extra ? 64 : 0
+        let topH: CGFloat = top ? topHeight : 0
+        return headHeight + topH + rows * rowHeight + extraHeight
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .presentationDetents([.height(height)])
+            .presentationDragIndicator(.visible)
+    }
+}
+
+extension View {
+    func moreTilesDetents(count: Int, extra: Bool = false, top: Bool = false) -> some View {
+        modifier(MoreTilesDetents(count: count, extra: extra, top: top))
     }
 }
 

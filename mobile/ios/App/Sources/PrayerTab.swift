@@ -69,8 +69,7 @@ struct PrayerTab: View {
             .sheet(isPresented: $moreOpen) {
                 MoreTilesSheet(tiles: prayerMoreTiles { r in route = r },
                                top: MoreTile(icon: "bell", title: L("settings.notifications")) { route = .notifications }) { moreOpen = false }
-                    .presentationDetents([.medium, .large])
-                    .presentationDragIndicator(.visible)
+                    .moreTilesDetents(count: prayerMoreTiles { _ in }.count, top: true)
             }
             .sheet(isPresented: $sharing) {
                 let place = PlaceModel.shared.place, now = Date()

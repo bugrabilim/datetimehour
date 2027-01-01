@@ -227,7 +227,7 @@ fun MoreTilesButton(tiles: List<Triple<String, String, () -> Unit>>, modifier: M
     var open by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     PageButton(L("common.more"), modifier, androidx.compose.material.icons.Icons.Filled.GridView) { open = true }
     if (open) {
-        androidx.compose.material3.ModalBottomSheet(onDismissRequest = { open = false }, containerColor = Theme.c.surface) {
+        androidx.compose.material3.ModalBottomSheet(onDismissRequest = { open = false }, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Theme.c.surface) {
             MoreTilesContent(tiles, extra = extra) { open = false }
         }
     }
@@ -241,7 +241,8 @@ fun MoreTilesButton(tiles: List<Triple<String, String, () -> Unit>>, modifier: M
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun MoreSheet(onDismiss: () -> Unit, scroll: Boolean = true, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
-    androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Theme.c.surface) {
+    // İçeriğin tamamını gösterecek yükseklikte açılır, yarım açılmaz (1 Ocak 2027, patronun isteği: "yukarı kadar çıksın")
+    androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDismiss, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Theme.c.surface) {
         Column(Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState(), enabled = scroll)
             .padding(start = 16.dp, end = 16.dp, bottom = 28.dp)) {
             MoreSheetTitle()
