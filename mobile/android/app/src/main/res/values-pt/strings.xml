@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">Meus selos e registros</string>
     <string name="account_badgesNote">Seus selos ficam guardados na sua conta; são apagados junto com a conta e saem dos backups em até 30 dias.</string>
     <string name="account_badgesNone">Ainda não há selos. Os selos são conquistados no app do celular.</string>
-    <string name="account_badgesCount">%1$s/19 selos</string>
+    <string name="account_badgesCount">%1$s selos</string>
     <string name="account_badgesAsk">Este aparelho tem %1$s selos. Vamos adicioná-los à sua conta?</string>
     <string name="account_badgesAdd">Adicionar os selos deste aparelho à minha conta</string>
     <string name="account_badgesAdded">Os selos foram adicionados à sua conta.</string>

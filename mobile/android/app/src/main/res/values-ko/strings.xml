@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">내 배지와 기록</string>
     <string name="account_badgesNote">배지는 계정에 저장됩니다. 계정을 삭제하면 함께 삭제되고 늦어도 30일 안에 백업에서도 사라집니다.</string>
     <string name="account_badgesNone">아직 배지가 없습니다. 배지는 휴대전화 앱에서 얻습니다.</string>
-    <string name="account_badgesCount">배지 %1$s/19</string>
+    <string name="account_badgesCount">배지 %1$s</string>
     <string name="account_badgesAsk">이 기기에 배지가 %1$s개 있습니다. 계정에 추가할까요?</string>
     <string name="account_badgesAdd">이 기기의 배지를 내 계정에 추가</string>
     <string name="account_badgesAdded">배지를 계정에 추가했습니다.</string>

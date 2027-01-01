@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">バッジと記録</string>
     <string name="account_badgesNote">バッジはアカウントに保存されます。アカウントを削除すると削除され、遅くとも30日以内にバックアップからも消えます。</string>
     <string name="account_badgesNone">まだバッジはありません。バッジはスマートフォンアプリで獲得します。</string>
-    <string name="account_badgesCount">バッジ %1$s/19</string>
+    <string name="account_badgesCount">バッジ %1$s</string>
     <string name="account_badgesAsk">この端末にはバッジが%1$s個あります。アカウントに追加しますか？</string>
     <string name="account_badgesAdd">この端末のバッジをアカウントに追加</string>
     <string name="account_badgesAdded">バッジをアカウントに追加しました。</string>

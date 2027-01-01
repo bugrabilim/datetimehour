@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">আমার ব্যাজ ও রেকর্ড</string>
     <string name="account_badgesNote">আপনার ব্যাজ আপনার অ্যাকাউন্টে রাখা হয়; অ্যাকাউন্ট মুছলে মুছে যায় এবং সর্বোচ্চ 30 দিনের মধ্যে ব্যাকআপ থেকেও সরে যায়।</string>
     <string name="account_badgesNone">এখনো কোনো ব্যাজ নেই। ব্যাজ ফোন অ্যাপে অর্জিত হয়।</string>
-    <string name="account_badgesCount">%1$s/19 ব্যাজ</string>
+    <string name="account_badgesCount">%1$s ব্যাজ</string>
     <string name="account_badgesAsk">এই ডিভাইসে %1$sটি ব্যাজ আছে। আপনার অ্যাকাউন্টে যোগ করব?</string>
     <string name="account_badgesAdd">এই ডিভাইসের ব্যাজ আমার অ্যাকাউন্টে যোগ করুন</string>
     <string name="account_badgesAdded">ব্যাজগুলো আপনার অ্যাকাউন্টে যোগ হয়েছে।</string>

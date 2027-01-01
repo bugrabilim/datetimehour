@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">Mga badge at record ko</string>
     <string name="account_badgesNote">Nakatago sa inyong account ang mga badge; nabubura ang mga ito kasabay ng account at naaalis sa mga backup sa loob ng 30 araw.</string>
     <string name="account_badgesNone">Wala pang badge. Nakukuha ang mga badge sa phone app.</string>
-    <string name="account_badgesCount">%1$s/19 badge</string>
+    <string name="account_badgesCount">%1$s badge</string>
     <string name="account_badgesAsk">May %1$s badge sa device na ito. Idagdag ba sa inyong account?</string>
     <string name="account_badgesAdd">Idagdag sa account ko ang mga badge ng device na ito</string>
     <string name="account_badgesAdded">Naidagdag na ang mga badge sa inyong account.</string>

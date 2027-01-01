@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">เหรียญตราและบันทึกของฉัน</string>
     <string name="account_badgesNote">เหรียญตราเก็บไว้ในบัญชีของคุณ จะถูกลบพร้อมบัญชีและหายจากข้อมูลสำรองภายใน 30 วัน</string>
     <string name="account_badgesNone">ยังไม่มีเหรียญตรา เหรียญตราได้จากแอปบนโทรศัพท์</string>
-    <string name="account_badgesCount">เหรียญตรา %1$s/19</string>
+    <string name="account_badgesCount">เหรียญตรา %1$s</string>
     <string name="account_badgesAsk">อุปกรณ์นี้มีเหรียญตรา %1$s เหรียญ เพิ่มลงในบัญชีของคุณไหม</string>
     <string name="account_badgesAdd">เพิ่มเหรียญตราของอุปกรณ์นี้ลงในบัญชีของฉัน</string>
     <string name="account_badgesAdded">เพิ่มเหรียญตราลงในบัญชีแล้ว</string>

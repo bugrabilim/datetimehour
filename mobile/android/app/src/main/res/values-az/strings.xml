@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">Nişanlarım və qeydlərim</string>
     <string name="account_badgesNote">Nişanlarınız hesabınızda saxlanılır; hesabı silincə silinir, ehtiyat nüsxələrdən ən gec 30 gün ərzində çıxır.</string>
     <string name="account_badgesNone">Hələ nişan yoxdur. Nişanlar telefon tətbiqində qazanılır.</string>
-    <string name="account_badgesCount">%1$s/19 nişan</string>
+    <string name="account_badgesCount">%1$s nişan</string>
     <string name="account_badgesAsk">Bu cihazda %1$s nişan var, hesabınıza əlavə edək?</string>
     <string name="account_badgesAdd">Bu cihazdakı nişanları hesabıma əlavə et</string>
     <string name="account_badgesAdded">Nişanlar hesabınıza əlavə edildi.</string>

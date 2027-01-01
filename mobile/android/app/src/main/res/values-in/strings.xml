@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">Lencana dan catatan saya</string>
     <string name="account_badgesNote">Lencana Anda disimpan di akun Anda; lencana dihapus saat akun dihapus dan hilang dari cadangan paling lambat dalam 30 hari.</string>
     <string name="account_badgesNone">Belum ada lencana. Lencana diperoleh di aplikasi ponsel.</string>
-    <string name="account_badgesCount">%1$s/19 lencana</string>
+    <string name="account_badgesCount">%1$s lencana</string>
     <string name="account_badgesAsk">Ada %1$s lencana di perangkat ini. Tambahkan ke akun Anda?</string>
     <string name="account_badgesAdd">Tambahkan lencana perangkat ini ke akun saya</string>
     <string name="account_badgesAdded">Lencana telah ditambahkan ke akun Anda.</string>

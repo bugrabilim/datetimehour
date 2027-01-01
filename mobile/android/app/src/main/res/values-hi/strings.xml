@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">मेरे बैज और रिकॉर्ड</string>
     <string name="account_badgesNote">आपके बैज आपके खाते में रखे जाते हैं; खाता मिटाने पर मिट जाते हैं और ज़्यादा से ज़्यादा 30 दिन में बैकअप से भी हट जाते हैं।</string>
     <string name="account_badgesNone">अभी कोई बैज नहीं। बैज फ़ोन ऐप में मिलते हैं।</string>
-    <string name="account_badgesCount">%1$s/19 बैज</string>
+    <string name="account_badgesCount">%1$s बैज</string>
     <string name="account_badgesAsk">इस डिवाइस पर %1$s बैज हैं। क्या इन्हें आपके खाते में जोड़ें?</string>
     <string name="account_badgesAdd">इस डिवाइस के बैज मेरे खाते में जोड़ें</string>
     <string name="account_badgesAdded">बैज आपके खाते में जोड़ दिए गए।</string>

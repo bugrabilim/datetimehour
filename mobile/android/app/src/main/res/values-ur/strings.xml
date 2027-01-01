@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">میرے بیج اور ریکارڈ</string>
     <string name="account_badgesNote">آپ کے بیج آپ کے اکاؤنٹ میں محفوظ ہوتے ہیں؛ اکاؤنٹ حذف کرنے پر حذف ہو جاتے ہیں اور زیادہ سے زیادہ 30 دن میں بیک اپ سے نکل جاتے ہیں۔</string>
     <string name="account_badgesNone">ابھی کوئی بیج نہیں۔ بیج فون ایپ میں حاصل ہوتے ہیں۔</string>
-    <string name="account_badgesCount">%1$s/19 بیج</string>
+    <string name="account_badgesCount">%1$s بیج</string>
     <string name="account_badgesAsk">اس آلے پر %1$s بیج ہیں۔ کیا انہیں آپ کے اکاؤنٹ میں شامل کریں؟</string>
     <string name="account_badgesAdd">اس آلے کے بیج میرے اکاؤنٹ میں شامل کریں</string>
     <string name="account_badgesAdded">بیج آپ کے اکاؤنٹ میں شامل کر دیے گئے۔</string>

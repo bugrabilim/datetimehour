@@ -653,6 +653,8 @@ class MoreScreensTest {
         // Profilim ve ayarlar ızgarası girişliyken (Gruplar ve Profilim kareleri yalnız girişliyken görünür)
         val hesap = kotlinx.coroutines.runBlocking { Account.load() }.data
         shot("tr-profil-girisli") { ProfileTab(hesap) {} }
+        kotlinx.coroutines.runBlocking { AccountSync.sync() }
+        page("tr-rozetler-girisli", "Rozetler") { BadgesScreen() }
         // Ayrı hesaplar birleşti: şifre seçimi yapılana kadar yalnız seçim ve çıkış
         choice = true
         page("tr-hesap-sifre-secimi", "Hesap") { AccountScreen {} }

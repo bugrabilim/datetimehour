@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">Mis insignias y registros</string>
     <string name="account_badgesNote">Sus insignias se guardan en su cuenta; se borran con la cuenta y desaparecen de las copias de seguridad en 30 días como máximo.</string>
     <string name="account_badgesNone">Aún no hay insignias. Las insignias se ganan en la app del teléfono.</string>
-    <string name="account_badgesCount">%1$s/19 insignias</string>
+    <string name="account_badgesCount">%1$s insignias</string>
     <string name="account_badgesAsk">Este dispositivo tiene %1$s insignias. ¿Las añadimos a su cuenta?</string>
     <string name="account_badgesAdd">Añadir a mi cuenta las insignias de este dispositivo</string>
     <string name="account_badgesAdded">Las insignias se añadieron a su cuenta.</string>

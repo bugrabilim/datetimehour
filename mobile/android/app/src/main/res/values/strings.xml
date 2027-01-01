@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">My badges and records</string>
     <string name="account_badgesNote">Your badges are stored in your account; they are deleted when you delete your account and drop out of backups within 30 days at the latest.</string>
     <string name="account_badgesNone">No badges yet. Badges are earned in the phone app.</string>
-    <string name="account_badgesCount">%1$s/19 badges</string>
+    <string name="account_badgesCount">%1$s badges</string>
     <string name="account_badgesAsk">There are %1$s badges on this device. Shall we add them to your account?</string>
     <string name="account_badgesAdd">Add this device\'s badges to my account</string>
     <string name="account_badgesAdded">The badges were added to your account.</string>

@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">Мои значки и записи</string>
     <string name="account_badgesNote">Значки хранятся в вашем аккаунте; они удаляются вместе с аккаунтом и исчезают из резервных копий не позднее чем через 30 дней.</string>
     <string name="account_badgesNone">Значков пока нет. Значки зарабатываются в мобильном приложении.</string>
-    <string name="account_badgesCount">Значков: %1$s/19</string>
+    <string name="account_badgesCount">Значков: %1$s</string>
     <string name="account_badgesAsk">На этом устройстве значков: %1$s. Добавить их в ваш аккаунт?</string>
     <string name="account_badgesAdd">Добавить значки с этого устройства в мой аккаунт</string>
     <string name="account_badgesAdded">Значки добавлены в ваш аккаунт.</string>

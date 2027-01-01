@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">Rozetlerim ve kayıtlarım</string>
     <string name="account_badgesNote">Rozetleriniz hesabınızda saklanır; hesabınızı silince silinir, yedeklerden en geç 30 gün içinde düşer.</string>
     <string name="account_badgesNone">Henüz rozet yok. Rozetler telefon uygulamasında kazanılır.</string>
-    <string name="account_badgesCount">%1$s/19 rozet</string>
+    <string name="account_badgesCount">%1$s rozet</string>
     <string name="account_badgesAsk">Bu cihazda %1$s rozet var, hesabınıza ekleyelim mi?</string>
     <string name="account_badgesAdd">Bu cihazdaki rozetleri hesabıma ekle</string>
     <string name="account_badgesAdded">Rozetler hesabınıza eklendi.</string>

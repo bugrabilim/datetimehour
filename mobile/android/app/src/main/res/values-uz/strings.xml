@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">Nishonlarim va yozuvlarim</string>
     <string name="account_badgesNote">Nishonlaringiz hisobingizda saqlanadi; hisobni oʻchirganingizda ular oʻchiriladi va koʻpi bilan 30 kun ichida zaxira nusxalardan chiqadi.</string>
     <string name="account_badgesNone">Hali nishonlar yoʻq. Nishonlar telefon ilovasida qoʻlga kiritiladi.</string>
-    <string name="account_badgesCount">%1$s/19 nishon</string>
+    <string name="account_badgesCount">%1$s nishon</string>
     <string name="account_badgesAsk">Bu qurilmada %1$s ta nishon bor. Ularni hisobingizga qoʻshaylikmi?</string>
     <string name="account_badgesAdd">Bu qurilma nishonlarini hisobimga qoʻshish</string>
     <string name="account_badgesAdded">Nishonlar hisobingizga qoʻshildi.</string>

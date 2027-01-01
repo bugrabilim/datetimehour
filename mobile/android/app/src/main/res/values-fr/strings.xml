@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">Mes badges et mes données</string>
     <string name="account_badgesNote">Vos badges sont conservés dans votre compte ; ils sont supprimés avec le compte et disparaissent des sauvegardes en 30 jours au plus.</string>
     <string name="account_badgesNone">Pas encore de badge. Les badges se gagnent dans l\'application mobile.</string>
-    <string name="account_badgesCount">%1$s/19 badges</string>
+    <string name="account_badgesCount">%1$s badges</string>
     <string name="account_badgesAsk">Cet appareil compte %1$s badges. Les ajouter à votre compte ?</string>
     <string name="account_badgesAdd">Ajouter les badges de cet appareil à mon compte</string>
     <string name="account_badgesAdded">Les badges ont été ajoutés à votre compte.</string>

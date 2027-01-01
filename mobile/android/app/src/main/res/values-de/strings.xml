@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">Meine Abzeichen und Einträge</string>
     <string name="account_badgesNote">Ihre Abzeichen werden in Ihrem Konto gespeichert; sie werden mit dem Konto gelöscht und fallen spätestens nach 30 Tagen aus den Sicherungen.</string>
     <string name="account_badgesNone">Noch keine Abzeichen. Abzeichen verdienen Sie in der Telefon-App.</string>
-    <string name="account_badgesCount">%1$s/19 Abzeichen</string>
+    <string name="account_badgesCount">%1$s Abzeichen</string>
     <string name="account_badgesAsk">Auf diesem Gerät gibt es %1$s Abzeichen. Sollen wir sie Ihrem Konto hinzufügen?</string>
     <string name="account_badgesAdd">Abzeichen dieses Geräts meinem Konto hinzufügen</string>
     <string name="account_badgesAdded">Die Abzeichen wurden Ihrem Konto hinzugefügt.</string>

@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">نشان‌ها و ثبت‌های من</string>
     <string name="account_badgesNote">نشان‌های شما در حسابتان نگه داشته می‌شود؛ با پاک کردن حساب پاک می‌شود و حداکثر ظرف 30 روز از پشتیبان‌ها هم حذف می‌شود.</string>
     <string name="account_badgesNone">هنوز نشانی ندارید. نشان‌ها در برنامهٔ گوشی به دست می‌آیند.</string>
-    <string name="account_badgesCount">%1$s/19 نشان</string>
+    <string name="account_badgesCount">%1$s نشان</string>
     <string name="account_badgesAsk">روی این دستگاه %1$s نشان هست. به حسابتان بیفزاییم؟</string>
     <string name="account_badgesAdd">نشان‌های این دستگاه را به حسابم بیفزا</string>
     <string name="account_badgesAdded">نشان‌ها به حساب شما افزوده شدند.</string>

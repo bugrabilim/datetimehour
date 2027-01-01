@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">我的徽章和记录</string>
     <string name="account_badgesNote">徽章保存在您的账户中；删除账户时会一并删除，并最迟在 30 天内从备份中移除。</string>
     <string name="account_badgesNone">还没有徽章。徽章在手机应用中获得。</string>
-    <string name="account_badgesCount">徽章 %1$s/19</string>
+    <string name="account_badgesCount">徽章 %1$s</string>
     <string name="account_badgesAsk">此设备上有 %1$s 个徽章。要添加到您的账户吗？</string>
     <string name="account_badgesAdd">将此设备的徽章添加到我的账户</string>
     <string name="account_badgesAdded">徽章已添加到您的账户。</string>

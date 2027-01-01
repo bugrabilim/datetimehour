@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">Төсбелгілерім мен жазбаларым</string>
     <string name="account_badgesNote">Төсбелгілеріңіз тіркелгіңізде сақталады; тіркелгіні жойғанда олар жойылады және ең көбі 30 күн ішінде сақтық көшірмелерден шығады.</string>
     <string name="account_badgesNone">Әлі төсбелгілер жоқ. Төсбелгілер телефон қолданбасында алынады.</string>
-    <string name="account_badgesCount">%1$s/19 төсбелгі</string>
+    <string name="account_badgesCount">%1$s төсбелгі</string>
     <string name="account_badgesAsk">Бұл құрылғыда %1$s төсбелгі бар. Оларды тіркелгіңізге қосайық па?</string>
     <string name="account_badgesAdd">Бұл құрылғының төсбелгілерін тіркелгіме қосу</string>
     <string name="account_badgesAdded">Төсбелгілер тіркелгіңізге қосылды.</string>

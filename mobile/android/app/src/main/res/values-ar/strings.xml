@@ -1935,7 +1935,7 @@
     <string name="account_badgesTitle">شاراتي وسجلاتي</string>
     <string name="account_badgesNote">تُحفظ شاراتك في حسابك؛ تُحذف بحذف الحساب وتخرج من النسخ الاحتياطية خلال 30 يومًا على الأكثر.</string>
     <string name="account_badgesNone">لا شارات بعد. تُكسب الشارات في تطبيق الهاتف.</string>
-    <string name="account_badgesCount">%1$s/19 شارة</string>
+    <string name="account_badgesCount">%1$s شارة</string>
     <string name="account_badgesAsk">على هذا الجهاز %1$s شارة. هل نضيفها إلى حسابك؟</string>
     <string name="account_badgesAdd">أضف شارات هذا الجهاز إلى حسابي</string>
     <string name="account_badgesAdded">أُضيفت الشارات إلى حسابك.</string>
