@@ -29,6 +29,7 @@ struct CalendarTab: View {
     @AppStorage(ExtraCals.key) private var extraRaw: String?
     private var country: String { CalPrefs.country }
     @State private var countrySheet = false
+    @State private var moreOpen = false
 
     /// Yeni etkinlik: boş (seçili gün 09:00) ya da bir özel günden (tüm gün)
     struct AddRequest: Identifiable {
@@ -107,6 +108,20 @@ struct CalendarTab: View {
                 }
             }
             .sheet(isPresented: $countrySheet) { CalCountrySheet() }
+            .moreSheet(isPresented: $moreOpen) {
+                Toggle(L("cal.weekNo"), isOn: $showWeek)
+                Toggle(L("cal.hijriDays"), isOn: $hijriNav)
+                // Takvimler ve ülke (kapsayıcı takvimler, 9 Kasım 2026): altında seçili ülke
+                Button {
+                    moreOpen = false
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { countrySheet = true }
+                } label: {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("calendars.title")).foregroundStyle(Theme.text)
+                        Text(WorldHol.countryName(country)).font(.footnote).foregroundStyle(Theme.muted)
+                    }
+                }
+            }
             .sheet(isPresented: $googleGuide) {
                 NavigationStack { GoogleCalendarGuide() }
                     .onDisappear { device.reload() }
@@ -142,15 +157,8 @@ struct CalendarTab: View {
                 .padding(.trailing, 14)
             // "Daha fazla" +'nın sağında "…" (1 Ocak 2027, patronun isteği). Nasıl çalışır?, takvim yaprağı, dini günler (Vakitler'e
             // taşındı), Ay evreleri, saat değişimi ve etkinlik adları kalktı; hicri günler ve hicri aylar tek seçim
-            Menu {
-                        Toggle(L("cal.weekNo"), isOn: $showWeek)
-                        Toggle(L("cal.hijriDays"), isOn: $hijriNav)
-                        // Takvimler ve ülke (kapsayıcı takvimler, 9 Kasım 2026): altında seçili ülke
-                        Button { countrySheet = true } label: {
-                            Text(L("calendars.title"))
-                            Text(WorldHol.countryName(country))
-                        }
-            } label: { Image(systemName: "ellipsis") }
+            // Her sayfadaki gibi alttan açılan "Daha fazla" penceresi (1 Ocak 2027)
+            Button { moreOpen = true } label: { Image(systemName: "ellipsis") }
                 .accessibilityLabel(L("common.more"))
         }
         .font(.title3.weight(.semibold))

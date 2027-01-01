@@ -326,19 +326,14 @@ object CalView {
 private fun CalViewMenu() {
     var open by remember { mutableStateOf(false) }
     var countryOpen by remember { mutableStateOf(false) }
-    androidx.compose.foundation.layout.Box {
-        IconButton(onClick = { open = true }) { Icon(Icons.Filled.MoreHoriz, L("common.more"), tint = Theme.c.accent) }
-        androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            @Composable
-            fun item(key: String, on: Boolean, set: (Boolean) -> Unit) = androidx.compose.material3.DropdownMenuItem(
-                text = { Text(L(key)) },
-                trailingIcon = { androidx.compose.material3.Checkbox(checked = on, onCheckedChange = null) },
-                onClick = { set(!on); CalView.save() },
-            )
-            item("cal.weekNo", CalView.week) { CalView.week = it }
-            item("cal.hijriDays", CalView.hijri) { CalView.hijri = it }
-            CalExtraMenuItems { open = false; countryOpen = true }
-        }
+    IconButton(onClick = { open = true }) { Icon(Icons.Filled.MoreHoriz, L("common.more"), tint = Theme.c.accent) }
+    // Her sayfadaki gibi alttan açılan "Daha fazla" penceresi (1 Ocak 2027)
+    if (open) MoreSheet({ open = false }) {
+        var week by remember { mutableStateOf(CalView.week) }
+        var hijri by remember { mutableStateOf(CalView.hijri) }
+        ToggleRow("calendar", Theme.c.accent, L("cal.weekNo"), "", week) { week = it; CalView.week = it; CalView.save() }
+        ToggleRow("star_crescent", Theme.c.accent, L("cal.hijriDays"), "", hijri) { hijri = it; CalView.hijri = it; CalView.save() }
+        MoreSheetRow(L("calendars.title"), "globe", WorldHol.countryName(CalView.country)) { open = false; countryOpen = true }
     }
     if (countryOpen) CalCountryDialog { countryOpen = false }
 }

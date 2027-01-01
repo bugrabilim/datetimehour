@@ -173,7 +173,8 @@ struct WeatherPage: View {
         }
         .environment(\.colorScheme, pageScene != nil ? .dark : colorScheme)
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $editingCards) { WeatherCardsEditor(orderRaw: $orderRaw, onRaw: $onRaw) }
+        // Her sayfadaki gibi alttan açılan "Daha fazla" penceresi (1 Ocak 2027)
+        .moreSheet(isPresented: $editingCards, editing: true) { WeatherCardsEditor(orderRaw: $orderRaw, onRaw: $onRaw) }
         .task(id: place.key) { await load(place) }
         .onAppear {
             WeatherCards.migrate(&orderRaw, &onRaw)
@@ -516,11 +517,8 @@ struct WeatherCardsEditor: View {
         if v { s.insert(id) } else { s.remove(id) }
         onRaw = WeatherCards.all.filter(s.contains).joined(separator: ",")
     }
-    @Environment(\.dismiss) private var dismiss
-
     var body: some View {
-        NavigationStack {
-            List {
+        Group {
                 // Kilit ekranında hava (29 Aralık 2026, patronun isteği: hava sayfasında)
                 Section {
                     LiveWeatherSwitchRow().listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
@@ -536,11 +534,6 @@ struct WeatherCardsEditor: View {
                         orderRaw = o.joined(separator: ",")
                     }
                 }
-            }
-            .environment(\.editMode, .constant(.active))
-            .navigationTitle(L("common.more"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("common.done")) { dismiss() } } }
         }
     }
 }

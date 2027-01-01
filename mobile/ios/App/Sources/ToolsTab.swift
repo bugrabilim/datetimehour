@@ -437,16 +437,15 @@ struct AlarmsView: View {
                 .listRowBackground(Color.clear).listRowSeparator(.hidden)
             }
         }
-        .sheet(isPresented: $moreOpen) {
-            NavigationStack {
-                List {
+        // Her sayfadaki gibi alttan açılan "Daha fazla" penceresi (1 Ocak 2027)
+        .moreSheet(isPresented: $moreOpen) {
             // Tatil modu (2. analiz #44)
             VacationSection {
                 Task { await AlarmCenter.sync(items); await PrayerNotifier.reschedule() }
             }
             // Takvimdeki etkinliğe alarm ve konuma bağlı hatırlatıcı (rakip analizi listesi #93)
             // "Daha fazla" (25 Aralık 2026 sadeleştirmesi): takvim ve konum alt seçenekleri sayfanın sonunda
-            Section(L("common.more")) {
+            Section {
                 Picker(L("alarm.calLead"), selection: $calLead) {
                     ForEach(CalendarAlarm.leads, id: \.self) { m in
                         Text(m == 0 ? L("alarm.calLead.zero") : T("alarm.preMin", m)).tag(m)
@@ -463,13 +462,6 @@ struct AlarmsView: View {
                 HowItWorks(sections: [(L("alarm.fromCalendar"), L("alarm.fromCalendarNote"))])
             }
             Section { AlarmNote() }
-                }
-                .themedBackground()
-                .navigationTitle(L("common.more"))
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("common.done")) { moreOpen = false } } }
-            }
-            .tint(Theme.accent)
         }
         .themedBackground()
         .navigationTitle(L("tools.hub.cards.alarm.name"))

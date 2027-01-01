@@ -608,10 +608,13 @@ fun ZikirScreen(onBack: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
         // Tesbih görünümü ve sallayınca geri al "Daha fazla" menüsünde (25 Aralık 2026 sadeleştirmesi)
         SubBar(L("zikir.title"), onBack = onBack) {
-            MoreMenu(listOf(
-                ((if (beads) "✓ " else "") + L("zikir.beads")) to { beads = !beads; save() },
-                ((if (shakeUndo) "✓ " else "") + L("zikir.shakeUndo")) to { shakeUndo = !shakeUndo; save() },
-            ))
+            // Her sayfadaki gibi alttan açılan "Daha fazla" penceresi, anahtarlarla (1 Ocak 2027)
+            var moreOpen by remember { mutableStateOf(false) }
+            TextButton(onClick = { moreOpen = true }) { Text(L("common.more"), color = Theme.c.accent, fontWeight = FontWeight.Medium) }
+            if (moreOpen) MoreSheet({ moreOpen = false }) {
+                ToggleRow("beads", Theme.c.accent, L("zikir.beads"), "", beads) { beads = it; save() }
+                ToggleRow("beads", Theme.c.accent, L("zikir.shakeUndo"), "", shakeUndo) { shakeUndo = it; save() }
+            }
         }
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {

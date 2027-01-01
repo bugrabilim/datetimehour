@@ -7,7 +7,8 @@ struct PrayerTab: View {
     /// İbadet bölümünün altındaki satırlardan açılan sayfalar
     @State private var route: PrayerRoute?
 
-    enum PrayerRoute: Hashable { case imsakiye, more }
+    enum PrayerRoute: Hashable { case imsakiye, notifications, qibla, quran, zikir, track, readings, guide, kaaba, zakat, reldays, greet, monthly, method }
+    @State private var moreOpen = false
     /// Kayıtlı yerler arasında sağa sola kaydırma (1 Ocak 2027, patronun isteği; hava sayfasıyla aynı kural ve varsayılan)
     @AppStorage(SavedPlaces.key) private var savedRaw = ""
     @State private var page = 0
@@ -28,7 +29,7 @@ struct PrayerTab: View {
                             .onChange(of: place.name) { LiveActivities.sync() }
                             .onChange(of: place.schedule.next(after: context.date)?.at) { LiveActivities.sync() }
                         // En altta tek düğme: Daha fazla (1 Ocak 2027, patronun isteği: Bildirimler "Daha fazla"nın en üstünde)
-                        bottomButton("square.grid.2x2.fill", L("common.more")) { route = .more }
+                        bottomButton("square.grid.2x2.fill", L("common.more")) { moreOpen = true }
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 6).padding(.bottom, 20)
@@ -47,12 +48,30 @@ struct PrayerTab: View {
             .navigationDestination(item: $route) { r in
                 let place = PlaceModel.shared.place
                 switch r {
-                case .more: PrayerMoreView(place: place, sharing: $sharing)
+                case .notifications: NotificationsView()
+                case .qibla: QiblaView()
+                case .quran: QuranView()
+                case .zikir: ZikirView()
+                case .track: TrackerView()
+                case .readings: ReadingsView(start: "duas")
+                case .guide: PrayerGuideView()
+                case .kaaba: KaabaView()
+                case .zakat: ZakatView()
+                case .reldays: ReligiousDaysView()
+                case .greet: GreetingView()
+                case .monthly: MonthlyPrayerView(place: place)
+                case .method: PrayerMethodView()
                 case .imsakiye:
                     if let ramadan = CalendarData.shared.nextRamadan(from: CalendarDay(Date())) {
                         ImsakiyeView(place: place, ramadan: ramadan)
                     }
                 }
+            }
+            // "Daha fazla": her sayfadaki gibi alttan açılan pencere, kareler (1 Ocak 2027)
+            .sheet(isPresented: $moreOpen) {
+                MoreTilesSheet(tiles: prayerMoreTiles { r in route = r }) { moreOpen = false }
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
             }
             .sheet(isPresented: $sharing) {
                 let place = PlaceModel.shared.place, now = Date()
@@ -547,66 +566,27 @@ struct ImsakiyeCard: View {
     }
 }
 
-/// Vakitler › Daha fazla (27 Aralık 2026, patronun isteği: ayrı sayfa): ibadet bölümleri ve vakit araçları
-private struct PrayerMoreView: View {
-    let place: AppPlace
-    @Binding var sharing: Bool
-
-    var body: some View {
-        ScrollView {
-            rows.padding(.horizontal, 20).padding(.vertical, 12)
-                .frame(maxWidth: 560).frame(maxWidth: .infinity)
-        }
-        .background(AppBackdrop().ignoresSafeArea())
-        .navigationTitle(L("common.more"))
+/// Vakitler › Daha fazla kareleri (1 Ocak 2027, patronun isteği: sayfa değil, her sayfadaki gibi alttan açılan pencere,
+/// saat ekranındaki gibi kareler). Bildirimler en üstte. Android'deki prayerMoreTiles ile aynı sıra.
+@MainActor
+func prayerMoreTiles(_ go: @escaping @MainActor (PrayerTab.PrayerRoute) -> Void) -> [MoreTile] {
+    var t: [MoreTile] = [
+        MoreTile(icon: "bell", title: L("settings.notifications")) { go(.notifications) },
+        MoreTile(icon: "compass", title: L("qibla.title")) { go(.qibla) },
+        MoreTile(icon: "book", title: L("quran.title")) { go(.quran) },
+        MoreTile(icon: "beads", title: L("zikir.title")) { go(.zikir) },
+        MoreTile(icon: "checklist", title: L("track.title")) { go(.track) },
+        MoreTile(icon: "hands", title: L("readings.title")) { go(.readings) },
+        MoreTile(icon: "guide", title: L("guide.title")) { go(.guide) },
+        MoreTile(icon: "kaaba", title: L("kaaba.h1")) { go(.kaaba) },
+        MoreTile(icon: "coin", title: L("zakat.title")) { go(.zakat) },
+        MoreTile(icon: "star_crescent", title: L("relday.title")) { go(.reldays) },
+        MoreTile(icon: "love_letter", title: L("greet.title")) { go(.greet) },
+        MoreTile(icon: "calendar", title: L("prayer.monthly")) { go(.monthly) },
+        MoreTile(icon: "sliders", title: L("prayer.method.app")) { go(.method) },
+    ]
+    if let ramadan = CalendarData.shared.nextRamadan(from: CalendarDay(Date())) {
+        t.append(MoreTile(icon: "night", title: T("imsakiye.title", ramadan.from.year)) { go(.imsakiye) })
     }
-
-    private var rows: some View {
-        VStack(spacing: 4) {
-            // Bu sayfadan açılanlar yığına eklenir; geri dönünce yine "Daha fazla"
-            // Bildirimler en üstte; Ayarlar › Bildirimler'in aynısı (1 Ocak 2027, patronun isteği)
-            link("bell", L("settings.notifications")) { NotificationsView() }
-            link("compass", L("qibla.title")) { QiblaView() }
-            link("book", L("quran.title")) { QuranView() }
-            link("beads", L("zikir.title")) { ZikirView() }
-            link("checklist", L("track.title")) { TrackerView() }
-            link("hands", L("readings.title")) { ReadingsView(start: "duas") }
-            link("guide", L("guide.title")) { PrayerGuideView() }
-            link("kaaba", L("kaaba.h1")) { KaabaView() }
-            link("coin", L("zakat.title")) { ZakatView() }
-            // Dini günler Takvim'den buraya (1 Ocak 2027, patronun isteği)
-            link("star_crescent", L("relday.title")) { ReligiousDaysView() }
-            // Tebrik kartları Tümü'den buraya (28 Aralık 2026, patronun isteği)
-            link("love_letter", L("greet.title")) { GreetingView() }
-            // Ayrıntılar, Vakitleri paylaş ve Diğer ibadet bölümleri (Miras, Elifba) kalktı (28 Aralık 2026, patronun kararı, soru 16)
-            link("calendar", L("prayer.monthly")) { MonthlyPrayerView(place: place) }
-            // "Vakit hesaplama: Diyanet" (soru 14)
-            link("sliders", L("prayer.method.app"), PrayerMethod.name(PrayerMethod.id(for: place))) {
-                PrayerMethodView()
-            }
-            if let ramadan = CalendarData.shared.nextRamadan(from: CalendarDay(Date())) {
-                link("night", T("imsakiye.title", ramadan.from.year)) { ImsakiyeView(place: place, ramadan: ramadan) }
-            }
-        }
-        .card(padding: 12)
-    }
-
-    private func link<D: View>(_ icon: String, _ title: String, _ value: String? = nil, @ViewBuilder _ dest: @escaping () -> D) -> some View {
-        NavigationLink { dest() } label: { label(icon, title, value) }.buttonStyle(.plain)
-    }
-
-    private func label(_ icon: String, _ title: String, _ value: String? = nil) -> some View {
-        HStack(spacing: 12) {
-            DuoChip(name: icon, color: Theme.gold, box: 32, glyph: 19)
-            // Değer başlığın altında (uzun kurum adı başlığı bölmesin)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).foregroundStyle(Theme.text)
-                if let value { Text(value).font(.footnote).foregroundStyle(Theme.muted).lineLimit(1) }
-            }
-            Spacer(minLength: 8)
-            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
-        }
-        .frame(minHeight: 44)
-        .contentShape(Rectangle())
-    }
+    return t
 }

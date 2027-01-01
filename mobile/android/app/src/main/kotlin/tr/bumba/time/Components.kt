@@ -197,7 +197,7 @@ fun PageButton(title: String, modifier: Modifier = Modifier, icon: ImageVector? 
     }
 }
 
-/** Altta "Daha fazla" düğmesi: dokununca seçenek listesi */
+/** Altta "Daha fazla" düğmesi: dokununca alttan açılan "Daha fazla" penceresi (1 Ocak 2027: her yerde aynı pencere) */
 @Composable
 fun MoreButton(items: List<Pair<String, () -> Unit>>, modifier: Modifier = Modifier, compact: Boolean = false) {
     var open by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
@@ -208,12 +208,8 @@ fun MoreButton(items: List<Pair<String, () -> Unit>>, modifier: Modifier = Modif
             Icon(androidx.compose.material.icons.Icons.Filled.GridView, L("common.more"), tint = Theme.c.accent)
         }
         else PageButton(L("common.more"), Modifier.fillMaxWidth(), androidx.compose.material.icons.Icons.Filled.GridView) { open = true }
-        androidx.compose.material3.DropdownMenu(open, { open = false }) {
-            for ((label, action) in items) {
-                androidx.compose.material3.DropdownMenuItem({ Text(label) }, { open = false; action() })
-            }
-        }
     }
+    if (open) MoreSheet({ open = false }) { for ((label, action) in items) MoreSheetRow(label) { open = false; action() } }
 }
 
 /** Sayfanın en altındaki iki düğme (ana eylem ve Daha fazla; docs/tasarim-ilkeleri-2026-12.md madde 5) */
@@ -236,6 +232,43 @@ fun MoreTilesButton(tiles: List<Triple<String, String, () -> Unit>>, modifier: M
     }
 }
 
+/**
+ * "Daha fazla" penceresi (1 Ocak 2027, patronun isteği: saat, vakitler, hava, takvim, alarm ve öbür sayfalarda "Daha fazla"
+ * hep aynı biçimde açılsın): alttan açılan pencere, başında "Daha fazla" başlığı, altında içerik. Saat ve Vakitler'de kareler
+ * (MoreTilesContent), öbürlerinde satırlar (MoreSheetRow) ya da anahtarlar. iOS'taki moreSheet ile aynı.
+ */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+fun MoreSheet(onDismiss: () -> Unit, scroll: Boolean = true, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+    androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Theme.c.surface) {
+        Column(Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState(), enabled = scroll)
+            .padding(start = 16.dp, end = 16.dp, bottom = 28.dp)) {
+            MoreSheetTitle()
+            content()
+        }
+    }
+}
+
+/** "Daha fazla" penceresinin başlığı (her pencerede aynı) */
+@Composable
+fun MoreSheetTitle() {
+    Text(L("common.more"), color = Theme.c.text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold,
+        fontFamily = AppFonts.heading, modifier = Modifier.padding(start = 4.dp, bottom = 14.dp))
+}
+
+/** "Daha fazla" penceresindeki satır: (varsa) simge, ad, (varsa) değer */
+@Composable
+fun MoreSheetRow(title: String, icon: String? = null, value: String? = null, color: androidx.compose.ui.graphics.Color = Theme.c.text, onClick: () -> Unit) {
+    androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick)
+        .padding(horizontal = 6.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (icon != null) { DuoIcon(icon, 22.dp, Theme.c.accent); Spacer(Modifier.width(12.dp)) }
+        Column(Modifier.weight(1f)) {
+            Text(title, color = color, fontSize = 16.sp)
+            if (value != null) Text(value, color = Theme.c.muted, fontSize = 13.sp)
+        }
+    }
+}
+
 /** Kare düğmeler (alt pencerenin içi; ekran görüntüsü testinde doğrudan çizilir) */
 @Composable
 fun MoreTilesContent(tiles: List<Triple<String, String, () -> Unit>>, extra: (@Composable () -> Unit)? = null, close: () -> Unit = {}) {
@@ -243,8 +276,7 @@ fun MoreTilesContent(tiles: List<Triple<String, String, () -> Unit>>, extra: (@C
     // kareler aynı boyda
     Column(Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState())
         .padding(start = 16.dp, end = 16.dp, bottom = 28.dp)) {
-        Text(L("common.more"), color = Theme.c.text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold,
-            fontFamily = AppFonts.heading, modifier = Modifier.padding(start = 4.dp, bottom = 14.dp))
+        MoreSheetTitle()
         // Yazı büyükse iki sütun: uzun kelimeler bölünmesin
         val cols = if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f) 2 else 3
         for (row in tiles.chunked(cols)) {
@@ -269,21 +301,15 @@ fun MoreTilesContent(tiles: List<Triple<String, String, () -> Unit>>, extra: (@C
     }
 }
 
-/** "…" menüsü: ikincil işler (paylaş, dışa aktar, sıfırla, ayarlar) */
+/** Başlık çubuğundaki "Daha fazla": ikincil işler (paylaş, dışa aktar, sıfırla, ayarlar); aynı "Daha fazla" penceresi açılır */
 @Composable
 fun MoreMenu(items: List<Pair<String, () -> Unit>>) {
     var open by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-    androidx.compose.foundation.layout.Box {
-        // "⋯" yerine yazıyla "Daha fazla" (25 Aralık 2026, patronun isteği)
-        androidx.compose.material3.TextButton(onClick = { open = true }) {
-            Text(L("common.more"), color = Theme.c.accent, fontWeight = FontWeight.Medium)
-        }
-        androidx.compose.material3.DropdownMenu(open, { open = false }) {
-            for ((label, action) in items) {
-                androidx.compose.material3.DropdownMenuItem({ Text(label) }, { open = false; action() })
-            }
-        }
+    // "⋯" yerine yazıyla "Daha fazla" (25 Aralık 2026, patronun isteği)
+    androidx.compose.material3.TextButton(onClick = { open = true }) {
+        Text(L("common.more"), color = Theme.c.accent, fontWeight = FontWeight.Medium)
     }
+    if (open) MoreSheet({ open = false }) { for ((label, action) in items) MoreSheetRow(label) { open = false; action() } }
 }
 
 /**

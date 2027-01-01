@@ -686,6 +686,7 @@ final class ShakeWatcher: ObservableObject {
 }
 
 struct ZikirView: View {
+    @State private var moreOpen = false
     @AppStorage("zikir.kind") private var kind = "subhanallah"
     @AppStorage("zikir.target") private var target = 33
     @AppStorage("zikir.tesbihat") private var tesbihat = false
@@ -825,11 +826,13 @@ struct ZikirView: View {
         // Tesbih görünümü ve sallayınca geri alma "Daha fazla"da (25 Aralık 2026)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Menu {
-                    Toggle(L("zikir.beads"), isOn: $beads)
-                    Toggle(L("zikir.shakeUndo"), isOn: $shakeUndo)
-                } label: { Text(L("common.more")) }
+                // Her sayfadaki gibi alttan açılan "Daha fazla" penceresi (1 Ocak 2027)
+                Button(L("common.more")) { moreOpen = true }
             }
+        }
+        .moreSheet(isPresented: $moreOpen) {
+            Toggle(L("zikir.beads"), isOn: $beads)
+            Toggle(L("zikir.shakeUndo"), isOn: $shakeUndo)
         }
         .onAppear { if shakeUndo { shake.start(undo) } }
         .onDisappear { shake.stop() }

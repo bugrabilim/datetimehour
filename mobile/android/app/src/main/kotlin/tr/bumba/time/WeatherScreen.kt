@@ -357,7 +357,7 @@ fun ReorderColumn(items: List<String>, onOrder: (List<String>) -> Unit, spacing:
 }
 
 /** "Daha fazla" penceresi (27 Aralık 2026, patronun isteği): kart satırın sağındaki tutamaçtan tutulup sürüklenerek
- *  sıralanır (yukarı/aşağı okları kalktı); "Tamam" kaydırılan listenin dışında, hep görünür; açıklama ve "Varsayılana dön" 1 Ocak 2027'de kalktı. */
+ *  sıralanır (yukarı/aşağı okları kalktı); açıklama, "Varsayılana dön" ve "Tamam" 1 Ocak 2027'de kalktı (pencere kaydırılarak ya da dışına dokunarak kapanır). */
 @Composable
 private fun WeatherCardsDialog(order: List<String>, on: Set<String>, onOrder: (List<String>, Set<String>) -> Unit, onDismiss: () -> Unit) {
     var list by remember { mutableStateOf(order) }
@@ -368,13 +368,11 @@ private fun WeatherCardsDialog(order: List<String>, on: Set<String>, onOrder: (L
     val rowPx = with(androidx.compose.ui.platform.LocalDensity.current) { rowH.toPx() }
     val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
     val close = { onOrder(list, sel); onDismiss() }
-    androidx.compose.ui.window.Dialog(onDismissRequest = close) {
-        androidx.compose.material3.Surface(shape = RoundedCornerShape(28.dp), color = Theme.c.surface) {
-            Column(Modifier.padding(top = 24.dp, bottom = 12.dp)) {
-                Text(L("common.more"), Modifier.padding(horizontal = 24.dp), color = Theme.c.text, fontSize = 22.sp)
+    // Her sayfadaki gibi alttan açılan "Daha fazla" penceresi (1 Ocak 2027); kapanınca sıra kaydedilir
+    MoreSheet(close, scroll = dragging == null) {
                 // Kilit ekranında hava (29 Aralık 2026, patronun isteği: hava sayfasında)
-                Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { LiveWeatherSwitch() }
-                Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState(), enabled = dragging == null)) {
+                Box(Modifier.padding(bottom = 8.dp)) { LiveWeatherSwitch() }
+                Column {
                     list.forEach { id ->
                         androidx.compose.runtime.key(id) {
                             val isDragged = dragging == id
@@ -417,12 +415,6 @@ private fun WeatherCardsDialog(order: List<String>, on: Set<String>, onOrder: (L
                         }
                     }
                 }
-                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Spacer(Modifier.weight(1f))
-                    TextButton(close) { Text(L("common.done"), color = Theme.c.accent) }
-                }
-            }
-        }
     }
 }
 

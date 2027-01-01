@@ -129,15 +129,13 @@ struct ToolPrimaryBar: View {
     /// ikincil düğme varsa yalnız simge
     var more: [MoreItem] = []
     let onPrimary: () -> Void
+    @State private var moreOpen = false
 
     var body: some View {
         HStack(spacing: 10) {
             if !more.isEmpty {
-                Menu {
-                    ForEach(more) { item in
-                        Button(role: item.destructive ? .destructive : nil, action: item.action) { Label(item.title, systemImage: item.icon) }
-                    }
-                } label: {
+                // Her sayfadaki gibi alttan açılan "Daha fazla" penceresi (1 Ocak 2027)
+                Button { moreOpen = true } label: {
                     if secondary != nil {
                         Image(systemName: "square.grid.2x2.fill").foregroundStyle(Theme.accent)
                             .frame(width: 56, height: 52)
@@ -148,6 +146,7 @@ struct ToolPrimaryBar: View {
                     }
                 }
                 .buttonStyle(.plain)
+                .moreSheet(isPresented: $moreOpen) { ForEach(more) { MoreSheetRow(item: $0) } }
             }
             if let secondary {
                 RoundButton(title: secondary, action: onSecondary)
@@ -172,18 +171,54 @@ struct MoreItem: Identifiable {
 /// "…" menüsü: paylaş, dışa aktar, sıfırla, ayarlar gibi ikincil işler
 struct MoreMenu: View {
     let items: [MoreItem]
+    @State private var open = false
 
     var body: some View {
-        Menu {
-            ForEach(items) { item in
-                Button(role: item.destructive ? .destructive : nil, action: item.action) {
-                    Label(item.title, systemImage: item.icon)
-                }
-            }
-        } label: {
-            // "⋯" yerine yazıyla "Daha fazla" (25 Aralık 2026, patronun kararı)
-            Text(L("common.more"))
+        // "⋯" yerine yazıyla "Daha fazla" (25 Aralık 2026); alttan açılan "Daha fazla" penceresi (1 Ocak 2027)
+        Button(L("common.more")) { open = true }
+            .moreSheet(isPresented: $open) { ForEach(items) { MoreSheetRow(item: $0) } }
+    }
+}
+
+/// "Daha fazla" penceresi (1 Ocak 2027, patronun isteği: saat, vakitler, hava, takvim, alarm ve öbür sayfalarda hep aynı biçim):
+/// alttan açılan pencere, başında "Daha fazla" başlığı, altında satırlar ya da anahtarlar. Saat ve Vakitler'de kareler (MoreTilesSheet).
+/// Android'deki MoreSheet ile aynı.
+struct MoreSheetTitle: View {
+    var body: some View {
+        HStack { Text(L("common.more")).font(AppFonts.section).foregroundStyle(Theme.text); Spacer() }
+            .padding(.horizontal, 20).padding(.top, 24).padding(.bottom, 4)
+    }
+}
+
+extension View {
+    func moreSheet<C: View>(isPresented: Binding<Bool>, editing: Bool = false, @ViewBuilder content: @escaping () -> C) -> some View {
+        sheet(isPresented: isPresented) {
+            List { content() }
+                .environment(\.editMode, .constant(editing ? .active : .inactive))
+                .safeAreaInset(edge: .top, spacing: 0) { MoreSheetTitle().background(Theme.surface) }
+                .scrollContentBackground(.hidden)
+                .background(Theme.surface.ignoresSafeArea())
+                .tint(Theme.accent)
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
         }
+    }
+}
+
+/// "Daha fazla" penceresindeki satır: dokununca pencere kapanır, sonra iş yapılır (iki pencere üst üste açılamaz)
+struct MoreSheetRow: View {
+    let item: MoreItem
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        Button(role: item.destructive ? .destructive : nil) {
+            dismiss()
+            let action = item.action
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { action() }
+        } label: {
+            if item.icon.isEmpty { Text(item.title) } else { Label(item.title, systemImage: item.icon) }
+        }
+        .foregroundStyle(item.destructive ? Theme.err : Theme.text)
     }
 }
 
@@ -371,6 +406,7 @@ struct MoreTilesSheet: View {
         ScrollView {
         VStack(alignment: .leading, spacing: 14) {
             Text(L("common.more")).font(AppFonts.section).foregroundStyle(Theme.text).padding(.leading, 4)
+                .padding(.top, 8)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: cols), spacing: 10) {
                 ForEach(Array(tiles.enumerated()), id: \.offset) { _, t in
                     Button {
@@ -406,16 +442,16 @@ struct MoreTilesSheet: View {
 
 struct MoreButton: View {
     let items: [(String, () -> Void)]
+    @State private var open = false
 
     var body: some View {
-        Menu {
-            ForEach(Array(items.enumerated()), id: \.offset) { _, item in
-                Button(item.0, action: item.1)
+        Button { open = true } label: { PageButtonLabel(title: L("common.more"), icon: "square.grid.2x2.fill") }
+            .buttonStyle(.plain)
+            .moreSheet(isPresented: $open) {
+                ForEach(Array(items.enumerated()), id: \.offset) { _, it in
+                    MoreSheetRow(item: MoreItem(title: it.0, icon: "") { it.1() })
+                }
             }
-        } label: {
-            PageButtonLabel(title: L("common.more"), icon: "square.grid.2x2.fill")
-        }
-        .buttonStyle(.plain)
     }
 }
 

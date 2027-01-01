@@ -252,13 +252,9 @@ fun AlarmScreen(onGeo: () -> Unit = {}) {
             }
             PageButton(L("common.more"), Modifier.weight(1f), Icons.Filled.GridView) { moreOpen = true }
         }
-        if (moreOpen) androidx.compose.material3.AlertDialog(
-            onDismissRequest = { moreOpen = false },
-            confirmButton = { androidx.compose.material3.TextButton({ moreOpen = false }) { Text(L("common.done")) } },
-            title = { Text(L("common.more")) },
-            containerColor = Theme.c.bg,
-            text = {
-                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        // Her sayfadaki gibi alttan açılan "Daha fazla" penceresi (1 Ocak 2027)
+        if (moreOpen) MoreSheet({ moreOpen = false }) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     // Tatil modu (2. analiz #44)
                     VacationCard()
                     AppCard(padding = 12) {
@@ -282,8 +278,7 @@ fun AlarmScreen(onGeo: () -> Unit = {}) {
                     }
                     Text(L("alarm.realNote"), color = Theme.c.muted, fontSize = 13.sp)
                 }
-            },
-        )
+        }
         if (pickingEvent) {
             CalendarEventDialog(onDismiss = { pickingEvent = false }) { title, start ->
                 pickingEvent = false

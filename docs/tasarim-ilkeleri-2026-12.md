@@ -19,3 +19,8 @@ iOS ve Android aynı.
 
 Geri alma: her ekran ayrı commit'te ("Ekran düzeni: …"); beğenilmeyen ekran `git revert <commit>` ile tek başına
 geri alınır. Başlangıç noktası `03c8746`.
+
+
+## "Daha fazla" penceresi (1 Ocak 2027)
+
+Her "Daha fazla" alttan açılan aynı penceredir, başında "Daha fazla" başlığı; açılır menü, ortada pencere ya da ayrı sayfa kullanılmaz. Android `MoreSheet`, iOS `.moreSheet`; kareli içerik `MoreTilesContent` / `MoreTilesSheet`.
