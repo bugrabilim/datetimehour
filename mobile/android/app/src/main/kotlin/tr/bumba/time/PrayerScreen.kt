@@ -1,5 +1,8 @@
 package tr.bumba.time
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.layout.offset
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.TextButton
@@ -89,6 +92,20 @@ fun PrayerScreen() {
             return
         }
     }
+    // Kayıtlı yerler arasında sağa sola kaydırma (1 Ocak 2027, patronun isteği; hava sayfasıyla aynı kural ve varsayılan:
+    // kayıtlı yer yoksa İstanbul, seçili yer İstanbul'sa Antalya). İlk sayfa seçili yer; öbürleri seçili yeri değiştirmez.
+    val places = WeatherPlaces.list(place)
+    val pager = androidx.compose.foundation.pager.rememberPagerState { places.size }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    LaunchedEffect(place.id) { pager.scrollToPage(0) }
+    androidx.compose.foundation.pager.HorizontalPager(pager, Modifier.fillMaxSize(), key = { places.getOrNull(it)?.id ?: "$it" }) { i ->
+        val p = places.getOrNull(i) ?: place
+        PrayerPage(p, i, places.size, { page = it }) { scope.launch { pager.animateScrollToPage(0) } }
+    }
+}
+
+@Composable
+private fun PrayerPage(place: AppPlace, index: Int, count: Int, setPage: (String) -> Unit, onHome: () -> Unit) {
     val now = rememberNow()
     val today = place.today(now)
     val entries = place.entries(today)
@@ -105,23 +122,34 @@ fun PrayerScreen() {
             // (27 Aralık 2026, patronun isteği). iOS'ta da aynı.
             // Konum hava sayfasındaki gibi sağ üstte, köşeden içeride, solu boş (27–29 Aralık 2026, patronun isteği). iOS'ta da aynı.
             Row(Modifier.fillMaxWidth().padding(start = 40.dp, end = 6.dp), horizontalArrangement = Arrangement.End) {
-                PlacePicker(Modifier.heightIn(min = 48.dp))
+                if (index == 0) PlacePicker(Modifier.heightIn(min = 48.dp))
+                else Row(Modifier.heightIn(min = 48.dp).clickable(onClick = onHome).padding(vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    DuoIcon("pin", 18.dp, Theme.c.accent)
+                    Text(place.name, color = Theme.c.accent, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                }
             }
-            SavedPlaceChips()
+            // Sayfa noktaları (kayıtlı yerlerin hızlı geçiş düğmeleri kalktı: sağ üstteki yerle karışıyordu)
+            if (count > 1) Row(Modifier.fillMaxWidth().offset(y = (-10).dp), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)) {
+                repeat(count) { i ->
+                    Box(Modifier.size(7.dp).clip(RoundedCornerShape(50)).background(if (i == index) Theme.c.text else Theme.c.text.copy(alpha = 0.35f)))
+                }
+            }
             // Bugünün miladi ve hicri tarihi büyük (Diyanet takvimi)
             Column {
                 Text(Fmt.longDate(today), color = Theme.c.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold, fontFamily = AppFonts.heading)
                 Hijri.date(today)?.let { Text(it.text, color = Theme.c.text, fontSize = 19.sp) }
             }
-            UpcomingReligiousLine(today, big = true) { page = "reldays" }
+            UpcomingReligiousLine(today, big = true) { setPage("reldays") }
             if (next != null) SkyCountdown(entries, next, now)
             // Kâbe ve tavaf (27 Aralık 2026, patronun isteği); iOS'ta da aynı
             // Üstünde ve altında biraz boşluk (29 Aralık 2026, patronun isteği)
             TawafView(Modifier.padding(vertical = 6.dp))
             // Ramazan kartı (26 Aralık 2026): yalnız Şaban'ın son haftası, Ramazan ve bayramın ilk günü
-            RamadanCard(place, now) { page = it }
+            if (index == 0) RamadanCard(place, now) { setPage(it) }
             var trackV by remember { androidx.compose.runtime.mutableIntStateOf(0) }
-            val inline = TrackX.inline
+            // "Kıldım" işaretleri yalnız seçili yerin sayfasında
+            val inline = TrackX.inline && index == 0
             // Başlıksız ve sık satırlı: sayfa kaydırmadan sığar (29 Aralık 2026)
             AppCard(padding = 12, spacing = 0) {
                 // Kemenag'ın ek satırları: ihtiyat imsakı sabahtan önce, duha güneşten sonra (yalnız o yöntemde)
@@ -162,8 +190,8 @@ fun PrayerScreen() {
             // En altta iki düğme: Bildirimler ve Daha fazla (27 Aralık 2026, patronun isteği; "Daha fazla" kendi sayfasında)
             Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 PrayerButton(if (NotifyPrefs.enabled) Icons.Filled.Notifications else Icons.Outlined.Notifications,
-                    L("settings.notifications"), Modifier.weight(1f)) { page = "notify" }
-                PrayerButton(Icons.Filled.GridView, L("common.more"), Modifier.weight(1f)) { page = "more" }
+                    L("settings.notifications"), Modifier.weight(1f)) { setPage("notify") }
+                PrayerButton(Icons.Filled.GridView, L("common.more"), Modifier.weight(1f)) { setPage("more") }
             }
         }
     }

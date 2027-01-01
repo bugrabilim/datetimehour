@@ -278,7 +278,7 @@ struct CalendarTab: View {
     private func dayList(today: CalendarDay, deviceEvents: [EKEvent]) -> some View {
         let special = calEvents(selected)
         Section {
-            if Features.isOn(.weather) { DayWeatherRow(day: selected) }
+            // Gün başlığı ve günün havası kalktı (1 Ocak 2027, patronun isteği); seçili gün ızgarada belli
             ForEach(special, id: \.self) { e in
                 HStack(spacing: 10) {
                     RoundedRectangle(cornerRadius: 2).fill(e.color).frame(width: 4, height: 34)
@@ -334,23 +334,6 @@ struct CalendarTab: View {
                 }
                 .tint(Theme.accent)
             }
-        } header: {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(Fmt.day(selected)).font(.headline).foregroundStyle(Theme.text)
-                Text([relative(selected, today), T("info.week.big", selected.isoWeek.week), T("calendar.dayOfYear", selected.dayOfYear)]
-                        .joined(separator: " · "))
-                    .font(.caption)
-                    .foregroundStyle(Theme.muted)
-                // Hicri tarih (Diyanet takvimi); dini günler görünürken
-                if CalPrefs.religious, let h = Hijri.date(year: selected.year, month: selected.month, day: selected.day) {
-                    Label(h.text, systemImage: "moon")
-                        .font(.caption)
-                        .foregroundStyle(Theme.accent)
-                }
-                // Kapsayıcı takvimlerin ikinci tarih satırı gün başlığında gösterilmez (1 Ocak 2027, patronun isteği)
-            }
-            .textCase(nil)
-            .padding(.vertical, 4)
         }
     }
 
@@ -604,39 +587,3 @@ func calendarTypeLabel(_ t: String) -> String {
     return base + " · " + country
 }
 
-/// Seçili günün havası (2. analiz #118): WeatherKit günlük tahmininde (10 gün) varsa en yüksek/en düşük ve simge;
-/// Apple Hava Durumu işaretiyle (App Review 5.2.5). Yalnız Hava özelliği açıkken sorulur.
-private struct DayWeatherRow: View {
-    let day: CalendarDay
-    @State private var text: String?
-    @State private var symbol: String?
-
-    var body: some View {
-        Group {
-            if let text {
-                HStack(spacing: 8) {
-                    if let symbol { WeatherIcon3D(symbol: symbol, size: 24) }
-                    Text(T("cal.weather", text)).foregroundStyle(Theme.text)
-                    Spacer()
-                    AppleWeatherMark(compact: true)
-                }
-            }
-        }
-        .task(id: day) { await load() }
-    }
-
-    @MainActor private func load() async {
-        let place = PlaceModel.shared.place
-        guard let w = try? await WeatherCache.weather(lat: place.lat, lon: place.lon) else { text = nil; return }
-        var cal = Calendar(identifier: .gregorian)
-        cal.timeZone = place.zone
-        let target = day.noon(in: place.zone)
-        if let f = w.dailyForecast.forecast.first(where: { cal.isDate($0.date, inSameDayAs: target) }) {
-            text = Units.temp(f.highTemperature) + " / " + Units.temp(f.lowTemperature)
-            symbol = f.symbolName
-        } else {
-            text = nil
-            symbol = nil
-        }
-    }
-}

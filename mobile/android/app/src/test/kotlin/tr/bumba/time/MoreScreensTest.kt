@@ -117,6 +117,14 @@ class MoreScreensTest {
         shot("tr-hava-yerler") { WeatherScreen() }
     }
 
+    /** Vakitler de kayıtlı yerler arasında kaydırılır, hızlı geçiş düğmeleri yok (1 Ocak 2027, patronun isteği) */
+    @Test fun prayerPlaces() {
+        Prefs.saveProvince("istanbul")
+        Prefs.saveSavedPlaces(listOf("istanbul", "d:kocaeli:kartepe"))
+        shot("tr-vakitler-yerler") { PrayerScreen() }
+        Prefs.saveSavedPlaces(emptyList())
+    }
+
     /** Eski kayıtta saatlik kart kapalı ve aşağıdaysa bir kez açılıp 10 günlüğün üstüne gelir (27 Aralık 2026) */
     @Test fun weatherHourlyMigration() {
         Prefs.saveProvince("istanbul")

@@ -443,28 +443,7 @@ internal fun DayDetail(d: LocalDate, today: LocalDate, device: List<DeviceCalend
     var deleting by remember { mutableStateOf<DeviceCalendar.Event?>(null) }
     val ask = rememberCalendarPermission()
     AppCard {
-        Text(Fmt.longDate(d), color = Theme.c.text, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
-        val diff = ChronoUnit.DAYS.between(today, d)
-        val rel = when {
-            diff == 0L -> L("client.today")
-            diff == 1L -> L("client.tomorrow")
-            diff > 0 -> T("client.daysLeft", diff)
-            else -> T("calendar.daysAgo", -diff)
-        }
-        Text(listOf(rel, T("info.week.big", Fmt.isoWeek(d)), T("calendar.dayOfYear", d.dayOfYear)).joinToString(" · "),
-            color = Theme.c.muted, fontSize = 13.sp)
-        // Hicri tarih (Diyanet takvimi); dini günler görünürken
-        if (CalView.religious) Hijri.date(d)?.let { Text("☾ " + it.text, color = Theme.c.accent, fontSize = 13.sp) }
-        // Kapsayıcı takvimlerin ikinci tarih satırı gün başlığında gösterilmez (1 Ocak 2027, patronun isteği)
-        // O günün havası (2. analiz #118): Open-Meteo günlük tahmininde varsa; yalnız Hava özelliği açıkken
-        if (Features.isOn(Tab.WEATHER)) {
-            val place = AppPlace.current()
-            val w = rememberWeather(place.lat, place.lon)
-            w?.daily?.firstOrNull { it.date == d }?.let { day ->
-                Text(T("cal.weather", Units.temp(day.max) + " / " + Units.temp(day.min)) + " · " + L("weather.attribution"),
-                    color = Theme.c.text, fontSize = 13.sp)
-            }
-        }
+        // Gün başlığı (tarih, kalan gün, hafta, hicri tarih, hava) kalktı (1 Ocak 2027, patronun isteği); seçili gün ızgarada belli
         for (e in ev.distinctBy { it.key }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.width(4.dp).height(34.dp).background(AppData.color(e.type), RoundedCornerShape(2.dp)))

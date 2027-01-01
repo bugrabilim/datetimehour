@@ -11,15 +11,22 @@ struct PrayerTab: View {
     @State private var route: PrayerRoute?
 
     enum PrayerRoute: Hashable { case imsakiye, more }
+    /// Kayıtlı yerler arasında sağa sola kaydırma (1 Ocak 2027, patronun isteği; hava sayfasıyla aynı kural ve varsayılan)
+    @AppStorage(SavedPlaces.key) private var savedRaw = ""
+    @State private var page = 0
 
     var body: some View {
         NavigationStack {
             TimelineView(.periodic(from: .now, by: 1)) { context in
-                let place = PlaceModel.shared.place
-                ScrollView {
+                let current = PlaceModel.shared.place
+                let places = WeatherPlaces.list(current, saved: savedRaw)
+                TabView(selection: $page) {
+                  ForEach(Array(places.enumerated()), id: \.offset) { i, place in
+                  ScrollView {
                     VStack(spacing: 24) {
                         // Bugünün vakitleri Yatsı'ya kadar kaydırmadan görünsün (16 Kasım 2026, sahibin isteği): panel sıkı
-                        PrayerPanel(now: context.date, place: place) { route = .imsakiye }
+                        PrayerPanel(now: context.date, place: place, index: i, count: places.count,
+                                    onHome: { withAnimation { page = 0 } }) { route = .imsakiye }
                             // Yer değişince ya da vakit girince kilit ekranındaki sayaç ileri taşınır
                             .onChange(of: place.name) { LiveActivities.sync() }
                             .onChange(of: place.schedule.next(after: context.date)?.at) { LiveActivities.sync() }
@@ -33,7 +40,12 @@ struct PrayerTab: View {
                     .padding(.top, 6).padding(.bottom, 20)
                     .frame(maxWidth: 560)
                     .frame(maxWidth: .infinity)
+                  }
+                  .tag(i)
+                  }
                 }
+                .tabViewStyle(.page(indexDisplayMode: .never))
+                .onChange(of: current.id) { _, _ in page = 0 }
                 .background(AppBackdrop().ignoresSafeArea())
             }
             // Başlık yok (27 Aralık 2026, patronun isteği); hava sayfası gibi
@@ -78,9 +90,14 @@ extension PrayerTab {
 struct PrayerPanel: View {
     let now: Date
     let place: AppPlace
+    var index = 0
+    var count = 1
+    var onHome: () -> Void = {}
     var openImsakiye: () -> Void = {}
     @State private var trackVersion = 0
-    @AppStorage(TrackX.inlineKey) private var inline = true
+    @AppStorage(TrackX.inlineKey) private var inlineOn = true
+    /// "Kıldım" işaretleri yalnız seçili yerin sayfasında
+    private var inline: Bool { inlineOn && index == 0 }
 
     var body: some View {
         let schedule = place.schedule
@@ -88,9 +105,26 @@ struct PrayerPanel: View {
         VStack(alignment: .leading, spacing: 12) {
             // Konum hava sayfasındaki gibi sağ üstte, köşeden içeride (27 Aralık 2026, patronun isteği; Android'de de aynı)
             // Konum sağ üstte, köşeden içeride, solu boş (27–29 Aralık 2026, patronun isteği; Android'de de aynı)
-            HStack { Spacer(minLength: 40); PlacePicker(font: .headline).lineLimit(1).frame(minHeight: 44) }
-                .padding(.trailing, 6)
-            SavedPlaceChips()
+            HStack {
+                Spacer(minLength: 40)
+                if index == 0 { PlacePicker(font: .headline).lineLimit(1).frame(minHeight: 44) }
+                else {
+                    Button(action: onHome) {
+                        HStack(spacing: 6) { DuoIcon(name: "pin", size: 18, color: Theme.accent); Text(place.name).font(.headline) }
+                            .foregroundStyle(Theme.accent).lineLimit(1).frame(minHeight: 44)
+                    }.buttonStyle(.plain)
+                }
+            }
+            .padding(.trailing, 6)
+            // Sayfa noktaları (kayıtlı yerlerin hızlı geçiş düğmeleri kalktı: sağ üstteki yerle karışıyordu)
+            if count > 1 {
+                HStack(spacing: 6) {
+                    ForEach(0..<count, id: \.self) { i in
+                        Circle().fill(Theme.text.opacity(i == index ? 1 : 0.35)).frame(width: 7, height: 7)
+                    }
+                }
+                .frame(maxWidth: .infinity).padding(.top, -10).accessibilityHidden(true)
+            }
             VStack(alignment: .leading, spacing: 4) {
                 // Bugünün miladi ve hicri tarihi büyük (Diyanet takvimi)
                 Text(Fmt.longDate(now, tz: place.zone))
@@ -108,7 +142,7 @@ struct PrayerPanel: View {
             // Üstünde ve altında biraz boşluk (29 Aralık 2026, patronun isteği)
             TawafView().padding(.vertical, 6)
             // Ramazan kartı (26 Aralık 2026): yalnız Şaban'ın son haftası, Ramazan ve bayramın ilk günü
-            RamadanCard(place: place, now: now, openImsakiye: openImsakiye)
+            if index == 0 { RamadanCard(place: place, now: now, openImsakiye: openImsakiye) }
 
             VStack(spacing: 0) {
                 // Başlıksız: sayfa kaydırmadan sığar (29 Aralık 2026)
