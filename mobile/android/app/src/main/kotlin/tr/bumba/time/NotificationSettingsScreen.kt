@@ -127,24 +127,7 @@ fun PrayerNotifySection() {
                 } else openNotifySettings()
             } else context.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + context.packageName)))
         }
-        // Tek dokunuşla hepsi (31 Aralık 2026, patronun isteği): vakitler ve diğer hatırlatmalar. Açınca beş vakit ve
-        // varsayılan hatırlatmalar (Cuma, sünnet oruçlar, "Kıldınız mı?") gelir. iOS'taki NotificationSettingsView ile aynı.
-        val others = listOf(NotifyFeature.FRIDAY, NotifyFeature.QIBLA, NotifyFeature.FASTING, NotifyFeature.KAMET, NotifyFeature.PRAYED)
-        val anyOn = (enabled && NotifyPrefs.prayers.isNotEmpty()) || others.any { FeaturePrefs.isOn(it) }
-        AppCard(padding = 4) {
-            ToggleRow("bell", Theme.c.accent, L("notify.master"), "", anyOn) { on ->
-                listOf(NotifyFeature.FRIDAY, NotifyFeature.FASTING, NotifyFeature.PRAYED).forEach { FeaturePrefs.set(it, on) }
-                if (!on) {
-                    FeaturePrefs.set(NotifyFeature.QIBLA, false); FeaturePrefs.set(NotifyFeature.KAMET, false)
-                    NotifyPrefs.saveEnabled(false)
-                    changed()
-                } else {
-                    if ((NotifyPrefs.prayers - Prayer.SUNRISE).isEmpty()) NotifyPrefs.savePrayers(PrayerAlerts.DEFAULT_PRAYERS)
-                    toggle(Prayer.FAJR, true)
-                }
-                masterVer++
-            }
-        }
+        // Vakit bölümündeki "Tüm bildirimler" 1 Ocak 2027'de sayfanın en üstüne taşındı (alarmlar dahil hepsini kapatır)
         PrayersCard(changed = { changed() }, toggle = ::toggle)
         if (enabled && NotifyPrefs.prayers.isNotEmpty()) {
             AppCard {

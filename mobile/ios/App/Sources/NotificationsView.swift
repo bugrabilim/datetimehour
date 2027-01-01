@@ -15,9 +15,9 @@ struct NotificationsView: View {
     @AppStorage(NotifyFeature.sun.key) private var sun = true
     @AppStorage(NotifyFeature.weather.key) private var weather = true
     @AppStorage(NotifyFeature.hourly.key) private var hourly = false
-    @AppStorage(NotifyFeature.dst.key) private var dst = true
     @AppStorage(NotifyFeature.bedtime.key) private var bedtime = true
-    @AppStorage(NotifyFeature.habits.key) private var habits = true
+    /// "Tüm bildirimler" (1 Ocak 2027, patronun isteği): kapalıyken alarmlar dahil hiçbir bildirim kurulmaz
+    @AppStorage(NotifyAll.key) private var allOn = true
     @AppStorage(NotifyFeature.sky.key) private var sky = true
     @AppStorage(NotifyFeature.photo.key) private var photo = true
     @AppStorage(NotifyFeature.friday.key) private var friday = true
@@ -35,6 +35,32 @@ struct NotificationsView: View {
 
     var body: some View {
         Form {
+            // En üstte "Tüm bildirimler": kapalıyken sayfada başka ayar görünmez; açınca önceki ayarlar geri gelir (Android'le aynı)
+            Section {
+                Toggle(isOn: $allOn) { BoxLabel(L("notify.master"), duo: "bell", tint: Theme.accent) }
+                    .listRowInsets(EdgeInsets(top: 3, leading: 16, bottom: 3, trailing: 16))
+            }
+            if allOn { settings }
+        }
+        // Sık satırlar (28 Aralık 2026, patronun isteği): en küçük satır yüksekliği ve dikey boşluk azaldı
+        .environment(\.defaultMinListRowHeight, 34)
+        .listSectionSpacing(.compact)
+        .themedBackground()
+        .tint(Theme.accent)
+        .navigationTitle(L("settings.notifications"))
+        .navigationBarTitleDisplayMode(.large)
+        .navigationDestination(item: $openPrayer) { PerPrayerSettings(prayer: $0) }
+        .task { await refresh() }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+            Task { await refresh() }
+        }
+        .onChange(of: allOn) { Task { await NotifyAll.apply() } }
+        .onChange(of: [prayer, morning, evening, calendar, seasons, moon, sun, weather, hourly, bedtime, sky, photo, friday, qibla, fasting]) { reschedule() }
+        .onChange(of: [morningTime, eveningTime, hourlyFrom, hourlyTo, hourlyEvery]) { reschedule() }
+        .onChange(of: [hourlySound, hourlyDays]) { reschedule() }
+    }
+
+    @ViewBuilder private var settings: some View {
             // Bütün bildirimler tek kutuda, açıklamasız (28 Aralık 2026, patronun isteği: başlıklar ve notlar kalktı)
             // Vakitler açıkken izin satırı vakit bölümünde (tek satır, iki kez gösterilmez)
             if denied && !Features.isOn(.prayer) {
@@ -50,16 +76,11 @@ struct NotificationsView: View {
             // Sık satırlar (28 Aralık 2026, patronun isteği: aralar geniş)
             Section {
                 // Günde iki genel bildirim (29 Aralık 2026, patronun kararı): sabah özeti ve akşam günün sözü
-                row(.morning, $morning)
-                if morning {
-                    DatePicker(L("notify.cat.weather.time"), selection: minutes($morningTime), displayedComponents: .hourAndMinute)
-                }
-                row(.evening, $evening)
-                if evening {
-                    DatePicker(L("notify.cat.weather.time"), selection: minutes($eveningTime), displayedComponents: .hourAndMinute)
-                }
+                // Saat seçimi anahtarla aynı satırda (1 Ocak 2027, patronun isteği)
+                timeRow(.morning, $morning, $morningTime)
+                timeRow(.evening, $evening, $eveningTime)
                 row(.bedtime, $bedtime)
-                row(.habits, $habits)
+                // Uyku alışkanlıkları ve yaz saati değişimi 1 Ocak 2027'de kalktı (patronun isteği)
                 row(.hourly, $hourly)
                 if hourly {
                     hourPicker(L("notify.cat.hourly.from"), $hourlyFrom)
@@ -96,28 +117,10 @@ struct NotificationsView: View {
                         }
                     }
                 }
-                row(.dst, $dst)
             } header: {
                 if Features.isOn(.prayer) { Text(L("settings.color.general")) }
             }
             // Gök ve dünya bildirimleri kalktı (28 Aralık 2026, patronun isteği: Mevsimler sayfasıyla birlikte)
-            // İzinler sayfası kalktı (28 Aralık 2026, patronun isteği: iOS ve Android zorunlu kılmıyor)
-        }
-        // Sık satırlar (28 Aralık 2026, patronun isteği): en küçük satır yüksekliği ve dikey boşluk azaldı
-        .environment(\.defaultMinListRowHeight, 34)
-        .listSectionSpacing(.compact)
-        .themedBackground()
-        .tint(Theme.accent)
-        .navigationTitle(L("settings.notifications"))
-        .navigationBarTitleDisplayMode(.large)
-        .navigationDestination(item: $openPrayer) { PerPrayerSettings(prayer: $0) }
-        .task { await refresh() }
-        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
-            Task { await refresh() }
-        }
-        .onChange(of: [prayer, morning, evening, calendar, seasons, moon, sun, weather, hourly, dst, bedtime, habits, sky, photo, friday, qibla, fasting]) { reschedule() }
-        .onChange(of: [morningTime, eveningTime, hourlyFrom, hourlyTo, hourlyEvery]) { reschedule() }
-        .onChange(of: [hourlySound, hourlyDays]) { reschedule() }
     }
 
     private func row(_ f: NotifyFeature, _ on: Binding<Bool>) -> some View {
@@ -128,6 +131,19 @@ struct NotificationsView: View {
     private func row(_ title: String, _ note: String, _ duo: String, _ tint: Color, _ on: Binding<Bool>) -> some View {
         Toggle(isOn: on) { BoxLabel(title, duo: duo, tint: tint) }
             .listRowInsets(EdgeInsets(top: 3, leading: 16, bottom: 3, trailing: 16))
+    }
+
+    /// "Sabah özeti   07:30  [anahtar]": saat yalnız açıkken seçilir
+    private func timeRow(_ f: NotifyFeature, _ on: Binding<Bool>, _ time: Binding<Int>) -> some View {
+        HStack(spacing: 8) {
+            BoxLabel(f.title, duo: f.duo, tint: f.tint)
+            Spacer(minLength: 4)
+            if on.wrappedValue {
+                DatePicker("", selection: minutes(time), displayedComponents: .hourAndMinute).labelsHidden()
+            }
+            Toggle("", isOn: on).labelsHidden()
+        }
+        .listRowInsets(EdgeInsets(top: 3, leading: 16, bottom: 3, trailing: 16))
     }
 
     private func hourPicker(_ title: String, _ value: Binding<Int>) -> some View {

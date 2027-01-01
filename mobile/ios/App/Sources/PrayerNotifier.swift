@@ -104,7 +104,8 @@ enum PrayerNotifier {
         let center = UNUserNotificationCenter.current()
         let old = await center.pendingNotificationRequests().map(\.identifier).filter(isPlanned)
         center.removePendingNotificationRequests(withIdentifiers: old)
-        guard mine == generation else { return }
+        // "Tüm bildirimler" kapalıyken hiçbir bildirim kurulmaz (1 Ocak 2027, patronun isteği)
+        guard mine == generation, NotifyAll.on else { return }
         let status = await authorizationStatus()
         guard isAllowed(status), mine == generation else { return }
 

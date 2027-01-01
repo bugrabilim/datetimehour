@@ -432,7 +432,9 @@ object AlarmScheduler {
     }
 
     /** Alarm listesini kurar: kapalı ya da silinmiş olanlar iptal edilir */
-    fun sync(c: Context, items: List<AlarmItem> = AlarmItem.load()) {
+    fun sync(c: Context, all: List<AlarmItem> = AlarmItem.load()) {
+        // "Tüm bildirimler" kapalıyken alarmlar da kurulmaz (1 Ocak 2027, patronun isteği); alarmların kendi ayarı değişmez
+        val items = if (NotifyAll.on) all else emptyList()
         val am = c.getSystemService(AlarmManager::class.java)
         val known = Prefs.store.getStringSet("alarms.scheduled", emptySet())!!
         for (id in known) pending(c, id, "", "alarm", PendingIntent.FLAG_NO_CREATE)?.let { am.cancel(it) }
@@ -711,5 +713,24 @@ object MusicLink {
             c.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(link))
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
         }
+    }
+}
+
+/**
+ * "Tüm bildirimler" (1 Ocak 2027, patronun isteği): kapalıyken vakit, özellik ve özet bildirimleri, alarmlar ve sahur/seher
+ * alarmları kurulmaz, bekleyenler silinir; tek tek ayarlar değişmez, açınca hepsi eskisi gibi geri gelir. iOS'ta NotifyAll.
+ */
+object NotifyAll {
+    const val KEY = "notify.all"
+    private val state = androidx.compose.runtime.mutableStateOf(true)
+    val on: Boolean get() = state.value
+    fun load() { if (Prefs.ready) state.value = Prefs.store.getBoolean(KEY, true) }
+    fun save(c: Context, v: Boolean) {
+        state.value = v
+        Prefs.store.edit().putBoolean(KEY, v).apply()
+        PrayerNotifier.reschedule(c)
+        AlarmScheduler.sync(c)
+        RamadanAlarms.sync(c)
+        if (!v) NotificationManagerCompat.from(c).cancelAll()
     }
 }

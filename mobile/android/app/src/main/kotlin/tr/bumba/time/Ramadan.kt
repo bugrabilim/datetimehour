@@ -186,6 +186,7 @@ object RamadanAlarms {
     fun sync(c: Context, now: Instant = Instant.now()) {
         AlarmScheduler.cancel(c, "ramadan-sahur")
         AlarmScheduler.cancel(c, "ramadan-seher")
+        if (!NotifyAll.on) return
         for ((id, at) in plan(now)) {
             val title = L(if (id == "ramadan-sahur") "ramadan.sahurAlarm" else "ramadan.seherAlarmTitle")
             AlarmScheduler.schedule(c, id, at.toEpochMilli(), title, KIND)

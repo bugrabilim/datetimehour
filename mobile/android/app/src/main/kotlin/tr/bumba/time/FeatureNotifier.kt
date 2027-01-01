@@ -71,7 +71,9 @@ object FeaturePrefs {
     private val sp get() = Prefs.store
 
     /** Kaldırılan ekranların bildirimleri (28 Aralık 2026, patronun isteği: Mevsimler, Ay, gece gökyüzü, fotoğraf ışığı) */
-    val RETIRED = setOf(NotifyFeature.SEASONS, NotifyFeature.MOON, NotifyFeature.SUN, NotifyFeature.SKY, NotifyFeature.PHOTO)
+    // Uyku alışkanlıkları ve yaz saati değişimi 1 Ocak 2027'de kalktı (patronun isteği)
+    val RETIRED = setOf(NotifyFeature.SEASONS, NotifyFeature.MOON, NotifyFeature.SUN, NotifyFeature.SKY, NotifyFeature.PHOTO,
+        NotifyFeature.DST, NotifyFeature.HABITS)
 
     fun isOn(f: NotifyFeature): Boolean = f !in RETIRED && sp.getBoolean(f.key, f.defaultOn)
     fun set(f: NotifyFeature, on: Boolean) = sp.edit().putBoolean(f.key, on).apply()
@@ -146,7 +148,7 @@ object FeatureNotifier {
         val mine = generation.incrementAndGet()
         scope.launch {
             try {
-                val items = plan(app, Instant.now())
+                val items = if (NotifyAll.on) plan(app, Instant.now()) else emptyList()
                 if (mine == generation.get()) schedule(app, items)
             } finally {
                 done()

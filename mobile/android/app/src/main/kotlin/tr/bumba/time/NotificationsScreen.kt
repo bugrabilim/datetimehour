@@ -79,6 +79,12 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
     fun changed() = PrayerNotifier.reschedule(context)
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        // En üstte "Tüm bildirimler" (1 Ocak 2027, patronun isteği): kapalıyken alarmlar dahil hiçbir bildirim kurulmaz
+        // ve sayfada başka ayar görünmez; açınca önceki ayarlar geri gelir. iOS'taki NotificationsView ile aynı.
+        AppCard(padding = 4, spacing = 0) {
+            ToggleRow("bell", Theme.c.accent, L("notify.master"), "", NotifyAll.on) { NotifyAll.save(context, it) }
+        }
+        if (!NotifyAll.on) return@Column
         // Bütün bildirimler tek kutuda, açıklamasız (28 Aralık 2026, patronun isteği: başlıklar ve notlar kalktı)
         // Vakitler açıkken izin satırı vakit bölümünde (tek satır, iki kez gösterilmez)
         if (!allowed && !Features.isOn(Tab.PRAYER)) {
@@ -103,26 +109,17 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
         AppCard(padding = 4, spacing = 0) {
             // Vakit bildirimleri 1 Ocak 2027'den beri bu sayfanın altında (kartın dışında, aşağıda)
             // Günde iki genel bildirim (29 Aralık 2026, patronun kararı): sabah özeti ve akşam günün sözü
-            if (FeatureToggle(NotifyFeature.MORNING, "sunrise", Theme.c.sky, ::changed)) {
-                RowDivider()
-                // Sabah 05.00–11.00 arası, yarım saatte bir
-                TimeChoice(L("notify.cat.weather.time"), FeaturePrefs.morningMinutes, (10..22).map { it * 30 }, ::minutesLabel) {
-                    FeaturePrefs.morningMinutes = it
-                    changed()
-                }
+            // Saat seçimi anahtarla aynı satırda (1 Ocak 2027, patronun isteği); sabah 05.00–11.00, akşam 17.00–23.00
+            FeatureTimeToggle(NotifyFeature.MORNING, "sunrise", Theme.c.sky, FeaturePrefs.morningMinutes, (10..22).map { it * 30 }, ::changed) {
+                FeaturePrefs.morningMinutes = it
             }
             RowDivider()
-            if (FeatureToggle(NotifyFeature.EVENING, "scroll", Theme.c.gold, ::changed)) {
-                RowDivider()
-                // Akşam 17.00–23.00 arası, yarım saatte bir
-                TimeChoice(L("notify.cat.weather.time"), FeaturePrefs.eveningMinutes, (34..46).map { it * 30 }, ::minutesLabel) {
-                    FeaturePrefs.eveningMinutes = it
-                    changed()
-                }
+            FeatureTimeToggle(NotifyFeature.EVENING, "scroll", Theme.c.gold, FeaturePrefs.eveningMinutes, (34..46).map { it * 30 }, ::changed) {
+                FeaturePrefs.eveningMinutes = it
             }
             RowDivider()
             FeatureToggle(NotifyFeature.BEDTIME, "bed", Theme.c.terra, ::changed)
-            FeatureToggle(NotifyFeature.HABITS, "moon", Theme.c.terra, ::changed)
+            // Uyku alışkanlıkları ve yaz saati değişimi 1 Ocak 2027'de kalktı (patronun isteği)
             RowDivider()
             val hourlyOn = FeatureToggle(NotifyFeature.HOURLY, "clock", Theme.c.terra, ::changed)
             if (hourlyOn) {
@@ -174,8 +171,6 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
                     }
                 }
             }
-            RowDivider()
-            FeatureToggle(NotifyFeature.DST, "dst", Theme.c.terra, ::changed)
         }
         // Gök ve dünya bildirimleri kalktı (28 Aralık 2026, patronun isteği: Mevsimler sayfasıyla birlikte)
         // İzinler sayfası kalktı (28 Aralık 2026, patronun isteği: iOS ve Android zorunlu kılmıyor)
@@ -192,6 +187,37 @@ internal fun FeatureToggle(f: NotifyFeature, icon: String, tint: Color, changed:
         changed()
     }
     return on
+}
+
+/** Anahtar ve saat tek satırda: "Sabah özeti   07:30  [anahtar]"; saat yalnız açıkken seçilir */
+@Composable
+private fun FeatureTimeToggle(f: NotifyFeature, icon: String, tint: Color, minutes: Int, options: List<Int>, changed: () -> Unit, onPick: (Int) -> Unit) {
+    var on by remember { mutableStateOf(FeaturePrefs.isOn(f)) }
+    var current by remember { mutableIntStateOf(minutes) }
+    var open by remember { mutableStateOf(false) }
+    Row(
+        Modifier.fillMaxWidth().clickable { on = !on; FeaturePrefs.set(f, on); changed() }.padding(horizontal = 12.dp, vertical = 4.dp).heightIn(min = 36.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        DuoChip(icon, tint)
+        Spacer(Modifier.width(14.dp))
+        Text(f.title, Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
+        if (on) Box {
+            Text(minutesLabel(current), Modifier.clip(RoundedCornerShape(50)).background(Theme.c.surface2).clickable { open = true }
+                .padding(horizontal = 12.dp, vertical = 5.dp), color = Theme.c.text, fontSize = 15.sp)
+            DropdownMenu(open, { open = false }) {
+                for (o in options) DropdownMenuItem(text = { Text(minutesLabel(o)) }, onClick = {
+                    open = false; current = o; onPick(o); changed()
+                })
+            }
+        }
+        Spacer(Modifier.width(8.dp))
+        androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalMinimumInteractiveComponentSize provides 0.dp) {
+            Box(Modifier.height(28.dp), contentAlignment = Alignment.Center) {
+                SoftSwitch(on, null, Modifier.wrapContentHeight(unbounded = true).scale(0.8f), colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+            }
+        }
+    }
 }
 
 @Composable

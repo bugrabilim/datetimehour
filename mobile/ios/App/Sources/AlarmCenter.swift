@@ -457,7 +457,9 @@ enum AlarmCenter {
     }
 
     /// Alarm listesini telefona kurar (öncekiler silinir)
-    static func sync(_ items: [AlarmItem]) async {
+    static func sync(_ all: [AlarmItem]) async {
+        // "Tüm bildirimler" kapalıyken alarmlar da kurulmaz (1 Ocak 2027, patronun isteği); alarmların kendi ayarı değişmez
+        let items = NotifyAll.on ? all : []
         if #available(iOS 26.0, *) {
             await KitAlarms.sync(items)
             return
@@ -777,5 +779,23 @@ enum MusicLink {
         guard let url = URL(string: u), let scheme = url.scheme?.lowercased(), ["https", "http"].contains(scheme),
               let host = url.host, !host.isEmpty else { return nil }
         return u
+    }
+}
+
+/// "Tüm bildirimler" (1 Ocak 2027, patronun isteği): kapalıyken vakit, özellik ve özet bildirimleri, alarmlar ve
+/// sahur/seher alarmları kurulmaz, bekleyenler silinir; tek tek ayarlar değişmez, açınca hepsi geri gelir. Android'de NotifyAll.
+enum NotifyAll {
+    static let key = "notify.all"
+    static var on: Bool { UserDefaults.standard.object(forKey: key) as? Bool ?? true }
+
+    @MainActor static func apply() async {
+        if !on {
+            let center = UNUserNotificationCenter.current()
+            center.removeAllPendingNotificationRequests()
+            center.removeAllDeliveredNotifications()
+        }
+        await AlarmCenter.sync(AlarmItem.load())
+        await RamadanAlarms.sync()
+        await PrayerNotifier.reschedule()
     }
 }

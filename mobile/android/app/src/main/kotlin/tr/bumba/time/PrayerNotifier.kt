@@ -129,7 +129,7 @@ object PrayerNotifier {
                 ?.let { am.cancel(it); it.cancel() }
         }
         val settings = NotifyPrefs.current
-        if (!settings.enabled) return
+        if (!settings.enabled || !NotifyAll.on) return
         val place = AppPlace.current()
         val alerts = PrayerAlerts.plan(place, settings, Instant.now(), limit = SLOTS)
         val exact = exactAllowed(app)

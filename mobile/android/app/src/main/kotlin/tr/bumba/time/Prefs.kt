@@ -39,6 +39,7 @@ object Prefs {
     fun init(c: Context) {
         sp = c.getSharedPreferences("prefs", Context.MODE_PRIVATE)
         clearRestoredDeviceKeys(c)
+        NotifyAll.load()
         Features.load(sp) // ilk iş: önceki kullanıcı mı diye dosyanın boş olup olmadığına bakar
         accent = sp.getString("accent", AccentPalette.DEFAULT_ID)!!
         appearance = sp.getString("appearance", "system")!!

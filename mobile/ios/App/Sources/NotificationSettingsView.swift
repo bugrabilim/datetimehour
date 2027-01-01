@@ -41,12 +41,9 @@ struct PrayerNotifySections: View {
                     }
                     .listRowBackground(Theme.accent.opacity(0.15))
                 }
-                // Tek dokunuşla hepsi (31 Aralık 2026, patronun isteği): vakitler ve diğer hatırlatmalar
+                // "Tüm bildirimler" 1 Ocak 2027'de sayfanın en üstüne taşındı (alarmlar dahil hepsini kapatır)
                 Section {
-                    Toggle(isOn: Binding(get: { anyOn }, set: { setAll($0) })) {
-                        Text(L("notify.master")).fontWeight(.semibold)
-                    }
-                    .tint(Theme.accent)
+                    EmptyView()
                 } header: {
                     Text(L("notify.cat.prayer"))
                 }

@@ -140,7 +140,7 @@ enum RamadanAlarms {
     @MainActor static func sync() async {
         for id in (UserDefaults.standard.stringArray(forKey: idsKey) ?? []).compactMap(UUID.init(uuidString:)) { AlarmCenter.cancel(id: id) }
         var ids: [String] = []
-        for (title, at) in plan().prefix(12) {
+        for (title, at) in (NotifyAll.on ? plan() : []).prefix(12) {
             let id = UUID()
             await AlarmCenter.schedule(id: id, at: at, title: title)
             ids.append(id.uuidString)
