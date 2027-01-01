@@ -463,25 +463,26 @@ struct CalCountrySheet: View {
 
     var body: some View {
         NavigationStack {
+            // Sıra (1 Ocak 2027, patronun isteği): en üstte ülke (açılır liste), gösterilen günler, sonra takvimler; notlar
+            // en altta "Nasıl çalışır?"ta (Android'le aynı)
             List {
-                ExtraCalsSection()
+                Section {
+                    Picker(L("cal.country"), selection: Binding(get: { country }, set: { countryRaw = $0 })) {
+                        ForEach(["TR"] + WorldHol.countries.sorted { WorldHol.countryName($0) < WorldHol.countryName($1) }, id: \.self) { cc in
+                            Text(WorldHol.countryName(cc)).tag(cc)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                }
                 Section(L("cal.shownTypes")) {
                     ForEach(types, id: \.self) { t in typeRow(t) }
                 }
+                ExtraCalsSection()
                 Section {
-                    ForEach(["TR"] + WorldHol.countries.sorted { WorldHol.countryName($0) < WorldHol.countryName($1) }, id: \.self) { cc in
-                        Button { countryRaw = cc } label: {
-                            HStack {
-                                Text(WorldHol.countryName(cc)).foregroundStyle(Theme.text)
-                                Spacer()
-                                if cc == country { Image(systemName: "checkmark").foregroundStyle(Theme.accent) }
-                            }
-                        }
-                    }
-                } header: {
-                    Text(L("cal.country"))
-                } footer: {
-                    Text(L("cal.countryNote"))
+                    let notes: [(String?, String)] = [(L("cal.country"), L("cal.countryNote")), (L("calendars.heading"), L("calendars.note"))]
+                        + ExtraCals.sorted().compactMap { c in ExtraCals.note(c.id).map { (ExtraCals.name(c.id), $0) } }
+                    HowItWorks(sections: notes)
+                        .listRowBackground(Color.clear)
                 }
             }
             .themedBackground()

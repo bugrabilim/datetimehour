@@ -86,6 +86,9 @@ class ExtraCalendarsTest {
         // Dinî takvim hiçbir bölgede kendiliğinden açılmaz
         load(fixture.replace("\"cultural\"", "\"religious\""), region = "DE")
         assertTrue(ExtraCals.enabled.isEmpty())
+        // Bölgesiz sivil takvim (BM günleri) her yerde açık başlar (1 Ocak 2027)
+        load(fixture.replace("\"cultural\"", "\"civil\"").replace("[\"DE\", \"AT\"]", "[]"), region = "TR")
+        assertEquals(setOf("fixture"), ExtraCals.enabled)
         // Varsayılan kayıt yazmaz
         assertFalse(Prefs.store.contains(ExtraCals.KEY))
     }

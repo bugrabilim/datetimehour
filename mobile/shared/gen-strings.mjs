@@ -362,10 +362,11 @@ const eclSrc = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/eclipses.jso
 const eclipsesJson = JSON.stringify(["solar", "lunar"].flatMap((kind) => eclSrc[kind].map((e) => ({ kind, ut: Date.parse(e.td) - 69000, type: e.type, regions: e.regions, path: e.path || [] }))).sort((a, b) => a.ut - b.ut)) + "\n";
 
 /* Tarihte bugün (2. analiz #124; Wikidata CC0, src/data/on-this-day.json; sitedeki seçim kuralı lib/otd.mjs): uygulamada
-   takvim yaprağında gösterilir; boyut için gün başına olay 5, kuruluş 1, doğum 3, ölüm 2; {"AA-GG": [[yıl, tür, ad, açıklama]]} */
+   takvimin altında gösterilir; en çok 5 kayıt (1 Ocak 2027, patronun isteği): gün başına olay 2, kuruluş 1, doğum 1, ölüm 1;
+   dokununca o dildeki Vikipedi maddesi açılır (Wikidata kimliği): {"AA-GG": [[yıl, tür, ad, açıklama, Wikidata kimliği]]} */
 const otdSrc = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/on-this-day.json"), "utf8"));
 const otdJson = (lang) => JSON.stringify(Object.fromEntries(Object.keys(otdSrc.days).sort()
-  .map((md) => [md, otdDay(otdSrc, lang, md, { e: 5, f: 1, b: 3, d: 2 }).map((r) => r.slice(0, 4))]))) + "\n";
+  .map((md) => [md, otdDay(otdSrc, lang, md, { e: 2, f: 1, b: 1, d: 1 }).map((r) => r.slice(0, 5))]))) + "\n";
 const otdFiles = Object.fromEntries(LANGS.flatMap((l) => {
   const j = otdJson(l);
   return [[`mobile/ios/App/Resources/otd-${l}.json`, j], [`mobile/android/app/src/main/assets/otd-${l}.json`, j]];

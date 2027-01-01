@@ -153,10 +153,11 @@ private fun WeatherPage(place: AppPlace, index: Int, count: Int, onMoon: () -> U
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        // Başlık yok; konum sağ üstte, köşeden içeride (27 Aralık 2026, patronun isteği: bazı telefonlarda en köşeye
-        // dokunulamıyor). iOS'ta da aynı yerde.
+        // Başlık yok; konum sol üstte, sağ üstte aynı boyda "Daha fazla" (1 Ocak 2027, patronun isteği); ikisi de köşeden
+        // içeride (27 Aralık 2026: bazı telefonlarda en köşeye dokunulamıyor). iOS'ta da aynı yerde.
         val d = data
-        Row(Modifier.fillMaxWidth().padding(start = 40.dp, end = 6.dp, top = 4.dp), horizontalArrangement = Arrangement.End) {
+        var editing by remember { mutableStateOf(false) }
+        TopPlaceRow(onMore = if (d != null) ({ editing = true }) else null) {
             if (index == 0) PlacePicker(Modifier.heightIn(min = 48.dp))
             else Row(Modifier.heightIn(min = 48.dp).clickable(onClick = onHome).padding(vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -174,7 +175,6 @@ private fun WeatherPage(place: AppPlace, index: Int, count: Int, onMoon: () -> U
             d != null -> {
                 Current(d)
                 Spacer(Modifier.height(with(density) { gap.toDp() }).onGloballyPositioned { spacerTop = it.positionInRoot().y; anchor.report?.invoke() })
-                var editing by remember { mutableStateOf(false) }
                 remember { WeatherCards.migrate() }
                 var onSet by remember { mutableStateOf(WeatherCards.on()) }
                 // Kartlar kişinin sırasıyla (16 Kasım 2026, sahibin isteği): saatlik ve 10 günlük tahmin varsayılan olarak en
@@ -189,14 +189,6 @@ private fun WeatherPage(place: AppPlace, index: Int, count: Int, onMoon: () -> U
                     orderRaw = list.joinToString(","); Prefs.store.edit().putString(WeatherCards.KEY, orderRaw).apply()
                     onSet = on; WeatherCards.saveOn(on)
                 }, onDismiss = { editing = false })
-                // En altta yalnız "Kartları sırala" düğmesi (27 Aralık 2026, patronun isteği; "Daha fazla" bölümü kalktı)
-                // Kartlarla aynı kâğıt zeminde (29 Aralık 2026, patronun isteği: bej düğme hava zemininde güzel durmuyordu)
-                Row(Modifier.fillMaxWidth().height(52.dp).paper(radius = 26).clip(RoundedCornerShape(26.dp)).clickable { editing = true },
-                    horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                    DuoIcon("sliders", 18.dp, Theme.c.text)
-                    Spacer(Modifier.width(8.dp))
-                    Text(L("common.more"), color = Theme.c.text, fontWeight = FontWeight.Medium, fontSize = 16.sp)
-                }
             }
             failed -> {
                 Text(L("weather.error"), color = Theme.c.muted, textAlign = TextAlign.Center)

@@ -130,10 +130,9 @@ private fun PrayerPage(place: AppPlace, index: Int, count: Int, setPage: (String
             horizontalAlignment = Alignment.Start,
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            // Başlık ve sağ üstteki zil yok; konum hava sayfasındaki gibi sağ üstte, köşeden içeride
-            // (27 Aralık 2026, patronun isteği). iOS'ta da aynı.
-            // Konum hava sayfasındaki gibi sağ üstte, köşeden içeride, solu boş (27–29 Aralık 2026, patronun isteği). iOS'ta da aynı.
-            Row(Modifier.fillMaxWidth().padding(start = 40.dp, end = 6.dp), horizontalArrangement = Arrangement.End) {
+            // Konum sol üstte, sağ üstte aynı boyda "Daha fazla" (1 Ocak 2027, patronun isteği; alttaki düğme kalktı).
+            // iOS'ta da aynı.
+            TopPlaceRow(onMore = { setPage("more") }) {
                 if (index == 0) PlacePicker(Modifier.heightIn(min = 48.dp))
                 else Row(Modifier.heightIn(min = 48.dp).clickable(onClick = onHome).padding(vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -204,25 +203,10 @@ private fun PrayerPage(place: AppPlace, index: Int, count: Int, setPage: (String
                 SectionTitle(L("hadith.today"))
                 HadithCard(h)
             }
-            // En altta tek düğme: Daha fazla (1 Ocak 2027, patronun isteği: Bildirimler "Daha fazla"nın en üstünde)
-            Row(Modifier.fillMaxWidth().padding(top = 6.dp)) {
-                PrayerButton(Icons.Filled.GridView, L("common.more"), Modifier.weight(1f)) { setPage("more") }
-            }
         }
     }
 }
 
-/** Vakitler'in altındaki iki düğmeden biri (çerçeveli, yarım genişlik) */
-@Composable
-private fun PrayerButton(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, modifier: Modifier, onClick: () -> Unit) {
-    OutlinedButton(onClick = onClick, modifier.heightIn(min = 48.dp),
-        shape = RoundedCornerShape(16.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Theme.c.accent)) {
-        Icon(icon, null, tint = Theme.c.accent)
-        Spacer(Modifier.width(8.dp))
-        Text(title, color = Theme.c.accent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
-            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-    }
-}
 
 /** Vakitler › Daha fazla kareleri (1 Ocak 2027: sayfa değil, alttan açılan pencere). Bildirimler karelerin üstünde ayrı satır. */
 internal fun prayerMoreTiles(place: AppPlace, ramadan: ClosedRange<java.time.LocalDate>?, open: (String) -> Unit): List<Triple<String, String, () -> Unit>> =

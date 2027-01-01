@@ -150,9 +150,10 @@ enum ExtraCals {
     static var systemRegion: String { (Locale.current.region?.identifier ?? "").uppercased() }
 
     /// Kayıt yokken açık takvimler: dinî olmayanlar bölgesinde; dinîler hiçbir yerde
+    /// BM uluslararası günleri (bölgesiz sivil takvim) her yerde, dinî olmayanlar bölgesinde; dinîler hiçbir yerde
+    /// (1 Ocak 2027, patronun isteği; Android'le aynı)
     static func defaults(region: String = systemRegion) -> Set<String> {
-        guard !region.isEmpty else { return [] }
-        return Set(all.filter { !$0.religious && $0.regions.contains(region) }.map(\.id))
+        Set(all.filter { !$0.religious && (($0.group == "civil" && $0.regions.isEmpty) || (!region.isEmpty && $0.regions.contains(region))) }.map(\.id))
     }
 
     private static var chosen: Set<String>? {
@@ -333,13 +334,6 @@ struct ExtraCalsSection: View {
                 }
             } header: {
                 Text(L("calendars.heading"))
-            } footer: {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(L("calendars.note"))
-                    // Takvimlerin kaynak ve bölge notları "Nasıl çalışır?" alt sayfasında
-                    let notes: [(String?, String)] = list.compactMap { c in ExtraCals.note(c.id).map { (ExtraCals.name(c.id), $0) } }
-                    if !notes.isEmpty { HowItWorks(sections: notes) }
-                }
             }
         }
     }

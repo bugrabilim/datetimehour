@@ -16,7 +16,8 @@ struct CalendarTab: View {
     @State private var router = Router.shared
     @State private var device = DeviceCalendar.shared
     private let data = CalendarData.shared
-    @AppStorage("cal.weekNo") private var showWeek = true
+    /// Tarihte bugün takvimin altında (1 Ocak 2027; varsayılan açık)
+    @AppStorage(OnThisDay.showKey) private var showOtd = true
     /// Hicri günler ve hicri aylarla gezme tek seçim (1 Ocak 2027, patronun isteği)
     @AppStorage(CalPrefs.hijriKey) private var hijriNav = false
     /// 2. analiz #116, #122: görünüm, ülke
@@ -109,8 +110,9 @@ struct CalendarTab: View {
             }
             .sheet(isPresented: $countrySheet) { CalCountrySheet() }
             .moreSheet(isPresented: $moreOpen) {
-                Toggle(L("cal.weekNo"), isOn: $showWeek)
+                // Hafta numaraları hep açık (1 Ocak 2027, patronun isteği: seçim kalktı)
                 Toggle(L("cal.hijriDays"), isOn: $hijriNav)
+                Toggle(L("otd.h1"), isOn: $showOtd)
                 // Takvimler ve ülke (kapsayıcı takvimler, 9 Kasım 2026): altında seçili ülke
                 Button {
                     moreOpen = false
@@ -254,6 +256,13 @@ struct CalendarTab: View {
     @ViewBuilder
     private func dayList(today: CalendarDay, deviceEvents: [EKEvent]) -> some View {
         let special = calGridEvents(selected)
+        // Günün özel günleri ve etkinlikleri ızgaradan ayrı kutuda (1 Ocak 2027, patronun isteği): araya sayfa zemini
+        Section {
+            Color.clear.frame(height: 10)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+                .listRowSeparator(.hidden)
+        }
         Section {
             // Gün başlığı ve günün havası kalktı (1 Ocak 2027, patronun isteği); seçili gün ızgarada belli
             ForEach(special, id: \.self) { e in
@@ -379,7 +388,8 @@ struct MonthGrid: View {
     let onSelect: (CalendarDay) -> Void
     private let data = CalendarData.shared
     // Görünüm seçenekleri (2. analiz #123, #119, #117): Takvim › Görünüm menüsü
-    @AppStorage("cal.weekNo") private var showWeek = true
+    /// Hafta numaraları hep açık (1 Ocak 2027, patronun isteği)
+    private let showWeek = true
     @AppStorage(CalPrefs.hijriKey) private var showHijri = false
     /// Kapsayıcı takvimlerin seçimi (değişince hücreler yenilensin)
     @AppStorage(ExtraCals.key) private var extraRaw: String?

@@ -24,12 +24,10 @@ struct PrayerTab: View {
                     VStack(spacing: 24) {
                         // Bugünün vakitleri Yatsı'ya kadar kaydırmadan görünsün (16 Kasım 2026, sahibin isteği): panel sıkı
                         PrayerPanel(now: context.date, place: place, index: i, count: places.count,
-                                    onHome: { withAnimation { page = 0 } }) { route = .imsakiye }
+                                    onHome: { withAnimation { page = 0 } }, onMore: { moreOpen = true }) { route = .imsakiye }
                             // Yer değişince ya da vakit girince kilit ekranındaki sayaç ileri taşınır
                             .onChange(of: place.name) { LiveActivities.sync() }
                             .onChange(of: place.schedule.next(after: context.date)?.at) { LiveActivities.sync() }
-                        // En altta tek düğme: Daha fazla (1 Ocak 2027, patronun isteği: Bildirimler "Daha fazla"nın en üstünde)
-                        bottomButton("square.grid.2x2.fill", L("common.more")) { moreOpen = true }
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 6).padding(.bottom, 20)
@@ -82,23 +80,6 @@ struct PrayerTab: View {
     }
 }
 
-extension PrayerTab {
-    /// Vakitler'in altındaki iki düğmeden biri (çerçeveli, yarım genişlik)
-    func bottomButton(_ icon: String, _ title: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack(spacing: 8) {
-                Image(systemName: icon)
-                Text(title).font(.system(size: 16, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
-            }
-            .foregroundStyle(Theme.accent)
-            .frame(maxWidth: .infinity, minHeight: 48)
-            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.accent, lineWidth: 1))
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-    }
-}
-
 /// Konum seçimi, sıradaki vakte kalan süre ve bugünün vakitleri
 struct PrayerPanel: View {
     let now: Date
@@ -106,6 +87,7 @@ struct PrayerPanel: View {
     var index = 0
     var count = 1
     var onHome: () -> Void = {}
+    var onMore: (() -> Void)? = nil
     var openImsakiye: () -> Void = {}
     @State private var trackVersion = 0
     @AppStorage(TrackX.inlineKey) private var inlineOn = true
@@ -116,10 +98,9 @@ struct PrayerPanel: View {
         let schedule = place.schedule
         let next = schedule.next(after: now)
         VStack(alignment: .leading, spacing: 12) {
-            // Konum hava sayfasındaki gibi sağ üstte, köşeden içeride (27 Aralık 2026, patronun isteği; Android'de de aynı)
-            // Konum sağ üstte, köşeden içeride, solu boş (27–29 Aralık 2026, patronun isteği; Android'de de aynı)
-            HStack {
-                Spacer(minLength: 40)
+            // Konum sol üstte, sağ üstte aynı boyda "Daha fazla" (1 Ocak 2027, patronun isteği; alttaki düğme kalktı;
+            // Android'de de aynı)
+            TopPlaceRow(onMore: onMore) {
                 if index == 0 { PlacePicker(font: .headline).lineLimit(1).frame(minHeight: 44) }
                 else {
                     Button(action: onHome) {
@@ -128,7 +109,6 @@ struct PrayerPanel: View {
                     }.buttonStyle(.plain)
                 }
             }
-            .padding(.trailing, 6)
             // Sayfa noktaları (kayıtlı yerlerin hızlı geçiş düğmeleri kalktı: sağ üstteki yerle karışıyordu)
             if count > 1 {
                 HStack(spacing: 6) {

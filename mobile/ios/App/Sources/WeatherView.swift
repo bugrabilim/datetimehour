@@ -82,10 +82,9 @@ struct WeatherPage: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
-                // Başlık yok; konum sağ üstte, köşeden içeride (27 Aralık 2026, patronun isteği: bazı telefonlarda en köşeye
-                // dokunulamıyor). Android'de de aynı yerde.
-                HStack {
-                    Spacer(minLength: 40)
+                // Başlık yok; konum sol üstte, sağ üstte aynı boyda "Daha fazla" (1 Ocak 2027, patronun isteği); ikisi de
+                // köşeden içeride. Android'de de aynı yerde.
+                TopPlaceRow(onMore: data == nil ? nil : ({ editingCards = true } as () -> Void)) {
                     if index == 0 { PlacePicker(font: .headline).lineLimit(1).frame(minHeight: 44) }
                     else {
                         Button(action: onHome) {
@@ -94,7 +93,7 @@ struct WeatherPage: View {
                         }.buttonStyle(.plain)
                     }
                 }
-                .padding(.trailing, 6).padding(.top, 4)
+                .padding(.top, 4)
                 // Sayfa noktaları: kaçıncı yerde olunduğu
                 if count > 1 {
                     HStack(spacing: 6) {
@@ -128,16 +127,6 @@ struct WeatherPage: View {
                                 }
                             }
                     }
-                    // En altta yalnız "Kartları sırala" düğmesi (27 Aralık 2026, patronun isteği; "Daha fazla" bölümü kalktı)
-                    // Kartlarla aynı kâğıt zeminde (29 Aralık 2026, patronun isteği: renkli düğme hava zemininde güzel durmuyordu)
-                    Button { editingCards = true } label: {
-                        Label(L("common.more"), systemImage: "slider.horizontal.3")
-                            .font(.body.weight(.medium)).foregroundStyle(Theme.text)
-                            .frame(maxWidth: .infinity).frame(height: 52)
-                            .background(Theme.surface, in: Capsule())
-                            .shadow(color: .black.opacity(0.08), radius: 6, y: 2)
-                    }
-                    .buttonStyle(.plain)
                     // Apple Hava Durumu işareti aynı sayfanın en altında (27 Aralık 2026, patronun isteği; App Review 5.2.5:
                     // WeatherKit verisinin gösterildiği ekranda görünür olmalı)
                     AppleWeatherMark().padding(.top, 8)

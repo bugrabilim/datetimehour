@@ -257,12 +257,24 @@ object Rumi {
 
 /** Tarihte bugün (2. analiz #124): Wikidata (CC0) kayıtları, dile göre assets/otd-<dil>.json (gen-strings.mjs) */
 object OnThisDay {
-    data class Item(val year: Int, val kind: String, val name: String, val desc: String) {
+    data class Item(val year: Int, val kind: String, val name: String, val desc: String, val qid: String = "") {
+        /** Dokununca o dildeki Vikipedi maddesi (Wikidata yönlendirir; o dilde madde yoksa Wikidata sayfası) */
+        val url: String? get() = qid.takeIf { it.isNotEmpty() }?.let {
+            val wiki = when (val l = Strings.lang) { "fil" -> "tl"; else -> l }
+            "https://www.wikidata.org/wiki/Special:GoToLinkedPage/${wiki}wiki/$it"
+        }
         /** İki tonlu simge (8 Kasım 2026; emoji yerine): kuruluş ışıltı, doğum hediye, ölüm yaprak, olay parşömen */
         val icon: String get() = when (kind) { "f" -> "sparkles"; "b" -> "gift"; "d" -> "leaf"; else -> "scroll" }
         val title: String get() = if (kind == "f") T("otd.foundedFmt", name) else name
     }
     private var cache: Pair<String, Map<String, List<Item>>>? = null
+
+    /** Takvimin altında gösterilsin mi ("…" menüsünden kapatılır; varsayılan açık, 1 Ocak 2027) */
+    const val SHOW_KEY = "cal.otd"
+    var show by androidx.compose.runtime.mutableStateOf(true)
+        private set
+    fun loadShow() { show = Prefs.store.getBoolean(SHOW_KEY, true) }
+    fun saveShow(v: Boolean) { show = v; Prefs.store.edit().putBoolean(SHOW_KEY, v).apply() }
 
     fun items(c: Context, d: LocalDate): List<Item> {
         val lang = Strings.lang
@@ -275,7 +287,7 @@ object OnThisDay {
         val o = org.json.JSONObject(text)
         o.keys().asSequence().associateWith { md ->
             val a = o.getJSONArray(md)
-            (0 until a.length()).map { i -> val r = a.getJSONArray(i); Item(r.getInt(0), r.getString(1), r.getString(2), r.optString(3)) }
+            (0 until a.length()).map { i -> val r = a.getJSONArray(i); Item(r.getInt(0), r.getString(1), r.getString(2), r.optString(3), r.optString(4)) }
         }
     }.getOrDefault(emptyMap())
 }

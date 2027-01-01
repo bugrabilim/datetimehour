@@ -173,11 +173,14 @@ fun CalCountryDialog(onClose: () -> Unit) {
         confirmButton = { androidx.compose.material3.TextButton(onClick = onClose) { Text(L("common.done"), color = Theme.c.accent) } },
         title = { Text(L("calendars.title")) },
         text = {
+            // Sıra (1 Ocak 2027, patronun isteği): en üstte ülke (açılır liste), gösterilen günler, sonra takvimler; notlar
+            // en altta "Nasıl çalışır?"ta
             Column(Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState())) {
-                if (ExtraCals.all.isNotEmpty()) {
-                    ExtraCalsSection()
-                    HorizontalDivider(Modifier.padding(vertical = 8.dp), color = Theme.c.border)
+                val all = listOf("TR") + WorldHol.countries.sortedBy { WorldHol.countryName(it) }
+                DropdownSettingRow("globe", L("cal.country"), CalView.country, all.map { it to WorldHol.countryName(it) }) {
+                    CalView.country = it; CalView.save()
                 }
+                HorizontalDivider(Modifier.padding(vertical = 8.dp), color = Theme.c.border)
                 Text(L("cal.shownTypes"), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp, fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium)
                 val types = CalView.types()
                 for (t in types) {
@@ -190,15 +193,13 @@ fun CalCountryDialog(onClose: () -> Unit) {
                         Text("  " + calendarTypeLabel(t), color = Theme.c.text, fontSize = 14.sp)
                     }
                 }
-                HorizontalDivider(Modifier.padding(vertical = 8.dp), color = Theme.c.border)
-                val all = listOf("TR") + WorldHol.countries.sortedBy { WorldHol.countryName(it) }
-                for (cc in all) {
-                    val on = cc == CalView.country
-                    Text((if (on) "✓ " else "    ") + WorldHol.countryName(cc),
-                        Modifier.fillMaxWidth().clickable { CalView.country = cc; CalView.save() }.padding(vertical = 8.dp),
-                        color = if (on) Theme.c.accent else Theme.c.text, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal)
+                if (ExtraCals.all.isNotEmpty()) {
+                    HorizontalDivider(Modifier.padding(vertical = 8.dp), color = Theme.c.border)
+                    ExtraCalsSection()
                 }
-                Text(L("cal.countryNote"), color = Theme.c.muted, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
+                val notes = listOf<Pair<String?, String>>(L("cal.country") to L("cal.countryNote"), L("calendars.heading") to L("calendars.note")) +
+                    ExtraCals.sorted().mapNotNull { c -> ExtraCals.note(c.id)?.let { ExtraCals.name(c.id) to it } }
+                HowItWorks(notes)
             }
         },
         containerColor = Theme.c.bg,

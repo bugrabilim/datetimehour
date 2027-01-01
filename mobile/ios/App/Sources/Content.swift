@@ -235,36 +235,35 @@ enum Sayings {
 // Takvim yaprağı sayfası 1 Ocak 2027'de kalktı (patronun isteği): günün sözü ve tarihte bugün takvimde (CalDayExtras),
 // günün hadisi Vakitler'de
 
-/// Takvimin altında günün sözü ve tarihte bugün (takvim yaprağından; 1 Ocak 2027, patronun isteği); seçili güne göre
+/// Takvimin altında tarihte bugün (en çok 5 kayıt, dokununca Vikipedi maddesi; "…" menüsünden kapatılır). Günün sözü
+/// 1 Ocak 2027'de kalktı (patronun isteği).
 struct CalDayExtras: View {
     let day: CalendarDay
+    @AppStorage(OnThisDay.showKey) private var show = true
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
-        VStack(spacing: 10) {
-            if let s = Sayings.today(day) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(L("leaf.saying")).font(.headline).foregroundStyle(Theme.text)
-                    Text("“" + s + "”").font(.title3).italic().foregroundStyle(Theme.text)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading).card()
-            }
-            let otd = OnThisDay.items(day)
-            if !otd.isEmpty {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(L("otd.h1")).font(.headline).foregroundStyle(Theme.text)
-                    ForEach(otd, id: \.self) { it in
+        let otd = Array(OnThisDay.items(day).prefix(5))
+        if show && !otd.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(L("otd.h1")).font(.headline).foregroundStyle(Theme.text)
+                ForEach(otd, id: \.self) { it in
+                    Button { if let u = it.url { openURL(u) } } label: {
                         HStack(alignment: .top, spacing: 8) {
                             DuoIcon(name: it.icon, size: 18, color: Theme.sage).padding(.top, 1)
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(String(it.year) + " · " + it.title).foregroundStyle(Theme.text)
                                 if !it.desc.isEmpty { Text(it.desc).font(.caption).foregroundStyle(Theme.muted) }
                             }
+                            Spacer(minLength: 0)
                         }
+                        .contentShape(Rectangle())
                     }
-                    Text("Wikidata (CC0)").font(.caption2).foregroundStyle(Theme.muted)
+                    .buttonStyle(.plain)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading).card()
+                Text("Wikidata (CC0)").font(.caption2).foregroundStyle(Theme.muted)
             }
+            .frame(maxWidth: .infinity, alignment: .leading).card()
         }
     }
 }
@@ -297,10 +296,20 @@ enum OnThisDay {
         let kind: String
         let name: String
         let desc: String
+        var qid: String = ""
+        /// Dokununca o dildeki Vikipedi maddesi (Wikidata yönlendirir; o dilde madde yoksa Wikidata sayfası)
+        var url: URL? {
+            guard !qid.isEmpty else { return nil }
+            let wiki = AppLocale.code == "fil" ? "tl" : AppLocale.code
+            return URL(string: "https://www.wikidata.org/wiki/Special:GoToLinkedPage/\(wiki)wiki/\(qid)")
+        }
         /// İki tonlu simge (8 Kasım 2026, emoji yerine): olay parşömen, kuruluş topluluk, doğum hediye, ölüm yaprak
         var icon: String { ["e": "scroll", "f": "people", "b": "gift", "d": "leaf"][kind] ?? "scroll" }
         var title: String { kind == "f" ? T("otd.foundedFmt", name) : name }
     }
+
+    /// Takvimin altında gösterilsin mi ("…" menüsünden kapatılır; varsayılan açık, 1 Ocak 2027)
+    static let showKey = "cal.otd"
 
     @MainActor private static var cache: (lang: String, days: [String: [Item]])?
 
@@ -318,7 +327,7 @@ enum OnThisDay {
         for (md, rows) in obj {
             out[md] = rows.compactMap { r in
                 guard r.count >= 4, let y = r[0] as? Int, let k = r[1] as? String, let n = r[2] as? String else { return nil }
-                return Item(year: y, kind: k, name: n, desc: r[3] as? String ?? "")
+                return Item(year: y, kind: k, name: n, desc: r[3] as? String ?? "", qid: r.count > 4 ? (r[4] as? String ?? "") : "")
             }
         }
         return out

@@ -188,9 +188,11 @@ object ExtraCals {
     fun systemRegion(): String = regionOverride
         ?: runCatching { android.content.res.Resources.getSystem().configuration.locales.get(0).country.uppercase() }.getOrDefault("")
 
-    /** Kayıt yokken açık takvimler: dinî olmayanlar bölgesinde; dinîler hiçbir yerde */
+    /** Kayıt yokken açık takvimler: BM uluslararası günleri (bölgesiz sivil takvim) her yerde, dinî olmayanlar bölgesinde;
+     *  dinîler hiçbir yerde (1 Ocak 2027, patronun isteği: varsayılan BM ve bölgenin takvimi) */
     fun defaults(region: String = systemRegion()): Set<String> =
-        all.filter { !it.religious && region.isNotEmpty() && region in it.regions }.map { it.id }.toSet()
+        all.filter { !it.religious && ((it.group == "civil" && it.regions.isEmpty()) || (region.isNotEmpty() && region in it.regions)) }
+            .map { it.id }.toSet()
 
     /** Açık takvimler (yalnız verisi olanlar) */
     val enabled: Set<String>
@@ -367,9 +369,6 @@ fun ExtraCalsSection() {
                 SoftSwitch(on, { ExtraCals.set(c.id, it) })
             }
         }
-        Text(L("calendars.note"), color = Theme.c.muted, fontSize = 12.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 4.dp))
-        // Takvimlerin kaynak ve bölge notları "Nasıl çalışır?" alt sayfasında (ekranda iki satırdan uzun not kalmaz)
-        val notes = list.mapNotNull { c -> ExtraCals.note(c.id)?.let { ExtraCals.name(c.id) to it } }
-        if (notes.isNotEmpty()) HowItWorks(notes.map { (a, b) -> Pair<String?, String>(a, b) })
+        // Not ve takvimlerin kaynak notları pencerenin sonundaki "Nasıl çalışır?"ta (1 Ocak 2027)
     }
 }

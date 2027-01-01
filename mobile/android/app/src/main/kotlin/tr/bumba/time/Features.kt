@@ -107,6 +107,15 @@ object Features {
                 sp.edit().putString(BAR_KEY, bar.joinToString(",") { id(it) }).apply()
             }
         }
+        // 1 Ocak 2027 (patronun isteği): Dünya Takvim'den önceyse ikisi bir kez yer değiştirir
+        if (!sp.getBoolean("features.bar.v4", false)) {
+            sp.edit().putBoolean("features.bar.v4", true).apply()
+            val w = bar.indexOf(Tab.WORLD); val c = bar.indexOf(Tab.CALENDAR)
+            if (w >= 0 && c >= 0 && w < c) {
+                bar = bar.toMutableList().also { it[w] = Tab.CALENDAR; it[c] = Tab.WORLD }
+                sp.edit().putString(BAR_KEY, bar.joinToString(",") { id(it) }).apply()
+            }
+        }
         // Çubuk 4 yere çıkınca (25 Aralık 2026) Vakitler açıksa ve çubukta değilse bir kez eklenir
         if (!sp.getBoolean("features.bar.v2", false)) {
             sp.edit().putBoolean("features.bar.v2", true).apply()

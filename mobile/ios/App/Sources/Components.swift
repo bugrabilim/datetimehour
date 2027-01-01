@@ -483,3 +483,25 @@ extension View {
             .toolbar { ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1).accessibilityHidden(true) } }
     }
 }
+
+/// Hava ve Vakitler'in üst satırı (1 Ocak 2027, patronun isteği): solda konum, sağda konumla aynı boyda yazıyla
+/// "Daha fazla"; ikisi de köşeden içeride (Android'de TopPlaceRow)
+struct TopPlaceRow<Place: View>: View {
+    var onMore: (() -> Void)?
+    @ViewBuilder var place: () -> Place
+
+    var body: some View {
+        HStack {
+            place()
+            Spacer(minLength: 12)
+            if let onMore {
+                Button(action: onMore) {
+                    Text(L("common.more")).font(.headline).foregroundStyle(Theme.accent).lineLimit(1)
+                        .frame(minHeight: 44).padding(.horizontal, 4).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 6)
+    }
+}

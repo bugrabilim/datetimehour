@@ -1,5 +1,6 @@
 package tr.bumba.time
 
+import androidx.compose.ui.draw.clip
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -279,7 +280,9 @@ object CalView {
         if (loaded) return
         loaded = true
         val sp = Prefs.store
-        week = sp.getBoolean("cal.weekNo", true)
+        // Hafta numaraları hep açık (1 Ocak 2027, patronun isteği: "…"daki seçim kalktı)
+        week = true
+        OnThisDay.loadShow()
         hijri = sp.getBoolean("cal.hijri", false)
         // Hafta ve gün görünümleri 25 Aralık 2026'da kalktı (sadeleştirme): eski kayıt ay görünümüne döner
         mode = (sp.getString("cal.mode", "month") ?: "month").takeIf { it in listOf("month", "agenda", "year") } ?: "month"
@@ -329,35 +332,34 @@ private fun CalViewMenu() {
     IconButton(onClick = { open = true }) { Icon(Icons.Filled.MoreHoriz, L("common.more"), tint = Theme.c.accent) }
     // Her sayfadaki gibi alttan açılan "Daha fazla" penceresi (1 Ocak 2027)
     if (open) MoreSheet({ open = false }) {
-        var week by remember { mutableStateOf(CalView.week) }
         var hijri by remember { mutableStateOf(CalView.hijri) }
-        ToggleRow("calendar", Theme.c.accent, L("cal.weekNo"), "", week) { week = it; CalView.week = it; CalView.save() }
         ToggleRow("star_crescent", Theme.c.accent, L("cal.hijriDays"), "", hijri) { hijri = it; CalView.hijri = it; CalView.save() }
+        // Tarihte bugün takvimin altında (varsayılan açık)
+        ToggleRow("scroll", Theme.c.accent, L("otd.h1"), "", OnThisDay.show) { OnThisDay.saveShow(it) }
         MoreSheetRow(L("calendars.title"), "globe", WorldHol.countryName(CalView.country)) { open = false; countryOpen = true }
     }
     if (countryOpen) CalCountryDialog { countryOpen = false }
 }
 
-/** Takvimin altında günün sözü ve tarihte bugün (takvim yaprağından; 1 Ocak 2027, patronun isteği) */
+/** Takvimin altında tarihte bugün (en çok 5 kayıt, dokununca Vikipedi maddesi; "…" menüsünden kapatılır). Günün sözü
+ *  1 Ocak 2027'de kalktı (patronun isteği). */
 @Composable
 private fun CalDayExtras(day: LocalDate) {
+    if (!OnThisDay.show) return
     val context = LocalContext.current
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Sayings.today(context, day)?.let { s ->
-            AppCard {
-                SectionTitle(L("leaf.saying"))
-                Text("“$s”", color = Theme.c.text, fontSize = 18.sp, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic)
-            }
-        }
-        val otd = OnThisDay.items(context, day)
-        if (otd.isNotEmpty()) AppCard {
-            SectionTitle(L("otd.h1"))
-            for (it in otd) {
+    val otd = OnThisDay.items(context, day).take(5)
+    if (otd.isEmpty()) return
+    AppCard {
+        SectionTitle(L("otd.h1"))
+        for (it in otd) {
+            val url = it.url
+            Column(Modifier.fillMaxWidth()
+                .then(if (url != null) Modifier.clickable { Support.open(context, url) } else Modifier).padding(vertical = 4.dp)) {
                 IconText(it.icon, "${it.year} · ${it.title}", Theme.c.text, fontSize = 15.sp, iconColor = Theme.c.sage)
                 if (it.desc.isNotEmpty()) Text(it.desc, color = Theme.c.muted, fontSize = 12.sp)
             }
-            Text("Wikidata (CC0)", color = Theme.c.muted, fontSize = 11.sp)
         }
+        Text("Wikidata (CC0)", color = Theme.c.muted, fontSize = 11.sp)
     }
 }
 

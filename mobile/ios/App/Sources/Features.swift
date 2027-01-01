@@ -166,6 +166,11 @@ enum Features {
             defaults.set(true, forKey: "features.bar.v3")
             if !b3.contains(.world), b3.count < barMax { b3.append(.world) }
         }
+        // 1 Ocak 2027 (patronun isteği): Dünya Takvim'den önceyse ikisi bir kez yer değiştirir
+        if !defaults.bool(forKey: "features.bar.v4") {
+            defaults.set(true, forKey: "features.bar.v4")
+            if let w = b3.firstIndex(of: .world), let c = b3.firstIndex(of: .calendar), w < c { b3.swapAt(w, c) }
+        }
         saveBar(b3)
         defaults.removeObject(forKey: toolsKey)
         // Tanıtımın yeni sürümü (sorulu akış, 1.1) önceki kullanıcıya da bir kez açılır

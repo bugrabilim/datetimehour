@@ -2,6 +2,7 @@ package tr.bumba.time
 
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.contentDescription
@@ -175,6 +176,19 @@ fun SubBar(title: String, onBack: (() -> Unit)? = null, showTitle: Boolean = tru
         // Başlıksız sayfa (docs/tasarim-ilkeleri-2026-12.md madde 1): ad yalnız ekran okuyucuya
         if (showTitle) PageTitle(title, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 6.dp))
         else Box(Modifier.semantics { heading(); contentDescription = title })
+    }
+}
+
+/** Hava ve Vakitler'in üst satırı (1 Ocak 2027, patronun isteği): solda konum, sağda konumla aynı boyda yazıyla
+ *  "Daha fazla"; ikisi de köşeden içeride. iOS'ta TopPlaceRow. */
+@Composable
+fun TopPlaceRow(onMore: (() -> Unit)?, place: @Composable () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 4.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.weight(1f)) { place() }
+        if (onMore != null) Text(L("common.more"), color = Theme.c.accent, fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).clickable(onClick = onMore)
+                .wrapContentHeight(Alignment.CenterVertically).padding(horizontal = 8.dp))
     }
 }
 
