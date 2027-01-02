@@ -2822,6 +2822,9 @@
     <string name="notify_adhan_azeez">Aaqib Azeez (5 s)</string>
     <string name="notify_adhan_medina">Medina, Prophet\'s Mosque (18 s)</string>
     <string name="notify_adhan_credit_medina">Adhan recording: ejaz215 (Freesound), Wikimedia Commons, CC BY 3.0; first phrase, trimmed and loudness-normalised.</string>
+    <string name="notify_adhan_credit_mecca">Adhan recording: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; trimmed, loudness evened.</string>
+    <string name="notify_adhan_credit_medina2">Adhan recording: B9., Wikimedia Commons, PD; trimmed, loudness evened.</string>
+    <string name="notify_adhan_credit_malmo">Adhan recording: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; trimmed, loudness evened.</string>
     <string name="alarm_music">Music</string>
     <string name="alarm_music_none">None (alarm sound)</string>
     <string name="alarm_music_library">Choose from music library</string>
@@ -4493,6 +4496,9 @@
     <string name="quran_listen">Listen to the surah</string>
     <string name="quran_tafsir">Tafsir</string>
     <string name="notify_adhan_full">Aaqib Azeez, full adhan (85 s)</string>
+    <string name="notify_adhan_mecca">Mecca, Masjid al-Haram (22 s)</string>
+    <string name="notify_adhan_medina2">Medina, evening adhan (26 s)</string>
+    <string name="notify_adhan_malmo">Malmö, Eid morning (29 s)</string>
     <string name="notify_adhan_fullNote">On iPhone the notification sound stops at 30 seconds; if the app is open, the full adhan plays.</string>
     <string name="quran_tajweed">Tajweed colours</string>
     <string name="quran_tj_madd">Madd (prolongation)</string>

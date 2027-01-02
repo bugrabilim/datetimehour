@@ -374,7 +374,7 @@ struct LegalLinksSection: View {
             Link(L("settings.privacy"), destination: SiteLinks.privacy)
                 .tint(Theme.accent)
             Text(L("about.credits")).font(.footnote).foregroundStyle(Theme.muted)
-            ForEach(AdhanVoice.allCases, id: \.rawValue) { Text($0.credit).font(.footnote).foregroundStyle(Theme.muted) }
+            ForEach(AdhanVoice.allCases.filter { $0 != .full }, id: \.rawValue) { Text($0.credit).font(.footnote).foregroundStyle(Theme.muted) }
             Link(L("about.license"), destination: URL(string: "https://github.com/basmilius/meteocons/blob/main/LICENSE")!)
                 .font(.footnote)
                 .tint(Theme.accent)

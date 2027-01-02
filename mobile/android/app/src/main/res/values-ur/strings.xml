@@ -2822,6 +2822,9 @@
     <string name="notify_adhan_azeez">Aaqib Azeez (5 سیکنڈ)</string>
     <string name="notify_adhan_medina">مدینہ، مسجدِ نبوی (18 سیکنڈ)</string>
     <string name="notify_adhan_credit_medina">اذان کی ریکارڈنگ: ejaz215 (Freesound)، ویکی میڈیا کامنز، CC BY 3.0؛ پہلا جملہ، کاٹ کر آواز برابر کی گئی۔</string>
+    <string name="notify_adhan_credit_mecca">اذان کی ریکارڈنگ: Seyfula Islam (YouTube)، ویکی میڈیا کامنز، CC BY 3.0؛ مختصر کی گئی، آواز برابر کی گئی۔</string>
+    <string name="notify_adhan_credit_medina2">اذان کی ریکارڈنگ: B9.، ویکی میڈیا کامنز، PD؛ مختصر کی گئی، آواز برابر کی گئی۔</string>
+    <string name="notify_adhan_credit_malmo">اذان کی ریکارڈنگ: Besim Azemi, Islamic Center Malmö (YouTube)، ویکی میڈیا کامنز، CC BY 3.0؛ مختصر کی گئی، آواز برابر کی گئی۔</string>
     <string name="alarm_music">موسیقی</string>
     <string name="alarm_music_none">کوئی نہیں (الارم کی آواز)</string>
     <string name="alarm_music_library">موسیقی لائبریری سے چنیں</string>
@@ -4493,6 +4496,9 @@
     <string name="quran_listen">سورت سنیں</string>
     <string name="quran_tafsir">تفسیر</string>
     <string name="notify_adhan_full">Aaqib Azeez، مکمل اذان (85 سیکنڈ)</string>
+    <string name="notify_adhan_mecca">مکہ، مسجدِ حرام (22 سیکنڈ)</string>
+    <string name="notify_adhan_medina2">مدینہ، مغرب کی اذان (26 سیکنڈ)</string>
+    <string name="notify_adhan_malmo">مالمو، عید کی صبح (29 سیکنڈ)</string>
     <string name="notify_adhan_fullNote">iPhone پر اطلاع کی آواز 30 سیکنڈ پر رک جاتی ہے؛ ایپ کھلی ہو تو پوری اذان چلتی ہے۔</string>
     <string name="quran_tajweed">تجوید کے رنگ</string>
     <string name="quran_tj_madd">مد</string>

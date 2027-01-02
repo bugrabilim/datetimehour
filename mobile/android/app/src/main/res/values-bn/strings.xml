@@ -2822,6 +2822,9 @@
     <string name="notify_adhan_azeez">আকিব আজিজ (5 সে.)</string>
     <string name="notify_adhan_medina">মদিনা, মসজিদে নববী (18 সে.)</string>
     <string name="notify_adhan_credit_medina">আজানের রেকর্ডিং: ejaz215 (Freesound), Wikimedia Commons, CC BY 3.0; প্রথম বাক্য, ছাঁটা ও শব্দমাত্রা সমান করা।</string>
+    <string name="notify_adhan_credit_mecca">আজানের রেকর্ডিং: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; ছোট করা ও আওয়াজ সমান করা হয়েছে।</string>
+    <string name="notify_adhan_credit_medina2">আজানের রেকর্ডিং: B9., Wikimedia Commons, PD; ছোট করা ও আওয়াজ সমান করা হয়েছে।</string>
+    <string name="notify_adhan_credit_malmo">আজানের রেকর্ডিং: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; ছোট করা ও আওয়াজ সমান করা হয়েছে।</string>
     <string name="alarm_music">সংগীত</string>
     <string name="alarm_music_none">নেই (অ্যালার্মের শব্দ)</string>
     <string name="alarm_music_library">সংগীত লাইব্রেরি থেকে বাছুন</string>
@@ -4493,6 +4496,9 @@
     <string name="quran_listen">সূরা শুনুন</string>
     <string name="quran_tafsir">তাফসির</string>
     <string name="notify_adhan_full">Aaqib Azeez, পূর্ণ আজান (85 সেকেন্ড)</string>
+    <string name="notify_adhan_mecca">মক্কা, মসজিদুল হারাম (22 সে.)</string>
+    <string name="notify_adhan_medina2">মদিনা, মাগরিবের আজান (26 সে.)</string>
+    <string name="notify_adhan_malmo">মালমো, ঈদের সকাল (29 সে.)</string>
     <string name="notify_adhan_fullNote">iPhone-এ বিজ্ঞপ্তির শব্দ 30 সেকেন্ডে থেমে যায়; অ্যাপ খোলা থাকলে পুরো আজান বাজে।</string>
     <string name="quran_tajweed">তাজবিদের রং</string>
     <string name="quran_tj_madd">মাদ</string>

@@ -2822,6 +2822,9 @@
     <string name="notify_adhan_azeez">Aaqib Azeez（5秒）</string>
     <string name="notify_adhan_medina">マディーナ、預言者のモスク（18秒）</string>
     <string name="notify_adhan_credit_medina">アザーンの録音：ejaz215（Freesound）、Wikimedia Commons、CC BY 3.0、最初の一節を切り出し音量を調整。</string>
+    <string name="notify_adhan_credit_mecca">アザーンの録音：Seyfula Islam (YouTube)、Wikimedia Commons、CC BY 3.0（短縮、音量を調整）。</string>
+    <string name="notify_adhan_credit_medina2">アザーンの録音：B9.、Wikimedia Commons、PD（短縮、音量を調整）。</string>
+    <string name="notify_adhan_credit_malmo">アザーンの録音：Besim Azemi, Islamic Center Malmö (YouTube)、Wikimedia Commons、CC BY 3.0（短縮、音量を調整）。</string>
     <string name="alarm_music">音楽</string>
     <string name="alarm_music_none">なし（アラーム音）</string>
     <string name="alarm_music_library">ミュージックライブラリから選ぶ</string>
@@ -4493,6 +4496,9 @@
     <string name="quran_listen">スーラを聴く</string>
     <string name="quran_tafsir">タフシール</string>
     <string name="notify_adhan_full">Aaqib Azeez、アザーン全体（85秒）</string>
+    <string name="notify_adhan_mecca">マッカ、ハラーム・モスク（22秒）</string>
+    <string name="notify_adhan_medina2">マディーナ、夕方のアザーン（26秒）</string>
+    <string name="notify_adhan_malmo">マルメ、イードの朝（29秒）</string>
     <string name="notify_adhan_fullNote">iPhoneでは通知音は30秒で止まります。アプリが開いていればアザーン全体が流れます。</string>
     <string name="quran_tajweed">タジュウィードの色分け</string>
     <string name="quran_tj_madd">マッド（長音）</string>

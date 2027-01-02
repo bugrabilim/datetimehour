@@ -2822,6 +2822,9 @@
     <string name="notify_adhan_azeez">Aaqib Azeez（5秒）</string>
     <string name="notify_adhan_medina">麦地那，先知清真寺（18秒）</string>
     <string name="notify_adhan_credit_medina">宣礼录音：ejaz215（Freesound），Wikimedia Commons，CC BY 3.0；第一句，已剪辑并统一响度。</string>
+    <string name="notify_adhan_credit_mecca">宣礼录音：Seyfula Islam (YouTube)，Wikimedia Commons，CC BY 3.0（已剪辑并统一音量）。</string>
+    <string name="notify_adhan_credit_medina2">宣礼录音：B9.，Wikimedia Commons，PD（已剪辑并统一音量）。</string>
+    <string name="notify_adhan_credit_malmo">宣礼录音：Besim Azemi, Islamic Center Malmö (YouTube)，Wikimedia Commons，CC BY 3.0（已剪辑并统一音量）。</string>
     <string name="alarm_music">音乐</string>
     <string name="alarm_music_none">无（闹钟声音）</string>
     <string name="alarm_music_library">从资料库选择</string>
@@ -4493,6 +4496,9 @@
     <string name="quran_listen">收听本章</string>
     <string name="quran_tafsir">经注</string>
     <string name="notify_adhan_full">Aaqib Azeez，完整宣礼（85秒）</string>
+    <string name="notify_adhan_mecca">麦加，禁寺（22秒）</string>
+    <string name="notify_adhan_medina2">麦地那，昏礼宣礼（26秒）</string>
+    <string name="notify_adhan_malmo">马尔默，开斋节清晨（29秒）</string>
     <string name="notify_adhan_fullNote">在iPhone上通知音30秒后停止；应用打开时会播放完整宣礼。</string>
     <string name="quran_tajweed">泰吉威德颜色</string>
     <string name="quran_tj_madd">延长（麦德）</string>

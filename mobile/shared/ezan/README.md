@@ -82,7 +82,18 @@ ffmpeg -i clip.wav -c:a libvorbis -q:a 4 mobile/android/app/src/main/res/raw/eza
 - Sabah Fakhry kaydı ("public domain" beyanı dayanaksız), Cambridge Kahire (CC BY-NC-ND), everyayah/QuranicAudio
   (yalnız kişisel kullanım): uygulamaya konamaz.
 
-## Adaylar (2 Ocak 2027, sahibin dinlemesi bekleniyor)
+## Eklenenler (2 Ocak 2027, patronun seçimi: 1, 6, 10)
+
+| Kimlik | Kaynak | Lisans | Kesit |
+|---|---|---|---|
+| `mecca` | Commons "Adhan, Great Mosque of Mecca - Jan 21, 2013.webm" (Seyfula Islam, YouTube KYi-PuOqVnA; SHA-256 `f4acc1bc…eb5f0`) | CC BY 3.0 | 7,8–15,1 + 0,5 sn boşluk + 17,7–32,0 (iki tekbir cümlesi, 22,1 sn) |
+| `medina2` | Commons "Oración Al-Azzan.ogg" (B9., Medine akşam; SHA-256 `c1530b7c…e95e9`) | PD-self | 0,45–12,6 + 0,6 + 16,85–29,9 (25,8 sn) |
+| `malmo` | Commons "Eid al-Fitr Fajr azan at Malmö Mosque - 19 August 2012.webm" (Besim Azemi, Islamic Center Malmö, YouTube 0IHfm4Y82xA; SHA-256 `899a3325…c1742`) | CC BY 3.0 | 12,95–25,85 + 0,25 + 30,7–46,95: iki tekbir cümlesi, aradaki sessizlik kısaltıldı (patron: "iki aşamalı ve ikiye bölerek"), iOS 30 sn sınırı için 29,4 sn |
+
+Her parçada başta 0,08 sn, sonda 0,35/0,6 sn yumuşatma, `loudnorm` (−16 LUFS); iOS IMA4 `ezan-<kimlik>.caf`,
+Android `res/raw/ezan_<kimlik>.ogg` (Vorbis q4). Atıf `notify.adhan.credit.<kimlik>` (22 dil), üye ol ekranında.
+
+## Adaylar (2 Ocak 2027)
 
 İndirme: `.github/workflows/fetch-audio.yml` (geliştirme ortamı Wikimedia'dan 429 alıyor). Lisanslar dosya sayfasından:
 

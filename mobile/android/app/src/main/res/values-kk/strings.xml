@@ -2822,6 +2822,9 @@
     <string name="notify_adhan_azeez">Aaqib Azeez (5 с)</string>
     <string name="notify_adhan_medina">Мәдина, Пайғамбар мешіті (18 с)</string>
     <string name="notify_adhan_credit_medina">Азан жазбасы: ejaz215 (Freesound), Wikimedia Commons, CC BY 3.0; бірінші сөйлем, кесілген және дауыс деңгейі теңестірілген.</string>
+    <string name="notify_adhan_credit_mecca">Азан жазбасы: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; қысқартылған, дыбыс деңгейі теңестірілген.</string>
+    <string name="notify_adhan_credit_medina2">Азан жазбасы: B9., Wikimedia Commons, PD; қысқартылған, дыбыс деңгейі теңестірілген.</string>
+    <string name="notify_adhan_credit_malmo">Азан жазбасы: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; қысқартылған, дыбыс деңгейі теңестірілген.</string>
     <string name="alarm_music">Музыка</string>
     <string name="alarm_music_none">Жоқ (оятқыш дыбысы)</string>
     <string name="alarm_music_library">Музыка кітапханасынан таңдау</string>
@@ -4493,6 +4496,9 @@
     <string name="quran_listen">Сүрені тыңдау</string>
     <string name="quran_tafsir">Тәпсір</string>
     <string name="notify_adhan_full">Aaqib Azeez, толық азан (85 с)</string>
+    <string name="notify_adhan_mecca">Мекке, Әл-Харам мешіті (22 с)</string>
+    <string name="notify_adhan_medina2">Мәдина, ақшам азаны (26 с)</string>
+    <string name="notify_adhan_malmo">Мальмё, айт таңы (29 с)</string>
     <string name="notify_adhan_fullNote">iPhone-да хабарландыру дыбысы 30 секундта тоқтайды; қолданба ашық болса, азан толық ойналады.</string>
     <string name="quran_tajweed">Тәжуид түстері</string>
     <string name="quran_tj_madd">Мәд</string>

@@ -2822,6 +2822,9 @@
     <string name="notify_adhan_azeez">Aaqib Azeez(5초)</string>
     <string name="notify_adhan_medina">메디나, 예언자의 모스크(18초)</string>
     <string name="notify_adhan_credit_medina">아잔 녹음: ejaz215(Freesound), Wikimedia Commons, CC BY 3.0, 첫 구절을 잘라 음량을 맞춤.</string>
+    <string name="notify_adhan_credit_mecca">아잔 녹음: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0(잘라 냄, 음량 조정).</string>
+    <string name="notify_adhan_credit_medina2">아잔 녹음: B9., Wikimedia Commons, PD(잘라 냄, 음량 조정).</string>
+    <string name="notify_adhan_credit_malmo">아잔 녹음: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0(잘라 냄, 음량 조정).</string>
     <string name="alarm_music">음악</string>
     <string name="alarm_music_none">없음(알람 소리)</string>
     <string name="alarm_music_library">음악 보관함에서 고르기</string>
@@ -4493,6 +4496,9 @@
     <string name="quran_listen">수라 듣기</string>
     <string name="quran_tafsir">타프시르</string>
     <string name="notify_adhan_full">Aaqib Azeez, 아잔 전체(85초)</string>
+    <string name="notify_adhan_mecca">메카, 하람 모스크(22초)</string>
+    <string name="notify_adhan_medina2">메디나, 저녁 아잔(26초)</string>
+    <string name="notify_adhan_malmo">말뫼, 명절 아침(29초)</string>
     <string name="notify_adhan_fullNote">iPhone에서는 알림음이 30초에서 끊깁니다. 앱이 열려 있으면 아잔 전체가 재생됩니다.</string>
     <string name="quran_tajweed">타즈위드 색상</string>
     <string name="quran_tj_madd">맛드(장음)</string>

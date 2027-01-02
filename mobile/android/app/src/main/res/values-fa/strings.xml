@@ -2822,6 +2822,9 @@
     <string name="notify_adhan_azeez">Aaqib Azeez (5 ثانیه)</string>
     <string name="notify_adhan_medina">مدینه، مسجدالنبی (18 ثانیه)</string>
     <string name="notify_adhan_credit_medina">ضبط اذان: ejaz215 (Freesound)، ویکی‌انبار، CC BY 3.0؛ جملهٔ نخست، بریده و با بلندی یکسان‌شده.</string>
+    <string name="notify_adhan_credit_mecca">ضبط اذان: Seyfula Islam (YouTube)، ویکی‌انبار، CC BY 3.0؛ کوتاه‌شده و هم‌سطح‌شده.</string>
+    <string name="notify_adhan_credit_medina2">ضبط اذان: B9.، ویکی‌انبار، PD؛ کوتاه‌شده و هم‌سطح‌شده.</string>
+    <string name="notify_adhan_credit_malmo">ضبط اذان: Besim Azemi, Islamic Center Malmö (YouTube)، ویکی‌انبار، CC BY 3.0؛ کوتاه‌شده و هم‌سطح‌شده.</string>
     <string name="alarm_music">موسیقی</string>
     <string name="alarm_music_none">هیچ‌کدام (صدای هشدار)</string>
     <string name="alarm_music_library">انتخاب از کتابخانهٔ موسیقی</string>
@@ -4493,6 +4496,9 @@
     <string name="quran_listen">شنیدن سوره</string>
     <string name="quran_tafsir">تفسیر</string>
     <string name="notify_adhan_full">Aaqib Azeez، اذان کامل (85 ثانیه)</string>
+    <string name="notify_adhan_mecca">مکه، مسجدالحرام (22 ثانیه)</string>
+    <string name="notify_adhan_medina2">مدینه، اذان مغرب (26 ثانیه)</string>
+    <string name="notify_adhan_malmo">مالمو، صبح عید (29 ثانیه)</string>
     <string name="notify_adhan_fullNote">در iPhone صدای اعلان پس از 30 ثانیه قطع می‌شود؛ اگر برنامه باز باشد، اذان کامل پخش می‌شود.</string>
     <string name="quran_tajweed">رنگ‌های تجوید</string>
     <string name="quran_tj_madd">مد</string>

@@ -2822,6 +2822,9 @@
     <string name="notify_adhan_azeez">Aaqib Azeez (5 s)</string>
     <string name="notify_adhan_medina">Medina, Masjid ng Propeta (18 s)</string>
     <string name="notify_adhan_credit_medina">Rekording ng adhan: ejaz215 (Freesound), Wikimedia Commons, CC BY 3.0; unang parirala, ginupit at inayos ang lakas.</string>
+    <string name="notify_adhan_credit_mecca">Rekording ng adhan: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; pinaikli, pinantay ang lakas.</string>
+    <string name="notify_adhan_credit_medina2">Rekording ng adhan: B9., Wikimedia Commons, PD; pinaikli, pinantay ang lakas.</string>
+    <string name="notify_adhan_credit_malmo">Rekording ng adhan: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; pinaikli, pinantay ang lakas.</string>
     <string name="alarm_music">Musika</string>
     <string name="alarm_music_none">Wala (tunog ng alarma)</string>
     <string name="alarm_music_library">Pumili sa music library</string>
@@ -4493,6 +4496,9 @@
     <string name="quran_listen">Pakinggan ang surah</string>
     <string name="quran_tafsir">Tafsir</string>
     <string name="notify_adhan_full">Aaqib Azeez, buong adhan (85 s)</string>
+    <string name="notify_adhan_mecca">Mecca, Masjid al-Haram (22 s)</string>
+    <string name="notify_adhan_medina2">Medina, adhan sa gabi (26 s)</string>
+    <string name="notify_adhan_malmo">Malmö, umaga ng Eid (29 s)</string>
     <string name="notify_adhan_fullNote">Sa iPhone, humihinto ang tunog ng abiso sa 30 segundo; kung bukas ang app, buong adhan ang tumutugtog.</string>
     <string name="quran_tajweed">Kulay ng tajweed</string>
     <string name="quran_tj_madd">Madd (pagpapahaba)</string>

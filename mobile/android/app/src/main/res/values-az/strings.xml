@@ -2822,6 +2822,9 @@
     <string name="notify_adhan_azeez">Aaqib Azeez (5 san)</string>
     <string name="notify_adhan_medina">Mədinə, Məscidi-Nəbəvi (18 san)</string>
     <string name="notify_adhan_credit_medina">Azan qeydi: ejaz215 (Freesound), Wikimedia Commons, CC BY 3.0; ilk cümlə, qısaldılıb və səs səviyyəsi bərabərləşdirilib.</string>
+    <string name="notify_adhan_credit_mecca">Azan qeydi: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; qısaldılıb, səs səviyyəsi bərabərləşdirilib.</string>
+    <string name="notify_adhan_credit_medina2">Azan qeydi: B9., Wikimedia Commons, PD; qısaldılıb, səs səviyyəsi bərabərləşdirilib.</string>
+    <string name="notify_adhan_credit_malmo">Azan qeydi: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; qısaldılıb, səs səviyyəsi bərabərləşdirilib.</string>
     <string name="alarm_music">Musiqi</string>
     <string name="alarm_music_none">Yoxdur (zəng səsi)</string>
     <string name="alarm_music_library">Musiqi arxivindən seç</string>
@@ -4493,6 +4496,9 @@
     <string name="quran_listen">Surəni dinlə</string>
     <string name="quran_tafsir">Təfsir</string>
     <string name="notify_adhan_full">Aaqib Azeez, tam azan (85 san)</string>
+    <string name="notify_adhan_mecca">Məkkə, Məscidül-Həram (22 san)</string>
+    <string name="notify_adhan_medina2">Mədinə, axşam azanı (26 san)</string>
+    <string name="notify_adhan_malmo">Malmö, bayram səhəri (29 san)</string>
     <string name="notify_adhan_fullNote">iPhone-da bildiriş səsi 30 saniyədə kəsilir; tətbiq açıqdırsa azanın hamısı səslənir.</string>
     <string name="quran_tajweed">Təcvid rəngləri</string>
     <string name="quran_tj_madd">Məd</string>

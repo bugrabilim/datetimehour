@@ -2822,6 +2822,9 @@
     <string name="notify_adhan_azeez">Aaqib Azeez (5 s)</string>
     <string name="notify_adhan_medina">Medina, Prophetenmoschee (18 s)</string>
     <string name="notify_adhan_credit_medina">Adhan-Aufnahme: ejaz215 (Freesound), Wikimedia Commons, CC BY 3.0; erster Satz, gekürzt und in der Lautstärke angeglichen.</string>
+    <string name="notify_adhan_credit_mecca">Adhan-Aufnahme: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; gekürzt, Lautstärke angeglichen.</string>
+    <string name="notify_adhan_credit_medina2">Adhan-Aufnahme: B9., Wikimedia Commons, PD; gekürzt, Lautstärke angeglichen.</string>
+    <string name="notify_adhan_credit_malmo">Adhan-Aufnahme: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; gekürzt, Lautstärke angeglichen.</string>
     <string name="alarm_music">Musik</string>
     <string name="alarm_music_none">Keine (Weckton)</string>
     <string name="alarm_music_library">Aus der Musikmediathek wählen</string>
@@ -4493,6 +4496,9 @@
     <string name="quran_listen">Sure anhören</string>
     <string name="quran_tafsir">Tafsir</string>
     <string name="notify_adhan_full">Aaqib Azeez, ganzer Adhan (85 s)</string>
+    <string name="notify_adhan_mecca">Mekka, Heilige Moschee (22 s)</string>
+    <string name="notify_adhan_medina2">Medina, Abend-Adhan (26 s)</string>
+    <string name="notify_adhan_malmo">Malmö, Festmorgen (29 s)</string>
     <string name="notify_adhan_fullNote">Auf dem iPhone endet der Mitteilungston nach 30 Sekunden; ist die App geöffnet, wird der ganze Adhan gespielt.</string>
     <string name="quran_tajweed">Tadschwid-Farben</string>
     <string name="quran_tj_madd">Madd (Dehnung)</string>

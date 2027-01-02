@@ -386478,6 +386478,417 @@
         }
       }
     },
+    "notify.adhan.credit.mecca": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezan kaydı: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; kısaltıldı, ses düzeyi eşitlendi."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adhan recording: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; trimmed, loudness evened."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adhan-Aufnahme: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; gekürzt, Lautstärke angeglichen."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azan qeydi: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; qısaldılıb, səs səviyyəsi bərabərləşdirilib."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الأذان: Seyfula Islam (YouTube)، ويكيميديا كومنز، CC BY 3.0؛ مع القص ومعادلة مستوى الصوت."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekaman azan: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; dipotong, volume diseimbangkan."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اذان کی ریکارڈنگ: Seyfula Islam (YouTube)، ویکی میڈیا کامنز، CC BY 3.0؛ مختصر کی گئی، آواز برابر کی گئی۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضبط اذان: Seyfula Islam (YouTube)، ویکی‌انبار، CC BY 3.0؛ کوتاه‌شده و هم‌سطح‌شده."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement de l’adhan : Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0 ; raccourci, volume égalisé."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запись азана: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; сокращено, громкость выровнена."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アザーンの録音：Seyfula Islam (YouTube)、Wikimedia Commons、CC BY 3.0（短縮、音量を調整）。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아잔 녹음: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0(잘라 냄, 음량 조정)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宣礼录音：Seyfula Islam (YouTube)，Wikimedia Commons，CC BY 3.0（已剪辑并统一音量）。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekording ng adhan: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; pinaikli, pinantay ang lakas."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เสียงอะซาน: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; ตัดให้สั้นและปรับระดับเสียง"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabación del adhan: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; recortada, volumen igualado."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravação do adhan: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; recortada, volume equalizado."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अज़ान की रिकॉर्डिंग: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; छोटी की गई, आवाज़ बराबर की गई।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজানের রেকর্ডিং: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; ছোট করা ও আওয়াজ সমান করা হয়েছে।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rakaman azan: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; dipendekkan, kelantangan diseimbangkan."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azon yozuvi: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; qisqartirilgan, ovoz balandligi tenglashtirilgan."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Азан жазбасы: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; қысқартылған, дыбыс деңгейі теңестірілген."
+          }
+        }
+      }
+    },
+    "notify.adhan.credit.medina2": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezan kaydı: B9., Wikimedia Commons, PD; kısaltıldı, ses düzeyi eşitlendi."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adhan recording: B9., Wikimedia Commons, PD; trimmed, loudness evened."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adhan-Aufnahme: B9., Wikimedia Commons, PD; gekürzt, Lautstärke angeglichen."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azan qeydi: B9., Wikimedia Commons, PD; qısaldılıb, səs səviyyəsi bərabərləşdirilib."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الأذان: B9.، ويكيميديا كومنز، PD؛ مع القص ومعادلة مستوى الصوت."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekaman azan: B9., Wikimedia Commons, PD; dipotong, volume diseimbangkan."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اذان کی ریکارڈنگ: B9.، ویکی میڈیا کامنز، PD؛ مختصر کی گئی، آواز برابر کی گئی۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضبط اذان: B9.، ویکی‌انبار، PD؛ کوتاه‌شده و هم‌سطح‌شده."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement de l’adhan : B9., Wikimedia Commons, PD ; raccourci, volume égalisé."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запись азана: B9., Wikimedia Commons, PD; сокращено, громкость выровнена."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アザーンの録音：B9.、Wikimedia Commons、PD（短縮、音量を調整）。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아잔 녹음: B9., Wikimedia Commons, PD(잘라 냄, 음량 조정)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宣礼录音：B9.，Wikimedia Commons，PD（已剪辑并统一音量）。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekording ng adhan: B9., Wikimedia Commons, PD; pinaikli, pinantay ang lakas."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เสียงอะซาน: B9., Wikimedia Commons, PD; ตัดให้สั้นและปรับระดับเสียง"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabación del adhan: B9., Wikimedia Commons, PD; recortada, volumen igualado."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravação do adhan: B9., Wikimedia Commons, PD; recortada, volume equalizado."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अज़ान की रिकॉर्डिंग: B9., Wikimedia Commons, PD; छोटी की गई, आवाज़ बराबर की गई।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজানের রেকর্ডিং: B9., Wikimedia Commons, PD; ছোট করা ও আওয়াজ সমান করা হয়েছে।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rakaman azan: B9., Wikimedia Commons, PD; dipendekkan, kelantangan diseimbangkan."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azon yozuvi: B9., Wikimedia Commons, PD; qisqartirilgan, ovoz balandligi tenglashtirilgan."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Азан жазбасы: B9., Wikimedia Commons, PD; қысқартылған, дыбыс деңгейі теңестірілген."
+          }
+        }
+      }
+    },
+    "notify.adhan.credit.malmo": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezan kaydı: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; kısaltıldı, ses düzeyi eşitlendi."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adhan recording: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; trimmed, loudness evened."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adhan-Aufnahme: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; gekürzt, Lautstärke angeglichen."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azan qeydi: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; qısaldılıb, səs səviyyəsi bərabərləşdirilib."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الأذان: Besim Azemi, Islamic Center Malmö (YouTube)، ويكيميديا كومنز، CC BY 3.0؛ مع القص ومعادلة مستوى الصوت."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekaman azan: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; dipotong, volume diseimbangkan."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اذان کی ریکارڈنگ: Besim Azemi, Islamic Center Malmö (YouTube)، ویکی میڈیا کامنز، CC BY 3.0؛ مختصر کی گئی، آواز برابر کی گئی۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضبط اذان: Besim Azemi, Islamic Center Malmö (YouTube)، ویکی‌انبار، CC BY 3.0؛ کوتاه‌شده و هم‌سطح‌شده."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement de l’adhan : Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0 ; raccourci, volume égalisé."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запись азана: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; сокращено, громкость выровнена."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アザーンの録音：Besim Azemi, Islamic Center Malmö (YouTube)、Wikimedia Commons、CC BY 3.0（短縮、音量を調整）。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아잔 녹음: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0(잘라 냄, 음량 조정)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宣礼录音：Besim Azemi, Islamic Center Malmö (YouTube)，Wikimedia Commons，CC BY 3.0（已剪辑并统一音量）。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekording ng adhan: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; pinaikli, pinantay ang lakas."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เสียงอะซาน: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; ตัดให้สั้นและปรับระดับเสียง"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabación del adhan: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; recortada, volumen igualado."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravação do adhan: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; recortada, volume equalizado."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अज़ान की रिकॉर्डिंग: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; छोटी की गई, आवाज़ बराबर की गई।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজানের রেকর্ডিং: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; ছোট করা ও আওয়াজ সমান করা হয়েছে।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rakaman azan: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; dipendekkan, kelantangan diseimbangkan."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azon yozuvi: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; qisqartirilgan, ovoz balandligi tenglashtirilgan."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Азан жазбасы: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; қысқартылған, дыбыс деңгейі теңестірілген."
+          }
+        }
+      }
+    },
     "alarm.music": {
       "extractionState": "manual",
       "localizations": {
@@ -615401,6 +615812,417 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aaqib Azeez, толық азан (85 с)"
+          }
+        }
+      }
+    },
+    "notify.adhan.mecca": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mekke, Mescid-i Haram (22 sn)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mecca, Masjid al-Haram (22 s)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mekka, Heilige Moschee (22 s)"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Məkkə, Məscidül-Həram (22 san)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مكة المكرمة، المسجد الحرام (22 ثانية)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makkah, Masjidil Haram (22 dtk)"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مکہ، مسجدِ حرام (22 سیکنڈ)"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مکه، مسجدالحرام (22 ثانیه)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Mecque, Masjid al-Haram (22 s)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мекка, Запретная мечеть (22 с)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マッカ、ハラーム・モスク（22秒）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메카, 하람 모스크(22초)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "麦加，禁寺（22秒）"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mecca, Masjid al-Haram (22 s)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มักกะฮ์ มัสยิดอัลฮะรอม (22 วินาที)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Meca, Masjid al-Haram (22 s)"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meca, Masjid al-Haram (22 s)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मक्का, मस्जिद-ए-हराम (22 सेकंड)"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মক্কা, মসজিদুল হারাম (22 সে.)"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makkah, Masjidil Haram (22 s)"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makka, Masjidul Harom (22 s)"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мекке, Әл-Харам мешіті (22 с)"
+          }
+        }
+      }
+    },
+    "notify.adhan.medina2": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medine, akşam ezanı (26 sn)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medina, evening adhan (26 s)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medina, Abend-Adhan (26 s)"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mədinə, axşam azanı (26 san)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المدينة المنورة، أذان المغرب (26 ثانية)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Madinah, azan Magrib (26 dtk)"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدینہ، مغرب کی اذان (26 سیکنڈ)"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدینه، اذان مغرب (26 ثانیه)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Médine, adhan du soir (26 s)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Медина, вечерний азан (26 с)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マディーナ、夕方のアザーン（26秒）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메디나, 저녁 아잔(26초)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "麦地那，昏礼宣礼（26秒）"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medina, adhan sa gabi (26 s)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มะดีนะฮ์ อะซานเย็น (26 วินาที)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medina, adhan de la tarde (26 s)"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medina, adhan da tarde (26 s)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मदीना, मग़रिब की अज़ान (26 सेकंड)"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মদিনা, মাগরিবের আজান (26 সে.)"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Madinah, azan Maghrib (26 s)"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Madina, shom azoni (26 s)"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мәдина, ақшам азаны (26 с)"
+          }
+        }
+      }
+    },
+    "notify.adhan.malmo": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malmö, bayram sabahı (29 sn)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malmö, Eid morning (29 s)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malmö, Festmorgen (29 s)"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malmö, bayram səhəri (29 san)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مالمو، صباح العيد (29 ثانية)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malmö, pagi hari raya (29 dtk)"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مالمو، عید کی صبح (29 سیکنڈ)"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مالمو، صبح عید (29 ثانیه)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malmö, matin de l’Aïd (29 s)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мальмё, утро праздника (29 с)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マルメ、イードの朝（29秒）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "말뫼, 명절 아침(29초)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "马尔默，开斋节清晨（29秒）"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malmö, umaga ng Eid (29 s)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มัลเมอ เช้าวันอีด (29 วินาที)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malmö, mañana del Eid (29 s)"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malmö, manhã do Eid (29 s)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "माल्मो, ईद की सुबह (29 सेकंड)"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মালমো, ঈদের সকাল (29 সে.)"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malmö, pagi hari raya (29 s)"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malmyo, hayit tongi (29 s)"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мальмё, айт таңы (29 с)"
           }
         }
       }

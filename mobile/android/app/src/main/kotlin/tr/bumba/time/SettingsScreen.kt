@@ -344,6 +344,7 @@ fun LegalLinks() {
         Text(L("about.credits"), color = Theme.c.muted, fontSize = 12.sp)
         Text(L("notify.sound.adhanCredit"), color = Theme.c.muted, fontSize = 12.sp)
         Text(L("notify.adhan.credit.medina"), color = Theme.c.muted, fontSize = 12.sp)
+        for (v in listOf("mecca", "medina2", "malmo")) Text(L("notify.adhan.credit.$v"), color = Theme.c.muted, fontSize = 12.sp)
         Text(L("about.license"), Modifier.clickable { open("https://github.com/basmilius/meteocons/blob/main/LICENSE") },
             color = Theme.c.accent, fontSize = 12.sp)
         Text(L("about.licensePhosphor"), Modifier.clickable { open("https://github.com/phosphor-icons/core/blob/main/LICENSE") },

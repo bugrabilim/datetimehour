@@ -2822,6 +2822,9 @@
     <string name="notify_adhan_azeez">عاقب عزيز (5 ثوانٍ)</string>
     <string name="notify_adhan_medina">المدينة المنورة، المسجد النبوي (18 ثانية)</string>
     <string name="notify_adhan_credit_medina">تسجيل الأذان: ejaz215 (Freesound)، ويكيميديا كومنز، CC BY 3.0؛ الجملة الأولى، مقتطعة ومعادلة الصوت.</string>
+    <string name="notify_adhan_credit_mecca">تسجيل الأذان: Seyfula Islam (YouTube)، ويكيميديا كومنز، CC BY 3.0؛ مع القص ومعادلة مستوى الصوت.</string>
+    <string name="notify_adhan_credit_medina2">تسجيل الأذان: B9.، ويكيميديا كومنز، PD؛ مع القص ومعادلة مستوى الصوت.</string>
+    <string name="notify_adhan_credit_malmo">تسجيل الأذان: Besim Azemi, Islamic Center Malmö (YouTube)، ويكيميديا كومنز، CC BY 3.0؛ مع القص ومعادلة مستوى الصوت.</string>
     <string name="alarm_music">الموسيقى</string>
     <string name="alarm_music_none">لا شيء (صوت المنبّه)</string>
     <string name="alarm_music_library">اختر من مكتبة الموسيقى</string>
@@ -4493,6 +4496,9 @@
     <string name="quran_listen">استمع إلى السورة</string>
     <string name="quran_tafsir">تفسير</string>
     <string name="notify_adhan_full">Aaqib Azeez، الأذان كاملًا (85 ث)</string>
+    <string name="notify_adhan_mecca">مكة المكرمة، المسجد الحرام (22 ثانية)</string>
+    <string name="notify_adhan_medina2">المدينة المنورة، أذان المغرب (26 ثانية)</string>
+    <string name="notify_adhan_malmo">مالمو، صباح العيد (29 ثانية)</string>
     <string name="notify_adhan_fullNote">على iPhone يتوقف صوت الإشعار بعد 30 ثانية، وإذا كان التطبيق مفتوحًا يُشغَّل الأذان كاملًا.</string>
     <string name="quran_tajweed">ألوان التجويد</string>
     <string name="quran_tj_madd">المد</string>

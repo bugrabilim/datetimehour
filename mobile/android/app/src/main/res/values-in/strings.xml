@@ -2822,6 +2822,9 @@
     <string name="notify_adhan_azeez">Aaqib Azeez (5 dtk)</string>
     <string name="notify_adhan_medina">Madinah, Masjid Nabawi (18 dtk)</string>
     <string name="notify_adhan_credit_medina">Rekaman azan: ejaz215 (Freesound), Wikimedia Commons, CC BY 3.0; kalimat pertama, dipotong dan kenyaringannya dinormalkan.</string>
+    <string name="notify_adhan_credit_mecca">Rekaman azan: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; dipotong, volume diseimbangkan.</string>
+    <string name="notify_adhan_credit_medina2">Rekaman azan: B9., Wikimedia Commons, PD; dipotong, volume diseimbangkan.</string>
+    <string name="notify_adhan_credit_malmo">Rekaman azan: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; dipotong, volume diseimbangkan.</string>
     <string name="alarm_music">Musik</string>
     <string name="alarm_music_none">Tidak ada (suara alarm)</string>
     <string name="alarm_music_library">Pilih dari perpustakaan musik</string>
@@ -4493,6 +4496,9 @@
     <string name="quran_listen">Dengarkan surah</string>
     <string name="quran_tafsir">Tafsir</string>
     <string name="notify_adhan_full">Aaqib Azeez, azan lengkap (85 dtk)</string>
+    <string name="notify_adhan_mecca">Makkah, Masjidil Haram (22 dtk)</string>
+    <string name="notify_adhan_medina2">Madinah, azan Magrib (26 dtk)</string>
+    <string name="notify_adhan_malmo">Malmö, pagi hari raya (29 dtk)</string>
     <string name="notify_adhan_fullNote">Di iPhone suara notifikasi berhenti pada 30 detik; jika aplikasi terbuka, azan diputar lengkap.</string>
     <string name="quran_tajweed">Warna tajwid</string>
     <string name="quran_tj_madd">Mad</string>

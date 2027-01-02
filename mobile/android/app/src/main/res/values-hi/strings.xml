@@ -2822,6 +2822,9 @@
     <string name="notify_adhan_azeez">Aaqib Azeez (5 सेकंड)</string>
     <string name="notify_adhan_medina">मदीना, मस्जिद-ए-नबवी (18 सेकंड)</string>
     <string name="notify_adhan_credit_medina">अज़ान की रिकॉर्डिंग: ejaz215 (Freesound), Wikimedia Commons, CC BY 3.0; पहला वाक्य, काटा गया और आवाज़ सामान्य की गई।</string>
+    <string name="notify_adhan_credit_mecca">अज़ान की रिकॉर्डिंग: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; छोटी की गई, आवाज़ बराबर की गई।</string>
+    <string name="notify_adhan_credit_medina2">अज़ान की रिकॉर्डिंग: B9., Wikimedia Commons, PD; छोटी की गई, आवाज़ बराबर की गई।</string>
+    <string name="notify_adhan_credit_malmo">अज़ान की रिकॉर्डिंग: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; छोटी की गई, आवाज़ बराबर की गई।</string>
     <string name="alarm_music">संगीत</string>
     <string name="alarm_music_none">कोई नहीं (अलार्म की आवाज़)</string>
     <string name="alarm_music_library">संगीत लाइब्रेरी से चुनें</string>
@@ -4493,6 +4496,9 @@
     <string name="quran_listen">सूरह सुनें</string>
     <string name="quran_tafsir">तफ़सीर</string>
     <string name="notify_adhan_full">Aaqib Azeez, पूरी अज़ान (85 सेकंड)</string>
+    <string name="notify_adhan_mecca">मक्का, मस्जिद-ए-हराम (22 सेकंड)</string>
+    <string name="notify_adhan_medina2">मदीना, मग़रिब की अज़ान (26 सेकंड)</string>
+    <string name="notify_adhan_malmo">माल्मो, ईद की सुबह (29 सेकंड)</string>
     <string name="notify_adhan_fullNote">iPhone पर सूचना की आवाज़ 30 सेकंड पर रुक जाती है; ऐप खुला हो तो पूरी अज़ान बजती है।</string>
     <string name="quran_tajweed">तजवीद के रंग</string>
     <string name="quran_tj_madd">मद</string>

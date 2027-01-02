@@ -67,13 +67,19 @@ object NotificationSounds {
         File(dir(context), "$VERSION-${Strings.lang}-$voiceKey-${prayer.key}-$lead.wav")
 
     /** Ezan sesinin kaynak dosyası: "full" tam ezan (Aaqib Azeez, 85 sn; 27 Aralık 2026, namaz rakip analizi B2) */
-    fun adhanRes(voice: String) = when (voice) { "medina" -> R.raw.ezan_medina; "full" -> R.raw.ezan_tam; else -> R.raw.ezan }
+    fun adhanRes(voice: String) = when (voice) {
+        "medina" -> R.raw.ezan_medina; "full" -> R.raw.ezan_tam
+        // 2 Ocak 2027 (patronun seçimi): Mekke, Medine akşam, Malmö bayram sabahı (mobile/shared/ezan/README.md)
+        "mecca" -> R.raw.ezan_mecca; "medina2" -> R.raw.ezan_medina2; "malmo" -> R.raw.ezan_malmo
+        else -> R.raw.ezan
+    }
 
     /** Uygulamayla gelen ezan kesiti (seçili ses, #92), çalınabilsin diye uygulama dosyalarına bir kez kopyalanır */
     fun adhanFile(context: Context, voice: String = NotifyPrefs.adhanVoice): File {
         val (name, res) = when (voice) {
             "medina" -> "ezan-medina-v1.ogg" to R.raw.ezan_medina
             "full" -> "ezan-tam-v1.ogg" to R.raw.ezan_tam
+            "mecca", "medina2", "malmo" -> "ezan-$voice-v1.ogg" to adhanRes(voice)
             else -> "ezan-v1.ogg" to R.raw.ezan
         }
         val f = File(dir(context), name)

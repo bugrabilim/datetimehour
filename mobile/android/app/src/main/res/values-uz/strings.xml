@@ -2822,6 +2822,9 @@
     <string name="notify_adhan_azeez">Aaqib Azeez (5 s)</string>
     <string name="notify_adhan_medina">Madina, Masjidi Nabaviy (18 s)</string>
     <string name="notify_adhan_credit_medina">Azon yozuvi: ejaz215 (Freesound), Wikimedia Commons, CC BY 3.0; birinchi jumla, qirqilgan va balandligi tekislangan.</string>
+    <string name="notify_adhan_credit_mecca">Azon yozuvi: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; qisqartirilgan, ovoz balandligi tenglashtirilgan.</string>
+    <string name="notify_adhan_credit_medina2">Azon yozuvi: B9., Wikimedia Commons, PD; qisqartirilgan, ovoz balandligi tenglashtirilgan.</string>
+    <string name="notify_adhan_credit_malmo">Azon yozuvi: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; qisqartirilgan, ovoz balandligi tenglashtirilgan.</string>
     <string name="alarm_music">Musiqa</string>
     <string name="alarm_music_none">Yoʻq (budilnik ovozi)</string>
     <string name="alarm_music_library">Musiqa kutubxonasidan tanlash</string>
@@ -4493,6 +4496,9 @@
     <string name="quran_listen">Surani tinglash</string>
     <string name="quran_tafsir">Tafsir</string>
     <string name="notify_adhan_full">Aaqib Azeez, to\'liq azon (85 soniya)</string>
+    <string name="notify_adhan_mecca">Makka, Masjidul Harom (22 s)</string>
+    <string name="notify_adhan_medina2">Madina, shom azoni (26 s)</string>
+    <string name="notify_adhan_malmo">Malmyo, hayit tongi (29 s)</string>
     <string name="notify_adhan_fullNote">iPhone\'da bildirishnoma ovozi 30 soniyada to\'xtaydi; ilova ochiq bo\'lsa, azon to\'liq yangraydi.</string>
     <string name="quran_tajweed">Tajvid ranglari</string>
     <string name="quran_tj_madd">Mad</string>

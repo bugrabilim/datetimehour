@@ -2822,6 +2822,9 @@
     <string name="notify_adhan_azeez">Aaqib Azeez (5 sn)</string>
     <string name="notify_adhan_medina">Medine, Mescid-i Nebevî (18 sn)</string>
     <string name="notify_adhan_credit_medina">Ezan kaydı: ejaz215 (Freesound), Wikimedia Commons, CC BY 3.0; ilk cümle, kısaltıldı ve ses düzeyi eşitlendi.</string>
+    <string name="notify_adhan_credit_mecca">Ezan kaydı: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; kısaltıldı, ses düzeyi eşitlendi.</string>
+    <string name="notify_adhan_credit_medina2">Ezan kaydı: B9., Wikimedia Commons, PD; kısaltıldı, ses düzeyi eşitlendi.</string>
+    <string name="notify_adhan_credit_malmo">Ezan kaydı: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; kısaltıldı, ses düzeyi eşitlendi.</string>
     <string name="alarm_music">Müzik</string>
     <string name="alarm_music_none">Yok (alarm sesi)</string>
     <string name="alarm_music_library">Müzik arşivinden seç</string>
@@ -4493,6 +4496,9 @@
     <string name="quran_listen">Sureyi dinle</string>
     <string name="quran_tafsir">Tefsir</string>
     <string name="notify_adhan_full">Aaqib Azeez, tam ezan (85 sn)</string>
+    <string name="notify_adhan_mecca">Mekke, Mescid-i Haram (22 sn)</string>
+    <string name="notify_adhan_medina2">Medine, akşam ezanı (26 sn)</string>
+    <string name="notify_adhan_malmo">Malmö, bayram sabahı (29 sn)</string>
     <string name="notify_adhan_fullNote">iPhone\'da bildirim sesi 30 saniyede kesilir; uygulama açıksa ezanın tamamı çalar.</string>
     <string name="quran_tajweed">Tecvit renkleri</string>
     <string name="quran_tj_madd">Med</string>

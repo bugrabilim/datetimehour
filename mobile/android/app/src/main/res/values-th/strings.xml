@@ -2822,6 +2822,9 @@
     <string name="notify_adhan_azeez">Aaqib Azeez (5 วินาที)</string>
     <string name="notify_adhan_medina">มะดีนะฮ์ มัสยิดท่านนบี (18 วินาที)</string>
     <string name="notify_adhan_credit_medina">เสียงอะซาน: ejaz215 (Freesound), Wikimedia Commons, CC BY 3.0; ท่อนแรก ตัดและปรับระดับเสียง</string>
+    <string name="notify_adhan_credit_mecca">เสียงอะซาน: Seyfula Islam (YouTube), Wikimedia Commons, CC BY 3.0; ตัดให้สั้นและปรับระดับเสียง</string>
+    <string name="notify_adhan_credit_medina2">เสียงอะซาน: B9., Wikimedia Commons, PD; ตัดให้สั้นและปรับระดับเสียง</string>
+    <string name="notify_adhan_credit_malmo">เสียงอะซาน: Besim Azemi, Islamic Center Malmö (YouTube), Wikimedia Commons, CC BY 3.0; ตัดให้สั้นและปรับระดับเสียง</string>
     <string name="alarm_music">เพลง</string>
     <string name="alarm_music_none">ไม่มี (เสียงปลุก)</string>
     <string name="alarm_music_library">เลือกจากคลังเพลง</string>
@@ -4493,6 +4496,9 @@
     <string name="quran_listen">ฟังซูเราะฮ์</string>
     <string name="quran_tafsir">ตัฟซีร</string>
     <string name="notify_adhan_full">Aaqib Azeez, อะซานเต็ม (85 วินาที)</string>
+    <string name="notify_adhan_mecca">มักกะฮ์ มัสยิดอัลฮะรอม (22 วินาที)</string>
+    <string name="notify_adhan_medina2">มะดีนะฮ์ อะซานเย็น (26 วินาที)</string>
+    <string name="notify_adhan_malmo">มัลเมอ เช้าวันอีด (29 วินาที)</string>
     <string name="notify_adhan_fullNote">บน iPhone เสียงแจ้งเตือนหยุดที่ 30 วินาที หากเปิดแอปอยู่ อะซานจะเล่นจนจบ</string>
     <string name="quran_tajweed">สีตัจญ์วีด</string>
     <string name="quran_tj_madd">มัด (เสียงยาว)</string>

@@ -22,7 +22,10 @@ enum SoundMode: String, CaseIterable {
 /// Ezan sesi (rakip analizi listesi #92): uygulamayla gelen açık lisanslı kayıtların ilk cümlesi; kaynaklar ve kesim
 /// mobile/shared/ezan/README.md. Seçim `notify.adhanVoice` (Android'le aynı kimlikler); atıf ayarda seçili kaydın altında.
 enum AdhanVoice: String, CaseIterable {
-    case medina, azeez
+    case medina
+    /// 2 Ocak 2027 (patronun seçimi): Mekke, Medine akşam, Malmö bayram sabahı (mobile/shared/ezan/README.md)
+    case mecca, medina2, malmo
+    case azeez
     /// Tam ezan (Aaqib Azeez, 85 sn; 27 Aralık 2026, B2): bildirim sesi iOS sınırı yüzünden ilk 29,5 sn (`ezan-full.caf`),
     /// uygulama açıkken tamamı (`ezan-full-long.caf`)
     case full
@@ -36,7 +39,12 @@ enum AdhanVoice: String, CaseIterable {
     static func inAppResource(_ res: String) -> String { res == "ezan-full" ? "ezan-full-long" : res }
     var file: String { resource + ".caf" }
     var label: String { L("notify.adhan." + rawValue) }
-    var credit: String { L(self == .medina ? "notify.adhan.credit.medina" : "notify.sound.adhanCredit") }
+    var credit: String {
+        switch self {
+        case .azeez, .full: return L("notify.sound.adhanCredit")
+        default: return L("notify.adhan.credit." + rawValue)
+        }
+    }
 }
 
 @MainActor
