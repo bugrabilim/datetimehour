@@ -104,7 +104,7 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) { SectionTitle(L("notify.general")) }
                 SoftSwitch(generalOn, { generalOn = it; FeaturePrefs.generalOn = it; changed() },
-                    colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+                    main = true)
             }
             if (!generalOn) return@AppCard
             RowDivider()

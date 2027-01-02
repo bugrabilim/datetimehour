@@ -372,12 +372,14 @@ fun androidx.compose.foundation.layout.RowScope.SoftSegment(selected: Boolean, o
 fun SoftSwitch(
     checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?, modifier: Modifier = Modifier, enabled: Boolean = true,
     @Suppress("UNUSED_PARAMETER") colors: androidx.compose.material3.SwitchColors? = null,
+    main: Boolean = false,
 ) {
     val c = Theme.c
+    // Ana anahtar (bir bölümün hepsini açıp kapatan; 2 Ocak 2027, patronun isteği): yeşil, öbür anahtarlardan ayrı
     androidx.compose.material3.Switch(
         checked, onCheckedChange, modifier, enabled = enabled,
         colors = androidx.compose.material3.SwitchDefaults.colors(
-            checkedTrackColor = c.accent, checkedThumbColor = c.onAccent, checkedBorderColor = Color.Transparent,
+            checkedTrackColor = if (main) c.ok else c.accent, checkedThumbColor = if (main) c.surface else c.onAccent, checkedBorderColor = Color.Transparent,
             uncheckedTrackColor = c.surface2, uncheckedThumbColor = c.muted, uncheckedBorderColor = Color.Transparent,
             disabledCheckedTrackColor = c.accent.copy(alpha = 0.4f), disabledUncheckedTrackColor = c.surface2.copy(alpha = 0.6f),
             disabledUncheckedBorderColor = Color.Transparent, disabledCheckedBorderColor = Color.Transparent,

@@ -230,7 +230,7 @@ private fun PrayersCard(changed: () -> Unit, toggle: (Prayer, Boolean) -> Unit, 
     AppCard {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) { SectionTitle(L("notify.cat.prayer")) }
-            SoftSwitch(NotifyPrefs.enabled, { master(it) }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+            SoftSwitch(NotifyPrefs.enabled, { master(it) }, main = true)
         }
         if (NotifyPrefs.enabled) for (p in Prayer.entries) {
             val on = p in selected

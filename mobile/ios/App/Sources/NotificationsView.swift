@@ -76,6 +76,7 @@ struct NotificationsView: View {
                 Toggle(isOn: $generalOn) {
                     Text(L("notify.general")).font(.headline).foregroundStyle(Theme.ink)
                 }
+                .tint(Theme.ok) // ana anahtar yeşil, öbürlerinden ayrı (2 Ocak 2027, patronun isteği)
                 if generalOn {
                     // Günde iki genel bildirim (29 Aralık 2026, patronun kararı): sabah özeti ve akşam günün sözü
                     // Saat seçimi anahtarla aynı satırda (1 Ocak 2027, patronun isteği)

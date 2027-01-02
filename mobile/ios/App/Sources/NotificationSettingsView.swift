@@ -30,6 +30,7 @@ struct PrayerNotifySections: View {
                     Toggle(isOn: Binding(get: { enabled }, set: { master($0) })) {
                         Text(L("notify.cat.prayer")).font(.headline).foregroundStyle(Theme.ink)
                     }
+                    .tint(Theme.ok) // ana anahtar yeşil
                     if enabled { ForEach(Prayer.allCases, id: \.self) { prayer in
                         HStack {
                             Button { if isOn(prayer) { openPrayer = prayer } } label: {
