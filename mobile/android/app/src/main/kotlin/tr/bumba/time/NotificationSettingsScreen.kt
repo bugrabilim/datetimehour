@@ -120,12 +120,9 @@ fun PrayerNotifySection() {
         // Tek izin satırı (27 Aralık 2026, patronun isteği): önce bildirim izni, o varsa Android 12+'da
         // "Alarmlar ve hatırlatıcılar" (bildirim tam dakikasında gelsin diye); ikisi de varsa satır yok
         val exactMissing = enabled && NotifyPrefs.prayers.isNotEmpty() && !exact && Build.VERSION.SDK_INT >= 31
-        if (denied || exactMissing) PermLine(L("notify.permOff"), L("notify.permAllow")) {
-            if (denied) {
-                if (Build.VERSION.SDK_INT >= 33 && !PrayerNotifier.notificationsAllowed(context) && pending == null) {
-                    permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                } else openNotifySettings()
-            } else context.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + context.packageName)))
+        // Bildirim izni satırı 2 Ocak 2027'den beri sayfanın en üstünde (NotificationsScreen); burada yalnız "Alarmlar ve hatırlatıcılar"
+        if (!denied && exactMissing) PermLine(L("notify.permOff"), L("notify.permAllow")) {
+            context.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + context.packageName)))
         }
         // Vakit bölümündeki "Tüm bildirimler" 1 Ocak 2027'de sayfanın en üstüne taşındı (alarmlar dahil hepsini kapatır)
         PrayersCard(changed = { changed() }, toggle = ::toggle)
@@ -221,7 +218,7 @@ private fun KametOptions(changed: () -> Unit) {
 
 /** Tek satırlık izin uyarısı ve düğmesi */
 @Composable
-private fun PermLine(text: String, action: String, onClick: () -> Unit) {
+internal fun PermLine(text: String, action: String, onClick: () -> Unit) {
     AppCard(padding = 12, background = Theme.c.accentSoft) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(text, Modifier.weight(1f).padding(start = 8.dp), color = Theme.c.text, fontSize = 14.sp)

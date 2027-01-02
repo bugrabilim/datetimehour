@@ -33,16 +33,7 @@ struct PrayerNotifySections: View {
             // Düzen (27 Aralık 2026, patronun isteği): başlık ve ana anahtar yok; vakitler tek tek açılır (sık liste,
             // vaktin adına dokununca o vaktin süre, ses, günleri), genel bildirim zamanı ve ses, Dinle küçük düğme,
             // en altta kilit ekranında sıradaki vakit. Ezan kaydının atfı Hakkında'da. Android'deki NotificationSettingsScreen ile aynı.
-                if denied {
-                    Section {
-                        HStack {
-                            Text(L("notify.permOff")).font(.subheadline)
-                            Spacer()
-                            Button(L("notify.permAllow")) { allow() }.fontWeight(.semibold)
-                        }
-                    }
-                    .listRowBackground(Theme.accent.opacity(0.15))
-                }
+                // Bildirim izni satırı 2 Ocak 2027'den beri sayfanın en üstünde (NotificationsView)
                 // "Tüm bildirimler" 1 Ocak 2027'de sayfanın en üstüne taşındı (alarmlar dahil hepsini kapatır)
                 Section {
                     EmptyView()

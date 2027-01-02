@@ -14,7 +14,6 @@ struct NotificationsView: View {
     @AppStorage(NotifyFeature.moon.key) private var moon = true
     @AppStorage(NotifyFeature.sun.key) private var sun = true
     @AppStorage(NotifyFeature.weather.key) private var weather = true
-    @AppStorage(NotifyFeature.hourly.key) private var hourly = false
     /// "Tüm bildirimler" (1 Ocak 2027, patronun isteği): kapalıyken alarmlar dahil hiçbir bildirim kurulmaz
     @AppStorage(NotifyAll.key) private var allOn = true
     @AppStorage(NotifyFeature.sky.key) private var sky = true
@@ -28,17 +27,23 @@ struct NotificationsView: View {
     @State private var info: String?
     @State private var infoTitle = ""
     @State private var infoBody = ""
-    @AppStorage(NotifyFeature.hourlyFromKey) private var hourlyFrom = 9
-    @AppStorage(NotifyFeature.hourlyToKey) private var hourlyTo = 21
-    @AppStorage(HourlyChime.everyKey) private var hourlyEvery = 60
-    @AppStorage(HourlyChime.soundKey) private var hourlySound = "system"
-    @AppStorage(HourlyChime.daysKey) private var hourlyDays = ""
     @State private var openPrayer: Prayer?
     @State private var denied = false
 
     var body: some View {
         Form {
             // En üstte "Tüm bildirimler": kapalıyken sayfada başka ayar görünmez; açınca önceki ayarlar geri gelir (Android'le aynı)
+            // Bildirim izni (2 Ocak 2027, patronun isteği): "Tüm bildirimler"in üstünde; izin verilmişse satır görünmez
+            if denied {
+                Section {
+                    HStack {
+                        Text(L("notify.permOff")).font(.subheadline)
+                        Spacer()
+                        Button(L("notify.permAllow")) { allow() }.fontWeight(.semibold)
+                    }
+                }
+                .listRowBackground(Theme.accent.opacity(0.15))
+            }
             Section {
                 Toggle(isOn: $allOn) { BoxLabel(L("notify.master"), duo: "bell", tint: Theme.accent) }
                     .listRowInsets(EdgeInsets(top: 3, leading: 16, bottom: 3, trailing: 16))
@@ -63,22 +68,13 @@ struct NotificationsView: View {
         } message: {
             Text(infoBody)
         }
-        .onChange(of: [prayer, morning, evening, calendar, seasons, moon, sun, weather, hourly, sky, photo, friday, qibla, fasting]) { reschedule() }
-        .onChange(of: [morningTime, eveningTime, hourlyFrom, hourlyTo, hourlyEvery]) { reschedule() }
-        .onChange(of: [hourlySound, hourlyDays]) { reschedule() }
+        .onChange(of: [prayer, morning, evening, calendar, seasons, moon, sun, weather, sky, photo, friday, qibla, fasting]) { reschedule() }
+        .onChange(of: [morningTime, eveningTime]) { reschedule() }
     }
 
     @ViewBuilder private var settings: some View {
             // Bütün bildirimler tek kutuda, açıklamasız (28 Aralık 2026, patronun isteği: başlıklar ve notlar kalktı)
             // Vakitler açıkken izin satırı vakit bölümünde (tek satır, iki kez gösterilmez)
-            if denied && !Features.isOn(.prayer) {
-                Section {
-                    Text(L("notify.denied"))
-                    Button(L("notify.openSettings")) {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                    }
-                }
-            }
             // Vakit bildirimleri en üstte (1 Ocak 2027, patronun isteği: Vakitler'deki bildirim sayfası buraya taşındı)
             if Features.isOn(.prayer) { PrayerNotifySections(openPrayer: $openPrayer) }
             // Sık satırlar (28 Aralık 2026, patronun isteği: aralar geniş)
@@ -89,42 +85,7 @@ struct NotificationsView: View {
                 timeRow(.evening, $evening, $eveningTime) { showInfo("evening") }
                 // Yatma saati 2 Ocak 2027'de kalktı (patronun isteği)
                 // Uyku alışkanlıkları ve yaz saati değişimi 1 Ocak 2027'de kalktı (patronun isteği)
-                row(.hourly, $hourly)
-                if hourly {
-                    hourPicker(L("notify.cat.hourly.from"), $hourlyFrom)
-                    hourPicker(L("notify.cat.hourly.to"), $hourlyTo)
-                    // Sıklık, günler ve sesli saat/hava (16 Kasım 2026, sahibin isteği)
-                    Picker(L("notify.cat.hourly.every"), selection: $hourlyEvery) {
-                        ForEach(HourlyChime.everyOptions, id: \.self) { Text(L("notify.cat.hourly.every.\($0)")).tag($0) }
-                    }
-                    Picker(L("notify.cat.hourly.sound"), selection: $hourlySound) {
-                        ForEach(HourlyChime.soundOptions, id: \.self) { Text(L("notify.cat.hourly.sound.\($0)")).tag($0) }
-                    }
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(L("alarm.days"))
-                        HStack(spacing: 6) {
-                            ForEach(1...7, id: \.self) { d in
-                                let _ = hourlyDays
-                                let on = HourlyChime.days.contains(d)
-                                Button {
-                                    var s = HourlyChime.days
-                                    if on { s.remove(d) } else { s.insert(d) }
-                                    if s.isEmpty { return } // en az bir gün
-                                    hourlyDays = s.count == 7 ? "" : s.sorted().map(String.init).joined(separator: ",")
-                                } label: {
-                                    Text(L("calendar.weekdaysShort.\(d - 1)"))
-                                        .font(.footnote.weight(on ? .semibold : .regular))
-                                        .frame(maxWidth: .infinity, minHeight: 32)
-                                        .background(on ? Theme.accentSoft : Theme.surface2, in: Capsule())
-                                        .foregroundStyle(on ? Theme.accent : Theme.muted)
-                                }
-                                .buttonStyle(.borderless)
-                                .accessibilityLabel(L("tools.alarm.dayNames.\(d - 1)"))
-                                .accessibilityAddTraits(on ? .isSelected : [])
-                            }
-                        }
-                    }
-                }
+                // Saat başı 2 Ocak 2027'de kalktı (patronun isteği)
             } header: {
                 if Features.isOn(.prayer) { Text(L("settings.color.general")) }
             }
@@ -206,7 +167,19 @@ struct NotificationsView: View {
     }
 
     private func refresh() async {
-        denied = await PrayerNotifier.authorizationStatus() == .denied
+        denied = !PrayerNotifier.isAllowed(await PrayerNotifier.authorizationStatus())
+    }
+
+    private func allow() {
+        Task {
+            if await PrayerNotifier.authorizationStatus() == .notDetermined {
+                _ = await PrayerNotifier.requestAuthorization()
+                await refresh()
+                reschedule()
+            } else if let url = URL(string: UIApplication.openSettingsURLString) {
+                openURL(url)
+            }
+        }
     }
 }
 

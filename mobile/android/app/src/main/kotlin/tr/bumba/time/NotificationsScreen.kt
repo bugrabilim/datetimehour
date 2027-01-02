@@ -80,26 +80,29 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
     }
     fun changed() = PrayerNotifier.reschedule(context)
 
+    // Bildirim izni (2 Ocak 2027, patronun isteği): "Tüm bildirimler"in üstünde; izin verilmişse satır görünmez
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        allowed = ok || PrayerNotifier.notificationsAllowed(context)
+        if (allowed) changed()
+    }
+    fun askPermission() {
+        if (Build.VERSION.SDK_INT >= 33 && !Prefs.store.getBoolean("notify.permAsked", false)) {
+            Prefs.store.edit().putBoolean("notify.permAsked", true).apply()
+            permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else context.startActivity(
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
+    }
+
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        // En üstte "Tüm bildirimler" (1 Ocak 2027, patronun isteği): kapalıyken alarmlar dahil hiçbir bildirim kurulmaz
+        if (!allowed) PermLine(L("notify.permOff"), L("notify.permAllow")) { askPermission() }
+        // "Tüm bildirimler" (1 Ocak 2027, patronun isteği): kapalıyken alarmlar dahil hiçbir bildirim kurulmaz
         // ve sayfada başka ayar görünmez; açınca önceki ayarlar geri gelir. iOS'taki NotificationsView ile aynı.
         AppCard(padding = 4, spacing = 0) {
             ToggleRow("bell", Theme.c.accent, L("notify.master"), "", NotifyAll.on) { NotifyAll.save(context, it) }
         }
         if (!NotifyAll.on) return@Column
-        // Bütün bildirimler tek kutuda, açıklamasız (28 Aralık 2026, patronun isteği: başlıklar ve notlar kalktı)
-        // Vakitler açıkken izin satırı vakit bölümünde (tek satır, iki kez gösterilmez)
-        if (!allowed && !Features.isOn(Tab.PRAYER)) {
-            AppCard {
-                Text(L("notify.denied"), color = Theme.c.text, fontSize = 14.sp)
-                TextButton(onClick = {
-                    context.startActivity(
-                        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                    )
-                }) { Text(L("notify.openSettings"), color = Theme.c.accent) }
-            }
-        }
         // Vakit bildirimleri en üstte (1 Ocak 2027, patronun isteği: Vakitler'deki bildirim sayfası buraya taşındı;
         // Vakitler › Daha fazla › Bildirimler bu sayfayı açar). Vakitler kapalıyken görünmez.
         if (Features.isOn(Tab.PRAYER)) {
@@ -124,57 +127,7 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
             info?.let { NotifyInfoDialog(it) { info = null } }
             // Yatma saati 2 Ocak 2027'de kalktı (patronun isteği)
             // Uyku alışkanlıkları ve yaz saati değişimi 1 Ocak 2027'de kalktı (patronun isteği)
-            RowDivider()
-            val hourlyOn = FeatureToggle(NotifyFeature.HOURLY, "clock", Theme.c.terra, ::changed)
-            if (hourlyOn) {
-                RowDivider()
-                TimeChoice(L("notify.cat.hourly.from"), FeaturePrefs.hourlyFrom, (0..23).toList(), { minutesLabel(it * 60) }) {
-                    FeaturePrefs.hourlyFrom = it
-                    changed()
-                }
-                RowDivider()
-                TimeChoice(L("notify.cat.hourly.to"), FeaturePrefs.hourlyTo, (0..23).toList(), { minutesLabel(it * 60) }) {
-                    FeaturePrefs.hourlyTo = it
-                    changed()
-                }
-                // Sıklık, günler ve sesli saat/hava (16 Kasım 2026, sahibin isteği)
-                RowDivider()
-                TimeChoice(L("notify.cat.hourly.every"), FeaturePrefs.hourlyEvery, FeaturePrefs.HOURLY_EVERY, { L("notify.cat.hourly.every.$it") }) {
-                    FeaturePrefs.hourlyEvery = it
-                    changed()
-                }
-                RowDivider()
-                var sound by remember { mutableStateOf(FeaturePrefs.hourlySound) }
-                TimeChoice(L("notify.cat.hourly.sound"), FeaturePrefs.HOURLY_SOUNDS.indexOf(sound), FeaturePrefs.HOURLY_SOUNDS.indices.toList(),
-                    { L("notify.cat.hourly.sound.${FeaturePrefs.HOURLY_SOUNDS[it]}") }) {
-                    sound = FeaturePrefs.HOURLY_SOUNDS[it]
-                    FeaturePrefs.hourlySound = sound
-                    changed()
-                }
-                RowDivider()
-                var days by remember { mutableStateOf(FeaturePrefs.hourlyDays) }
-                Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(L("alarm.days"), color = Theme.c.text, fontSize = 15.sp)
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        for (d in 1..7) {
-                            val sel = d in days
-                            Box(
-                                Modifier.weight(1f).height(34.dp).clip(RoundedCornerShape(17.dp))
-                                    .background(if (sel) Theme.c.accentSoft else Theme.c.surface2)
-                                    .clickable {
-                                        val next = if (sel) days - d else days + d
-                                        if (next.isNotEmpty()) { days = next; FeaturePrefs.hourlyDays = next; changed() }
-                                    }
-                                    .semantics { contentDescription = L("tools.alarm.dayNames.${d - 1}"); selected = sel },
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Text(L("calendar.weekdaysShort.${d - 1}"), color = if (sel) Theme.c.accent else Theme.c.muted, fontSize = 13.sp,
-                                    fontWeight = if (sel) FontWeight.SemiBold else FontWeight.Normal)
-                            }
-                        }
-                    }
-                }
-            }
+            // Saat başı 2 Ocak 2027'de kalktı (patronun isteği)
         }
         // Gök ve dünya bildirimleri kalktı (28 Aralık 2026, patronun isteği: Mevsimler sayfasıyla birlikte)
         // İzinler sayfası kalktı (28 Aralık 2026, patronun isteği: iOS ve Android zorunlu kılmıyor)

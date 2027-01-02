@@ -92,7 +92,7 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
     var defaultOn: Bool { self != .hourly && self != .qibla && self != .kamet }
     /// Kaldırılan ekranların bildirimleri (28 Aralık 2026, patronun isteği: Mevsimler, Ay, gece gökyüzü, fotoğraf ışığı)
     // Uyku alışkanlıkları ve yaz saati değişimi 1 Ocak 2027'de kalktı (patronun isteği)
-    static let retired: Set<NotifyFeature> = [.seasons, .moon, .sun, .sky, .photo, .dst, .habits, .bedtime]
+    static let retired: Set<NotifyFeature> = [.seasons, .moon, .sun, .sky, .photo, .dst, .habits, .bedtime, .hourly]
     var isOn: Bool { !Self.retired.contains(self) && (UserDefaults.standard.object(forKey: key) as? Bool ?? defaultOn) }
 
     /// Hava özetinin saati (gece yarısından dakika; varsayılan 07.30)

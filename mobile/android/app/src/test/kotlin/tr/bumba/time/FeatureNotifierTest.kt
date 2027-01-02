@@ -35,8 +35,9 @@ class FeatureNotifierTest {
         // Gün doğumu/batımı, Ay ve mevsim bildirimleri kalktı (28 Aralık 2026); saat başı varsayılan kapalı
         assertEquals(0, all.count { it.id.startsWith("sunrise-") || it.id.startsWith("sunset-") || it.id.startsWith("moon-") || it.id.startsWith("season-") })
         assertEquals(0, all.count { it.id.startsWith("hourly-") })
+        // Saat başı 2 Ocak 2027'de kalktı: açık kayıt olsa da kurulmaz
         FeaturePrefs.set(NotifyFeature.HOURLY, true)
-        assertTrue(FeatureNotifier.plan(context, now).count { it.id.startsWith("hourly-") } in 13..26)
+        assertEquals(0, FeatureNotifier.plan(context, now).count { it.id.startsWith("hourly-") })
         // Günde iki genel bildirim: sabah ve akşam özeti, her gün birer tane (ağ yok, hava satırı yok)
         val mornings = all.filter { it.id.startsWith("morning-") }
         val evenings = all.filter { it.id.startsWith("evening-") }

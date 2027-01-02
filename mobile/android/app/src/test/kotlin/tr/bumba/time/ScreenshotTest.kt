@@ -237,7 +237,6 @@ class ScreenshotTest {
         RuntimeEnvironment.setQualifiers("+h800dp")
         seedTestWeather()
         captureRoboImage("$dir/tr-aksam-ozeti.png") { AppTheme { NotifyInfoDialog("evening") {} } }
-        captureRoboImage("$dir/tr-yatma-saati-bilgi.png") { AppTheme { NotifyInfoDialog("bedtime") {} } }
     }
 
     /** Sıradaki Ramazan'ın imsakiyesi (İstanbul): sayfa ve paylaşılan görselin kendisi */
