@@ -7,22 +7,11 @@ import SaatCore
 struct PrayerNotifySections: View {
     @Environment(\.openURL) private var openURL
     @AppStorage(NotificationPrefs.enabledKey) private var enabled = true
-    /// Kilit ekranında sıradaki vakit (31 Aralık 2026, patronun isteği; varsayılan kapalı, açılınca kilit ekranındaki hava kapanır)
-    @AppStorage(LiveActivities.prayerKey) private var livePrayer = false
-    @State private var askOne = false
-    @State private var confirmedOne = false
     @AppStorage(NotificationPrefs.prayersKey) private var prayersRaw = NotificationPrefs.defaultPrayers
     @AppStorage(NotificationPrefs.leadKey) private var lead = 0
     @AppStorage(SoundMode.key) private var sound = SoundMode.adhan.rawValue
     @AppStorage(AdhanVoice.key) private var adhanVoice = AdhanVoice.medina.rawValue
     @State private var denied = false
-    @AppStorage(NotifyFeature.friday.key) private var friday = true
-    @AppStorage(NotifyFeature.qibla.key) private var qibla = false
-    @AppStorage(NotifyFeature.fasting.key) private var fasting = true
-    @AppStorage(NotifyFeature.kamet.key) private var kamet = false
-    @AppStorage(NotifyFeature.kametKey) private var kametMin = 10
-    @AppStorage(NotifyFeature.prayed.key) private var prayed = true
-    /// Kilit ekranında / Dynamic Island'da sıradaki vakit (Live Activity; 2. analiz #199 ile Vakitler'den buraya)
 
     /// Vaktin ayrıntı sayfası; navigationDestination üst sayfada (Form'un içinde olmaz)
     @Binding var openPrayer: Prayer?
@@ -48,8 +37,6 @@ struct PrayerNotifySections: View {
                 .onChange(of: lead) { Task { await PrayerNotifier.reschedule() } }
                 .onChange(of: sound) { Task { await PrayerNotifier.reschedule() } }
                 .onChange(of: adhanVoice) { Task { await PrayerNotifier.reschedule() } }
-                .onChange(of: [friday, qibla, fasting, kamet, prayed]) { Task { await PrayerNotifier.reschedule() } }
-                .onChange(of: kametMin) { Task { await PrayerNotifier.reschedule() } }
                 Section {
                     ForEach(Prayer.allCases, id: \.self) { prayer in
                         HStack {
@@ -108,45 +95,7 @@ struct PrayerNotifySections: View {
                         }
                     }
                 }
-                // Diğer hatırlatmalar (27 Aralık 2026, patronun isteği; Ayarlar › Bildirimler'den taşındı): Ramazan'da ve
-                // önceki hafta sahur alarmı, Cuma, Rashdul Qiblat, sünnet oruçlar. Android'deki NotificationSettingsScreen ile aynı.
-                Section(L("notify.otherTitle")) {
-                    Toggle(isOn: $livePrayer) { BoxLabel(L("live.prayer.toggle"), duo: "mosque", tint: Theme.accent) }
-                        .tint(Theme.accent)
-                        .onChange(of: livePrayer) { _, on in
-                            // Kilit ekranında hava açıksa önce sorulur (1 Ocak 2027, patronun isteği)
-                            if on, !confirmedOne, LiveWeather.lockOn { livePrayer = false; askOne = true; return }
-                            confirmedOne = false
-                            Task {
-                                if on { await LiveWeather.apply(false, key: LiveWeather.key) }
-                                LiveActivities.sync()
-                            }
-                        }
-                        .liveOneAlert(isPresented: $askOne, toPrayer: true) { confirmedOne = true; livePrayer = true }
-                    let phase = Ramadan.state(CalendarDay(Date(), timeZone: PlaceModel.shared.place.zone)).phase
-                    if phase == .soon || phase == .during { SahurAlarmPicker() }
-                    featureRow(.friday, $friday)
-                    featureRow(.qibla, $qibla)
-                    featureRow(.fasting, $fasting)
-                    if fasting { FastingOptionsView { Task { await PrayerNotifier.reschedule() } } }
-                    featureRow(.kamet, $kamet)
-                    if kamet {
-                        Picker(L("notify.cat.kamet"), selection: $kametMin) {
-                            ForEach(NotifyFeature.kametChoices, id: \.self) { Text(T("notify.kamet.after", $0)).tag($0) }
-                        }
-                        .padding(.leading, 12)
-                    }
-                    featureRow(.prayed, $prayed)
-                }
-        }
-    }
-
-    private func featureRow(_ f: NotifyFeature, _ on: Binding<Bool>) -> some View {
-        Toggle(isOn: on) {
-            VStack(alignment: .leading, spacing: 2) {
-                BoxLabel(f.title, duo: f.duo, tint: f.tint)
-                Text(f.note).font(.caption).foregroundStyle(Theme.muted)
-            }
+                // Diğer hatırlatmalar 2 Ocak 2027'den beri sayfanın üstünde, sabah ve akşam özetiyle aynı kutuda (PrayerReminderRows)
         }
     }
 
@@ -156,15 +105,6 @@ struct PrayerNotifySections: View {
 
     /// Ana anahtar yok: kapalıysa (kurulumda "Hayır") bütün vakitler kapalı görünür
     private var active: Bool { enabled && !NotificationPrefs.decode(prayersRaw).isEmpty }
-    private var anyOn: Bool { active || friday || qibla || fasting || kamet || prayed }
-
-    /// Hepsini kapatır; açınca beş vakit ve varsayılan hatırlatmalar (Cuma, sünnet oruçlar, "Kıldınız mı?") gelir
-    private func setAll(_ on: Bool) {
-        friday = on; fasting = on; prayed = on
-        if !on { qibla = false; kamet = false; enabled = false; return }
-        if NotificationPrefs.decode(prayersRaw).filter({ $0 != .sunrise }).isEmpty { prayersRaw = NotificationPrefs.defaultPrayers }
-        toggle(.fajr, true)
-    }
     private func isOn(_ prayer: Prayer) -> Bool { enabled && NotificationPrefs.decode(prayersRaw).contains(prayer) }
 
     /// Vakte özel ayar varsa satırın altındaki not ("15 dk önce · Özel"), yoksa nil
@@ -215,6 +155,44 @@ struct PrayerNotifySections: View {
 }
 
 /// Vakte göre ayar (2. analiz #54): bu vakit için önceden bildirim süresi, ses ve günler; boşsa genel ayar
+/// Vakitlere bağlı diğer hatırlatmalar (2 Ocak 2027, patronun isteği): Ayarlar › Bildirimler'de sabah ve akşam özetinin
+/// altında, aynı kutuda. Ramazan'da ve önceki hafta sahur alarmı; Cuma ve "Kıldınız mı?" varsayılan açık, Güneş Kâbe'nin
+/// üstünde, sünnet oruçlar ve kamet kapalı. Kilit ekranında sıradaki vakit kalktı. Android'deki PrayerReminderRows ile aynı.
+struct PrayerReminderRows: View {
+    @AppStorage(NotifyFeature.friday.key) private var friday = true
+    @AppStorage(NotifyFeature.qibla.key) private var qibla = false
+    @AppStorage(NotifyFeature.fasting.key) private var fasting = false
+    @AppStorage(NotifyFeature.kamet.key) private var kamet = false
+    @AppStorage(NotifyFeature.kametKey) private var kametMin = 10
+    @AppStorage(NotifyFeature.prayed.key) private var prayed = true
+
+    var body: some View {
+        Group {
+            let phase = Ramadan.state(CalendarDay(Date(), timeZone: PlaceModel.shared.place.zone)).phase
+            if phase == .soon || phase == .during { SahurAlarmPicker() }
+            row(.friday, $friday)
+            row(.qibla, $qibla)
+            row(.fasting, $fasting)
+            if fasting { FastingOptionsView { Task { await PrayerNotifier.reschedule() } } }
+            row(.kamet, $kamet)
+            if kamet {
+                Picker(L("notify.cat.kamet"), selection: $kametMin) {
+                    ForEach(NotifyFeature.kametChoices, id: \.self) { Text(T("notify.kamet.after", $0)).tag($0) }
+                }
+                .padding(.leading, 12)
+            }
+            row(.prayed, $prayed)
+        }
+        .onChange(of: [friday, qibla, fasting, kamet, prayed]) { Task { await PrayerNotifier.reschedule() } }
+        .onChange(of: kametMin) { Task { await PrayerNotifier.reschedule() } }
+    }
+
+    private func row(_ f: NotifyFeature, _ on: Binding<Bool>) -> some View {
+        Toggle(isOn: on) { BoxLabel(f.title, duo: f.duo, tint: f.tint) }
+            .listRowInsets(EdgeInsets(top: 3, leading: 16, bottom: 3, trailing: 16))
+    }
+}
+
 struct PerPrayerSettings: View {
     let prayer: Prayer
     @State private var lead = -1

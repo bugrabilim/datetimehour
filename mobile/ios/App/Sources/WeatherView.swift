@@ -169,12 +169,7 @@ struct WeatherPage: View {
             WeatherCards.migrate(&orderRaw, &onRaw)
             // Kilit ekranında ve Dynamic Island'da hava varsayılan açık (27 Aralık 2026, patronun isteği): kişi hiç
             // seçmediyse sayfaya ilk girişte açılır (Live Activity izin istemez); kapatmak Saat görünümü'nden
-            if !LiveWeather.isSet {
-                // Kilit ekranında sıradaki vakit seçildiyse hava yalnız Dinamik Ada'da
-                if UserDefaults.standard.bool(forKey: LiveActivities.prayerKey) {
-                    Task { LiveWeather.set(false, key: LiveWeather.key); await LiveWeather.apply(true, key: LiveWeather.islandKey) }
-                } else { Task { await LiveWeather.apply(true) } }
-            }
+            if !LiveWeather.isSet { Task { await LiveWeather.apply(true) } }
         }
         .sheet(isPresented: Binding(get: { openDay != nil }, set: { if !$0 { openDay = nil } })) {
             if let d = data, let i = openDay, i < d.dailyForecast.count {

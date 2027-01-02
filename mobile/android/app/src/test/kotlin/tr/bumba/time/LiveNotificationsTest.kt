@@ -2,6 +2,7 @@ package tr.bumba.time
 
 import android.app.NotificationManager
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,10 +30,11 @@ class LiveNotificationsTest {
         assertEquals(1, n.size)
         // Kronometre: başlangıç duraklamalar düşülerek
         assertTrue(n.any { it.`when` == now - 6_000 })
-        // Sıradaki vakit açılınca eklenir
+        // Kilit ekranında sıradaki vakit kalktı (2 Ocak 2027): eski kayıt açık olsa da eklenmez, kayıt silinir
         Prefs.store.edit().putBoolean(LiveNotifications.PRAYER_KEY, true).apply()
         LiveNotifications.sync(c, now)
-        assertEquals(2, active().size)
+        assertEquals(1, active().size)
+        assertFalse(Prefs.store.contains(LiveNotifications.PRAYER_KEY))
         // Kronometre durunca ve zamanlayıcı bitince kalkar
         Prefs.store.edit().putLong("sw.start", 0).putBoolean(LiveNotifications.PRAYER_KEY, false).apply()
         LiveNotifications.sync(c, now + 300_000)
@@ -65,27 +67,5 @@ class LiveNotificationsTest {
         // İkisi de kapanınca kalkar
         LiveNotifications.setWeather(c, false, LiveNotifications.WEATHER_BAR)
         assertEquals(0, active().size)
-    }
-
-    /** Kilit ekranında tek gösterim (31 Aralık 2026, patronun isteği): vakit açılınca kilit ekranındaki hava kapanır,
-     *  durum çubuğunda yalnız hava kalır; hava açılınca vakit kapanır */
-    @Test fun lockScreenShowsOne() {
-        val now = System.currentTimeMillis()
-        Prefs.saveUnits("metric")
-        Prefs.store.edit().putBoolean(LiveNotifications.WEATHER_KEY, true).putBoolean(LiveNotifications.WEATHER_BAR, true)
-            .putLong(LiveNotifications.WEATHER_SINCE, now)
-            .putString("live.weather.snap", """{"t":10,"c":2,"d":true,"p":"İstanbul","at":${now - 60_000},"hi":10,"lo":6}""").apply()
-        LiveNotifications.sync(c, now)
-        assertTrue(active().single().extras.getString("android.title")!!.startsWith("10°"))
-        LiveNotifications.setPrayer(c, true)
-        assertEquals(false, Prefs.store.getBoolean(LiveNotifications.WEATHER_KEY, true))
-        assertEquals(true, Prefs.store.getBoolean(LiveNotifications.WEATHER_BAR, false))
-        val ns = active()
-        assertEquals(2, ns.size)
-        val p = ns.single { it.extras.getString("android.title")?.startsWith("10°") != true }
-        assertEquals(false, p.extras.getBoolean("android.showChronometer"))
-        LiveNotifications.setWeather(c, true)
-        assertEquals(false, Prefs.store.getBoolean(LiveNotifications.PRAYER_KEY, true))
-        assertEquals(1, active().size)
     }
 }

@@ -394,15 +394,7 @@ fun LiveWeatherSwitch() {
     val ctx = LocalContext.current
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         var on by remember { mutableStateOf(Prefs.store.getBoolean(LiveNotifications.WEATHER_KEY, false)) }
-        var ask by remember { mutableStateOf(false) }
-        LiveSwitchRow("cloud", L("live.weather.control"), on) {
-            // Kilit ekranında tek gösterim: sıradaki vakit açıksa önce sorulur (1 Ocak 2027, patronun isteği)
-            if (it && Prefs.store.getBoolean(LiveNotifications.PRAYER_KEY, false)) ask = true
-            else { on = it; LiveNotifications.setWeather(ctx, it) }
-        }
-        if (ask) LiveOneDialog(toPrayer = false, onCancel = { ask = false }) {
-            ask = false; on = true; LiveNotifications.setWeather(ctx, true)
-        }
+        LiveSwitchRow("cloud", L("live.weather.control"), on) { on = it; LiveNotifications.setWeather(ctx, it) }
         // Durum çubuğu (iPhone'da Dinamik Ada; 29 Aralık 2026, patronun isteği)
         LiveSwitchRow("cloud", L("live.weather.bar"), LiveNotifications.bar(LiveNotifications.WEATHER_BAR, LiveNotifications.WEATHER_KEY)) {
             LiveNotifications.setWeather(ctx, it, LiveNotifications.WEATHER_BAR)
@@ -438,16 +430,3 @@ private fun LiveSwitchRow(icon: String, title: String, initial: Boolean, onChang
     }
 }
 
-/** Kilit ekranında aynı anda yalnız biri (hava ya da sıradaki vakit): öbürü açıkken sorulur, "Değiştir" öbürünü kapatır
- *  (1 Ocak 2027, patronun isteği; iOS'ta liveOneAlert) */
-@Composable
-fun LiveOneDialog(toPrayer: Boolean, onCancel: () -> Unit, onSwitch: () -> Unit) {
-    androidx.compose.material3.AlertDialog(
-        onDismissRequest = onCancel,
-        title = { Text(L("live.one.title")) },
-        text = { Text(L(if (toPrayer) "live.one.toPrayer" else "live.one.toWeather")) },
-        confirmButton = { androidx.compose.material3.TextButton(onClick = onSwitch) { Text(L("live.one.switch"), color = Theme.c.accent) } },
-        dismissButton = { androidx.compose.material3.TextButton(onClick = onCancel) { Text(L("common.cancel"), color = Theme.c.accent) } },
-        containerColor = Theme.c.surface,
-    )
-}

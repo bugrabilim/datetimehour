@@ -103,13 +103,6 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
             ToggleRow("bell", Theme.c.accent, L("notify.master"), "", NotifyAll.on) { NotifyAll.save(context, it) }
         }
         if (!NotifyAll.on) return@Column
-        // Vakit bildirimleri en üstte (1 Ocak 2027, patronun isteği: Vakitler'deki bildirim sayfası buraya taşındı;
-        // Vakitler › Daha fazla › Bildirimler bu sayfayı açar). Vakitler kapalıyken görünmez.
-        if (Features.isOn(Tab.PRAYER)) {
-            NotifyHeading(L("notify.cat.prayer"))
-            PrayerNotifySection()
-            NotifyHeading(L("settings.color.general"))
-        }
         // Satırlar arası boşluk yok, sık liste (28 Aralık 2026, patronun isteği)
         AppCard(padding = 4, spacing = 0) {
             // Vakit bildirimleri 1 Ocak 2027'den beri bu sayfanın altında (kartın dışında, aşağıda)
@@ -125,9 +118,17 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
                 FeaturePrefs.eveningMinutes = it
             }
             info?.let { NotifyInfoDialog(it) { info = null } }
+            // Aynı kutuda vakitlere bağlı diğer hatırlatmalar (2 Ocak 2027, patronun isteği); Vakitler açıkken
+            if (Features.isOn(Tab.PRAYER)) { RowDivider(); PrayerReminderRows(::changed) }
             // Yatma saati 2 Ocak 2027'de kalktı (patronun isteği)
             // Uyku alışkanlıkları ve yaz saati değişimi 1 Ocak 2027'de kalktı (patronun isteği)
             // Saat başı 2 Ocak 2027'de kalktı (patronun isteği)
+        }
+        // Vakit bildirimleri özetlerin altında (2 Ocak 2027, patronun isteği; Vakitler › Daha fazla › Bildirimler bu sayfayı
+        // açar). Vakitler kapalıyken görünmez.
+        if (Features.isOn(Tab.PRAYER)) {
+            NotifyHeading(L("notify.cat.prayer"))
+            PrayerNotifySection()
         }
         // Gök ve dünya bildirimleri kalktı (28 Aralık 2026, patronun isteği: Mevsimler sayfasıyla birlikte)
         // İzinler sayfası kalktı (28 Aralık 2026, patronun isteği: iOS ve Android zorunlu kılmıyor)
@@ -258,7 +259,7 @@ private fun TimeChoice(title: String, value: Int, options: List<Int>, label: (In
 }
 
 @Composable
-private fun RowDivider() = HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
+internal fun RowDivider() = HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
 
 /** Gece yarısından dakika → "07:30" ya da 12 saatte "7:30 AM" */
 private fun minutesLabel(m: Int): String {

@@ -19,7 +19,7 @@ struct NotificationsView: View {
     @AppStorage(NotifyFeature.sky.key) private var sky = true
     @AppStorage(NotifyFeature.photo.key) private var photo = true
     @AppStorage(NotifyFeature.friday.key) private var friday = true
-    @AppStorage(NotifyFeature.qibla.key) private var qibla = true
+    @AppStorage(NotifyFeature.qibla.key) private var qibla = false
     @AppStorage(NotifyFeature.fasting.key) private var fasting = false
     @AppStorage(Digest.morningKey) private var morningTime = Digest.morningMinutes
     @AppStorage(Digest.eveningKey) private var eveningTime = 1200
@@ -75,8 +75,6 @@ struct NotificationsView: View {
     @ViewBuilder private var settings: some View {
             // Bütün bildirimler tek kutuda, açıklamasız (28 Aralık 2026, patronun isteği: başlıklar ve notlar kalktı)
             // Vakitler açıkken izin satırı vakit bölümünde (tek satır, iki kez gösterilmez)
-            // Vakit bildirimleri en üstte (1 Ocak 2027, patronun isteği: Vakitler'deki bildirim sayfası buraya taşındı)
-            if Features.isOn(.prayer) { PrayerNotifySections(openPrayer: $openPrayer) }
             // Sık satırlar (28 Aralık 2026, patronun isteği: aralar geniş)
             Section {
                 // Günde iki genel bildirim (29 Aralık 2026, patronun kararı): sabah özeti ve akşam günün sözü
@@ -86,9 +84,11 @@ struct NotificationsView: View {
                 // Yatma saati 2 Ocak 2027'de kalktı (patronun isteği)
                 // Uyku alışkanlıkları ve yaz saati değişimi 1 Ocak 2027'de kalktı (patronun isteği)
                 // Saat başı 2 Ocak 2027'de kalktı (patronun isteği)
-            } header: {
-                if Features.isOn(.prayer) { Text(L("settings.color.general")) }
+                // Aynı kutuda vakitlere bağlı diğer hatırlatmalar (2 Ocak 2027, patronun isteği); Vakitler açıkken
+                if Features.isOn(.prayer) { PrayerReminderRows() }
             }
+            // Vakit bildirimleri özetlerin altında (2 Ocak 2027, patronun isteği)
+            if Features.isOn(.prayer) { PrayerNotifySections(openPrayer: $openPrayer) }
             // Gök ve dünya bildirimleri kalktı (28 Aralık 2026, patronun isteği: Mevsimler sayfasıyla birlikte)
     }
 

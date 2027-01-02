@@ -45,7 +45,7 @@ object LiveNotifications {
     const val CLOCK_BAR = "live.clock.island"
     fun bar(barKey: String, lockKey: String): Boolean =
         if (Prefs.store.contains(barKey)) Prefs.store.getBoolean(barKey, false)
-        else Prefs.store.getBoolean(lockKey, false) || (barKey == WEATHER_BAR && Prefs.store.getBoolean(PRAYER_KEY, false))
+        else Prefs.store.getBoolean(lockKey, false)
     private fun anyOn(lockKey: String, barKey: String) = Prefs.store.getBoolean(lockKey, false) || bar(barKey, lockKey)
 
     /** Hava bildirimi açık ve süresi dolmadı mı */
@@ -101,9 +101,9 @@ object LiveNotifications {
             items += Item("stopwatch", L("tools.hub.cards.stopwatch.name"), "", swStart - sp.getLong("sw.acc", 0L), false,
                 Tab.TOOLS, "stopwatch", R.drawable.ic_stat_alarm, bar = false)
         }
-        // Kilit ekranında aynı anda tek gösterim: hava ya da sıradaki vakit (vakit varsayılan kapalı; açılınca kilit
-        // ekranındaki hava kapanır). Durum çubuğunda yalnız hava (31 Aralık 2026, patronun isteği)
-        val prayer = if (sp.getBoolean(PRAYER_KEY, false)) prayerItem(now) else null
+        // Kilit ekranında sıradaki vakit 2 Ocak 2027'de kalktı (patronun isteği): kilit ekranında ve durum çubuğunda yalnız hava
+        if (sp.contains(PRAYER_KEY)) sp.edit().remove(PRAYER_KEY).apply()
+        val prayer: Pair<Item, Long>? = null
         prayer?.let { items += it.first }
         // Güneş sayacı Mevsimler'le birlikte kalktı (28 Aralık 2026)
         val sun: Pair<Item, Long>? = null
@@ -160,25 +160,13 @@ object LiveNotifications {
     /** Varsayılan açık (27 Aralık 2026, patronun isteği): kişi hiç seçmediyse hava sayfasına ilk girişte açılır */
     fun enableByDefault(c: Context) {
         if (Prefs.store.contains(WEATHER_KEY)) return
-        // Kilit ekranında sıradaki vakit seçildiyse hava yalnız durum çubuğunda
-        if (Prefs.store.getBoolean(PRAYER_KEY, false)) {
-            Prefs.store.edit().putBoolean(WEATHER_KEY, false).apply()
-            setWeather(c, true, WEATHER_BAR)
-        } else setWeather(c, true)
-    }
-
-    /** Kilit ekranında sıradaki vakit (vakit bildirimleri sayfasında); açılınca kilit ekranındaki hava kapanır */
-    fun setPrayer(c: Context, on: Boolean) {
-        Prefs.store.edit().putBoolean(PRAYER_KEY, on).apply()
-        if (on && Prefs.store.getBoolean(WEATHER_KEY, false)) setWeather(c, false, WEATHER_KEY) else sync(c.applicationContext)
+        setWeather(c, true)
     }
 
     /** key = WEATHER_KEY kilit ekranı, WEATHER_BAR durum çubuğu; both: ikisi birden (Hızlı Ayarlar kutucuğu) */
     fun setWeather(c: Context, on: Boolean, key: String = WEATHER_KEY, both: Boolean = false) {
         val app = c.applicationContext
         val e = Prefs.store.edit()
-        // Kilit ekranında tek gösterim: hava açılınca sıradaki vakit kapanır
-        if (on && (both || key == WEATHER_KEY)) e.putBoolean(PRAYER_KEY, false)
         if (both) e.putBoolean(WEATHER_BAR, on)
         else if (key == WEATHER_KEY && !Prefs.store.contains(WEATHER_BAR)) e.putBoolean(WEATHER_BAR, Prefs.store.getBoolean(WEATHER_KEY, false))
         e.putBoolean(if (both) WEATHER_KEY else key, on).putLong(WEATHER_SINCE, System.currentTimeMillis()).apply()
@@ -209,22 +197,6 @@ object LiveNotifications {
 
     @Suppress("unused") private fun Item.withLine(line: String) = Item(key, title, if (text.isEmpty()) line else "$line\n$text", whenMs, countDown,
         tab, tool, icon, chip, lock, bar, timer)
-
-    /** Sıradaki vakit ve o vaktin anı: geri sayım yok, çip yok (yalnız kilit ekranı ve bildirim alanı) */
-    private fun prayerItem(now: Long): Pair<Item, Long>? {
-        val place = AppPlace.current()
-        val next = place.next(Instant.ofEpochMilli(now)) ?: return null
-        val day = next.at.atZone(place.zone).toLocalDate()
-        val ramadan = AppData.ramadans.any { day in it }
-        val name = when {
-            ramadan && next.prayer == tr.bumba.time.core.Prayer.MAGHRIB -> L("live.iftar")
-            ramadan && next.prayer == tr.bumba.time.core.Prayer.FAJR -> L("live.sahur")
-            else -> next.prayer.title
-        }
-        val at = next.at.toEpochMilli()
-        return Item("prayer", name + " " + Fmt.time(next.at.atZone(place.zone)), place.name, at, false,
-            Tab.PRAYER, null, R.drawable.ic_stat_prayer, bar = false, timer = false) to at
-    }
 
     /** Sıradaki gün doğumu ya da batımı (vakit düzeltmesi olmadan; bugün ve yarın) */
     private fun sunItem(now: Long): Pair<Item, Long>? {

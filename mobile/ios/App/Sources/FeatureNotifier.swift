@@ -88,8 +88,8 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
     }
 
     /// Varsayılan: saat başı kapalı, diğerleri açık (30 Ekim 2026, sahibin kararı)
-    // Diğer hatırlatmalar (31 Aralık 2026, patronun isteği): Cuma, sünnet oruçlar ve "Kıldınız mı?" açık; Güneş Kâbe'nin üstünde ve kamet kapalı
-    var defaultOn: Bool { self != .hourly && self != .qibla && self != .kamet }
+    // Diğer hatırlatmalar (2 Ocak 2027, patronun isteği): Cuma ve "Kıldınız mı?" açık; Güneş Kâbe'nin üstünde, sünnet oruçlar ve kamet kapalı
+    var defaultOn: Bool { self != .hourly && self != .qibla && self != .kamet && self != .fasting }
     /// Kaldırılan ekranların bildirimleri (28 Aralık 2026, patronun isteği: Mevsimler, Ay, gece gökyüzü, fotoğraf ışığı)
     // Uyku alışkanlıkları ve yaz saati değişimi 1 Ocak 2027'de kalktı (patronun isteği)
     static let retired: Set<NotifyFeature> = [.seasons, .moon, .sun, .sky, .photo, .dst, .habits, .bedtime, .hourly]

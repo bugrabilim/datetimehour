@@ -24,6 +24,8 @@ enum Retired {
         }
         // Kilit ekranında ve Dinamik Ada'da saat kalktı (31 Aralık 2026, patronun kararı)
         d.removeObject(forKey: LiveActivities.clockKey); d.removeObject(forKey: LiveActivities.clockIslandKey)
+        // Kilit ekranında sıradaki vakit 2 Ocak 2027'de kalktı (patronun isteği): kilit ekranında yalnız hava
+        d.removeObject(forKey: LiveActivities.prayerKey)
         guard !d.bool(forKey: "retired.v1") else { return }
         for t in TimerItem.load() { if let id = UUID(uuidString: t.id) { AlarmCenter.cancel(id: id) } }
         TimerItem.save([])

@@ -158,44 +158,31 @@ fun PrayerNotifySection() {
             }
         }
         // Sessize alma ve vakitte alarm kalktı (27 Aralık 2026, patronun isteği)
-        // Diğer hatırlatmalar (27 Aralık 2026, patronun isteği; Ayarlar › Bildirimler'den taşındı): Ramazan'da ve
-        // Ramazan'dan önceki hafta sahur alarmı, Cuma, Rashdul Qiblat, sünnet oruçlar
-        Text(L("notify.otherTitle"), Modifier.padding(top = 6.dp), color = Theme.c.text, fontSize = if (AppFonts.serif) 19.sp else 18.sp,
-            fontFamily = AppFonts.heading, fontWeight = FontWeight.Medium)
-        val rState = remember { Ramadan.state(AppPlace.current().today(java.time.Instant.now())) }
-        if (rState.phase == Ramadan.Phase.SOON || rState.phase == Ramadan.Phase.DURING) {
-            AppCard { SahurAlarmRow { resumed++ } }
-        }
-        androidx.compose.runtime.key(masterVer) {
-        AppCard(padding = 4) {
-            // Kilit ekranında sıradaki vakit (31 Aralık 2026, patronun isteği): varsayılan kapalı; açılınca kilit ekranındaki
-            // hava kapanır, kilit ekranında aynı anda tek gösterim
-            val ctx = androidx.compose.ui.platform.LocalContext.current
-            var livePrayer by remember { mutableStateOf(Prefs.store.getBoolean(LiveNotifications.PRAYER_KEY, false)) }
-            var askOne by remember { mutableStateOf(false) }
-            ToggleRow("mosque", Theme.c.gold, L("live.prayer.toggle"), "", livePrayer) {
-                // Kilit ekranında hava açıksa önce sorulur (1 Ocak 2027, patronun isteği)
-                if (it && Prefs.store.getBoolean(LiveNotifications.WEATHER_KEY, false)) askOne = true
-                else { livePrayer = it; LiveNotifications.setPrayer(ctx, it) }
-            }
-            if (askOne) LiveOneDialog(toPrayer = true, onCancel = { askOne = false }) {
-                askOne = false; livePrayer = true; LiveNotifications.setPrayer(ctx, true)
-            }
-            HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
-            FeatureToggle(NotifyFeature.FRIDAY, "mosque", Theme.c.gold, ::changed)
-            HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
-            FeatureToggle(NotifyFeature.QIBLA, "kaaba", Theme.c.gold, ::changed)
-            HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
-            val fastOn = FeatureToggle(NotifyFeature.FASTING, "star_crescent", Theme.c.gold, ::changed)
-            if (fastOn) FastingOptions(::changed)
-            HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
-            val kametOn = FeatureToggle(NotifyFeature.KAMET, "bell", Theme.c.gold, ::changed)
-            if (kametOn) KametOptions(::changed)
-            HorizontalDivider(Modifier.padding(start = 50.dp), color = Theme.c.border.copy(alpha = 0.5f))
-            FeatureToggle(NotifyFeature.PRAYED, "checklist", Theme.c.gold, ::changed)
-        }
-        }
+        // Diğer hatırlatmalar 2 Ocak 2027'den beri sayfanın üstünde, sabah ve akşam özetiyle aynı kutuda (PrayerReminderRows)
     }
+}
+
+/** Vakitlere bağlı diğer hatırlatmalar (2 Ocak 2027, patronun isteği): Ayarlar › Bildirimler'de sabah ve akşam özetinin
+ *  altında, aynı kutuda. Ramazan'da ve önceki hafta sahur alarmı; Cuma ve "Kıldınız mı?" varsayılan açık, Güneş Kâbe'nin
+ *  üstünde, sünnet oruçlar ve kamet kapalı. Kilit ekranında sıradaki vakit kalktı (kilit ekranında yalnız hava). */
+@Composable
+internal fun PrayerReminderRows(changed: () -> Unit) {
+    val rState = remember { Ramadan.state(AppPlace.current().today(java.time.Instant.now())) }
+    if (rState.phase == Ramadan.Phase.SOON || rState.phase == Ramadan.Phase.DURING) {
+        SahurAlarmRow { changed() }
+        RowDivider()
+    }
+    FeatureToggle(NotifyFeature.FRIDAY, "mosque", Theme.c.gold, changed)
+    RowDivider()
+    FeatureToggle(NotifyFeature.QIBLA, "kaaba", Theme.c.gold, changed)
+    RowDivider()
+    val fastOn = FeatureToggle(NotifyFeature.FASTING, "star_crescent", Theme.c.gold, changed)
+    if (fastOn) FastingOptions(changed)
+    RowDivider()
+    val kametOn = FeatureToggle(NotifyFeature.KAMET, "bell", Theme.c.gold, changed)
+    if (kametOn) KametOptions(changed)
+    RowDivider()
+    FeatureToggle(NotifyFeature.PRAYED, "checklist", Theme.c.gold, changed)
 }
 
 /** Kamet hatırlatmasının vakitten sonraki dakikası */

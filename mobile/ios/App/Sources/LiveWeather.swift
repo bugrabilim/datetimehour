@@ -21,7 +21,7 @@ enum LiveWeather {
     static var islandOn: Bool {
         if let g = group, g.object(forKey: islandKey) != nil { return g.bool(forKey: islandKey) }
         if UserDefaults.standard.object(forKey: islandKey) != nil { return UserDefaults.standard.bool(forKey: islandKey) }
-        return lockOn || UserDefaults.standard.bool(forKey: "live.prayer")
+        return lockOn
     }
 
     /// Etkinlik açık mı (kilit ekranı ya da Dinamik Ada)

@@ -113,7 +113,10 @@ class FeatureNotifierTest {
         NotifyFeature.entries.forEach { Prefs.store.edit().remove(it.key).commit() }
         assertFalse(FeaturePrefs.isOn(NotifyFeature.KAMET))
         assertTrue(FeaturePrefs.isOn(NotifyFeature.PRAYED))
-        assertTrue(FeaturePrefs.isOn(NotifyFeature.FASTING))
+        assertFalse(FeaturePrefs.isOn(NotifyFeature.FASTING))
+        assertTrue(FeaturePrefs.isOn(NotifyFeature.FRIDAY))
+        assertTrue(FeaturePrefs.isOn(NotifyFeature.MORNING))
+        assertTrue(FeaturePrefs.isOn(NotifyFeature.EVENING))
         assertFalse(FeaturePrefs.isOn(NotifyFeature.QIBLA))
         Features.set(Tab.PRAYER, true)
         NotifyFeature.entries.forEach { FeaturePrefs.set(it, false) }
