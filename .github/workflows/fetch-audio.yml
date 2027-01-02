@@ -1,0 +1,34 @@
+# Açık lisanslı ses kayıtlarını (Wikimedia Commons vb.) indirip artifact olarak verir. Geliştirme ortamı Wikimedia
+# dosya sunucusundan sürekli 429 aldığı için (2 Ocak 2027). Yalnız elle; lisanslar mobile/shared/ezan/README.md'de.
+name: Ses kayıtlarını indir
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Boşlukla ayrılmış adresler"
+        required: true
+permissions:
+  contents: read
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: İndir
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          mkdir -p ses
+          for u in $URLS; do
+            f="ses/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.unquote(sys.argv[1].rsplit("/",1)[1]))' "$u")"
+            for i in 1 2 3 4 5; do
+              code=$(curl -sL -A "SaatTarih/1.0 (https://time.bumba.tr/; open-license audio)" -o "$f" -w "%{http_code}" "$u")
+              echo "$code $f"; [ "$code" = 200 ] && break; sleep $((i*20))
+            done
+            sleep 3
+          done
+          ls -la ses; sha256sum ses/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ses-kayitlari
+          path: ses/
