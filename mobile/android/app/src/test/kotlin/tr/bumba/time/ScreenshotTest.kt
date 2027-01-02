@@ -240,6 +240,8 @@ class ScreenshotTest {
         for (f in listOf(NotifyFeature.QIBLA, NotifyFeature.FASTING, NotifyFeature.KAMET)) FeaturePrefs.set(f, false)
         NotifyPrefs.savePrayers(oldPrayers)
         NotifyPrefs.saveEnabled(false)
+        // Namaz vakitleri ana anahtarı kapalı: vakitler görünmez (2 Ocak 2027)
+        captureRoboImage("$dir/tr-bildirim-vakitler-kapali.png") { AppTheme { NotificationsScreen {} } }
         // Satırın adına dokununca açılan pencereler (1 Ocak 2027)
         RuntimeEnvironment.setQualifiers("+h800dp")
         seedTestWeather()

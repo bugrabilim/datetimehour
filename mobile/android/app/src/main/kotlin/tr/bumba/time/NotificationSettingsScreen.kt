@@ -108,6 +108,28 @@ fun PrayerNotifySection() {
         }
         turnOn(p)
     }
+    // Başlıktaki ana anahtar (2 Ocak 2027, patronun isteği): açıkken vakitler görünür; hiç vakit seçili değilse beş vakit gelir
+    var pendingMaster by remember { mutableStateOf(false) }
+    fun masterOn() {
+        if (NotifyPrefs.prayers.isEmpty()) NotifyPrefs.savePrayers(PrayerAlerts.DEFAULT_PRAYERS)
+        NotifyPrefs.saveEnabled(true)
+        denied = !PrayerNotifier.notificationsAllowed(context)
+        changed()
+    }
+    val masterPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (pendingMaster) masterOn()
+        pendingMaster = false
+        denied = !ok
+    }
+    fun master(on: Boolean) {
+        if (!on) { NotifyPrefs.saveEnabled(false); changed(); return }
+        if (Build.VERSION.SDK_INT >= 33 && !PrayerNotifier.notificationsAllowed(context)) {
+            pendingMaster = true
+            masterPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            return
+        }
+        masterOn()
+    }
     fun openNotifySettings() = context.startActivity(
         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),
     )
@@ -125,7 +147,7 @@ fun PrayerNotifySection() {
             context.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + context.packageName)))
         }
         // Vakit bölümündeki "Tüm bildirimler" 1 Ocak 2027'de sayfanın en üstüne taşındı (alarmlar dahil hepsini kapatır)
-        PrayersCard(changed = { changed() }, toggle = ::toggle)
+        PrayersCard(changed = { changed() }, toggle = ::toggle, master = ::master)
         if (enabled && NotifyPrefs.prayers.isNotEmpty()) {
             AppCard {
                 ChoiceRow(L("notify.timing"), leadLabel(NotifyPrefs.lead), PrayerAlerts.LEAD_CHOICES.mapIndexed { i, m -> i to leadLabel(m) }) { i ->
@@ -217,13 +239,16 @@ internal fun PermLine(text: String, action: String, onClick: () -> Unit) {
 /** Vakitler (2. analiz #54 ile birleşik): her vakit tek satır, anahtar; satıra dokununca o vaktin süre, ses ve günleri
     (boşsa genel ayar) */
 @Composable
-private fun PrayersCard(changed: () -> Unit, toggle: (Prayer, Boolean) -> Unit) {
+private fun PrayersCard(changed: () -> Unit, toggle: (Prayer, Boolean) -> Unit, master: (Boolean) -> Unit) {
     @Suppress("UNUSED_VARIABLE") val v = NotifyPrefs.perVersion
     var open by remember { mutableStateOf<Prayer?>(null) }
     val selected = if (NotifyPrefs.enabled) NotifyPrefs.prayers else emptySet()
     AppCard {
-        SectionTitle(L("notify.cat.prayer"))
-        for (p in Prayer.entries) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) { SectionTitle(L("notify.cat.prayer")) }
+            SoftSwitch(NotifyPrefs.enabled, { master(it) }, colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+        }
+        if (NotifyPrefs.enabled) for (p in Prayer.entries) {
             val on = p in selected
             val lead = NotifyPrefs.leadFor(p)
             val snd = NotifyPrefs.rawSoundFor(p)

@@ -26,7 +26,11 @@ struct PrayerNotifySections: View {
                 // "Tüm bildirimler" 1 Ocak 2027'de sayfanın en üstüne taşındı (alarmlar dahil hepsini kapatır)
                 // "Namaz vakitleri" ayrı başlık değil, vakitler bölümünün başlığı (2 Ocak 2027, patronun isteği)
                 Section {
-                    ForEach(Prayer.allCases, id: \.self) { prayer in
+                    // Başlıktaki ana anahtar (2 Ocak 2027, patronun isteği): açıkken vakitler görünür
+                    Toggle(isOn: Binding(get: { enabled }, set: { master($0) })) {
+                        Text(L("notify.cat.prayer")).font(.headline).foregroundStyle(Theme.ink)
+                    }
+                    if enabled { ForEach(Prayer.allCases, id: \.self) { prayer in
                         HStack {
                             Button { if isOn(prayer) { openPrayer = prayer } } label: {
                                 VStack(alignment: .leading, spacing: 1) {
@@ -42,9 +46,7 @@ struct PrayerNotifySections: View {
                                 .scaleEffect(0.85)
                         }
                         .listRowInsets(EdgeInsets(top: 2, leading: 20, bottom: 2, trailing: 16))
-                    }
-                } header: {
-                    Text(L("notify.cat.prayer"))
+                    } }
                 } footer: {
                     if active { Text(L("notify.perPrayer.tap")) }
                 }
@@ -123,6 +125,20 @@ struct PrayerNotifySections: View {
         }
         set.insert(prayer)
         prayersRaw = NotificationPrefs.encode(set)
+        enabled = true
+        Task {
+            let status = await PrayerNotifier.authorizationStatus()
+            var ok = PrayerNotifier.isAllowed(status)
+            if status == .notDetermined { ok = await PrayerNotifier.requestAuthorization() }
+            denied = !ok
+            await PrayerNotifier.reschedule()
+        }
+    }
+
+    /// Ana anahtar: açılınca hiç vakit seçili değilse beş vakit gelir, izin istenir
+    private func master(_ on: Bool) {
+        guard on else { enabled = false; Task { await PrayerNotifier.reschedule() }; return }
+        if NotificationPrefs.decode(prayersRaw).isEmpty { prayersRaw = NotificationPrefs.defaultPrayers }
         enabled = true
         Task {
             let status = await PrayerNotifier.authorizationStatus()
