@@ -167,6 +167,7 @@ struct PrayerReminderRows: View {
             let phase = Ramadan.state(CalendarDay(Date(), timeZone: PlaceModel.shared.place.zone)).phase
             if phase == .soon || phase == .during { SahurAlarmPicker() }
             row(.friday, $friday)
+            row(.prayed, $prayed)
             row(.qibla, $qibla)
             row(.fasting, $fasting)
             if fasting { FastingOptionsView { Task { await PrayerNotifier.reschedule() } } }
@@ -177,7 +178,6 @@ struct PrayerReminderRows: View {
                 }
                 .padding(.leading, 12)
             }
-            row(.prayed, $prayed)
         }
         .onChange(of: [friday, qibla, fasting, kamet, prayed]) { Task { await PrayerNotifier.reschedule() } }
         .onChange(of: kametMin) { Task { await PrayerNotifier.reschedule() } }

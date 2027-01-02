@@ -174,6 +174,8 @@ internal fun PrayerReminderRows(changed: () -> Unit) {
     }
     FeatureToggle(NotifyFeature.FRIDAY, "mosque", Theme.c.gold, changed)
     RowDivider()
+    FeatureToggle(NotifyFeature.PRAYED, "checklist", Theme.c.gold, changed)
+    RowDivider()
     FeatureToggle(NotifyFeature.QIBLA, "kaaba", Theme.c.gold, changed)
     RowDivider()
     val fastOn = FeatureToggle(NotifyFeature.FASTING, "star_crescent", Theme.c.gold, changed)
@@ -181,8 +183,6 @@ internal fun PrayerReminderRows(changed: () -> Unit) {
     RowDivider()
     val kametOn = FeatureToggle(NotifyFeature.KAMET, "bell", Theme.c.gold, changed)
     if (kametOn) KametOptions(changed)
-    RowDivider()
-    FeatureToggle(NotifyFeature.PRAYED, "checklist", Theme.c.gold, changed)
 }
 
 /** Kamet hatırlatmasının vakitten sonraki dakikası */
