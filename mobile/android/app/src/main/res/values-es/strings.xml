@@ -4507,10 +4507,10 @@
     <string name="home_item_month">Calendario mensual</string>
     <string name="notify_cat_morning">Resumen de la mañana</string>
     <string name="notify_cat_morning_note">El tiempo, los días especiales de hoy, la salida y la puesta del sol.</string>
-    <string name="notify_cat_evening">Noche: frase del día</string>
-    <string name="notify_cat_evening_note">Una frase de un gran pensador, el tiempo y el día especial de mañana.</string>
+    <string name="notify_cat_evening">Resumen de la noche</string>
+    <string name="notify_cat_evening_note">Frase del día, el tiempo y el día especial de mañana.</string>
     <string name="digest_morning">Buenos días · %1$s</string>
-    <string name="digest_evening">Frase del día</string>
+    <string name="digest_evening">Buenas noches · %1$s</string>
     <string name="digest_sun">Salida del sol %1$s · Puesta %2$s</string>
     <string name="digest_tomorrow">Mañana: %1$s</string>
     <string name="digest_tonight">Esta noche: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">Solo se puede mostrar uno en la pantalla de bloqueo. ¿Desactivar el tiempo y mostrar la próxima oración?</string>
     <string name="live_one_toWeather">Solo se puede mostrar uno en la pantalla de bloqueo. ¿Desactivar la próxima oración y mostrar el tiempo?</string>
     <string name="live_one_switch">Cambiar</string>
+    <string name="notify_bedtime_how">Te avisa antes de la hora de acostarte de tu plan de sueño. La hora de acostarte es tu hora de despertar menos la duración del sueño. Configura el plan en Reloj › Más › Sueño; si está desactivado, este aviso no llega.</string>
+    <string name="notify_bedtime_off">El plan de sueño está desactivado.</string>
+    <string name="notify_bedtime_next">Hora de acostarse %1$s, aviso %2$s.</string>
+    <string name="notify_preview_loading">Preparando…</string>
     <string name="app_name">Hora y Fecha</string>
 </resources>

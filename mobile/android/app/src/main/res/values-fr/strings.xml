@@ -4507,10 +4507,10 @@
     <string name="home_item_month">Calendrier du mois</string>
     <string name="notify_cat_morning">Résumé du matin</string>
     <string name="notify_cat_morning_note">La météo, les jours particuliers, le lever et le coucher du soleil.</string>
-    <string name="notify_cat_evening">Le soir : citation du jour</string>
-    <string name="notify_cat_evening_note">Une citation d\'un grand penseur, la météo et le jour particulier de demain.</string>
+    <string name="notify_cat_evening">Résumé du soir</string>
+    <string name="notify_cat_evening_note">Citation du jour, météo et jour spécial de demain.</string>
     <string name="digest_morning">Bonjour · %1$s</string>
-    <string name="digest_evening">Citation du jour</string>
+    <string name="digest_evening">Bonsoir · %1$s</string>
     <string name="digest_sun">Lever %1$s · Coucher %2$s</string>
     <string name="digest_tomorrow">Demain : %1$s</string>
     <string name="digest_tonight">Cette nuit : %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">Un seul élément peut s’afficher sur l’écran verrouillé. Désactiver la météo et afficher la prochaine prière ?</string>
     <string name="live_one_toWeather">Un seul élément peut s’afficher sur l’écran verrouillé. Désactiver la prochaine prière et afficher la météo ?</string>
     <string name="live_one_switch">Changer</string>
+    <string name="notify_bedtime_how">Vous rappelle l’heure du coucher de votre plan de sommeil. L’heure du coucher est votre heure de réveil moins la durée de sommeil. Réglez le plan dans Horloge › Plus › Sommeil ; s’il est désactivé, cette notification n’arrive pas.</string>
+    <string name="notify_bedtime_off">Le plan de sommeil est désactivé.</string>
+    <string name="notify_bedtime_next">Coucher %1$s, rappel %2$s.</string>
+    <string name="notify_preview_loading">Préparation…</string>
     <string name="app_name">Heure &amp; Date</string>
 </resources>

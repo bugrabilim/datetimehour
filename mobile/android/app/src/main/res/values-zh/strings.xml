@@ -4507,10 +4507,10 @@
     <string name="home_item_month">月历</string>
     <string name="notify_cat_morning">早间摘要</string>
     <string name="notify_cat_morning_note">天气、今天的特别日子、日出和日落。</string>
-    <string name="notify_cat_evening">晚间：每日一句</string>
-    <string name="notify_cat_evening_note">一句伟大思想家的名言，以及明天的天气和特别日子。</string>
+    <string name="notify_cat_evening">晚间摘要</string>
+    <string name="notify_cat_evening_note">每日一句、明天的天气和节日。</string>
     <string name="digest_morning">早上好 · %1$s</string>
-    <string name="digest_evening">每日一句</string>
+    <string name="digest_evening">晚上好 · %1$s</string>
     <string name="digest_sun">日出 %1$s · 日落 %2$s</string>
     <string name="digest_tomorrow">明天：%1$s</string>
     <string name="digest_tonight">今晚：%1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">锁屏上同时只能显示一项。关闭天气并显示下一次礼拜时间吗？</string>
     <string name="live_one_toWeather">锁屏上同时只能显示一项。关闭下一次礼拜时间并显示天气吗？</string>
     <string name="live_one_switch">切换</string>
+    <string name="notify_bedtime_how">在睡眠计划的就寝时间之前提醒您。就寝时间 = 起床时间减去睡眠时长。在 时钟 › 更多 › 睡眠 中设置睡眠计划；计划关闭时不会收到此通知。</string>
+    <string name="notify_bedtime_off">睡眠计划目前已关闭。</string>
+    <string name="notify_bedtime_next">就寝 %1$s，提醒 %2$s。</string>
+    <string name="notify_preview_loading">正在准备…</string>
     <string name="app_name">时间与日期</string>
 </resources>

@@ -233,6 +233,11 @@ class ScreenshotTest {
         RuntimeEnvironment.setQualifiers("+h2600dp")
         captureRoboImage("$dir/tr-bildirim-ayarlari-tam.png") { AppTheme { NotificationsScreen {} } }
         NotifyPrefs.saveEnabled(false)
+        // Satırın adına dokununca açılan pencereler (1 Ocak 2027)
+        RuntimeEnvironment.setQualifiers("+h800dp")
+        seedTestWeather()
+        captureRoboImage("$dir/tr-aksam-ozeti.png") { AppTheme { NotifyInfoDialog("evening") {} } }
+        captureRoboImage("$dir/tr-yatma-saati-bilgi.png") { AppTheme { NotifyInfoDialog("bedtime") {} } }
     }
 
     /** Sıradaki Ramazan'ın imsakiyesi (İstanbul): sayfa ve paylaşılan görselin kendisi */

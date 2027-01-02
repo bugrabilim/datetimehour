@@ -4507,10 +4507,10 @@
     <string name="home_item_month">月間カレンダー</string>
     <string name="notify_cat_morning">朝のまとめ</string>
     <string name="notify_cat_morning_note">天気、今日の記念日、日の出と日の入り。</string>
-    <string name="notify_cat_evening">夜：今日の言葉</string>
-    <string name="notify_cat_evening_note">偉大な思想家の言葉、明日の天気と記念日。</string>
+    <string name="notify_cat_evening">夜のまとめ</string>
+    <string name="notify_cat_evening_note">今日の言葉、明日の天気と記念日。</string>
     <string name="digest_morning">おはようございます · %1$s</string>
-    <string name="digest_evening">今日の言葉</string>
+    <string name="digest_evening">こんばんは · %1$s</string>
     <string name="digest_sun">日の出 %1$s · 日の入り %2$s</string>
     <string name="digest_tomorrow">明日：%1$s</string>
     <string name="digest_tonight">今夜：%1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">ロック画面に同時に表示できるのは1つだけです。天気をオフにして次の礼拝時刻を表示しますか？</string>
     <string name="live_one_toWeather">ロック画面に同時に表示できるのは1つだけです。次の礼拝時刻をオフにして天気を表示しますか？</string>
     <string name="live_one_switch">切り替える</string>
+    <string name="notify_bedtime_how">睡眠プランの就寝時刻の前にお知らせします。就寝時刻は起床時刻から睡眠時間を引いた時刻です。睡眠プランは 時計 › その他 › 睡眠 で設定します。プランがオフならこの通知は届きません。</string>
+    <string name="notify_bedtime_off">睡眠プランは現在オフです。</string>
+    <string name="notify_bedtime_next">就寝 %1$s、通知 %2$s。</string>
+    <string name="notify_preview_loading">準備中…</string>
     <string name="app_name">時刻と日付</string>
 </resources>

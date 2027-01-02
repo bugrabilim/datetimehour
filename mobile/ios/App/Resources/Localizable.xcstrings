@@ -617329,133 +617329,133 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Akşam: günün sözü"
+            "value": "Akşam özeti"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Evening: quote of the day"
+            "value": "Evening summary"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abends: Zitat des Tages"
+            "value": "Abendübersicht"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Axşam: günün sözü"
+            "value": "Axşam xülasəsi"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "المساء: قول اليوم"
+            "value": "ملخص المساء"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Malam: kutipan hari ini"
+            "value": "Ringkasan malam"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "شام: آج کا قول"
+            "value": "شام کا خلاصہ"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "عصر: سخن روز"
+            "value": "خلاصهٔ عصر"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le soir : citation du jour"
+            "value": "Résumé du soir"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вечер: цитата дня"
+            "value": "Вечерняя сводка"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "夜：今日の言葉"
+            "value": "夜のまとめ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "저녁: 오늘의 명언"
+            "value": "저녁 요약"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "晚间：每日一句"
+            "value": "晚间摘要"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gabi: kasabihan ng araw"
+            "value": "Buod sa gabi"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ยามเย็น: คำคมประจำวัน"
+            "value": "สรุปยามเย็น"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Noche: frase del día"
+            "value": "Resumen de la noche"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Noite: frase do dia"
+            "value": "Resumo da noite"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शाम: आज का विचार"
+            "value": "शाम का सारांश"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "সন্ধ্যা: আজকের উক্তি"
+            "value": "সন্ধ্যার সারসংক্ষেপ"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Malam: kata-kata hari ini"
+            "value": "Ringkasan malam"
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kechqurun: kun hikmati"
+            "value": "Kechki xulosa"
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Кеш: күннің нақыл сөзі"
+            "value": "Кешкі шолу"
           }
         }
       }
@@ -617466,133 +617466,133 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ünlü düşünürlerden bir söz, yarının havası ve özel günü."
+            "value": "Günün sözü, yarının havası ve özel günü."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A quote from a great thinker, tomorrow's weather and special day."
+            "value": "Quote of the day, tomorrow's weather and special day."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ein Zitat großer Denker, das Wetter und der besondere Tag von morgen."
+            "value": "Zitat des Tages, Wetter und besonderer Tag von morgen."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Məşhur mütəfəkkirlərdən bir söz, sabahın havası və xüsusi günü."
+            "value": "Günün sözü, sabahkı hava və xüsusi gün."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "قول لأحد كبار المفكرين، وطقس الغد ويومه الخاص."
+            "value": "قول اليوم وطقس الغد ومناسبته."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kutipan dari pemikir besar, cuaca dan hari istimewa besok."
+            "value": "Kutipan hari ini, cuaca dan hari istimewa besok."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "کسی بڑے مفکر کا قول، کل کا موسم اور خاص دن۔"
+            "value": "آج کا قول، کل کا موسم اور خاص دن۔"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "سخنی از اندیشمندان بزرگ، آب‌وهوا و روز ویژهٔ فردا."
+            "value": "سخن روز، هوای فردا و مناسبت فردا."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Une citation d'un grand penseur, la météo et le jour particulier de demain."
+            "value": "Citation du jour, météo et jour spécial de demain."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Цитата великого мыслителя, погода и особый день завтра."
+            "value": "Цитата дня, погода и особый день на завтра."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "偉大な思想家の言葉、明日の天気と記念日。"
+            "value": "今日の言葉、明日の天気と記念日。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "위대한 사상가의 명언, 내일의 날씨와 기념일."
+            "value": "오늘의 명언, 내일 날씨와 기념일."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "一句伟大思想家的名言，以及明天的天气和特别日子。"
+            "value": "每日一句、明天的天气和节日。"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kasabihan mula sa dakilang palaisip, panahon at espesyal na araw bukas."
+            "value": "Kasabihan ng araw, panahon at espesyal na araw bukas."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "คำคมจากนักคิดผู้ยิ่งใหญ่ สภาพอากาศและวันสำคัญของพรุ่งนี้"
+            "value": "คำคมประจำวัน สภาพอากาศและวันสำคัญของพรุ่งนี้"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Una frase de un gran pensador, el tiempo y el día especial de mañana."
+            "value": "Frase del día, el tiempo y el día especial de mañana."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uma frase de um grande pensador, o tempo e a data especial de amanhã."
+            "value": "Frase do dia, clima e data especial de amanhã."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "किसी महान विचारक का विचार, कल का मौसम और विशेष दिन।"
+            "value": "आज का विचार, कल का मौसम और खास दिन।"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "একজন মহান চিন্তাবিদের উক্তি, আগামীকালের আবহাওয়া ও বিশেষ দিন।"
+            "value": "আজকের উক্তি, আগামীকালের আবহাওয়া ও বিশেষ দিন।"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kata-kata pemikir agung, cuaca dan hari istimewa esok."
+            "value": "Kata-kata hari ini, cuaca dan hari istimewa esok."
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buyuk mutafakkirlardan hikmat, ertangi ob-havo va maxsus kun."
+            "value": "Kun hikmati, ertangi ob-havo va maxsus kun."
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ұлы ойшылдардың нақыл сөзі, ертеңгі ауа райы мен ерекше күн."
+            "value": "Күннің нақыл сөзі, ертеңгі ауа райы мен ерекше күн."
           }
         }
       }
@@ -617740,133 +617740,133 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Günün sözü"
+            "value": "İyi akşamlar · %1$@"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quote of the day"
+            "value": "Good evening · %1$@"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zitat des Tages"
+            "value": "Guten Abend · %1$@"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Günün sözü"
+            "value": "Axşamınız xeyir · %1$@"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "قول اليوم"
+            "value": "مساء الخير · %1$@"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kutipan hari ini"
+            "value": "Selamat malam · %1$@"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "آج کا قول"
+            "value": "شام بخیر · %1$@"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "سخن روز"
+            "value": "عصر بخیر · %1$@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Citation du jour"
+            "value": "Bonsoir · %1$@"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Цитата дня"
+            "value": "Добрый вечер · %1$@"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "今日の言葉"
+            "value": "こんばんは · %1$@"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "오늘의 명언"
+            "value": "좋은 저녁입니다 · %1$@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "每日一句"
+            "value": "晚上好 · %1$@"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kasabihan ng araw"
+            "value": "Magandang gabi · %1$@"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "คำคมประจำวัน"
+            "value": "สวัสดีตอนเย็น · %1$@"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frase del día"
+            "value": "Buenas noches · %1$@"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frase do dia"
+            "value": "Boa noite · %1$@"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आज का विचार"
+            "value": "शुभ संध्या · %1$@"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "আজকের উক্তি"
+            "value": "শুভ সন্ধ্যা · %1$@"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kata-kata hari ini"
+            "value": "Selamat malam · %1$@"
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kun hikmati"
+            "value": "Xayrli kech · %1$@"
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Күннің нақыл сөзі"
+            "value": "Қайырлы кеш · %1$@"
           }
         }
       }
@@ -620333,6 +620333,554 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ауыстыру"
+          }
+        }
+      }
+    },
+    "notify.bedtime.how": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyku planınızdaki yatma saatinden önce hatırlatır. Yatma saati, kalkış saatinizden uyku süreniz çıkarılarak bulunur. Uyku planını Saat › Daha fazla › Uyku'da kurarsınız; plan kapalıysa bu bildirim gelmez."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminds you before the bedtime in your sleep plan. Bedtime is your wake-up time minus your sleep duration. Set up the sleep plan in Clock › More › Sleep; if the plan is off, this notification doesn't come."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnert Sie vor der Schlafenszeit Ihres Schlafplans. Die Schlafenszeit ist Ihre Aufstehzeit minus Ihrer Schlafdauer. Den Schlafplan richten Sie unter Uhr › Mehr › Schlaf ein; ist er aus, kommt diese Mitteilung nicht."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yuxu planınızdakı yatma saatindən əvvəl xatırladır. Yatma saati oyanma saatınızdan yuxu müddəti çıxılaraq tapılır. Yuxu planını Saat › Daha çox › Yuxu bölməsində qurursunuz; plan bağlıdırsa bu bildiriş gəlmir."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يذكّرك قبل موعد النوم في خطة نومك. موعد النوم هو وقت الاستيقاظ ناقص مدة النوم. اضبط خطة النوم من الساعة › المزيد › النوم؛ إذا كانت الخطة متوقفة فلن يصل هذا الإشعار."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengingatkan sebelum waktu tidur dalam rencana tidur Anda. Waktu tidur adalah jam bangun dikurangi durasi tidur. Atur rencana tidur di Jam › Lainnya › Tidur; jika rencana mati, notifikasi ini tidak datang."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کے نیند کے منصوبے کے سونے کے وقت سے پہلے یاد دلاتا ہے۔ سونے کا وقت جاگنے کے وقت میں سے نیند کی مدت نکال کر بنتا ہے۔ نیند کا منصوبہ گھڑی › مزید › نیند میں بنائیں؛ منصوبہ بند ہو تو یہ اطلاع نہیں آتی۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پیش از زمان خواب در برنامهٔ خوابتان یادآوری می‌کند. زمان خواب یعنی ساعت بیداری منهای مدت خواب. برنامهٔ خواب را در ساعت › بیشتر › خواب تنظیم کنید؛ اگر برنامه خاموش باشد این اعلان نمی‌آید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous rappelle l’heure du coucher de votre plan de sommeil. L’heure du coucher est votre heure de réveil moins la durée de sommeil. Réglez le plan dans Horloge › Plus › Sommeil ; s’il est désactivé, cette notification n’arrive pas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Напоминает перед временем сна из вашего плана сна. Время сна — это время подъёма минус продолжительность сна. План настраивается в разделе Часы › Ещё › Сон; если план выключен, уведомление не приходит."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠プランの就寝時刻の前にお知らせします。就寝時刻は起床時刻から睡眠時間を引いた時刻です。睡眠プランは 時計 › その他 › 睡眠 で設定します。プランがオフならこの通知は届きません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수면 계획의 취침 시간 전에 알려 드립니다. 취침 시간은 기상 시간에서 수면 시간을 뺀 시각입니다. 수면 계획은 시계 › 더보기 › 수면에서 설정하며, 꺼져 있으면 이 알림은 오지 않습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在睡眠计划的就寝时间之前提醒您。就寝时间 = 起床时间减去睡眠时长。在 时钟 › 更多 › 睡眠 中设置睡眠计划；计划关闭时不会收到此通知。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagpapaalala bago ang oras ng pagtulog sa iyong plano sa pagtulog. Ang oras ng pagtulog ay oras ng paggising bawas ang haba ng tulog. Itakda ang plano sa Orasan › Higit pa › Tulog; kung naka-off ito, hindi darating ang abisong ito."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เตือนก่อนเวลาเข้านอนในแผนการนอนของคุณ เวลาเข้านอนคือเวลาตื่นลบด้วยระยะเวลานอน ตั้งแผนการนอนได้ที่ นาฬิกา › เพิ่มเติม › การนอน หากปิดแผนไว้ การแจ้งเตือนนี้จะไม่มา"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te avisa antes de la hora de acostarte de tu plan de sueño. La hora de acostarte es tu hora de despertar menos la duración del sueño. Configura el plan en Reloj › Más › Sueño; si está desactivado, este aviso no llega."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lembra você antes da hora de dormir do seu plano de sono. A hora de dormir é o horário de acordar menos a duração do sono. Configure o plano em Relógio › Mais › Sono; se estiver desligado, esta notificação não chega."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी नींद योजना के सोने के समय से पहले याद दिलाता है। सोने का समय = जागने का समय घटा नींद की अवधि। नींद योजना घड़ी › और › नींद में बनाएँ; योजना बंद हो तो यह सूचना नहीं आती।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার ঘুমের পরিকল্পনার শোয়ার সময়ের আগে মনে করিয়ে দেয়। শোয়ার সময় = ওঠার সময় বিয়োগ ঘুমের সময়কাল। ঘুমের পরিকল্পনা ঘড়ি › আরও › ঘুম-এ ঠিক করুন; পরিকল্পনা বন্ধ থাকলে এই বিজ্ঞপ্তি আসে না।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengingatkan sebelum waktu tidur dalam pelan tidur anda. Waktu tidur ialah waktu bangun tolak tempoh tidur. Tetapkan pelan tidur di Jam › Lagi › Tidur; jika pelan dimatikan, pemberitahuan ini tidak datang."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyqu rejangizdagi yotish vaqtidan oldin eslatadi. Yotish vaqti uyg‘onish vaqtidan uyqu davomiyligini ayirib topiladi. Uyqu rejasini Soat › Yana › Uyqu bo‘limida sozlaysiz; reja o‘chiq bo‘lsa, bu bildirishnoma kelmaydi."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ұйқы жоспарыңыздағы жату уақытынан бұрын еске салады. Жату уақыты — ояну уақытынан ұйқы ұзақтығын алғанда шығатын уақыт. Ұйқы жоспарын Сағат › Тағы › Ұйқы бөлімінде орнатасыз; жоспар өшірулі болса, бұл хабарландыру келмейді."
+          }
+        }
+      }
+    },
+    "notify.bedtime.off": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyku planı şu an kapalı."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sleep plan is off right now."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Schlafplan ist gerade aus."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yuxu planı hazırda bağlıdır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطة النوم متوقفة الآن."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rencana tidur sedang mati."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نیند کا منصوبہ ابھی بند ہے۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برنامهٔ خواب اکنون خاموش است."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le plan de sommeil est désactivé."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "План сна сейчас выключен."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠プランは現在オフです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수면 계획이 지금 꺼져 있습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠计划目前已关闭。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naka-off ngayon ang plano sa pagtulog."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แผนการนอนปิดอยู่ในขณะนี้"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El plan de sueño está desactivado."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O plano de sono está desligado."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नींद योजना अभी बंद है।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ঘুমের পরিকল্পনা এখন বন্ধ।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelan tidur sedang dimatikan."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyqu rejasi hozir o‘chiq."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ұйқы жоспары қазір өшірулі."
+          }
+        }
+      }
+    },
+    "notify.bedtime.next": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yatma saati %1$@, hatırlatma %2$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedtime %1$@, reminder %2$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlafenszeit %1$@, Erinnerung %2$@."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yatma saati %1$@, xatırlatma %2$@."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موعد النوم %1$@، التذكير %2$@."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waktu tidur %1$@, pengingat %2$@."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سونے کا وقت %1$@، یاد دہانی %2$@۔"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زمان خواب %1$@، یادآوری %2$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coucher %1$@, rappel %2$@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Время сна %1$@, напоминание %2$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "就寝 %1$@、通知 %2$@。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "취침 %1$@, 알림 %2$@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "就寝 %1$@，提醒 %2$@。"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oras ng tulog %1$@, paalala %2$@."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เข้านอน %1$@ เตือน %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de acostarse %1$@, aviso %2$@."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de dormir %1$@, lembrete %2$@."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सोने का समय %1$@, याद %2$@।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শোয়ার সময় %1$@, মনে করানো %2$@।"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waktu tidur %1$@, peringatan %2$@."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yotish vaqti %1$@, eslatma %2$@."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жату уақыты %1$@, еске салу %2$@."
+          }
+        }
+      }
+    },
+    "notify.preview.loading": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazırlanıyor…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird vorbereitet…"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazırlanır…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ التحضير…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyiapkan…"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تیار ہو رہا ہے…"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "در حال آماده‌سازی…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préparation…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готовится…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "準備中…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "준비 중…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在准备…"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inihahanda…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังเตรียม…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparando…"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparando…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तैयार हो रहा है…"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "প্রস্তুত হচ্ছে…"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyediakan…"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tayyorlanmoqda…"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дайындалуда…"
           }
         }
       }

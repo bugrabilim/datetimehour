@@ -4507,10 +4507,10 @@
     <string name="home_item_month">التقويم الشهري</string>
     <string name="notify_cat_morning">ملخص الصباح</string>
     <string name="notify_cat_morning_note">الطقس وأيام اليوم الخاصة والشروق والغروب.</string>
-    <string name="notify_cat_evening">المساء: قول اليوم</string>
-    <string name="notify_cat_evening_note">قول لأحد كبار المفكرين، وطقس الغد ويومه الخاص.</string>
+    <string name="notify_cat_evening">ملخص المساء</string>
+    <string name="notify_cat_evening_note">قول اليوم وطقس الغد ومناسبته.</string>
     <string name="digest_morning">صباح الخير · %1$s</string>
-    <string name="digest_evening">قول اليوم</string>
+    <string name="digest_evening">مساء الخير · %1$s</string>
     <string name="digest_sun">الشروق %1$s · الغروب %2$s</string>
     <string name="digest_tomorrow">غدًا: %1$s</string>
     <string name="digest_tonight">الليلة: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">يمكن عرض عنصر واحد فقط على شاشة القفل. هل نوقف الطقس ونعرض وقت الصلاة التالي؟</string>
     <string name="live_one_toWeather">يمكن عرض عنصر واحد فقط على شاشة القفل. هل نوقف وقت الصلاة التالي ونعرض الطقس؟</string>
     <string name="live_one_switch">تبديل</string>
+    <string name="notify_bedtime_how">يذكّرك قبل موعد النوم في خطة نومك. موعد النوم هو وقت الاستيقاظ ناقص مدة النوم. اضبط خطة النوم من الساعة › المزيد › النوم؛ إذا كانت الخطة متوقفة فلن يصل هذا الإشعار.</string>
+    <string name="notify_bedtime_off">خطة النوم متوقفة الآن.</string>
+    <string name="notify_bedtime_next">موعد النوم %1$s، التذكير %2$s.</string>
+    <string name="notify_preview_loading">جارٍ التحضير…</string>
     <string name="app_name">الوقت والتاريخ</string>
 </resources>

@@ -4507,10 +4507,10 @@
     <string name="home_item_month">Календарь на месяц</string>
     <string name="notify_cat_morning">Утренняя сводка</string>
     <string name="notify_cat_morning_note">Погода, особые дни, восход и закат.</string>
-    <string name="notify_cat_evening">Вечер: цитата дня</string>
-    <string name="notify_cat_evening_note">Цитата великого мыслителя, погода и особый день завтра.</string>
+    <string name="notify_cat_evening">Вечерняя сводка</string>
+    <string name="notify_cat_evening_note">Цитата дня, погода и особый день на завтра.</string>
     <string name="digest_morning">Доброе утро · %1$s</string>
-    <string name="digest_evening">Цитата дня</string>
+    <string name="digest_evening">Добрый вечер · %1$s</string>
     <string name="digest_sun">Восход %1$s · Закат %2$s</string>
     <string name="digest_tomorrow">Завтра: %1$s</string>
     <string name="digest_tonight">Этой ночью: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">На экране блокировки можно показывать только одно. Отключить погоду и показывать следующий намаз?</string>
     <string name="live_one_toWeather">На экране блокировки можно показывать только одно. Отключить следующий намаз и показывать погоду?</string>
     <string name="live_one_switch">Заменить</string>
+    <string name="notify_bedtime_how">Напоминает перед временем сна из вашего плана сна. Время сна — это время подъёма минус продолжительность сна. План настраивается в разделе Часы › Ещё › Сон; если план выключен, уведомление не приходит.</string>
+    <string name="notify_bedtime_off">План сна сейчас выключен.</string>
+    <string name="notify_bedtime_next">Время сна %1$s, напоминание %2$s.</string>
+    <string name="notify_preview_loading">Готовится…</string>
     <string name="app_name">Время и дата</string>
 </resources>

@@ -4507,10 +4507,10 @@
     <string name="home_item_month">Kalender bulanan</string>
     <string name="notify_cat_morning">Ringkasan pagi</string>
     <string name="notify_cat_morning_note">Cuaca, hari istimewa hari ini, matahari terbit dan terbenam.</string>
-    <string name="notify_cat_evening">Malam: kutipan hari ini</string>
-    <string name="notify_cat_evening_note">Kutipan dari pemikir besar, cuaca dan hari istimewa besok.</string>
+    <string name="notify_cat_evening">Ringkasan malam</string>
+    <string name="notify_cat_evening_note">Kutipan hari ini, cuaca dan hari istimewa besok.</string>
     <string name="digest_morning">Selamat pagi · %1$s</string>
-    <string name="digest_evening">Kutipan hari ini</string>
+    <string name="digest_evening">Selamat malam · %1$s</string>
     <string name="digest_sun">Terbit %1$s · Terbenam %2$s</string>
     <string name="digest_tomorrow">Besok: %1$s</string>
     <string name="digest_tonight">Malam ini: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">Layar kunci hanya dapat menampilkan satu. Matikan cuaca dan tampilkan waktu salat berikutnya?</string>
     <string name="live_one_toWeather">Layar kunci hanya dapat menampilkan satu. Matikan waktu salat berikutnya dan tampilkan cuaca?</string>
     <string name="live_one_switch">Ganti</string>
+    <string name="notify_bedtime_how">Mengingatkan sebelum waktu tidur dalam rencana tidur Anda. Waktu tidur adalah jam bangun dikurangi durasi tidur. Atur rencana tidur di Jam › Lainnya › Tidur; jika rencana mati, notifikasi ini tidak datang.</string>
+    <string name="notify_bedtime_off">Rencana tidur sedang mati.</string>
+    <string name="notify_bedtime_next">Waktu tidur %1$s, pengingat %2$s.</string>
+    <string name="notify_preview_loading">Menyiapkan…</string>
     <string name="app_name">Jam &amp; Tanggal</string>
 </resources>

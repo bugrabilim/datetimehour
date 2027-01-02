@@ -4507,10 +4507,10 @@
     <string name="home_item_month">Aylık takvim</string>
     <string name="notify_cat_morning">Sabah özeti</string>
     <string name="notify_cat_morning_note">Hava durumu, bugünün özel günleri, gün doğumu ve batımı.</string>
-    <string name="notify_cat_evening">Akşam: günün sözü</string>
-    <string name="notify_cat_evening_note">Ünlü düşünürlerden bir söz, yarının havası ve özel günü.</string>
+    <string name="notify_cat_evening">Akşam özeti</string>
+    <string name="notify_cat_evening_note">Günün sözü, yarının havası ve özel günü.</string>
     <string name="digest_morning">Günaydın · %1$s</string>
-    <string name="digest_evening">Günün sözü</string>
+    <string name="digest_evening">İyi akşamlar · %1$s</string>
     <string name="digest_sun">Gün doğumu %1$s · Gün batımı %2$s</string>
     <string name="digest_tomorrow">Yarın: %1$s</string>
     <string name="digest_tonight">Bu gece: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">Kilit ekranında aynı anda yalnız biri gösterilebilir. Hava kapatılıp sıradaki vakit gösterilsin mi?</string>
     <string name="live_one_toWeather">Kilit ekranında aynı anda yalnız biri gösterilebilir. Sıradaki vakit kapatılıp hava gösterilsin mi?</string>
     <string name="live_one_switch">Değiştir</string>
+    <string name="notify_bedtime_how">Uyku planınızdaki yatma saatinden önce hatırlatır. Yatma saati, kalkış saatinizden uyku süreniz çıkarılarak bulunur. Uyku planını Saat › Daha fazla › Uyku\'da kurarsınız; plan kapalıysa bu bildirim gelmez.</string>
+    <string name="notify_bedtime_off">Uyku planı şu an kapalı.</string>
+    <string name="notify_bedtime_next">Yatma saati %1$s, hatırlatma %2$s.</string>
+    <string name="notify_preview_loading">Hazırlanıyor…</string>
     <string name="app_name">Saat Tarih</string>
 </resources>

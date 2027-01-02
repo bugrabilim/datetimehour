@@ -25,6 +25,10 @@ struct NotificationsView: View {
     @AppStorage(NotifyFeature.fasting.key) private var fasting = false
     @AppStorage(Digest.morningKey) private var morningTime = Digest.morningMinutes
     @AppStorage(Digest.eveningKey) private var eveningTime = 1200
+    /// Satırın adına dokununca: şu anki özet ya da yatma saati bildiriminin ne olduğu (1 Ocak 2027, patronun isteği)
+    @State private var info: String?
+    @State private var infoTitle = ""
+    @State private var infoBody = ""
     @AppStorage(NotifyFeature.hourlyFromKey) private var hourlyFrom = 9
     @AppStorage(NotifyFeature.hourlyToKey) private var hourlyTo = 21
     @AppStorage(HourlyChime.everyKey) private var hourlyEvery = 60
@@ -55,6 +59,17 @@ struct NotificationsView: View {
             Task { await refresh() }
         }
         .onChange(of: allOn) { Task { await NotifyAll.apply() } }
+        .alert(infoTitle, isPresented: Binding(get: { info != nil }, set: { if !$0 { info = nil } })) {
+            if info == "bedtime" {
+                Button(L("sleep.plan")) {
+                    let r = Router.shared
+                    r.sheet = nil; r.clockTool = true; r.tab = .tools; r.toolsPath = [.sleep]
+                }
+            }
+            Button(L("common.close"), role: .cancel) {}
+        } message: {
+            Text(infoBody)
+        }
         .onChange(of: [prayer, morning, evening, calendar, seasons, moon, sun, weather, hourly, bedtime, sky, photo, friday, qibla, fasting]) { reschedule() }
         .onChange(of: [morningTime, eveningTime, hourlyFrom, hourlyTo, hourlyEvery]) { reschedule() }
         .onChange(of: [hourlySound, hourlyDays]) { reschedule() }
@@ -77,9 +92,9 @@ struct NotificationsView: View {
             Section {
                 // Günde iki genel bildirim (29 Aralık 2026, patronun kararı): sabah özeti ve akşam günün sözü
                 // Saat seçimi anahtarla aynı satırda (1 Ocak 2027, patronun isteği)
-                timeRow(.morning, $morning, $morningTime)
-                timeRow(.evening, $evening, $eveningTime)
-                row(.bedtime, $bedtime)
+                timeRow(.morning, $morning, $morningTime) { showInfo("morning") }
+                timeRow(.evening, $evening, $eveningTime) { showInfo("evening") }
+                infoRow(.bedtime, $bedtime) { showInfo("bedtime") }
                 // Uyku alışkanlıkları ve yaz saati değişimi 1 Ocak 2027'de kalktı (patronun isteği)
                 row(.hourly, $hourly)
                 if hourly {
@@ -133,10 +148,54 @@ struct NotificationsView: View {
             .listRowInsets(EdgeInsets(top: 3, leading: 16, bottom: 3, trailing: 16))
     }
 
-    /// "Sabah özeti   07:30  [anahtar]": saat yalnız açıkken seçilir
-    private func timeRow(_ f: NotifyFeature, _ on: Binding<Bool>, _ time: Binding<Int>) -> some View {
+    /// Satır adı dokunulur (bilgi açar), yanında küçük "i"; anahtar ayrı
+    private func infoLabel(_ f: NotifyFeature, _ onInfo: @escaping () -> Void) -> some View {
+        Button(action: onInfo) {
+            HStack(spacing: 6) {
+                BoxLabel(f.title, duo: f.duo, tint: f.tint)
+                Image(systemName: "info.circle").font(.footnote).foregroundStyle(Theme.muted)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func infoRow(_ f: NotifyFeature, _ on: Binding<Bool>, _ onInfo: @escaping () -> Void) -> some View {
         HStack(spacing: 8) {
-            BoxLabel(f.title, duo: f.duo, tint: f.tint)
+            infoLabel(f, onInfo)
+            Spacer(minLength: 4)
+            Toggle("", isOn: on).labelsHidden()
+        }
+        .listRowInsets(EdgeInsets(top: 3, leading: 16, bottom: 3, trailing: 16))
+    }
+
+    private func showInfo(_ kind: String) {
+        info = kind
+        if kind == "bedtime" {
+            infoTitle = L("notify.cat.bedtime")
+            let status: String
+            if SleepPlan.on, !SleepPlan.days.isEmpty {
+                let bed = SleepPlan.wake - SleepPlan.duration
+                status = T("notify.bedtime.next", SleepPlan.hm(bed), SleepPlan.hm(bed - SleepPlan.remind))
+            } else {
+                status = L("notify.bedtime.off")
+            }
+            infoBody = L("notify.bedtime.how") + "\n\n" + status
+            return
+        }
+        infoTitle = L("notify.cat.\(kind)")
+        infoBody = L("notify.preview.loading")
+        Task {
+            let p = await Digest.preview(evening: kind == "evening")
+            guard info == kind else { return }
+            if let p { infoTitle = p.title; infoBody = p.body } else { infoBody = L("notify.cat.\(kind).note") }
+        }
+    }
+
+    /// "Sabah özeti   07:30  [anahtar]": saat yalnız açıkken seçilir
+    private func timeRow(_ f: NotifyFeature, _ on: Binding<Bool>, _ time: Binding<Int>, _ onInfo: @escaping () -> Void) -> some View {
+        HStack(spacing: 8) {
+            infoLabel(f, onInfo)
             Spacer(minLength: 4)
             if on.wrappedValue {
                 DatePicker("", selection: minutes(time), displayedComponents: .hourAndMinute).labelsHidden()

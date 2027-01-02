@@ -4507,10 +4507,10 @@
     <string name="home_item_month">Monthly calendar</string>
     <string name="notify_cat_morning">Morning summary</string>
     <string name="notify_cat_morning_note">The weather, today\'s special days, sunrise and sunset.</string>
-    <string name="notify_cat_evening">Evening: quote of the day</string>
-    <string name="notify_cat_evening_note">A quote from a great thinker, tomorrow\'s weather and special day.</string>
+    <string name="notify_cat_evening">Evening summary</string>
+    <string name="notify_cat_evening_note">Quote of the day, tomorrow\'s weather and special day.</string>
     <string name="digest_morning">Good morning · %1$s</string>
-    <string name="digest_evening">Quote of the day</string>
+    <string name="digest_evening">Good evening · %1$s</string>
     <string name="digest_sun">Sunrise %1$s · Sunset %2$s</string>
     <string name="digest_tomorrow">Tomorrow: %1$s</string>
     <string name="digest_tonight">Tonight: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">Only one can be shown on the Lock Screen at a time. Turn off the weather and show the next prayer time?</string>
     <string name="live_one_toWeather">Only one can be shown on the Lock Screen at a time. Turn off the next prayer time and show the weather?</string>
     <string name="live_one_switch">Switch</string>
+    <string name="notify_bedtime_how">Reminds you before the bedtime in your sleep plan. Bedtime is your wake-up time minus your sleep duration. Set up the sleep plan in Clock › More › Sleep; if the plan is off, this notification doesn\'t come.</string>
+    <string name="notify_bedtime_off">The sleep plan is off right now.</string>
+    <string name="notify_bedtime_next">Bedtime %1$s, reminder %2$s.</string>
+    <string name="notify_preview_loading">Preparing…</string>
     <string name="app_name">Time &amp; Date</string>
 </resources>

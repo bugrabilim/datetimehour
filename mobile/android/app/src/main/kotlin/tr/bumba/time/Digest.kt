@@ -64,21 +64,25 @@ object Digest {
             if (!allowed(day)) return@mapNotNull null
             val at = day.atStartOfDay(place.zone).plusMinutes(minutes).toInstant()
             if (!at.isAfter(now)) return@mapNotNull null
-            val special = names(day)
-            val wd = w?.daily?.firstOrNull { it.date == day }
-            val lines = listOfNotNull(
-                if (special.isNotEmpty()) T("digest.morning", place.name) else null,
-                wd?.let { weatherLine(context, it) },
-                sunLine(place, day),
-                Fmt.longDate(day),
-                if (wd != null) "Open-Meteo.com" else null,
-            )
-            val title = if (special.isNotEmpty()) special.joinToString(" · ") else T("digest.morning", place.name)
-            FeatureNotifier.Planned("morning-$day", at, title, lines.joinToString("\n"), Tab.CLOCK)
+            morningOn(context, place, day, at, w)
         }
     }
 
-    /** Akşam: başlık "Günün sözü"; gövdede söz ve yazarı, yarının havası, yarının özel günü, o gecenin Ay olayı */
+    fun morningOn(context: Context, place: AppPlace, day: LocalDate, at: Instant, w: WeatherData?): FeatureNotifier.Planned {
+        val special = names(day)
+        val wd = w?.daily?.firstOrNull { it.date == day }
+        val lines = listOfNotNull(
+            if (special.isNotEmpty()) T("digest.morning", place.name) else null,
+            wd?.let { weatherLine(context, it) },
+            sunLine(place, day),
+            Fmt.longDate(day),
+            if (wd != null) "Open-Meteo.com" else null,
+        )
+        val title = if (special.isNotEmpty()) special.joinToString(" · ") else T("digest.morning", place.name)
+        return FeatureNotifier.Planned("morning-$day", at, title, lines.joinToString("\n"), Tab.CLOCK)
+    }
+
+    /** Akşam: başlık "Akşam özeti"; gövdede günün sözü ve yazarı, yarının havası, yarının özel günü, o gecenin Ay olayı */
     fun evening(context: Context, place: AppPlace, now: Instant, days: Int, w: WeatherData?): List<FeatureNotifier.Planned> {
         val minutes = FeaturePrefs.eveningMinutes.toLong()
         val today = place.today(now)
@@ -87,31 +91,44 @@ object Digest {
             if (!allowed(day)) return@mapNotNull null
             val at = day.atStartOfDay(place.zone).plusMinutes(minutes).toInstant()
             if (!at.isAfter(now)) return@mapNotNull null
-            val tomorrow = day.plusDays(1)
-            val q = quote(context, day)
-            val wd = w?.daily?.firstOrNull { it.date == tomorrow }
-            val alert = w?.daily?.let { list ->
-                val a = list.firstOrNull { it.date == day }
-                if (a != null && wd != null) tr.bumba.time.core.WeatherWords.tomorrowAlert(a.max, wd.max)?.let { s -> T(s.key, Units.delta(s.n)) } else null
-            }
-            val special = names(tomorrow)
-            // Bu gece (akşamdan ertesi akşama kadar) dolunay ya da yeni ay
-            val m = Nature.moon(at.toEpochMilli())
-            val end = at.toEpochMilli() + 86_400_000L
-            val moon = listOf(m.nextFullMoon to "full", m.nextNewMoon to "new").firstOrNull { it.first < end }?.let { (ms, k) ->
-                T("digest.tonight", "${L("nature.phases.$k")} · ${Fmt.hm(Instant.ofEpochMilli(ms), place.zone)}")
-            }
-            val lines = listOfNotNull(
-                q?.let { "“${it.first}”\n— ${it.second}" },
-                wd?.let { T("digest.tomorrow", weatherLine(context, it)) },
-                alert,
-                if (special.isNotEmpty()) T("digest.tomorrow", special.joinToString(" · ")) else null,
-                moon,
-                if (wd != null) "Open-Meteo.com" else null,
-            )
-            if (lines.isEmpty()) return@mapNotNull null
-            FeatureNotifier.Planned("evening-$day", at, L("digest.evening"), lines.joinToString("\n"), Tab.CLOCK)
+            eveningOn(context, place, day, at, w)
         }
+    }
+
+    fun eveningOn(context: Context, place: AppPlace, day: LocalDate, at: Instant, w: WeatherData?): FeatureNotifier.Planned? {
+        val tomorrow = day.plusDays(1)
+        val q = quote(context, day)
+        val wd = w?.daily?.firstOrNull { it.date == tomorrow }
+        val alert = w?.daily?.let { list ->
+            val a = list.firstOrNull { it.date == day }
+            if (a != null && wd != null) tr.bumba.time.core.WeatherWords.tomorrowAlert(a.max, wd.max)?.let { s -> T(s.key, Units.delta(s.n)) } else null
+        }
+        val special = names(tomorrow)
+        // Bu gece (akşamdan ertesi akşama kadar) dolunay ya da yeni ay
+        val m = Nature.moon(at.toEpochMilli())
+        val end = at.toEpochMilli() + 86_400_000L
+        val moon = listOf(m.nextFullMoon to "full", m.nextNewMoon to "new").firstOrNull { it.first < end }?.let { (ms, k) ->
+            T("digest.tonight", "${L("nature.phases.$k")} · ${Fmt.hm(Instant.ofEpochMilli(ms), place.zone)}")
+        }
+        val lines = listOfNotNull(
+            q?.let { "“${it.first}”\n— ${it.second}" },
+            wd?.let { T("digest.tomorrow", weatherLine(context, it)) },
+            alert,
+            if (special.isNotEmpty()) T("digest.tomorrow", special.joinToString(" · ")) else null,
+            moon,
+            if (wd != null) "Open-Meteo.com" else null,
+        )
+        if (lines.isEmpty()) return null
+        return FeatureNotifier.Planned("evening-$day", at, T("digest.evening", place.name), lines.joinToString("\n"), Tab.CLOCK)
+    }
+
+    /** Bildirimler sayfasında satıra dokununca şu anki özet (1 Ocak 2027, patronun isteği); hava önbellekte yoksa 8 sn beklenir */
+    suspend fun preview(context: Context, evening: Boolean): FeatureNotifier.Planned? {
+        val place = AppPlace.current()
+        val now = Instant.now()
+        val w = kotlinx.coroutines.withTimeoutOrNull(8000) { WeatherCache.weather(place.lat, place.lon) } ?: WeatherCache.cached(place.lat, place.lon)
+        val day = place.today(now)
+        return if (evening) eveningOn(context, place, day, now, w) else morningOn(context, place, day, now, w)
     }
 }
 

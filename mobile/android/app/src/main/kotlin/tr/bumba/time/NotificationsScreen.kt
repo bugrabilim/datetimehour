@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -29,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -110,15 +112,18 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
             // Vakit bildirimleri 1 Ocak 2027'den beri bu sayfanın altında (kartın dışında, aşağıda)
             // Günde iki genel bildirim (29 Aralık 2026, patronun kararı): sabah özeti ve akşam günün sözü
             // Saat seçimi anahtarla aynı satırda (1 Ocak 2027, patronun isteği); sabah 05.00–11.00, akşam 17.00–23.00
-            FeatureTimeToggle(NotifyFeature.MORNING, "sunrise", Theme.c.sky, FeaturePrefs.morningMinutes, (10..22).map { it * 30 }, ::changed) {
+            // Satırın adına dokununca şu anki özet (1 Ocak 2027, patronun isteği); anahtar ayrıca açar kapatır
+            var info by remember { mutableStateOf<String?>(null) }
+            FeatureTimeToggle(NotifyFeature.MORNING, "sunrise", Theme.c.sky, FeaturePrefs.morningMinutes, (10..22).map { it * 30 }, ::changed, onInfo = { info = "morning" }) {
                 FeaturePrefs.morningMinutes = it
             }
             RowDivider()
-            FeatureTimeToggle(NotifyFeature.EVENING, "scroll", Theme.c.gold, FeaturePrefs.eveningMinutes, (34..46).map { it * 30 }, ::changed) {
+            FeatureTimeToggle(NotifyFeature.EVENING, "scroll", Theme.c.gold, FeaturePrefs.eveningMinutes, (34..46).map { it * 30 }, ::changed, onInfo = { info = "evening" }) {
                 FeaturePrefs.eveningMinutes = it
             }
             RowDivider()
-            FeatureToggle(NotifyFeature.BEDTIME, "bed", Theme.c.terra, ::changed)
+            FeatureToggle(NotifyFeature.BEDTIME, "bed", Theme.c.terra, ::changed, onInfo = { info = "bedtime" })
+            info?.let { NotifyInfoDialog(it) { info = null } }
             // Uyku alışkanlıkları ve yaz saati değişimi 1 Ocak 2027'de kalktı (patronun isteği)
             RowDivider()
             val hourlyOn = FeatureToggle(NotifyFeature.HOURLY, "clock", Theme.c.terra, ::changed)
@@ -179,9 +184,9 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
 
 /** Özellik satırı; açık mı döner (alttaki ayarlar için) */
 @Composable
-internal fun FeatureToggle(f: NotifyFeature, icon: String, tint: Color, changed: () -> Unit): Boolean {
+internal fun FeatureToggle(f: NotifyFeature, icon: String, tint: Color, changed: () -> Unit, onInfo: (() -> Unit)? = null): Boolean {
     var on by remember { mutableStateOf(FeaturePrefs.isOn(f)) }
-    ToggleRow(icon, tint, f.title, f.note, on) {
+    ToggleRow(icon, tint, f.title, f.note, on, onInfo) {
         on = it
         FeaturePrefs.set(f, it)
         changed()
@@ -191,17 +196,19 @@ internal fun FeatureToggle(f: NotifyFeature, icon: String, tint: Color, changed:
 
 /** Anahtar ve saat tek satırda: "Sabah özeti   07:30  [anahtar]"; saat yalnız açıkken seçilir */
 @Composable
-private fun FeatureTimeToggle(f: NotifyFeature, icon: String, tint: Color, minutes: Int, options: List<Int>, changed: () -> Unit, onPick: (Int) -> Unit) {
+private fun FeatureTimeToggle(f: NotifyFeature, icon: String, tint: Color, minutes: Int, options: List<Int>, changed: () -> Unit,
+    onInfo: (() -> Unit)? = null, onPick: (Int) -> Unit) {
     var on by remember { mutableStateOf(FeaturePrefs.isOn(f)) }
     var current by remember { mutableIntStateOf(minutes) }
     var open by remember { mutableStateOf(false) }
+    val toggle = { on = !on; FeaturePrefs.set(f, on); changed() }
     Row(
-        Modifier.fillMaxWidth().clickable { on = !on; FeaturePrefs.set(f, on); changed() }.padding(horizontal = 12.dp, vertical = 4.dp).heightIn(min = 36.dp),
+        Modifier.fillMaxWidth().clickable { if (onInfo != null) onInfo() else toggle() }.padding(horizontal = 12.dp, vertical = 4.dp).heightIn(min = 36.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         DuoChip(icon, tint)
         Spacer(Modifier.width(14.dp))
-        Text(f.title, Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
+        InfoTitle(f.title, onInfo, Modifier.weight(1f))
         if (on) Box {
             Text(minutesLabel(current), Modifier.clip(RoundedCornerShape(50)).background(Theme.c.surface2).clickable { open = true }
                 .padding(horizontal = 12.dp, vertical = 5.dp), color = Theme.c.text, fontSize = 15.sp)
@@ -212,31 +219,78 @@ private fun FeatureTimeToggle(f: NotifyFeature, icon: String, tint: Color, minut
             }
         }
         Spacer(Modifier.width(8.dp))
-        androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalMinimumInteractiveComponentSize provides 0.dp) {
-            Box(Modifier.height(28.dp), contentAlignment = Alignment.Center) {
-                SoftSwitch(on, null, Modifier.wrapContentHeight(unbounded = true).scale(0.8f), colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-            }
+        RowSwitch(on, if (onInfo != null) ({ toggle() }) else null)
+    }
+}
+
+/** Satır anahtarı; onToggle verilirse anahtarın kendisi dokunulur (satırın geri kalanı bilgi açar) */
+@Composable
+private fun RowSwitch(on: Boolean, onToggle: (() -> Unit)?) {
+    // Anahtarın 48 dp en küçük dokunma alanı satırı uzatmasın (28 Aralık 2026, patronun isteği)
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalMinimumInteractiveComponentSize provides 0.dp) {
+        Box(Modifier.height(28.dp).then(if (onToggle != null) Modifier.clickable { onToggle() }.padding(horizontal = 4.dp) else Modifier),
+            contentAlignment = Alignment.Center) {
+            SoftSwitch(on, null, Modifier.wrapContentHeight(unbounded = true).scale(0.8f), colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+        }
+    }
+}
+
+/** Satır adı; bilgi açılıyorsa yanında küçük "i" işareti */
+@Composable
+private fun InfoTitle(title: String, onInfo: (() -> Unit)?, modifier: Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Text(title, Modifier.weight(1f, fill = false), color = Theme.c.text, fontSize = 16.sp)
+        if (onInfo != null) {
+            Spacer(Modifier.width(6.dp))
+            Icon(Icons.Filled.Info, null, Modifier.size(16.dp), tint = Theme.c.muted)
         }
     }
 }
 
 @Composable
-internal fun ToggleRow(icon: String, tint: Color, title: String, note: String, on: Boolean, onChange: (Boolean) -> Unit) {
+internal fun ToggleRow(icon: String, tint: Color, title: String, note: String, on: Boolean, onInfo: (() -> Unit)? = null, onChange: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable { onChange(!on) }.padding(horizontal = 12.dp, vertical = 4.dp).heightIn(min = 36.dp),
+        Modifier.fillMaxWidth().clickable { if (onInfo != null) onInfo() else onChange(!on) }.padding(horizontal = 12.dp, vertical = 4.dp).heightIn(min = 36.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         DuoChip(icon, tint)
         Spacer(Modifier.width(14.dp))
-        Text(title, Modifier.weight(1f), color = Theme.c.text, fontSize = 16.sp)
+        InfoTitle(title, onInfo, Modifier.weight(1f))
         Spacer(Modifier.width(8.dp))
-        // Satırın tamamı dokunulur: anahtarın 48 dp en küçük dokunma alanı satırı uzatmasın (28 Aralık 2026, patronun isteği)
-        androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalMinimumInteractiveComponentSize provides 0.dp) {
-            Box(Modifier.height(28.dp), contentAlignment = Alignment.Center) {
-                SoftSwitch(on, null, Modifier.wrapContentHeight(unbounded = true).scale(0.8f), colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
-            }
+        RowSwitch(on, if (onInfo != null) ({ onChange(!on) }) else null)
+    }
+}
+
+/** Sabah/akşam özetinin şu anki hâli ya da yatma saati bildiriminin ne olduğu (1 Ocak 2027, patronun isteği) */
+@Composable
+internal fun NotifyInfoDialog(kind: String, onClose: () -> Unit) {
+    val context = LocalContext.current
+    var title by remember { mutableStateOf(L(if (kind == "bedtime") "notify.cat.bedtime" else "notify.cat.$kind")) }
+    var body by remember { mutableStateOf(if (kind == "bedtime") "" else L("notify.preview.loading")) }
+    LaunchedEffect(kind) {
+        if (kind == "bedtime") {
+            val status = if (SleepPlan.on && SleepPlan.days.isNotEmpty()) {
+                val bed = SleepPlan.wake - SleepPlan.duration
+                T("notify.bedtime.next", SleepPlan.hm(bed), SleepPlan.hm(bed - SleepPlan.remind))
+            } else L("notify.bedtime.off")
+            body = L("notify.bedtime.how") + "\n\n" + status
+        } else {
+            val p = Digest.preview(context, kind == "evening")
+            if (p != null) { title = p.title; body = p.body } else body = L("notify.cat.$kind.note")
         }
     }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(title) },
+        text = { Text(body, Modifier.verticalScroll(rememberScrollState())) },
+        confirmButton = { androidx.compose.material3.TextButton(onClick = onClose) { Text(L("common.close"), color = Theme.c.accent) } },
+        dismissButton = if (kind == "bedtime") ({
+            androidx.compose.material3.TextButton(onClick = { onClose(); Nav.tab = Tab.TOOLS; Nav.toolsRoute = "sleep" }) {
+                Text(L("sleep.plan"), color = Theme.c.accent)
+            }
+        }) else null,
+        containerColor = Theme.c.surface,
+    )
 }
 
 /** Değer seçimi (açılır liste); seçenekler gece yarısından dakika ya da saat */

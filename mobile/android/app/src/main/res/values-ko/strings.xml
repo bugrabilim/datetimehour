@@ -4507,10 +4507,10 @@
     <string name="home_item_month">월간 달력</string>
     <string name="notify_cat_morning">아침 요약</string>
     <string name="notify_cat_morning_note">날씨, 오늘의 기념일, 일출과 일몰.</string>
-    <string name="notify_cat_evening">저녁: 오늘의 명언</string>
-    <string name="notify_cat_evening_note">위대한 사상가의 명언, 내일의 날씨와 기념일.</string>
+    <string name="notify_cat_evening">저녁 요약</string>
+    <string name="notify_cat_evening_note">오늘의 명언, 내일 날씨와 기념일.</string>
     <string name="digest_morning">좋은 아침입니다 · %1$s</string>
-    <string name="digest_evening">오늘의 명언</string>
+    <string name="digest_evening">좋은 저녁입니다 · %1$s</string>
     <string name="digest_sun">일출 %1$s · 일몰 %2$s</string>
     <string name="digest_tomorrow">내일: %1$s</string>
     <string name="digest_tonight">오늘 밤: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">잠금 화면에는 한 번에 하나만 표시됩니다. 날씨를 끄고 다음 기도 시간을 표시할까요?</string>
     <string name="live_one_toWeather">잠금 화면에는 한 번에 하나만 표시됩니다. 다음 기도 시간을 끄고 날씨를 표시할까요?</string>
     <string name="live_one_switch">바꾸기</string>
+    <string name="notify_bedtime_how">수면 계획의 취침 시간 전에 알려 드립니다. 취침 시간은 기상 시간에서 수면 시간을 뺀 시각입니다. 수면 계획은 시계 › 더보기 › 수면에서 설정하며, 꺼져 있으면 이 알림은 오지 않습니다.</string>
+    <string name="notify_bedtime_off">수면 계획이 지금 꺼져 있습니다.</string>
+    <string name="notify_bedtime_next">취침 %1$s, 알림 %2$s.</string>
+    <string name="notify_preview_loading">준비 중…</string>
     <string name="app_name">시간과 날짜</string>
 </resources>

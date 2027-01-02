@@ -4507,10 +4507,10 @@
     <string name="home_item_month">Monatskalender</string>
     <string name="notify_cat_morning">Morgenübersicht</string>
     <string name="notify_cat_morning_note">Wetter, besondere Tage, Sonnenauf- und -untergang.</string>
-    <string name="notify_cat_evening">Abends: Zitat des Tages</string>
-    <string name="notify_cat_evening_note">Ein Zitat großer Denker, das Wetter und der besondere Tag von morgen.</string>
+    <string name="notify_cat_evening">Abendübersicht</string>
+    <string name="notify_cat_evening_note">Zitat des Tages, Wetter und besonderer Tag von morgen.</string>
     <string name="digest_morning">Guten Morgen · %1$s</string>
-    <string name="digest_evening">Zitat des Tages</string>
+    <string name="digest_evening">Guten Abend · %1$s</string>
     <string name="digest_sun">Sonnenaufgang %1$s · Sonnenuntergang %2$s</string>
     <string name="digest_tomorrow">Morgen: %1$s</string>
     <string name="digest_tonight">Heute Nacht: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">Auf dem Sperrbildschirm kann nur eines angezeigt werden. Wetter ausschalten und die nächste Gebetszeit zeigen?</string>
     <string name="live_one_toWeather">Auf dem Sperrbildschirm kann nur eines angezeigt werden. Nächste Gebetszeit ausschalten und das Wetter zeigen?</string>
     <string name="live_one_switch">Wechseln</string>
+    <string name="notify_bedtime_how">Erinnert Sie vor der Schlafenszeit Ihres Schlafplans. Die Schlafenszeit ist Ihre Aufstehzeit minus Ihrer Schlafdauer. Den Schlafplan richten Sie unter Uhr › Mehr › Schlaf ein; ist er aus, kommt diese Mitteilung nicht.</string>
+    <string name="notify_bedtime_off">Der Schlafplan ist gerade aus.</string>
+    <string name="notify_bedtime_next">Schlafenszeit %1$s, Erinnerung %2$s.</string>
+    <string name="notify_preview_loading">Wird vorbereitet…</string>
     <string name="app_name">Uhr &amp; Datum</string>
 </resources>

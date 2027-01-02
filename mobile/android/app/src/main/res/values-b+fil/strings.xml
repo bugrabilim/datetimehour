@@ -4507,10 +4507,10 @@
     <string name="home_item_month">Buwanang kalendaryo</string>
     <string name="notify_cat_morning">Buod sa umaga</string>
     <string name="notify_cat_morning_note">Panahon, espesyal na araw ngayon, pagsikat at paglubog ng araw.</string>
-    <string name="notify_cat_evening">Gabi: kasabihan ng araw</string>
-    <string name="notify_cat_evening_note">Kasabihan mula sa dakilang palaisip, panahon at espesyal na araw bukas.</string>
+    <string name="notify_cat_evening">Buod sa gabi</string>
+    <string name="notify_cat_evening_note">Kasabihan ng araw, panahon at espesyal na araw bukas.</string>
     <string name="digest_morning">Magandang umaga · %1$s</string>
-    <string name="digest_evening">Kasabihan ng araw</string>
+    <string name="digest_evening">Magandang gabi · %1$s</string>
     <string name="digest_sun">Pagsikat %1$s · Paglubog %2$s</string>
     <string name="digest_tomorrow">Bukas: %1$s</string>
     <string name="digest_tonight">Ngayong gabi: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">Isa lang ang maipapakita sa lock screen. Patayin ang panahon at ipakita ang susunod na oras ng dasal?</string>
     <string name="live_one_toWeather">Isa lang ang maipapakita sa lock screen. Patayin ang susunod na oras ng dasal at ipakita ang panahon?</string>
     <string name="live_one_switch">Palitan</string>
+    <string name="notify_bedtime_how">Nagpapaalala bago ang oras ng pagtulog sa iyong plano sa pagtulog. Ang oras ng pagtulog ay oras ng paggising bawas ang haba ng tulog. Itakda ang plano sa Orasan › Higit pa › Tulog; kung naka-off ito, hindi darating ang abisong ito.</string>
+    <string name="notify_bedtime_off">Naka-off ngayon ang plano sa pagtulog.</string>
+    <string name="notify_bedtime_next">Oras ng tulog %1$s, paalala %2$s.</string>
+    <string name="notify_preview_loading">Inihahanda…</string>
     <string name="app_name">Oras at Petsa</string>
 </resources>

@@ -4507,10 +4507,10 @@
     <string name="home_item_month">ماہانہ کیلنڈر</string>
     <string name="notify_cat_morning">صبح کا خلاصہ</string>
     <string name="notify_cat_morning_note">موسم، آج کے خاص دن، طلوع اور غروبِ آفتاب۔</string>
-    <string name="notify_cat_evening">شام: آج کا قول</string>
-    <string name="notify_cat_evening_note">کسی بڑے مفکر کا قول، کل کا موسم اور خاص دن۔</string>
+    <string name="notify_cat_evening">شام کا خلاصہ</string>
+    <string name="notify_cat_evening_note">آج کا قول، کل کا موسم اور خاص دن۔</string>
     <string name="digest_morning">صبح بخیر · %1$s</string>
-    <string name="digest_evening">آج کا قول</string>
+    <string name="digest_evening">شام بخیر · %1$s</string>
     <string name="digest_sun">طلوع %1$s · غروب %2$s</string>
     <string name="digest_tomorrow">کل: %1$s</string>
     <string name="digest_tonight">آج رات: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">لاک اسکرین پر ایک وقت میں صرف ایک چیز دکھائی جا سکتی ہے۔ موسم بند کر کے اگلی نماز کا وقت دکھائیں؟</string>
     <string name="live_one_toWeather">لاک اسکرین پر ایک وقت میں صرف ایک چیز دکھائی جا سکتی ہے۔ اگلی نماز کا وقت بند کر کے موسم دکھائیں؟</string>
     <string name="live_one_switch">بدلیں</string>
+    <string name="notify_bedtime_how">آپ کے نیند کے منصوبے کے سونے کے وقت سے پہلے یاد دلاتا ہے۔ سونے کا وقت جاگنے کے وقت میں سے نیند کی مدت نکال کر بنتا ہے۔ نیند کا منصوبہ گھڑی › مزید › نیند میں بنائیں؛ منصوبہ بند ہو تو یہ اطلاع نہیں آتی۔</string>
+    <string name="notify_bedtime_off">نیند کا منصوبہ ابھی بند ہے۔</string>
+    <string name="notify_bedtime_next">سونے کا وقت %1$s، یاد دہانی %2$s۔</string>
+    <string name="notify_preview_loading">تیار ہو رہا ہے…</string>
     <string name="app_name">وقت اور تاریخ</string>
 </resources>

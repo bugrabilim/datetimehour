@@ -4507,10 +4507,10 @@
     <string name="home_item_month">تقویم ماهانه</string>
     <string name="notify_cat_morning">خلاصهٔ صبح</string>
     <string name="notify_cat_morning_note">آب‌وهوا، روزهای ویژهٔ امروز، طلوع و غروب آفتاب.</string>
-    <string name="notify_cat_evening">عصر: سخن روز</string>
-    <string name="notify_cat_evening_note">سخنی از اندیشمندان بزرگ، آب‌وهوا و روز ویژهٔ فردا.</string>
+    <string name="notify_cat_evening">خلاصهٔ عصر</string>
+    <string name="notify_cat_evening_note">سخن روز، هوای فردا و مناسبت فردا.</string>
     <string name="digest_morning">صبح بخیر · %1$s</string>
-    <string name="digest_evening">سخن روز</string>
+    <string name="digest_evening">عصر بخیر · %1$s</string>
     <string name="digest_sun">طلوع %1$s · غروب %2$s</string>
     <string name="digest_tomorrow">فردا: %1$s</string>
     <string name="digest_tonight">امشب: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">در صفحه قفل همزمان فقط یکی نمایش داده می‌شود. هوا خاموش و وقت نماز بعدی نمایش داده شود؟</string>
     <string name="live_one_toWeather">در صفحه قفل همزمان فقط یکی نمایش داده می‌شود. وقت نماز بعدی خاموش و هوا نمایش داده شود؟</string>
     <string name="live_one_switch">تغییر</string>
+    <string name="notify_bedtime_how">پیش از زمان خواب در برنامهٔ خوابتان یادآوری می‌کند. زمان خواب یعنی ساعت بیداری منهای مدت خواب. برنامهٔ خواب را در ساعت › بیشتر › خواب تنظیم کنید؛ اگر برنامه خاموش باشد این اعلان نمی‌آید.</string>
+    <string name="notify_bedtime_off">برنامهٔ خواب اکنون خاموش است.</string>
+    <string name="notify_bedtime_next">زمان خواب %1$s، یادآوری %2$s.</string>
+    <string name="notify_preview_loading">در حال آماده‌سازی…</string>
     <string name="app_name">ساعت و تاریخ</string>
 </resources>

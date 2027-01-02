@@ -4507,10 +4507,10 @@
     <string name="home_item_month">Calendário mensal</string>
     <string name="notify_cat_morning">Resumo da manhã</string>
     <string name="notify_cat_morning_note">O tempo, as datas especiais de hoje, o nascer e o pôr do sol.</string>
-    <string name="notify_cat_evening">Noite: frase do dia</string>
-    <string name="notify_cat_evening_note">Uma frase de um grande pensador, o tempo e a data especial de amanhã.</string>
+    <string name="notify_cat_evening">Resumo da noite</string>
+    <string name="notify_cat_evening_note">Frase do dia, clima e data especial de amanhã.</string>
     <string name="digest_morning">Bom dia · %1$s</string>
-    <string name="digest_evening">Frase do dia</string>
+    <string name="digest_evening">Boa noite · %1$s</string>
     <string name="digest_sun">Nascer do sol %1$s · Pôr do sol %2$s</string>
     <string name="digest_tomorrow">Amanhã: %1$s</string>
     <string name="digest_tonight">Esta noite: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">Só um pode aparecer na tela de bloqueio. Desligar o clima e mostrar a próxima oração?</string>
     <string name="live_one_toWeather">Só um pode aparecer na tela de bloqueio. Desligar a próxima oração e mostrar o clima?</string>
     <string name="live_one_switch">Trocar</string>
+    <string name="notify_bedtime_how">Lembra você antes da hora de dormir do seu plano de sono. A hora de dormir é o horário de acordar menos a duração do sono. Configure o plano em Relógio › Mais › Sono; se estiver desligado, esta notificação não chega.</string>
+    <string name="notify_bedtime_off">O plano de sono está desligado.</string>
+    <string name="notify_bedtime_next">Hora de dormir %1$s, lembrete %2$s.</string>
+    <string name="notify_preview_loading">Preparando…</string>
     <string name="app_name">Hora e Data</string>
 </resources>

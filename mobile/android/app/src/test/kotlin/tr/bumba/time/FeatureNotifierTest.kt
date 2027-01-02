@@ -42,7 +42,7 @@ class FeatureNotifierTest {
         val evenings = all.filter { it.id.startsWith("evening-") }
         assertTrue(mornings.size in 13..14 && evenings.size in 13..14)
         assertEquals(0, all.count { it.id.startsWith("cal-") || it.id.startsWith("weather-") })
-        assertTrue(evenings.all { it.title == L("digest.evening") && it.body.contains("—") })
+        assertTrue(evenings.all { it.title.isNotEmpty() && it.body.contains("—") })
 
         NotifyFeature.entries.forEach { FeaturePrefs.set(it, false) }
         assertEquals(emptyList<FeatureNotifier.Planned>(), FeatureNotifier.plan(context, now))

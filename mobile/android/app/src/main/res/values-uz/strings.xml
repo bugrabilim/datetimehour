@@ -4507,10 +4507,10 @@
     <string name="home_item_month">Oylik taqvim</string>
     <string name="notify_cat_morning">Ertalabki xulosa</string>
     <string name="notify_cat_morning_note">Ob-havo, bugungi maxsus kunlar, quyosh chiqishi va botishi.</string>
-    <string name="notify_cat_evening">Kechqurun: kun hikmati</string>
-    <string name="notify_cat_evening_note">Buyuk mutafakkirlardan hikmat, ertangi ob-havo va maxsus kun.</string>
+    <string name="notify_cat_evening">Kechki xulosa</string>
+    <string name="notify_cat_evening_note">Kun hikmati, ertangi ob-havo va maxsus kun.</string>
     <string name="digest_morning">Xayrli tong · %1$s</string>
-    <string name="digest_evening">Kun hikmati</string>
+    <string name="digest_evening">Xayrli kech · %1$s</string>
     <string name="digest_sun">Quyosh chiqishi %1$s · Botishi %2$s</string>
     <string name="digest_tomorrow">Ertaga: %1$s</string>
     <string name="digest_tonight">Bu kecha: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">Qulf ekranida bir vaqtda faqat bittasi ko‘rinadi. Ob-havo o‘chirilib, keyingi namoz vaqti ko‘rsatilsinmi?</string>
     <string name="live_one_toWeather">Qulf ekranida bir vaqtda faqat bittasi ko‘rinadi. Keyingi namoz vaqti o‘chirilib, ob-havo ko‘rsatilsinmi?</string>
     <string name="live_one_switch">Almashtirish</string>
+    <string name="notify_bedtime_how">Uyqu rejangizdagi yotish vaqtidan oldin eslatadi. Yotish vaqti uyg‘onish vaqtidan uyqu davomiyligini ayirib topiladi. Uyqu rejasini Soat › Yana › Uyqu bo‘limida sozlaysiz; reja o‘chiq bo‘lsa, bu bildirishnoma kelmaydi.</string>
+    <string name="notify_bedtime_off">Uyqu rejasi hozir o‘chiq.</string>
+    <string name="notify_bedtime_next">Yotish vaqti %1$s, eslatma %2$s.</string>
+    <string name="notify_preview_loading">Tayyorlanmoqda…</string>
     <string name="app_name">Vaqt va sana</string>
 </resources>

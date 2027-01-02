@@ -4507,10 +4507,10 @@
     <string name="home_item_month">मासिक कैलेंडर</string>
     <string name="notify_cat_morning">सुबह का सारांश</string>
     <string name="notify_cat_morning_note">मौसम, आज के विशेष दिन, सूर्योदय और सूर्यास्त।</string>
-    <string name="notify_cat_evening">शाम: आज का विचार</string>
-    <string name="notify_cat_evening_note">किसी महान विचारक का विचार, कल का मौसम और विशेष दिन।</string>
+    <string name="notify_cat_evening">शाम का सारांश</string>
+    <string name="notify_cat_evening_note">आज का विचार, कल का मौसम और खास दिन।</string>
     <string name="digest_morning">सुप्रभात · %1$s</string>
-    <string name="digest_evening">आज का विचार</string>
+    <string name="digest_evening">शुभ संध्या · %1$s</string>
     <string name="digest_sun">सूर्योदय %1$s · सूर्यास्त %2$s</string>
     <string name="digest_tomorrow">कल: %1$s</string>
     <string name="digest_tonight">आज रात: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">लॉक स्क्रीन पर एक समय में केवल एक ही दिख सकता है। मौसम बंद करके अगली नमाज़ का समय दिखाएँ?</string>
     <string name="live_one_toWeather">लॉक स्क्रीन पर एक समय में केवल एक ही दिख सकता है। अगली नमाज़ का समय बंद करके मौसम दिखाएँ?</string>
     <string name="live_one_switch">बदलें</string>
+    <string name="notify_bedtime_how">आपकी नींद योजना के सोने के समय से पहले याद दिलाता है। सोने का समय = जागने का समय घटा नींद की अवधि। नींद योजना घड़ी › और › नींद में बनाएँ; योजना बंद हो तो यह सूचना नहीं आती।</string>
+    <string name="notify_bedtime_off">नींद योजना अभी बंद है।</string>
+    <string name="notify_bedtime_next">सोने का समय %1$s, याद %2$s।</string>
+    <string name="notify_preview_loading">तैयार हो रहा है…</string>
     <string name="app_name">समय और तारीख</string>
 </resources>

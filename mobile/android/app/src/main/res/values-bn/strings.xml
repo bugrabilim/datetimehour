@@ -4507,10 +4507,10 @@
     <string name="home_item_month">মাসিক ক্যালেন্ডার</string>
     <string name="notify_cat_morning">সকালের সারসংক্ষেপ</string>
     <string name="notify_cat_morning_note">আবহাওয়া, আজকের বিশেষ দিন, সূর্যোদয় ও সূর্যাস্ত।</string>
-    <string name="notify_cat_evening">সন্ধ্যা: আজকের উক্তি</string>
-    <string name="notify_cat_evening_note">একজন মহান চিন্তাবিদের উক্তি, আগামীকালের আবহাওয়া ও বিশেষ দিন।</string>
+    <string name="notify_cat_evening">সন্ধ্যার সারসংক্ষেপ</string>
+    <string name="notify_cat_evening_note">আজকের উক্তি, আগামীকালের আবহাওয়া ও বিশেষ দিন।</string>
     <string name="digest_morning">সুপ্রভাত · %1$s</string>
-    <string name="digest_evening">আজকের উক্তি</string>
+    <string name="digest_evening">শুভ সন্ধ্যা · %1$s</string>
     <string name="digest_sun">সূর্যোদয় %1$s · সূর্যাস্ত %2$s</string>
     <string name="digest_tomorrow">আগামীকাল: %1$s</string>
     <string name="digest_tonight">আজ রাতে: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">লক স্ক্রিনে একসাথে শুধু একটি দেখানো যায়। আবহাওয়া বন্ধ করে পরের নামাজের সময় দেখাবেন?</string>
     <string name="live_one_toWeather">লক স্ক্রিনে একসাথে শুধু একটি দেখানো যায়। পরের নামাজের সময় বন্ধ করে আবহাওয়া দেখাবেন?</string>
     <string name="live_one_switch">বদলান</string>
+    <string name="notify_bedtime_how">আপনার ঘুমের পরিকল্পনার শোয়ার সময়ের আগে মনে করিয়ে দেয়। শোয়ার সময় = ওঠার সময় বিয়োগ ঘুমের সময়কাল। ঘুমের পরিকল্পনা ঘড়ি › আরও › ঘুম-এ ঠিক করুন; পরিকল্পনা বন্ধ থাকলে এই বিজ্ঞপ্তি আসে না।</string>
+    <string name="notify_bedtime_off">ঘুমের পরিকল্পনা এখন বন্ধ।</string>
+    <string name="notify_bedtime_next">শোয়ার সময় %1$s, মনে করানো %2$s।</string>
+    <string name="notify_preview_loading">প্রস্তুত হচ্ছে…</string>
     <string name="app_name">সময় ও তারিখ</string>
 </resources>

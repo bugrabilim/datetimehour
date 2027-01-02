@@ -4507,10 +4507,10 @@
     <string name="home_item_month">Айлық күнтізбе</string>
     <string name="notify_cat_morning">Таңғы шолу</string>
     <string name="notify_cat_morning_note">Ауа райы, бүгінгі ерекше күндер, күннің шығуы мен батуы.</string>
-    <string name="notify_cat_evening">Кеш: күннің нақыл сөзі</string>
-    <string name="notify_cat_evening_note">Ұлы ойшылдардың нақыл сөзі, ертеңгі ауа райы мен ерекше күн.</string>
+    <string name="notify_cat_evening">Кешкі шолу</string>
+    <string name="notify_cat_evening_note">Күннің нақыл сөзі, ертеңгі ауа райы мен ерекше күн.</string>
     <string name="digest_morning">Қайырлы таң · %1$s</string>
-    <string name="digest_evening">Күннің нақыл сөзі</string>
+    <string name="digest_evening">Қайырлы кеш · %1$s</string>
     <string name="digest_sun">Күн шығуы %1$s · Күн батуы %2$s</string>
     <string name="digest_tomorrow">Ертең: %1$s</string>
     <string name="digest_tonight">Бүгін түнде: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">Құлып экранында бір уақытта тек біреуі көрсетіледі. Ауа райын өшіріп, келесі намаз уақытын көрсету керек пе?</string>
     <string name="live_one_toWeather">Құлып экранында бір уақытта тек біреуі көрсетіледі. Келесі намаз уақытын өшіріп, ауа райын көрсету керек пе?</string>
     <string name="live_one_switch">Ауыстыру</string>
+    <string name="notify_bedtime_how">Ұйқы жоспарыңыздағы жату уақытынан бұрын еске салады. Жату уақыты — ояну уақытынан ұйқы ұзақтығын алғанда шығатын уақыт. Ұйқы жоспарын Сағат › Тағы › Ұйқы бөлімінде орнатасыз; жоспар өшірулі болса, бұл хабарландыру келмейді.</string>
+    <string name="notify_bedtime_off">Ұйқы жоспары қазір өшірулі.</string>
+    <string name="notify_bedtime_next">Жату уақыты %1$s, еске салу %2$s.</string>
+    <string name="notify_preview_loading">Дайындалуда…</string>
     <string name="app_name">Уақыт және дата</string>
 </resources>

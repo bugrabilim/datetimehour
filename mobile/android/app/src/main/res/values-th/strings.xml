@@ -4507,10 +4507,10 @@
     <string name="home_item_month">ปฏิทินรายเดือน</string>
     <string name="notify_cat_morning">สรุปยามเช้า</string>
     <string name="notify_cat_morning_note">สภาพอากาศ วันสำคัญของวันนี้ เวลาพระอาทิตย์ขึ้นและตก</string>
-    <string name="notify_cat_evening">ยามเย็น: คำคมประจำวัน</string>
-    <string name="notify_cat_evening_note">คำคมจากนักคิดผู้ยิ่งใหญ่ สภาพอากาศและวันสำคัญของพรุ่งนี้</string>
+    <string name="notify_cat_evening">สรุปยามเย็น</string>
+    <string name="notify_cat_evening_note">คำคมประจำวัน สภาพอากาศและวันสำคัญของพรุ่งนี้</string>
     <string name="digest_morning">อรุณสวัสดิ์ · %1$s</string>
-    <string name="digest_evening">คำคมประจำวัน</string>
+    <string name="digest_evening">สวัสดีตอนเย็น · %1$s</string>
     <string name="digest_sun">พระอาทิตย์ขึ้น %1$s · ตก %2$s</string>
     <string name="digest_tomorrow">พรุ่งนี้: %1$s</string>
     <string name="digest_tonight">คืนนี้: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">หน้าจอล็อกแสดงได้ครั้งละอย่างเดียว ปิดสภาพอากาศแล้วแสดงเวลาละหมาดถัดไปไหม</string>
     <string name="live_one_toWeather">หน้าจอล็อกแสดงได้ครั้งละอย่างเดียว ปิดเวลาละหมาดถัดไปแล้วแสดงสภาพอากาศไหม</string>
     <string name="live_one_switch">สลับ</string>
+    <string name="notify_bedtime_how">เตือนก่อนเวลาเข้านอนในแผนการนอนของคุณ เวลาเข้านอนคือเวลาตื่นลบด้วยระยะเวลานอน ตั้งแผนการนอนได้ที่ นาฬิกา › เพิ่มเติม › การนอน หากปิดแผนไว้ การแจ้งเตือนนี้จะไม่มา</string>
+    <string name="notify_bedtime_off">แผนการนอนปิดอยู่ในขณะนี้</string>
+    <string name="notify_bedtime_next">เข้านอน %1$s เตือน %2$s</string>
+    <string name="notify_preview_loading">กำลังเตรียม…</string>
     <string name="app_name">เวลาและวันที่</string>
 </resources>

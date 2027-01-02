@@ -57,23 +57,27 @@ enum Digest {
             guard allowed(day) else { return nil }
             let at = fire(day, morningMinutes, place)
             guard at > now else { return nil }
-            let special = names(day)
-            let wd = w?.dailyForecast.first { CalendarDay($0.date, timeZone: place.zone) == day }
-            var lines: [String] = []
-            if !special.isEmpty { lines.append(T("digest.morning", place.name)) }
-            if let wd { lines.append(weatherLine(wd)) }
-            if let s = SeasonsView.sun(place: place, now: day.noon(in: place.zone)) {
-                lines.append(T("digest.sun", place.hm(s.rise), place.hm(s.set)))
-            }
-            lines.append(Fmt.day(day))
-            if wd != nil { lines.append("\u{F8FF} Weather") }
-            let title = special.isEmpty ? T("digest.morning", place.name) : special.joined(separator: " · ")
-            return PlannedNotification(id: "\(FeatureNotifier.featurePrefix)morning-\(day.iso)", fireAt: at, title: title,
-                                       body: lines.joined(separator: "\n"))
+            return morningOn(place: place, day: day, at: at, weather: w)
         }
     }
 
-    /// Akşam: başlık "Günün sözü"; gövdede söz ve yazarı, yarının havası, yarının özel günü, o gecenin Ay olayı
+    static func morningOn(place: AppPlace, day: CalendarDay, at: Date, weather w: Weather?) -> PlannedNotification {
+        let special = names(day)
+        let wd = w?.dailyForecast.first { CalendarDay($0.date, timeZone: place.zone) == day }
+        var lines: [String] = []
+        if !special.isEmpty { lines.append(T("digest.morning", place.name)) }
+        if let wd { lines.append(weatherLine(wd)) }
+        if let s = SeasonsView.sun(place: place, now: day.noon(in: place.zone)) {
+            lines.append(T("digest.sun", place.hm(s.rise), place.hm(s.set)))
+        }
+        lines.append(Fmt.day(day))
+        if wd != nil { lines.append("\u{F8FF} Weather") }
+        let title = special.isEmpty ? T("digest.morning", place.name) : special.joined(separator: " · ")
+        return PlannedNotification(id: "\(FeatureNotifier.featurePrefix)morning-\(day.iso)", fireAt: at, title: title,
+                                   body: lines.joined(separator: "\n"))
+    }
+
+    /// Akşam: başlık "İyi akşamlar · yer"; gövdede günün sözü ve yazarı, yarının havası, yarının özel günü, o gecenin Ay olayı
     static func evening(place: AppPlace, now: Date, days: Int, weather w: Weather?) -> [PlannedNotification] {
         let today = CalendarDay(now, timeZone: place.zone)
         return (0..<days).compactMap { i in
@@ -81,30 +85,43 @@ enum Digest {
             guard allowed(day) else { return nil }
             let at = fire(day, eveningMinutes, place)
             guard at > now else { return nil }
-            let tomorrow = day.adding(days: 1)
-            var lines: [String] = []
-            if let q = Quotes.on(day) { lines.append("“\(q.text)”\n— \(q.author)") }
-            let a = w?.dailyForecast.first { CalendarDay($0.date, timeZone: place.zone) == day }
-            let b = w?.dailyForecast.first { CalendarDay($0.date, timeZone: place.zone) == tomorrow }
-            if let b { lines.append(T("digest.tomorrow", weatherLine(b))) }
-            if let a, let b, let s = WeatherWords.tomorrowAlert(todayMax: a.highTemperature.converted(to: .celsius).value,
-                                                               tomorrowMax: b.highTemperature.converted(to: .celsius).value) {
-                lines.append(T(s.key, Units.delta(s.n)))
-            }
-            let special = names(tomorrow)
-            if !special.isEmpty { lines.append(T("digest.tomorrow", special.joined(separator: " · "))) }
-            // Bu gece (akşamdan ertesi akşama kadar) dolunay ya da yeni ay
-            let ms = Int64(at.timeIntervalSince1970 * 1000)
-            let m = Nature.moon(atMilliseconds: ms)
-            let end = ms + 86_400_000
-            if case let (t, k)? = [(m.nextFullMoon, "full"), (m.nextNewMoon, "new")].first(where: { $0.0 < end }) {
-                lines.append(T("digest.tonight", "\(L("nature.phases.\(k)")) · \(place.hm(Date(timeIntervalSince1970: Double(t) / 1000)))"))
-            }
-            if b != nil { lines.append("\u{F8FF} Weather") }
-            guard !lines.isEmpty else { return nil }
-            return PlannedNotification(id: "\(FeatureNotifier.featurePrefix)evening-\(day.iso)", fireAt: at, title: L("digest.evening"),
-                                       body: lines.joined(separator: "\n"))
+            return eveningOn(place: place, day: day, at: at, weather: w)
         }
+    }
+
+    static func eveningOn(place: AppPlace, day: CalendarDay, at: Date, weather w: Weather?) -> PlannedNotification? {
+        let tomorrow = day.adding(days: 1)
+        var lines: [String] = []
+        if let q = Quotes.on(day) { lines.append("“\(q.text)”\n— \(q.author)") }
+        let a = w?.dailyForecast.first { CalendarDay($0.date, timeZone: place.zone) == day }
+        let b = w?.dailyForecast.first { CalendarDay($0.date, timeZone: place.zone) == tomorrow }
+        if let b { lines.append(T("digest.tomorrow", weatherLine(b))) }
+        if let a, let b, let s = WeatherWords.tomorrowAlert(todayMax: a.highTemperature.converted(to: .celsius).value,
+                                                           tomorrowMax: b.highTemperature.converted(to: .celsius).value) {
+            lines.append(T(s.key, Units.delta(s.n)))
+        }
+        let special = names(tomorrow)
+        if !special.isEmpty { lines.append(T("digest.tomorrow", special.joined(separator: " · "))) }
+        // Bu gece (akşamdan ertesi akşama kadar) dolunay ya da yeni ay
+        let ms = Int64(at.timeIntervalSince1970 * 1000)
+        let m = Nature.moon(atMilliseconds: ms)
+        let end = ms + 86_400_000
+        if case let (t, k)? = [(m.nextFullMoon, "full"), (m.nextNewMoon, "new")].first(where: { $0.0 < end }) {
+            lines.append(T("digest.tonight", "\(L("nature.phases.\(k)")) · \(place.hm(Date(timeIntervalSince1970: Double(t) / 1000)))"))
+        }
+        if b != nil { lines.append("\u{F8FF} Weather") }
+        guard !lines.isEmpty else { return nil }
+        return PlannedNotification(id: "\(FeatureNotifier.featurePrefix)evening-\(day.iso)", fireAt: at, title: T("digest.evening", place.name),
+                                   body: lines.joined(separator: "\n"))
+    }
+
+    /// Bildirimler sayfasında satıra dokununca şu anki özet (1 Ocak 2027, patronun isteği)
+    static func preview(evening: Bool) async -> PlannedNotification? {
+        let place = AppPlace.stored()
+        let now = Date()
+        let w = try? await WeatherCache.weather(lat: place.lat, lon: place.lon)
+        let day = CalendarDay(now, timeZone: place.zone)
+        return evening ? eveningOn(place: place, day: day, at: now, weather: w) : morningOn(place: place, day: day, at: now, weather: w)
     }
 }
 

@@ -4507,10 +4507,10 @@
     <string name="home_item_month">Aylıq təqvim</string>
     <string name="notify_cat_morning">Səhər xülasəsi</string>
     <string name="notify_cat_morning_note">Hava, bu günün xüsusi günləri, gün çıxışı və batışı.</string>
-    <string name="notify_cat_evening">Axşam: günün sözü</string>
-    <string name="notify_cat_evening_note">Məşhur mütəfəkkirlərdən bir söz, sabahın havası və xüsusi günü.</string>
+    <string name="notify_cat_evening">Axşam xülasəsi</string>
+    <string name="notify_cat_evening_note">Günün sözü, sabahkı hava və xüsusi gün.</string>
     <string name="digest_morning">Sabahınız xeyir · %1$s</string>
-    <string name="digest_evening">Günün sözü</string>
+    <string name="digest_evening">Axşamınız xeyir · %1$s</string>
     <string name="digest_sun">Gün çıxır %1$s · Gün batır %2$s</string>
     <string name="digest_tomorrow">Sabah: %1$s</string>
     <string name="digest_tonight">Bu gecə: %1$s</string>
@@ -4529,5 +4529,9 @@
     <string name="live_one_toPrayer">Kilid ekranında eyni anda yalnız biri göstərilə bilər. Hava söndürülüb növbəti vaxt göstərilsin?</string>
     <string name="live_one_toWeather">Kilid ekranında eyni anda yalnız biri göstərilə bilər. Növbəti vaxt söndürülüb hava göstərilsin?</string>
     <string name="live_one_switch">Dəyişdir</string>
+    <string name="notify_bedtime_how">Yuxu planınızdakı yatma saatindən əvvəl xatırladır. Yatma saati oyanma saatınızdan yuxu müddəti çıxılaraq tapılır. Yuxu planını Saat › Daha çox › Yuxu bölməsində qurursunuz; plan bağlıdırsa bu bildiriş gəlmir.</string>
+    <string name="notify_bedtime_off">Yuxu planı hazırda bağlıdır.</string>
+    <string name="notify_bedtime_next">Yatma saati %1$s, xatırlatma %2$s.</string>
+    <string name="notify_preview_loading">Hazırlanır…</string>
     <string name="app_name">Saat Tarix</string>
 </resources>
