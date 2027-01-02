@@ -2475,7 +2475,7 @@
     <string name="sleep_title">Tidur</string>
     <string name="sleep_plan">Jadwal tidur</string>
     <string name="sleep_plan_use">Gunakan jadwal tidur</string>
-    <string name="sleep_plan_note">Waktu tidur dihitung dari jam bangun dan lama tidur yang Anda inginkan; Anda bisa mendapat pengingat sebelum tidur.</string>
+    <string name="sleep_plan_note">Waktu tidur dihitung dari jam bangun dan lama tidur yang Anda inginkan.</string>
     <string name="sleep_wake">Jam bangun</string>
     <string name="sleep_duration">Lama tidur</string>
     <string name="sleep_durationFmt">%1$s j %2$s mnt</string>

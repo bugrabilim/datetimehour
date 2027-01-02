@@ -2475,7 +2475,7 @@
     <string name="sleep_title">睡眠</string>
     <string name="sleep_plan">睡眠スケジュール</string>
     <string name="sleep_plan_use">睡眠スケジュールを使う</string>
-    <string name="sleep_plan_note">起きる時刻と眠りたい時間から就寝時刻を割り出し、寝る前に知らせを受け取れます。</string>
+    <string name="sleep_plan_note">起きる時刻と眠りたい時間から就寝時刻を割り出します。</string>
     <string name="sleep_wake">起床時刻</string>
     <string name="sleep_duration">睡眠時間</string>
     <string name="sleep_durationFmt">%1$s時間%2$s分</string>

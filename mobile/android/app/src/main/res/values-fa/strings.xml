@@ -2475,7 +2475,7 @@
     <string name="sleep_title">خواب</string>
     <string name="sleep_plan">برنامهٔ خواب</string>
     <string name="sleep_plan_use">استفاده از برنامهٔ خواب</string>
-    <string name="sleep_plan_note">وقت خواب از ساعت بیداری و مدت خوابی که می‌خواهید حساب می‌شود؛ می‌توانید پیش از خواب یادآوری بگیرید.</string>
+    <string name="sleep_plan_note">وقت خواب از ساعت بیداری و مدت خوابی که می‌خواهید حساب می‌شود.</string>
     <string name="sleep_wake">ساعت بیداری</string>
     <string name="sleep_duration">مدت خواب</string>
     <string name="sleep_durationFmt">%1$s ساعت و %2$s دقیقه</string>

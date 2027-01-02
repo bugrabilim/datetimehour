@@ -2475,7 +2475,7 @@
     <string name="sleep_title">Schlaf</string>
     <string name="sleep_plan">Schlafplan</string>
     <string name="sleep_plan_use">Schlafplan verwenden</string>
-    <string name="sleep_plan_note">Die Schlafenszeit wird aus Ihrer Weckzeit und der gewünschten Schlafdauer berechnet; auf Wunsch werden Sie vorher erinnert.</string>
+    <string name="sleep_plan_note">Die Schlafenszeit wird aus Ihrer Weckzeit und der gewünschten Schlafdauer berechnet.</string>
     <string name="sleep_wake">Weckzeit</string>
     <string name="sleep_duration">Schlafdauer</string>
     <string name="sleep_durationFmt">%1$s Std. %2$s Min.</string>

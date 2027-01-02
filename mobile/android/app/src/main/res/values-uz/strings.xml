@@ -2475,7 +2475,7 @@
     <string name="sleep_title">Uyqu</string>
     <string name="sleep_plan">Uyqu jadvali</string>
     <string name="sleep_plan_use">Uyqu jadvalidan foydalanish</string>
-    <string name="sleep_plan_note">Yotish vaqtingiz turish vaqtingiz va qancha uxlamoqchi ekaningizdan hisoblanadi; yotishdan oldin eslatma olishingiz mumkin.</string>
+    <string name="sleep_plan_note">Yotish vaqtingiz turish vaqtingiz va qancha uxlamoqchi ekaningizdan hisoblanadi.</string>
     <string name="sleep_wake">Turish vaqti</string>
     <string name="sleep_duration">Uyqu davomiyligi</string>
     <string name="sleep_durationFmt">%1$s soat %2$s daqiqa</string>

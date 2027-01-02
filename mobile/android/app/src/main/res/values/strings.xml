@@ -2475,7 +2475,7 @@
     <string name="sleep_title">Sleep</string>
     <string name="sleep_plan">Sleep schedule</string>
     <string name="sleep_plan_use">Use a sleep schedule</string>
-    <string name="sleep_plan_note">Your bedtime is worked out from your wake-up time and how long you want to sleep; you can get a reminder before bed.</string>
+    <string name="sleep_plan_note">Your bedtime is worked out from your wake-up time and how long you want to sleep.</string>
     <string name="sleep_wake">Wake-up time</string>
     <string name="sleep_duration">Sleep duration</string>
     <string name="sleep_durationFmt">%1$s h %2$s min</string>

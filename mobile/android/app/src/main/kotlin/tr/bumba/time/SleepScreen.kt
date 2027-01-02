@@ -181,8 +181,6 @@ fun SleepScreen() {
     var wake by remember { mutableIntStateOf(SleepPlan.wake) }
     var duration by remember { mutableIntStateOf(SleepPlan.duration) }
     var days by remember { mutableStateOf(SleepPlan.days) }
-    var remind by remember { mutableIntStateOf(SleepPlan.remind) }
-    var notify by remember { mutableStateOf(FeaturePrefs.isOn(NotifyFeature.BEDTIME)) }
     var noise by remember { mutableStateOf(Prefs.store.getString("sleep.noise", "rain") ?: "rain") }
     var volume by remember { mutableIntStateOf(Prefs.store.getInt("sleep.vol", 35)) }
     var timer by remember { mutableIntStateOf(Prefs.store.getInt("sleep.timer", 30)) }
@@ -200,7 +198,7 @@ fun SleepScreen() {
     ) {
         SectionTitle(L("sleep.plan"))
         AppCard {
-            SwitchRow(L("sleep.plan.use"), on) { on = it; SleepPlan.on = it; if (it) ask(); changed() }
+            SwitchRow(L("sleep.plan.use"), on) { on = it; SleepPlan.on = it; changed() }
             if (on) {
                 Row(Modifier.fillMaxWidth().clickable { picking = true }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(L("sleep.wake"), Modifier.weight(1f), color = Theme.c.text, fontSize = 15.sp)
@@ -233,15 +231,7 @@ fun SleepScreen() {
                     Text(L("sleep.bedtime"), Modifier.weight(1f), color = Theme.c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
                     Text(SleepPlan.hm(wake - duration), color = Theme.c.text, fontSize = 24.sp, fontWeight = FontWeight.Medium, style = Tnum)
                 }
-                SwitchRow(L("sleep.remind"), notify) {
-                    notify = it; FeaturePrefs.set(NotifyFeature.BEDTIME, it); if (it) ask(); changed()
-                }
-                if (notify) {
-                    fun remindText(m: Int) = if (m == 0) L("sleep.remindAt") else T("sleep.remindBefore", m)
-                    ChoiceRow(L("sleep.remindWhen"), remindText(remind), SleepPlan.REMIND_CHOICES.map { it to remindText(it) }) {
-                        remind = it; SleepPlan.remind = it; changed()
-                    }
-                }
+                // Yatma hatırlatması 2 Ocak 2027'de kalktı (patronun isteği)
                 TextButton(onClick = {
                     SleepPlanAlarm.set(context, wake, days)
                     alarmAdded = true

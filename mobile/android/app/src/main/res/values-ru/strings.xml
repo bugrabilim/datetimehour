@@ -2475,7 +2475,7 @@
     <string name="sleep_title">Сон</string>
     <string name="sleep_plan">Режим сна</string>
     <string name="sleep_plan_use">Использовать режим сна</string>
-    <string name="sleep_plan_note">Время отхода ко сну считается по времени подъёма и желаемой длительности сна; перед сном может приходить напоминание.</string>
+    <string name="sleep_plan_note">Время отхода ко сну считается по времени подъёма и желаемой длительности сна.</string>
     <string name="sleep_wake">Время подъёма</string>
     <string name="sleep_duration">Длительность сна</string>
     <string name="sleep_durationFmt">%1$s ч %2$s мин</string>

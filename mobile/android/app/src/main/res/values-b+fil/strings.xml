@@ -2475,7 +2475,7 @@
     <string name="sleep_title">Tulog</string>
     <string name="sleep_plan">Sleep schedule</string>
     <string name="sleep_plan_use">Gumamit ng sleep schedule</string>
-    <string name="sleep_plan_note">Kinukuwenta ang oras ng pagtulog mula sa oras ng paggising at kung gaano katagal mo gustong matulog; maaari kang makatanggap ng paalala bago matulog.</string>
+    <string name="sleep_plan_note">Kinukuwenta ang oras ng pagtulog mula sa oras ng paggising at kung gaano katagal mo gustong matulog.</string>
     <string name="sleep_wake">Oras ng paggising</string>
     <string name="sleep_duration">Tagal ng tulog</string>
     <string name="sleep_durationFmt">%1$s oras %2$s min</string>

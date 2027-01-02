@@ -86,8 +86,6 @@ struct SleepView: View {
     @AppStorage(SleepPlan.wakeKey) private var wake = 420
     @AppStorage(SleepPlan.durationKey) private var duration = 480
     @AppStorage(SleepPlan.daysKey) private var daysRaw = "1,2,3,4,5,6,7"
-    @AppStorage(SleepPlan.remindKey) private var remind = 30
-    @AppStorage(NotifyFeature.bedtime.key) private var bedtimeNotify = true
     @AppStorage(SleepSounds.kindKey) private var noise = "rain"
     @AppStorage(SleepSounds.volumeKey) private var volume = 35
     @AppStorage(SleepSounds.timerKey) private var timer = 30
@@ -112,14 +110,7 @@ struct SleepView: View {
                         Spacer()
                         Text(SleepPlan.hm(wake - duration)).font(.title2.weight(.medium)).monospacedDigit().foregroundStyle(Theme.text)
                     }
-                    Toggle(L("sleep.remind"), isOn: $bedtimeNotify).tint(Theme.accent)
-                    if bedtimeNotify {
-                        Picker(L("sleep.remindWhen"), selection: $remind) {
-                            ForEach(SleepPlan.remindChoices, id: \.self) { m in
-                                Text(m == 0 ? L("sleep.remindAt") : T("sleep.remindBefore", m)).tag(m)
-                            }
-                        }
-                    }
+                    // Yatma hatırlatması 2 Ocak 2027'de kalktı (patronun isteği)
                     Button(L("sleep.addAlarm")) { addAlarm() }
                     if alarmAdded {
                         Label(L("sleep.alarmAdded"), systemImage: "checkmark.circle").foregroundStyle(Theme.muted).font(.footnote)
@@ -199,8 +190,8 @@ struct SleepView: View {
         .navigationTitle(L("sleep.title"))
         .hiddenPageTitle()
         .navigationBarTitleDisplayMode(.large)
-        .onChange(of: [on, bedtimeNotify]) { reschedule() }
-        .onChange(of: [wake, duration, remind]) { reschedule() }
+        .onChange(of: on) { reschedule() }
+        .onChange(of: [wake, duration]) { reschedule() }
         .onChange(of: daysRaw) { reschedule() }
         .onChange(of: noise) { if SleepSounds.playing { SleepSounds.play() } }
         .onChange(of: volume) { if SleepSounds.playing { NoisePlayer.shared.setVolume(volume) } }
@@ -255,9 +246,6 @@ struct SleepView: View {
     private func reschedule() {
         Task {
             await SleepPlanAlarm.update(wake: wake, days: SleepPlan.parse(daysRaw))
-            if on, bedtimeNotify, await PrayerNotifier.authorizationStatus() == .notDetermined {
-                _ = await PrayerNotifier.requestAuthorization()
-            }
             await PrayerNotifier.reschedule()
         }
     }

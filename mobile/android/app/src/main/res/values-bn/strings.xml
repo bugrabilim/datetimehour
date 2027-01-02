@@ -2475,7 +2475,7 @@
     <string name="sleep_title">ঘুম</string>
     <string name="sleep_plan">ঘুমের সূচি</string>
     <string name="sleep_plan_use">ঘুমের সূচি ব্যবহার করুন</string>
-    <string name="sleep_plan_note">আপনার জাগার সময় ও কতক্ষণ ঘুমাতে চান তা থেকে শোয়ার সময় বের করা হয়; শোয়ার আগে রিমাইন্ডার পেতে পারেন।</string>
+    <string name="sleep_plan_note">আপনার জাগার সময় ও কতক্ষণ ঘুমাতে চান তা থেকে শোয়ার সময় বের করা হয়.</string>
     <string name="sleep_wake">জাগার সময়</string>
     <string name="sleep_duration">ঘুমের সময়কাল</string>
     <string name="sleep_durationFmt">%1$s ঘ. %2$s মি.</string>

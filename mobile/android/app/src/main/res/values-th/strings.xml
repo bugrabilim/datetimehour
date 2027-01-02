@@ -2475,7 +2475,7 @@
     <string name="sleep_title">การนอน</string>
     <string name="sleep_plan">ตารางการนอน</string>
     <string name="sleep_plan_use">ใช้ตารางการนอน</string>
-    <string name="sleep_plan_note">คำนวณเวลานอนจากเวลาตื่นและระยะเวลาที่อยากนอน และรับการเตือนก่อนนอนได้</string>
+    <string name="sleep_plan_note">คำนวณเวลานอนจากเวลาตื่นและระยะเวลาที่อยากนอน</string>
     <string name="sleep_wake">เวลาตื่น</string>
     <string name="sleep_duration">ระยะเวลานอน</string>
     <string name="sleep_durationFmt">%1$s ชม. %2$s นาที</string>

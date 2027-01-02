@@ -2475,7 +2475,7 @@
     <string name="sleep_title">النوم</string>
     <string name="sleep_plan">جدول النوم</string>
     <string name="sleep_plan_use">استخدام جدول النوم</string>
-    <string name="sleep_plan_note">يُحسب وقت النوم من وقت الاستيقاظ ومدة النوم التي تريدها، ويمكن أن تتلقى تذكيرًا قبل النوم.</string>
+    <string name="sleep_plan_note">يُحسب وقت النوم من وقت الاستيقاظ ومدة النوم التي تريدها.</string>
     <string name="sleep_wake">وقت الاستيقاظ</string>
     <string name="sleep_duration">مدة النوم</string>
     <string name="sleep_durationFmt">%1$s س %2$s د</string>

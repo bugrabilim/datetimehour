@@ -121,9 +121,8 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
             FeatureTimeToggle(NotifyFeature.EVENING, "scroll", Theme.c.gold, FeaturePrefs.eveningMinutes, (34..46).map { it * 30 }, ::changed, onInfo = { info = "evening" }) {
                 FeaturePrefs.eveningMinutes = it
             }
-            RowDivider()
-            FeatureToggle(NotifyFeature.BEDTIME, "bed", Theme.c.terra, ::changed, onInfo = { info = "bedtime" })
             info?.let { NotifyInfoDialog(it) { info = null } }
+            // Yatma saati 2 Ocak 2027'de kalktı (patronun isteği)
             // Uyku alışkanlıkları ve yaz saati değişimi 1 Ocak 2027'de kalktı (patronun isteği)
             RowDivider()
             val hourlyOn = FeatureToggle(NotifyFeature.HOURLY, "clock", Theme.c.terra, ::changed)
@@ -261,34 +260,21 @@ internal fun ToggleRow(icon: String, tint: Color, title: String, note: String, o
     }
 }
 
-/** Sabah/akşam özetinin şu anki hâli ya da yatma saati bildiriminin ne olduğu (1 Ocak 2027, patronun isteği) */
+/** Sabah/akşam özetinin şu anki hâli (1 Ocak 2027, patronun isteği) */
 @Composable
 internal fun NotifyInfoDialog(kind: String, onClose: () -> Unit) {
     val context = LocalContext.current
-    var title by remember { mutableStateOf(L(if (kind == "bedtime") "notify.cat.bedtime" else "notify.cat.$kind")) }
-    var body by remember { mutableStateOf(if (kind == "bedtime") "" else L("notify.preview.loading")) }
+    var title by remember { mutableStateOf(L("notify.cat.$kind")) }
+    var body by remember { mutableStateOf(L("notify.preview.loading")) }
     LaunchedEffect(kind) {
-        if (kind == "bedtime") {
-            val status = if (SleepPlan.on && SleepPlan.days.isNotEmpty()) {
-                val bed = SleepPlan.wake - SleepPlan.duration
-                T("notify.bedtime.next", SleepPlan.hm(bed), SleepPlan.hm(bed - SleepPlan.remind))
-            } else L("notify.bedtime.off")
-            body = L("notify.bedtime.how") + "\n\n" + status
-        } else {
-            val p = Digest.preview(context, kind == "evening")
-            if (p != null) { title = p.title; body = p.body } else body = L("notify.cat.$kind.note")
-        }
+        val p = Digest.preview(context, kind == "evening")
+        if (p != null) { title = p.title; body = p.body } else body = L("notify.cat.$kind.note")
     }
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onClose,
         title = { Text(title) },
         text = { Text(body, Modifier.verticalScroll(rememberScrollState())) },
         confirmButton = { androidx.compose.material3.TextButton(onClick = onClose) { Text(L("common.close"), color = Theme.c.accent) } },
-        dismissButton = if (kind == "bedtime") ({
-            androidx.compose.material3.TextButton(onClick = { onClose(); Nav.tab = Tab.TOOLS; Nav.toolsRoute = "sleep" }) {
-                Text(L("sleep.plan"), color = Theme.c.accent)
-            }
-        }) else null,
         containerColor = Theme.c.surface,
     )
 }

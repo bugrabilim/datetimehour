@@ -2475,7 +2475,7 @@
     <string name="sleep_title">Sono</string>
     <string name="sleep_plan">Rotina de sono</string>
     <string name="sleep_plan_use">Usar uma rotina de sono</string>
-    <string name="sleep_plan_note">Seu horário de dormir é calculado a partir do horário de acordar e de quanto você quer dormir; você pode receber um lembrete antes de deitar.</string>
+    <string name="sleep_plan_note">Seu horário de dormir é calculado a partir do horário de acordar e de quanto você quer dormir.</string>
     <string name="sleep_wake">Horário de acordar</string>
     <string name="sleep_duration">Duração do sono</string>
     <string name="sleep_durationFmt">%1$s h %2$s min</string>

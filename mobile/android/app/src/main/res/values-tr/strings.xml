@@ -2475,7 +2475,7 @@
     <string name="sleep_title">Uyku</string>
     <string name="sleep_plan">Uyku planı</string>
     <string name="sleep_plan_use">Uyku planını kullan</string>
-    <string name="sleep_plan_note">Kalkış saatinizden ve istediğiniz uyku süresinden yatma saati hesaplanır; isterseniz yatmadan önce hatırlatılır.</string>
+    <string name="sleep_plan_note">Kalkış saatinizden ve istediğiniz uyku süresinden yatma saati hesaplanır.</string>
     <string name="sleep_wake">Kalkış saati</string>
     <string name="sleep_duration">Uyku süresi</string>
     <string name="sleep_durationFmt">%1$s sa %2$s dk</string>

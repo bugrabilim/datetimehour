@@ -2475,7 +2475,7 @@
     <string name="sleep_title">睡眠</string>
     <string name="sleep_plan">睡眠计划</string>
     <string name="sleep_plan_use">使用睡眠计划</string>
-    <string name="sleep_plan_note">根据起床时间和想睡的时长算出就寝时间；睡前可以收到提醒。</string>
+    <string name="sleep_plan_note">根据起床时间和想睡的时长算出就寝时间。</string>
     <string name="sleep_wake">起床时间</string>
     <string name="sleep_duration">睡眠时长</string>
     <string name="sleep_durationFmt">%1$s小时%2$s分钟</string>

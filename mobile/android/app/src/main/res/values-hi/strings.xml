@@ -2475,7 +2475,7 @@
     <string name="sleep_title">नींद</string>
     <string name="sleep_plan">नींद की योजना</string>
     <string name="sleep_plan_use">नींद की योजना इस्तेमाल करें</string>
-    <string name="sleep_plan_note">आपके जागने के समय और आपकी चाही नींद की अवधि से सोने का समय निकाला जाता है; चाहें तो सोने से पहले आपको याद दिलाया जाएगा।</string>
+    <string name="sleep_plan_note">आपके जागने के समय और आपकी चाही नींद की अवधि से सोने का समय निकाला जाता है.</string>
     <string name="sleep_wake">जागने का समय</string>
     <string name="sleep_duration">नींद की अवधि</string>
     <string name="sleep_durationFmt">%1$s घं %2$s मि</string>

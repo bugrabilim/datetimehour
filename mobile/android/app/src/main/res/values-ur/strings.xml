@@ -2475,7 +2475,7 @@
     <string name="sleep_title">نیند</string>
     <string name="sleep_plan">نیند کا شیڈول</string>
     <string name="sleep_plan_use">نیند کا شیڈول استعمال کریں</string>
-    <string name="sleep_plan_note">سونے کا وقت آپ کے جاگنے کے وقت اور مطلوبہ نیند کی مدت سے نکالا جاتا ہے؛ آپ سونے سے پہلے یاد دہانی لے سکتے ہیں۔</string>
+    <string name="sleep_plan_note">سونے کا وقت آپ کے جاگنے کے وقت اور مطلوبہ نیند کی مدت سے نکالا جاتا ہے۔</string>
     <string name="sleep_wake">جاگنے کا وقت</string>
     <string name="sleep_duration">نیند کی مدت</string>
     <string name="sleep_durationFmt">%1$s گھنٹے %2$s منٹ</string>

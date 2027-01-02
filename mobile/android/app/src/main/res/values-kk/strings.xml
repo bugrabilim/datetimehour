@@ -2475,7 +2475,7 @@
     <string name="sleep_title">Ұйқы</string>
     <string name="sleep_plan">Ұйқы кестесі</string>
     <string name="sleep_plan_use">Ұйқы кестесін пайдалану</string>
-    <string name="sleep_plan_note">Жатар уақытыңыз тұру уақытыңыз бен қанша ұйықтағыңыз келетінінен есептеледі; жатар алдында еске салғыш ала аласыз.</string>
+    <string name="sleep_plan_note">Жатар уақытыңыз тұру уақытыңыз бен қанша ұйықтағыңыз келетінінен есептеледі.</string>
     <string name="sleep_wake">Тұру уақыты</string>
     <string name="sleep_duration">Ұйқы ұзақтығы</string>
     <string name="sleep_durationFmt">%1$s сағ %2$s мин</string>

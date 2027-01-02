@@ -2475,7 +2475,7 @@
     <string name="sleep_title">수면</string>
     <string name="sleep_plan">수면 일정</string>
     <string name="sleep_plan_use">수면 일정 사용</string>
-    <string name="sleep_plan_note">기상 시간과 원하는 수면 시간으로 취침 시간을 계산하며, 자기 전에 알림을 받을 수 있습니다.</string>
+    <string name="sleep_plan_note">기상 시간과 원하는 수면 시간으로 취침 시간을 계산합니다.</string>
     <string name="sleep_wake">기상 시간</string>
     <string name="sleep_duration">수면 시간</string>
     <string name="sleep_durationFmt">%1$s시간 %2$s분</string>

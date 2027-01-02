@@ -2475,7 +2475,7 @@
     <string name="sleep_title">Sommeil</string>
     <string name="sleep_plan">Programme de sommeil</string>
     <string name="sleep_plan_use">Utiliser un programme de sommeil</string>
-    <string name="sleep_plan_note">L’heure du coucher est calculée d’après votre heure de réveil et la durée de sommeil voulue ; vous pouvez recevoir un rappel avant d’aller au lit.</string>
+    <string name="sleep_plan_note">L’heure du coucher est calculée d’après votre heure de réveil et la durée de sommeil voulue.</string>
     <string name="sleep_wake">Heure de réveil</string>
     <string name="sleep_duration">Durée de sommeil</string>
     <string name="sleep_durationFmt">%1$s h %2$s min</string>
