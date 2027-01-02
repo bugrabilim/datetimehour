@@ -191,7 +191,7 @@ fun PrayerNotifySection() {
 
 /** Vakitlere bağlı diğer hatırlatmalar (2 Ocak 2027, patronun isteği): Ayarlar › Bildirimler'de sabah ve akşam özetinin
  *  altında, aynı kutuda. Ramazan'da ve önceki hafta sahur alarmı; Cuma ve "Kıldınız mı?" varsayılan açık, Güneş Kâbe'nin
- *  üstünde, sünnet oruçlar ve kamet kapalı. Kilit ekranında sıradaki vakit kalktı (kilit ekranında yalnız hava). */
+ *  üstünde, sünnet oruçlar kapalı. Kilit ekranında sıradaki vakit ve kamet kalktı (kilit ekranında yalnız hava). */
 @Composable
 internal fun PrayerReminderRows(changed: () -> Unit) {
     val rState = remember { Ramadan.state(AppPlace.current().today(java.time.Instant.now())) }
@@ -207,27 +207,6 @@ internal fun PrayerReminderRows(changed: () -> Unit) {
     RowDivider()
     val fastOn = FeatureToggle(NotifyFeature.FASTING, "star_crescent", Theme.c.gold, changed)
     if (fastOn) FastingOptions(changed)
-    RowDivider()
-    val kametOn = FeatureToggle(NotifyFeature.KAMET, "bell", Theme.c.gold, changed)
-    if (kametOn) KametOptions(changed)
-}
-
-/** Kamet hatırlatmasının vakitten sonraki dakikası */
-@Composable
-private fun KametOptions(changed: () -> Unit) {
-    var min by remember { mutableStateOf(FeaturePrefs.kametMinutes) }
-    androidx.compose.foundation.layout.FlowRow(
-        Modifier.fillMaxWidth().padding(start = 50.dp, end = 12.dp, bottom = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        for (m in FeaturePrefs.KAMET_MINUTES) {
-            val on = m == min
-            Text(T("notify.kamet.after", m), Modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(50))
-                .background(if (on) Theme.c.accent else Theme.c.surface2)
-                .clickable { min = m; FeaturePrefs.kametMinutes = m; changed() }
-                .padding(horizontal = 12.dp, vertical = 6.dp), color = if (on) Theme.c.onAccent else Theme.c.text, fontSize = 13.sp)
-        }
-    }
 }
 
 /** Tek satırlık izin uyarısı ve düğmesi */

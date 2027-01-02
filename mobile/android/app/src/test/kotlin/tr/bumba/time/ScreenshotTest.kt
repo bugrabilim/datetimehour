@@ -233,11 +233,11 @@ class ScreenshotTest {
         RuntimeEnvironment.setQualifiers("+h2600dp")
         captureRoboImage("$dir/tr-bildirim-ayarlari-tam.png") { AppTheme { NotificationsScreen {} } }
         // Hepsi açık (2 Ocak 2027, patronun isteği)
-        for (f in listOf(NotifyFeature.FRIDAY, NotifyFeature.QIBLA, NotifyFeature.FASTING, NotifyFeature.KAMET, NotifyFeature.PRAYED)) FeaturePrefs.set(f, true)
+        for (f in listOf(NotifyFeature.FRIDAY, NotifyFeature.QIBLA, NotifyFeature.FASTING, NotifyFeature.PRAYED)) FeaturePrefs.set(f, true)
         val oldPrayers = NotifyPrefs.prayers
         NotifyPrefs.savePrayers(tr.bumba.time.core.Prayer.entries.toSet())
         captureRoboImage("$dir/tr-bildirim-ayarlari-hepsi.png") { AppTheme { NotificationsScreen {} } }
-        for (f in listOf(NotifyFeature.QIBLA, NotifyFeature.FASTING, NotifyFeature.KAMET)) FeaturePrefs.set(f, false)
+        for (f in listOf(NotifyFeature.QIBLA, NotifyFeature.FASTING)) FeaturePrefs.set(f, false)
         NotifyPrefs.savePrayers(oldPrayers)
         NotifyPrefs.saveEnabled(false)
         // Namaz vakitleri ana anahtarı kapalı: vakitler görünmez (2 Ocak 2027)

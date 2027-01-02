@@ -107,7 +107,7 @@ class FeatureNotifierTest {
     }
 
     /** Fotoğraf ışığı (9 Kasım 2026): ekran açılmadan hiç yok; açılınca varsayılan akşam altın saatten 20 dk önce, en çok 7 gün */
-    /** Kamet ve "Kıldınız mı?" (27 Aralık 2026): varsayılan kapalı; kamet vakitten seçilen dakika sonra; işaretlenen
+    /** Kamet (2 Ocak 2027'de kalktı: açık kalmış kayıtta da bildirim yok) ve "Kıldınız mı?"; işaretlenen
      *  vaktin "Kıldınız mı?" bildirimi alıcıda gösterilmez */
     @Test fun kametAndPrayed() = runBlocking {
         NotifyFeature.entries.forEach { Prefs.store.edit().remove(it.key).commit() }
@@ -127,8 +127,7 @@ class FeatureNotifierTest {
         val place = AppPlace.current()
         val all = FeatureNotifier.plan(context, now)
         val kamet = all.filter { it.id.startsWith("kamet-") }
-        val dhuhr = place.entries(place.today(now)).first { it.prayer == tr.bumba.time.core.Prayer.DHUHR }.at
-        assertTrue(kamet.any { it.at == dhuhr.plusSeconds(15 * 60) && it.title == T("notify.n.kamet", L("prayer.dhuhr")) })
+        assertTrue(kamet.isEmpty())
         val prayed = all.filter { it.id.startsWith("prayed-") }
         assertEquals(15, prayed.size) // 3 gün × 5 vakit
         val day = place.today(now)

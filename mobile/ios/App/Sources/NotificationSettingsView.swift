@@ -173,13 +173,11 @@ struct PrayerNotifySections: View {
 /// Vakte göre ayar (2. analiz #54): bu vakit için önceden bildirim süresi, ses ve günler; boşsa genel ayar
 /// Vakitlere bağlı diğer hatırlatmalar (2 Ocak 2027, patronun isteği): Ayarlar › Bildirimler'de sabah ve akşam özetinin
 /// altında, aynı kutuda. Ramazan'da ve önceki hafta sahur alarmı; Cuma ve "Kıldınız mı?" varsayılan açık, Güneş Kâbe'nin
-/// üstünde, sünnet oruçlar ve kamet kapalı. Kilit ekranında sıradaki vakit kalktı. Android'deki PrayerReminderRows ile aynı.
+/// üstünde, sünnet oruçlar kapalı. Kilit ekranında sıradaki vakit ve kamet kalktı. Android'deki PrayerReminderRows ile aynı.
 struct PrayerReminderRows: View {
     @AppStorage(NotifyFeature.friday.key) private var friday = true
     @AppStorage(NotifyFeature.qibla.key) private var qibla = false
     @AppStorage(NotifyFeature.fasting.key) private var fasting = false
-    @AppStorage(NotifyFeature.kamet.key) private var kamet = false
-    @AppStorage(NotifyFeature.kametKey) private var kametMin = 10
     @AppStorage(NotifyFeature.prayed.key) private var prayed = true
 
     var body: some View {
@@ -191,16 +189,8 @@ struct PrayerReminderRows: View {
             row(.qibla, $qibla)
             row(.fasting, $fasting)
             if fasting { FastingOptionsView { Task { await PrayerNotifier.reschedule() } } }
-            row(.kamet, $kamet)
-            if kamet {
-                Picker(L("notify.cat.kamet"), selection: $kametMin) {
-                    ForEach(NotifyFeature.kametChoices, id: \.self) { Text(T("notify.kamet.after", $0)).tag($0) }
-                }
-                .padding(.leading, 12)
-            }
         }
-        .onChange(of: [friday, qibla, fasting, kamet, prayed]) { Task { await PrayerNotifier.reschedule() } }
-        .onChange(of: kametMin) { Task { await PrayerNotifier.reschedule() } }
+        .onChange(of: [friday, qibla, fasting, prayed]) { Task { await PrayerNotifier.reschedule() } }
     }
 
     private func row(_ f: NotifyFeature, _ on: Binding<Bool>) -> some View {
