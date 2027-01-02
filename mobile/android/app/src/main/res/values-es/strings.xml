@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">A la hora de la oración suena la primera frase del adhan (\"Allāhu akbar, Allāhu akbar\"); las notificaciones previas y la de la salida del sol usan el aviso hablado.</string>
     <string name="notify_sound_adhanCredit">Grabación del adhan: Aaqib Azeez (subida por Atcovi), Wikimedia Commons, CC BY-SA 4.0; recortada, volumen igualado.</string>
     <string name="notify_sound_system">Sonido predeterminado del teléfono</string>
+    <string name="notify_sound_more">Otros sonidos (pronto)</string>
     <string name="notify_sound_preview">Escuchar</string>
     <string name="notify_sound_note">El aviso hablado anuncia la oración tras una campanilla corta, por ejemplo \"Es la hora de Dhuhr.\" Con el teléfono en silencio, las notificaciones solo vibran.</string>
     <string name="notify_spoken_now">Es la hora de %1$s.</string>

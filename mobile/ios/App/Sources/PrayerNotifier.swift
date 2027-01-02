@@ -98,6 +98,17 @@ enum PrayerNotifier {
             || id.hasPrefix(FeatureNotifier.hourlyPrefix)
     }
 
+    /// Ekrandan çağrılır (2 Ocak 2027, patronun bildirimi: anahtar gecikmeli değişiyordu): önce ekran çizilsin,
+    /// art arda dokunuşlarda yalnız sonuncusu kursun diye kısa bekler (Android `rescheduleSoon`)
+    static func rescheduleSoon() async {
+        soonToken += 1
+        let mine = soonToken
+        try? await Task.sleep(nanoseconds: 150_000_000)
+        guard mine == soonToken else { return }
+        await reschedule()
+    }
+    private static var soonToken = 0
+
     static func reschedule() async {
         generation += 1
         let mine = generation

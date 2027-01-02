@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">В момент намаза звучит первая фраза азана («Аллаху акбар, Аллаху акбар»); для уведомлений заранее и о восходе используется голосовое объявление.</string>
     <string name="notify_sound_adhanCredit">Запись азана: Aaqib Azeez (загрузил Atcovi), Wikimedia Commons, CC BY-SA 4.0; сокращено, громкость выровнена.</string>
     <string name="notify_sound_system">Стандартный звук телефона</string>
+    <string name="notify_sound_more">Другие звуки (скоро)</string>
     <string name="notify_sound_preview">Прослушать</string>
     <string name="notify_sound_note">Голосовое объявление называет намаз после короткого сигнала, например «Наступило время: Зухр». В беззвучном режиме уведомления только вибрируют.</string>
     <string name="notify_spoken_now">Наступило время: %1$s.</string>

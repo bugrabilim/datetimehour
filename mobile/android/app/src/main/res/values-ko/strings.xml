@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">기도 시간에는 아잔의 첫 구절(\"알라후 아크바르, 알라후 아크바르\")이 나옵니다. 기도 시간 전 알림과 일출에는 음성 안내를 씁니다.</string>
     <string name="notify_sound_adhanCredit">아잔 녹음: Aaqib Azeez(업로드: Atcovi), Wikimedia Commons, CC BY-SA 4.0(잘라 냄, 음량 조정).</string>
     <string name="notify_sound_system">휴대폰 기본 소리</string>
+    <string name="notify_sound_more">다른 소리 (곧)</string>
     <string name="notify_sound_preview">듣기</string>
     <string name="notify_sound_note">음성 안내는 짧은 알림음 뒤에 기도 이름을 말합니다(예: \"주흐르 시간입니다.\"). 무음 모드에서는 알림이 진동만 합니다.</string>
     <string name="notify_spoken_now">%1$s 시간입니다.</string>

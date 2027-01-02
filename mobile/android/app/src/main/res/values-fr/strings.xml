@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">À l’heure de la prière, la première phrase de l’adhan (« Allāhu akbar, Allāhu akbar ») est jouée ; les notifications avant l’heure et pour le lever du soleil utilisent l’annonce vocale.</string>
     <string name="notify_sound_adhanCredit">Enregistrement de l’adhan : Aaqib Azeez (mis en ligne par Atcovi), Wikimedia Commons, CC BY-SA 4.0 ; raccourci, volume égalisé.</string>
     <string name="notify_sound_system">Son par défaut du téléphone</string>
+    <string name="notify_sound_more">Autres sons (bientôt)</string>
     <string name="notify_sound_preview">Écouter</string>
     <string name="notify_sound_note">L’annonce vocale donne le nom de la prière après un court carillon, par exemple « Dhuhr, c’est l’heure. » Quand le téléphone est en mode silencieux, les notifications ne font que vibrer.</string>
     <string name="notify_spoken_now">%1$s, c’est l’heure.</string>

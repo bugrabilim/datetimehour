@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">نماز کے وقت اذان کا پہلا جملہ («اللہ اکبر، اللہ اکبر») سنائی دیتا ہے؛ وقت سے پہلے کی اور طلوعِ آفتاب کی اطلاعات میں زبانی اعلان استعمال ہوتا ہے۔</string>
     <string name="notify_sound_adhanCredit">اذان کی ریکارڈنگ: Aaqib Azeez (اپ لوڈ: Atcovi)، ویکی میڈیا کامنز، CC BY-SA 4.0؛ مختصر کی گئی، آواز برابر کی گئی۔</string>
     <string name="notify_sound_system">فون کی طے شدہ آواز</string>
+    <string name="notify_sound_more">دیگر آوازیں (جلد)</string>
     <string name="notify_sound_preview">سنیں</string>
     <string name="notify_sound_note">زبانی اعلان مختصر گھنٹی کے بعد نماز کا نام بتاتا ہے، مثلاً «ظہر کا وقت ہو گیا۔» فون خاموش ہو تو اطلاعات صرف وائبریٹ کرتی ہیں۔</string>
     <string name="notify_spoken_now">%1$s کا وقت ہو گیا۔</string>

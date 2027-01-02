@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">No horário da oração toca a primeira frase do adhan (\"Allāhu akbar, Allāhu akbar\"); as notificações antecipadas e a do nascer do sol usam o aviso falado.</string>
     <string name="notify_sound_adhanCredit">Gravação do adhan: Aaqib Azeez (enviada por Atcovi), Wikimedia Commons, CC BY-SA 4.0; recortada, volume equalizado.</string>
     <string name="notify_sound_system">Som padrão do celular</string>
+    <string name="notify_sound_more">Outros sons (em breve)</string>
     <string name="notify_sound_preview">Ouvir</string>
     <string name="notify_sound_note">O aviso falado anuncia a oração depois de um sino curto, por exemplo: \"Hora de Dhuhr.\" Com o celular no silencioso, as notificações só vibram.</string>
     <string name="notify_spoken_now">Hora de %1$s.</string>

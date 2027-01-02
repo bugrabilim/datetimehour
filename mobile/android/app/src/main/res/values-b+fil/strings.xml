@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">Sa oras ng dasal, tumutugtog ang unang parirala ng adhan (\"Allāhu akbar, Allāhu akbar\"); pasalitang anunsiyo ang gamit sa mga abiso bago ang oras at sa pagsikat ng araw.</string>
     <string name="notify_sound_adhanCredit">Rekording ng adhan: Aaqib Azeez (in-upload ni Atcovi), Wikimedia Commons, CC BY-SA 4.0; pinaikli, pinantay ang lakas.</string>
     <string name="notify_sound_system">Default na tunog ng telepono</string>
+    <string name="notify_sound_more">Iba pang tunog (malapit na)</string>
     <string name="notify_sound_preview">Pakinggan</string>
     <string name="notify_sound_note">Sinasabi ng pasalitang anunsiyo ang dasal pagkatapos ng maikling tunog, halimbawa \"Oras na ng Dhuhr.\" Kapag naka-silent ang telepono, nagba-vibrate lang ang mga abiso.</string>
     <string name="notify_spoken_now">Oras na ng %1$s.</string>

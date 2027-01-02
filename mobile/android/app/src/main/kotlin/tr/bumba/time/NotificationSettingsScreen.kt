@@ -20,8 +20,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
@@ -73,12 +73,12 @@ fun PrayerNotifySection() {
     LaunchedEffect(resumed) {
         exact = PrayerNotifier.exactAllowed(context)
         denied = enabled && !PrayerNotifier.notificationsAllowed(context)
-        if (enabled) PrayerNotifier.reschedule(context)
+        if (enabled) PrayerNotifier.rescheduleSoon(context)
     }
     LaunchedEffect(NotifyPrefs.sound, enabled) {
         if (enabled && NotifyPrefs.sound == "voice" && voice == null) voice = runCatching { NotificationSounds.voiceStatus(context) }.getOrNull()
     }
-    fun changed() { PrayerNotifier.reschedule(context); masterVer++ }
+    fun changed() { PrayerNotifier.rescheduleSoon(context); masterVer++ }
 
     // Ana anahtar yok (27 Aralık 2026, patronun isteği): vakitler tek tek açılır. Kapalıyken (ilk kurulumda "Hayır"
     // ya da eski sürümde kapatılmış) bir vakit açılırsa yalnız o vakit seçilir ve bildirimler açılır.
@@ -155,25 +155,24 @@ fun PrayerNotifySection() {
                 ChoiceRow(L("notify.timing"), leadLabel(NotifyPrefs.lead), PrayerAlerts.LEAD_CHOICES.mapIndexed { i, m -> i to leadLabel(m) }) { i ->
                     NotifyPrefs.saveLead(PrayerAlerts.LEAD_CHOICES[i]); changed()
                 }
-                ChoiceRow(L("notify.sound"), L("notify.sound.${NotifyPrefs.sound}"), NotifyPrefs.SOUNDS.mapIndexed { i, x -> i to L("notify.sound.$x") }) { i ->
-                    NotifyPrefs.saveSound(NotifyPrefs.SOUNDS[i]); changed()
-                }
-                if (NotifyPrefs.sound == "adhan") {
-                    ChoiceRow(L("notify.adhanVoice"), L("notify.adhan.${NotifyPrefs.adhanVoice}"), NotifyPrefs.ADHAN_VOICES.mapIndexed { i, v -> i to L("notify.adhan.$v") }) { i ->
-                        NotifyPrefs.saveAdhanVoice(NotifyPrefs.ADHAN_VOICES[i]); changed()
+                // Ses seçimi (2 Ocak 2027, patronun isteği): "Dinle" yerine basılabilir satırlar; seçilen ses hemen çalar.
+                // 1–3 sesli duyuru, kısa zil, telefonun sesi; 4 ezan; 5 diğer sesler (içi araştırmadan sonra dolacak).
+                // Ezan seçiliyken altında ezan sesleri.
+                Text(L("notify.sound"), color = Theme.c.muted, fontSize = 13.sp)
+                for (x in SOUND_BUTTONS) {
+                    SoundOption(L("notify.sound.$x"), NotifyPrefs.sound == x) {
+                        NotifyPrefs.saveSound(x); changed()
+                        scope.launch { NotificationSounds.preview(context, x, if (x == "adhan") 0 else NotifyPrefs.lead) }
                     }
                 }
-                // Dinle: küçük düğme (ezan kaydının atfı Hakkında'da)
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    androidx.compose.material3.OutlinedButton(
-                        onClick = { scope.launch { NotificationSounds.preview(context, NotifyPrefs.sound, NotifyPrefs.lead) } },
-                        shape = androidx.compose.foundation.shape.RoundedCornerShape(50),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, Theme.c.accent),
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 4.dp),
-                        modifier = Modifier.heightIn(min = 36.dp),
-                    ) {
-                        Icon(Icons.Filled.PlayCircle, null, tint = Theme.c.accent)
-                        Text("  " + L("notify.sound.preview"), color = Theme.c.accent, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                SoundOption(L("notify.sound.more"), false, enabled = false) {}
+                if (NotifyPrefs.sound == "adhan") {
+                    Text(L("notify.adhanVoice"), color = Theme.c.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
+                    for (v in NotifyPrefs.ADHAN_VOICES) {
+                        SoundOption(L("notify.adhan.$v"), NotifyPrefs.adhanVoice == v) {
+                            NotifyPrefs.saveAdhanVoice(v); changed()
+                            scope.launch { NotificationSounds.preview(context, "adhan", 0) }
+                        }
                     }
                 }
                 if (NotifyPrefs.sound == "voice" && voice != null && voice != NotificationSounds.VoiceStatus.GOOD) {
@@ -284,6 +283,27 @@ private fun PrayersCard(changed: () -> Unit, toggle: (Prayer, Boolean) -> Unit, 
             }
         }
         if (selected.isNotEmpty()) Text(L("notify.perPrayer.tap"), color = Theme.c.muted, fontSize = 13.sp)
+    }
+}
+
+/** Ses düğmelerinin sırası: üç basit ses, sonra ezan */
+private val SOUND_BUTTONS = listOf("voice", "chime", "system", "adhan")
+
+/** Basılabilir ses satırı: seçili olan vurgu zeminli ve işaretli */
+@Composable
+private fun SoundOption(label: String, selected: Boolean, enabled: Boolean = true, onClick: () -> Unit) {
+    val c = Theme.c
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 44.dp)
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+            .background(if (selected) c.accentSoft else c.surface2)
+            .clickable(enabled = enabled, onClick = onClick)
+            .padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(label, Modifier.weight(1f), color = if (!enabled) c.faint else if (selected) c.accent else c.text,
+            fontSize = 15.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal)
+        if (selected) Icon(Icons.Filled.Check, null, tint = c.accent)
     }
 }
 

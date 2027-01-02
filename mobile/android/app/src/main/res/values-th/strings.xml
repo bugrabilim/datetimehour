@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">เมื่อถึงเวลาละหมาด จะเล่นท่อนแรกของอะซาน (\"อัลลอฮุอักบัร อัลลอฮุอักบัร\") ส่วนการแจ้งเตือนก่อนถึงเวลาและการแจ้งเตือนเวลาดวงอาทิตย์ขึ้นจะใช้การประกาศด้วยเสียงพูด</string>
     <string name="notify_sound_adhanCredit">เสียงอะซาน: Aaqib Azeez (อัปโหลดโดย Atcovi), Wikimedia Commons, CC BY-SA 4.0; ตัดให้สั้นและปรับระดับเสียง</string>
     <string name="notify_sound_system">เสียงเริ่มต้นของโทรศัพท์</string>
+    <string name="notify_sound_more">เสียงอื่น (เร็วๆ นี้)</string>
     <string name="notify_sound_preview">ฟัง</string>
     <string name="notify_sound_note">การประกาศด้วยเสียงพูดจะบอกชื่อละหมาดหลังเสียงสัญญาณสั้น เช่น \"ถึงเวลาซุฮริแล้ว\" เมื่อโทรศัพท์ปิดเสียง การแจ้งเตือนจะสั่นเท่านั้น</string>
     <string name="notify_spoken_now">ถึงเวลา%1$sแล้ว</string>

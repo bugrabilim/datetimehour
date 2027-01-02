@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">礼拜时间到时播放宣礼的第一句（“安拉乎艾克拜尔，安拉乎艾克拜尔”）；提前通知和日出使用语音播报。</string>
     <string name="notify_sound_adhanCredit">宣礼录音：Aaqib Azeez（上传者Atcovi），Wikimedia Commons，CC BY-SA 4.0（已剪辑并统一音量）。</string>
     <string name="notify_sound_system">手机默认声音</string>
+    <string name="notify_sound_more">其他声音（即将推出）</string>
     <string name="notify_sound_preview">试听</string>
     <string name="notify_sound_note">语音播报在短提示音后说出礼拜名称，例如“晌礼时间到了。”手机静音时，通知只会振动。</string>
     <string name="notify_spoken_now">%1$s时间到了。</string>

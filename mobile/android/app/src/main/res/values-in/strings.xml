@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">Tepat waktu salat, kalimat pertama azan (\"Allāhu akbar, Allāhu akbar\") diputar; notifikasi sebelum waktu dan untuk matahari terbit memakai pengumuman suara.</string>
     <string name="notify_sound_adhanCredit">Rekaman azan: Aaqib Azeez (diunggah oleh Atcovi), Wikimedia Commons, CC BY-SA 4.0; dipotong, volume diseimbangkan.</string>
     <string name="notify_sound_system">Suara bawaan ponsel</string>
+    <string name="notify_sound_more">Suara lain (segera)</string>
     <string name="notify_sound_preview">Dengarkan</string>
     <string name="notify_sound_note">Pengumuman suara menyebut salatnya setelah lonceng singkat, misalnya \"Waktunya Zuhur.\" Saat ponsel dalam mode senyap, notifikasi hanya bergetar.</string>
     <string name="notify_spoken_now">Waktunya %1$s.</string>

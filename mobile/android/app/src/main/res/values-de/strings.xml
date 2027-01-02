@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">Zur Gebetszeit erklingt der erste Satz des Adhan („Allāhu akbar, Allāhu akbar“); Benachrichtigungen vor der Zeit und zum Sonnenaufgang nutzen die gesprochene Ansage.</string>
     <string name="notify_sound_adhanCredit">Adhan-Aufnahme: Aaqib Azeez (hochgeladen von Atcovi), Wikimedia Commons, CC BY-SA 4.0; gekürzt, Lautstärke angeglichen.</string>
     <string name="notify_sound_system">Standardton des Telefons</string>
+    <string name="notify_sound_more">Weitere Töne (bald)</string>
     <string name="notify_sound_preview">Anhören</string>
     <string name="notify_sound_note">Die Ansage nennt nach einem kurzen Gong das Gebet, zum Beispiel „Es ist Zeit für Dhuhr.“ Ist das Telefon stumm geschaltet, vibrieren Benachrichtigungen nur.</string>
     <string name="notify_spoken_now">Es ist Zeit für %1$s.</string>

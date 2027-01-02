@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">عند دخول الوقت تُسمع أول جملة من الأذان («الله أكبر، الله أكبر»)؛ وتستخدم الإشعارات قبل الوقت وعند الشروق الإعلانَ الصوتي.</string>
     <string name="notify_sound_adhanCredit">تسجيل الأذان: Aaqib Azeez (رفعه Atcovi)، ويكيميديا كومنز، CC BY-SA 4.0؛ مع القص ومعادلة مستوى الصوت.</string>
     <string name="notify_sound_system">صوت الهاتف الافتراضي</string>
+    <string name="notify_sound_more">أصوات أخرى (قريبًا)</string>
     <string name="notify_sound_preview">استمع</string>
     <string name="notify_sound_note">يذكر الإعلان الصوتي الصلاة بعد رنين قصير، مثل «حان وقت الظهر». عندما يكون الهاتف صامتًا يكتفي الإشعار بالاهتزاز.</string>
     <string name="notify_spoken_now">حان وقت %1$s.</string>

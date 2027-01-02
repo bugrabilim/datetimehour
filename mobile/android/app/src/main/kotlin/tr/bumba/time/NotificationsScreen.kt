@@ -78,7 +78,7 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
         allowed = PrayerNotifier.notificationsAllowed(context)
         onPauseOrDispose {}
     }
-    fun changed() = PrayerNotifier.reschedule(context)
+    fun changed() = PrayerNotifier.rescheduleSoon(context)
 
     // Bildirim izni (2 Ocak 2027, patronun isteği): "Tüm bildirimler"in üstünde; izin verilmişse satır görünmez
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
@@ -282,7 +282,7 @@ private var launchCounted = false
 fun AskNotificationsOnce() {
     if (Build.VERSION.SDK_INT < 33 || LocalActivityResultRegistryOwner.current == null) return
     val context = LocalContext.current
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { PrayerNotifier.reschedule(context) }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { PrayerNotifier.rescheduleSoon(context) }
     // Önce kısa açıklama (2. analiz #80); "Şimdi değil"de sistem penceresi açılmaz, Ayarlar › Bildirimler'den istenir
     var primer by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {

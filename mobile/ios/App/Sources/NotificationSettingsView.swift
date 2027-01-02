@@ -55,10 +55,10 @@ struct PrayerNotifySections: View {
                 .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
                     Task { await refreshDenied() }
                 }
-                .onChange(of: prayersRaw) { Task { await PrayerNotifier.reschedule() } }
-                .onChange(of: lead) { Task { await PrayerNotifier.reschedule() } }
-                .onChange(of: sound) { Task { await PrayerNotifier.reschedule() } }
-                .onChange(of: adhanVoice) { Task { await PrayerNotifier.reschedule() } }
+                .onChange(of: prayersRaw) { Task { await PrayerNotifier.rescheduleSoon() } }
+                .onChange(of: lead) { Task { await PrayerNotifier.rescheduleSoon() } }
+                .onChange(of: sound) { Task { await PrayerNotifier.rescheduleSoon() } }
+                .onChange(of: adhanVoice) { Task { await PrayerNotifier.rescheduleSoon() } }
                 // Zaman ve ses; Cuma ve öbür hatırlatmalar sabah özetinin kutusunda (2 Ocak 2027, patronun isteği)
                 if active {
                     Section {
@@ -68,27 +68,28 @@ struct PrayerNotifySections: View {
                                 Text(Self.leadLabel(m)).tag(m)
                             }
                         }
-                        Picker(L("notify.sound"), selection: $sound) {
-                            ForEach(SoundMode.allCases, id: \.rawValue) { Text($0.label).tag($0.rawValue) }
+                        // Ses seçimi (2 Ocak 2027, patronun isteği): "Dinle" yerine basılabilir satırlar; seçilen ses hemen
+                        // çalar. 1–3 sesli duyuru, kısa zil, telefonun sesi; 4 ezan; 5 diğer sesler (içi sonra dolacak).
+                        Text(L("notify.sound")).font(.footnote).foregroundStyle(Theme.muted)
+                        ForEach(Self.soundButtons, id: \.rawValue) { m in
+                            SoundOptionRow(label: m.label, selected: sound == m.rawValue) {
+                                sound = m.rawValue
+                                Task { await NotificationSounds.preview(mode: m, lead: m == .adhan ? 0 : lead,
+                                                                         voice: AdhanVoice(rawValue: adhanVoice) ?? .medina) }
+                            }
                         }
+                        SoundOptionRow(label: L("notify.sound.more"), selected: false, enabled: false) {}
                         if sound == SoundMode.adhan.rawValue {
-                            Picker(L("notify.adhanVoice"), selection: $adhanVoice) {
-                                ForEach(AdhanVoice.allCases, id: \.rawValue) { Text($0.label).tag($0.rawValue) }
+                            Text(L("notify.adhanVoice")).font(.footnote).foregroundStyle(Theme.muted)
+                            ForEach(AdhanVoice.allCases, id: \.rawValue) { v in
+                                SoundOptionRow(label: v.label, selected: adhanVoice == v.rawValue) {
+                                    adhanVoice = v.rawValue
+                                    Task { await NotificationSounds.preview(mode: .adhan, lead: 0, voice: v) }
+                                }
                             }
                             if adhanVoice == AdhanVoice.full.rawValue {
                                 Text(L("notify.adhan.fullNote")).font(.footnote).foregroundStyle(Theme.muted)
                             }
-                        }
-                        HStack {
-                            Spacer()
-                            Button {
-                                Task { await NotificationSounds.preview(mode: SoundMode(rawValue: sound) ?? .adhan, lead: lead,
-                                                                         voice: AdhanVoice(rawValue: adhanVoice) ?? .medina) }
-                            } label: {
-                                Label(L("notify.sound.preview"), systemImage: "play.circle.fill").font(.subheadline.weight(.semibold))
-                            }
-                            .buttonStyle(.bordered)
-                            .buttonBorderShape(.capsule)
                         }
                       }
                     } footer: {
@@ -136,13 +137,16 @@ struct PrayerNotifySections: View {
             var ok = PrayerNotifier.isAllowed(status)
             if status == .notDetermined { ok = await PrayerNotifier.requestAuthorization() }
             denied = !ok
-            await PrayerNotifier.reschedule()
+            await PrayerNotifier.rescheduleSoon()
         }
     }
 
+    /// Ses düğmelerinin sırası: üç basit ses, sonra ezan (Android'le aynı)
+    static let soundButtons: [SoundMode] = [.voice, .chime, .system, .adhan]
+
     /// Ana anahtar: açılınca hiç vakit seçili değilse beş vakit gelir, izin istenir
     private func master(_ on: Bool) {
-        guard on else { enabled = false; Task { await PrayerNotifier.reschedule() }; return }
+        guard on else { enabled = false; Task { await PrayerNotifier.rescheduleSoon() }; return }
         if NotificationPrefs.decode(prayersRaw).isEmpty { prayersRaw = NotificationPrefs.defaultPrayers }
         enabled = true
         Task {
@@ -150,7 +154,7 @@ struct PrayerNotifySections: View {
             var ok = PrayerNotifier.isAllowed(status)
             if status == .notDetermined { ok = await PrayerNotifier.requestAuthorization() }
             denied = !ok
-            await PrayerNotifier.reschedule()
+            await PrayerNotifier.rescheduleSoon()
         }
     }
 
@@ -158,7 +162,7 @@ struct PrayerNotifySections: View {
         Task {
             if await PrayerNotifier.authorizationStatus() == .notDetermined {
                 denied = !(await PrayerNotifier.requestAuthorization())
-                await PrayerNotifier.reschedule()
+                await PrayerNotifier.rescheduleSoon()
             } else if let url = URL(string: UIApplication.openSettingsURLString) {
                 openURL(url)
             }
@@ -189,9 +193,9 @@ struct PrayerReminderRows: View {
             row(.prayed, $prayed)
             row(.qibla, $qibla)
             row(.fasting, $fasting)
-            if fasting { FastingOptionsView { Task { await PrayerNotifier.reschedule() } } }
+            if fasting { FastingOptionsView { Task { await PrayerNotifier.rescheduleSoon() } } }
         }
-        .onChange(of: [friday, qibla, fasting, prayed]) { Task { await PrayerNotifier.reschedule() } }
+        .onChange(of: [friday, qibla, fasting, prayed]) { Task { await PrayerNotifier.rescheduleSoon() } }
     }
 
     private func row(_ f: NotifyFeature, _ on: Binding<Bool>) -> some View {
@@ -250,6 +254,30 @@ struct PerPrayerSettings: View {
         ud.set(lead, forKey: NotificationPrefs.perLeadKey(prayer))
         ud.set(sound, forKey: NotificationPrefs.perSoundKey(prayer))
         ud.set(days.sorted().map(String.init).joined(separator: ","), forKey: NotificationPrefs.perDaysKey(prayer))
-        Task { await PrayerNotifier.reschedule() }
+        Task { await PrayerNotifier.rescheduleSoon() }
+    }
+}
+
+/// Basılabilir ses satırı: seçili olan vurgulu ve işaretli (Android `SoundOption`)
+struct SoundOptionRow: View {
+    let label: String
+    let selected: Bool
+    var enabled = true
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack {
+                Text(label)
+                    .font(.body.weight(selected ? .semibold : .regular))
+                    .foregroundStyle(!enabled ? Theme.faint : selected ? Theme.accent : Theme.ink)
+                Spacer()
+                if selected { Image(systemName: "checkmark").foregroundStyle(Theme.accent) }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .listRowBackground(selected ? Theme.accentSoft : nil)
     }
 }

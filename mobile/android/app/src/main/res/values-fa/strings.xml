@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">سر وقت نماز جملهٔ نخست اذان («اللّه اکبر، اللّه اکبر») پخش می‌شود؛ اعلان‌های پیش از وقت و طلوع آفتاب با اعلام گفتاری‌اند.</string>
     <string name="notify_sound_adhanCredit">ضبط اذان: Aaqib Azeez (بارگذاری Atcovi)، ویکی‌انبار، CC BY-SA 4.0؛ کوتاه‌شده و هم‌سطح‌شده.</string>
     <string name="notify_sound_system">صدای پیش‌فرض گوشی</string>
+    <string name="notify_sound_more">صداهای دیگر (به‌زودی)</string>
     <string name="notify_sound_preview">گوش دادن</string>
     <string name="notify_sound_note">اعلام گفتاری پس از زنگی کوتاه نام نماز را می‌گوید، مثلاً «وقت نماز ظهر است.» وقتی گوشی بی‌صداست، اعلان‌ها فقط می‌لرزند.</string>
     <string name="notify_spoken_now">وقت %1$s است.</string>

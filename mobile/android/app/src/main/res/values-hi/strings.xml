@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">नमाज़ के समय अज़ान का पहला वाक्य (\"अल्लाहु अकबर, अल्लाहु अकबर\") बजता है; समय से पहले की और सूर्योदय की सूचनाओं में बोली गई घोषणा होती है।</string>
     <string name="notify_sound_adhanCredit">अज़ान की रिकॉर्डिंग: Aaqib Azeez (अपलोड: Atcovi), Wikimedia Commons, CC BY-SA 4.0; छोटी की गई, आवाज़ बराबर की गई।</string>
     <string name="notify_sound_system">फ़ोन की डिफ़ॉल्ट आवाज़</string>
+    <string name="notify_sound_more">अन्य आवाज़ें (जल्द)</string>
     <string name="notify_sound_preview">सुनें</string>
     <string name="notify_sound_note">बोली गई घोषणा छोटी घंटी के बाद नमाज़ बताती है, जैसे \"ज़ुहर का समय हो गया।\" फ़ोन साइलेंट होने पर सूचनाएँ केवल वाइब्रेट करती हैं।</string>
     <string name="notify_spoken_now">%1$s का समय हो गया।</string>

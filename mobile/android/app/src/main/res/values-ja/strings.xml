@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">礼拝時刻にはアザーンの最初の一節（「アッラーフ・アクバル、アッラーフ・アクバル」）が流れます。時刻前の通知と日の出には音声のお知らせを使います。</string>
     <string name="notify_sound_adhanCredit">アザーンの録音：Aaqib Azeez（アップロード：Atcovi）、Wikimedia Commons、CC BY-SA 4.0（短縮、音量を調整）。</string>
     <string name="notify_sound_system">スマホの標準の音</string>
+    <string name="notify_sound_more">その他のサウンド（近日）</string>
     <string name="notify_sound_preview">聞く</string>
     <string name="notify_sound_note">音声のお知らせは短いチャイムの後に礼拝名を読み上げます（例：「ズフルの時刻です。」）。マナーモードでは通知は振動だけになります。</string>
     <string name="notify_spoken_now">%1$sの時刻です。</string>

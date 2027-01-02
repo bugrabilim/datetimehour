@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">Намаз уақытында азанның бірінші сөйлемі («Аллаһу әкбар, Аллаһу әкбар») ойналады; уақыттан бұрынғы хабарландыруларда және күн шығуында дауыстық хабарлама қолданылады.</string>
     <string name="notify_sound_adhanCredit">Азан жазбасы: Aaqib Azeez (жүктеген Atcovi), Wikimedia Commons, CC BY-SA 4.0; қысқартылған, дыбыс деңгейі теңестірілген.</string>
     <string name="notify_sound_system">Телефонның әдепкі дыбысы</string>
+    <string name="notify_sound_more">Басқа дыбыстар (жақында)</string>
     <string name="notify_sound_preview">Тыңдау</string>
     <string name="notify_sound_note">Дауыстық хабарлама қысқа сыңғырдан кейін намазды айтады, мысалы: «Бесін уақыты кірді.» Телефон дыбыссыз режимде болса, хабарландырулар тек дірілдейді.</string>
     <string name="notify_spoken_now">%1$s уақыты кірді.</string>

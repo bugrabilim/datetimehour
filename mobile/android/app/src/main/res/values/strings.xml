@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">At prayer time the first phrase of the adhan (\"Allāhu akbar, Allāhu akbar\") plays; notifications before the time and for sunrise use the spoken announcement.</string>
     <string name="notify_sound_adhanCredit">Adhan recording: Aaqib Azeez (uploaded by Atcovi), Wikimedia Commons, CC BY-SA 4.0; trimmed, loudness evened.</string>
     <string name="notify_sound_system">Phone\'s default sound</string>
+    <string name="notify_sound_more">Other sounds (coming soon)</string>
     <string name="notify_sound_preview">Listen</string>
     <string name="notify_sound_note">The spoken announcement says the prayer after a short chime, for example \"It is time for Dhuhr.\" When the phone is silenced, notifications only vibrate.</string>
     <string name="notify_spoken_now">It is time for %1$s.</string>

@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">Namoz vaqtida azonning birinchi jumlasi («Allohu akbar, Allohu akbar») yangraydi; vaqtdan oldingi bildirishnomalar va quyosh chiqishi uchun ovozli eʼlondan foydalaniladi.</string>
     <string name="notify_sound_adhanCredit">Azon yozuvi: Aaqib Azeez (yuklagan Atcovi), Wikimedia Commons, CC BY-SA 4.0; qisqartirilgan, ovoz balandligi tenglashtirilgan.</string>
     <string name="notify_sound_system">Telefonning standart ovozi</string>
+    <string name="notify_sound_more">Boshqa ovozlar (tez orada)</string>
     <string name="notify_sound_preview">Tinglash</string>
     <string name="notify_sound_note">Ovozli eʼlon qisqa jiringlashdan keyin namozni aytadi, masalan «Peshin vaqti boʻldi.» Telefon ovozsiz rejimda boʻlganda bildirishnomalar faqat tebranadi.</string>
     <string name="notify_spoken_now">%1$s vaqti boʻldi.</string>

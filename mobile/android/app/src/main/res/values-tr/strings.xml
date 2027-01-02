@@ -2044,6 +2044,7 @@
     <string name="notify_sound_adhanNote">Vaktinde ezanın ilk cümlesi (\"Allahu Ekber, Allahu Ekber\") çalar; vakitten önceki bildirimlerde ve Güneş\'te sesli duyuru çalar.</string>
     <string name="notify_sound_adhanCredit">Ezan kaydı: Aaqib Azeez (yükleyen Atcovi), Wikimedia Commons, CC BY-SA 4.0; kısaltıldı, ses düzeyi eşitlendi.</string>
     <string name="notify_sound_system">Telefonun sesi</string>
+    <string name="notify_sound_more">Diğer sesler (yakında)</string>
     <string name="notify_sound_preview">Dinle</string>
     <string name="notify_sound_note">Sesli duyuru kısa bir zilden sonra vakti söyler, örneğin \"Öğle vakti geldi.\" Telefon sessizdeyken bildirim yalnız titreşir.</string>
     <string name="notify_spoken_now">%1$s vakti geldi.</string>

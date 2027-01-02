@@ -18,7 +18,9 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import tr.bumba.time.core.Prayer
 import java.time.Instant
@@ -115,6 +117,19 @@ object PrayerNotifier {
      * Bekleyen vakit alarmlarını siler, plana göre yeniden kurar; sesli duyuru dosyalarını arka planda hazırlar.
      * Özellik bildirimleri (FeatureNotifier) de aynı anlarda yeniden kurulur.
      */
+    /** Ekrandan çağrılır (2 Ocak 2027, patronun bildirimi: anahtar gecikmeli değişiyordu): kurulum ana iş parçacığını
+     *  bekletmesin diye arka planda, tek sırada; art arda dokunuşlar tek kuruluma iner. */
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    private val serial = Dispatchers.Default.limitedParallelism(1)
+    private var soon: Job? = null
+    fun rescheduleSoon(context: Context) {
+        val app = context.applicationContext
+        synchronized(this) {
+            soon?.cancel()
+            soon = scope.launch(serial) { delay(120); reschedule(app) }
+        }
+    }
+
     fun reschedule(context: Context) {
         val app = context.applicationContext
         FeatureNotifier.reschedule(app)
