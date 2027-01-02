@@ -461697,67 +461697,67 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuma hatırlatması"
+            "value": "Cuma bildirimi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Friday reminder"
+            "value": "Friday notification"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Freitagserinnerung"
+            "value": "Freitagsbenachrichtigung"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cümə xatırlatması"
+            "value": "Cümə bildirişi"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تذكير الجمعة"
+            "value": "إشعار الجمعة"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengingat Jumat"
+            "value": "Notifikasi Jumat"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "جمعہ کی یاد دہانی"
+            "value": "جمعہ کی اطلاع"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "یادآوری جمعه"
+            "value": "اعلان جمعه"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rappel du vendredi"
+            "value": "Notification du vendredi"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Напоминание о пятнице"
+            "value": "Уведомление о пятнице"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "金曜日のリマインダー"
+            "value": "金曜日の通知"
           }
         },
         "ko": {
@@ -461769,61 +461769,61 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "周五提醒"
+            "value": "周五通知"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paalala sa Biyernes"
+            "value": "Abiso sa Biyernes"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แจ้งเตือนวันศุกร์"
+            "value": "การแจ้งเตือนวันศุกร์"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recordatorio del viernes"
+            "value": "Notificación del viernes"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lembrete de sexta-feira"
+            "value": "Notificação de sexta-feira"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शुक्रवार का रिमाइंडर"
+            "value": "शुक्रवार की सूचना"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "জুমার রিমাইন্ডার"
+            "value": "জুমার বিজ্ঞপ্তি"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Peringatan Jumaat"
+            "value": "Pemberitahuan Jumaat"
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Juma eslatmasi"
+            "value": "Juma bildirishnomasi"
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Жұма еске салғышы"
+            "value": "Жұма хабарландыруы"
           }
         }
       }
@@ -608287,67 +608287,67 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kamet hatırlatması"
+            "value": "Kamet bildirimi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Iqamah reminder"
+            "value": "Iqamah notification"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Iqama-Erinnerung"
+            "value": "Iqama-Benachrichtigung"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Qamət xatırlatması"
+            "value": "Qamət bildirişi"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تذكير الإقامة"
+            "value": "إشعار الإقامة"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengingat iqamah"
+            "value": "Notifikasi iqamah"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "اقامت کی یاد دہانی"
+            "value": "اقامت کی اطلاع"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "یادآوری اقامه"
+            "value": "اعلان اقامه"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rappel de l'iqama"
+            "value": "Notification de l'iqama"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Напоминание об икамате"
+            "value": "Уведомление об икамате"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "イカーマのリマインダー"
+            "value": "イカーマの通知"
           }
         },
         "ko": {
@@ -608359,61 +608359,61 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "成拜词提醒"
+            "value": "成拜词通知"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paalala sa iqamah"
+            "value": "Abiso sa iqamah"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แจ้งเตือนอิกอมะฮ์"
+            "value": "การแจ้งเตือนอิกอมะฮ์"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recordatorio de la iqama"
+            "value": "Notificación de la iqama"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lembrete da iqama"
+            "value": "Notificação da iqama"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इक़ामत का रिमाइंडर"
+            "value": "इक़ामत की सूचना"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ইকামতের রিমাইন্ডার"
+            "value": "ইকামতের বিজ্ঞপ্তি"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Peringatan iqamah"
+            "value": "Pemberitahuan iqamah"
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Takbir (iqomat) eslatmasi"
+            "value": "Takbir (iqomat) bildirishnomasi"
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Қамат еске салғышы"
+            "value": "Қамат хабарландыруы"
           }
         }
       }
@@ -608835,67 +608835,67 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "\"Kıldınız mı?\" hatırlatması"
+            "value": "\"Kıldınız mı?\" bildirimi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "\"Have you prayed?\" reminder"
+            "value": "\"Have you prayed?\" notification"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erinnerung „Schon gebetet?“"
+            "value": "Benachrichtigung „Schon gebetet?“"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "\"Qıldınızmı?\" xatırlatması"
+            "value": "\"Qıldınızmı?\" bildirişi"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تذكير «هل صليت؟»"
+            "value": "إشعار «هل صليت؟»"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengingat \"Sudah salat?\""
+            "value": "Notifikasi \"Sudah salat?\""
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "\"نماز پڑھ لی؟\" یاد دہانی"
+            "value": "\"نماز پڑھ لی؟\" اطلاع"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "یادآوری «نماز خواندید؟»"
+            "value": "اعلان «نماز خواندید؟»"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rappel « Avez-vous prié ? »"
+            "value": "Notification « Avez-vous prié ? »"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Напоминание «Вы помолились?»"
+            "value": "Уведомление «Вы помолились?»"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「礼拝しましたか？」のリマインダー"
+            "value": "「礼拝しましたか？」の通知"
           }
         },
         "ko": {
@@ -608907,61 +608907,61 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "“礼拜了吗？”提醒"
+            "value": "“礼拜了吗？”通知"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paalalang \"Nakapagdasal ka na ba?\""
+            "value": "Abisong \"Nakapagdasal ka na ba?\""
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แจ้งเตือน \"ละหมาดแล้วหรือยัง\""
+            "value": "การแจ้งเตือน \"ละหมาดแล้วหรือยัง\""
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recordatorio «¿Ya rezó?»"
+            "value": "Notificación «¿Ya rezó?»"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lembrete \"Já rezou?\""
+            "value": "Notificação \"Já rezou?\""
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "\"नमाज़ पढ़ ली?\" रिमाइंडर"
+            "value": "\"नमाज़ पढ़ ली?\" सूचना"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "\"নামাজ পড়েছেন?\" রিমাইন্ডার"
+            "value": "\"নামাজ পড়েছেন?\" বিজ্ঞপ্তি"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Peringatan \"Sudah solat?\""
+            "value": "Pemberitahuan \"Sudah solat?\""
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "\"Namoz o'qidingizmi?\" eslatmasi"
+            "value": "\"Namoz o'qidingizmi?\" bildirishnomasi"
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "«Намаз оқыдыңыз ба?» еске салғышы"
+            "value": "«Намаз оқыдыңыз ба?» хабарландыруы"
           }
         }
       }

@@ -3371,7 +3371,7 @@
     <string name="cal_names">Nombres de eventos</string>
     <string name="cal_weather">Tiempo: %1$s</string>
     <string name="prayer_ramadanLeft">Tiempo hasta %1$s: %2$s</string>
-    <string name="notify_cat_friday">Recordatorio del viernes</string>
+    <string name="notify_cat_friday">Notificación del viernes</string>
     <string name="notify_cat_friday_note">Los viernes, 45 minutos antes de la oración del mediodía.</string>
     <string name="notify_n_friday">Yumu\'a Mubarak</string>
     <string name="notify_n_fridayBody">La oración del viernes es hacia las %1$s (%2$s).</string>
@@ -4441,11 +4441,11 @@
     <string name="notify_perPrayer_tap">Toque el nombre de una oración para elegir su propio aviso, sonido y días.</string>
     <string name="notify_otherTitle">Otros recordatorios</string>
     <string name="prayer_tawafAlt">Personas dando el tawaf alrededor de la Kaaba</string>
-    <string name="notify_cat_kamet">Recordatorio de la iqama</string>
+    <string name="notify_cat_kamet">Notificación de la iqama</string>
     <string name="notify_cat_kamet_note">En las cinco oraciones, los minutos que elija después del inicio del horario.</string>
     <string name="notify_kamet_after">%1$s min después</string>
     <string name="notify_n_kamet">Iqama: %1$s</string>
-    <string name="notify_cat_prayed">Recordatorio «¿Ya rezó?»</string>
+    <string name="notify_cat_prayed">Notificación «¿Ya rezó?»</string>
     <string name="notify_cat_prayed_note">Antes de que termine el horario, si no la ha marcado en el Registro.</string>
     <string name="notify_n_prayed">¿Ya rezó %1$s?</string>
     <string name="notify_n_prayedBody">El horario está por terminar. Si ya rezó, márquelo en el Registro.</string>

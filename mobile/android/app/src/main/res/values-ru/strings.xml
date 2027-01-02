@@ -3371,7 +3371,7 @@
     <string name="cal_names">Названия событий</string>
     <string name="cal_weather">Погода: %1$s</string>
     <string name="prayer_ramadanLeft">До %1$s: %2$s</string>
-    <string name="notify_cat_friday">Напоминание о пятнице</string>
+    <string name="notify_cat_friday">Уведомление о пятнице</string>
     <string name="notify_cat_friday_note">По пятницам за 45 минут до полуденной молитвы.</string>
     <string name="notify_n_friday">Пятничная молитва</string>
     <string name="notify_n_fridayBody">Пятничная молитва около %1$s (%2$s).</string>
@@ -4441,11 +4441,11 @@
     <string name="notify_perPrayer_tap">Нажмите на название намаза, чтобы выбрать для него время, звук и дни.</string>
     <string name="notify_otherTitle">Другие напоминания</string>
     <string name="prayer_tawafAlt">Люди совершают таваф вокруг Каабы</string>
-    <string name="notify_cat_kamet">Напоминание об икамате</string>
+    <string name="notify_cat_kamet">Уведомление об икамате</string>
     <string name="notify_cat_kamet_note">Для пяти молитв: через выбранное число минут после наступления времени.</string>
     <string name="notify_kamet_after">через %1$s мин</string>
     <string name="notify_n_kamet">Икамат: %1$s</string>
-    <string name="notify_cat_prayed">Напоминание «Вы помолились?»</string>
+    <string name="notify_cat_prayed">Уведомление «Вы помолились?»</string>
     <string name="notify_cat_prayed_note">До окончания времени, если вы не отметили молитву в разделе «Учёт».</string>
     <string name="notify_n_prayed">Вы совершили %1$s?</string>
     <string name="notify_n_prayedBody">Время скоро закончится. Если вы помолились, отметьте это в «Учёте».</string>

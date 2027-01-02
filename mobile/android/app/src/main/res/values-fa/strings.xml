@@ -3371,7 +3371,7 @@
     <string name="cal_names">نام رویدادها</string>
     <string name="cal_weather">هوا: %1$s</string>
     <string name="prayer_ramadanLeft">مانده تا %1$s: %2$s</string>
-    <string name="notify_cat_friday">یادآوری جمعه</string>
+    <string name="notify_cat_friday">اعلان جمعه</string>
     <string name="notify_cat_friday_note">روز جمعه، 45 دقیقه پیش از ظهر.</string>
     <string name="notify_n_friday">جمعه مبارک</string>
     <string name="notify_n_fridayBody">نماز جمعه حدود %1$s (%2$s).</string>
@@ -4441,11 +4441,11 @@
     <string name="notify_perPrayer_tap">روی نام هر وقت بزنید تا زمان، صدا و روزهای جداگانه انتخاب کنید.</string>
     <string name="notify_otherTitle">یادآوری‌های دیگر</string>
     <string name="prayer_tawafAlt">طواف‌کنندگان گرد کعبه</string>
-    <string name="notify_cat_kamet">یادآوری اقامه</string>
+    <string name="notify_cat_kamet">اعلان اقامه</string>
     <string name="notify_cat_kamet_note">در پنج وقت، چند دقیقه‌ای که انتخاب می‌کنید پس از رسیدن وقت.</string>
     <string name="notify_kamet_after">%1$s دقیقه بعد</string>
     <string name="notify_n_kamet">اقامه: %1$s</string>
-    <string name="notify_cat_prayed">یادآوری «نماز خواندید؟»</string>
+    <string name="notify_cat_prayed">اعلان «نماز خواندید؟»</string>
     <string name="notify_cat_prayed_note">پیش از پایان وقت، اگر در ثبت نماز علامت نزده‌اید.</string>
     <string name="notify_n_prayed">نماز %1$s را خواندید؟</string>
     <string name="notify_n_prayedBody">وقت رو به پایان است. اگر خواندید، در ثبت نماز علامت بزنید.</string>

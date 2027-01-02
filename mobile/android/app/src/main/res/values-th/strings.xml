@@ -3371,7 +3371,7 @@
     <string name="cal_names">ชื่อกิจกรรม</string>
     <string name="cal_weather">อากาศ: %1$s</string>
     <string name="prayer_ramadanLeft">อีก %2$s ถึง%1$s</string>
-    <string name="notify_cat_friday">แจ้งเตือนวันศุกร์</string>
+    <string name="notify_cat_friday">การแจ้งเตือนวันศุกร์</string>
     <string name="notify_cat_friday_note">วันศุกร์ ก่อนละหมาดเที่ยง 45 นาที</string>
     <string name="notify_n_friday">ละหมาดวันศุกร์</string>
     <string name="notify_n_fridayBody">ละหมาดวันศุกร์ประมาณ %1$s (%2$s)</string>
@@ -4441,11 +4441,11 @@
     <string name="notify_perPrayer_tap">แตะชื่อเวลาละหมาดเพื่อเลือกเวลา เสียง และวันแยกกัน</string>
     <string name="notify_otherTitle">การเตือนอื่น ๆ</string>
     <string name="prayer_tawafAlt">ผู้คนเดินเวียนรอบกะอ์บะฮ์</string>
-    <string name="notify_cat_kamet">แจ้งเตือนอิกอมะฮ์</string>
+    <string name="notify_cat_kamet">การแจ้งเตือนอิกอมะฮ์</string>
     <string name="notify_cat_kamet_note">ทั้งห้าเวลา หลังเข้าเวลาตามจำนวนนาทีที่คุณเลือก</string>
     <string name="notify_kamet_after">หลัง %1$s นาที</string>
     <string name="notify_n_kamet">อิกอมะฮ์: %1$s</string>
-    <string name="notify_cat_prayed">แจ้งเตือน \"ละหมาดแล้วหรือยัง\"</string>
+    <string name="notify_cat_prayed">การแจ้งเตือน \"ละหมาดแล้วหรือยัง\"</string>
     <string name="notify_cat_prayed_note">ก่อนหมดเวลา หากยังไม่ได้ทำเครื่องหมายในการติดตาม</string>
     <string name="notify_n_prayed">ละหมาด%1$sแล้วหรือยัง</string>
     <string name="notify_n_prayedBody">ใกล้หมดเวลาแล้ว หากละหมาดแล้ว ให้ทำเครื่องหมายในการติดตาม</string>

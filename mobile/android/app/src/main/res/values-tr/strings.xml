@@ -3371,7 +3371,7 @@
     <string name="cal_names">Etkinlik adları</string>
     <string name="cal_weather">Hava: %1$s</string>
     <string name="prayer_ramadanLeft">%1$s vaktine kalan: %2$s</string>
-    <string name="notify_cat_friday">Cuma hatırlatması</string>
+    <string name="notify_cat_friday">Cuma bildirimi</string>
     <string name="notify_cat_friday_note">Cuma günü öğle vaktinden 45 dakika önce.</string>
     <string name="notify_n_friday">Hayırlı Cumalar</string>
     <string name="notify_n_fridayBody">Cuma namazı %1$s sularında (%2$s).</string>
@@ -4441,11 +4441,11 @@
     <string name="notify_perPrayer_tap">Vaktin adına dokunarak o vakte ayrı süre, ses ve gün seçebilirsiniz.</string>
     <string name="notify_otherTitle">Diğer hatırlatmalar</string>
     <string name="prayer_tawafAlt">Kâbe\'nin çevresinde tavaf eden insanlar</string>
-    <string name="notify_cat_kamet">Kamet hatırlatması</string>
+    <string name="notify_cat_kamet">Kamet bildirimi</string>
     <string name="notify_cat_kamet_note">Beş vakitte, vakit girdikten sonra seçtiğiniz dakikada.</string>
     <string name="notify_kamet_after">%1$s dk sonra</string>
     <string name="notify_n_kamet">Kamet: %1$s</string>
-    <string name="notify_cat_prayed">\"Kıldınız mı?\" hatırlatması</string>
+    <string name="notify_cat_prayed">\"Kıldınız mı?\" bildirimi</string>
     <string name="notify_cat_prayed_note">Vakit çıkmadan önce, Takip\'te işaretlemediyseniz.</string>
     <string name="notify_n_prayed">%1$s namazını kıldınız mı?</string>
     <string name="notify_n_prayedBody">Vakit çıkmak üzere. Kıldıysanız Takip\'te işaretleyin.</string>

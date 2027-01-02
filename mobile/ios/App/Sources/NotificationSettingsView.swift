@@ -24,19 +24,7 @@ struct PrayerNotifySections: View {
             // en altta kilit ekranında sıradaki vakit. Ezan kaydının atfı Hakkında'da. Android'deki NotificationSettingsScreen ile aynı.
                 // Bildirim izni satırı 2 Ocak 2027'den beri sayfanın en üstünde (NotificationsView)
                 // "Tüm bildirimler" 1 Ocak 2027'de sayfanın en üstüne taşındı (alarmlar dahil hepsini kapatır)
-                Section {
-                    EmptyView()
-                } header: {
-                    Text(L("notify.cat.prayer"))
-                }
-                .task { await refreshDenied() }
-                .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
-                    Task { await refreshDenied() }
-                }
-                .onChange(of: prayersRaw) { Task { await PrayerNotifier.reschedule() } }
-                .onChange(of: lead) { Task { await PrayerNotifier.reschedule() } }
-                .onChange(of: sound) { Task { await PrayerNotifier.reschedule() } }
-                .onChange(of: adhanVoice) { Task { await PrayerNotifier.reschedule() } }
+                // "Namaz vakitleri" ayrı başlık değil, vakitler bölümünün başlığı (2 Ocak 2027, patronun isteği)
                 Section {
                     ForEach(Prayer.allCases, id: \.self) { prayer in
                         HStack {
@@ -56,10 +44,18 @@ struct PrayerNotifySections: View {
                         .listRowInsets(EdgeInsets(top: 2, leading: 20, bottom: 2, trailing: 16))
                     }
                 } header: {
-                    Text(L("notify.toggleTitle"))
+                    Text(L("notify.cat.prayer"))
                 } footer: {
                     if active { Text(L("notify.perPrayer.tap")) }
                 }
+                .task { await refreshDenied() }
+                .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+                    Task { await refreshDenied() }
+                }
+                .onChange(of: prayersRaw) { Task { await PrayerNotifier.reschedule() } }
+                .onChange(of: lead) { Task { await PrayerNotifier.reschedule() } }
+                .onChange(of: sound) { Task { await PrayerNotifier.reschedule() } }
+                .onChange(of: adhanVoice) { Task { await PrayerNotifier.reschedule() } }
                 if active {
                     Section {
                         Picker(L("notify.timing"), selection: $lead) {

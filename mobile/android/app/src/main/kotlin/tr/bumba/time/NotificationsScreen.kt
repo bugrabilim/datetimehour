@@ -127,7 +127,7 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
         // Vakit bildirimleri özetlerin altında (2 Ocak 2027, patronun isteği; Vakitler › Daha fazla › Bildirimler bu sayfayı
         // açar). Vakitler kapalıyken görünmez.
         if (Features.isOn(Tab.PRAYER)) {
-            NotifyHeading(L("notify.cat.prayer"))
+            // "Namaz vakitleri" ayrı başlık değil, vakitler kutusunun başlığı (2 Ocak 2027, patronun isteği)
             PrayerNotifySection()
         }
         // Gök ve dünya bildirimleri kalktı (28 Aralık 2026, patronun isteği: Mevsimler sayfasıyla birlikte)

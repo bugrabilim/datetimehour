@@ -3371,7 +3371,7 @@
     <string name="cal_names">Terminnamen</string>
     <string name="cal_weather">Wetter: %1$s</string>
     <string name="prayer_ramadanLeft">Bis %1$s: %2$s</string>
-    <string name="notify_cat_friday">Freitagserinnerung</string>
+    <string name="notify_cat_friday">Freitagsbenachrichtigung</string>
     <string name="notify_cat_friday_note">Freitags 45 Minuten vor Dhuhr.</string>
     <string name="notify_n_friday">Gesegneten Freitag</string>
     <string name="notify_n_fridayBody">Freitagsgebet gegen %1$s (%2$s).</string>
@@ -4441,11 +4441,11 @@
     <string name="notify_perPrayer_tap">Tippen Sie auf einen Gebetsnamen, um eigene Vorlaufzeit, Ton und Tage zu wählen.</string>
     <string name="notify_otherTitle">Weitere Erinnerungen</string>
     <string name="prayer_tawafAlt">Menschen umrunden die Kaaba beim Tawaf</string>
-    <string name="notify_cat_kamet">Iqama-Erinnerung</string>
+    <string name="notify_cat_kamet">Iqama-Benachrichtigung</string>
     <string name="notify_cat_kamet_note">Bei den fünf Gebeten, die gewählten Minuten nach Gebetsbeginn.</string>
     <string name="notify_kamet_after">%1$s Min. danach</string>
     <string name="notify_n_kamet">Iqama: %1$s</string>
-    <string name="notify_cat_prayed">Erinnerung „Schon gebetet?“</string>
+    <string name="notify_cat_prayed">Benachrichtigung „Schon gebetet?“</string>
     <string name="notify_cat_prayed_note">Vor Ende der Gebetszeit, falls noch nicht im Protokoll markiert.</string>
     <string name="notify_n_prayed">Schon %1$s gebetet?</string>
     <string name="notify_n_prayedBody">Die Zeit endet bald. Wenn Sie gebetet haben, markieren Sie es im Protokoll.</string>

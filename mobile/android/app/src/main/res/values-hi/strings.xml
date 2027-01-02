@@ -3371,7 +3371,7 @@
     <string name="cal_names">इवेंट के नाम</string>
     <string name="cal_weather">मौसम: %1$s</string>
     <string name="prayer_ramadanLeft">%1$s तक का समय: %2$s</string>
-    <string name="notify_cat_friday">शुक्रवार का रिमाइंडर</string>
+    <string name="notify_cat_friday">शुक्रवार की सूचना</string>
     <string name="notify_cat_friday_note">शुक्रवार को ज़ुहर के समय से 45 मिनट पहले।</string>
     <string name="notify_n_friday">जुमा मुबारक</string>
     <string name="notify_n_fridayBody">जुमे की नमाज़ लगभग %1$s बजे है (%2$s)।</string>
@@ -4441,11 +4441,11 @@
     <string name="notify_perPrayer_tap">किसी नमाज़ के नाम पर टैप करके उसका अलग समय, आवाज़ और दिन चुनें।</string>
     <string name="notify_otherTitle">अन्य रिमाइंडर</string>
     <string name="prayer_tawafAlt">काबा के चारों ओर तवाफ़ करते लोग</string>
-    <string name="notify_cat_kamet">इक़ामत का रिमाइंडर</string>
+    <string name="notify_cat_kamet">इक़ामत की सूचना</string>
     <string name="notify_cat_kamet_note">पाँचों नमाज़ों में, वक़्त शुरू होने के बाद आपके चुने हुए मिनट पर।</string>
     <string name="notify_kamet_after">%1$s मिनट बाद</string>
     <string name="notify_n_kamet">इक़ामत: %1$s</string>
-    <string name="notify_cat_prayed">\"नमाज़ पढ़ ली?\" रिमाइंडर</string>
+    <string name="notify_cat_prayed">\"नमाज़ पढ़ ली?\" सूचना</string>
     <string name="notify_cat_prayed_note">वक़्त ख़त्म होने से पहले, अगर आपने ट्रैकर में निशान नहीं लगाया।</string>
     <string name="notify_n_prayed">क्या आपने %1$s पढ़ ली?</string>
     <string name="notify_n_prayedBody">वक़्त ख़त्म होने वाला है। अगर पढ़ ली है तो ट्रैकर में निशान लगाएँ।</string>

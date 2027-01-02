@@ -3371,7 +3371,7 @@
     <string name="cal_names">ইভেন্টের নাম</string>
     <string name="cal_weather">আবহাওয়া: %1$s</string>
     <string name="prayer_ramadanLeft">%1$s পর্যন্ত সময়: %2$s</string>
-    <string name="notify_cat_friday">জুমার রিমাইন্ডার</string>
+    <string name="notify_cat_friday">জুমার বিজ্ঞপ্তি</string>
     <string name="notify_cat_friday_note">শুক্রবারে, যোহরের 45 মিনিট আগে।</string>
     <string name="notify_n_friday">জুমা মোবারক</string>
     <string name="notify_n_fridayBody">জুমার নামাজ আনুমানিক %1$s-এ (%2$s)।</string>
@@ -4441,11 +4441,11 @@
     <string name="notify_perPrayer_tap">কোনো ওয়াক্তের নামে ট্যাপ করে তার আলাদা সময়, শব্দ ও দিন বেছে নিন।</string>
     <string name="notify_otherTitle">অন্যান্য রিমাইন্ডার</string>
     <string name="prayer_tawafAlt">কাবার চারপাশে তাওয়াফরত মানুষ</string>
-    <string name="notify_cat_kamet">ইকামতের রিমাইন্ডার</string>
+    <string name="notify_cat_kamet">ইকামতের বিজ্ঞপ্তি</string>
     <string name="notify_cat_kamet_note">পাঁচ ওয়াক্তে, ওয়াক্ত শুরুর পর আপনার বেছে নেওয়া মিনিটে।</string>
     <string name="notify_kamet_after">%1$s মিনিট পরে</string>
     <string name="notify_n_kamet">ইকামত: %1$s</string>
-    <string name="notify_cat_prayed">\"নামাজ পড়েছেন?\" রিমাইন্ডার</string>
+    <string name="notify_cat_prayed">\"নামাজ পড়েছেন?\" বিজ্ঞপ্তি</string>
     <string name="notify_cat_prayed_note">ওয়াক্ত শেষ হওয়ার আগে, যদি হিসাবে চিহ্ন না দিয়ে থাকেন।</string>
     <string name="notify_n_prayed">%1$s পড়েছেন?</string>
     <string name="notify_n_prayedBody">ওয়াক্ত শেষ হতে চলেছে। পড়ে থাকলে হিসাবে চিহ্ন দিন।</string>

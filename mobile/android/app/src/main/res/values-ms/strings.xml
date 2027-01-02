@@ -3371,7 +3371,7 @@
     <string name="cal_names">Nama acara</string>
     <string name="cal_weather">Cuaca: %1$s</string>
     <string name="prayer_ramadanLeft">Ke %1$s: %2$s</string>
-    <string name="notify_cat_friday">Peringatan Jumaat</string>
+    <string name="notify_cat_friday">Pemberitahuan Jumaat</string>
     <string name="notify_cat_friday_note">Hari Jumaat, 45 minit sebelum Zohor.</string>
     <string name="notify_n_friday">Jumaat yang berkat</string>
     <string name="notify_n_fridayBody">Solat Jumaat kira-kira pukul %1$s (%2$s).</string>
@@ -4441,11 +4441,11 @@
     <string name="notify_perPrayer_tap">Ketik nama waktu solat untuk memilih masa, bunyi dan hari tersendiri.</string>
     <string name="notify_otherTitle">Peringatan lain</string>
     <string name="prayer_tawafAlt">Orang ramai bertawaf mengelilingi Kaabah</string>
-    <string name="notify_cat_kamet">Peringatan iqamah</string>
+    <string name="notify_cat_kamet">Pemberitahuan iqamah</string>
     <string name="notify_cat_kamet_note">Untuk lima waktu, beberapa minit pilihan anda selepas waktu masuk.</string>
     <string name="notify_kamet_after">%1$s min selepas</string>
     <string name="notify_n_kamet">Iqamah: %1$s</string>
-    <string name="notify_cat_prayed">Peringatan \"Sudah solat?\"</string>
+    <string name="notify_cat_prayed">Pemberitahuan \"Sudah solat?\"</string>
     <string name="notify_cat_prayed_note">Sebelum waktu tamat, jika belum ditanda dalam Penjejakan.</string>
     <string name="notify_n_prayed">Sudah solat %1$s?</string>
     <string name="notify_n_prayedBody">Waktu hampir tamat. Jika sudah solat, tandakan dalam Penjejakan.</string>

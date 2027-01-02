@@ -222,7 +222,7 @@ private fun PrayersCard(changed: () -> Unit, toggle: (Prayer, Boolean) -> Unit) 
     var open by remember { mutableStateOf<Prayer?>(null) }
     val selected = if (NotifyPrefs.enabled) NotifyPrefs.prayers else emptySet()
     AppCard {
-        SectionTitle(L("notify.toggleTitle"))
+        SectionTitle(L("notify.cat.prayer"))
         for (p in Prayer.entries) {
             val on = p in selected
             val lead = NotifyPrefs.leadFor(p)

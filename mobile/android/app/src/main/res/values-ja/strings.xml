@@ -3371,7 +3371,7 @@
     <string name="cal_names">予定の名前</string>
     <string name="cal_weather">天気：%1$s</string>
     <string name="prayer_ramadanLeft">%1$sまで：%2$s</string>
-    <string name="notify_cat_friday">金曜日のリマインダー</string>
+    <string name="notify_cat_friday">金曜日の通知</string>
     <string name="notify_cat_friday_note">金曜日、正午の礼拝の45分前。</string>
     <string name="notify_n_friday">金曜礼拝</string>
     <string name="notify_n_fridayBody">金曜礼拝は%1$sごろ（%2$s）。</string>
@@ -4441,11 +4441,11 @@
     <string name="notify_perPrayer_tap">礼拝名をタップすると、個別の時間・音・曜日を選べます。</string>
     <string name="notify_otherTitle">その他のリマインダー</string>
     <string name="prayer_tawafAlt">カアバの周りをタワーフする人々</string>
-    <string name="notify_cat_kamet">イカーマのリマインダー</string>
+    <string name="notify_cat_kamet">イカーマの通知</string>
     <string name="notify_cat_kamet_note">五回の礼拝で、礼拝時刻の開始から選んだ分数後。</string>
     <string name="notify_kamet_after">%1$s分後</string>
     <string name="notify_n_kamet">イカーマ：%1$s</string>
-    <string name="notify_cat_prayed">「礼拝しましたか？」のリマインダー</string>
+    <string name="notify_cat_prayed">「礼拝しましたか？」の通知</string>
     <string name="notify_cat_prayed_note">礼拝時刻が終わる前に、記録で未チェックの場合。</string>
     <string name="notify_n_prayed">%1$sの礼拝はしましたか？</string>
     <string name="notify_n_prayedBody">まもなく時刻が終わります。礼拝したら記録でチェックしてください。</string>
