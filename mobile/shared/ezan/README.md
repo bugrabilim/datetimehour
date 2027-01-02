@@ -81,3 +81,26 @@ ffmpeg -i clip.wav -c:a libvorbis -q:a 4 mobile/android/app/src/main/res/raw/eza
   31 Ekim 2026'da sahip beğenmedi, alınmadı.
 - Sabah Fakhry kaydı ("public domain" beyanı dayanaksız), Cambridge Kahire (CC BY-NC-ND), everyayah/QuranicAudio
   (yalnız kişisel kullanım): uygulamaya konamaz.
+
+## Adaylar (2 Ocak 2027, sahibin dinlemesi bekleniyor)
+
+İndirme: `.github/workflows/fetch-audio.yml` (geliştirme ortamı Wikimedia'dan 429 alıyor). Lisanslar dosya sayfasından:
+
+| Kesit | Kaynak | Lisans |
+|---|---|---|
+| 1 Medine akşam | Commons "Oración Al-Azzan.ogg" (B9.) | PD-self |
+| 2 Sabah ezanı | Freesound 168775 (Jahffar) | CC0 |
+| 3 İran öğle | Freesound 648427 (panda_bookclub) | CC0 |
+| 4 İkamet | Commons "Iqamah.ogg" (Aishatu98) | CC0 |
+| 5 Tekbir, Fas | Freesound 469705 (florianreichelt) | CC0 |
+| 6 Mekke | Commons "Adhan, Great Mosque of Mecca - Jan 21, 2013.webm" (Seyfula Islam, YouTube) | CC BY 3.0 |
+| 7 Mekke akşam | Commons "Maghrib Adhan at the Masjid al Haram…2012.webm" (3omar Faruq, YouTube) | CC BY 3.0 |
+| 8 Kazakistan | Commons "Adhan in Shalqar mosque.webm" (Esetok) | CC BY-SA 4.0 |
+| 9 İran, Mahur | Commons "AzaanMaahur.ogg" (Saeed Hatamzadeh-Varmazyar) | CC BY-SA 4.0 |
+| 10 Malmö bayram sabahı | Commons "Eid al-Fitr Fajr azan at Malmö Mosque…2012.webm" (Islamic Center Malmö, YouTube) | CC BY |
+| 11 Ezan | Commons "Muslim calling to prayer.ogg" (Aishatu98) | CC0 |
+| 12 Yemen sabah tesbihi | Commons "Praise God before dawn.wav" (Yyaabb) | CC BY-SA 4.0 |
+| 13 İran, Sobhdel | Commons "اذان حسین صبحدل.webm" | CC BY-SA 4.0 |
+| 14 Fas, Kazablanka | Commons "Llamada a oración Mezquita Hassan II.wav" (Fraguando) | CC BY-SA 4.0 |
+
+Açık lisanslı sela ve salavat kaydı bulunamadı. Freesound'daki öbür ezanlar sokak kaydı (gürültülü), alınmadı.
