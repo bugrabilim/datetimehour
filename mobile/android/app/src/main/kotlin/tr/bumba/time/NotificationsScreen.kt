@@ -120,7 +120,12 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
                 FeaturePrefs.eveningMinutes = it
             }
             info?.let { NotifyInfoDialog(it) { info = null } }
-            // Vakitlere bağlı diğer hatırlatmalar 2 Ocak 2027'den beri namaz kutusunun altında (PrayerNotifySection)
+            // Cuma, "Kıldınız mı?", Güneş Kâbe'nin üstünde, sünnet oruçlar, kamet (ve Ramazan'da sahur alarmı) sabah ve akşam
+            // özetiyle aynı kutuda, genel anahtara bağlı (2 Ocak 2027, patronun isteği); Vakitler kapalıyken görünmez
+            if (Features.isOn(Tab.PRAYER)) {
+                RowDivider()
+                PrayerReminderRows(::changed)
+            }
             // Yatma saati, saat başı (2 Ocak 2027), uyku alışkanlıkları ve yaz saati değişimi (1 Ocak 2027) kalktı
         }
         // Vakit bildirimleri özetlerin altında (2 Ocak 2027, patronun isteği; Vakitler › Daha fazla › Bildirimler bu sayfayı

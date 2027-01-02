@@ -96,15 +96,9 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
     var isOn: Bool {
         !Self.retired.contains(self) && (UserDefaults.standard.object(forKey: key) as? Bool ?? defaultOn) && masterOn
     }
-    /// Kutunun anahtarı (2 Ocak 2027, patronun isteği): vakitlere bağlı olanlar namaz anahtarına, diğerleri "Genel bildirimler"e bağlı
-    private var masterOn: Bool {
-        let d = UserDefaults.standard
-        return Self.prayerLinked.contains(self)
-            ? (d.object(forKey: NotificationPrefs.enabledKey) as? Bool ?? true)
-            : (d.object(forKey: Self.generalKey) as? Bool ?? true)
-    }
+    /// Kutunun anahtarı (2 Ocak 2027, patronun isteği): Cuma ve öbür hatırlatmalar da sabah özetinin kutusunda, "Genel bildirimler"e bağlı
+    private var masterOn: Bool { UserDefaults.standard.object(forKey: Self.generalKey) as? Bool ?? true }
     static let generalKey = "notify.general"
-    static let prayerLinked: Set<NotifyFeature> = [.friday, .qibla, .fasting, .kamet, .prayed]
 
     /// Hava özetinin saati (gece yarısından dakika; varsayılan 07.30)
     static let weatherTimeKey = "notify.weatherTime"

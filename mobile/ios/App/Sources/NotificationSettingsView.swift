@@ -58,8 +58,8 @@ struct PrayerNotifySections: View {
                 .onChange(of: lead) { Task { await PrayerNotifier.reschedule() } }
                 .onChange(of: sound) { Task { await PrayerNotifier.reschedule() } }
                 .onChange(of: adhanVoice) { Task { await PrayerNotifier.reschedule() } }
-                // Zaman, ses ve diğer hatırlatmalar (Cuma…) tek kutuda (2 Ocak 2027, patronun isteği)
-                if enabled {
+                // Zaman ve ses; Cuma ve öbür hatırlatmalar sabah özetinin kutusunda (2 Ocak 2027, patronun isteği)
+                if active {
                     Section {
                       if active {
                         Picker(L("notify.timing"), selection: $lead) {
@@ -90,7 +90,6 @@ struct PrayerNotifySections: View {
                             .buttonBorderShape(.capsule)
                         }
                       }
-                        PrayerReminderRows()
                     } footer: {
                         if sound == SoundMode.voice.rawValue && NotificationSounds.hasOnlyBasicVoice {
                             Text(L("notify.sound.better"))

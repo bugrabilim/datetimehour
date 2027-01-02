@@ -148,10 +148,10 @@ fun PrayerNotifySection() {
         }
         // Vakit bölümündeki "Tüm bildirimler" 1 Ocak 2027'de sayfanın en üstüne taşındı (alarmlar dahil hepsini kapatır)
         PrayersCard(changed = { changed() }, toggle = ::toggle, master = ::master)
-        // Zaman, ses ve diğer hatırlatmalar (Cuma…) tek kutuda (2 Ocak 2027, patronun isteği)
-        if (enabled) {
+        // Zaman ve ses; Cuma ve öbür hatırlatmalar 2 Ocak 2027'den beri sabah özetinin kutusunda (patronun isteği)
+        if (enabled && NotifyPrefs.prayers.isNotEmpty()) {
             AppCard {
-              if (NotifyPrefs.prayers.isNotEmpty()) {
+              run {
                 ChoiceRow(L("notify.timing"), leadLabel(NotifyPrefs.lead), PrayerAlerts.LEAD_CHOICES.mapIndexed { i, m -> i to leadLabel(m) }) { i ->
                     NotifyPrefs.saveLead(PrayerAlerts.LEAD_CHOICES[i]); changed()
                 }
@@ -179,9 +179,7 @@ fun PrayerNotifySection() {
                 if (NotifyPrefs.sound == "voice" && voice != null && voice != NotificationSounds.VoiceStatus.GOOD) {
                     Text(L("notify.sound.betterAndroid"), color = Theme.c.muted, fontSize = 13.sp)
                 }
-                RowDivider()
               }
-                PrayerReminderRows { changed() }
             }
         }
         // Sessize alma ve vakitte alarm kalktı (27 Aralık 2026, patronun isteği)

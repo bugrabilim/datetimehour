@@ -81,9 +81,11 @@ struct NotificationsView: View {
                     // Saat seçimi anahtarla aynı satırda (1 Ocak 2027, patronun isteği)
                     timeRow(.morning, $morning, $morningTime) { showInfo("morning") }
                     timeRow(.evening, $evening, $eveningTime) { showInfo("evening") }
+                    // Cuma, "Kıldınız mı?", Güneş Kâbe'nin üstünde, sünnet oruçlar, kamet (ve Ramazan'da sahur alarmı) sabah
+                    // özetiyle aynı kutuda, genel anahtara bağlı (2 Ocak 2027, patronun isteği); Vakitler kapalıyken görünmez
+                    if Features.isOn(.prayer) { PrayerReminderRows() }
                 }
                 // Yatma saati, saat başı (2 Ocak 2027), uyku alışkanlıkları ve yaz saati değişimi (1 Ocak 2027) kalktı
-                // Vakitlere bağlı diğer hatırlatmalar namaz kutusunun altında (PrayerNotifySections)
             }
             // Vakit bildirimleri özetlerin altında (2 Ocak 2027, patronun isteği)
             if Features.isOn(.prayer) { PrayerNotifySections(openPrayer: $openPrayer) }
