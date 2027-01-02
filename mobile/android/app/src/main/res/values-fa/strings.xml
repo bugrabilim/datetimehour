@@ -4434,6 +4434,7 @@
     <string name="worship_others">بخش‌های دیگر عبادت</string>
     <string name="notify_toggleTitle">روشن و خاموش کردن اعلان‌ها</string>
     <string name="notify_master">همهٔ اعلان‌ها</string>
+    <string name="notify_general">اعلان‌های عمومی</string>
     <string name="notify_timing">زمان اعلان</string>
     <string name="notify_permOff">اجازه اعلان خاموش است</string>
     <string name="notify_permAllow">اجازه دادن</string>

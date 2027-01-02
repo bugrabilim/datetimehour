@@ -724,7 +724,11 @@ object NotifyAll {
     const val KEY = "notify.all"
     private val state = androidx.compose.runtime.mutableStateOf(true)
     val on: Boolean get() = state.value
-    fun load() { if (Prefs.ready) state.value = Prefs.store.getBoolean(KEY, true) }
+    /** "Tüm bildirimler" 2 Ocak 2027'de kalktı (patronun isteği): hep açık; eski kapalı kayıt silinir */
+    fun load() {
+        state.value = true
+        if (Prefs.ready && Prefs.store.contains(KEY)) Prefs.store.edit().remove(KEY).apply()
+    }
     fun save(c: Context, v: Boolean) {
         state.value = v
         Prefs.store.edit().putBoolean(KEY, v).apply()

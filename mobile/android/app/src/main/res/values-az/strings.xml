@@ -4434,6 +4434,7 @@
     <string name="worship_others">Digər ibadət bölmələri</string>
     <string name="notify_toggleTitle">Bildirişləri aç/bağla</string>
     <string name="notify_master">Bütün bildirişlər</string>
+    <string name="notify_general">Ümumi bildirişlər</string>
     <string name="notify_timing">Bildiriş vaxtı</string>
     <string name="notify_permOff">Bildiriş icazəsi bağlıdır</string>
     <string name="notify_permAllow">İcazə ver</string>

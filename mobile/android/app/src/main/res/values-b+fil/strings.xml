@@ -4434,6 +4434,7 @@
     <string name="worship_others">Iba pang bahagi ng pagsamba</string>
     <string name="notify_toggleTitle">I-on o i-off ang mga notification</string>
     <string name="notify_master">Lahat ng abiso</string>
+    <string name="notify_general">Pangkalahatang abiso</string>
     <string name="notify_timing">Oras ng notification</string>
     <string name="notify_permOff">Naka-off ang mga notification</string>
     <string name="notify_permAllow">Payagan</string>

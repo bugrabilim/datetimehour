@@ -4434,6 +4434,7 @@
     <string name="worship_others">その他の礼拝と信仰</string>
     <string name="notify_toggleTitle">通知のオン・オフ</string>
     <string name="notify_master">すべての通知</string>
+    <string name="notify_general">一般の通知</string>
     <string name="notify_timing">通知のタイミング</string>
     <string name="notify_permOff">通知がオフです</string>
     <string name="notify_permAllow">許可する</string>

@@ -180,7 +180,9 @@ fun PrayerNotifySection() {
             }
         }
         // Sessize alma ve vakitte alarm kalktı (27 Aralık 2026, patronun isteği)
-        // Diğer hatırlatmalar 2 Ocak 2027'den beri sayfanın üstünde, sabah ve akşam özetiyle aynı kutuda (PrayerReminderRows)
+        // Diğer hatırlatmalar (Cuma, "Kıldınız mı?"…) namaz kutusunun altında, namaz anahtarı açıkken (2 Ocak 2027, patronun
+        // isteği: namaz ve genel bildirimler ayrı)
+        if (enabled) AppCard(padding = 4, spacing = 0) { PrayerReminderRows { changed() } }
     }
 }
 

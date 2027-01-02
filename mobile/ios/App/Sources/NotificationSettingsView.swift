@@ -93,7 +93,8 @@ struct PrayerNotifySections: View {
                         }
                     }
                 }
-                // Diğer hatırlatmalar 2 Ocak 2027'den beri sayfanın üstünde, sabah ve akşam özetiyle aynı kutuda (PrayerReminderRows)
+                // Diğer hatırlatmalar (Cuma, "Kıldınız mı?"…) namaz kutusunun altında, namaz anahtarı açıkken (2 Ocak 2027)
+                if enabled { Section { PrayerReminderRows() } }
         }
     }
 

@@ -4434,6 +4434,7 @@
     <string name="worship_others">عبادت کے دیگر حصے</string>
     <string name="notify_toggleTitle">اطلاعات آن یا آف کریں</string>
     <string name="notify_master">تمام اطلاعات</string>
+    <string name="notify_general">عمومی اطلاعات</string>
     <string name="notify_timing">اطلاع کا وقت</string>
     <string name="notify_permOff">اطلاعات کی اجازت بند ہے</string>
     <string name="notify_permAllow">اجازت دیں</string>

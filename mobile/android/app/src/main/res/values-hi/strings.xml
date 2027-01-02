@@ -4434,6 +4434,7 @@
     <string name="worship_others">इबादत के अन्य भाग</string>
     <string name="notify_toggleTitle">सूचनाएँ चालू या बंद करें</string>
     <string name="notify_master">सभी सूचनाएँ</string>
+    <string name="notify_general">सामान्य सूचनाएँ</string>
     <string name="notify_timing">सूचना का समय</string>
     <string name="notify_permOff">सूचना की अनुमति बंद है</string>
     <string name="notify_permAllow">अनुमति दें</string>

@@ -4434,6 +4434,7 @@
     <string name="worship_others">أقسام العبادة الأخرى</string>
     <string name="notify_toggleTitle">تشغيل الإشعارات وإيقافها</string>
     <string name="notify_master">كل الإشعارات</string>
+    <string name="notify_general">إشعارات عامة</string>
     <string name="notify_timing">وقت الإشعار</string>
     <string name="notify_permOff">الإشعارات متوقفة</string>
     <string name="notify_permAllow">سماح</string>

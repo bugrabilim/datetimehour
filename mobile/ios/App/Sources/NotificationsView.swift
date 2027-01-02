@@ -14,8 +14,8 @@ struct NotificationsView: View {
     @AppStorage(NotifyFeature.moon.key) private var moon = true
     @AppStorage(NotifyFeature.sun.key) private var sun = true
     @AppStorage(NotifyFeature.weather.key) private var weather = true
-    /// "Tüm bildirimler" (1 Ocak 2027, patronun isteği): kapalıyken alarmlar dahil hiçbir bildirim kurulmaz
-    @AppStorage(NotifyAll.key) private var allOn = true
+    /// "Genel bildirimler" kutusunun anahtarı (2 Ocak 2027, patronun isteği; "Tüm bildirimler" kalktı)
+    @AppStorage(NotifyFeature.generalKey) private var generalOn = true
     @AppStorage(NotifyFeature.sky.key) private var sky = true
     @AppStorage(NotifyFeature.photo.key) private var photo = true
     @AppStorage(NotifyFeature.friday.key) private var friday = true
@@ -44,11 +44,7 @@ struct NotificationsView: View {
                 }
                 .listRowBackground(Theme.accent.opacity(0.15))
             }
-            Section {
-                Toggle(isOn: $allOn) { BoxLabel(L("notify.master"), duo: "bell", tint: Theme.accent) }
-                    .listRowInsets(EdgeInsets(top: 3, leading: 16, bottom: 3, trailing: 16))
-            }
-            if allOn { settings }
+            settings
         }
         // Sık satırlar (28 Aralık 2026, patronun isteği): en küçük satır yüksekliği ve dikey boşluk azaldı
         .environment(\.defaultMinListRowHeight, 34)
@@ -62,13 +58,12 @@ struct NotificationsView: View {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
             Task { await refresh() }
         }
-        .onChange(of: allOn) { Task { await NotifyAll.apply() } }
         .alert(infoTitle, isPresented: Binding(get: { info != nil }, set: { if !$0 { info = nil } })) {
             Button(L("common.close"), role: .cancel) {}
         } message: {
             Text(infoBody)
         }
-        .onChange(of: [prayer, morning, evening, calendar, seasons, moon, sun, weather, sky, photo, friday, qibla, fasting]) { reschedule() }
+        .onChange(of: [prayer, generalOn, morning, evening, calendar, seasons, moon, sun, weather, sky, photo, friday, qibla, fasting]) { reschedule() }
         .onChange(of: [morningTime, eveningTime]) { reschedule() }
     }
 
@@ -76,16 +71,19 @@ struct NotificationsView: View {
             // Bütün bildirimler tek kutuda, açıklamasız (28 Aralık 2026, patronun isteği: başlıklar ve notlar kalktı)
             // Vakitler açıkken izin satırı vakit bölümünde (tek satır, iki kez gösterilmez)
             // Sık satırlar (28 Aralık 2026, patronun isteği: aralar geniş)
+            // Namaz ve genel bildirimler ayrı kutularda, her birinin başında kendi anahtarı (2 Ocak 2027, patronun isteği)
             Section {
-                // Günde iki genel bildirim (29 Aralık 2026, patronun kararı): sabah özeti ve akşam günün sözü
-                // Saat seçimi anahtarla aynı satırda (1 Ocak 2027, patronun isteği)
-                timeRow(.morning, $morning, $morningTime) { showInfo("morning") }
-                timeRow(.evening, $evening, $eveningTime) { showInfo("evening") }
-                // Yatma saati 2 Ocak 2027'de kalktı (patronun isteği)
-                // Uyku alışkanlıkları ve yaz saati değişimi 1 Ocak 2027'de kalktı (patronun isteği)
-                // Saat başı 2 Ocak 2027'de kalktı (patronun isteği)
-                // Aynı kutuda vakitlere bağlı diğer hatırlatmalar (2 Ocak 2027, patronun isteği); Vakitler açıkken
-                if Features.isOn(.prayer) { PrayerReminderRows() }
+                Toggle(isOn: $generalOn) {
+                    Text(L("notify.general")).font(.headline).foregroundStyle(Theme.ink)
+                }
+                if generalOn {
+                    // Günde iki genel bildirim (29 Aralık 2026, patronun kararı): sabah özeti ve akşam günün sözü
+                    // Saat seçimi anahtarla aynı satırda (1 Ocak 2027, patronun isteği)
+                    timeRow(.morning, $morning, $morningTime) { showInfo("morning") }
+                    timeRow(.evening, $evening, $eveningTime) { showInfo("evening") }
+                }
+                // Yatma saati, saat başı (2 Ocak 2027), uyku alışkanlıkları ve yaz saati değişimi (1 Ocak 2027) kalktı
+                // Vakitlere bağlı diğer hatırlatmalar namaz kutusunun altında (PrayerNotifySections)
             }
             // Vakit bildirimleri özetlerin altında (2 Ocak 2027, patronun isteği)
             if Features.isOn(.prayer) { PrayerNotifySections(openPrayer: $openPrayer) }

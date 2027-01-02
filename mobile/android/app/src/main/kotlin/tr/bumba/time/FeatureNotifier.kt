@@ -75,7 +75,15 @@ object FeaturePrefs {
     val RETIRED = setOf(NotifyFeature.SEASONS, NotifyFeature.MOON, NotifyFeature.SUN, NotifyFeature.SKY, NotifyFeature.PHOTO,
         NotifyFeature.DST, NotifyFeature.HABITS, NotifyFeature.BEDTIME, NotifyFeature.HOURLY)
 
-    fun isOn(f: NotifyFeature): Boolean = f !in RETIRED && sp.getBoolean(f.key, f.defaultOn)
+    fun isOn(f: NotifyFeature): Boolean = f !in RETIRED && sp.getBoolean(f.key, f.defaultOn) &&
+        (if (f.tab == Tab.PRAYER) sp.getBoolean(NotifyPrefs.ENABLED, true) else generalOn)
+
+    /** "Genel bildirimler" kutusunun anahtarı (2 Ocak 2027, patronun isteği; varsayılan açık): kapalıyken vakitlere bağlı
+     *  olmayan özellik bildirimleri kurulmaz. Vakitlere bağlı olanlar (Cuma, "Kıldınız mı?"…) namaz anahtarına bağlı. */
+    const val GENERAL_KEY = "notify.general"
+    var generalOn: Boolean
+        get() = sp.getBoolean(GENERAL_KEY, true)
+        set(v) = sp.edit().putBoolean(GENERAL_KEY, v).apply()
     fun set(f: NotifyFeature, on: Boolean) = sp.edit().putBoolean(f.key, on).apply()
 
     /** Kamet hatırlatmasının vakitten sonraki dakikası (varsayılan 10) */

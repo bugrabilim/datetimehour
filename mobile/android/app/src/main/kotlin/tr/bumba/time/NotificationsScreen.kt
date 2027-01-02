@@ -97,15 +97,17 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         if (!allowed) PermLine(L("notify.permOff"), L("notify.permAllow")) { askPermission() }
-        // "Tüm bildirimler" (1 Ocak 2027, patronun isteği): kapalıyken alarmlar dahil hiçbir bildirim kurulmaz
-        // ve sayfada başka ayar görünmez; açınca önceki ayarlar geri gelir. iOS'taki NotificationsView ile aynı.
+        // "Tüm bildirimler" 2 Ocak 2027'de kalktı (patronun isteği): namaz ve genel bildirimler ayrı kutularda, her birinin başında
+        // kendi anahtarı. Genel kutu: sabah ve akşam özeti (anahtar kapalıyken satırlar görünmez, genel bildirimler kurulmaz).
+        var generalOn by remember { mutableStateOf(FeaturePrefs.generalOn) }
         AppCard(padding = 4, spacing = 0) {
-            ToggleRow("bell", Theme.c.accent, L("notify.master"), "", NotifyAll.on) { NotifyAll.save(context, it) }
-        }
-        if (!NotifyAll.on) return@Column
-        // Satırlar arası boşluk yok, sık liste (28 Aralık 2026, patronun isteği)
-        AppCard(padding = 4, spacing = 0) {
-            // Vakit bildirimleri 1 Ocak 2027'den beri bu sayfanın altında (kartın dışında, aşağıda)
+            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) { SectionTitle(L("notify.general")) }
+                SoftSwitch(generalOn, { generalOn = it; FeaturePrefs.generalOn = it; changed() },
+                    colors = SwitchDefaults.colors(checkedTrackColor = Theme.c.accent))
+            }
+            if (!generalOn) return@AppCard
+            RowDivider()
             // Günde iki genel bildirim (29 Aralık 2026, patronun kararı): sabah özeti ve akşam günün sözü
             // Saat seçimi anahtarla aynı satırda (1 Ocak 2027, patronun isteği); sabah 05.00–11.00, akşam 17.00–23.00
             // Satırın adına dokununca şu anki özet (1 Ocak 2027, patronun isteği); anahtar ayrıca açar kapatır
@@ -118,11 +120,8 @@ fun NotificationsScreen(onRoute: (String) -> Unit) {
                 FeaturePrefs.eveningMinutes = it
             }
             info?.let { NotifyInfoDialog(it) { info = null } }
-            // Aynı kutuda vakitlere bağlı diğer hatırlatmalar (2 Ocak 2027, patronun isteği); Vakitler açıkken
-            if (Features.isOn(Tab.PRAYER)) { RowDivider(); PrayerReminderRows(::changed) }
-            // Yatma saati 2 Ocak 2027'de kalktı (patronun isteği)
-            // Uyku alışkanlıkları ve yaz saati değişimi 1 Ocak 2027'de kalktı (patronun isteği)
-            // Saat başı 2 Ocak 2027'de kalktı (patronun isteği)
+            // Vakitlere bağlı diğer hatırlatmalar 2 Ocak 2027'den beri namaz kutusunun altında (PrayerNotifySection)
+            // Yatma saati, saat başı (2 Ocak 2027), uyku alışkanlıkları ve yaz saati değişimi (1 Ocak 2027) kalktı
         }
         // Vakit bildirimleri özetlerin altında (2 Ocak 2027, patronun isteği; Vakitler › Daha fazla › Bildirimler bu sayfayı
         // açar). Vakitler kapalıyken görünmez.

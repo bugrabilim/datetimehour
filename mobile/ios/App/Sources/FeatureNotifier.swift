@@ -93,7 +93,18 @@ enum NotifyFeature: String, CaseIterable, Identifiable {
     /// Kaldırılan ekranların bildirimleri (28 Aralık 2026, patronun isteği: Mevsimler, Ay, gece gökyüzü, fotoğraf ışığı)
     // Uyku alışkanlıkları ve yaz saati değişimi 1 Ocak 2027'de kalktı (patronun isteği)
     static let retired: Set<NotifyFeature> = [.seasons, .moon, .sun, .sky, .photo, .dst, .habits, .bedtime, .hourly]
-    var isOn: Bool { !Self.retired.contains(self) && (UserDefaults.standard.object(forKey: key) as? Bool ?? defaultOn) }
+    var isOn: Bool {
+        !Self.retired.contains(self) && (UserDefaults.standard.object(forKey: key) as? Bool ?? defaultOn) && masterOn
+    }
+    /// Kutunun anahtarı (2 Ocak 2027, patronun isteği): vakitlere bağlı olanlar namaz anahtarına, diğerleri "Genel bildirimler"e bağlı
+    private var masterOn: Bool {
+        let d = UserDefaults.standard
+        return Self.prayerLinked.contains(self)
+            ? (d.object(forKey: NotificationPrefs.enabledKey) as? Bool ?? true)
+            : (d.object(forKey: Self.generalKey) as? Bool ?? true)
+    }
+    static let generalKey = "notify.general"
+    static let prayerLinked: Set<NotifyFeature> = [.friday, .qibla, .fasting, .kamet, .prayed]
 
     /// Hava özetinin saati (gece yarısından dakika; varsayılan 07.30)
     static let weatherTimeKey = "notify.weatherTime"

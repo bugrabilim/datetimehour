@@ -4434,6 +4434,7 @@
     <string name="worship_others">其他宗教功课</string>
     <string name="notify_toggleTitle">开启或关闭通知</string>
     <string name="notify_master">所有通知</string>
+    <string name="notify_general">常规通知</string>
     <string name="notify_timing">通知时间</string>
     <string name="notify_permOff">通知权限已关闭</string>
     <string name="notify_permAllow">允许</string>

@@ -786,7 +786,11 @@ enum MusicLink {
 /// sahur/seher alarmları kurulmaz, bekleyenler silinir; tek tek ayarlar değişmez, açınca hepsi geri gelir. Android'de NotifyAll.
 enum NotifyAll {
     static let key = "notify.all"
-    static var on: Bool { UserDefaults.standard.object(forKey: key) as? Bool ?? true }
+    /// "Tüm bildirimler" 2 Ocak 2027'de kalktı (patronun isteği): hep açık; eski kayıt ilk okumada silinir
+    static var on: Bool {
+        if UserDefaults.standard.object(forKey: key) != nil { UserDefaults.standard.removeObject(forKey: key) }
+        return true
+    }
 
     @MainActor static func apply() async {
         if !on {

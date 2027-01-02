@@ -4434,6 +4434,7 @@
     <string name="worship_others">다른 예배 항목</string>
     <string name="notify_toggleTitle">알림 켜기/끄기</string>
     <string name="notify_master">모든 알림</string>
+    <string name="notify_general">일반 알림</string>
     <string name="notify_timing">알림 시간</string>
     <string name="notify_permOff">알림 권한이 꺼져 있습니다</string>
     <string name="notify_permAllow">허용</string>

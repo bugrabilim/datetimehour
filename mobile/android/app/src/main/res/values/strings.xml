@@ -4434,6 +4434,7 @@
     <string name="worship_others">More worship sections</string>
     <string name="notify_toggleTitle">Turn notifications on or off</string>
     <string name="notify_master">All notifications</string>
+    <string name="notify_general">General notifications</string>
     <string name="notify_timing">Notification time</string>
     <string name="notify_permOff">Notifications are off</string>
     <string name="notify_permAllow">Allow</string>
